@@ -31,6 +31,66 @@ pub trait BpyStruct<'py>: IntoPyObject<'py>
     }
 }
 
+/// Expands to the wrapper struct, its GIL-independent `*Py` companion, and
+/// the conversion impls shared by every generated bpy type. Names from the
+/// expansion site (pyo3 prelude + crate::traits) are assumed in scope.
+macro_rules! bpy_struct {
+    ($(#[$meta:meta])* $name:ident, $name_py:ident, $python_type:literal) => {
+        $(#[$meta])*
+        #[derive(Clone, Debug)]
+        pub struct $name<'py>(pub Bound<'py, PyAny>);
+        #[derive(Debug)]
+        pub struct $name_py(pub Py<PyAny>);
+        impl Clone for $name_py {
+            fn clone(&self) -> Self {
+                Python::attach(|py| Self(self.0.clone_ref(py)))
+            }
+        }
+        impl $name_py {
+            pub fn bind<'py>(&self, py: Python<'py>) -> $name<'py> {
+                $name(self.0.bind(py).clone())
+            }
+        }
+        impl<'py> BpyStruct<'py> for $name<'py> {
+            const PYTHON_TYPE: &'static str = $python_type;
+            fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
+                Self(raw)
+            }
+            fn bound(&self) -> &Bound<'py, PyAny> {
+                &self.0
+            }
+        }
+        impl<'py> FromPyObject<'_, 'py> for $name<'py> {
+            type Error = PyErr;
+            fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
+                Ok(Self(ob.to_owned()))
+            }
+        }
+        impl<'a, 'py: 'a> IntoPyObject<'py> for &'a $name<'py> {
+            type Target = PyAny;
+            type Output = Borrowed<'a, 'py, Self::Target>;
+            type Error = PyErr;
+            fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
+                Ok(self.0.as_borrowed())
+            }
+        }
+        impl<'py> IntoPyObject<'py> for $name<'py> {
+            type Target = PyAny;
+            type Output = Bound<'py, Self::Target>;
+            type Error = PyErr;
+            fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
+                Ok(self.0)
+            }
+        }
+        impl<'py> $name<'py> {
+            pub fn unbind(self) -> $name_py {
+                $name_py(self.0.unbind())
+            }
+        }
+    };
+}
+pub(crate) use bpy_struct;
+
 pub struct BpyPropCollectionIterator<'py, A> {
     phantom: PhantomData<A>,
     iterator: Bound<'py, PyAny>,

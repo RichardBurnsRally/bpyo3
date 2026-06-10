@@ -230,57 +230,12 @@ impl BpyPropCollectionTarget for SetCollectionTarget {
     }
 }
 
-/// Collection of Object data-blocks.
-#[derive(Clone, Debug)]
-pub struct Collection<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CollectionPy(pub Py<PyAny>);
-impl Clone for CollectionPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CollectionPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Collection<'py> {
-        Collection(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Collection<'py> {
-    const PYTHON_TYPE: &'static str = "Collection";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Collection<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Collection<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Collection<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of Object data-blocks.
+    Collection, CollectionPy, "Collection"
+);
 impl<'py> IsID<'py> for Collection<'py> {}
 impl<'py> Collection<'py> {
-  pub fn unbind(self) -> CollectionPy {
-     CollectionPy(self.0.unbind())
-  }
     /// Offset from the origin to use when instancing.
     pub fn get_instance_offset(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("instance_offset")?;

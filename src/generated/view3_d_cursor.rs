@@ -13,55 +13,10 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct View3DCursor<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct View3DCursorPy(pub Py<PyAny>);
-impl Clone for View3DCursorPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl View3DCursorPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> View3DCursor<'py> {
-        View3DCursor(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for View3DCursor<'py> {
-    const PYTHON_TYPE: &'static str = "View3DCursor";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for View3DCursor<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a View3DCursor<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for View3DCursor<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    View3DCursor, View3DCursorPy, "View3DCursor"
+);
 impl<'py> View3DCursor<'py> {
-  pub fn unbind(self) -> View3DCursorPy {
-     View3DCursorPy(self.0.unbind())
-  }
     pub fn get_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("location")?;
         x.extract()

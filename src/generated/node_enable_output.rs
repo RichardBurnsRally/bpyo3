@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Either pass through the input value or output the fallback value.
-#[derive(Clone, Debug)]
-pub struct NodeEnableOutput<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeEnableOutputPy(pub Py<PyAny>);
-impl Clone for NodeEnableOutputPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeEnableOutputPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeEnableOutput<'py> {
-        NodeEnableOutput(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeEnableOutput<'py> {
-    const PYTHON_TYPE: &'static str = "NodeEnableOutput";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeEnableOutput<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeEnableOutput<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeEnableOutput<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Either pass through the input value or output the fallback value.
+    NodeEnableOutput, NodeEnableOutputPy, "NodeEnableOutput"
+);
 impl<'py> IsNodeInternal<'py> for NodeEnableOutput<'py> {}
 impl<'py> IsNode<'py> for NodeEnableOutput<'py> {}
 impl<'py> NodeEnableOutput<'py> {
-  pub fn unbind(self) -> NodeEnableOutputPy {
-     NodeEnableOutputPy(self.0.unbind())
-  }
     pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()

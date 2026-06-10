@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve the length of all splines added together.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeCurveLength<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeCurveLengthPy(pub Py<PyAny>);
-impl Clone for GeometryNodeCurveLengthPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeCurveLengthPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeCurveLength<'py> {
-        GeometryNodeCurveLength(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeCurveLength<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeCurveLength";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeCurveLength<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeCurveLength<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeCurveLength<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve the length of all splines added together.
+    GeometryNodeCurveLength, GeometryNodeCurveLengthPy, "GeometryNodeCurveLength"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeCurveLength<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCurveLength<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCurveLength<'py> {}
 impl<'py> GeometryNodeCurveLength<'py> {
-  pub fn unbind(self) -> GeometryNodeCurveLengthPy {
-     GeometryNodeCurveLengthPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeCurveLengthInputNodeSocketGeometry {

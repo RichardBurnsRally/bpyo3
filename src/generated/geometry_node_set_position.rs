@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Set the location of each point.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeSetPosition<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeSetPositionPy(pub Py<PyAny>);
-impl Clone for GeometryNodeSetPositionPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeSetPositionPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSetPosition<'py> {
-        GeometryNodeSetPosition(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeSetPosition<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeSetPosition";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeSetPosition<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeSetPosition<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeSetPosition<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Set the location of each point.
+    GeometryNodeSetPosition, GeometryNodeSetPositionPy, "GeometryNodeSetPosition"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeSetPosition<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetPosition<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetPosition<'py> {}
 impl<'py> GeometryNodeSetPosition<'py> {
-  pub fn unbind(self) -> GeometryNodeSetPositionPy {
-     GeometryNodeSetPositionPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeSetPositionInputNodeSocketGeometry {

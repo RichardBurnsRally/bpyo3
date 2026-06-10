@@ -336,56 +336,11 @@ impl BpyPropCollectionTarget for SetRegionView3DTarget {
     }
 }
 
-/// 3D View region data.
-#[derive(Clone, Debug)]
-pub struct RegionView3D<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct RegionView3DPy(pub Py<PyAny>);
-impl Clone for RegionView3DPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl RegionView3DPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> RegionView3D<'py> {
-        RegionView3D(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for RegionView3D<'py> {
-    const PYTHON_TYPE: &'static str = "RegionView3D";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for RegionView3D<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a RegionView3D<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for RegionView3D<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// 3D View region data.
+    RegionView3D, RegionView3DPy, "RegionView3D"
+);
 impl<'py> RegionView3D<'py> {
-  pub fn unbind(self) -> RegionView3DPy {
-     RegionView3DPy(self.0.unbind())
-  }
     /// Lock view rotation of side views to Top/Front/Right.
     pub fn get_lock_rotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_rotation")?;

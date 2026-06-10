@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of screens.
-#[derive(Clone, Debug)]
-pub struct BlendDataScreens<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BlendDataScreensPy(pub Py<PyAny>);
-impl Clone for BlendDataScreensPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BlendDataScreensPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> BlendDataScreens<'py> {
-        BlendDataScreens(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for BlendDataScreens<'py> {
-    const PYTHON_TYPE: &'static str = "BlendDataScreens";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for BlendDataScreens<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a BlendDataScreens<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for BlendDataScreens<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of screens.
+    BlendDataScreens, BlendDataScreensPy, "BlendDataScreens"
+);
 impl<'py> BlendDataScreens<'py> {
-  pub fn unbind(self) -> BlendDataScreensPy {
-     BlendDataScreensPy(self.0.unbind())
-  }
     /// tag.
     pub fn tag(
         &self,

@@ -13,55 +13,10 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Mask modifier for sequence strip.
-#[derive(Clone, Debug)]
-pub struct MaskStripModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MaskStripModifierPy(pub Py<PyAny>);
-impl Clone for MaskStripModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MaskStripModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MaskStripModifier<'py> {
-        MaskStripModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MaskStripModifier<'py> {
-    const PYTHON_TYPE: &'static str = "MaskStripModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MaskStripModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MaskStripModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MaskStripModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Mask modifier for sequence strip.
+    MaskStripModifier, MaskStripModifierPy, "MaskStripModifier"
+);
 impl<'py> IsStripModifier<'py> for MaskStripModifier<'py> {}
 impl<'py> MaskStripModifier<'py> {
-  pub fn unbind(self) -> MaskStripModifierPy {
-     MaskStripModifierPy(self.0.unbind())
-  }
 }

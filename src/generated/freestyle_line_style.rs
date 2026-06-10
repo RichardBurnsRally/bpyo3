@@ -830,57 +830,12 @@ impl BpyPropCollectionTarget for SetFreestyleLineStyleTarget {
     }
 }
 
-/// Freestyle line style, reusable by multiple line sets.
-#[derive(Clone, Debug)]
-pub struct FreestyleLineStyle<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FreestyleLineStylePy(pub Py<PyAny>);
-impl Clone for FreestyleLineStylePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FreestyleLineStylePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FreestyleLineStyle<'py> {
-        FreestyleLineStyle(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FreestyleLineStyle<'py> {
-    const PYTHON_TYPE: &'static str = "FreestyleLineStyle";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FreestyleLineStyle<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FreestyleLineStyle<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FreestyleLineStyle<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Freestyle line style, reusable by multiple line sets.
+    FreestyleLineStyle, FreestyleLineStylePy, "FreestyleLineStyle"
+);
 impl<'py> IsID<'py> for FreestyleLineStyle<'py> {}
 impl<'py> FreestyleLineStyle<'py> {
-  pub fn unbind(self) -> FreestyleLineStylePy {
-     FreestyleLineStylePy(self.0.unbind())
-  }
     /// Texture slots defining the mapping and influence of textures.
     pub fn get_texture_slots(&self) -> PyResult<LineStyleTextureSlots<'py>> {
         let x = self.bound().getattr("texture_slots")?;

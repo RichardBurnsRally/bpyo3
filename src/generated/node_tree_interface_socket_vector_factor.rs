@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// 3D vector socket of a node.
-#[derive(Clone, Debug)]
-pub struct NodeTreeInterfaceSocketVectorFactor<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeTreeInterfaceSocketVectorFactorPy(pub Py<PyAny>);
-impl Clone for NodeTreeInterfaceSocketVectorFactorPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeTreeInterfaceSocketVectorFactorPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeTreeInterfaceSocketVectorFactor<'py> {
-        NodeTreeInterfaceSocketVectorFactor(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketVectorFactor<'py> {
-    const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorFactor";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeTreeInterfaceSocketVectorFactor<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeTreeInterfaceSocketVectorFactor<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketVectorFactor<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// 3D vector socket of a node.
+    NodeTreeInterfaceSocketVectorFactor, NodeTreeInterfaceSocketVectorFactorPy, "NodeTreeInterfaceSocketVectorFactor"
+);
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketVectorFactor<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketVectorFactor<'py> {}
 impl<'py> NodeTreeInterfaceSocketVectorFactor<'py> {
-  pub fn unbind(self) -> NodeTreeInterfaceSocketVectorFactorPy {
-     NodeTreeInterfaceSocketVectorFactorPy(self.0.unbind())
-  }
     /// Subtype of the default value.
     pub fn get_subtype(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("subtype")?;

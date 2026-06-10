@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Split a geometry into a separate output for each type of data in the geometry.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeSeparateComponents<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeSeparateComponentsPy(pub Py<PyAny>);
-impl Clone for GeometryNodeSeparateComponentsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeSeparateComponentsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSeparateComponents<'py> {
-        GeometryNodeSeparateComponents(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeSeparateComponents<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeSeparateComponents";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeSeparateComponents<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeSeparateComponents<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeSeparateComponents<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Split a geometry into a separate output for each type of data in the geometry.
+    GeometryNodeSeparateComponents, GeometryNodeSeparateComponentsPy, "GeometryNodeSeparateComponents"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeSeparateComponents<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSeparateComponents<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSeparateComponents<'py> {}
 impl<'py> GeometryNodeSeparateComponents<'py> {
-  pub fn unbind(self) -> GeometryNodeSeparateComponentsPy {
-     GeometryNodeSeparateComponentsPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeSeparateComponentsInputNodeSocketGeometry {

@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of armature bones.
-#[derive(Clone, Debug)]
-pub struct ArmatureBones<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ArmatureBonesPy(pub Py<PyAny>);
-impl Clone for ArmatureBonesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ArmatureBonesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ArmatureBones<'py> {
-        ArmatureBones(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ArmatureBones<'py> {
-    const PYTHON_TYPE: &'static str = "ArmatureBones";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ArmatureBones<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ArmatureBones<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ArmatureBones<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of armature bones.
+    ArmatureBones, ArmatureBonesPy, "ArmatureBones"
+);
 impl<'py> ArmatureBones<'py> {
-  pub fn unbind(self) -> ArmatureBonesPy {
-     ArmatureBonesPy(self.0.unbind())
-  }
     /// Armature's active bone.
     pub fn get_active(&self) -> PyResult<Option<Bone<'py>>> {
         let x = self.bound().getattr("active")?;

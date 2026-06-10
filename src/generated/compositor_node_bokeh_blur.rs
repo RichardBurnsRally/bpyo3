@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Generate a bokeh type blur similar to Defocus. Unlike defocus an in-focus region is defined in the compositor.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeBokehBlur<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeBokehBlurPy(pub Py<PyAny>);
-impl Clone for CompositorNodeBokehBlurPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeBokehBlurPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeBokehBlur<'py> {
-        CompositorNodeBokehBlur(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeBokehBlur<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeBokehBlur";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeBokehBlur<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeBokehBlur<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeBokehBlur<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Generate a bokeh type blur similar to Defocus. Unlike defocus an in-focus region is defined in the compositor.
+    CompositorNodeBokehBlur, CompositorNodeBokehBlurPy, "CompositorNodeBokehBlur"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeBokehBlur<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeBokehBlur<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeBokehBlur<'py> {}
 impl<'py> CompositorNodeBokehBlur<'py> {
-  pub fn unbind(self) -> CompositorNodeBokehBlurPy {
-     CompositorNodeBokehBlurPy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve the type of incoming ray for which the shader is being executed. Typically used for non-physically-based tricks.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeLightPath<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeLightPathPy(pub Py<PyAny>);
-impl Clone for ShaderNodeLightPathPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeLightPathPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeLightPath<'py> {
-        ShaderNodeLightPath(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeLightPath<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeLightPath";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeLightPath<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeLightPath<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeLightPath<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve the type of incoming ray for which the shader is being executed. Typically used for non-physically-based tricks.
+    ShaderNodeLightPath, ShaderNodeLightPathPy, "ShaderNodeLightPath"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeLightPath<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeLightPath<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeLightPath<'py> {}
 impl<'py> ShaderNodeLightPath<'py> {
-  pub fn unbind(self) -> ShaderNodeLightPathPy {
-     ShaderNodeLightPathPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeLightPathOutputNodeSocketFloat {

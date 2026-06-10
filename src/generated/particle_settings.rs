@@ -2760,57 +2760,12 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
     }
 }
 
-/// Particle settings, reusable by multiple particle systems.
-#[derive(Clone, Debug)]
-pub struct ParticleSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ParticleSettingsPy(pub Py<PyAny>);
-impl Clone for ParticleSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ParticleSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ParticleSettings<'py> {
-        ParticleSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ParticleSettings<'py> {
-    const PYTHON_TYPE: &'static str = "ParticleSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ParticleSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ParticleSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ParticleSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Particle settings, reusable by multiple particle systems.
+    ParticleSettings, ParticleSettingsPy, "ParticleSettings"
+);
 impl<'py> IsID<'py> for ParticleSettings<'py> {}
 impl<'py> ParticleSettings<'py> {
-  pub fn unbind(self) -> ParticleSettingsPy {
-     ParticleSettingsPy(self.0.unbind())
-  }
     /// Texture slots defining the mapping and influence of textures.
     pub fn get_texture_slots(&self) -> PyResult<ParticleSettingsTextureSlots<'py>> {
         let x = self.bound().getattr("texture_slots")?;

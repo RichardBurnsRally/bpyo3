@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve data of other elements in the context's geometry.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeFieldAtIndex<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeFieldAtIndexPy(pub Py<PyAny>);
-impl Clone for GeometryNodeFieldAtIndexPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeFieldAtIndexPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeFieldAtIndex<'py> {
-        GeometryNodeFieldAtIndex(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeFieldAtIndex<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeFieldAtIndex";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeFieldAtIndex<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeFieldAtIndex<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeFieldAtIndex<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve data of other elements in the context's geometry.
+    GeometryNodeFieldAtIndex, GeometryNodeFieldAtIndexPy, "GeometryNodeFieldAtIndex"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeFieldAtIndex<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeFieldAtIndex<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeFieldAtIndex<'py> {}
 impl<'py> GeometryNodeFieldAtIndex<'py> {
-  pub fn unbind(self) -> GeometryNodeFieldAtIndexPy {
-     GeometryNodeFieldAtIndexPy(self.0.unbind())
-  }
     /// Domain the field is evaluated in.
     pub fn get_domain(&self) -> PyResult<AttributeDomainItems> {
         let x = self.bound().getattr("domain")?;

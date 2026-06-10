@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Create a matte from an object or material index pass.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeIDMask<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeIDMaskPy(pub Py<PyAny>);
-impl Clone for CompositorNodeIDMaskPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeIDMaskPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeIDMask<'py> {
-        CompositorNodeIDMask(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeIDMask<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeIDMask";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeIDMask<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeIDMask<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeIDMask<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Create a matte from an object or material index pass.
+    CompositorNodeIDMask, CompositorNodeIDMaskPy, "CompositorNodeIDMask"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeIDMask<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeIDMask<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeIDMask<'py> {}
 impl<'py> CompositorNodeIDMask<'py> {
-  pub fn unbind(self) -> CompositorNodeIDMaskPy {
-     CompositorNodeIDMaskPy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

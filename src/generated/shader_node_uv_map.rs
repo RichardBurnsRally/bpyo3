@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve a UV map from the geometry, or the default fallback if none is specified.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeUVMap<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeUVMapPy(pub Py<PyAny>);
-impl Clone for ShaderNodeUVMapPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeUVMapPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeUVMap<'py> {
-        ShaderNodeUVMap(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeUVMap<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeUVMap";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeUVMap<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeUVMap<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeUVMap<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve a UV map from the geometry, or the default fallback if none is specified.
+    ShaderNodeUVMap, ShaderNodeUVMapPy, "ShaderNodeUVMap"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeUVMap<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeUVMap<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeUVMap<'py> {}
 impl<'py> ShaderNodeUVMap<'py> {
-  pub fn unbind(self) -> ShaderNodeUVMapPy {
-     ShaderNodeUVMapPy(self.0.unbind())
-  }
     /// Use the parent of the instance object if possible.
     pub fn get_from_instancer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("from_instancer")?;

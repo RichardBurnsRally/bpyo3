@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Delete an attribute with a specified name from a geometry. Typically used to optimize performance.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeRemoveAttribute<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeRemoveAttributePy(pub Py<PyAny>);
-impl Clone for GeometryNodeRemoveAttributePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeRemoveAttributePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeRemoveAttribute<'py> {
-        GeometryNodeRemoveAttribute(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeRemoveAttribute<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeRemoveAttribute";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeRemoveAttribute<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeRemoveAttribute<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeRemoveAttribute<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Delete an attribute with a specified name from a geometry. Typically used to optimize performance.
+    GeometryNodeRemoveAttribute, GeometryNodeRemoveAttributePy, "GeometryNodeRemoveAttribute"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeRemoveAttribute<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeRemoveAttribute<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeRemoveAttribute<'py> {}
 impl<'py> GeometryNodeRemoveAttribute<'py> {
-  pub fn unbind(self) -> GeometryNodeRemoveAttributePy {
-     GeometryNodeRemoveAttributePy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeRemoveAttributeInputNodeSocketGeometry {

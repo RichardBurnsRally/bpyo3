@@ -13,54 +13,9 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// RNA type used for pointers to any possible data.
-#[derive(Clone, Debug)]
-pub struct AnyType<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct AnyTypePy(pub Py<PyAny>);
-impl Clone for AnyTypePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl AnyTypePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> AnyType<'py> {
-        AnyType(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for AnyType<'py> {
-    const PYTHON_TYPE: &'static str = "AnyType";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for AnyType<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a AnyType<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for AnyType<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// RNA type used for pointers to any possible data.
+    AnyType, AnyTypePy, "AnyType"
+);
 impl<'py> AnyType<'py> {
-  pub fn unbind(self) -> AnyTypePy {
-     AnyTypePy(self.0.unbind())
-  }
 }

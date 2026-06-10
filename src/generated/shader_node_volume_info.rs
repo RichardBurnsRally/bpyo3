@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Read volume data attributes from volume grids.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeVolumeInfo<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeVolumeInfoPy(pub Py<PyAny>);
-impl Clone for ShaderNodeVolumeInfoPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeVolumeInfoPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeVolumeInfo<'py> {
-        ShaderNodeVolumeInfo(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeVolumeInfo<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeVolumeInfo";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeVolumeInfo<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeVolumeInfo<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeVolumeInfo<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Read volume data attributes from volume grids.
+    ShaderNodeVolumeInfo, ShaderNodeVolumeInfoPy, "ShaderNodeVolumeInfo"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeVolumeInfo<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeVolumeInfo<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeVolumeInfo<'py> {}
 impl<'py> ShaderNodeVolumeInfo<'py> {
-  pub fn unbind(self) -> ShaderNodeVolumeInfoPy {
-     ShaderNodeVolumeInfoPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeVolumeInfoOutputNodeSocketColor {

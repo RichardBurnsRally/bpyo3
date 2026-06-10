@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve the direction of curves at each control point.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeInputTangent<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeInputTangentPy(pub Py<PyAny>);
-impl Clone for GeometryNodeInputTangentPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeInputTangentPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputTangent<'py> {
-        GeometryNodeInputTangent(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeInputTangent<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeInputTangent";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeInputTangent<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeInputTangent<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeInputTangent<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve the direction of curves at each control point.
+    GeometryNodeInputTangent, GeometryNodeInputTangentPy, "GeometryNodeInputTangent"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputTangent<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputTangent<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputTangent<'py> {}
 impl<'py> GeometryNodeInputTangent<'py> {
-  pub fn unbind(self) -> GeometryNodeInputTangentPy {
-     GeometryNodeInputTangentPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInputTangentOutputNodeSocketVector {

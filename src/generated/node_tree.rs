@@ -100,59 +100,12 @@ impl BpyPropCollectionTarget for SetNodeTreeTarget {
     }
 }
 
-/// Node tree consisting of linked nodes used for shading, textures and compositing.
-#[derive(Clone, Debug)]
-pub struct NodeTree<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeTreePy(pub Py<PyAny>);
-impl Clone for NodeTreePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeTreePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeTree<'py> {
-        NodeTree(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeTree<'py> {
-    const PYTHON_TYPE: &'static str = "NodeTree";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeTree<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeTree<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeTree<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Node tree consisting of linked nodes used for shading, textures and compositing.
+    NodeTree, NodeTreePy, "NodeTree"
+);
 impl<'py> IsID<'py> for NodeTree<'py> {}
 impl<'py> IsNodeTree<'py> for NodeTree<'py> {}
-impl<'py> NodeTree<'py> {
-  pub fn unbind(self) -> NodeTreePy {
-     NodeTreePy(self.0.unbind())
-  }
-}
 /// Node tree consisting of linked nodes used for shading, textures and compositing.
 pub trait IsNodeTree<'py>: IsID<'py> {
     /// Color tag of the node group which influences the header color.

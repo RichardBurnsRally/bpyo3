@@ -44,56 +44,11 @@ impl BpyPropCollectionTarget for SetCollectionObjectTarget {
     }
 }
 
-/// Object of a collection with its collection related settings.
-#[derive(Clone, Debug)]
-pub struct CollectionObject<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CollectionObjectPy(pub Py<PyAny>);
-impl Clone for CollectionObjectPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CollectionObjectPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CollectionObject<'py> {
-        CollectionObject(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CollectionObject<'py> {
-    const PYTHON_TYPE: &'static str = "CollectionObject";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CollectionObject<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CollectionObject<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CollectionObject<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Object of a collection with its collection related settings.
+    CollectionObject, CollectionObjectPy, "CollectionObject"
+);
 impl<'py> CollectionObject<'py> {
-  pub fn unbind(self) -> CollectionObjectPy {
-     CollectionObjectPy(self.0.unbind())
-  }
     /// Light linking settings of the collection.
     pub fn get_light_linking(&self) -> PyResult<CollectionLightLinking<'py>> {
         let x = self.bound().getattr("light_linking")?;

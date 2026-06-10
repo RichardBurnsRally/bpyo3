@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Generate a poly spline arc.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeCurveArc<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeCurveArcPy(pub Py<PyAny>);
-impl Clone for GeometryNodeCurveArcPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeCurveArcPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeCurveArc<'py> {
-        GeometryNodeCurveArc(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeCurveArc<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeCurveArc";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeCurveArc<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeCurveArc<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeCurveArc<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Generate a poly spline arc.
+    GeometryNodeCurveArc, GeometryNodeCurveArcPy, "GeometryNodeCurveArc"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeCurveArc<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCurveArc<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCurveArc<'py> {}
 impl<'py> GeometryNodeCurveArc<'py> {
-  pub fn unbind(self) -> GeometryNodeCurveArcPy {
-     GeometryNodeCurveArcPy(self.0.unbind())
-  }
     /// Method used to determine radius and placement.
     pub fn get_mode(&self) -> PyResult<GeometryNodeCurveArcMode> {
         let x = self.bound().getattr("mode")?;

@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Boolean value socket of a node.
-#[derive(Clone, Debug)]
-pub struct NodeSocketBool<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeSocketBoolPy(pub Py<PyAny>);
-impl Clone for NodeSocketBoolPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeSocketBoolPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSocketBool<'py> {
-        NodeSocketBool(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeSocketBool<'py> {
-    const PYTHON_TYPE: &'static str = "NodeSocketBool";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeSocketBool<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeSocketBool<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeSocketBool<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Boolean value socket of a node.
+    NodeSocketBool, NodeSocketBoolPy, "NodeSocketBool"
+);
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketBool<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketBool<'py> {}
 impl<'py> NodeSocketBool<'py> {
-  pub fn unbind(self) -> NodeSocketBoolPy {
-     NodeSocketBoolPy(self.0.unbind())
-  }
     /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<bool> {
         let x = self.bound().getattr("default_value")?;

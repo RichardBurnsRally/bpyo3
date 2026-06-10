@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Subsurface multiple scattering shader to simulate light entering the surface and bouncing internally. Typically used for materials such as skin, wax, marble or milk.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeSubsurfaceScattering<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeSubsurfaceScatteringPy(pub Py<PyAny>);
-impl Clone for ShaderNodeSubsurfaceScatteringPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeSubsurfaceScatteringPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeSubsurfaceScattering<'py> {
-        ShaderNodeSubsurfaceScattering(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeSubsurfaceScattering<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeSubsurfaceScattering";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeSubsurfaceScattering<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeSubsurfaceScattering<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeSubsurfaceScattering<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Subsurface multiple scattering shader to simulate light entering the surface and bouncing internally. Typically used for materials such as skin, wax, marble or milk.
+    ShaderNodeSubsurfaceScattering, ShaderNodeSubsurfaceScatteringPy, "ShaderNodeSubsurfaceScattering"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeSubsurfaceScattering<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeSubsurfaceScattering<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeSubsurfaceScattering<'py> {}
 impl<'py> ShaderNodeSubsurfaceScattering<'py> {
-  pub fn unbind(self) -> ShaderNodeSubsurfaceScatteringPy {
-     ShaderNodeSubsurfaceScatteringPy(self.0.unbind())
-  }
     /// Method for rendering subsurface scattering.
     pub fn get_falloff(&self) -> PyResult<ShaderNodeSubsurfaceScatteringFalloff> {
         let x = self.bound().getattr("falloff")?;

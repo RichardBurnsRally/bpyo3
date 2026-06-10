@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct GLTF2_filter_action<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GLTF2_filter_actionPy(pub Py<PyAny>);
-impl Clone for GLTF2_filter_actionPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GLTF2_filter_actionPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GLTF2_filter_action<'py> {
-        GLTF2_filter_action(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GLTF2_filter_action<'py> {
-    const PYTHON_TYPE: &'static str = "GLTF2_filter_action";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GLTF2_filter_action<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GLTF2_filter_action<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GLTF2_filter_action<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    GLTF2_filter_action, GLTF2_filter_actionPy, "GLTF2_filter_action"
+);
 impl<'py> IsPropertyGroup<'py> for GLTF2_filter_action<'py> {}
 impl<'py> GLTF2_filter_action<'py> {
-  pub fn unbind(self) -> GLTF2_filter_actionPy {
-     GLTF2_filter_actionPy(self.0.unbind())
-  }
     pub fn get_keep(&self) -> PyResult<bool> {
         let x = self.bound().getattr("keep")?;
         x.extract()

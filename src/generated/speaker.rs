@@ -270,57 +270,12 @@ impl BpyPropCollectionTarget for SetSpeakerTarget {
     }
 }
 
-/// Speaker data-block for 3D audio speaker objects.
-#[derive(Clone, Debug)]
-pub struct Speaker<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SpeakerPy(pub Py<PyAny>);
-impl Clone for SpeakerPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SpeakerPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Speaker<'py> {
-        Speaker(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Speaker<'py> {
-    const PYTHON_TYPE: &'static str = "Speaker";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Speaker<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Speaker<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Speaker<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Speaker data-block for 3D audio speaker objects.
+    Speaker, SpeakerPy, "Speaker"
+);
 impl<'py> IsID<'py> for Speaker<'py> {}
 impl<'py> Speaker<'py> {
-  pub fn unbind(self) -> SpeakerPy {
-     SpeakerPy(self.0.unbind())
-  }
     /// Mute the speaker.
     pub fn get_muted(&self) -> PyResult<bool> {
         let x = self.bound().getattr("muted")?;

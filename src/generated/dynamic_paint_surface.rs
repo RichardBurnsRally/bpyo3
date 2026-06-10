@@ -780,56 +780,11 @@ impl BpyPropCollectionTarget for SetDynamicPaintSurfaceTarget {
     }
 }
 
-/// A canvas surface layer.
-#[derive(Clone, Debug)]
-pub struct DynamicPaintSurface<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct DynamicPaintSurfacePy(pub Py<PyAny>);
-impl Clone for DynamicPaintSurfacePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl DynamicPaintSurfacePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> DynamicPaintSurface<'py> {
-        DynamicPaintSurface(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for DynamicPaintSurface<'py> {
-    const PYTHON_TYPE: &'static str = "DynamicPaintSurface";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for DynamicPaintSurface<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a DynamicPaintSurface<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for DynamicPaintSurface<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// A canvas surface layer.
+    DynamicPaintSurface, DynamicPaintSurfacePy, "DynamicPaintSurface"
+);
 impl<'py> DynamicPaintSurface<'py> {
-  pub fn unbind(self) -> DynamicPaintSurfacePy {
-     DynamicPaintSurfacePy(self.0.unbind())
-  }
     /// Surface Format.
     pub fn get_surface_format(&self) -> PyResult<DynamicPaintSurfaceSurfaceFormat> {
         let x = self.bound().getattr("surface_format")?;

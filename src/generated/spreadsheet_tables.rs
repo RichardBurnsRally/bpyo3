@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Active table and persisted state of previously displayed tables.
-#[derive(Clone, Debug)]
-pub struct SpreadsheetTables<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SpreadsheetTablesPy(pub Py<PyAny>);
-impl Clone for SpreadsheetTablesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SpreadsheetTablesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SpreadsheetTables<'py> {
-        SpreadsheetTables(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SpreadsheetTables<'py> {
-    const PYTHON_TYPE: &'static str = "SpreadsheetTables";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SpreadsheetTables<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SpreadsheetTables<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SpreadsheetTables<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Active table and persisted state of previously displayed tables.
+    SpreadsheetTables, SpreadsheetTablesPy, "SpreadsheetTables"
+);
 impl<'py> SpreadsheetTables<'py> {
-  pub fn unbind(self) -> SpreadsheetTablesPy {
-     SpreadsheetTablesPy(self.0.unbind())
-  }
     pub fn get_active(&self) -> PyResult<SpreadsheetTable<'py>> {
         let x = self.bound().getattr("active")?;
         if x.is_none() {

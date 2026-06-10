@@ -310,56 +310,11 @@ impl BpyPropCollectionTarget for SetParticleTarget {
     }
 }
 
-/// Particle in a particle system.
-#[derive(Clone, Debug)]
-pub struct Particle<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ParticlePy(pub Py<PyAny>);
-impl Clone for ParticlePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ParticlePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Particle<'py> {
-        Particle(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Particle<'py> {
-    const PYTHON_TYPE: &'static str = "Particle";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Particle<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Particle<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Particle<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Particle in a particle system.
+    Particle, ParticlePy, "Particle"
+);
 impl<'py> Particle<'py> {
-  pub fn unbind(self) -> ParticlePy {
-     ParticlePy(self.0.unbind())
-  }
     pub fn get_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("location")?;
         x.extract()

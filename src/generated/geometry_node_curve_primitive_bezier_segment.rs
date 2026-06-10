@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Generate a 2D Bézier spline from the given control points and handles.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeCurvePrimitiveBezierSegment<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeCurvePrimitiveBezierSegmentPy(pub Py<PyAny>);
-impl Clone for GeometryNodeCurvePrimitiveBezierSegmentPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeCurvePrimitiveBezierSegmentPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeCurvePrimitiveBezierSegment<'py> {
-        GeometryNodeCurvePrimitiveBezierSegment(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeCurvePrimitiveBezierSegment<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeCurvePrimitiveBezierSegment";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeCurvePrimitiveBezierSegment<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeCurvePrimitiveBezierSegment<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeCurvePrimitiveBezierSegment<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Generate a 2D Bézier spline from the given control points and handles.
+    GeometryNodeCurvePrimitiveBezierSegment, GeometryNodeCurvePrimitiveBezierSegmentPy, "GeometryNodeCurvePrimitiveBezierSegment"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeCurvePrimitiveBezierSegment<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCurvePrimitiveBezierSegment<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCurvePrimitiveBezierSegment<'py> {}
 impl<'py> GeometryNodeCurvePrimitiveBezierSegment<'py> {
-  pub fn unbind(self) -> GeometryNodeCurvePrimitiveBezierSegmentPy {
-     GeometryNodeCurvePrimitiveBezierSegmentPy(self.0.unbind())
-  }
     /// Method used to determine control handles.
     pub fn get_mode(&self) -> PyResult<GeometryNodeCurvePrimitiveBezierSegmentMode> {
         let x = self.bound().getattr("mode")?;

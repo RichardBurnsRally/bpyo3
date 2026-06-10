@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Returns information about an image.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeImageInfo<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeImageInfoPy(pub Py<PyAny>);
-impl Clone for CompositorNodeImageInfoPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeImageInfoPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeImageInfo<'py> {
-        CompositorNodeImageInfo(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeImageInfo<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeImageInfo";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeImageInfo<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeImageInfo<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeImageInfo<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Returns information about an image.
+    CompositorNodeImageInfo, CompositorNodeImageInfoPy, "CompositorNodeImageInfo"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeImageInfo<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeImageInfo<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeImageInfo<'py> {}
 impl<'py> CompositorNodeImageInfo<'py> {
-  pub fn unbind(self) -> CompositorNodeImageInfoPy {
-     CompositorNodeImageInfoPy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

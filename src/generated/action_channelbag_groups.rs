@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of f-curve groups.
-#[derive(Clone, Debug)]
-pub struct ActionChannelbagGroups<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ActionChannelbagGroupsPy(pub Py<PyAny>);
-impl Clone for ActionChannelbagGroupsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ActionChannelbagGroupsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ActionChannelbagGroups<'py> {
-        ActionChannelbagGroups(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ActionChannelbagGroups<'py> {
-    const PYTHON_TYPE: &'static str = "ActionChannelbagGroups";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ActionChannelbagGroups<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ActionChannelbagGroups<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ActionChannelbagGroups<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of f-curve groups.
+    ActionChannelbagGroups, ActionChannelbagGroupsPy, "ActionChannelbagGroups"
+);
 impl<'py> ActionChannelbagGroups<'py> {
-  pub fn unbind(self) -> ActionChannelbagGroupsPy {
-     ActionChannelbagGroupsPy(self.0.unbind())
-  }
     /// Create a new action group and add it to the action.
     pub fn new(
         &self,

@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Scale the values of the modified F-Curve.
-#[derive(Clone, Debug)]
-pub struct FModifierEnvelope<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FModifierEnvelopePy(pub Py<PyAny>);
-impl Clone for FModifierEnvelopePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FModifierEnvelopePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FModifierEnvelope<'py> {
-        FModifierEnvelope(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FModifierEnvelope<'py> {
-    const PYTHON_TYPE: &'static str = "FModifierEnvelope";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FModifierEnvelope<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FModifierEnvelope<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FModifierEnvelope<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Scale the values of the modified F-Curve.
+    FModifierEnvelope, FModifierEnvelopePy, "FModifierEnvelope"
+);
 impl<'py> IsFModifier<'py> for FModifierEnvelope<'py> {}
 impl<'py> FModifierEnvelope<'py> {
-  pub fn unbind(self) -> FModifierEnvelopePy {
-     FModifierEnvelopePy(self.0.unbind())
-  }
     /// Control points defining the shape of the envelope.
     pub fn get_control_points(&self) -> PyResult<FModifierEnvelopeControlPoints<'py>> {
         let x = self.bound().getattr("control_points")?;

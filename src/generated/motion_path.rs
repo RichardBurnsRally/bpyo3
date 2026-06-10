@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Cache of the world-space positions of an element over a frame range.
-#[derive(Clone, Debug)]
-pub struct MotionPath<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MotionPathPy(pub Py<PyAny>);
-impl Clone for MotionPathPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MotionPathPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MotionPath<'py> {
-        MotionPath(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MotionPath<'py> {
-    const PYTHON_TYPE: &'static str = "MotionPath";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MotionPath<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MotionPath<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MotionPath<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Cache of the world-space positions of an element over a frame range.
+    MotionPath, MotionPathPy, "MotionPath"
+);
 impl<'py> MotionPath<'py> {
-  pub fn unbind(self) -> MotionPathPy {
-     MotionPathPy(self.0.unbind())
-  }
     /// Cached positions per frame.
     pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, MotionPathVert<'py>>> {
         let x = self.bound().getattr("points")?;

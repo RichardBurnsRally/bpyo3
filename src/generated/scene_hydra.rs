@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Scene Hydra render engine settings.
-#[derive(Clone, Debug)]
-pub struct SceneHydra<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SceneHydraPy(pub Py<PyAny>);
-impl Clone for SceneHydraPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SceneHydraPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SceneHydra<'py> {
-        SceneHydra(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SceneHydra<'py> {
-    const PYTHON_TYPE: &'static str = "SceneHydra";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SceneHydra<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SceneHydra<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SceneHydra<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Scene Hydra render engine settings.
+    SceneHydra, SceneHydraPy, "SceneHydra"
+);
 impl<'py> SceneHydra<'py> {
-  pub fn unbind(self) -> SceneHydraPy {
-     SceneHydraPy(self.0.unbind())
-  }
     /// How to export the Blender scene to the Hydra render engine.
     pub fn get_export_method(&self) -> PyResult<SceneHydraExportMethod> {
         let x = self.bound().getattr("export_method")?;

@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Sequence strip creating a wipe transition.
-#[derive(Clone, Debug)]
-pub struct WipeStrip<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct WipeStripPy(pub Py<PyAny>);
-impl Clone for WipeStripPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl WipeStripPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> WipeStrip<'py> {
-        WipeStrip(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for WipeStrip<'py> {
-    const PYTHON_TYPE: &'static str = "WipeStrip";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for WipeStrip<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a WipeStrip<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for WipeStrip<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Sequence strip creating a wipe transition.
+    WipeStrip, WipeStripPy, "WipeStrip"
+);
 impl<'py> IsEffectStrip<'py> for WipeStrip<'py> {}
 impl<'py> IsStrip<'py> for WipeStrip<'py> {}
 impl<'py> WipeStrip<'py> {
-  pub fn unbind(self) -> WipeStripPy {
-     WipeStripPy(self.0.unbind())
-  }
     pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()

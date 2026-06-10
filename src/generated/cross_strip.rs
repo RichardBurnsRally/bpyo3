@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Crossfade Strip.
-#[derive(Clone, Debug)]
-pub struct CrossStrip<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CrossStripPy(pub Py<PyAny>);
-impl Clone for CrossStripPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CrossStripPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CrossStrip<'py> {
-        CrossStrip(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CrossStrip<'py> {
-    const PYTHON_TYPE: &'static str = "CrossStrip";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CrossStrip<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CrossStrip<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CrossStrip<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Crossfade Strip.
+    CrossStrip, CrossStripPy, "CrossStrip"
+);
 impl<'py> IsEffectStrip<'py> for CrossStrip<'py> {}
 impl<'py> IsStrip<'py> for CrossStrip<'py> {}
 impl<'py> CrossStrip<'py> {
-  pub fn unbind(self) -> CrossStripPy {
-     CrossStripPy(self.0.unbind())
-  }
     pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()

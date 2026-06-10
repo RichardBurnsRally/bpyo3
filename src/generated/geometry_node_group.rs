@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct GeometryNodeGroup<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeGroupPy(pub Py<PyAny>);
-impl Clone for GeometryNodeGroupPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeGroupPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeGroup<'py> {
-        GeometryNodeGroup(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeGroup<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeGroup";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeGroup<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeGroup<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeGroup<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    GeometryNodeGroup, GeometryNodeGroupPy, "GeometryNodeGroup"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeGroup<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeGroup<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGroup<'py> {}
 impl<'py> GeometryNodeGroup<'py> {
-  pub fn unbind(self) -> GeometryNodeGroupPy {
-     GeometryNodeGroupPy(self.0.unbind())
-  }
     pub fn get_node_tree(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()

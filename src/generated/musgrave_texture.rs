@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Procedural musgrave texture.
-#[derive(Clone, Debug)]
-pub struct MusgraveTexture<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MusgraveTexturePy(pub Py<PyAny>);
-impl Clone for MusgraveTexturePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MusgraveTexturePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MusgraveTexture<'py> {
-        MusgraveTexture(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MusgraveTexture<'py> {
-    const PYTHON_TYPE: &'static str = "MusgraveTexture";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MusgraveTexture<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MusgraveTexture<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MusgraveTexture<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Procedural musgrave texture.
+    MusgraveTexture, MusgraveTexturePy, "MusgraveTexture"
+);
 impl<'py> IsTexture<'py> for MusgraveTexture<'py> {}
 impl<'py> IsID<'py> for MusgraveTexture<'py> {}
 impl<'py> MusgraveTexture<'py> {
-  pub fn unbind(self) -> MusgraveTexturePy {
-     MusgraveTexturePy(self.0.unbind())
-  }
     /// Fractal noise algorithm.
     pub fn get_musgrave_type(&self) -> PyResult<MusgraveTextureMusgraveType> {
         let x = self.bound().getattr("musgrave_type")?;

@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct RBRAddonPreferences<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct RBRAddonPreferencesPy(pub Py<PyAny>);
-impl Clone for RBRAddonPreferencesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl RBRAddonPreferencesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> RBRAddonPreferences<'py> {
-        RBRAddonPreferences(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for RBRAddonPreferences<'py> {
-    const PYTHON_TYPE: &'static str = "RBRAddonPreferences";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for RBRAddonPreferences<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a RBRAddonPreferences<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for RBRAddonPreferences<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    RBRAddonPreferences, RBRAddonPreferencesPy, "RBRAddonPreferences"
+);
 impl<'py> IsAddonPreferences<'py> for RBRAddonPreferences<'py> {}
 impl<'py> RBRAddonPreferences<'py> {
-  pub fn unbind(self) -> RBRAddonPreferencesPy {
-     RBRAddonPreferencesPy(self.0.unbind())
-  }
     pub fn get_export_directories(&self) -> PyResult<BpyPropCollection<'py, RBRExportDirectory<'py>>> {
         let x = self.bound().getattr("export_directories")?;
         x.extract()

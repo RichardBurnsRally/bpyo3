@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Floating-point number socket of a node.
-#[derive(Clone, Debug)]
-pub struct NodeTreeInterfaceSocketFloatTimeAbsolute<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeTreeInterfaceSocketFloatTimeAbsolutePy(pub Py<PyAny>);
-impl Clone for NodeTreeInterfaceSocketFloatTimeAbsolutePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeTreeInterfaceSocketFloatTimeAbsolutePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeTreeInterfaceSocketFloatTimeAbsolute<'py> {
-        NodeTreeInterfaceSocketFloatTimeAbsolute(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketFloatTimeAbsolute<'py> {
-    const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketFloatTimeAbsolute";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeTreeInterfaceSocketFloatTimeAbsolute<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeTreeInterfaceSocketFloatTimeAbsolute<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketFloatTimeAbsolute<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Floating-point number socket of a node.
+    NodeTreeInterfaceSocketFloatTimeAbsolute, NodeTreeInterfaceSocketFloatTimeAbsolutePy, "NodeTreeInterfaceSocketFloatTimeAbsolute"
+);
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketFloatTimeAbsolute<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketFloatTimeAbsolute<'py> {}
 impl<'py> NodeTreeInterfaceSocketFloatTimeAbsolute<'py> {
-  pub fn unbind(self) -> NodeTreeInterfaceSocketFloatTimeAbsolutePy {
-     NodeTreeInterfaceSocketFloatTimeAbsolutePy(self.0.unbind())
-  }
     /// Subtype of the default value.
     pub fn get_subtype(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("subtype")?;

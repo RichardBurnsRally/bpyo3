@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// 3D vector socket of a node.
-#[derive(Clone, Debug)]
-pub struct NodeTreeInterfaceSocketVectorDirection2D<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeTreeInterfaceSocketVectorDirection2DPy(pub Py<PyAny>);
-impl Clone for NodeTreeInterfaceSocketVectorDirection2DPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeTreeInterfaceSocketVectorDirection2DPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeTreeInterfaceSocketVectorDirection2D<'py> {
-        NodeTreeInterfaceSocketVectorDirection2D(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketVectorDirection2D<'py> {
-    const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketVectorDirection2D";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeTreeInterfaceSocketVectorDirection2D<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeTreeInterfaceSocketVectorDirection2D<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketVectorDirection2D<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// 3D vector socket of a node.
+    NodeTreeInterfaceSocketVectorDirection2D, NodeTreeInterfaceSocketVectorDirection2DPy, "NodeTreeInterfaceSocketVectorDirection2D"
+);
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketVectorDirection2D<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketVectorDirection2D<'py> {}
 impl<'py> NodeTreeInterfaceSocketVectorDirection2D<'py> {
-  pub fn unbind(self) -> NodeTreeInterfaceSocketVectorDirection2DPy {
-     NodeTreeInterfaceSocketVectorDirection2DPy(self.0.unbind())
-  }
     /// Subtype of the default value.
     pub fn get_subtype(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("subtype")?;

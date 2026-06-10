@@ -44,56 +44,11 @@ impl BpyPropCollectionTarget for SetSpreadsheetColumnTarget {
     }
 }
 
-/// Persistent data associated with a spreadsheet column.
-#[derive(Clone, Debug)]
-pub struct SpreadsheetColumn<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SpreadsheetColumnPy(pub Py<PyAny>);
-impl Clone for SpreadsheetColumnPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SpreadsheetColumnPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SpreadsheetColumn<'py> {
-        SpreadsheetColumn(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SpreadsheetColumn<'py> {
-    const PYTHON_TYPE: &'static str = "SpreadsheetColumn";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SpreadsheetColumn<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SpreadsheetColumn<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SpreadsheetColumn<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Persistent data associated with a spreadsheet column.
+    SpreadsheetColumn, SpreadsheetColumnPy, "SpreadsheetColumn"
+);
 impl<'py> SpreadsheetColumn<'py> {
-  pub fn unbind(self) -> SpreadsheetColumnPy {
-     SpreadsheetColumnPy(self.0.unbind())
-  }
     /// The data type of the corresponding column visible in the spreadsheet.
     pub fn get_data_type(&self) -> PyResult<SpreadsheetColumnDataType> {
         let x = self.bound().getattr("data_type")?;

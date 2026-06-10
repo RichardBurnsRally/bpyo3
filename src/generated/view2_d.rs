@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Scroll and zoom for a 2D region.
-#[derive(Clone, Debug)]
-pub struct View2D<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct View2DPy(pub Py<PyAny>);
-impl Clone for View2DPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl View2DPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> View2D<'py> {
-        View2D(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for View2D<'py> {
-    const PYTHON_TYPE: &'static str = "View2D";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for View2D<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a View2D<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for View2D<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Scroll and zoom for a 2D region.
+    View2D, View2DPy, "View2D"
+);
 impl<'py> View2D<'py> {
-  pub fn unbind(self) -> View2DPy {
-     View2DPy(self.0.unbind())
-  }
     /// Transform region coordinates to 2D view.
     pub fn region_to_view(
         &self,

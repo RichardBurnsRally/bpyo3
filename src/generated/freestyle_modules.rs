@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// A list of style modules (to be applied from top to bottom).
-#[derive(Clone, Debug)]
-pub struct FreestyleModules<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FreestyleModulesPy(pub Py<PyAny>);
-impl Clone for FreestyleModulesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FreestyleModulesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FreestyleModules<'py> {
-        FreestyleModules(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FreestyleModules<'py> {
-    const PYTHON_TYPE: &'static str = "FreestyleModules";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FreestyleModules<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FreestyleModules<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FreestyleModules<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// A list of style modules (to be applied from top to bottom).
+    FreestyleModules, FreestyleModulesPy, "FreestyleModules"
+);
 impl<'py> FreestyleModules<'py> {
-  pub fn unbind(self) -> FreestyleModulesPy {
-     FreestyleModulesPy(self.0.unbind())
-  }
     /// Add a style module to scene render layer Freestyle settings.
     pub fn new(
         &self,

@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct OperatorFileListElement<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct OperatorFileListElementPy(pub Py<PyAny>);
-impl Clone for OperatorFileListElementPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl OperatorFileListElementPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> OperatorFileListElement<'py> {
-        OperatorFileListElement(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for OperatorFileListElement<'py> {
-    const PYTHON_TYPE: &'static str = "OperatorFileListElement";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for OperatorFileListElement<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a OperatorFileListElement<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for OperatorFileListElement<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    OperatorFileListElement, OperatorFileListElementPy, "OperatorFileListElement"
+);
 impl<'py> IsPropertyGroup<'py> for OperatorFileListElement<'py> {}
 impl<'py> OperatorFileListElement<'py> {
-  pub fn unbind(self) -> OperatorFileListElementPy {
-     OperatorFileListElementPy(self.0.unbind())
-  }
     /// Name of a file or directory within a file list.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;

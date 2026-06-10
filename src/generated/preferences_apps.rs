@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Preferences that work only for apps.
-#[derive(Clone, Debug)]
-pub struct PreferencesApps<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct PreferencesAppsPy(pub Py<PyAny>);
-impl Clone for PreferencesAppsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl PreferencesAppsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> PreferencesApps<'py> {
-        PreferencesApps(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for PreferencesApps<'py> {
-    const PYTHON_TYPE: &'static str = "PreferencesApps";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for PreferencesApps<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a PreferencesApps<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for PreferencesApps<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Preferences that work only for apps.
+    PreferencesApps, PreferencesAppsPy, "PreferencesApps"
+);
 impl<'py> PreferencesApps<'py> {
-  pub fn unbind(self) -> PreferencesAppsPy {
-     PreferencesAppsPy(self.0.unbind())
-  }
     /// Split and join editors by dragging from corners.
     pub fn get_show_corner_split(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_corner_split")?;

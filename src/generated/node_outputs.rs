@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of Node Sockets.
-#[derive(Clone, Debug)]
-pub struct NodeOutputs<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeOutputsPy(pub Py<PyAny>);
-impl Clone for NodeOutputsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeOutputsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeOutputs<'py> {
-        NodeOutputs(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeOutputs<'py> {
-    const PYTHON_TYPE: &'static str = "NodeOutputs";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeOutputs<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeOutputs<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeOutputs<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of Node Sockets.
+    NodeOutputs, NodeOutputsPy, "NodeOutputs"
+);
 impl<'py> NodeOutputs<'py> {
-  pub fn unbind(self) -> NodeOutputsPy {
-     NodeOutputsPy(self.0.unbind())
-  }
     /// Add a socket to this node.
     pub fn new(
         &self,

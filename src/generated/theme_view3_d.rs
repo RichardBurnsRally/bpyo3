@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Theme settings for the 3D viewport.
-#[derive(Clone, Debug)]
-pub struct ThemeView3D<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ThemeView3DPy(pub Py<PyAny>);
-impl Clone for ThemeView3DPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ThemeView3DPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeView3D<'py> {
-        ThemeView3D(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ThemeView3D<'py> {
-    const PYTHON_TYPE: &'static str = "ThemeView3D";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ThemeView3D<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ThemeView3D<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ThemeView3D<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Theme settings for the 3D viewport.
+    ThemeView3D, ThemeView3DPy, "ThemeView3D"
+);
 impl<'py> ThemeView3D<'py> {
-  pub fn unbind(self) -> ThemeView3DPy {
-     ThemeView3DPy(self.0.unbind())
-  }
     /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGradient<'py>> {
         let x = self.bound().getattr("space")?;

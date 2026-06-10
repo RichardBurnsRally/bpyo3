@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Find the element of a geometry closest to a position. Similar to the "Index of Nearest" node.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeSampleNearest<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeSampleNearestPy(pub Py<PyAny>);
-impl Clone for GeometryNodeSampleNearestPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeSampleNearestPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSampleNearest<'py> {
-        GeometryNodeSampleNearest(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeSampleNearest<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeSampleNearest";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeSampleNearest<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeSampleNearest<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeSampleNearest<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Find the element of a geometry closest to a position. Similar to the "Index of Nearest" node.
+    GeometryNodeSampleNearest, GeometryNodeSampleNearestPy, "GeometryNodeSampleNearest"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeSampleNearest<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSampleNearest<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSampleNearest<'py> {}
 impl<'py> GeometryNodeSampleNearest<'py> {
-  pub fn unbind(self) -> GeometryNodeSampleNearestPy {
-     GeometryNodeSampleNearestPy(self.0.unbind())
-  }
     pub fn get_domain(&self) -> PyResult<AttributeDomainOnlyMeshItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()

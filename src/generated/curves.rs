@@ -150,57 +150,12 @@ impl BpyPropCollectionTarget for SetCurvesTarget {
     }
 }
 
-/// Hair data-block for hair curves.
-#[derive(Clone, Debug)]
-pub struct Curves<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CurvesPy(pub Py<PyAny>);
-impl Clone for CurvesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CurvesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Curves<'py> {
-        Curves(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Curves<'py> {
-    const PYTHON_TYPE: &'static str = "Curves";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Curves<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Curves<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Curves<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Hair data-block for hair curves.
+    Curves, CurvesPy, "Curves"
+);
 impl<'py> IsID<'py> for Curves<'py> {}
 impl<'py> Curves<'py> {
-  pub fn unbind(self) -> CurvesPy {
-     CurvesPy(self.0.unbind())
-  }
     /// All curves in the data-block.
     pub fn get_curves(&self) -> PyResult<BpyPropCollection<'py, CurveSlice<'py>>> {
         let x = self.bound().getattr("curves")?;

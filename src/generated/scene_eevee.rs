@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Scene display settings for 3D viewport.
-#[derive(Clone, Debug)]
-pub struct SceneEEVEE<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SceneEEVEEPy(pub Py<PyAny>);
-impl Clone for SceneEEVEEPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SceneEEVEEPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SceneEEVEE<'py> {
-        SceneEEVEE(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SceneEEVEE<'py> {
-    const PYTHON_TYPE: &'static str = "SceneEEVEE";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SceneEEVEE<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SceneEEVEE<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SceneEEVEE<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Scene display settings for 3D viewport.
+    SceneEEVEE, SceneEEVEEPy, "SceneEEVEE"
+);
 impl<'py> SceneEEVEE<'py> {
-  pub fn unbind(self) -> SceneEEVEEPy {
-     SceneEEVEEPy(self.0.unbind())
-  }
     /// Number of times the light is reinjected inside light grids, 0 disable indirect diffuse light.
     pub fn get_gi_diffuse_bounces(&self) -> PyResult<i64> {
         let x = self.bound().getattr("gi_diffuse_bounces")?;

@@ -13,60 +13,15 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Provide an integer value that can be connected to other nodes in the tree.
-#[derive(Clone, Debug)]
-pub struct FunctionNodeInputInt<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FunctionNodeInputIntPy(pub Py<PyAny>);
-impl Clone for FunctionNodeInputIntPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FunctionNodeInputIntPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeInputInt<'py> {
-        FunctionNodeInputInt(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FunctionNodeInputInt<'py> {
-    const PYTHON_TYPE: &'static str = "FunctionNodeInputInt";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FunctionNodeInputInt<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FunctionNodeInputInt<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FunctionNodeInputInt<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Provide an integer value that can be connected to other nodes in the tree.
+    FunctionNodeInputInt, FunctionNodeInputIntPy, "FunctionNodeInputInt"
+);
 impl<'py> IsFunctionNode<'py> for FunctionNodeInputInt<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeInputInt<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeInputInt<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeInputInt<'py> {}
 impl<'py> FunctionNodeInputInt<'py> {
-  pub fn unbind(self) -> FunctionNodeInputIntPy {
-     FunctionNodeInputIntPy(self.0.unbind())
-  }
     /// Input value used for unconnected socket.
     pub fn get_integer(&self) -> PyResult<i64> {
         let x = self.bound().getattr("integer")?;

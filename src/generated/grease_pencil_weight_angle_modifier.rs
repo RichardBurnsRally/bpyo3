@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Calculate Vertex Weight dynamically.
-#[derive(Clone, Debug)]
-pub struct GreasePencilWeightAngleModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GreasePencilWeightAngleModifierPy(pub Py<PyAny>);
-impl Clone for GreasePencilWeightAngleModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GreasePencilWeightAngleModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GreasePencilWeightAngleModifier<'py> {
-        GreasePencilWeightAngleModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GreasePencilWeightAngleModifier<'py> {
-    const PYTHON_TYPE: &'static str = "GreasePencilWeightAngleModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GreasePencilWeightAngleModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GreasePencilWeightAngleModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GreasePencilWeightAngleModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Calculate Vertex Weight dynamically.
+    GreasePencilWeightAngleModifier, GreasePencilWeightAngleModifierPy, "GreasePencilWeightAngleModifier"
+);
 impl<'py> IsModifier<'py> for GreasePencilWeightAngleModifier<'py> {}
 impl<'py> GreasePencilWeightAngleModifier<'py> {
-  pub fn unbind(self) -> GreasePencilWeightAngleModifierPy {
-     GreasePencilWeightAngleModifierPy(self.0.unbind())
-  }
     /// Layer name.
     pub fn get_tree_node_filter(&self) -> PyResult<String> {
         let x = self.bound().getattr("tree_node_filter")?;

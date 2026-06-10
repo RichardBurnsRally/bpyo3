@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Perform vector math operation.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeVectorMath<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeVectorMathPy(pub Py<PyAny>);
-impl Clone for ShaderNodeVectorMathPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeVectorMathPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeVectorMath<'py> {
-        ShaderNodeVectorMath(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeVectorMath<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeVectorMath";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeVectorMath<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeVectorMath<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeVectorMath<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Perform vector math operation.
+    ShaderNodeVectorMath, ShaderNodeVectorMathPy, "ShaderNodeVectorMath"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeVectorMath<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeVectorMath<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeVectorMath<'py> {}
 impl<'py> ShaderNodeVectorMath<'py> {
-  pub fn unbind(self) -> ShaderNodeVectorMathPy {
-     ShaderNodeVectorMathPy(self.0.unbind())
-  }
     pub fn get_operation(&self) -> PyResult<NodeVecMathItems> {
         let x = self.bound().getattr("operation")?;
         x.extract()

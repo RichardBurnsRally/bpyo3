@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct TextureNodeMath<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct TextureNodeMathPy(pub Py<PyAny>);
-impl Clone for TextureNodeMathPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl TextureNodeMathPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> TextureNodeMath<'py> {
-        TextureNodeMath(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for TextureNodeMath<'py> {
-    const PYTHON_TYPE: &'static str = "TextureNodeMath";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for TextureNodeMath<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a TextureNodeMath<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for TextureNodeMath<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    TextureNodeMath, TextureNodeMathPy, "TextureNodeMath"
+);
 impl<'py> IsTextureNode<'py> for TextureNodeMath<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeMath<'py> {}
 impl<'py> IsNode<'py> for TextureNodeMath<'py> {}
 impl<'py> TextureNodeMath<'py> {
-  pub fn unbind(self) -> TextureNodeMathPy {
-     TextureNodeMathPy(self.0.unbind())
-  }
     pub fn get_operation(&self) -> PyResult<NodeMathItems> {
         let x = self.bound().getattr("operation")?;
         x.extract()

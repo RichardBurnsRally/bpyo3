@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Output data from the simulation zone.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeSimulationOutput<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeSimulationOutputPy(pub Py<PyAny>);
-impl Clone for GeometryNodeSimulationOutputPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeSimulationOutputPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSimulationOutput<'py> {
-        GeometryNodeSimulationOutput(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeSimulationOutput<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeSimulationOutput";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeSimulationOutput<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeSimulationOutput<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeSimulationOutput<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Output data from the simulation zone.
+    GeometryNodeSimulationOutput, GeometryNodeSimulationOutputPy, "GeometryNodeSimulationOutput"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeSimulationOutput<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSimulationOutput<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSimulationOutput<'py> {}
 impl<'py> GeometryNodeSimulationOutput<'py> {
-  pub fn unbind(self) -> GeometryNodeSimulationOutputPy {
-     GeometryNodeSimulationOutputPy(self.0.unbind())
-  }
     pub fn get_state_items(&self) -> PyResult<NodeGeometrySimulationOutputItems<'py>> {
         let x = self.bound().getattr("state_items")?;
         x.extract()

@@ -13,60 +13,15 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Project a point using a matrix, using location, rotation, scale, and perspective divide.
-#[derive(Clone, Debug)]
-pub struct FunctionNodeProjectPoint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FunctionNodeProjectPointPy(pub Py<PyAny>);
-impl Clone for FunctionNodeProjectPointPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FunctionNodeProjectPointPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeProjectPoint<'py> {
-        FunctionNodeProjectPoint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FunctionNodeProjectPoint<'py> {
-    const PYTHON_TYPE: &'static str = "FunctionNodeProjectPoint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FunctionNodeProjectPoint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FunctionNodeProjectPoint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FunctionNodeProjectPoint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Project a point using a matrix, using location, rotation, scale, and perspective divide.
+    FunctionNodeProjectPoint, FunctionNodeProjectPointPy, "FunctionNodeProjectPoint"
+);
 impl<'py> IsFunctionNode<'py> for FunctionNodeProjectPoint<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeProjectPoint<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeProjectPoint<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeProjectPoint<'py> {}
 impl<'py> FunctionNodeProjectPoint<'py> {
-  pub fn unbind(self) -> FunctionNodeProjectPointPy {
-     FunctionNodeProjectPointPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeProjectPointInputNodeSocketVectorXYZ {

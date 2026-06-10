@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Info space data.
-#[derive(Clone, Debug)]
-pub struct SpaceInfo<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SpaceInfoPy(pub Py<PyAny>);
-impl Clone for SpaceInfoPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SpaceInfoPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceInfo<'py> {
-        SpaceInfo(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SpaceInfo<'py> {
-    const PYTHON_TYPE: &'static str = "SpaceInfo";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SpaceInfo<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SpaceInfo<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SpaceInfo<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Info space data.
+    SpaceInfo, SpaceInfoPy, "SpaceInfo"
+);
 impl<'py> IsSpace<'py> for SpaceInfo<'py> {}
 impl<'py> SpaceInfo<'py> {
-  pub fn unbind(self) -> SpaceInfoPy {
-     SpaceInfoPy(self.0.unbind())
-  }
     /// Display debug reporting info.
     pub fn get_show_report_debug(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_report_debug")?;

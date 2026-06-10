@@ -110,56 +110,11 @@ impl BpyPropCollectionTarget for SetRBRPacenoteDefinitionTarget {
     }
 }
 
-#[derive(Clone, Debug)]
-pub struct RBRPacenoteDefinition<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct RBRPacenoteDefinitionPy(pub Py<PyAny>);
-impl Clone for RBRPacenoteDefinitionPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl RBRPacenoteDefinitionPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> RBRPacenoteDefinition<'py> {
-        RBRPacenoteDefinition(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for RBRPacenoteDefinition<'py> {
-    const PYTHON_TYPE: &'static str = "RBRPacenoteDefinition";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for RBRPacenoteDefinition<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a RBRPacenoteDefinition<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for RBRPacenoteDefinition<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    RBRPacenoteDefinition, RBRPacenoteDefinitionPy, "RBRPacenoteDefinition"
+);
 impl<'py> IsPropertyGroup<'py> for RBRPacenoteDefinition<'py> {}
 impl<'py> RBRPacenoteDefinition<'py> {
-  pub fn unbind(self) -> RBRPacenoteDefinitionPy {
-     RBRPacenoteDefinitionPy(self.0.unbind())
-  }
     pub fn get_location(&self) -> PyResult<f32> {
         let x = self.bound().getattr("location")?;
         x.extract()

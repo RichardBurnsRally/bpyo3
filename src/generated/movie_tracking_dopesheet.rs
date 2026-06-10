@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Match-moving dopesheet data.
-#[derive(Clone, Debug)]
-pub struct MovieTrackingDopesheet<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MovieTrackingDopesheetPy(pub Py<PyAny>);
-impl Clone for MovieTrackingDopesheetPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MovieTrackingDopesheetPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MovieTrackingDopesheet<'py> {
-        MovieTrackingDopesheet(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MovieTrackingDopesheet<'py> {
-    const PYTHON_TYPE: &'static str = "MovieTrackingDopesheet";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MovieTrackingDopesheet<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MovieTrackingDopesheet<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MovieTrackingDopesheet<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Match-moving dopesheet data.
+    MovieTrackingDopesheet, MovieTrackingDopesheetPy, "MovieTrackingDopesheet"
+);
 impl<'py> MovieTrackingDopesheet<'py> {
-  pub fn unbind(self) -> MovieTrackingDopesheetPy {
-     MovieTrackingDopesheetPy(self.0.unbind())
-  }
     /// Method to be used to sort channels in dopesheet view.
     pub fn get_sort_method(&self) -> PyResult<MovieTrackingDopesheetSortMethod> {
         let x = self.bound().getattr("sort_method")?;

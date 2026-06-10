@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of textures.
-#[derive(Clone, Debug)]
-pub struct BlendDataTextures<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BlendDataTexturesPy(pub Py<PyAny>);
-impl Clone for BlendDataTexturesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BlendDataTexturesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> BlendDataTextures<'py> {
-        BlendDataTextures(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for BlendDataTextures<'py> {
-    const PYTHON_TYPE: &'static str = "BlendDataTextures";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for BlendDataTextures<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a BlendDataTextures<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for BlendDataTextures<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of textures.
+    BlendDataTextures, BlendDataTexturesPy, "BlendDataTextures"
+);
 impl<'py> BlendDataTextures<'py> {
-  pub fn unbind(self) -> BlendDataTexturesPy {
-     BlendDataTexturesPy(self.0.unbind())
-  }
     /// Add a new texture to the main database.
     pub fn new(
         &self,

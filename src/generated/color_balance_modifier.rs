@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Color balance modifier for sequence strip.
-#[derive(Clone, Debug)]
-pub struct ColorBalanceModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ColorBalanceModifierPy(pub Py<PyAny>);
-impl Clone for ColorBalanceModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ColorBalanceModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ColorBalanceModifier<'py> {
-        ColorBalanceModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ColorBalanceModifier<'py> {
-    const PYTHON_TYPE: &'static str = "ColorBalanceModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ColorBalanceModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ColorBalanceModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ColorBalanceModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Color balance modifier for sequence strip.
+    ColorBalanceModifier, ColorBalanceModifierPy, "ColorBalanceModifier"
+);
 impl<'py> IsStripModifier<'py> for ColorBalanceModifier<'py> {}
 impl<'py> ColorBalanceModifier<'py> {
-  pub fn unbind(self) -> ColorBalanceModifierPy {
-     ColorBalanceModifierPy(self.0.unbind())
-  }
     pub fn get_color_balance(&self) -> PyResult<StripColorBalanceData<'py>> {
         let x = self.bound().getattr("color_balance")?;
         if x.is_none() {

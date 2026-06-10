@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Correct distortion caused by deformation.
-#[derive(Clone, Debug)]
-pub struct CorrectiveSmoothModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CorrectiveSmoothModifierPy(pub Py<PyAny>);
-impl Clone for CorrectiveSmoothModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CorrectiveSmoothModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CorrectiveSmoothModifier<'py> {
-        CorrectiveSmoothModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CorrectiveSmoothModifier<'py> {
-    const PYTHON_TYPE: &'static str = "CorrectiveSmoothModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CorrectiveSmoothModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CorrectiveSmoothModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CorrectiveSmoothModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Correct distortion caused by deformation.
+    CorrectiveSmoothModifier, CorrectiveSmoothModifierPy, "CorrectiveSmoothModifier"
+);
 impl<'py> IsModifier<'py> for CorrectiveSmoothModifier<'py> {}
 impl<'py> CorrectiveSmoothModifier<'py> {
-  pub fn unbind(self) -> CorrectiveSmoothModifierPy {
-     CorrectiveSmoothModifierPy(self.0.unbind())
-  }
     /// Smooth effect factor.
     pub fn get_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("factor")?;

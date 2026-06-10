@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct BoidRuleAvoidCollision<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BoidRuleAvoidCollisionPy(pub Py<PyAny>);
-impl Clone for BoidRuleAvoidCollisionPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BoidRuleAvoidCollisionPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> BoidRuleAvoidCollision<'py> {
-        BoidRuleAvoidCollision(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for BoidRuleAvoidCollision<'py> {
-    const PYTHON_TYPE: &'static str = "BoidRuleAvoidCollision";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for BoidRuleAvoidCollision<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a BoidRuleAvoidCollision<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for BoidRuleAvoidCollision<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    BoidRuleAvoidCollision, BoidRuleAvoidCollisionPy, "BoidRuleAvoidCollision"
+);
 impl<'py> IsBoidRule<'py> for BoidRuleAvoidCollision<'py> {}
 impl<'py> BoidRuleAvoidCollision<'py> {
-  pub fn unbind(self) -> BoidRuleAvoidCollisionPy {
-     BoidRuleAvoidCollisionPy(self.0.unbind())
-  }
     /// Avoid collision with other boids.
     pub fn get_use_avoid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_avoid")?;

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Round corners by generating circular arcs on each control point.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeFilletCurve<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeFilletCurvePy(pub Py<PyAny>);
-impl Clone for GeometryNodeFilletCurvePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeFilletCurvePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeFilletCurve<'py> {
-        GeometryNodeFilletCurve(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeFilletCurve<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeFilletCurve";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeFilletCurve<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeFilletCurve<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeFilletCurve<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Round corners by generating circular arcs on each control point.
+    GeometryNodeFilletCurve, GeometryNodeFilletCurvePy, "GeometryNodeFilletCurve"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeFilletCurve<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeFilletCurve<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeFilletCurve<'py> {}
 impl<'py> GeometryNodeFilletCurve<'py> {
-  pub fn unbind(self) -> GeometryNodeFilletCurvePy {
-     GeometryNodeFilletCurvePy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeFilletCurveInputNodeSocketGeometry {

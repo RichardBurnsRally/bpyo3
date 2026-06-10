@@ -90,56 +90,11 @@ impl BpyPropCollectionTarget for SetFloatColorAttributeValueTarget {
     }
 }
 
-/// Color value in geometry attribute.
-#[derive(Clone, Debug)]
-pub struct FloatColorAttributeValue<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FloatColorAttributeValuePy(pub Py<PyAny>);
-impl Clone for FloatColorAttributeValuePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FloatColorAttributeValuePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FloatColorAttributeValue<'py> {
-        FloatColorAttributeValue(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FloatColorAttributeValue<'py> {
-    const PYTHON_TYPE: &'static str = "FloatColorAttributeValue";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FloatColorAttributeValue<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FloatColorAttributeValue<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FloatColorAttributeValue<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Color value in geometry attribute.
+    FloatColorAttributeValue, FloatColorAttributeValuePy, "FloatColorAttributeValue"
+);
 impl<'py> FloatColorAttributeValue<'py> {
-  pub fn unbind(self) -> FloatColorAttributeValuePy {
-     FloatColorAttributeValuePy(self.0.unbind())
-  }
     /// RGBA color in scene linear color space.
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;

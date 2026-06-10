@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Round off concave internal corners in a signed distance field. Only affects areas with negative principal curvature, creating smoother transitions between surfaces.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeSDFGridFillet<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeSDFGridFilletPy(pub Py<PyAny>);
-impl Clone for GeometryNodeSDFGridFilletPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeSDFGridFilletPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSDFGridFillet<'py> {
-        GeometryNodeSDFGridFillet(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeSDFGridFillet<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeSDFGridFillet";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeSDFGridFillet<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeSDFGridFillet<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeSDFGridFillet<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Round off concave internal corners in a signed distance field. Only affects areas with negative principal curvature, creating smoother transitions between surfaces.
+    GeometryNodeSDFGridFillet, GeometryNodeSDFGridFilletPy, "GeometryNodeSDFGridFillet"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeSDFGridFillet<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSDFGridFillet<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSDFGridFillet<'py> {}
 impl<'py> GeometryNodeSDFGridFillet<'py> {
-  pub fn unbind(self) -> GeometryNodeSDFGridFilletPy {
-     GeometryNodeSDFGridFilletPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeSDFGridFilletInputNodeSocketFloat {

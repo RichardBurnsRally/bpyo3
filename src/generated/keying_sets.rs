@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Scene keying sets.
-#[derive(Clone, Debug)]
-pub struct KeyingSets<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct KeyingSetsPy(pub Py<PyAny>);
-impl Clone for KeyingSetsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl KeyingSetsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> KeyingSets<'py> {
-        KeyingSets(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for KeyingSets<'py> {
-    const PYTHON_TYPE: &'static str = "KeyingSets";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for KeyingSets<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a KeyingSets<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for KeyingSets<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Scene keying sets.
+    KeyingSets, KeyingSetsPy, "KeyingSets"
+);
 impl<'py> KeyingSets<'py> {
-  pub fn unbind(self) -> KeyingSetsPy {
-     KeyingSetsPy(self.0.unbind())
-  }
     /// Active Keying Set used to insert/delete keyframes.
     pub fn get_active(&self) -> PyResult<Option<KeyingSet<'py>>> {
         let x = self.bound().getattr("active")?;

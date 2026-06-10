@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Simple deformation modifier to apply effects such as twisting and bending.
-#[derive(Clone, Debug)]
-pub struct SimpleDeformModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SimpleDeformModifierPy(pub Py<PyAny>);
-impl Clone for SimpleDeformModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SimpleDeformModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SimpleDeformModifier<'py> {
-        SimpleDeformModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SimpleDeformModifier<'py> {
-    const PYTHON_TYPE: &'static str = "SimpleDeformModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SimpleDeformModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SimpleDeformModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SimpleDeformModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Simple deformation modifier to apply effects such as twisting and bending.
+    SimpleDeformModifier, SimpleDeformModifierPy, "SimpleDeformModifier"
+);
 impl<'py> IsModifier<'py> for SimpleDeformModifier<'py> {}
 impl<'py> SimpleDeformModifier<'py> {
-  pub fn unbind(self) -> SimpleDeformModifierPy {
-     SimpleDeformModifierPy(self.0.unbind())
-  }
     pub fn get_deform_method(&self) -> PyResult<SimpleDeformModifierDeformMethod> {
         let x = self.bound().getattr("deform_method")?;
         x.extract()

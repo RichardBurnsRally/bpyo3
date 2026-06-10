@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// The angle between the normals of connected manifold faces.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeInputMeshEdgeAngle<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeInputMeshEdgeAnglePy(pub Py<PyAny>);
-impl Clone for GeometryNodeInputMeshEdgeAnglePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeInputMeshEdgeAnglePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputMeshEdgeAngle<'py> {
-        GeometryNodeInputMeshEdgeAngle(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeInputMeshEdgeAngle<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeInputMeshEdgeAngle";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeInputMeshEdgeAngle<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeInputMeshEdgeAngle<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeInputMeshEdgeAngle<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// The angle between the normals of connected manifold faces.
+    GeometryNodeInputMeshEdgeAngle, GeometryNodeInputMeshEdgeAnglePy, "GeometryNodeInputMeshEdgeAngle"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputMeshEdgeAngle<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputMeshEdgeAngle<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputMeshEdgeAngle<'py> {}
 impl<'py> GeometryNodeInputMeshEdgeAngle<'py> {
-  pub fn unbind(self) -> GeometryNodeInputMeshEdgeAnglePy {
-     GeometryNodeInputMeshEdgeAnglePy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInputMeshEdgeAngleOutputNodeSocketFloat {

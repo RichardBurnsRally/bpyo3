@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Self-contained rigid body simulation environment and settings.
-#[derive(Clone, Debug)]
-pub struct RigidBodyWorld<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct RigidBodyWorldPy(pub Py<PyAny>);
-impl Clone for RigidBodyWorldPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl RigidBodyWorldPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> RigidBodyWorld<'py> {
-        RigidBodyWorld(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for RigidBodyWorld<'py> {
-    const PYTHON_TYPE: &'static str = "RigidBodyWorld";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for RigidBodyWorld<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a RigidBodyWorld<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for RigidBodyWorld<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Self-contained rigid body simulation environment and settings.
+    RigidBodyWorld, RigidBodyWorldPy, "RigidBodyWorld"
+);
 impl<'py> RigidBodyWorld<'py> {
-  pub fn unbind(self) -> RigidBodyWorldPy {
-     RigidBodyWorldPy(self.0.unbind())
-  }
     /// Collection containing objects participating in this simulation.
     pub fn get_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("collection")?;

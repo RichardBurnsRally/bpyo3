@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Convert RGB input into grayscale using luminance.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeRGBToBW<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeRGBToBWPy(pub Py<PyAny>);
-impl Clone for CompositorNodeRGBToBWPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeRGBToBWPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeRGBToBW<'py> {
-        CompositorNodeRGBToBW(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeRGBToBW<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeRGBToBW";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeRGBToBW<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeRGBToBW<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeRGBToBW<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Convert RGB input into grayscale using luminance.
+    CompositorNodeRGBToBW, CompositorNodeRGBToBWPy, "CompositorNodeRGBToBW"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeRGBToBW<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeRGBToBW<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeRGBToBW<'py> {}
 impl<'py> CompositorNodeRGBToBW<'py> {
-  pub fn unbind(self) -> CompositorNodeRGBToBWPy {
-     CompositorNodeRGBToBWPy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

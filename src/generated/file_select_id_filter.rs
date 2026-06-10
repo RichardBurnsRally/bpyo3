@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Which ID types to show/hide, when browsing a library.
-#[derive(Clone, Debug)]
-pub struct FileSelectIDFilter<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FileSelectIDFilterPy(pub Py<PyAny>);
-impl Clone for FileSelectIDFilterPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FileSelectIDFilterPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FileSelectIDFilter<'py> {
-        FileSelectIDFilter(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FileSelectIDFilter<'py> {
-    const PYTHON_TYPE: &'static str = "FileSelectIDFilter";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FileSelectIDFilter<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FileSelectIDFilter<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FileSelectIDFilter<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Which ID types to show/hide, when browsing a library.
+    FileSelectIDFilter, FileSelectIDFilterPy, "FileSelectIDFilter"
+);
 impl<'py> FileSelectIDFilter<'py> {
-  pub fn unbind(self) -> FileSelectIDFilterPy {
-     FileSelectIDFilterPy(self.0.unbind())
-  }
     /// Show Action data-blocks.
     pub fn get_filter_action(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_action")?;

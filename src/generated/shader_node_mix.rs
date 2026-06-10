@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Mix values by a factor.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeMix<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeMixPy(pub Py<PyAny>);
-impl Clone for ShaderNodeMixPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeMixPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeMix<'py> {
-        ShaderNodeMix(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeMix<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeMix";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeMix<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeMix<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeMix<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Mix values by a factor.
+    ShaderNodeMix, ShaderNodeMixPy, "ShaderNodeMix"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeMix<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeMix<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeMix<'py> {}
 impl<'py> ShaderNodeMix<'py> {
-  pub fn unbind(self) -> ShaderNodeMixPy {
-     ShaderNodeMixPy(self.0.unbind())
-  }
     pub fn get_data_type(&self) -> PyResult<ShaderNodeMixDataType> {
         let x = self.bound().getattr("data_type")?;
         x.extract()

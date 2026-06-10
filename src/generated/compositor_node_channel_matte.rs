@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Create matte based on differences in color channels.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeChannelMatte<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeChannelMattePy(pub Py<PyAny>);
-impl Clone for CompositorNodeChannelMattePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeChannelMattePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeChannelMatte<'py> {
-        CompositorNodeChannelMatte(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeChannelMatte<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeChannelMatte";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeChannelMatte<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeChannelMatte<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeChannelMatte<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Create matte based on differences in color channels.
+    CompositorNodeChannelMatte, CompositorNodeChannelMattePy, "CompositorNodeChannelMatte"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeChannelMatte<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeChannelMatte<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeChannelMatte<'py> {}
 impl<'py> CompositorNodeChannelMatte<'py> {
-  pub fn unbind(self) -> CompositorNodeChannelMattePy {
-     CompositorNodeChannelMattePy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Apply color corrections for each color channel.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeRGBCurve<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeRGBCurvePy(pub Py<PyAny>);
-impl Clone for ShaderNodeRGBCurvePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeRGBCurvePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeRGBCurve<'py> {
-        ShaderNodeRGBCurve(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeRGBCurve<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeRGBCurve";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeRGBCurve<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeRGBCurve<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeRGBCurve<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Apply color corrections for each color channel.
+    ShaderNodeRGBCurve, ShaderNodeRGBCurvePy, "ShaderNodeRGBCurve"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeRGBCurve<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeRGBCurve<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeRGBCurve<'py> {}
 impl<'py> ShaderNodeRGBCurve<'py> {
-  pub fn unbind(self) -> ShaderNodeRGBCurvePy {
-     ShaderNodeRGBCurvePy(self.0.unbind())
-  }
     pub fn get_mapping(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("mapping")?;
         if x.is_none() {

@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Explosion effect modifier based on a particle system.
-#[derive(Clone, Debug)]
-pub struct ExplodeModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ExplodeModifierPy(pub Py<PyAny>);
-impl Clone for ExplodeModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ExplodeModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ExplodeModifier<'py> {
-        ExplodeModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ExplodeModifier<'py> {
-    const PYTHON_TYPE: &'static str = "ExplodeModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ExplodeModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ExplodeModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ExplodeModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Explosion effect modifier based on a particle system.
+    ExplodeModifier, ExplodeModifierPy, "ExplodeModifier"
+);
 impl<'py> IsModifier<'py> for ExplodeModifier<'py> {}
 impl<'py> ExplodeModifier<'py> {
-  pub fn unbind(self) -> ExplodeModifierPy {
-     ExplodeModifierPy(self.0.unbind())
-  }
     pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()

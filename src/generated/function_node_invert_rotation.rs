@@ -13,60 +13,15 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Compute the inverse of the given rotation.
-#[derive(Clone, Debug)]
-pub struct FunctionNodeInvertRotation<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FunctionNodeInvertRotationPy(pub Py<PyAny>);
-impl Clone for FunctionNodeInvertRotationPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FunctionNodeInvertRotationPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeInvertRotation<'py> {
-        FunctionNodeInvertRotation(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FunctionNodeInvertRotation<'py> {
-    const PYTHON_TYPE: &'static str = "FunctionNodeInvertRotation";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FunctionNodeInvertRotation<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FunctionNodeInvertRotation<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FunctionNodeInvertRotation<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Compute the inverse of the given rotation.
+    FunctionNodeInvertRotation, FunctionNodeInvertRotationPy, "FunctionNodeInvertRotation"
+);
 impl<'py> IsFunctionNode<'py> for FunctionNodeInvertRotation<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeInvertRotation<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeInvertRotation<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeInvertRotation<'py> {}
 impl<'py> FunctionNodeInvertRotation<'py> {
-  pub fn unbind(self) -> FunctionNodeInvertRotationPy {
-     FunctionNodeInvertRotationPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeInvertRotationInputNodeSocketRotation {

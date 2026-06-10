@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Create custom warnings in node groups.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeWarning<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeWarningPy(pub Py<PyAny>);
-impl Clone for GeometryNodeWarningPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeWarningPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeWarning<'py> {
-        GeometryNodeWarning(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeWarning<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeWarning";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeWarning<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeWarning<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeWarning<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Create custom warnings in node groups.
+    GeometryNodeWarning, GeometryNodeWarningPy, "GeometryNodeWarning"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeWarning<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeWarning<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeWarning<'py> {}
 impl<'py> GeometryNodeWarning<'py> {
-  pub fn unbind(self) -> GeometryNodeWarningPy {
-     GeometryNodeWarningPy(self.0.unbind())
-  }
     pub fn get_warning_type(&self) -> PyResult<NodeWarningTypeItems> {
         let x = self.bound().getattr("warning_type")?;
         x.extract()

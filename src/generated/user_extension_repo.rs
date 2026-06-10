@@ -170,56 +170,11 @@ impl BpyPropCollectionTarget for SetUserExtensionRepoTarget {
     }
 }
 
-/// Settings to define an extension repository.
-#[derive(Clone, Debug)]
-pub struct UserExtensionRepo<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct UserExtensionRepoPy(pub Py<PyAny>);
-impl Clone for UserExtensionRepoPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl UserExtensionRepoPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> UserExtensionRepo<'py> {
-        UserExtensionRepo(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for UserExtensionRepo<'py> {
-    const PYTHON_TYPE: &'static str = "UserExtensionRepo";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for UserExtensionRepo<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a UserExtensionRepo<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for UserExtensionRepo<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Settings to define an extension repository.
+    UserExtensionRepo, UserExtensionRepoPy, "UserExtensionRepo"
+);
 impl<'py> UserExtensionRepo<'py> {
-  pub fn unbind(self) -> UserExtensionRepoPy {
-     UserExtensionRepoPy(self.0.unbind())
-  }
     /// Unique repository name.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;

@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Floating-point number socket of a node.
-#[derive(Clone, Debug)]
-pub struct NodeTreeInterfaceSocketFloatUnsigned<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeTreeInterfaceSocketFloatUnsignedPy(pub Py<PyAny>);
-impl Clone for NodeTreeInterfaceSocketFloatUnsignedPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeTreeInterfaceSocketFloatUnsignedPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeTreeInterfaceSocketFloatUnsigned<'py> {
-        NodeTreeInterfaceSocketFloatUnsigned(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketFloatUnsigned<'py> {
-    const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketFloatUnsigned";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeTreeInterfaceSocketFloatUnsigned<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeTreeInterfaceSocketFloatUnsigned<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketFloatUnsigned<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Floating-point number socket of a node.
+    NodeTreeInterfaceSocketFloatUnsigned, NodeTreeInterfaceSocketFloatUnsignedPy, "NodeTreeInterfaceSocketFloatUnsigned"
+);
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketFloatUnsigned<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketFloatUnsigned<'py> {}
 impl<'py> NodeTreeInterfaceSocketFloatUnsigned<'py> {
-  pub fn unbind(self) -> NodeTreeInterfaceSocketFloatUnsignedPy {
-     NodeTreeInterfaceSocketFloatUnsignedPy(self.0.unbind())
-  }
     /// Subtype of the default value.
     pub fn get_subtype(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("subtype")?;

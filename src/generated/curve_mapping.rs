@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Curve mapping to map color, vector and scalar values to other values using a user defined curve.
-#[derive(Clone, Debug)]
-pub struct CurveMapping<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CurveMappingPy(pub Py<PyAny>);
-impl Clone for CurveMappingPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CurveMappingPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CurveMapping<'py> {
-        CurveMapping(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CurveMapping<'py> {
-    const PYTHON_TYPE: &'static str = "CurveMapping";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CurveMapping<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CurveMapping<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CurveMapping<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Curve mapping to map color, vector and scalar values to other values using a user defined curve.
+    CurveMapping, CurveMappingPy, "CurveMapping"
+);
 impl<'py> CurveMapping<'py> {
-  pub fn unbind(self) -> CurveMappingPy {
-     CurveMappingPy(self.0.unbind())
-  }
     /// Tone of the curve.
     pub fn get_tone(&self) -> PyResult<CurveMappingTone> {
         let x = self.bound().getattr("tone")?;

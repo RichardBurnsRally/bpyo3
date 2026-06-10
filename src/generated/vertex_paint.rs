@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Properties of vertex and weight paint mode.
-#[derive(Clone, Debug)]
-pub struct VertexPaint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct VertexPaintPy(pub Py<PyAny>);
-impl Clone for VertexPaintPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl VertexPaintPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> VertexPaint<'py> {
-        VertexPaint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for VertexPaint<'py> {
-    const PYTHON_TYPE: &'static str = "VertexPaint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for VertexPaint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a VertexPaint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for VertexPaint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Properties of vertex and weight paint mode.
+    VertexPaint, VertexPaintPy, "VertexPaint"
+);
 impl<'py> IsPaint<'py> for VertexPaint<'py> {}
 impl<'py> VertexPaint<'py> {
-  pub fn unbind(self) -> VertexPaintPy {
-     VertexPaintPy(self.0.unbind())
-  }
     /// Restrict painting to vertices in the group.
     pub fn get_use_group_restrict(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_group_restrict")?;

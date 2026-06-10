@@ -70,56 +70,11 @@ impl BpyPropCollectionTarget for SetQuaternionAttributeValueTarget {
     }
 }
 
-/// Rotation value in geometry attribute.
-#[derive(Clone, Debug)]
-pub struct QuaternionAttributeValue<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct QuaternionAttributeValuePy(pub Py<PyAny>);
-impl Clone for QuaternionAttributeValuePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl QuaternionAttributeValuePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> QuaternionAttributeValue<'py> {
-        QuaternionAttributeValue(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for QuaternionAttributeValue<'py> {
-    const PYTHON_TYPE: &'static str = "QuaternionAttributeValue";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for QuaternionAttributeValue<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a QuaternionAttributeValue<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for QuaternionAttributeValue<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Rotation value in geometry attribute.
+    QuaternionAttributeValue, QuaternionAttributeValuePy, "QuaternionAttributeValue"
+);
 impl<'py> QuaternionAttributeValue<'py> {
-  pub fn unbind(self) -> QuaternionAttributeValuePy {
-     QuaternionAttributeValuePy(self.0.unbind())
-  }
     /// Quaternion.
     pub fn get_value(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("value")?;

@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// 3D vector socket of a node.
-#[derive(Clone, Debug)]
-pub struct NodeSocketVectorDirection4D<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeSocketVectorDirection4DPy(pub Py<PyAny>);
-impl Clone for NodeSocketVectorDirection4DPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeSocketVectorDirection4DPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSocketVectorDirection4D<'py> {
-        NodeSocketVectorDirection4D(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeSocketVectorDirection4D<'py> {
-    const PYTHON_TYPE: &'static str = "NodeSocketVectorDirection4D";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeSocketVectorDirection4D<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeSocketVectorDirection4D<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeSocketVectorDirection4D<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// 3D vector socket of a node.
+    NodeSocketVectorDirection4D, NodeSocketVectorDirection4DPy, "NodeSocketVectorDirection4D"
+);
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketVectorDirection4D<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketVectorDirection4D<'py> {}
 impl<'py> NodeSocketVectorDirection4D<'py> {
-  pub fn unbind(self) -> NodeSocketVectorDirection4DPy {
-     NodeSocketVectorDirection4DPy(self.0.unbind())
-  }
     /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("default_value")?;

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Input render passes from a scene render.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeRLayers<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeRLayersPy(pub Py<PyAny>);
-impl Clone for CompositorNodeRLayersPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeRLayersPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeRLayers<'py> {
-        CompositorNodeRLayers(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeRLayers<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeRLayers";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeRLayers<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeRLayers<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeRLayers<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Input render passes from a scene render.
+    CompositorNodeRLayers, CompositorNodeRLayersPy, "CompositorNodeRLayers"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeRLayers<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeRLayers<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeRLayers<'py> {}
 impl<'py> CompositorNodeRLayers<'py> {
-  pub fn unbind(self) -> CompositorNodeRLayersPy {
-     CompositorNodeRLayersPy(self.0.unbind())
-  }
     pub fn get_scene(&self) -> PyResult<Option<Scene<'py>>> {
         let x = self.bound().getattr("scene")?;
         x.extract()

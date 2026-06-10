@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of paint curves.
-#[derive(Clone, Debug)]
-pub struct BlendDataPaintCurves<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BlendDataPaintCurvesPy(pub Py<PyAny>);
-impl Clone for BlendDataPaintCurvesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BlendDataPaintCurvesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> BlendDataPaintCurves<'py> {
-        BlendDataPaintCurves(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for BlendDataPaintCurves<'py> {
-    const PYTHON_TYPE: &'static str = "BlendDataPaintCurves";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for BlendDataPaintCurves<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a BlendDataPaintCurves<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for BlendDataPaintCurves<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of paint curves.
+    BlendDataPaintCurves, BlendDataPaintCurvesPy, "BlendDataPaintCurves"
+);
 impl<'py> BlendDataPaintCurves<'py> {
-  pub fn unbind(self) -> BlendDataPaintCurvesPy {
-     BlendDataPaintCurvesPy(self.0.unbind())
-  }
     /// tag.
     pub fn tag(
         &self,

@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct CyclesWorldSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CyclesWorldSettingsPy(pub Py<PyAny>);
-impl Clone for CyclesWorldSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CyclesWorldSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CyclesWorldSettings<'py> {
-        CyclesWorldSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CyclesWorldSettings<'py> {
-    const PYTHON_TYPE: &'static str = "CyclesWorldSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CyclesWorldSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CyclesWorldSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CyclesWorldSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    CyclesWorldSettings, CyclesWorldSettingsPy, "CyclesWorldSettings"
+);
 impl<'py> IsPropertyGroup<'py> for CyclesWorldSettings<'py> {}
 impl<'py> CyclesWorldSettings<'py> {
-  pub fn unbind(self) -> CyclesWorldSettingsPy {
-     CyclesWorldSettingsPy(self.0.unbind())
-  }
     /// Generate approximate caustics in shadows of refractive surfaces. Lights, caster and receiver objects must have shadow caustics options set to enable this.
     pub fn get_is_caustics_light(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_caustics_light")?;

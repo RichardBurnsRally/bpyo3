@@ -6,9 +6,9 @@ import inspect
 from typing import Dict, List, Optional, Set, TextIO, Tuple, Union
 from types import MethodType
 from collections import OrderedDict
+import io
 import os
 import re
-import shutil
 
 import bpy  # type: ignore
 import _bpy  # type: ignore
@@ -661,68 +661,26 @@ class Trait:
         else:
             return f"{self.pyid}<'py>"
 
-    def write_struct_impl(self, writer: RustWriter) -> None:
-        """Generate BpyStruct implementation for a trait."""
-        with writer.block(f"impl<'py> BpyStruct<'py> for {self.pyid}<'py> {{"):
-            writer.write(f"const PYTHON_TYPE: &'static str = \"{self.pyid}\";")
-            with writer.block("fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {"):
-                writer.write("Self(raw)")
-            with writer.block("fn bound(&self) -> &Bound<'py, PyAny> {"):
-                writer.write("&self.0")
-
-        with writer.block(f"impl<'py> FromPyObject<'_, 'py> for {self.pyid}<'py> {{"):
-            writer.write("type Error = PyErr;")
-            with writer.block("fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {"):
-                writer.write("Ok(Self(ob.to_owned()))")
-
-        with writer.block(f"impl<'a, 'py: 'a> IntoPyObject<'py> for &'a {self.pyid}<'py> {{"):
-            writer.write("type Target = PyAny;")
-            writer.write("type Output = Borrowed<'a, 'py, Self::Target>;")
-            writer.write("type Error = PyErr;")
-            with writer.block("fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {"):
-                writer.write("Ok(self.0.as_borrowed())")
-
-        with writer.block(f"impl<'py> IntoPyObject<'py> for {self.pyid}<'py> {{"):
-            writer.write("type Target = PyAny;")
-            writer.write("type Output = Bound<'py, Self::Target>;")
-            writer.write("type Error = PyErr;")
-            with writer.block("fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {"):
-                writer.write("Ok(self.0)")
-
     def write_struct_definition(self, writer: RustWriter, reachable_types: Dict[Union[int, str], SomeType]) -> None:
         """Generate struct definition and basic trait implementations."""
-        write_doc(writer, self.description)
-        writer.write("#[derive(Clone, Debug)]")
-        writer.write(f"pub struct {self.pyid}<'py>(pub Bound<'py, PyAny>);")
-        writer.write("#[derive(Debug)]")
-        writer.write(f"pub struct {self.pyid}Py(pub Py<PyAny>);")
-        with writer.block(f"impl Clone for {self.pyid}Py {{"):
-            with writer.block("fn clone(&self) -> Self {"):
-                writer.write("Python::attach(|py| Self(self.0.clone_ref(py)))")
-        with writer.block(f"impl {self.pyid}Py {{"):
-            with writer.block(f"pub fn bind<'py>(&self, py: Python<'py>) -> {self.pyid}<'py> {{"):
-                writer.write(f"{self.pyid}(self.0.bind(py).clone())")
-        self.write_struct_impl(writer)
+        # The struct, its *Py companion, and the shared conversion impls all
+        # come from the bpy_struct! macro in traits.rs.
+        with writer.block("bpy_struct!(", close=");"):
+            write_doc(writer, self.description)
+            writer.write(f"{self.pyid}, {self.pyid}Py, \"{self.pyid}\"")
         for trait_pyid in self.trait_pyids:
             other = reachable_types[trait_pyid]
             assert isinstance(other, Trait)
             # Only generate IsX impl if the trait has multiple concrete implementations
             if len(other.concrete_impl_pyids) > 1:
                 writer.write(f"impl<'py> Is{other.pyid}<'py> for {self.pyid}<'py> {{}}")
-        writer.write(f"impl<'py> {self.pyid}<'py> {{")
-        # The unbind block historically uses 2-space indentation; keep the
-        # literal strings so the output stays byte-identical.
-        writer.write(f"  pub fn unbind(self) -> {self.pyid}Py {{")
-        writer.write(f"     {self.pyid}Py(self.0.unbind())")
-        writer.write(f"  }}")
         # If this type has 0 or 1 concrete implementations, write methods directly here
         if len(self.concrete_impl_pyids) <= 1:
-            with writer.indented():
+            with writer.block(f"impl<'py> {self.pyid}<'py> {{"):
                 for prop in self.props:
                     prop.write_getter_setter(writer, visibility=True)
                 for func in self.functions:
                     func.write_function(writer, visibility=True)
-        writer.write("}")
 
     def write_indexed_node(self, writer: RustWriter) -> None:
         """Generate indexed node socket implementations."""
@@ -1589,6 +1547,22 @@ def type_to_module(name: str) -> str:
     # Sanitize for Rust keywords
     return sanitise_rs_arg(snake_case)
 
+@contextmanager
+def changed_file(path: str):
+    """Like open(path, 'w'), but leaves the file untouched (preserving its
+    mtime, and so cargo's incremental state) when the content is unchanged."""
+    buf = io.StringIO()
+    yield buf
+    content = buf.getvalue()
+    try:
+        with open(path) as f:
+            if f.read() == content:
+                return
+    except FileNotFoundError:
+        pass
+    with open(path, "w") as f:
+        f.write(content)
+
 def file_header() -> str:
     """Return the common header for all type files."""
     return AUTOGEN_HEADER + "\n" + MODULE_IMPORTS
@@ -1603,11 +1577,8 @@ def type_file_path(type_name: str, output_dir: str, module_names: List[str]) -> 
     return file_path, module_name
 
 def generate(output_dir: str) -> None:
-    # Remove existing generated directory for a clean state
-    if os.path.exists(output_dir):
-        shutil.rmtree(output_dir)
-
-    # Create output directory
+    # Files are rewritten in place (only when changed); stale ones are
+    # removed at the end.
     os.makedirs(output_dir, exist_ok=True)
 
     # Track module names for mod.rs
@@ -1652,7 +1623,7 @@ def generate(output_dir: str) -> None:
 
             # Write enum to its own file
             file_path, _ = type_file_path(enum.rs_name, output_dir, module_names)
-            with open(file_path, 'w') as f:
+            with changed_file(file_path) as f:
                 writer = RustWriter(f)
                 writer.write(file_header())
                 enum.write_definition(writer)
@@ -1663,7 +1634,7 @@ def generate(output_dir: str) -> None:
 
             # Write trait to its own file
             file_path, _ = type_file_path(trait.pyid, output_dir, module_names)
-            with open(file_path, 'w') as f:
+            with changed_file(file_path) as f:
                 writer = RustWriter(f)
                 writer.write(file_header())
 
@@ -1761,13 +1732,19 @@ def generate(output_dir: str) -> None:
 
     # Generate mod.rs
     mod_file_path = os.path.join(output_dir, "mod.rs")
-    with open(mod_file_path, 'w') as f:
+    with changed_file(mod_file_path) as f:
         f.write(f"{AUTOGEN_HEADER}\n\n")
         for module in sorted(set(module_names)):
             f.write(f"mod {module};\n")
         f.write("\n")
         for module in sorted(set(module_names)):
             f.write(f"pub use {module}::*;\n")
+
+    # Remove modules left over from previous generations.
+    expected = {f"{m}.rs" for m in module_names} | {"mod.rs"}
+    for name in os.listdir(output_dir):
+        if name.endswith(".rs") and name not in expected:
+            os.remove(os.path.join(output_dir, name))
 
 if __name__ == "__main__":
     # Generate files to the directory of the open .blend file

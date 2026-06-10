@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Align 'n' bones along a curve.
-#[derive(Clone, Debug)]
-pub struct SplineIKConstraint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SplineIKConstraintPy(pub Py<PyAny>);
-impl Clone for SplineIKConstraintPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SplineIKConstraintPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SplineIKConstraint<'py> {
-        SplineIKConstraint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SplineIKConstraint<'py> {
-    const PYTHON_TYPE: &'static str = "SplineIKConstraint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SplineIKConstraint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SplineIKConstraint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SplineIKConstraint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Align 'n' bones along a curve.
+    SplineIKConstraint, SplineIKConstraintPy, "SplineIKConstraint"
+);
 impl<'py> IsConstraint<'py> for SplineIKConstraint<'py> {}
 impl<'py> SplineIKConstraint<'py> {
-  pub fn unbind(self) -> SplineIKConstraintPy {
-     SplineIKConstraintPy(self.0.unbind())
-  }
     /// Curve that controls this relationship.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;

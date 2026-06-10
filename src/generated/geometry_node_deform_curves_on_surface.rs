@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Translate and rotate curves based on changes between the object's original and evaluated surface mesh.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeDeformCurvesOnSurface<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeDeformCurvesOnSurfacePy(pub Py<PyAny>);
-impl Clone for GeometryNodeDeformCurvesOnSurfacePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeDeformCurvesOnSurfacePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeDeformCurvesOnSurface<'py> {
-        GeometryNodeDeformCurvesOnSurface(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeDeformCurvesOnSurface<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeDeformCurvesOnSurface";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeDeformCurvesOnSurface<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeDeformCurvesOnSurface<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeDeformCurvesOnSurface<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Translate and rotate curves based on changes between the object's original and evaluated surface mesh.
+    GeometryNodeDeformCurvesOnSurface, GeometryNodeDeformCurvesOnSurfacePy, "GeometryNodeDeformCurvesOnSurface"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeDeformCurvesOnSurface<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeDeformCurvesOnSurface<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeDeformCurvesOnSurface<'py> {}
 impl<'py> GeometryNodeDeformCurvesOnSurface<'py> {
-  pub fn unbind(self) -> GeometryNodeDeformCurvesOnSurfacePy {
-     GeometryNodeDeformCurvesOnSurfacePy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeDeformCurvesOnSurfaceInputNodeSocketGeometry {

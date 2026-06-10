@@ -130,57 +130,12 @@ impl BpyPropCollectionTarget for SetWorkSpaceTarget {
     }
 }
 
-/// Workspace data-block, defining the working environment for the user.
-#[derive(Clone, Debug)]
-pub struct WorkSpace<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct WorkSpacePy(pub Py<PyAny>);
-impl Clone for WorkSpacePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl WorkSpacePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> WorkSpace<'py> {
-        WorkSpace(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for WorkSpace<'py> {
-    const PYTHON_TYPE: &'static str = "WorkSpace";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for WorkSpace<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a WorkSpace<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for WorkSpace<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Workspace data-block, defining the working environment for the user.
+    WorkSpace, WorkSpacePy, "WorkSpace"
+);
 impl<'py> IsID<'py> for WorkSpace<'py> {}
 impl<'py> WorkSpace<'py> {
-  pub fn unbind(self) -> WorkSpacePy {
-     WorkSpacePy(self.0.unbind())
-  }
     /// Screen layouts of a workspace.
     pub fn get_screens(&self) -> PyResult<BpyPropCollection<'py, Screen<'py>>> {
         let x = self.bound().getattr("screens")?;

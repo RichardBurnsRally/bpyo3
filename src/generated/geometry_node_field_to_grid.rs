@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Create new grids by evaluating new values on an existing volume grid topology.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeFieldToGrid<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeFieldToGridPy(pub Py<PyAny>);
-impl Clone for GeometryNodeFieldToGridPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeFieldToGridPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeFieldToGrid<'py> {
-        GeometryNodeFieldToGrid(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeFieldToGrid<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeFieldToGrid";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeFieldToGrid<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeFieldToGrid<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeFieldToGrid<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Create new grids by evaluating new values on an existing volume grid topology.
+    GeometryNodeFieldToGrid, GeometryNodeFieldToGridPy, "GeometryNodeFieldToGrid"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeFieldToGrid<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeFieldToGrid<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeFieldToGrid<'py> {}
 impl<'py> GeometryNodeFieldToGrid<'py> {
-  pub fn unbind(self) -> GeometryNodeFieldToGridPy {
-     GeometryNodeFieldToGridPy(self.0.unbind())
-  }
     pub fn get_grid_items(&self) -> PyResult<GeometryNodeFieldToGridItems<'py>> {
         let x = self.bound().getattr("grid_items")?;
         x.extract()

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve topology information relating to each face of a mesh.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeInputMeshFaceNeighbors<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeInputMeshFaceNeighborsPy(pub Py<PyAny>);
-impl Clone for GeometryNodeInputMeshFaceNeighborsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeInputMeshFaceNeighborsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputMeshFaceNeighbors<'py> {
-        GeometryNodeInputMeshFaceNeighbors(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeInputMeshFaceNeighbors<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeInputMeshFaceNeighbors";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeInputMeshFaceNeighbors<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeInputMeshFaceNeighbors<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeInputMeshFaceNeighbors<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve topology information relating to each face of a mesh.
+    GeometryNodeInputMeshFaceNeighbors, GeometryNodeInputMeshFaceNeighborsPy, "GeometryNodeInputMeshFaceNeighbors"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputMeshFaceNeighbors<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputMeshFaceNeighbors<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputMeshFaceNeighbors<'py> {}
 impl<'py> GeometryNodeInputMeshFaceNeighbors<'py> {
-  pub fn unbind(self) -> GeometryNodeInputMeshFaceNeighborsPy {
-     GeometryNodeInputMeshFaceNeighborsPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInputMeshFaceNeighborsOutputNodeSocketInt {

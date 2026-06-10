@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Shrink wrapping modifier to shrink wrap and object to a target.
-#[derive(Clone, Debug)]
-pub struct ShrinkwrapModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShrinkwrapModifierPy(pub Py<PyAny>);
-impl Clone for ShrinkwrapModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShrinkwrapModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShrinkwrapModifier<'py> {
-        ShrinkwrapModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShrinkwrapModifier<'py> {
-    const PYTHON_TYPE: &'static str = "ShrinkwrapModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShrinkwrapModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShrinkwrapModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShrinkwrapModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Shrink wrapping modifier to shrink wrap and object to a target.
+    ShrinkwrapModifier, ShrinkwrapModifierPy, "ShrinkwrapModifier"
+);
 impl<'py> IsModifier<'py> for ShrinkwrapModifier<'py> {}
 impl<'py> ShrinkwrapModifier<'py> {
-  pub fn unbind(self) -> ShrinkwrapModifierPy {
-     ShrinkwrapModifierPy(self.0.unbind())
-  }
     pub fn get_wrap_method(&self) -> PyResult<ShrinkwrapTypeItems> {
         let x = self.bound().getattr("wrap_method")?;
         x.extract()

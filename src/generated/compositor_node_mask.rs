@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Input mask from a mask data-block, created in the image editor.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeMask<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeMaskPy(pub Py<PyAny>);
-impl Clone for CompositorNodeMaskPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeMaskPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeMask<'py> {
-        CompositorNodeMask(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeMask<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeMask";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeMask<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeMask<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeMask<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Input mask from a mask data-block, created in the image editor.
+    CompositorNodeMask, CompositorNodeMaskPy, "CompositorNodeMask"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeMask<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeMask<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeMask<'py> {}
 impl<'py> CompositorNodeMask<'py> {
-  pub fn unbind(self) -> CompositorNodeMaskPy {
-     CompositorNodeMaskPy(self.0.unbind())
-  }
     pub fn get_mask(&self) -> PyResult<Option<Mask<'py>>> {
         let x = self.bound().getattr("mask")?;
         x.extract()

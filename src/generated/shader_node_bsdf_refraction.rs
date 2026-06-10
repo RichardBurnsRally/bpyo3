@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Glossy refraction with sharp or microfacet distribution, typically used for materials that transmit light.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeBsdfRefraction<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeBsdfRefractionPy(pub Py<PyAny>);
-impl Clone for ShaderNodeBsdfRefractionPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeBsdfRefractionPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeBsdfRefraction<'py> {
-        ShaderNodeBsdfRefraction(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeBsdfRefraction<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeBsdfRefraction";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeBsdfRefraction<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeBsdfRefraction<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeBsdfRefraction<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Glossy refraction with sharp or microfacet distribution, typically used for materials that transmit light.
+    ShaderNodeBsdfRefraction, ShaderNodeBsdfRefractionPy, "ShaderNodeBsdfRefraction"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeBsdfRefraction<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBsdfRefraction<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBsdfRefraction<'py> {}
 impl<'py> ShaderNodeBsdfRefraction<'py> {
-  pub fn unbind(self) -> ShaderNodeBsdfRefractionPy {
-     ShaderNodeBsdfRefractionPy(self.0.unbind())
-  }
     /// Light scattering distribution on rough surface.
     pub fn get_distribution(&self) -> PyResult<ShaderNodeBsdfRefractionDistribution> {
         let x = self.bound().getattr("distribution")?;

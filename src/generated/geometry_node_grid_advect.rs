@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Move grid values through a velocity field using numerical integration. Supports multiple integration schemes for different accuracy and performance trade-offs.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeGridAdvect<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeGridAdvectPy(pub Py<PyAny>);
-impl Clone for GeometryNodeGridAdvectPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeGridAdvectPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeGridAdvect<'py> {
-        GeometryNodeGridAdvect(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeGridAdvect<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeGridAdvect";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeGridAdvect<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeGridAdvect<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeGridAdvect<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Move grid values through a velocity field using numerical integration. Supports multiple integration schemes for different accuracy and performance trade-offs.
+    GeometryNodeGridAdvect, GeometryNodeGridAdvectPy, "GeometryNodeGridAdvect"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeGridAdvect<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeGridAdvect<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGridAdvect<'py> {}
 impl<'py> GeometryNodeGridAdvect<'py> {
-  pub fn unbind(self) -> GeometryNodeGridAdvectPy {
-     GeometryNodeGridAdvectPy(self.0.unbind())
-  }
     /// Node socket data type.
     pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("data_type")?;

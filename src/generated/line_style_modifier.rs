@@ -13,58 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Base type to define modifiers.
-#[derive(Clone, Debug)]
-pub struct LineStyleModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LineStyleModifierPy(pub Py<PyAny>);
-impl Clone for LineStyleModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LineStyleModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleModifier<'py> {
-        LineStyleModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LineStyleModifier<'py> {
-    const PYTHON_TYPE: &'static str = "LineStyleModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LineStyleModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LineStyleModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LineStyleModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Base type to define modifiers.
+    LineStyleModifier, LineStyleModifierPy, "LineStyleModifier"
+);
 impl<'py> IsLineStyleModifier<'py> for LineStyleModifier<'py> {}
-impl<'py> LineStyleModifier<'py> {
-  pub fn unbind(self) -> LineStyleModifierPy {
-     LineStyleModifierPy(self.0.unbind())
-  }
-}
 /// Base type to define modifiers.
 pub trait IsLineStyleModifier<'py>: BpyStruct<'py> {
 }

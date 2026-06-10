@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Create a signed distance volume grid from a mesh.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeMeshToSDFGrid<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeMeshToSDFGridPy(pub Py<PyAny>);
-impl Clone for GeometryNodeMeshToSDFGridPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeMeshToSDFGridPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeMeshToSDFGrid<'py> {
-        GeometryNodeMeshToSDFGrid(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeMeshToSDFGrid<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeMeshToSDFGrid";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeMeshToSDFGrid<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeMeshToSDFGrid<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeMeshToSDFGrid<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Create a signed distance volume grid from a mesh.
+    GeometryNodeMeshToSDFGrid, GeometryNodeMeshToSDFGridPy, "GeometryNodeMeshToSDFGrid"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeMeshToSDFGrid<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeMeshToSDFGrid<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMeshToSDFGrid<'py> {}
 impl<'py> GeometryNodeMeshToSDFGrid<'py> {
-  pub fn unbind(self) -> GeometryNodeMeshToSDFGridPy {
-     GeometryNodeMeshToSDFGridPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeMeshToSDFGridInputNodeSocketGeometry {

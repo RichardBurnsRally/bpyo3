@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Shared curve theme properties.
-#[derive(Clone, Debug)]
-pub struct ThemeCommonCurves<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ThemeCommonCurvesPy(pub Py<PyAny>);
-impl Clone for ThemeCommonCurvesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ThemeCommonCurvesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeCommonCurves<'py> {
-        ThemeCommonCurves(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ThemeCommonCurves<'py> {
-    const PYTHON_TYPE: &'static str = "ThemeCommonCurves";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ThemeCommonCurves<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ThemeCommonCurves<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ThemeCommonCurves<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Shared curve theme properties.
+    ThemeCommonCurves, ThemeCommonCurvesPy, "ThemeCommonCurves"
+);
 impl<'py> ThemeCommonCurves<'py> {
-  pub fn unbind(self) -> ThemeCommonCurvesPy {
-     ThemeCommonCurvesPy(self.0.unbind())
-  }
     pub fn get_handle_free(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("handle_free")?;
         x.extract()

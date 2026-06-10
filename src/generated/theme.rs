@@ -44,56 +44,11 @@ impl BpyPropCollectionTarget for SetThemeTarget {
     }
 }
 
-/// User interface styling and color settings.
-#[derive(Clone, Debug)]
-pub struct Theme<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ThemePy(pub Py<PyAny>);
-impl Clone for ThemePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ThemePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Theme<'py> {
-        Theme(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Theme<'py> {
-    const PYTHON_TYPE: &'static str = "Theme";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Theme<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Theme<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Theme<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// User interface styling and color settings.
+    Theme, ThemePy, "Theme"
+);
 impl<'py> Theme<'py> {
-  pub fn unbind(self) -> ThemePy {
-     ThemePy(self.0.unbind())
-  }
     /// Name of the theme.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;

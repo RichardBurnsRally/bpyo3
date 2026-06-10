@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Generate Worley noise based on the distance to random points. Typically used to generate textures such as stones, water, or biological cells.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeTexVoronoi<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeTexVoronoiPy(pub Py<PyAny>);
-impl Clone for ShaderNodeTexVoronoiPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeTexVoronoiPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeTexVoronoi<'py> {
-        ShaderNodeTexVoronoi(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeTexVoronoi<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeTexVoronoi";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeTexVoronoi<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeTexVoronoi<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeTexVoronoi<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Generate Worley noise based on the distance to random points. Typically used to generate textures such as stones, water, or biological cells.
+    ShaderNodeTexVoronoi, ShaderNodeTexVoronoiPy, "ShaderNodeTexVoronoi"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeTexVoronoi<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexVoronoi<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexVoronoi<'py> {}
 impl<'py> ShaderNodeTexVoronoi<'py> {
-  pub fn unbind(self) -> ShaderNodeTexVoronoiPy {
-     ShaderNodeTexVoronoiPy(self.0.unbind())
-  }
     /// Texture coordinate mapping settings.
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;

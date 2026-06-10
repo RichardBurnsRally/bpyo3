@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct VolumeToMeshModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct VolumeToMeshModifierPy(pub Py<PyAny>);
-impl Clone for VolumeToMeshModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl VolumeToMeshModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> VolumeToMeshModifier<'py> {
-        VolumeToMeshModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for VolumeToMeshModifier<'py> {
-    const PYTHON_TYPE: &'static str = "VolumeToMeshModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for VolumeToMeshModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a VolumeToMeshModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for VolumeToMeshModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    VolumeToMeshModifier, VolumeToMeshModifierPy, "VolumeToMeshModifier"
+);
 impl<'py> IsModifier<'py> for VolumeToMeshModifier<'py> {}
 impl<'py> VolumeToMeshModifier<'py> {
-  pub fn unbind(self) -> VolumeToMeshModifierPy {
-     VolumeToMeshModifierPy(self.0.unbind())
-  }
     /// Object.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;

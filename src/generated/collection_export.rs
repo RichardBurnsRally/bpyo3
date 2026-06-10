@@ -70,55 +70,10 @@ impl BpyPropCollectionTarget for SetCollectionExportTarget {
     }
 }
 
-#[derive(Clone, Debug)]
-pub struct CollectionExport<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CollectionExportPy(pub Py<PyAny>);
-impl Clone for CollectionExportPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CollectionExportPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CollectionExport<'py> {
-        CollectionExport(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CollectionExport<'py> {
-    const PYTHON_TYPE: &'static str = "CollectionExport";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CollectionExport<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CollectionExport<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CollectionExport<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    CollectionExport, CollectionExportPy, "CollectionExport"
+);
 impl<'py> CollectionExport<'py> {
-  pub fn unbind(self) -> CollectionExportPy {
-     CollectionExportPy(self.0.unbind())
-  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

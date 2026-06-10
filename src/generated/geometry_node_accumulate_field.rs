@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Add the values of an evaluated field together and output the running total for each element.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeAccumulateField<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeAccumulateFieldPy(pub Py<PyAny>);
-impl Clone for GeometryNodeAccumulateFieldPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeAccumulateFieldPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeAccumulateField<'py> {
-        GeometryNodeAccumulateField(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeAccumulateField<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeAccumulateField";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeAccumulateField<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeAccumulateField<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeAccumulateField<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Add the values of an evaluated field together and output the running total for each element.
+    GeometryNodeAccumulateField, GeometryNodeAccumulateFieldPy, "GeometryNodeAccumulateField"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeAccumulateField<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeAccumulateField<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeAccumulateField<'py> {}
 impl<'py> GeometryNodeAccumulateField<'py> {
-  pub fn unbind(self) -> GeometryNodeAccumulateFieldPy {
-     GeometryNodeAccumulateFieldPy(self.0.unbind())
-  }
     /// Type of data that is accumulated.
     pub fn get_data_type(&self) -> PyResult<GeometryNodeAccumulateFieldDataType> {
         let x = self.bound().getattr("data_type")?;

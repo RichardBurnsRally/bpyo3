@@ -13,58 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Texture slot defining the mapping and influence of a texture.
-#[derive(Clone, Debug)]
-pub struct TextureSlot<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct TextureSlotPy(pub Py<PyAny>);
-impl Clone for TextureSlotPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl TextureSlotPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> TextureSlot<'py> {
-        TextureSlot(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for TextureSlot<'py> {
-    const PYTHON_TYPE: &'static str = "TextureSlot";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for TextureSlot<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a TextureSlot<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for TextureSlot<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Texture slot defining the mapping and influence of a texture.
+    TextureSlot, TextureSlotPy, "TextureSlot"
+);
 impl<'py> IsTextureSlot<'py> for TextureSlot<'py> {}
-impl<'py> TextureSlot<'py> {
-  pub fn unbind(self) -> TextureSlotPy {
-     TextureSlotPy(self.0.unbind())
-  }
-}
 /// Texture slot defining the mapping and influence of a texture.
 pub trait IsTextureSlot<'py>: BpyStruct<'py> {
     /// Texture data-block used by this texture slot.

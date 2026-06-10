@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Glow effect.
-#[derive(Clone, Debug)]
-pub struct ShaderFxGlow<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderFxGlowPy(pub Py<PyAny>);
-impl Clone for ShaderFxGlowPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderFxGlowPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderFxGlow<'py> {
-        ShaderFxGlow(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderFxGlow<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderFxGlow";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderFxGlow<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderFxGlow<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderFxGlow<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Glow effect.
+    ShaderFxGlow, ShaderFxGlowPy, "ShaderFxGlow"
+);
 impl<'py> IsShaderFx<'py> for ShaderFxGlow<'py> {}
 impl<'py> ShaderFxGlow<'py> {
-  pub fn unbind(self) -> ShaderFxGlowPy {
-     ShaderFxGlowPy(self.0.unbind())
-  }
     /// Color used for generated glow.
     pub fn get_glow_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("glow_color")?;

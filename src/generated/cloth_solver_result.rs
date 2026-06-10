@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Result of cloth solver iteration.
-#[derive(Clone, Debug)]
-pub struct ClothSolverResult<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ClothSolverResultPy(pub Py<PyAny>);
-impl Clone for ClothSolverResultPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ClothSolverResultPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ClothSolverResult<'py> {
-        ClothSolverResult(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ClothSolverResult<'py> {
-    const PYTHON_TYPE: &'static str = "ClothSolverResult";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ClothSolverResult<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ClothSolverResult<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ClothSolverResult<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Result of cloth solver iteration.
+    ClothSolverResult, ClothSolverResultPy, "ClothSolverResult"
+);
 impl<'py> ClothSolverResult<'py> {
-  pub fn unbind(self) -> ClothSolverResultPy {
-     ClothSolverResultPy(self.0.unbind())
-  }
     /// Status of the solver iteration.
     pub fn get_status(&self) -> PyResult<HashSet<ClothSolverResultStatus>> {
         let x = self.bound().getattr("status")?;

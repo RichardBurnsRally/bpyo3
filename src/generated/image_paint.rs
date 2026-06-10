@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Properties of image and texture painting mode.
-#[derive(Clone, Debug)]
-pub struct ImagePaint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ImagePaintPy(pub Py<PyAny>);
-impl Clone for ImagePaintPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ImagePaintPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ImagePaint<'py> {
-        ImagePaint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ImagePaint<'py> {
-    const PYTHON_TYPE: &'static str = "ImagePaint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ImagePaint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ImagePaint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ImagePaint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Properties of image and texture painting mode.
+    ImagePaint, ImagePaintPy, "ImagePaint"
+);
 impl<'py> IsPaint<'py> for ImagePaint<'py> {}
 impl<'py> ImagePaint<'py> {
-  pub fn unbind(self) -> ImagePaintPy {
-     ImagePaintPy(self.0.unbind())
-  }
     /// Only paint onto the faces directly under the brush (slower).
     pub fn get_use_occlude(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_occlude")?;

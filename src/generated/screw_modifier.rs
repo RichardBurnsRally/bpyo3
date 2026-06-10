@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Revolve edges.
-#[derive(Clone, Debug)]
-pub struct ScrewModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ScrewModifierPy(pub Py<PyAny>);
-impl Clone for ScrewModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ScrewModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ScrewModifier<'py> {
-        ScrewModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ScrewModifier<'py> {
-    const PYTHON_TYPE: &'static str = "ScrewModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ScrewModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ScrewModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ScrewModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Revolve edges.
+    ScrewModifier, ScrewModifierPy, "ScrewModifier"
+);
 impl<'py> IsModifier<'py> for ScrewModifier<'py> {}
 impl<'py> ScrewModifier<'py> {
-  pub fn unbind(self) -> ScrewModifierPy {
-     ScrewModifierPy(self.0.unbind())
-  }
     /// Object to define the screw axis.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;

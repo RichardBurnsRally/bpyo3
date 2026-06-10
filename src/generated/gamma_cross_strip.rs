@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Gamma Crossfade Strip.
-#[derive(Clone, Debug)]
-pub struct GammaCrossStrip<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GammaCrossStripPy(pub Py<PyAny>);
-impl Clone for GammaCrossStripPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GammaCrossStripPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GammaCrossStrip<'py> {
-        GammaCrossStrip(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GammaCrossStrip<'py> {
-    const PYTHON_TYPE: &'static str = "GammaCrossStrip";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GammaCrossStrip<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GammaCrossStrip<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GammaCrossStrip<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Gamma Crossfade Strip.
+    GammaCrossStrip, GammaCrossStripPy, "GammaCrossStrip"
+);
 impl<'py> IsEffectStrip<'py> for GammaCrossStrip<'py> {}
 impl<'py> IsStrip<'py> for GammaCrossStrip<'py> {}
 impl<'py> GammaCrossStrip<'py> {
-  pub fn unbind(self) -> GammaCrossStripPy {
-     GammaCrossStripPy(self.0.unbind())
-  }
     pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()

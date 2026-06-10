@@ -87,56 +87,11 @@ impl BpyPropCollectionTarget for SetStudioLightTarget {
     }
 }
 
-/// Studio light.
-#[derive(Clone, Debug)]
-pub struct StudioLight<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct StudioLightPy(pub Py<PyAny>);
-impl Clone for StudioLightPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl StudioLightPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> StudioLight<'py> {
-        StudioLight(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for StudioLight<'py> {
-    const PYTHON_TYPE: &'static str = "StudioLight";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for StudioLight<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a StudioLight<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for StudioLight<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Studio light.
+    StudioLight, StudioLightPy, "StudioLight"
+);
 impl<'py> StudioLight<'py> {
-  pub fn unbind(self) -> StudioLightPy {
-     StudioLightPy(self.0.unbind())
-  }
     pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()

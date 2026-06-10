@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Information about an entity that makes it possible for the asset system to deal with the entity as asset.
-#[derive(Clone, Debug)]
-pub struct AssetRepresentation<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct AssetRepresentationPy(pub Py<PyAny>);
-impl Clone for AssetRepresentationPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl AssetRepresentationPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> AssetRepresentation<'py> {
-        AssetRepresentation(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for AssetRepresentation<'py> {
-    const PYTHON_TYPE: &'static str = "AssetRepresentation";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for AssetRepresentation<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a AssetRepresentation<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for AssetRepresentation<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Information about an entity that makes it possible for the asset system to deal with the entity as asset.
+    AssetRepresentation, AssetRepresentationPy, "AssetRepresentation"
+);
 impl<'py> AssetRepresentation<'py> {
-  pub fn unbind(self) -> AssetRepresentationPy {
-     AssetRepresentationPy(self.0.unbind())
-  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

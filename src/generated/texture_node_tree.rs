@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Node tree consisting of linked nodes used for textures.
-#[derive(Clone, Debug)]
-pub struct TextureNodeTree<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct TextureNodeTreePy(pub Py<PyAny>);
-impl Clone for TextureNodeTreePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl TextureNodeTreePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> TextureNodeTree<'py> {
-        TextureNodeTree(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for TextureNodeTree<'py> {
-    const PYTHON_TYPE: &'static str = "TextureNodeTree";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for TextureNodeTree<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a TextureNodeTree<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for TextureNodeTree<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Node tree consisting of linked nodes used for textures.
+    TextureNodeTree, TextureNodeTreePy, "TextureNodeTree"
+);
 impl<'py> IsNodeTree<'py> for TextureNodeTree<'py> {}
 impl<'py> IsID<'py> for TextureNodeTree<'py> {}
 impl<'py> TextureNodeTree<'py> {
-  pub fn unbind(self) -> TextureNodeTreePy {
-     TextureNodeTreePy(self.0.unbind())
-  }
 }

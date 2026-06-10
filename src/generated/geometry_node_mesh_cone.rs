@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Generate a cone mesh.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeMeshCone<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeMeshConePy(pub Py<PyAny>);
-impl Clone for GeometryNodeMeshConePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeMeshConePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeMeshCone<'py> {
-        GeometryNodeMeshCone(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeMeshCone<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeMeshCone";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeMeshCone<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeMeshCone<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeMeshCone<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Generate a cone mesh.
+    GeometryNodeMeshCone, GeometryNodeMeshConePy, "GeometryNodeMeshCone"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeMeshCone<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeMeshCone<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMeshCone<'py> {}
 impl<'py> GeometryNodeMeshCone<'py> {
-  pub fn unbind(self) -> GeometryNodeMeshConePy {
-     GeometryNodeMeshConePy(self.0.unbind())
-  }
     pub fn get_fill_type(&self) -> PyResult<NodeGeometryMeshCircleFillTypeItems> {
         let x = self.bound().getattr("fill_type")?;
         x.extract()

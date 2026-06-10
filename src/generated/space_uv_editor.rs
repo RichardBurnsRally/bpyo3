@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// UV editor data for the image editor space.
-#[derive(Clone, Debug)]
-pub struct SpaceUVEditor<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SpaceUVEditorPy(pub Py<PyAny>);
-impl Clone for SpaceUVEditorPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SpaceUVEditorPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceUVEditor<'py> {
-        SpaceUVEditor(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SpaceUVEditor<'py> {
-    const PYTHON_TYPE: &'static str = "SpaceUVEditor";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SpaceUVEditor<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SpaceUVEditor<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SpaceUVEditor<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// UV editor data for the image editor space.
+    SpaceUVEditor, SpaceUVEditorPy, "SpaceUVEditor"
+);
 impl<'py> SpaceUVEditor<'py> {
-  pub fn unbind(self) -> SpaceUVEditorPy {
-     SpaceUVEditorPy(self.0.unbind())
-  }
     /// Display style for UV edges.
     pub fn get_edge_display_type(&self) -> PyResult<SpaceUVEditorEdgeDisplayType> {
         let x = self.bound().getattr("edge_display_type")?;

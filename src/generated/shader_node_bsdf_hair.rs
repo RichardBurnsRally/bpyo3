@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Reflection and transmission shaders optimized for hair rendering.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeBsdfHair<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeBsdfHairPy(pub Py<PyAny>);
-impl Clone for ShaderNodeBsdfHairPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeBsdfHairPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeBsdfHair<'py> {
-        ShaderNodeBsdfHair(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeBsdfHair<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeBsdfHair";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeBsdfHair<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeBsdfHair<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeBsdfHair<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Reflection and transmission shaders optimized for hair rendering.
+    ShaderNodeBsdfHair, ShaderNodeBsdfHairPy, "ShaderNodeBsdfHair"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeBsdfHair<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBsdfHair<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBsdfHair<'py> {}
 impl<'py> ShaderNodeBsdfHair<'py> {
-  pub fn unbind(self) -> ShaderNodeBsdfHairPy {
-     ShaderNodeBsdfHairPy(self.0.unbind())
-  }
     /// Hair BSDF component to use.
     pub fn get_component(&self) -> PyResult<ShaderNodeBsdfHairComponent> {
         let x = self.bound().getattr("component")?;

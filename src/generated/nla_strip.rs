@@ -520,56 +520,11 @@ impl BpyPropCollectionTarget for SetNlaStripTarget {
     }
 }
 
-/// A container referencing an existing Action.
-#[derive(Clone, Debug)]
-pub struct NlaStrip<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NlaStripPy(pub Py<PyAny>);
-impl Clone for NlaStripPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NlaStripPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NlaStrip<'py> {
-        NlaStrip(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NlaStrip<'py> {
-    const PYTHON_TYPE: &'static str = "NlaStrip";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NlaStrip<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NlaStrip<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NlaStrip<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// A container referencing an existing Action.
+    NlaStrip, NlaStripPy, "NlaStrip"
+);
 impl<'py> NlaStrip<'py> {
-  pub fn unbind(self) -> NlaStripPy {
-     NlaStripPy(self.0.unbind())
-  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

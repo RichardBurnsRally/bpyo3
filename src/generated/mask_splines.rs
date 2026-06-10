@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of masking splines.
-#[derive(Clone, Debug)]
-pub struct MaskSplines<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MaskSplinesPy(pub Py<PyAny>);
-impl Clone for MaskSplinesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MaskSplinesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MaskSplines<'py> {
-        MaskSplines(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MaskSplines<'py> {
-    const PYTHON_TYPE: &'static str = "MaskSplines";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MaskSplines<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MaskSplines<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MaskSplines<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of masking splines.
+    MaskSplines, MaskSplinesPy, "MaskSplines"
+);
 impl<'py> MaskSplines<'py> {
-  pub fn unbind(self) -> MaskSplinesPy {
-     MaskSplinesPy(self.0.unbind())
-  }
     /// Active spline of masking layer.
     pub fn get_active(&self) -> PyResult<Option<MaskSpline<'py>>> {
         let x = self.bound().getattr("active")?;

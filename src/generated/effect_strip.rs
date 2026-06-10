@@ -13,59 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Sequence strip applying an effect on the images created by other strips.
-#[derive(Clone, Debug)]
-pub struct EffectStrip<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct EffectStripPy(pub Py<PyAny>);
-impl Clone for EffectStripPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl EffectStripPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> EffectStrip<'py> {
-        EffectStrip(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for EffectStrip<'py> {
-    const PYTHON_TYPE: &'static str = "EffectStrip";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for EffectStrip<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a EffectStrip<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for EffectStrip<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Sequence strip applying an effect on the images created by other strips.
+    EffectStrip, EffectStripPy, "EffectStrip"
+);
 impl<'py> IsStrip<'py> for EffectStrip<'py> {}
 impl<'py> IsEffectStrip<'py> for EffectStrip<'py> {}
-impl<'py> EffectStrip<'py> {
-  pub fn unbind(self) -> EffectStripPy {
-     EffectStripPy(self.0.unbind())
-  }
-}
 /// Sequence strip applying an effect on the images created by other strips.
 pub trait IsEffectStrip<'py>: IsStrip<'py> {
     /// Remove fields from video movies.

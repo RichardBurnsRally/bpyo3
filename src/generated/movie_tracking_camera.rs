@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Match-moving camera data for tracking.
-#[derive(Clone, Debug)]
-pub struct MovieTrackingCamera<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MovieTrackingCameraPy(pub Py<PyAny>);
-impl Clone for MovieTrackingCameraPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MovieTrackingCameraPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MovieTrackingCamera<'py> {
-        MovieTrackingCamera(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MovieTrackingCamera<'py> {
-    const PYTHON_TYPE: &'static str = "MovieTrackingCamera";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MovieTrackingCamera<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MovieTrackingCamera<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MovieTrackingCamera<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Match-moving camera data for tracking.
+    MovieTrackingCamera, MovieTrackingCameraPy, "MovieTrackingCamera"
+);
 impl<'py> MovieTrackingCamera<'py> {
-  pub fn unbind(self) -> MovieTrackingCameraPy {
-     MovieTrackingCameraPy(self.0.unbind())
-  }
     /// Distortion model used for camera lenses.
     pub fn get_distortion_model(&self) -> PyResult<MovieTrackingCameraDistortionModel> {
         let x = self.bound().getattr("distortion_model")?;

@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// General properties for Grease Pencil stroke sculpting tools.
-#[derive(Clone, Debug)]
-pub struct GPencilSculptSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GPencilSculptSettingsPy(pub Py<PyAny>);
-impl Clone for GPencilSculptSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GPencilSculptSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GPencilSculptSettings<'py> {
-        GPencilSculptSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GPencilSculptSettings<'py> {
-    const PYTHON_TYPE: &'static str = "GPencilSculptSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GPencilSculptSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GPencilSculptSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GPencilSculptSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// General properties for Grease Pencil stroke sculpting tools.
+    GPencilSculptSettings, GPencilSculptSettingsPy, "GPencilSculptSettings"
+);
 impl<'py> GPencilSculptSettings<'py> {
-  pub fn unbind(self) -> GPencilSculptSettingsPy {
-     GPencilSculptSettingsPy(self.0.unbind())
-  }
     pub fn get_guide(&self) -> PyResult<GPencilSculptGuide<'py>> {
         let x = self.bound().getattr("guide")?;
         if x.is_none() {

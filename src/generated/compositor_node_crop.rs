@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Crops image to a smaller region, either making the cropped area transparent or resizing the image.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeCrop<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeCropPy(pub Py<PyAny>);
-impl Clone for CompositorNodeCropPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeCropPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeCrop<'py> {
-        CompositorNodeCrop(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeCrop<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeCrop";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeCrop<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeCrop<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeCrop<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Crops image to a smaller region, either making the cropped area transparent or resizing the image.
+    CompositorNodeCrop, CompositorNodeCropPy, "CompositorNodeCrop"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeCrop<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeCrop<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeCrop<'py> {}
 impl<'py> CompositorNodeCrop<'py> {
-  pub fn unbind(self) -> CompositorNodeCropPy {
-     CompositorNodeCropPy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

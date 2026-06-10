@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Match moving settings.
-#[derive(Clone, Debug)]
-pub struct MovieTrackingSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MovieTrackingSettingsPy(pub Py<PyAny>);
-impl Clone for MovieTrackingSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MovieTrackingSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MovieTrackingSettings<'py> {
-        MovieTrackingSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MovieTrackingSettings<'py> {
-    const PYTHON_TYPE: &'static str = "MovieTrackingSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MovieTrackingSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MovieTrackingSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MovieTrackingSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Match moving settings.
+    MovieTrackingSettings, MovieTrackingSettingsPy, "MovieTrackingSettings"
+);
 impl<'py> MovieTrackingSettings<'py> {
-  pub fn unbind(self) -> MovieTrackingSettingsPy {
-     MovieTrackingSettingsPy(self.0.unbind())
-  }
     /// Limit speed of tracking to make visual feedback easier (this does not affect the tracking quality).
     pub fn get_speed(&self) -> PyResult<MovieTrackingSettingsSpeed> {
         let x = self.bound().getattr("speed")?;

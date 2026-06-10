@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct BoidRuleFight<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BoidRuleFightPy(pub Py<PyAny>);
-impl Clone for BoidRuleFightPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BoidRuleFightPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> BoidRuleFight<'py> {
-        BoidRuleFight(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for BoidRuleFight<'py> {
-    const PYTHON_TYPE: &'static str = "BoidRuleFight";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for BoidRuleFight<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a BoidRuleFight<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for BoidRuleFight<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    BoidRuleFight, BoidRuleFightPy, "BoidRuleFight"
+);
 impl<'py> IsBoidRule<'py> for BoidRuleFight<'py> {}
 impl<'py> BoidRuleFight<'py> {
-  pub fn unbind(self) -> BoidRuleFightPy {
-     BoidRuleFightPy(self.0.unbind())
-  }
     /// Attack boids at max this distance.
     pub fn get_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("distance")?;

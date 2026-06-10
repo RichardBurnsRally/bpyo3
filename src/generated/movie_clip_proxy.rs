@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Proxy parameters for a movie clip.
-#[derive(Clone, Debug)]
-pub struct MovieClipProxy<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MovieClipProxyPy(pub Py<PyAny>);
-impl Clone for MovieClipProxyPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MovieClipProxyPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MovieClipProxy<'py> {
-        MovieClipProxy(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MovieClipProxy<'py> {
-    const PYTHON_TYPE: &'static str = "MovieClipProxy";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MovieClipProxy<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MovieClipProxy<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MovieClipProxy<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Proxy parameters for a movie clip.
+    MovieClipProxy, MovieClipProxyPy, "MovieClipProxy"
+);
 impl<'py> MovieClipProxy<'py> {
-  pub fn unbind(self) -> MovieClipProxyPy {
-     MovieClipProxyPy(self.0.unbind())
-  }
     /// Build proxy resolution 25% of the original footage dimension.
     pub fn get_build_25(&self) -> PyResult<bool> {
         let x = self.bound().getattr("build_25")?;

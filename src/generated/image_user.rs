@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Parameters defining how an Image data-block is used by another data-block.
-#[derive(Clone, Debug)]
-pub struct ImageUser<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ImageUserPy(pub Py<PyAny>);
-impl Clone for ImageUserPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ImageUserPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ImageUser<'py> {
-        ImageUser(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ImageUser<'py> {
-    const PYTHON_TYPE: &'static str = "ImageUser";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ImageUser<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ImageUser<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ImageUser<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Parameters defining how an Image data-block is used by another data-block.
+    ImageUser, ImageUserPy, "ImageUser"
+);
 impl<'py> ImageUser<'py> {
-  pub fn unbind(self) -> ImageUserPy {
-     ImageUserPy(self.0.unbind())
-  }
     /// Always refresh image on frame changes.
     pub fn get_use_auto_refresh(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_refresh")?;

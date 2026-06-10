@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Modifier to cast to other shapes.
-#[derive(Clone, Debug)]
-pub struct CastModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CastModifierPy(pub Py<PyAny>);
-impl Clone for CastModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CastModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CastModifier<'py> {
-        CastModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CastModifier<'py> {
-    const PYTHON_TYPE: &'static str = "CastModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CastModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CastModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CastModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Modifier to cast to other shapes.
+    CastModifier, CastModifierPy, "CastModifier"
+);
 impl<'py> IsModifier<'py> for CastModifier<'py> {}
 impl<'py> CastModifier<'py> {
-  pub fn unbind(self) -> CastModifierPy {
-     CastModifierPy(self.0.unbind())
-  }
     /// Target object shape.
     pub fn get_cast_type(&self) -> PyResult<CastModifierCastType> {
         let x = self.bound().getattr("cast_type")?;

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve geometry instances from a collection.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeCollectionInfo<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeCollectionInfoPy(pub Py<PyAny>);
-impl Clone for GeometryNodeCollectionInfoPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeCollectionInfoPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeCollectionInfo<'py> {
-        GeometryNodeCollectionInfo(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeCollectionInfo<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeCollectionInfo";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeCollectionInfo<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeCollectionInfo<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeCollectionInfo<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve geometry instances from a collection.
+    GeometryNodeCollectionInfo, GeometryNodeCollectionInfoPy, "GeometryNodeCollectionInfo"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeCollectionInfo<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCollectionInfo<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCollectionInfo<'py> {}
 impl<'py> GeometryNodeCollectionInfo<'py> {
-  pub fn unbind(self) -> GeometryNodeCollectionInfoPy {
-     GeometryNodeCollectionInfoPy(self.0.unbind())
-  }
     /// The transformation of the instances output. Does not affect the internal geometry.
     pub fn get_transform_space(&self) -> PyResult<GeometryNodeCollectionInfoTransformSpace> {
         let x = self.bound().getattr("transform_space")?;

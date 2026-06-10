@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Node tree consisting of linked nodes used for geometries.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeTree<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeTreePy(pub Py<PyAny>);
-impl Clone for GeometryNodeTreePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeTreePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeTree<'py> {
-        GeometryNodeTree(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeTree<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeTree";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeTree<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeTree<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeTree<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Node tree consisting of linked nodes used for geometries.
+    GeometryNodeTree, GeometryNodeTreePy, "GeometryNodeTree"
+);
 impl<'py> IsNodeTree<'py> for GeometryNodeTree<'py> {}
 impl<'py> IsID<'py> for GeometryNodeTree<'py> {}
 impl<'py> GeometryNodeTree<'py> {
-  pub fn unbind(self) -> GeometryNodeTreePy {
-     GeometryNodeTreePy(self.0.unbind())
-  }
     /// The node group is used as a tool.
     pub fn get_is_tool(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_tool")?;

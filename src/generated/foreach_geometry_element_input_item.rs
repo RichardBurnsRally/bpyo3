@@ -57,55 +57,10 @@ impl BpyPropCollectionTarget for SetForeachGeometryElementInputItemTarget {
     }
 }
 
-#[derive(Clone, Debug)]
-pub struct ForeachGeometryElementInputItem<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ForeachGeometryElementInputItemPy(pub Py<PyAny>);
-impl Clone for ForeachGeometryElementInputItemPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ForeachGeometryElementInputItemPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ForeachGeometryElementInputItem<'py> {
-        ForeachGeometryElementInputItem(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ForeachGeometryElementInputItem<'py> {
-    const PYTHON_TYPE: &'static str = "ForeachGeometryElementInputItem";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ForeachGeometryElementInputItem<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ForeachGeometryElementInputItem<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ForeachGeometryElementInputItem<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    ForeachGeometryElementInputItem, ForeachGeometryElementInputItemPy, "ForeachGeometryElementInputItem"
+);
 impl<'py> ForeachGeometryElementInputItem<'py> {
-  pub fn unbind(self) -> ForeachGeometryElementInputItemPy {
-     ForeachGeometryElementInputItemPy(self.0.unbind())
-  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

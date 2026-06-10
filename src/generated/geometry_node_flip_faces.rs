@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Reverse the order of the vertices and edges of selected faces, flipping their normal direction.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeFlipFaces<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeFlipFacesPy(pub Py<PyAny>);
-impl Clone for GeometryNodeFlipFacesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeFlipFacesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeFlipFaces<'py> {
-        GeometryNodeFlipFaces(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeFlipFaces<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeFlipFaces";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeFlipFaces<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeFlipFaces<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeFlipFaces<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Reverse the order of the vertices and edges of selected faces, flipping their normal direction.
+    GeometryNodeFlipFaces, GeometryNodeFlipFacesPy, "GeometryNodeFlipFaces"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeFlipFaces<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeFlipFaces<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeFlipFaces<'py> {}
 impl<'py> GeometryNodeFlipFaces<'py> {
-  pub fn unbind(self) -> GeometryNodeFlipFacesPy {
-     GeometryNodeFlipFacesPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeFlipFacesInputNodeSocketGeometry {

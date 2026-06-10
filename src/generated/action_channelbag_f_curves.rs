@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of F-Curves for a specific action slot, on a specific strip.
-#[derive(Clone, Debug)]
-pub struct ActionChannelbagFCurves<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ActionChannelbagFCurvesPy(pub Py<PyAny>);
-impl Clone for ActionChannelbagFCurvesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ActionChannelbagFCurvesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ActionChannelbagFCurves<'py> {
-        ActionChannelbagFCurves(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ActionChannelbagFCurves<'py> {
-    const PYTHON_TYPE: &'static str = "ActionChannelbagFCurves";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ActionChannelbagFCurves<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ActionChannelbagFCurves<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ActionChannelbagFCurves<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of F-Curves for a specific action slot, on a specific strip.
+    ActionChannelbagFCurves, ActionChannelbagFCurvesPy, "ActionChannelbagFCurves"
+);
 impl<'py> ActionChannelbagFCurves<'py> {
-  pub fn unbind(self) -> ActionChannelbagFCurvesPy {
-     ActionChannelbagFCurvesPy(self.0.unbind())
-  }
     /// Add an F-Curve to the channelbag.
     pub fn new(
         &self,

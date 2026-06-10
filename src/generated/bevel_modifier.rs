@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Bevel modifier to make edges and vertices more rounded.
-#[derive(Clone, Debug)]
-pub struct BevelModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BevelModifierPy(pub Py<PyAny>);
-impl Clone for BevelModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BevelModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> BevelModifier<'py> {
-        BevelModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for BevelModifier<'py> {
-    const PYTHON_TYPE: &'static str = "BevelModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for BevelModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a BevelModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for BevelModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Bevel modifier to make edges and vertices more rounded.
+    BevelModifier, BevelModifierPy, "BevelModifier"
+);
 impl<'py> IsModifier<'py> for BevelModifier<'py> {}
 impl<'py> BevelModifier<'py> {
-  pub fn unbind(self) -> BevelModifierPy {
-     BevelModifierPy(self.0.unbind())
-  }
     /// Bevel amount.
     pub fn get_width(&self) -> PyResult<f32> {
         let x = self.bound().getattr("width")?;

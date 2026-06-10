@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Input the current scene time in seconds or frames.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeSceneTime<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeSceneTimePy(pub Py<PyAny>);
-impl Clone for CompositorNodeSceneTimePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeSceneTimePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeSceneTime<'py> {
-        CompositorNodeSceneTime(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeSceneTime<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeSceneTime";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeSceneTime<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeSceneTime<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeSceneTime<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Input the current scene time in seconds or frames.
+    CompositorNodeSceneTime, CompositorNodeSceneTimePy, "CompositorNodeSceneTime"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeSceneTime<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeSceneTime<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeSceneTime<'py> {}
 impl<'py> CompositorNodeSceneTime<'py> {
-  pub fn unbind(self) -> CompositorNodeSceneTimePy {
-     CompositorNodeSceneTimePy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

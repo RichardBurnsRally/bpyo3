@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Settings for object participating in Rigid Body Simulation.
-#[derive(Clone, Debug)]
-pub struct RigidBodyObject<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct RigidBodyObjectPy(pub Py<PyAny>);
-impl Clone for RigidBodyObjectPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl RigidBodyObjectPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> RigidBodyObject<'py> {
-        RigidBodyObject(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for RigidBodyObject<'py> {
-    const PYTHON_TYPE: &'static str = "RigidBodyObject";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for RigidBodyObject<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a RigidBodyObject<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for RigidBodyObject<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Settings for object participating in Rigid Body Simulation.
+    RigidBodyObject, RigidBodyObjectPy, "RigidBodyObject"
+);
 impl<'py> RigidBodyObject<'py> {
-  pub fn unbind(self) -> RigidBodyObjectPy {
-     RigidBodyObjectPy(self.0.unbind())
-  }
     /// Role of object in Rigid Body Simulations.
     pub fn get_type(&self) -> PyResult<RigidbodyObjectTypeItems> {
         let x = self.bound().getattr("type")?;

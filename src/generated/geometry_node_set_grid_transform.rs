@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Set the transform for the grid from index space into object space..
-#[derive(Clone, Debug)]
-pub struct GeometryNodeSetGridTransform<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeSetGridTransformPy(pub Py<PyAny>);
-impl Clone for GeometryNodeSetGridTransformPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeSetGridTransformPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSetGridTransform<'py> {
-        GeometryNodeSetGridTransform(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeSetGridTransform<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeSetGridTransform";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeSetGridTransform<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeSetGridTransform<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeSetGridTransform<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Set the transform for the grid from index space into object space..
+    GeometryNodeSetGridTransform, GeometryNodeSetGridTransformPy, "GeometryNodeSetGridTransform"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeSetGridTransform<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetGridTransform<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetGridTransform<'py> {}
 impl<'py> GeometryNodeSetGridTransform<'py> {
-  pub fn unbind(self) -> GeometryNodeSetGridTransformPy {
-     GeometryNodeSetGridTransformPy(self.0.unbind())
-  }
     /// Node socket data type.
     pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("data_type")?;

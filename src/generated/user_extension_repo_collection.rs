@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of user extension repositories.
-#[derive(Clone, Debug)]
-pub struct UserExtensionRepoCollection<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct UserExtensionRepoCollectionPy(pub Py<PyAny>);
-impl Clone for UserExtensionRepoCollectionPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl UserExtensionRepoCollectionPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> UserExtensionRepoCollection<'py> {
-        UserExtensionRepoCollection(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for UserExtensionRepoCollection<'py> {
-    const PYTHON_TYPE: &'static str = "UserExtensionRepoCollection";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for UserExtensionRepoCollection<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a UserExtensionRepoCollection<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for UserExtensionRepoCollection<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of user extension repositories.
+    UserExtensionRepoCollection, UserExtensionRepoCollectionPy, "UserExtensionRepoCollection"
+);
 impl<'py> UserExtensionRepoCollection<'py> {
-  pub fn unbind(self) -> UserExtensionRepoCollectionPy {
-     UserExtensionRepoCollectionPy(self.0.unbind())
-  }
 }
 impl<'py> IsBpyPropCollection<'py> for UserExtensionRepoCollection<'py> {
     type Item = UserExtensionRepo<'py>;

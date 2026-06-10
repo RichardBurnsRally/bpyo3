@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of RetimingKey.
-#[derive(Clone, Debug)]
-pub struct RetimingKeys<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct RetimingKeysPy(pub Py<PyAny>);
-impl Clone for RetimingKeysPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl RetimingKeysPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> RetimingKeys<'py> {
-        RetimingKeys(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for RetimingKeys<'py> {
-    const PYTHON_TYPE: &'static str = "RetimingKeys";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for RetimingKeys<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a RetimingKeys<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for RetimingKeys<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of RetimingKey.
+    RetimingKeys, RetimingKeysPy, "RetimingKeys"
+);
 impl<'py> RetimingKeys<'py> {
-  pub fn unbind(self) -> RetimingKeysPy {
-     RetimingKeysPy(self.0.unbind())
-  }
     /// Add retiming key.
     pub fn add(
         &self,

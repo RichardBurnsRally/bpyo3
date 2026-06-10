@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection socket of a node.
-#[derive(Clone, Debug)]
-pub struct NodeTreeInterfaceSocketCollection<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeTreeInterfaceSocketCollectionPy(pub Py<PyAny>);
-impl Clone for NodeTreeInterfaceSocketCollectionPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeTreeInterfaceSocketCollectionPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeTreeInterfaceSocketCollection<'py> {
-        NodeTreeInterfaceSocketCollection(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketCollection<'py> {
-    const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketCollection";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeTreeInterfaceSocketCollection<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeTreeInterfaceSocketCollection<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketCollection<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection socket of a node.
+    NodeTreeInterfaceSocketCollection, NodeTreeInterfaceSocketCollectionPy, "NodeTreeInterfaceSocketCollection"
+);
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketCollection<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketCollection<'py> {}
 impl<'py> NodeTreeInterfaceSocketCollection<'py> {
-  pub fn unbind(self) -> NodeTreeInterfaceSocketCollectionPy {
-     NodeTreeInterfaceSocketCollectionPy(self.0.unbind())
-  }
     /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("default_value")?;

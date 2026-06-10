@@ -400,58 +400,11 @@ impl BpyPropCollectionTarget for SetStripTarget {
     }
 }
 
-/// Sequence strip in the sequence editor.
-#[derive(Clone, Debug)]
-pub struct Strip<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct StripPy(pub Py<PyAny>);
-impl Clone for StripPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl StripPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Strip<'py> {
-        Strip(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Strip<'py> {
-    const PYTHON_TYPE: &'static str = "Strip";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Strip<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Strip<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Strip<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Sequence strip in the sequence editor.
+    Strip, StripPy, "Strip"
+);
 impl<'py> IsStrip<'py> for Strip<'py> {}
-impl<'py> Strip<'py> {
-  pub fn unbind(self) -> StripPy {
-     StripPy(self.0.unbind())
-  }
-}
 /// Sequence strip in the sequence editor.
 pub trait IsStrip<'py>: BpyStruct<'py> {
     fn get_name(&self) -> PyResult<String> {

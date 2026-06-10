@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct GeometryNodeRepeatOutput<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeRepeatOutputPy(pub Py<PyAny>);
-impl Clone for GeometryNodeRepeatOutputPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeRepeatOutputPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeRepeatOutput<'py> {
-        GeometryNodeRepeatOutput(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeRepeatOutput<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeRepeatOutput";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeRepeatOutput<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeRepeatOutput<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeRepeatOutput<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    GeometryNodeRepeatOutput, GeometryNodeRepeatOutputPy, "GeometryNodeRepeatOutput"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeRepeatOutput<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeRepeatOutput<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeRepeatOutput<'py> {}
 impl<'py> GeometryNodeRepeatOutput<'py> {
-  pub fn unbind(self) -> GeometryNodeRepeatOutputPy {
-     GeometryNodeRepeatOutputPy(self.0.unbind())
-  }
     pub fn get_repeat_items(&self) -> PyResult<NodeGeometryRepeatOutputItems<'py>> {
         let x = self.bound().getattr("repeat_items")?;
         x.extract()

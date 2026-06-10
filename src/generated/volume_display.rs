@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Volume object display settings for 3D viewport.
-#[derive(Clone, Debug)]
-pub struct VolumeDisplay<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct VolumeDisplayPy(pub Py<PyAny>);
-impl Clone for VolumeDisplayPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl VolumeDisplayPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> VolumeDisplay<'py> {
-        VolumeDisplay(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for VolumeDisplay<'py> {
-    const PYTHON_TYPE: &'static str = "VolumeDisplay";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for VolumeDisplay<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a VolumeDisplay<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for VolumeDisplay<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Volume object display settings for 3D viewport.
+    VolumeDisplay, VolumeDisplayPy, "VolumeDisplay"
+);
 impl<'py> VolumeDisplay<'py> {
-  pub fn unbind(self) -> VolumeDisplayPy {
-     VolumeDisplayPy(self.0.unbind())
-  }
     /// Thickness of volume display in the viewport.
     pub fn get_density(&self) -> PyResult<f32> {
         let x = self.bound().getattr("density")?;

@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Graph Editor space data.
-#[derive(Clone, Debug)]
-pub struct SpaceGraphEditor<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SpaceGraphEditorPy(pub Py<PyAny>);
-impl Clone for SpaceGraphEditorPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SpaceGraphEditorPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceGraphEditor<'py> {
-        SpaceGraphEditor(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SpaceGraphEditor<'py> {
-    const PYTHON_TYPE: &'static str = "SpaceGraphEditor";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SpaceGraphEditor<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SpaceGraphEditor<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SpaceGraphEditor<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Graph Editor space data.
+    SpaceGraphEditor, SpaceGraphEditorPy, "SpaceGraphEditor"
+);
 impl<'py> IsSpace<'py> for SpaceGraphEditor<'py> {}
 impl<'py> SpaceGraphEditor<'py> {
-  pub fn unbind(self) -> SpaceGraphEditorPy {
-     SpaceGraphEditorPy(self.0.unbind())
-  }
     pub fn get_show_region_footer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_footer")?;
         x.extract()

@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Thickness based on the direction of the stroke.
-#[derive(Clone, Debug)]
-pub struct LineStyleThicknessModifier_Tangent<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LineStyleThicknessModifier_TangentPy(pub Py<PyAny>);
-impl Clone for LineStyleThicknessModifier_TangentPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LineStyleThicknessModifier_TangentPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleThicknessModifier_Tangent<'py> {
-        LineStyleThicknessModifier_Tangent(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LineStyleThicknessModifier_Tangent<'py> {
-    const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier_Tangent";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LineStyleThicknessModifier_Tangent<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LineStyleThicknessModifier_Tangent<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LineStyleThicknessModifier_Tangent<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Thickness based on the direction of the stroke.
+    LineStyleThicknessModifier_Tangent, LineStyleThicknessModifier_TangentPy, "LineStyleThicknessModifier_Tangent"
+);
 impl<'py> IsLineStyleThicknessModifier<'py> for LineStyleThicknessModifier_Tangent<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleThicknessModifier_Tangent<'py> {}
 impl<'py> LineStyleThicknessModifier_Tangent<'py> {
-  pub fn unbind(self) -> LineStyleThicknessModifier_TangentPy {
-     LineStyleThicknessModifier_TangentPy(self.0.unbind())
-  }
     /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleThicknessModifierTypeItems> {
         let x = self.bound().getattr("type")?;

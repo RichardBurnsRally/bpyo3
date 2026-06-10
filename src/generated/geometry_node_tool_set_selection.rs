@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Set selection of the edited geometry, for tool execution.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeToolSetSelection<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeToolSetSelectionPy(pub Py<PyAny>);
-impl Clone for GeometryNodeToolSetSelectionPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeToolSetSelectionPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeToolSetSelection<'py> {
-        GeometryNodeToolSetSelection(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeToolSetSelection<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeToolSetSelection";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeToolSetSelection<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeToolSetSelection<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeToolSetSelection<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Set selection of the edited geometry, for tool execution.
+    GeometryNodeToolSetSelection, GeometryNodeToolSetSelectionPy, "GeometryNodeToolSetSelection"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeToolSetSelection<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeToolSetSelection<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeToolSetSelection<'py> {}
 impl<'py> GeometryNodeToolSetSelection<'py> {
-  pub fn unbind(self) -> GeometryNodeToolSetSelectionPy {
-     GeometryNodeToolSetSelectionPy(self.0.unbind())
-  }
     pub fn get_domain(&self) -> PyResult<AttributeDomainPointEdgeFaceCurveItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()

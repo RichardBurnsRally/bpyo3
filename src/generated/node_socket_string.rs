@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// String socket of a node.
-#[derive(Clone, Debug)]
-pub struct NodeSocketString<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeSocketStringPy(pub Py<PyAny>);
-impl Clone for NodeSocketStringPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeSocketStringPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSocketString<'py> {
-        NodeSocketString(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeSocketString<'py> {
-    const PYTHON_TYPE: &'static str = "NodeSocketString";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeSocketString<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeSocketString<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeSocketString<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// String socket of a node.
+    NodeSocketString, NodeSocketStringPy, "NodeSocketString"
+);
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketString<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketString<'py> {}
 impl<'py> NodeSocketString<'py> {
-  pub fn unbind(self) -> NodeSocketStringPy {
-     NodeSocketStringPy(self.0.unbind())
-  }
     /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<String> {
         let x = self.bound().getattr("default_value")?;

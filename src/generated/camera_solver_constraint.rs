@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Lock motion to the reconstructed camera movement.
-#[derive(Clone, Debug)]
-pub struct CameraSolverConstraint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CameraSolverConstraintPy(pub Py<PyAny>);
-impl Clone for CameraSolverConstraintPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CameraSolverConstraintPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CameraSolverConstraint<'py> {
-        CameraSolverConstraint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CameraSolverConstraint<'py> {
-    const PYTHON_TYPE: &'static str = "CameraSolverConstraint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CameraSolverConstraint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CameraSolverConstraint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CameraSolverConstraint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Lock motion to the reconstructed camera movement.
+    CameraSolverConstraint, CameraSolverConstraintPy, "CameraSolverConstraint"
+);
 impl<'py> IsConstraint<'py> for CameraSolverConstraint<'py> {}
 impl<'py> CameraSolverConstraint<'py> {
-  pub fn unbind(self) -> CameraSolverConstraintPy {
-     CameraSolverConstraintPy(self.0.unbind())
-  }
     /// Movie Clip to get tracking data from.
     pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
         let x = self.bound().getattr("clip")?;

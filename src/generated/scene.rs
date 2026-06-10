@@ -550,57 +550,12 @@ impl BpyPropCollectionTarget for SetSceneTarget {
     }
 }
 
-/// Scene data-block, consisting in objects and defining time and render related settings.
-#[derive(Clone, Debug)]
-pub struct Scene<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ScenePy(pub Py<PyAny>);
-impl Clone for ScenePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ScenePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Scene<'py> {
-        Scene(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Scene<'py> {
-    const PYTHON_TYPE: &'static str = "Scene";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Scene<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Scene<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Scene<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Scene data-block, consisting in objects and defining time and render related settings.
+    Scene, ScenePy, "Scene"
+);
 impl<'py> IsID<'py> for Scene<'py> {}
 impl<'py> Scene<'py> {
-  pub fn unbind(self) -> ScenePy {
-     ScenePy(self.0.unbind())
-  }
     /// Active camera, used for rendering the scene.
     pub fn get_camera(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("camera")?;

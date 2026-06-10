@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Image socket of a node.
-#[derive(Clone, Debug)]
-pub struct NodeSocketImage<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeSocketImagePy(pub Py<PyAny>);
-impl Clone for NodeSocketImagePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeSocketImagePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSocketImage<'py> {
-        NodeSocketImage(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeSocketImage<'py> {
-    const PYTHON_TYPE: &'static str = "NodeSocketImage";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeSocketImage<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeSocketImage<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeSocketImage<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Image socket of a node.
+    NodeSocketImage, NodeSocketImagePy, "NodeSocketImage"
+);
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketImage<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketImage<'py> {}
 impl<'py> NodeSocketImage<'py> {
-  pub fn unbind(self) -> NodeSocketImagePy {
-     NodeSocketImagePy(self.0.unbind())
-  }
     /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<Option<Image<'py>>> {
         let x = self.bound().getattr("default_value")?;

@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Floating-point number socket of a node.
-#[derive(Clone, Debug)]
-pub struct NodeSocketFloat<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeSocketFloatPy(pub Py<PyAny>);
-impl Clone for NodeSocketFloatPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeSocketFloatPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSocketFloat<'py> {
-        NodeSocketFloat(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeSocketFloat<'py> {
-    const PYTHON_TYPE: &'static str = "NodeSocketFloat";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeSocketFloat<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeSocketFloat<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeSocketFloat<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Floating-point number socket of a node.
+    NodeSocketFloat, NodeSocketFloatPy, "NodeSocketFloat"
+);
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketFloat<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketFloat<'py> {}
 impl<'py> NodeSocketFloat<'py> {
-  pub fn unbind(self) -> NodeSocketFloatPy {
-     NodeSocketFloatPy(self.0.unbind())
-  }
     /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<f32> {
         let x = self.bound().getattr("default_value")?;

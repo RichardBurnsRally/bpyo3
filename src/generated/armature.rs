@@ -180,57 +180,12 @@ impl BpyPropCollectionTarget for SetArmatureTarget {
     }
 }
 
-/// Armature data-block containing a hierarchy of bones, usually used for rigging characters.
-#[derive(Clone, Debug)]
-pub struct Armature<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ArmaturePy(pub Py<PyAny>);
-impl Clone for ArmaturePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ArmaturePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Armature<'py> {
-        Armature(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Armature<'py> {
-    const PYTHON_TYPE: &'static str = "Armature";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Armature<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Armature<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Armature<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Armature data-block containing a hierarchy of bones, usually used for rigging characters.
+    Armature, ArmaturePy, "Armature"
+);
 impl<'py> IsID<'py> for Armature<'py> {}
 impl<'py> Armature<'py> {
-  pub fn unbind(self) -> ArmaturePy {
-     ArmaturePy(self.0.unbind())
-  }
     /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;

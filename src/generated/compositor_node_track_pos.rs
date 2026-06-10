@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Provide information about motion tracking points, such as x and y values.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeTrackPos<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeTrackPosPy(pub Py<PyAny>);
-impl Clone for CompositorNodeTrackPosPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeTrackPosPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeTrackPos<'py> {
-        CompositorNodeTrackPos(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeTrackPos<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeTrackPos";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeTrackPos<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeTrackPos<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeTrackPos<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Provide information about motion tracking points, such as x and y values.
+    CompositorNodeTrackPos, CompositorNodeTrackPosPy, "CompositorNodeTrackPos"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeTrackPos<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeTrackPos<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeTrackPos<'py> {}
 impl<'py> CompositorNodeTrackPos<'py> {
-  pub fn unbind(self) -> CompositorNodeTrackPosPy {
-     CompositorNodeTrackPosPy(self.0.unbind())
-  }
     pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
         let x = self.bound().getattr("clip")?;
         x.extract()

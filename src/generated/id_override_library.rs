@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Struct gathering all data needed by overridden linked IDs.
-#[derive(Clone, Debug)]
-pub struct IDOverrideLibrary<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct IDOverrideLibraryPy(pub Py<PyAny>);
-impl Clone for IDOverrideLibraryPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl IDOverrideLibraryPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> IDOverrideLibrary<'py> {
-        IDOverrideLibrary(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for IDOverrideLibrary<'py> {
-    const PYTHON_TYPE: &'static str = "IDOverrideLibrary";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for IDOverrideLibrary<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a IDOverrideLibrary<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for IDOverrideLibrary<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Struct gathering all data needed by overridden linked IDs.
+    IDOverrideLibrary, IDOverrideLibraryPy, "IDOverrideLibrary"
+);
 impl<'py> IDOverrideLibrary<'py> {
-  pub fn unbind(self) -> IDOverrideLibraryPy {
-     IDOverrideLibraryPy(self.0.unbind())
-  }
     /// Linked ID used as reference by this override.
     pub fn get_reference(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("reference")?;

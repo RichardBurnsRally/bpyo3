@@ -240,58 +240,11 @@ impl BpyPropCollectionTarget for SetSomeModifierTarget {
     }
 }
 
-/// Modifier affecting the geometry data of an object.
-#[derive(Clone, Debug)]
-pub struct Modifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ModifierPy(pub Py<PyAny>);
-impl Clone for ModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Modifier<'py> {
-        Modifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Modifier<'py> {
-    const PYTHON_TYPE: &'static str = "Modifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Modifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Modifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Modifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Modifier affecting the geometry data of an object.
+    Modifier, ModifierPy, "Modifier"
+);
 impl<'py> IsModifier<'py> for Modifier<'py> {}
-impl<'py> Modifier<'py> {
-  pub fn unbind(self) -> ModifierPy {
-     ModifierPy(self.0.unbind())
-  }
-}
 /// Modifier affecting the geometry data of an object.
 pub trait IsModifier<'py>: BpyStruct<'py> {
     /// Modifier name.

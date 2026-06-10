@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Visualize data from inside a node graph, in the image editor or as a backdrop.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeViewer<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeViewerPy(pub Py<PyAny>);
-impl Clone for CompositorNodeViewerPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeViewerPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeViewer<'py> {
-        CompositorNodeViewer(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeViewer<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeViewer";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeViewer<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeViewer<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeViewer<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Visualize data from inside a node graph, in the image editor or as a backdrop.
+    CompositorNodeViewer, CompositorNodeViewerPy, "CompositorNodeViewer"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeViewer<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeViewer<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeViewer<'py> {}
 impl<'py> CompositorNodeViewer<'py> {
-  pub fn unbind(self) -> CompositorNodeViewerPy {
-     CompositorNodeViewerPy(self.0.unbind())
-  }
     pub fn get_ui_shortcut(&self) -> PyResult<i64> {
         let x = self.bound().getattr("ui_shortcut")?;
         x.extract()

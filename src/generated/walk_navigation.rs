@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Walk navigation settings.
-#[derive(Clone, Debug)]
-pub struct WalkNavigation<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct WalkNavigationPy(pub Py<PyAny>);
-impl Clone for WalkNavigationPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl WalkNavigationPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> WalkNavigation<'py> {
-        WalkNavigation(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for WalkNavigation<'py> {
-    const PYTHON_TYPE: &'static str = "WalkNavigation";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for WalkNavigation<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a WalkNavigation<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for WalkNavigation<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Walk navigation settings.
+    WalkNavigation, WalkNavigationPy, "WalkNavigation"
+);
 impl<'py> WalkNavigation<'py> {
-  pub fn unbind(self) -> WalkNavigationPy {
-     WalkNavigationPy(self.0.unbind())
-  }
     /// Speed factor for when looking around, high values mean faster mouse movement.
     pub fn get_mouse_speed(&self) -> PyResult<f32> {
         let x = self.bound().getattr("mouse_speed")?;

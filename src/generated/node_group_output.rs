@@ -13,61 +13,16 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Output data from inside of a node group.
-#[derive(Clone, Debug)]
-pub struct NodeGroupOutput<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeGroupOutputPy(pub Py<PyAny>);
-impl Clone for NodeGroupOutputPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeGroupOutputPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeGroupOutput<'py> {
-        NodeGroupOutput(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeGroupOutput<'py> {
-    const PYTHON_TYPE: &'static str = "NodeGroupOutput";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeGroupOutput<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeGroupOutput<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeGroupOutput<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Output data from inside of a node group.
+    NodeGroupOutput, NodeGroupOutputPy, "NodeGroupOutput"
+);
 impl<'py> IsNodeInternal<'py> for NodeGroupOutput<'py> {}
 impl<'py> IsNode<'py> for NodeGroupOutput<'py> {}
 impl<'py> IsCompositorNode<'py> for NodeGroupOutput<'py> {}
 impl<'py> IsGeometryNode<'py> for NodeGroupOutput<'py> {}
 impl<'py> IsShaderNode<'py> for NodeGroupOutput<'py> {}
 impl<'py> NodeGroupOutput<'py> {
-  pub fn unbind(self) -> NodeGroupOutputPy {
-     NodeGroupOutputPy(self.0.unbind())
-  }
     /// True if this node is used as the active group output.
     pub fn get_is_active_output(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_active_output")?;

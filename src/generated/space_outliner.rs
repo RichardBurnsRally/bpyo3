@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Outliner space data.
-#[derive(Clone, Debug)]
-pub struct SpaceOutliner<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SpaceOutlinerPy(pub Py<PyAny>);
-impl Clone for SpaceOutlinerPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SpaceOutlinerPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceOutliner<'py> {
-        SpaceOutliner(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SpaceOutliner<'py> {
-    const PYTHON_TYPE: &'static str = "SpaceOutliner";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SpaceOutliner<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SpaceOutliner<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SpaceOutliner<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Outliner space data.
+    SpaceOutliner, SpaceOutlinerPy, "SpaceOutliner"
+);
 impl<'py> IsSpace<'py> for SpaceOutliner<'py> {}
 impl<'py> SpaceOutliner<'py> {
-  pub fn unbind(self) -> SpaceOutlinerPy {
-     SpaceOutlinerPy(self.0.unbind())
-  }
     /// Type of information to display.
     pub fn get_display_mode(&self) -> PyResult<SpaceOutlinerDisplayMode> {
         let x = self.bound().getattr("display_mode")?;

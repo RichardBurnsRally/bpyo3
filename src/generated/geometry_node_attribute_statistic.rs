@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Calculate statistics about a data set from a field evaluated on a geometry.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeAttributeStatistic<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeAttributeStatisticPy(pub Py<PyAny>);
-impl Clone for GeometryNodeAttributeStatisticPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeAttributeStatisticPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeAttributeStatistic<'py> {
-        GeometryNodeAttributeStatistic(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeAttributeStatistic<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeAttributeStatistic";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeAttributeStatistic<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeAttributeStatistic<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeAttributeStatistic<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Calculate statistics about a data set from a field evaluated on a geometry.
+    GeometryNodeAttributeStatistic, GeometryNodeAttributeStatisticPy, "GeometryNodeAttributeStatistic"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeAttributeStatistic<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeAttributeStatistic<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeAttributeStatistic<'py> {}
 impl<'py> GeometryNodeAttributeStatistic<'py> {
-  pub fn unbind(self) -> GeometryNodeAttributeStatisticPy {
-     GeometryNodeAttributeStatisticPy(self.0.unbind())
-  }
     /// The data type the attribute is converted to before calculating the results.
     pub fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
         let x = self.bound().getattr("data_type")?;

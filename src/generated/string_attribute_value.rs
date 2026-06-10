@@ -44,56 +44,11 @@ impl BpyPropCollectionTarget for SetStringAttributeValueTarget {
     }
 }
 
-/// String value in geometry attribute.
-#[derive(Clone, Debug)]
-pub struct StringAttributeValue<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct StringAttributeValuePy(pub Py<PyAny>);
-impl Clone for StringAttributeValuePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl StringAttributeValuePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> StringAttributeValue<'py> {
-        StringAttributeValue(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for StringAttributeValue<'py> {
-    const PYTHON_TYPE: &'static str = "StringAttributeValue";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for StringAttributeValue<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a StringAttributeValue<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for StringAttributeValue<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// String value in geometry attribute.
+    StringAttributeValue, StringAttributeValuePy, "StringAttributeValue"
+);
 impl<'py> StringAttributeValue<'py> {
-  pub fn unbind(self) -> StringAttributeValuePy {
-     StringAttributeValuePy(self.0.unbind())
-  }
     pub fn get_value(&self) -> PyResult<String> {
         let x = self.bound().getattr("value")?;
         x.extract()

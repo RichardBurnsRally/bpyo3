@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Theme properties shared by different editors.
-#[derive(Clone, Debug)]
-pub struct ThemeCommon<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ThemeCommonPy(pub Py<PyAny>);
-impl Clone for ThemeCommonPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ThemeCommonPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeCommon<'py> {
-        ThemeCommon(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ThemeCommon<'py> {
-    const PYTHON_TYPE: &'static str = "ThemeCommon";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ThemeCommon<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ThemeCommon<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ThemeCommon<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Theme properties shared by different editors.
+    ThemeCommon, ThemeCommonPy, "ThemeCommon"
+);
 impl<'py> ThemeCommon<'py> {
-  pub fn unbind(self) -> ThemeCommonPy {
-     ThemeCommonPy(self.0.unbind())
-  }
     pub fn get_anim(&self) -> PyResult<ThemeCommonAnim<'py>> {
         let x = self.bound().getattr("anim")?;
         if x.is_none() {

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Find the shortest paths along mesh edges to selected end vertices, with customizable cost per edge.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeInputShortestEdgePaths<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeInputShortestEdgePathsPy(pub Py<PyAny>);
-impl Clone for GeometryNodeInputShortestEdgePathsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeInputShortestEdgePathsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputShortestEdgePaths<'py> {
-        GeometryNodeInputShortestEdgePaths(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeInputShortestEdgePaths<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeInputShortestEdgePaths";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeInputShortestEdgePaths<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeInputShortestEdgePaths<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeInputShortestEdgePaths<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Find the shortest paths along mesh edges to selected end vertices, with customizable cost per edge.
+    GeometryNodeInputShortestEdgePaths, GeometryNodeInputShortestEdgePathsPy, "GeometryNodeInputShortestEdgePaths"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputShortestEdgePaths<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputShortestEdgePaths<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputShortestEdgePaths<'py> {}
 impl<'py> GeometryNodeInputShortestEdgePaths<'py> {
-  pub fn unbind(self) -> GeometryNodeInputShortestEdgePathsPy {
-     GeometryNodeInputShortestEdgePathsPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInputShortestEdgePathsInputNodeSocketBool {

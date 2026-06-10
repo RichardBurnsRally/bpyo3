@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Path to data that is viewed.
-#[derive(Clone, Debug)]
-pub struct ViewerPath<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ViewerPathPy(pub Py<PyAny>);
-impl Clone for ViewerPathPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ViewerPathPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ViewerPath<'py> {
-        ViewerPath(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ViewerPath<'py> {
-    const PYTHON_TYPE: &'static str = "ViewerPath";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ViewerPath<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ViewerPath<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ViewerPath<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Path to data that is viewed.
+    ViewerPath, ViewerPathPy, "ViewerPath"
+);
 impl<'py> ViewerPath<'py> {
-  pub fn unbind(self) -> ViewerPathPy {
-     ViewerPathPy(self.0.unbind())
-  }
     pub fn get_path(&self) -> PyResult<BpyPropCollection<'py, SomeViewerPathElem<'py>>> {
         let x = self.bound().getattr("path")?;
         x.extract()

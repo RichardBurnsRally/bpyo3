@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Split a geometry into two geometry outputs based on a selection.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeSeparateGeometry<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeSeparateGeometryPy(pub Py<PyAny>);
-impl Clone for GeometryNodeSeparateGeometryPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeSeparateGeometryPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSeparateGeometry<'py> {
-        GeometryNodeSeparateGeometry(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeSeparateGeometry<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeSeparateGeometry";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeSeparateGeometry<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeSeparateGeometry<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeSeparateGeometry<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Split a geometry into two geometry outputs based on a selection.
+    GeometryNodeSeparateGeometry, GeometryNodeSeparateGeometryPy, "GeometryNodeSeparateGeometry"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeSeparateGeometry<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSeparateGeometry<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSeparateGeometry<'py> {}
 impl<'py> GeometryNodeSeparateGeometry<'py> {
-  pub fn unbind(self) -> GeometryNodeSeparateGeometryPy {
-     GeometryNodeSeparateGeometryPy(self.0.unbind())
-  }
     /// Which domain to separate on.
     pub fn get_domain(&self) -> PyResult<AttributeDomainWithoutCornerItems> {
         let x = self.bound().getattr("domain")?;

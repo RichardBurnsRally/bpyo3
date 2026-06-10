@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Geometry attribute that stores a 4 by 4 float matrix.
-#[derive(Clone, Debug)]
-pub struct Float4x4Attribute<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct Float4x4AttributePy(pub Py<PyAny>);
-impl Clone for Float4x4AttributePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl Float4x4AttributePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Float4x4Attribute<'py> {
-        Float4x4Attribute(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Float4x4Attribute<'py> {
-    const PYTHON_TYPE: &'static str = "Float4x4Attribute";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Float4x4Attribute<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Float4x4Attribute<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Float4x4Attribute<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Geometry attribute that stores a 4 by 4 float matrix.
+    Float4x4Attribute, Float4x4AttributePy, "Float4x4Attribute"
+);
 impl<'py> IsAttribute<'py> for Float4x4Attribute<'py> {}
 impl<'py> Float4x4Attribute<'py> {
-  pub fn unbind(self) -> Float4x4AttributePy {
-     Float4x4AttributePy(self.0.unbind())
-  }
     pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, Float4x4AttributeValue<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()

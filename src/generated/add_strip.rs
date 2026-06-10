@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Add Strip.
-#[derive(Clone, Debug)]
-pub struct AddStrip<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct AddStripPy(pub Py<PyAny>);
-impl Clone for AddStripPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl AddStripPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> AddStrip<'py> {
-        AddStrip(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for AddStrip<'py> {
-    const PYTHON_TYPE: &'static str = "AddStrip";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for AddStrip<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a AddStrip<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for AddStrip<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Add Strip.
+    AddStrip, AddStripPy, "AddStrip"
+);
 impl<'py> IsEffectStrip<'py> for AddStrip<'py> {}
 impl<'py> IsStrip<'py> for AddStrip<'py> {}
 impl<'py> AddStrip<'py> {
-  pub fn unbind(self) -> AddStripPy {
-     AddStripPy(self.0.unbind())
-  }
     pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()

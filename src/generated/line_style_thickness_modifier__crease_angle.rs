@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Line thickness based on the angle between two adjacent faces.
-#[derive(Clone, Debug)]
-pub struct LineStyleThicknessModifier_CreaseAngle<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LineStyleThicknessModifier_CreaseAnglePy(pub Py<PyAny>);
-impl Clone for LineStyleThicknessModifier_CreaseAnglePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LineStyleThicknessModifier_CreaseAnglePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleThicknessModifier_CreaseAngle<'py> {
-        LineStyleThicknessModifier_CreaseAngle(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LineStyleThicknessModifier_CreaseAngle<'py> {
-    const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier_CreaseAngle";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LineStyleThicknessModifier_CreaseAngle<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LineStyleThicknessModifier_CreaseAngle<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LineStyleThicknessModifier_CreaseAngle<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Line thickness based on the angle between two adjacent faces.
+    LineStyleThicknessModifier_CreaseAngle, LineStyleThicknessModifier_CreaseAnglePy, "LineStyleThicknessModifier_CreaseAngle"
+);
 impl<'py> IsLineStyleThicknessModifier<'py> for LineStyleThicknessModifier_CreaseAngle<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleThicknessModifier_CreaseAngle<'py> {}
 impl<'py> LineStyleThicknessModifier_CreaseAngle<'py> {
-  pub fn unbind(self) -> LineStyleThicknessModifier_CreaseAnglePy {
-     LineStyleThicknessModifier_CreaseAnglePy(self.0.unbind())
-  }
     /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleThicknessModifierTypeItems> {
         let x = self.bound().getattr("type")?;

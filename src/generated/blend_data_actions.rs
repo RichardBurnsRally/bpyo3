@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of actions.
-#[derive(Clone, Debug)]
-pub struct BlendDataActions<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BlendDataActionsPy(pub Py<PyAny>);
-impl Clone for BlendDataActionsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BlendDataActionsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> BlendDataActions<'py> {
-        BlendDataActions(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for BlendDataActions<'py> {
-    const PYTHON_TYPE: &'static str = "BlendDataActions";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for BlendDataActions<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a BlendDataActions<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for BlendDataActions<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of actions.
+    BlendDataActions, BlendDataActionsPy, "BlendDataActions"
+);
 impl<'py> BlendDataActions<'py> {
-  pub fn unbind(self) -> BlendDataActionsPy {
-     BlendDataActionsPy(self.0.unbind())
-  }
     /// Add a new action to the main database.
     pub fn new(
         &self,

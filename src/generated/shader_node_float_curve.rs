@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Map an input float to a curve and outputs a float value.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeFloatCurve<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeFloatCurvePy(pub Py<PyAny>);
-impl Clone for ShaderNodeFloatCurvePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeFloatCurvePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeFloatCurve<'py> {
-        ShaderNodeFloatCurve(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeFloatCurve<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeFloatCurve";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeFloatCurve<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeFloatCurve<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeFloatCurve<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Map an input float to a curve and outputs a float value.
+    ShaderNodeFloatCurve, ShaderNodeFloatCurvePy, "ShaderNodeFloatCurve"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeFloatCurve<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeFloatCurve<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeFloatCurve<'py> {}
 impl<'py> ShaderNodeFloatCurve<'py> {
-  pub fn unbind(self) -> ShaderNodeFloatCurvePy {
-     ShaderNodeFloatCurvePy(self.0.unbind())
-  }
     pub fn get_mapping(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("mapping")?;
         if x.is_none() {

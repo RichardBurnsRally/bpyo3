@@ -70,56 +70,11 @@ impl BpyPropCollectionTarget for SetFreestyleModuleSettingsTarget {
     }
 }
 
-/// Style module configuration for specifying a style module.
-#[derive(Clone, Debug)]
-pub struct FreestyleModuleSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FreestyleModuleSettingsPy(pub Py<PyAny>);
-impl Clone for FreestyleModuleSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FreestyleModuleSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FreestyleModuleSettings<'py> {
-        FreestyleModuleSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FreestyleModuleSettings<'py> {
-    const PYTHON_TYPE: &'static str = "FreestyleModuleSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FreestyleModuleSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FreestyleModuleSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FreestyleModuleSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Style module configuration for specifying a style module.
+    FreestyleModuleSettings, FreestyleModuleSettingsPy, "FreestyleModuleSettings"
+);
 impl<'py> FreestyleModuleSettings<'py> {
-  pub fn unbind(self) -> FreestyleModuleSettingsPy {
-     FreestyleModuleSettingsPy(self.0.unbind())
-  }
     /// Python script to define a style module.
     pub fn get_script(&self) -> PyResult<Option<Text<'py>>> {
         let x = self.bound().getattr("script")?;

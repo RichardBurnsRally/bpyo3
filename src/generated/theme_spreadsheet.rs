@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Theme settings for the Spreadsheet.
-#[derive(Clone, Debug)]
-pub struct ThemeSpreadsheet<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ThemeSpreadsheetPy(pub Py<PyAny>);
-impl Clone for ThemeSpreadsheetPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ThemeSpreadsheetPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeSpreadsheet<'py> {
-        ThemeSpreadsheet(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ThemeSpreadsheet<'py> {
-    const PYTHON_TYPE: &'static str = "ThemeSpreadsheet";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ThemeSpreadsheet<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ThemeSpreadsheet<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ThemeSpreadsheet<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Theme settings for the Spreadsheet.
+    ThemeSpreadsheet, ThemeSpreadsheetPy, "ThemeSpreadsheet"
+);
 impl<'py> ThemeSpreadsheet<'py> {
-  pub fn unbind(self) -> ThemeSpreadsheetPy {
-     ThemeSpreadsheetPy(self.0.unbind())
-  }
     /// Overlay color on every other row.
     pub fn get_row_alternate(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("row_alternate")?;

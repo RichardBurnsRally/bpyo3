@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Convert between color spaces.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeConvertColorSpace<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeConvertColorSpacePy(pub Py<PyAny>);
-impl Clone for CompositorNodeConvertColorSpacePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeConvertColorSpacePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeConvertColorSpace<'py> {
-        CompositorNodeConvertColorSpace(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeConvertColorSpace<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeConvertColorSpace";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeConvertColorSpace<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeConvertColorSpace<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeConvertColorSpace<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Convert between color spaces.
+    CompositorNodeConvertColorSpace, CompositorNodeConvertColorSpacePy, "CompositorNodeConvertColorSpace"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeConvertColorSpace<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeConvertColorSpace<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeConvertColorSpace<'py> {}
 impl<'py> CompositorNodeConvertColorSpace<'py> {
-  pub fn unbind(self) -> CompositorNodeConvertColorSpacePy {
-     CompositorNodeConvertColorSpacePy(self.0.unbind())
-  }
     /// Color space of the input image.
     pub fn get_from_color_space(&self) -> PyResult<ColorSpaceConvertDefaultItems> {
         let x = self.bound().getattr("from_color_space")?;

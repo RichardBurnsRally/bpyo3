@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct CyclesVisibilitySettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CyclesVisibilitySettingsPy(pub Py<PyAny>);
-impl Clone for CyclesVisibilitySettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CyclesVisibilitySettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CyclesVisibilitySettings<'py> {
-        CyclesVisibilitySettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CyclesVisibilitySettings<'py> {
-    const PYTHON_TYPE: &'static str = "CyclesVisibilitySettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CyclesVisibilitySettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CyclesVisibilitySettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CyclesVisibilitySettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    CyclesVisibilitySettings, CyclesVisibilitySettingsPy, "CyclesVisibilitySettings"
+);
 impl<'py> IsPropertyGroup<'py> for CyclesVisibilitySettings<'py> {}
 impl<'py> CyclesVisibilitySettings<'py> {
-  pub fn unbind(self) -> CyclesVisibilitySettingsPy {
-     CyclesVisibilitySettingsPy(self.0.unbind())
-  }
     /// World visibility for camera rays.
     pub fn get_camera(&self) -> PyResult<bool> {
         let x = self.bound().getattr("camera")?;

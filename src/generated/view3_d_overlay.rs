@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Settings for display of overlays in the 3D viewport.
-#[derive(Clone, Debug)]
-pub struct View3DOverlay<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct View3DOverlayPy(pub Py<PyAny>);
-impl Clone for View3DOverlayPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl View3DOverlayPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> View3DOverlay<'py> {
-        View3DOverlay(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for View3DOverlay<'py> {
-    const PYTHON_TYPE: &'static str = "View3DOverlay";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for View3DOverlay<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a View3DOverlay<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for View3DOverlay<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Settings for display of overlays in the 3D viewport.
+    View3DOverlay, View3DOverlayPy, "View3DOverlay"
+);
 impl<'py> View3DOverlay<'py> {
-  pub fn unbind(self) -> View3DOverlayPy {
-     View3DOverlayPy(self.0.unbind())
-  }
     /// Display overlays like gizmos and outlines.
     pub fn get_show_overlays(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_overlays")?;

@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Shrink wrapping modifier to shrink wrap an object to a target.
-#[derive(Clone, Debug)]
-pub struct GreasePencilShrinkwrapModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GreasePencilShrinkwrapModifierPy(pub Py<PyAny>);
-impl Clone for GreasePencilShrinkwrapModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GreasePencilShrinkwrapModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GreasePencilShrinkwrapModifier<'py> {
-        GreasePencilShrinkwrapModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GreasePencilShrinkwrapModifier<'py> {
-    const PYTHON_TYPE: &'static str = "GreasePencilShrinkwrapModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GreasePencilShrinkwrapModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GreasePencilShrinkwrapModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GreasePencilShrinkwrapModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Shrink wrapping modifier to shrink wrap an object to a target.
+    GreasePencilShrinkwrapModifier, GreasePencilShrinkwrapModifierPy, "GreasePencilShrinkwrapModifier"
+);
 impl<'py> IsModifier<'py> for GreasePencilShrinkwrapModifier<'py> {}
 impl<'py> GreasePencilShrinkwrapModifier<'py> {
-  pub fn unbind(self) -> GreasePencilShrinkwrapModifierPy {
-     GreasePencilShrinkwrapModifierPy(self.0.unbind())
-  }
     /// Layer name.
     pub fn get_tree_node_filter(&self) -> PyResult<String> {
         let x = self.bound().getattr("tree_node_filter")?;

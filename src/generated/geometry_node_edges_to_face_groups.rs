@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Group faces into regions surrounded by the selected boundary edges.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeEdgesToFaceGroups<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeEdgesToFaceGroupsPy(pub Py<PyAny>);
-impl Clone for GeometryNodeEdgesToFaceGroupsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeEdgesToFaceGroupsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeEdgesToFaceGroups<'py> {
-        GeometryNodeEdgesToFaceGroups(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeEdgesToFaceGroups<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeEdgesToFaceGroups";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeEdgesToFaceGroups<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeEdgesToFaceGroups<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeEdgesToFaceGroups<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Group faces into regions surrounded by the selected boundary edges.
+    GeometryNodeEdgesToFaceGroups, GeometryNodeEdgesToFaceGroupsPy, "GeometryNodeEdgesToFaceGroups"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeEdgesToFaceGroups<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeEdgesToFaceGroups<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeEdgesToFaceGroups<'py> {}
 impl<'py> GeometryNodeEdgesToFaceGroups<'py> {
-  pub fn unbind(self) -> GeometryNodeEdgesToFaceGroupsPy {
-     GeometryNodeEdgesToFaceGroupsPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeEdgesToFaceGroupsInputNodeSocketBool {

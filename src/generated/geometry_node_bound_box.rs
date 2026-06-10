@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Calculate the limits of a geometry's positions and generate a box mesh with those dimensions.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeBoundBox<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeBoundBoxPy(pub Py<PyAny>);
-impl Clone for GeometryNodeBoundBoxPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeBoundBoxPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeBoundBox<'py> {
-        GeometryNodeBoundBox(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeBoundBox<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeBoundBox";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeBoundBox<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeBoundBox<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeBoundBox<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Calculate the limits of a geometry's positions and generate a box mesh with those dimensions.
+    GeometryNodeBoundBox, GeometryNodeBoundBoxPy, "GeometryNodeBoundBox"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeBoundBox<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeBoundBox<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeBoundBox<'py> {}
 impl<'py> GeometryNodeBoundBox<'py> {
-  pub fn unbind(self) -> GeometryNodeBoundBoxPy {
-     GeometryNodeBoundBoxPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeBoundBoxInputNodeSocketGeometry {

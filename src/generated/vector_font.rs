@@ -44,57 +44,12 @@ impl BpyPropCollectionTarget for SetVectorFontTarget {
     }
 }
 
-/// Vector font for Text objects.
-#[derive(Clone, Debug)]
-pub struct VectorFont<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct VectorFontPy(pub Py<PyAny>);
-impl Clone for VectorFontPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl VectorFontPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> VectorFont<'py> {
-        VectorFont(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for VectorFont<'py> {
-    const PYTHON_TYPE: &'static str = "VectorFont";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for VectorFont<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a VectorFont<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for VectorFont<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Vector font for Text objects.
+    VectorFont, VectorFontPy, "VectorFont"
+);
 impl<'py> IsID<'py> for VectorFont<'py> {}
 impl<'py> VectorFont<'py> {
-  pub fn unbind(self) -> VectorFontPy {
-     VectorFontPy(self.0.unbind())
-  }
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()

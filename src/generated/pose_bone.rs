@@ -1125,56 +1125,11 @@ impl BpyPropCollectionTarget for SetPoseBoneTarget {
     }
 }
 
-/// Channel defining pose data for a bone in a Pose.
-#[derive(Clone, Debug)]
-pub struct PoseBone<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct PoseBonePy(pub Py<PyAny>);
-impl Clone for PoseBonePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl PoseBonePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> PoseBone<'py> {
-        PoseBone(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for PoseBone<'py> {
-    const PYTHON_TYPE: &'static str = "PoseBone";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for PoseBone<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a PoseBone<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for PoseBone<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Channel defining pose data for a bone in a Pose.
+    PoseBone, PoseBonePy, "PoseBone"
+);
 impl<'py> PoseBone<'py> {
-  pub fn unbind(self) -> PoseBonePy {
-     PoseBonePy(self.0.unbind())
-  }
     /// Constraints that act on this pose channel.
     pub fn get_constraints(&self) -> PyResult<PoseBoneConstraints<'py>> {
         let x = self.bound().getattr("constraints")?;

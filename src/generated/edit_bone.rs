@@ -892,56 +892,11 @@ impl BpyPropCollectionTarget for SetEditBoneTarget {
     }
 }
 
-/// Edit mode bone in an armature data-block.
-#[derive(Clone, Debug)]
-pub struct EditBone<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct EditBonePy(pub Py<PyAny>);
-impl Clone for EditBonePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl EditBonePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> EditBone<'py> {
-        EditBone(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for EditBone<'py> {
-    const PYTHON_TYPE: &'static str = "EditBone";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for EditBone<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a EditBone<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for EditBone<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Edit mode bone in an armature data-block.
+    EditBone, EditBonePy, "EditBone"
+);
 impl<'py> EditBone<'py> {
-  pub fn unbind(self) -> EditBonePy {
-     EditBonePy(self.0.unbind())
-  }
     /// Bone Collections that contain this bone.
     pub fn get_collections(&self) -> PyResult<BpyPropCollection<'py, BoneCollection<'py>>> {
         let x = self.bound().getattr("collections")?;

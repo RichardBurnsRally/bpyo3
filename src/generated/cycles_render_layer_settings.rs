@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct CyclesRenderLayerSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CyclesRenderLayerSettingsPy(pub Py<PyAny>);
-impl Clone for CyclesRenderLayerSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CyclesRenderLayerSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CyclesRenderLayerSettings<'py> {
-        CyclesRenderLayerSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CyclesRenderLayerSettings<'py> {
-    const PYTHON_TYPE: &'static str = "CyclesRenderLayerSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CyclesRenderLayerSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CyclesRenderLayerSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CyclesRenderLayerSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    CyclesRenderLayerSettings, CyclesRenderLayerSettingsPy, "CyclesRenderLayerSettings"
+);
 impl<'py> IsPropertyGroup<'py> for CyclesRenderLayerSettings<'py> {}
 impl<'py> CyclesRenderLayerSettings<'py> {
-  pub fn unbind(self) -> CyclesRenderLayerSettingsPy {
-     CyclesRenderLayerSettingsPy(self.0.unbind())
-  }
     /// Number of samples per pixel taken, divided by the maximum number of samples. To analyze adaptive sampling.
     pub fn get_pass_debug_sample_count(&self) -> PyResult<bool> {
         let x = self.bound().getattr("pass_debug_sample_count")?;

@@ -190,57 +190,12 @@ impl BpyPropCollectionTarget for SetActionTarget {
     }
 }
 
-/// A collection of F-Curves for animation.
-#[derive(Clone, Debug)]
-pub struct Action<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ActionPy(pub Py<PyAny>);
-impl Clone for ActionPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ActionPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Action<'py> {
-        Action(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Action<'py> {
-    const PYTHON_TYPE: &'static str = "Action";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Action<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Action<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Action<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// A collection of F-Curves for animation.
+    Action, ActionPy, "Action"
+);
 impl<'py> IsID<'py> for Action<'py> {}
 impl<'py> Action<'py> {
-  pub fn unbind(self) -> ActionPy {
-     ActionPy(self.0.unbind())
-  }
     /// False when there is any Layer, Slot, or legacy F-Curve.
     pub fn get_is_empty(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_empty")?;

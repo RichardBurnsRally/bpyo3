@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct TextureNodeTexMusgrave<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct TextureNodeTexMusgravePy(pub Py<PyAny>);
-impl Clone for TextureNodeTexMusgravePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl TextureNodeTexMusgravePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> TextureNodeTexMusgrave<'py> {
-        TextureNodeTexMusgrave(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for TextureNodeTexMusgrave<'py> {
-    const PYTHON_TYPE: &'static str = "TextureNodeTexMusgrave";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for TextureNodeTexMusgrave<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a TextureNodeTexMusgrave<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for TextureNodeTexMusgrave<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    TextureNodeTexMusgrave, TextureNodeTexMusgravePy, "TextureNodeTexMusgrave"
+);
 impl<'py> IsTextureNode<'py> for TextureNodeTexMusgrave<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeTexMusgrave<'py> {}
 impl<'py> IsNode<'py> for TextureNodeTexMusgrave<'py> {}
 impl<'py> TextureNodeTexMusgrave<'py> {
-  pub fn unbind(self) -> TextureNodeTexMusgravePy {
-     TextureNodeTexMusgravePy(self.0.unbind())
-  }
 }

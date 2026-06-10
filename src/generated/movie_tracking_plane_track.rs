@@ -110,56 +110,11 @@ impl BpyPropCollectionTarget for SetMovieTrackingPlaneTrackTarget {
     }
 }
 
-/// Match-moving plane track data for tracking.
-#[derive(Clone, Debug)]
-pub struct MovieTrackingPlaneTrack<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MovieTrackingPlaneTrackPy(pub Py<PyAny>);
-impl Clone for MovieTrackingPlaneTrackPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MovieTrackingPlaneTrackPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MovieTrackingPlaneTrack<'py> {
-        MovieTrackingPlaneTrack(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MovieTrackingPlaneTrack<'py> {
-    const PYTHON_TYPE: &'static str = "MovieTrackingPlaneTrack";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MovieTrackingPlaneTrack<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MovieTrackingPlaneTrack<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MovieTrackingPlaneTrack<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Match-moving plane track data for tracking.
+    MovieTrackingPlaneTrack, MovieTrackingPlaneTrackPy, "MovieTrackingPlaneTrack"
+);
 impl<'py> MovieTrackingPlaneTrack<'py> {
-  pub fn unbind(self) -> MovieTrackingPlaneTrackPy {
-     MovieTrackingPlaneTrackPy(self.0.unbind())
-  }
     /// Unique name of track.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;

@@ -44,56 +44,11 @@ impl BpyPropCollectionTarget for SetRBRMaterialMapRowTarget {
     }
 }
 
-#[derive(Clone, Debug)]
-pub struct RBRMaterialMapRow<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct RBRMaterialMapRowPy(pub Py<PyAny>);
-impl Clone for RBRMaterialMapRowPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl RBRMaterialMapRowPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> RBRMaterialMapRow<'py> {
-        RBRMaterialMapRow(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for RBRMaterialMapRow<'py> {
-    const PYTHON_TYPE: &'static str = "RBRMaterialMapRow";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for RBRMaterialMapRow<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a RBRMaterialMapRow<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for RBRMaterialMapRow<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    RBRMaterialMapRow, RBRMaterialMapRowPy, "RBRMaterialMapRow"
+);
 impl<'py> IsPropertyGroup<'py> for RBRMaterialMapRow<'py> {}
 impl<'py> RBRMaterialMapRow<'py> {
-  pub fn unbind(self) -> RBRMaterialMapRowPy {
-     RBRMaterialMapRowPy(self.0.unbind())
-  }
     pub fn get_cols(&self) -> PyResult<BpyPropCollection<'py, RBRMaterialId<'py>>> {
         let x = self.bound().getattr("cols")?;
         x.extract()

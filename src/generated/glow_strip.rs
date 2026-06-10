@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Sequence strip creating a glow effect.
-#[derive(Clone, Debug)]
-pub struct GlowStrip<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GlowStripPy(pub Py<PyAny>);
-impl Clone for GlowStripPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GlowStripPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GlowStrip<'py> {
-        GlowStrip(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GlowStrip<'py> {
-    const PYTHON_TYPE: &'static str = "GlowStrip";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GlowStrip<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GlowStrip<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GlowStrip<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Sequence strip creating a glow effect.
+    GlowStrip, GlowStripPy, "GlowStrip"
+);
 impl<'py> IsEffectStrip<'py> for GlowStrip<'py> {}
 impl<'py> IsStrip<'py> for GlowStrip<'py> {}
 impl<'py> GlowStrip<'py> {
-  pub fn unbind(self) -> GlowStripPy {
-     GlowStripPy(self.0.unbind())
-  }
     pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()

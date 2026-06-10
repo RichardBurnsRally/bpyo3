@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Calculate the magnitude and direction of circulation of a directional vector grid.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeGridCurl<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeGridCurlPy(pub Py<PyAny>);
-impl Clone for GeometryNodeGridCurlPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeGridCurlPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeGridCurl<'py> {
-        GeometryNodeGridCurl(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeGridCurl<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeGridCurl";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeGridCurl<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeGridCurl<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeGridCurl<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Calculate the magnitude and direction of circulation of a directional vector grid.
+    GeometryNodeGridCurl, GeometryNodeGridCurlPy, "GeometryNodeGridCurl"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeGridCurl<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeGridCurl<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGridCurl<'py> {}
 impl<'py> GeometryNodeGridCurl<'py> {
-  pub fn unbind(self) -> GeometryNodeGridCurlPy {
-     GeometryNodeGridCurlPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeGridCurlInputNodeSocketVector {

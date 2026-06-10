@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve information about the object instance.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeObjectInfo<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeObjectInfoPy(pub Py<PyAny>);
-impl Clone for ShaderNodeObjectInfoPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeObjectInfoPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeObjectInfo<'py> {
-        ShaderNodeObjectInfo(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeObjectInfo<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeObjectInfo";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeObjectInfo<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeObjectInfo<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeObjectInfo<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve information about the object instance.
+    ShaderNodeObjectInfo, ShaderNodeObjectInfoPy, "ShaderNodeObjectInfo"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeObjectInfo<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeObjectInfo<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeObjectInfo<'py> {}
 impl<'py> ShaderNodeObjectInfo<'py> {
-  pub fn unbind(self) -> ShaderNodeObjectInfoPy {
-     ShaderNodeObjectInfoPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeObjectInfoOutputNodeSocketVector {

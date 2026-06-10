@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Surface modifier defining modifier stack position used for surface fields.
-#[derive(Clone, Debug)]
-pub struct SurfaceModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SurfaceModifierPy(pub Py<PyAny>);
-impl Clone for SurfaceModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SurfaceModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SurfaceModifier<'py> {
-        SurfaceModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SurfaceModifier<'py> {
-    const PYTHON_TYPE: &'static str = "SurfaceModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SurfaceModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SurfaceModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SurfaceModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Surface modifier defining modifier stack position used for surface fields.
+    SurfaceModifier, SurfaceModifierPy, "SurfaceModifier"
+);
 impl<'py> IsModifier<'py> for SurfaceModifier<'py> {}
 impl<'py> SurfaceModifier<'py> {
-  pub fn unbind(self) -> SurfaceModifierPy {
-     SurfaceModifierPy(self.0.unbind())
-  }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for SurfaceModifier<'py> {
     const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Surface;

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Set the positions for the handles of Bézier curves.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeSetCurveHandlePositions<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeSetCurveHandlePositionsPy(pub Py<PyAny>);
-impl Clone for GeometryNodeSetCurveHandlePositionsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeSetCurveHandlePositionsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSetCurveHandlePositions<'py> {
-        GeometryNodeSetCurveHandlePositions(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeSetCurveHandlePositions<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeSetCurveHandlePositions";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeSetCurveHandlePositions<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeSetCurveHandlePositions<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeSetCurveHandlePositions<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Set the positions for the handles of Bézier curves.
+    GeometryNodeSetCurveHandlePositions, GeometryNodeSetCurveHandlePositionsPy, "GeometryNodeSetCurveHandlePositions"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeSetCurveHandlePositions<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetCurveHandlePositions<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetCurveHandlePositions<'py> {}
 impl<'py> GeometryNodeSetCurveHandlePositions<'py> {
-  pub fn unbind(self) -> GeometryNodeSetCurveHandlePositionsPy {
-     GeometryNodeSetCurveHandlePositionsPy(self.0.unbind())
-  }
     /// Whether to update left and right handles.
     pub fn get_mode(&self) -> PyResult<NodeGeometryCurveHandleSideItems> {
         let x = self.bound().getattr("mode")?;

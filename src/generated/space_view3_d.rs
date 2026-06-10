@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// 3D View space data.
-#[derive(Clone, Debug)]
-pub struct SpaceView3D<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SpaceView3DPy(pub Py<PyAny>);
-impl Clone for SpaceView3DPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SpaceView3DPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceView3D<'py> {
-        SpaceView3D(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SpaceView3D<'py> {
-    const PYTHON_TYPE: &'static str = "SpaceView3D";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SpaceView3D<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SpaceView3D<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SpaceView3D<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// 3D View space data.
+    SpaceView3D, SpaceView3DPy, "SpaceView3D"
+);
 impl<'py> IsSpace<'py> for SpaceView3D<'py> {}
 impl<'py> SpaceView3D<'py> {
-  pub fn unbind(self) -> SpaceView3DPy {
-     SpaceView3DPy(self.0.unbind())
-  }
     pub fn get_show_region_tool_header(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_tool_header")?;
         x.extract()

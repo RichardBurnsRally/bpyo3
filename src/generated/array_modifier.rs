@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Array duplication modifier.
-#[derive(Clone, Debug)]
-pub struct ArrayModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ArrayModifierPy(pub Py<PyAny>);
-impl Clone for ArrayModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ArrayModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ArrayModifier<'py> {
-        ArrayModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ArrayModifier<'py> {
-    const PYTHON_TYPE: &'static str = "ArrayModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ArrayModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ArrayModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ArrayModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Array duplication modifier.
+    ArrayModifier, ArrayModifierPy, "ArrayModifier"
+);
 impl<'py> IsModifier<'py> for ArrayModifier<'py> {}
 impl<'py> ArrayModifier<'py> {
-  pub fn unbind(self) -> ArrayModifierPy {
-     ArrayModifierPy(self.0.unbind())
-  }
     /// Array length calculation method.
     pub fn get_fit_type(&self) -> PyResult<ArrayModifierFitType> {
         let x = self.bound().getattr("fit_type")?;

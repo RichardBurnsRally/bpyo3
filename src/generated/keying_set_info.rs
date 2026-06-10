@@ -13,58 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Callback function defines for builtin Keying Sets.
-#[derive(Clone, Debug)]
-pub struct KeyingSetInfo<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct KeyingSetInfoPy(pub Py<PyAny>);
-impl Clone for KeyingSetInfoPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl KeyingSetInfoPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> KeyingSetInfo<'py> {
-        KeyingSetInfo(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for KeyingSetInfo<'py> {
-    const PYTHON_TYPE: &'static str = "KeyingSetInfo";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for KeyingSetInfo<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a KeyingSetInfo<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for KeyingSetInfo<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Callback function defines for builtin Keying Sets.
+    KeyingSetInfo, KeyingSetInfoPy, "KeyingSetInfo"
+);
 impl<'py> IsKeyingSetInfo<'py> for KeyingSetInfo<'py> {}
-impl<'py> KeyingSetInfo<'py> {
-  pub fn unbind(self) -> KeyingSetInfoPy {
-     KeyingSetInfoPy(self.0.unbind())
-  }
-}
 /// Callback function defines for builtin Keying Sets.
 pub trait IsKeyingSetInfo<'py>: BpyStruct<'py> {
     /// If this is set, the Keying Set gets a custom ID, otherwise it takes the name of the class used to define the Keying Set (for example, if the class name is "BUILTIN_KSI_location", and bl_idname is not set by the script, then bl_idname = "BUILTIN_KSI_location").

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Transform the input vector by applying translation, rotation, and scale.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeMapping<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeMappingPy(pub Py<PyAny>);
-impl Clone for ShaderNodeMappingPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeMappingPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeMapping<'py> {
-        ShaderNodeMapping(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeMapping<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeMapping";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeMapping<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeMapping<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeMapping<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Transform the input vector by applying translation, rotation, and scale.
+    ShaderNodeMapping, ShaderNodeMappingPy, "ShaderNodeMapping"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeMapping<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeMapping<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeMapping<'py> {}
 impl<'py> ShaderNodeMapping<'py> {
-  pub fn unbind(self) -> ShaderNodeMappingPy {
-     ShaderNodeMappingPy(self.0.unbind())
-  }
     /// Type of vector that the mapping transforms.
     pub fn get_vector_type(&self) -> PyResult<MappingTypeItems> {
         let x = self.bound().getattr("vector_type")?;

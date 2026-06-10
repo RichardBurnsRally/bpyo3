@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Generate a poly spline in a star pattern by connecting alternating points of two circles.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeCurveStar<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeCurveStarPy(pub Py<PyAny>);
-impl Clone for GeometryNodeCurveStarPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeCurveStarPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeCurveStar<'py> {
-        GeometryNodeCurveStar(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeCurveStar<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeCurveStar";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeCurveStar<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeCurveStar<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeCurveStar<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Generate a poly spline in a star pattern by connecting alternating points of two circles.
+    GeometryNodeCurveStar, GeometryNodeCurveStarPy, "GeometryNodeCurveStar"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeCurveStar<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCurveStar<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCurveStar<'py> {}
 impl<'py> GeometryNodeCurveStar<'py> {
-  pub fn unbind(self) -> GeometryNodeCurveStarPy {
-     GeometryNodeCurveStarPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeCurveStarInputNodeSocketIntUnsigned {

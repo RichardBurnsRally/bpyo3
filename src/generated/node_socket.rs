@@ -240,58 +240,11 @@ impl BpyPropCollectionTarget for SetNodeSocketTarget {
     }
 }
 
-/// Input or output socket of a node.
-#[derive(Clone, Debug)]
-pub struct NodeSocket<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeSocketPy(pub Py<PyAny>);
-impl Clone for NodeSocketPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeSocketPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSocket<'py> {
-        NodeSocket(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeSocket<'py> {
-    const PYTHON_TYPE: &'static str = "NodeSocket";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeSocket<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeSocket<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeSocket<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Input or output socket of a node.
+    NodeSocket, NodeSocketPy, "NodeSocket"
+);
 impl<'py> IsNodeSocket<'py> for NodeSocket<'py> {}
-impl<'py> NodeSocket<'py> {
-  pub fn unbind(self) -> NodeSocketPy {
-     NodeSocketPy(self.0.unbind())
-  }
-}
 /// Input or output socket of a node.
 pub trait IsNodeSocket<'py>: BpyStruct<'py> {
     /// Socket name.

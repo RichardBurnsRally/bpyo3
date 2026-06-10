@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Equalize audio.
-#[derive(Clone, Debug)]
-pub struct SoundEqualizerModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SoundEqualizerModifierPy(pub Py<PyAny>);
-impl Clone for SoundEqualizerModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SoundEqualizerModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SoundEqualizerModifier<'py> {
-        SoundEqualizerModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SoundEqualizerModifier<'py> {
-    const PYTHON_TYPE: &'static str = "SoundEqualizerModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SoundEqualizerModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SoundEqualizerModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SoundEqualizerModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Equalize audio.
+    SoundEqualizerModifier, SoundEqualizerModifierPy, "SoundEqualizerModifier"
+);
 impl<'py> IsStripModifier<'py> for SoundEqualizerModifier<'py> {}
 impl<'py> SoundEqualizerModifier<'py> {
-  pub fn unbind(self) -> SoundEqualizerModifierPy {
-     SoundEqualizerModifierPy(self.0.unbind())
-  }
     /// Graphical definition equalization.
     pub fn get_graphics(&self) -> PyResult<BpyPropCollection<'py, EQCurveMappingData<'py>>> {
         let x = self.bound().getattr("graphics")?;

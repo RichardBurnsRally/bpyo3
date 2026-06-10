@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Store a normal vector for each mesh element.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeSetMeshNormal<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeSetMeshNormalPy(pub Py<PyAny>);
-impl Clone for GeometryNodeSetMeshNormalPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeSetMeshNormalPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSetMeshNormal<'py> {
-        GeometryNodeSetMeshNormal(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeSetMeshNormal<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeSetMeshNormal";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeSetMeshNormal<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeSetMeshNormal<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeSetMeshNormal<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Store a normal vector for each mesh element.
+    GeometryNodeSetMeshNormal, GeometryNodeSetMeshNormalPy, "GeometryNodeSetMeshNormal"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeSetMeshNormal<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetMeshNormal<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetMeshNormal<'py> {}
 impl<'py> GeometryNodeSetMeshNormal<'py> {
-  pub fn unbind(self) -> GeometryNodeSetMeshNormalPy {
-     GeometryNodeSetMeshNormalPy(self.0.unbind())
-  }
     /// Storage mode for custom normal data.
     pub fn get_mode(&self) -> PyResult<GeometryNodeSetMeshNormalMode> {
         let x = self.bound().getattr("mode")?;

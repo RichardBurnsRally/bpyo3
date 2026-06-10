@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Find the nearest element in a group. Similar to the "Sample Nearest" node.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeIndexOfNearest<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeIndexOfNearestPy(pub Py<PyAny>);
-impl Clone for GeometryNodeIndexOfNearestPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeIndexOfNearestPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeIndexOfNearest<'py> {
-        GeometryNodeIndexOfNearest(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeIndexOfNearest<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeIndexOfNearest";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeIndexOfNearest<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeIndexOfNearest<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeIndexOfNearest<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Find the nearest element in a group. Similar to the "Sample Nearest" node.
+    GeometryNodeIndexOfNearest, GeometryNodeIndexOfNearestPy, "GeometryNodeIndexOfNearest"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeIndexOfNearest<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeIndexOfNearest<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeIndexOfNearest<'py> {}
 impl<'py> GeometryNodeIndexOfNearest<'py> {
-  pub fn unbind(self) -> GeometryNodeIndexOfNearestPy {
-     GeometryNodeIndexOfNearestPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeIndexOfNearestInputNodeSocketVector {

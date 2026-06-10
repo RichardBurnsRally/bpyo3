@@ -520,56 +520,11 @@ impl BpyPropCollectionTarget for SetMovieTrackingTrackTarget {
     }
 }
 
-/// Match-moving track data for tracking.
-#[derive(Clone, Debug)]
-pub struct MovieTrackingTrack<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MovieTrackingTrackPy(pub Py<PyAny>);
-impl Clone for MovieTrackingTrackPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MovieTrackingTrackPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MovieTrackingTrack<'py> {
-        MovieTrackingTrack(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MovieTrackingTrack<'py> {
-    const PYTHON_TYPE: &'static str = "MovieTrackingTrack";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MovieTrackingTrack<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MovieTrackingTrack<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MovieTrackingTrack<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Match-moving track data for tracking.
+    MovieTrackingTrack, MovieTrackingTrackPy, "MovieTrackingTrack"
+);
 impl<'py> MovieTrackingTrack<'py> {
-  pub fn unbind(self) -> MovieTrackingTrackPy {
-     MovieTrackingTrackPy(self.0.unbind())
-  }
     /// Unique name of track.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;

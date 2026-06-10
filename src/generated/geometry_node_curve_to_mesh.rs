@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Convert curves into a mesh, optionally with a custom profile shape defined by curves.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeCurveToMesh<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeCurveToMeshPy(pub Py<PyAny>);
-impl Clone for GeometryNodeCurveToMeshPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeCurveToMeshPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeCurveToMesh<'py> {
-        GeometryNodeCurveToMesh(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeCurveToMesh<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeCurveToMesh";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeCurveToMesh<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeCurveToMesh<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeCurveToMesh<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Convert curves into a mesh, optionally with a custom profile shape defined by curves.
+    GeometryNodeCurveToMesh, GeometryNodeCurveToMeshPy, "GeometryNodeCurveToMesh"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeCurveToMesh<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCurveToMesh<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCurveToMesh<'py> {}
 impl<'py> GeometryNodeCurveToMesh<'py> {
-  pub fn unbind(self) -> GeometryNodeCurveToMeshPy {
-     GeometryNodeCurveToMeshPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeCurveToMeshInputNodeSocketGeometry {

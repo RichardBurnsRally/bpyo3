@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Produce a blending factor depending on the angle between the surface normal and the view direction. Typically used for layering shaders with the Mix Shader node.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeLayerWeight<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeLayerWeightPy(pub Py<PyAny>);
-impl Clone for ShaderNodeLayerWeightPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeLayerWeightPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeLayerWeight<'py> {
-        ShaderNodeLayerWeight(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeLayerWeight<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeLayerWeight";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeLayerWeight<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeLayerWeight<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeLayerWeight<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Produce a blending factor depending on the angle between the surface normal and the view direction. Typically used for layering shaders with the Mix Shader node.
+    ShaderNodeLayerWeight, ShaderNodeLayerWeightPy, "ShaderNodeLayerWeight"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeLayerWeight<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeLayerWeight<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeLayerWeight<'py> {}
 impl<'py> ShaderNodeLayerWeight<'py> {
-  pub fn unbind(self) -> ShaderNodeLayerWeightPy {
-     ShaderNodeLayerWeightPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeLayerWeightInputNodeSocketFloat {

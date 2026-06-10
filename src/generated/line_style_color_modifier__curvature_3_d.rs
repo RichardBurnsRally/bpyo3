@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Change line color based on the radial curvature of 3D mesh surfaces.
-#[derive(Clone, Debug)]
-pub struct LineStyleColorModifier_Curvature_3D<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LineStyleColorModifier_Curvature_3DPy(pub Py<PyAny>);
-impl Clone for LineStyleColorModifier_Curvature_3DPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LineStyleColorModifier_Curvature_3DPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleColorModifier_Curvature_3D<'py> {
-        LineStyleColorModifier_Curvature_3D(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LineStyleColorModifier_Curvature_3D<'py> {
-    const PYTHON_TYPE: &'static str = "LineStyleColorModifier_Curvature_3D";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LineStyleColorModifier_Curvature_3D<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LineStyleColorModifier_Curvature_3D<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LineStyleColorModifier_Curvature_3D<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Change line color based on the radial curvature of 3D mesh surfaces.
+    LineStyleColorModifier_Curvature_3D, LineStyleColorModifier_Curvature_3DPy, "LineStyleColorModifier_Curvature_3D"
+);
 impl<'py> IsLineStyleColorModifier<'py> for LineStyleColorModifier_Curvature_3D<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleColorModifier_Curvature_3D<'py> {}
 impl<'py> LineStyleColorModifier_Curvature_3D<'py> {
-  pub fn unbind(self) -> LineStyleColorModifier_Curvature_3DPy {
-     LineStyleColorModifier_Curvature_3DPy(self.0.unbind())
-  }
     /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleColorModifierTypeItems> {
         let x = self.bound().getattr("type")?;

@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of action slots.
-#[derive(Clone, Debug)]
-pub struct ActionSlots<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ActionSlotsPy(pub Py<PyAny>);
-impl Clone for ActionSlotsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ActionSlotsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ActionSlots<'py> {
-        ActionSlots(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ActionSlots<'py> {
-    const PYTHON_TYPE: &'static str = "ActionSlots";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ActionSlots<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ActionSlots<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ActionSlots<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of action slots.
+    ActionSlots, ActionSlotsPy, "ActionSlots"
+);
 impl<'py> ActionSlots<'py> {
-  pub fn unbind(self) -> ActionSlotsPy {
-     ActionSlotsPy(self.0.unbind())
-  }
     /// Active slot for this action.
     pub fn get_active(&self) -> PyResult<Option<ActionSlot<'py>>> {
         let x = self.bound().getattr("active")?;

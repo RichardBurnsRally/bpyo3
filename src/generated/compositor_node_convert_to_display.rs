@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Convert from scene linear to display color space, with a view transform and look for tone mapping.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeConvertToDisplay<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeConvertToDisplayPy(pub Py<PyAny>);
-impl Clone for CompositorNodeConvertToDisplayPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeConvertToDisplayPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeConvertToDisplay<'py> {
-        CompositorNodeConvertToDisplay(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeConvertToDisplay<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeConvertToDisplay";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeConvertToDisplay<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeConvertToDisplay<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeConvertToDisplay<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Convert from scene linear to display color space, with a view transform and look for tone mapping.
+    CompositorNodeConvertToDisplay, CompositorNodeConvertToDisplayPy, "CompositorNodeConvertToDisplay"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeConvertToDisplay<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeConvertToDisplay<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeConvertToDisplay<'py> {}
 impl<'py> CompositorNodeConvertToDisplay<'py> {
-  pub fn unbind(self) -> CompositorNodeConvertToDisplayPy {
-     CompositorNodeConvertToDisplayPy(self.0.unbind())
-  }
     /// Color management view transform settings.
     pub fn get_view_settings(&self) -> PyResult<ColorManagedViewSettings<'py>> {
         let x = self.bound().getattr("view_settings")?;

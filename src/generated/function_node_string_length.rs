@@ -13,60 +13,15 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Output the number of characters in the given string.
-#[derive(Clone, Debug)]
-pub struct FunctionNodeStringLength<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FunctionNodeStringLengthPy(pub Py<PyAny>);
-impl Clone for FunctionNodeStringLengthPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FunctionNodeStringLengthPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeStringLength<'py> {
-        FunctionNodeStringLength(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FunctionNodeStringLength<'py> {
-    const PYTHON_TYPE: &'static str = "FunctionNodeStringLength";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FunctionNodeStringLength<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FunctionNodeStringLength<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FunctionNodeStringLength<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Output the number of characters in the given string.
+    FunctionNodeStringLength, FunctionNodeStringLengthPy, "FunctionNodeStringLength"
+);
 impl<'py> IsFunctionNode<'py> for FunctionNodeStringLength<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeStringLength<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeStringLength<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeStringLength<'py> {}
 impl<'py> FunctionNodeStringLength<'py> {
-  pub fn unbind(self) -> FunctionNodeStringLengthPy {
-     FunctionNodeStringLengthPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeStringLengthInputNodeSocketString {

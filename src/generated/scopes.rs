@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Scopes for statistical view of an image.
-#[derive(Clone, Debug)]
-pub struct Scopes<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ScopesPy(pub Py<PyAny>);
-impl Clone for ScopesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ScopesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Scopes<'py> {
-        Scopes(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Scopes<'py> {
-    const PYTHON_TYPE: &'static str = "Scopes";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Scopes<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Scopes<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Scopes<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Scopes for statistical view of an image.
+    Scopes, ScopesPy, "Scopes"
+);
 impl<'py> Scopes<'py> {
-  pub fn unbind(self) -> ScopesPy {
-     ScopesPy(self.0.unbind())
-  }
     /// Sample every pixel of the image.
     pub fn get_use_full_resolution(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_full_resolution")?;

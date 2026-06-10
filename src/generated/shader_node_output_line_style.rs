@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Control the mixing of texture information into the base color of line styles.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeOutputLineStyle<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeOutputLineStylePy(pub Py<PyAny>);
-impl Clone for ShaderNodeOutputLineStylePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeOutputLineStylePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeOutputLineStyle<'py> {
-        ShaderNodeOutputLineStyle(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeOutputLineStyle<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeOutputLineStyle";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeOutputLineStyle<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeOutputLineStyle<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeOutputLineStyle<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Control the mixing of texture information into the base color of line styles.
+    ShaderNodeOutputLineStyle, ShaderNodeOutputLineStylePy, "ShaderNodeOutputLineStyle"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeOutputLineStyle<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeOutputLineStyle<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeOutputLineStyle<'py> {}
 impl<'py> ShaderNodeOutputLineStyle<'py> {
-  pub fn unbind(self) -> ShaderNodeOutputLineStylePy {
-     ShaderNodeOutputLineStylePy(self.0.unbind())
-  }
     /// True if this node is used as the active output.
     pub fn get_is_active_output(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_active_output")?;

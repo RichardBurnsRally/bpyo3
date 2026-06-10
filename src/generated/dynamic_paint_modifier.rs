@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Dynamic Paint modifier.
-#[derive(Clone, Debug)]
-pub struct DynamicPaintModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct DynamicPaintModifierPy(pub Py<PyAny>);
-impl Clone for DynamicPaintModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl DynamicPaintModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> DynamicPaintModifier<'py> {
-        DynamicPaintModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for DynamicPaintModifier<'py> {
-    const PYTHON_TYPE: &'static str = "DynamicPaintModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for DynamicPaintModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a DynamicPaintModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for DynamicPaintModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Dynamic Paint modifier.
+    DynamicPaintModifier, DynamicPaintModifierPy, "DynamicPaintModifier"
+);
 impl<'py> IsModifier<'py> for DynamicPaintModifier<'py> {}
 impl<'py> DynamicPaintModifier<'py> {
-  pub fn unbind(self) -> DynamicPaintModifierPy {
-     DynamicPaintModifierPy(self.0.unbind())
-  }
     pub fn get_canvas_settings(&self) -> PyResult<DynamicPaintCanvasSettings<'py>> {
         let x = self.bound().getattr("canvas_settings")?;
         if x.is_none() {

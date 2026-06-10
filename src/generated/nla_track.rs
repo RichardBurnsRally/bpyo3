@@ -150,56 +150,11 @@ impl BpyPropCollectionTarget for SetNlaTrackTarget {
     }
 }
 
-/// An animation layer containing Actions referenced as NLA strips.
-#[derive(Clone, Debug)]
-pub struct NlaTrack<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NlaTrackPy(pub Py<PyAny>);
-impl Clone for NlaTrackPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NlaTrackPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NlaTrack<'py> {
-        NlaTrack(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NlaTrack<'py> {
-    const PYTHON_TYPE: &'static str = "NlaTrack";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NlaTrack<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NlaTrack<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NlaTrack<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// An animation layer containing Actions referenced as NLA strips.
+    NlaTrack, NlaTrackPy, "NlaTrack"
+);
 impl<'py> NlaTrack<'py> {
-  pub fn unbind(self) -> NlaTrackPy {
-     NlaTrackPy(self.0.unbind())
-  }
     /// NLA Strips on this NLA-track.
     pub fn get_strips(&self) -> PyResult<NlaStrips<'py>> {
         let x = self.bound().getattr("strips")?;

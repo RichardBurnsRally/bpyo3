@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Alpha Under Strip.
-#[derive(Clone, Debug)]
-pub struct AlphaUnderStrip<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct AlphaUnderStripPy(pub Py<PyAny>);
-impl Clone for AlphaUnderStripPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl AlphaUnderStripPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> AlphaUnderStrip<'py> {
-        AlphaUnderStrip(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for AlphaUnderStrip<'py> {
-    const PYTHON_TYPE: &'static str = "AlphaUnderStrip";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for AlphaUnderStrip<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a AlphaUnderStrip<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for AlphaUnderStrip<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Alpha Under Strip.
+    AlphaUnderStrip, AlphaUnderStripPy, "AlphaUnderStrip"
+);
 impl<'py> IsEffectStrip<'py> for AlphaUnderStrip<'py> {}
 impl<'py> IsStrip<'py> for AlphaUnderStrip<'py> {}
 impl<'py> AlphaUnderStrip<'py> {
-  pub fn unbind(self) -> AlphaUnderStripPy {
-     AlphaUnderStripPy(self.0.unbind())
-  }
     pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()

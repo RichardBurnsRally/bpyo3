@@ -312,57 +312,12 @@ impl BpyPropCollectionTarget for SetGreasePencilLayerTarget {
     }
 }
 
-/// Collection of related drawings.
-#[derive(Clone, Debug)]
-pub struct GreasePencilLayer<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GreasePencilLayerPy(pub Py<PyAny>);
-impl Clone for GreasePencilLayerPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GreasePencilLayerPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GreasePencilLayer<'py> {
-        GreasePencilLayer(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GreasePencilLayer<'py> {
-    const PYTHON_TYPE: &'static str = "GreasePencilLayer";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GreasePencilLayer<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GreasePencilLayer<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GreasePencilLayer<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of related drawings.
+    GreasePencilLayer, GreasePencilLayerPy, "GreasePencilLayer"
+);
 impl<'py> IsGreasePencilTreeNode<'py> for GreasePencilLayer<'py> {}
 impl<'py> GreasePencilLayer<'py> {
-  pub fn unbind(self) -> GreasePencilLayerPy {
-     GreasePencilLayerPy(self.0.unbind())
-  }
     /// Grease Pencil frames.
     pub fn get_frames(&self) -> PyResult<GreasePencilFrames<'py>> {
         let x = self.bound().getattr("frames")?;

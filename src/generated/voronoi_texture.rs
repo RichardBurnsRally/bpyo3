@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Procedural voronoi texture.
-#[derive(Clone, Debug)]
-pub struct VoronoiTexture<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct VoronoiTexturePy(pub Py<PyAny>);
-impl Clone for VoronoiTexturePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl VoronoiTexturePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> VoronoiTexture<'py> {
-        VoronoiTexture(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for VoronoiTexture<'py> {
-    const PYTHON_TYPE: &'static str = "VoronoiTexture";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for VoronoiTexture<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a VoronoiTexture<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for VoronoiTexture<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Procedural voronoi texture.
+    VoronoiTexture, VoronoiTexturePy, "VoronoiTexture"
+);
 impl<'py> IsTexture<'py> for VoronoiTexture<'py> {}
 impl<'py> IsID<'py> for VoronoiTexture<'py> {}
 impl<'py> VoronoiTexture<'py> {
-  pub fn unbind(self) -> VoronoiTexturePy {
-     VoronoiTexturePy(self.0.unbind())
-  }
     /// Voronoi feature weight 1.
     pub fn get_weight_1(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight_1")?;

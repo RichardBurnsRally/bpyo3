@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Extend borders of an image into transparent or masked regions.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeInpaint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeInpaintPy(pub Py<PyAny>);
-impl Clone for CompositorNodeInpaintPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeInpaintPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeInpaint<'py> {
-        CompositorNodeInpaint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeInpaint<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeInpaint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeInpaint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeInpaint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeInpaint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Extend borders of an image into transparent or masked regions.
+    CompositorNodeInpaint, CompositorNodeInpaintPy, "CompositorNodeInpaint"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeInpaint<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeInpaint<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeInpaint<'py> {}
 impl<'py> CompositorNodeInpaint<'py> {
-  pub fn unbind(self) -> CompositorNodeInpaintPy {
-     CompositorNodeInpaintPy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

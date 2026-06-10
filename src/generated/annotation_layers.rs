@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of annotation layers.
-#[derive(Clone, Debug)]
-pub struct AnnotationLayers<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct AnnotationLayersPy(pub Py<PyAny>);
-impl Clone for AnnotationLayersPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl AnnotationLayersPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> AnnotationLayers<'py> {
-        AnnotationLayers(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for AnnotationLayers<'py> {
-    const PYTHON_TYPE: &'static str = "AnnotationLayers";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for AnnotationLayers<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a AnnotationLayers<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for AnnotationLayers<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of annotation layers.
+    AnnotationLayers, AnnotationLayersPy, "AnnotationLayers"
+);
 impl<'py> AnnotationLayers<'py> {
-  pub fn unbind(self) -> AnnotationLayersPy {
-     AnnotationLayersPy(self.0.unbind())
-  }
     /// Index of active annotation layer.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;

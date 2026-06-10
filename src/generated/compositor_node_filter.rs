@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Apply common image enhancement filters.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeFilter<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeFilterPy(pub Py<PyAny>);
-impl Clone for CompositorNodeFilterPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeFilterPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeFilter<'py> {
-        CompositorNodeFilter(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeFilter<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeFilter";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeFilter<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeFilter<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeFilter<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Apply common image enhancement filters.
+    CompositorNodeFilter, CompositorNodeFilterPy, "CompositorNodeFilter"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeFilter<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeFilter<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeFilter<'py> {}
 impl<'py> CompositorNodeFilter<'py> {
-  pub fn unbind(self) -> CompositorNodeFilterPy {
-     CompositorNodeFilterPy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

@@ -203,56 +203,11 @@ impl BpyPropCollectionTarget for SetMovieTrackingMarkerTarget {
     }
 }
 
-/// Match-moving marker data for tracking.
-#[derive(Clone, Debug)]
-pub struct MovieTrackingMarker<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MovieTrackingMarkerPy(pub Py<PyAny>);
-impl Clone for MovieTrackingMarkerPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MovieTrackingMarkerPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MovieTrackingMarker<'py> {
-        MovieTrackingMarker(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MovieTrackingMarker<'py> {
-    const PYTHON_TYPE: &'static str = "MovieTrackingMarker";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MovieTrackingMarker<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MovieTrackingMarker<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MovieTrackingMarker<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Match-moving marker data for tracking.
+    MovieTrackingMarker, MovieTrackingMarkerPy, "MovieTrackingMarker"
+);
 impl<'py> MovieTrackingMarker<'py> {
-  pub fn unbind(self) -> MovieTrackingMarkerPy {
-     MovieTrackingMarkerPy(self.0.unbind())
-  }
     /// Marker position at frame in normalized coordinates.
     pub fn get_co(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("co")?;

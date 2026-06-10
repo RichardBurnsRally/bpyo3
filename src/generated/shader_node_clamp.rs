@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Clamp a value between a minimum and a maximum.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeClamp<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeClampPy(pub Py<PyAny>);
-impl Clone for ShaderNodeClampPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeClampPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeClamp<'py> {
-        ShaderNodeClamp(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeClamp<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeClamp";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeClamp<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeClamp<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeClamp<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Clamp a value between a minimum and a maximum.
+    ShaderNodeClamp, ShaderNodeClampPy, "ShaderNodeClamp"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeClamp<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeClamp<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeClamp<'py> {}
 impl<'py> ShaderNodeClamp<'py> {
-  pub fn unbind(self) -> ShaderNodeClampPy {
-     ShaderNodeClampPy(self.0.unbind())
-  }
     pub fn get_clamp_type(&self) -> PyResult<NodeClampItems> {
         let x = self.bound().getattr("clamp_type")?;
         x.extract()

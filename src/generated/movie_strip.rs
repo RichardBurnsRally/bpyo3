@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Sequence strip to load a video.
-#[derive(Clone, Debug)]
-pub struct MovieStrip<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MovieStripPy(pub Py<PyAny>);
-impl Clone for MovieStripPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MovieStripPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MovieStrip<'py> {
-        MovieStrip(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MovieStrip<'py> {
-    const PYTHON_TYPE: &'static str = "MovieStrip";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MovieStrip<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MovieStrip<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MovieStrip<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Sequence strip to load a video.
+    MovieStrip, MovieStripPy, "MovieStrip"
+);
 impl<'py> IsStrip<'py> for MovieStrip<'py> {}
 impl<'py> MovieStrip<'py> {
-  pub fn unbind(self) -> MovieStripPy {
-     MovieStripPy(self.0.unbind())
-  }
     /// For files with several movie streams, use the stream with the given index.
     pub fn get_stream_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("stream_index")?;

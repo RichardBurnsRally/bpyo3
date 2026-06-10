@@ -13,54 +13,9 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct GpVertexPaint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GpVertexPaintPy(pub Py<PyAny>);
-impl Clone for GpVertexPaintPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GpVertexPaintPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GpVertexPaint<'py> {
-        GpVertexPaint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GpVertexPaint<'py> {
-    const PYTHON_TYPE: &'static str = "GpVertexPaint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GpVertexPaint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GpVertexPaint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GpVertexPaint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    GpVertexPaint, GpVertexPaintPy, "GpVertexPaint"
+);
 impl<'py> IsPaint<'py> for GpVertexPaint<'py> {}
 impl<'py> GpVertexPaint<'py> {
-  pub fn unbind(self) -> GpVertexPaintPy {
-     GpVertexPaintPy(self.0.unbind())
-  }
 }

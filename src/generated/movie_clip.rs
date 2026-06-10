@@ -180,57 +180,12 @@ impl BpyPropCollectionTarget for SetMovieClipTarget {
     }
 }
 
-/// MovieClip data-block referencing an external movie file.
-#[derive(Clone, Debug)]
-pub struct MovieClip<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MovieClipPy(pub Py<PyAny>);
-impl Clone for MovieClipPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MovieClipPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MovieClip<'py> {
-        MovieClip(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MovieClip<'py> {
-    const PYTHON_TYPE: &'static str = "MovieClip";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MovieClip<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MovieClip<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MovieClip<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// MovieClip data-block referencing an external movie file.
+    MovieClip, MovieClipPy, "MovieClip"
+);
 impl<'py> IsID<'py> for MovieClip<'py> {}
 impl<'py> MovieClip<'py> {
-  pub fn unbind(self) -> MovieClipPy {
-     MovieClipPy(self.0.unbind())
-  }
     /// Filename of the movie or sequence file.
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;

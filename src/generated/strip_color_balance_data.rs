@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Color balance parameters for a sequence strip and its modifiers.
-#[derive(Clone, Debug)]
-pub struct StripColorBalanceData<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct StripColorBalanceDataPy(pub Py<PyAny>);
-impl Clone for StripColorBalanceDataPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl StripColorBalanceDataPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> StripColorBalanceData<'py> {
-        StripColorBalanceData(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for StripColorBalanceData<'py> {
-    const PYTHON_TYPE: &'static str = "StripColorBalanceData";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for StripColorBalanceData<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a StripColorBalanceData<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for StripColorBalanceData<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Color balance parameters for a sequence strip and its modifiers.
+    StripColorBalanceData, StripColorBalanceDataPy, "StripColorBalanceData"
+);
 impl<'py> StripColorBalanceData<'py> {
-  pub fn unbind(self) -> StripColorBalanceDataPy {
-     StripColorBalanceDataPy(self.0.unbind())
-  }
     pub fn get_correction_method(&self) -> PyResult<StripColorBalanceDataCorrectionMethod> {
         let x = self.bound().getattr("correction_method")?;
         x.extract()

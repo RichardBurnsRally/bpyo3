@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Set sculpt face set values for faces.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeToolSetFaceSet<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeToolSetFaceSetPy(pub Py<PyAny>);
-impl Clone for GeometryNodeToolSetFaceSetPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeToolSetFaceSetPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeToolSetFaceSet<'py> {
-        GeometryNodeToolSetFaceSet(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeToolSetFaceSet<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeToolSetFaceSet";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeToolSetFaceSet<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeToolSetFaceSet<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeToolSetFaceSet<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Set sculpt face set values for faces.
+    GeometryNodeToolSetFaceSet, GeometryNodeToolSetFaceSetPy, "GeometryNodeToolSetFaceSet"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeToolSetFaceSet<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeToolSetFaceSet<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeToolSetFaceSet<'py> {}
 impl<'py> GeometryNodeToolSetFaceSet<'py> {
-  pub fn unbind(self) -> GeometryNodeToolSetFaceSetPy {
-     GeometryNodeToolSetFaceSetPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeToolSetFaceSetInputNodeSocketGeometry {

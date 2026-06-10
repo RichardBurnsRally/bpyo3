@@ -138,56 +138,11 @@ impl BpyPropCollectionTarget for SetMeshLoopTriangleTarget {
     }
 }
 
-/// Tessellated triangle in a Mesh data-block.
-#[derive(Clone, Debug)]
-pub struct MeshLoopTriangle<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MeshLoopTrianglePy(pub Py<PyAny>);
-impl Clone for MeshLoopTrianglePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MeshLoopTrianglePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MeshLoopTriangle<'py> {
-        MeshLoopTriangle(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MeshLoopTriangle<'py> {
-    const PYTHON_TYPE: &'static str = "MeshLoopTriangle";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MeshLoopTriangle<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MeshLoopTriangle<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MeshLoopTriangle<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Tessellated triangle in a Mesh data-block.
+    MeshLoopTriangle, MeshLoopTrianglePy, "MeshLoopTriangle"
+);
 impl<'py> MeshLoopTriangle<'py> {
-  pub fn unbind(self) -> MeshLoopTrianglePy {
-     MeshLoopTrianglePy(self.0.unbind())
-  }
     /// Indices of triangle vertices.
     pub fn get_vertices(&self) -> PyResult<[i64; 3]> {
         let x = self.bound().getattr("vertices")?;

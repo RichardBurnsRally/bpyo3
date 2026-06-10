@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Add spatial noise to stroke backbone geometry.
-#[derive(Clone, Debug)]
-pub struct LineStyleGeometryModifier_SpatialNoise<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LineStyleGeometryModifier_SpatialNoisePy(pub Py<PyAny>);
-impl Clone for LineStyleGeometryModifier_SpatialNoisePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LineStyleGeometryModifier_SpatialNoisePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleGeometryModifier_SpatialNoise<'py> {
-        LineStyleGeometryModifier_SpatialNoise(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LineStyleGeometryModifier_SpatialNoise<'py> {
-    const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_SpatialNoise";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LineStyleGeometryModifier_SpatialNoise<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LineStyleGeometryModifier_SpatialNoise<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LineStyleGeometryModifier_SpatialNoise<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Add spatial noise to stroke backbone geometry.
+    LineStyleGeometryModifier_SpatialNoise, LineStyleGeometryModifier_SpatialNoisePy, "LineStyleGeometryModifier_SpatialNoise"
+);
 impl<'py> IsLineStyleGeometryModifier<'py> for LineStyleGeometryModifier_SpatialNoise<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_SpatialNoise<'py> {}
 impl<'py> LineStyleGeometryModifier_SpatialNoise<'py> {
-  pub fn unbind(self) -> LineStyleGeometryModifier_SpatialNoisePy {
-     LineStyleGeometryModifier_SpatialNoisePy(self.0.unbind())
-  }
     /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;

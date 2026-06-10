@@ -13,60 +13,15 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Build a rotation from separate angles around each axis.
-#[derive(Clone, Debug)]
-pub struct FunctionNodeEulerToRotation<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FunctionNodeEulerToRotationPy(pub Py<PyAny>);
-impl Clone for FunctionNodeEulerToRotationPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FunctionNodeEulerToRotationPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeEulerToRotation<'py> {
-        FunctionNodeEulerToRotation(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FunctionNodeEulerToRotation<'py> {
-    const PYTHON_TYPE: &'static str = "FunctionNodeEulerToRotation";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FunctionNodeEulerToRotation<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FunctionNodeEulerToRotation<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FunctionNodeEulerToRotation<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Build a rotation from separate angles around each axis.
+    FunctionNodeEulerToRotation, FunctionNodeEulerToRotationPy, "FunctionNodeEulerToRotation"
+);
 impl<'py> IsFunctionNode<'py> for FunctionNodeEulerToRotation<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeEulerToRotation<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeEulerToRotation<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeEulerToRotation<'py> {}
 impl<'py> FunctionNodeEulerToRotation<'py> {
-  pub fn unbind(self) -> FunctionNodeEulerToRotationPy {
-     FunctionNodeEulerToRotationPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeEulerToRotationInputNodeSocketVectorEuler {

@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct GeometryNodeForeachGeometryElementOutput<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeForeachGeometryElementOutputPy(pub Py<PyAny>);
-impl Clone for GeometryNodeForeachGeometryElementOutputPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeForeachGeometryElementOutputPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeForeachGeometryElementOutput<'py> {
-        GeometryNodeForeachGeometryElementOutput(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeForeachGeometryElementOutput<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeForeachGeometryElementOutput";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeForeachGeometryElementOutput<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeForeachGeometryElementOutput<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeForeachGeometryElementOutput<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    GeometryNodeForeachGeometryElementOutput, GeometryNodeForeachGeometryElementOutputPy, "GeometryNodeForeachGeometryElementOutput"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeForeachGeometryElementOutput<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeForeachGeometryElementOutput<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeForeachGeometryElementOutput<'py> {}
 impl<'py> GeometryNodeForeachGeometryElementOutput<'py> {
-  pub fn unbind(self) -> GeometryNodeForeachGeometryElementOutputPy {
-     GeometryNodeForeachGeometryElementOutputPy(self.0.unbind())
-  }
     pub fn get_input_items(&self) -> PyResult<NodeGeometryForeachGeometryElementInputItems<'py>> {
         let x = self.bound().getattr("input_items")?;
         x.extract()

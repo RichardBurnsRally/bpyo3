@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Alpha transparency based on the direction of the stroke.
-#[derive(Clone, Debug)]
-pub struct LineStyleAlphaModifier_Tangent<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LineStyleAlphaModifier_TangentPy(pub Py<PyAny>);
-impl Clone for LineStyleAlphaModifier_TangentPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LineStyleAlphaModifier_TangentPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleAlphaModifier_Tangent<'py> {
-        LineStyleAlphaModifier_Tangent(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LineStyleAlphaModifier_Tangent<'py> {
-    const PYTHON_TYPE: &'static str = "LineStyleAlphaModifier_Tangent";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LineStyleAlphaModifier_Tangent<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LineStyleAlphaModifier_Tangent<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LineStyleAlphaModifier_Tangent<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Alpha transparency based on the direction of the stroke.
+    LineStyleAlphaModifier_Tangent, LineStyleAlphaModifier_TangentPy, "LineStyleAlphaModifier_Tangent"
+);
 impl<'py> IsLineStyleAlphaModifier<'py> for LineStyleAlphaModifier_Tangent<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleAlphaModifier_Tangent<'py> {}
 impl<'py> LineStyleAlphaModifier_Tangent<'py> {
-  pub fn unbind(self) -> LineStyleAlphaModifier_TangentPy {
-     LineStyleAlphaModifier_TangentPy(self.0.unbind())
-  }
     /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleAlphaModifierTypeItems> {
         let x = self.bound().getattr("type")?;

@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of gizmos.
-#[derive(Clone, Debug)]
-pub struct Gizmos<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GizmosPy(pub Py<PyAny>);
-impl Clone for GizmosPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GizmosPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Gizmos<'py> {
-        Gizmos(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Gizmos<'py> {
-    const PYTHON_TYPE: &'static str = "Gizmos";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Gizmos<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Gizmos<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Gizmos<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of gizmos.
+    Gizmos, GizmosPy, "Gizmos"
+);
 impl<'py> Gizmos<'py> {
-  pub fn unbind(self) -> GizmosPy {
-     GizmosPy(self.0.unbind())
-  }
     /// Add gizmo.
     pub fn new(
         &self,

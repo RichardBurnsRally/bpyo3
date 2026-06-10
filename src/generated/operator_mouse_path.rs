@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Mouse path values for operators that record such paths.
-#[derive(Clone, Debug)]
-pub struct OperatorMousePath<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct OperatorMousePathPy(pub Py<PyAny>);
-impl Clone for OperatorMousePathPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl OperatorMousePathPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> OperatorMousePath<'py> {
-        OperatorMousePath(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for OperatorMousePath<'py> {
-    const PYTHON_TYPE: &'static str = "OperatorMousePath";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for OperatorMousePath<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a OperatorMousePath<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for OperatorMousePath<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Mouse path values for operators that record such paths.
+    OperatorMousePath, OperatorMousePathPy, "OperatorMousePath"
+);
 impl<'py> IsPropertyGroup<'py> for OperatorMousePath<'py> {}
 impl<'py> OperatorMousePath<'py> {
-  pub fn unbind(self) -> OperatorMousePathPy {
-     OperatorMousePathPy(self.0.unbind())
-  }
     /// Mouse location.
     pub fn get_loc(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("loc")?;

@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Settings for extensions.
-#[derive(Clone, Debug)]
-pub struct PreferencesExtensions<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct PreferencesExtensionsPy(pub Py<PyAny>);
-impl Clone for PreferencesExtensionsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl PreferencesExtensionsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> PreferencesExtensions<'py> {
-        PreferencesExtensions(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for PreferencesExtensions<'py> {
-    const PYTHON_TYPE: &'static str = "PreferencesExtensions";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for PreferencesExtensions<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a PreferencesExtensions<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for PreferencesExtensions<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Settings for extensions.
+    PreferencesExtensions, PreferencesExtensionsPy, "PreferencesExtensions"
+);
 impl<'py> PreferencesExtensions<'py> {
-  pub fn unbind(self) -> PreferencesExtensionsPy {
-     PreferencesExtensionsPy(self.0.unbind())
-  }
     /// The user has been shown the "Online Access" prompt and made a choice.
     pub fn get_use_online_access_handled(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_online_access_handled")?;

@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Smooth effect modifier.
-#[derive(Clone, Debug)]
-pub struct GreasePencilSmoothModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GreasePencilSmoothModifierPy(pub Py<PyAny>);
-impl Clone for GreasePencilSmoothModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GreasePencilSmoothModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GreasePencilSmoothModifier<'py> {
-        GreasePencilSmoothModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GreasePencilSmoothModifier<'py> {
-    const PYTHON_TYPE: &'static str = "GreasePencilSmoothModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GreasePencilSmoothModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GreasePencilSmoothModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GreasePencilSmoothModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Smooth effect modifier.
+    GreasePencilSmoothModifier, GreasePencilSmoothModifierPy, "GreasePencilSmoothModifier"
+);
 impl<'py> IsModifier<'py> for GreasePencilSmoothModifier<'py> {}
 impl<'py> GreasePencilSmoothModifier<'py> {
-  pub fn unbind(self) -> GreasePencilSmoothModifierPy {
-     GreasePencilSmoothModifierPy(self.0.unbind())
-  }
     /// Layer name.
     pub fn get_tree_node_filter(&self) -> PyResult<String> {
         let x = self.bound().getattr("tree_node_filter")?;

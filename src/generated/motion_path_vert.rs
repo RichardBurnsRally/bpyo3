@@ -90,56 +90,11 @@ impl BpyPropCollectionTarget for SetMotionPathVertTarget {
     }
 }
 
-/// Cached location on path.
-#[derive(Clone, Debug)]
-pub struct MotionPathVert<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MotionPathVertPy(pub Py<PyAny>);
-impl Clone for MotionPathVertPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MotionPathVertPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MotionPathVert<'py> {
-        MotionPathVert(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MotionPathVert<'py> {
-    const PYTHON_TYPE: &'static str = "MotionPathVert";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MotionPathVert<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MotionPathVert<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MotionPathVert<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Cached location on path.
+    MotionPathVert, MotionPathVertPy, "MotionPathVert"
+);
 impl<'py> MotionPathVert<'py> {
-  pub fn unbind(self) -> MotionPathVertPy {
-     MotionPathVertPy(self.0.unbind())
-  }
     pub fn get_co(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("co")?;
         x.extract()

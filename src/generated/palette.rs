@@ -44,56 +44,11 @@ impl BpyPropCollectionTarget for SetPaletteTarget {
     }
 }
 
-#[derive(Clone, Debug)]
-pub struct Palette<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct PalettePy(pub Py<PyAny>);
-impl Clone for PalettePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl PalettePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Palette<'py> {
-        Palette(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Palette<'py> {
-    const PYTHON_TYPE: &'static str = "Palette";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Palette<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Palette<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Palette<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    Palette, PalettePy, "Palette"
+);
 impl<'py> IsID<'py> for Palette<'py> {}
 impl<'py> Palette<'py> {
-  pub fn unbind(self) -> PalettePy {
-     PalettePy(self.0.unbind())
-  }
     pub fn get_colors(&self) -> PyResult<PaletteColors<'py>> {
         let x = self.bound().getattr("colors")?;
         x.extract()

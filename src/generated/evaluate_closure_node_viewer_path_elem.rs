@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct EvaluateClosureNodeViewerPathElem<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct EvaluateClosureNodeViewerPathElemPy(pub Py<PyAny>);
-impl Clone for EvaluateClosureNodeViewerPathElemPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl EvaluateClosureNodeViewerPathElemPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> EvaluateClosureNodeViewerPathElem<'py> {
-        EvaluateClosureNodeViewerPathElem(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for EvaluateClosureNodeViewerPathElem<'py> {
-    const PYTHON_TYPE: &'static str = "EvaluateClosureNodeViewerPathElem";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for EvaluateClosureNodeViewerPathElem<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a EvaluateClosureNodeViewerPathElem<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for EvaluateClosureNodeViewerPathElem<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    EvaluateClosureNodeViewerPathElem, EvaluateClosureNodeViewerPathElemPy, "EvaluateClosureNodeViewerPathElem"
+);
 impl<'py> IsViewerPathElem<'py> for EvaluateClosureNodeViewerPathElem<'py> {}
 impl<'py> EvaluateClosureNodeViewerPathElem<'py> {
-  pub fn unbind(self) -> EvaluateClosureNodeViewerPathElemPy {
-     EvaluateClosureNodeViewerPathElemPy(self.0.unbind())
-  }
     pub fn get_evaluate_node_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("evaluate_node_id")?;
         x.extract()

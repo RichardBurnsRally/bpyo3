@@ -3180,57 +3180,12 @@ impl BpyPropCollectionTarget for SetBrushTarget {
     }
 }
 
-/// Brush data-block for storing brush settings for painting and sculpting.
-#[derive(Clone, Debug)]
-pub struct Brush<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BrushPy(pub Py<PyAny>);
-impl Clone for BrushPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BrushPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Brush<'py> {
-        Brush(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Brush<'py> {
-    const PYTHON_TYPE: &'static str = "Brush";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Brush<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Brush<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Brush<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Brush data-block for storing brush settings for painting and sculpting.
+    Brush, BrushPy, "Brush"
+);
 impl<'py> IsID<'py> for Brush<'py> {}
 impl<'py> Brush<'py> {
-  pub fn unbind(self) -> BrushPy {
-     BrushPy(self.0.unbind())
-  }
     /// Indicates that there are any user visible changes since the brush has been imported or read from the file.
     pub fn get_has_unsaved_changes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_unsaved_changes")?;

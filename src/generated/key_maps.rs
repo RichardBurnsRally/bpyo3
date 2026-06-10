@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of keymaps.
-#[derive(Clone, Debug)]
-pub struct KeyMaps<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct KeyMapsPy(pub Py<PyAny>);
-impl Clone for KeyMapsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl KeyMapsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> KeyMaps<'py> {
-        KeyMaps(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for KeyMaps<'py> {
-    const PYTHON_TYPE: &'static str = "KeyMaps";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for KeyMaps<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a KeyMaps<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for KeyMaps<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of keymaps.
+    KeyMaps, KeyMapsPy, "KeyMaps"
+);
 impl<'py> KeyMaps<'py> {
-  pub fn unbind(self) -> KeyMapsPy {
-     KeyMapsPy(self.0.unbind())
-  }
     /// Ensure the keymap exists. This will return the one with the given name/space type/region type, or create a new one if it does not exist yet..
     pub fn new(
         &self,

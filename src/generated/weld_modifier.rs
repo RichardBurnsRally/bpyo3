@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Weld modifier.
-#[derive(Clone, Debug)]
-pub struct WeldModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct WeldModifierPy(pub Py<PyAny>);
-impl Clone for WeldModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl WeldModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> WeldModifier<'py> {
-        WeldModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for WeldModifier<'py> {
-    const PYTHON_TYPE: &'static str = "WeldModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for WeldModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a WeldModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for WeldModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Weld modifier.
+    WeldModifier, WeldModifierPy, "WeldModifier"
+);
 impl<'py> IsModifier<'py> for WeldModifier<'py> {}
 impl<'py> WeldModifier<'py> {
-  pub fn unbind(self) -> WeldModifierPy {
-     WeldModifierPy(self.0.unbind())
-  }
     /// Mode defines the merge rule.
     pub fn get_mode(&self) -> PyResult<WeldModifierMode> {
         let x = self.bound().getattr("mode")?;

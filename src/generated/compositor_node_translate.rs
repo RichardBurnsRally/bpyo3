@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Offset an image.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeTranslate<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeTranslatePy(pub Py<PyAny>);
-impl Clone for CompositorNodeTranslatePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeTranslatePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeTranslate<'py> {
-        CompositorNodeTranslate(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeTranslate<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeTranslate";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeTranslate<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeTranslate<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeTranslate<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Offset an image.
+    CompositorNodeTranslate, CompositorNodeTranslatePy, "CompositorNodeTranslate"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeTranslate<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeTranslate<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeTranslate<'py> {}
 impl<'py> CompositorNodeTranslate<'py> {
-  pub fn unbind(self) -> CompositorNodeTranslatePy {
-     CompositorNodeTranslatePy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Generate points inside a volume grid.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeDistributePointsInGrid<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeDistributePointsInGridPy(pub Py<PyAny>);
-impl Clone for GeometryNodeDistributePointsInGridPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeDistributePointsInGridPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeDistributePointsInGrid<'py> {
-        GeometryNodeDistributePointsInGrid(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeDistributePointsInGrid<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeDistributePointsInGrid";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeDistributePointsInGrid<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeDistributePointsInGrid<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeDistributePointsInGrid<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Generate points inside a volume grid.
+    GeometryNodeDistributePointsInGrid, GeometryNodeDistributePointsInGridPy, "GeometryNodeDistributePointsInGrid"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeDistributePointsInGrid<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeDistributePointsInGrid<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeDistributePointsInGrid<'py> {}
 impl<'py> GeometryNodeDistributePointsInGrid<'py> {
-  pub fn unbind(self) -> GeometryNodeDistributePointsInGridPy {
-     GeometryNodeDistributePointsInGridPy(self.0.unbind())
-  }
     /// Method to use for scattering points.
     pub fn get_mode(&self) -> PyResult<GeometryNodeDistributePointsInGridMode> {
         let x = self.bound().getattr("mode")?;

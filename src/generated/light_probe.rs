@@ -270,59 +270,12 @@ impl BpyPropCollectionTarget for SetLightProbeTarget {
     }
 }
 
-/// Light Probe data-block for lighting capture objects.
-#[derive(Clone, Debug)]
-pub struct LightProbe<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LightProbePy(pub Py<PyAny>);
-impl Clone for LightProbePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LightProbePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LightProbe<'py> {
-        LightProbe(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LightProbe<'py> {
-    const PYTHON_TYPE: &'static str = "LightProbe";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LightProbe<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LightProbe<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LightProbe<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Light Probe data-block for lighting capture objects.
+    LightProbe, LightProbePy, "LightProbe"
+);
 impl<'py> IsID<'py> for LightProbe<'py> {}
 impl<'py> IsLightProbe<'py> for LightProbe<'py> {}
-impl<'py> LightProbe<'py> {
-  pub fn unbind(self) -> LightProbePy {
-     LightProbePy(self.0.unbind())
-  }
-}
 /// Light Probe data-block for lighting capture objects.
 pub trait IsLightProbe<'py>: IsID<'py> {
     /// Type of light probe.

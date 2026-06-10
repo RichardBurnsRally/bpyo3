@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Compute the closest location on the target geometry.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeProximity<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeProximityPy(pub Py<PyAny>);
-impl Clone for GeometryNodeProximityPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeProximityPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeProximity<'py> {
-        GeometryNodeProximity(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeProximity<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeProximity";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeProximity<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeProximity<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeProximity<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Compute the closest location on the target geometry.
+    GeometryNodeProximity, GeometryNodeProximityPy, "GeometryNodeProximity"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeProximity<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeProximity<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeProximity<'py> {}
 impl<'py> GeometryNodeProximity<'py> {
-  pub fn unbind(self) -> GeometryNodeProximityPy {
-     GeometryNodeProximityPy(self.0.unbind())
-  }
     /// Element of the target geometry to calculate the distance from.
     pub fn get_target_element(&self) -> PyResult<GeometryNodeProximityTargetElement> {
         let x = self.bound().getattr("target_element")?;

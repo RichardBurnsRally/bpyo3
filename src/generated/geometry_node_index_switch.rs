@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Choose between an arbitrary number of values with an index.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeIndexSwitch<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeIndexSwitchPy(pub Py<PyAny>);
-impl Clone for GeometryNodeIndexSwitchPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeIndexSwitchPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeIndexSwitch<'py> {
-        GeometryNodeIndexSwitch(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeIndexSwitch<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeIndexSwitch";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeIndexSwitch<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeIndexSwitch<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeIndexSwitch<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Choose between an arbitrary number of values with an index.
+    GeometryNodeIndexSwitch, GeometryNodeIndexSwitchPy, "GeometryNodeIndexSwitch"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeIndexSwitch<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeIndexSwitch<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeIndexSwitch<'py> {}
 impl<'py> GeometryNodeIndexSwitch<'py> {
-  pub fn unbind(self) -> GeometryNodeIndexSwitchPy {
-     GeometryNodeIndexSwitchPy(self.0.unbind())
-  }
     pub fn get_index_switch_items(&self) -> PyResult<NodeIndexSwitchItems<'py>> {
         let x = self.bound().getattr("index_switch_items")?;
         x.extract()

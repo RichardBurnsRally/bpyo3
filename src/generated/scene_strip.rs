@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Sequence strip using the rendered image of a scene.
-#[derive(Clone, Debug)]
-pub struct SceneStrip<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SceneStripPy(pub Py<PyAny>);
-impl Clone for SceneStripPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SceneStripPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SceneStrip<'py> {
-        SceneStrip(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SceneStrip<'py> {
-    const PYTHON_TYPE: &'static str = "SceneStrip";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SceneStrip<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SceneStrip<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SceneStrip<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Sequence strip using the rendered image of a scene.
+    SceneStrip, SceneStripPy, "SceneStrip"
+);
 impl<'py> IsStrip<'py> for SceneStrip<'py> {}
 impl<'py> SceneStrip<'py> {
-  pub fn unbind(self) -> SceneStripPy {
-     SceneStripPy(self.0.unbind())
-  }
     /// Scene that this strip uses.
     pub fn get_scene(&self) -> PyResult<Option<Scene<'py>>> {
         let x = self.bound().getattr("scene")?;

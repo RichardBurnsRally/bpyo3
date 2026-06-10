@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Show a linear gizmo in the viewport for a value.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeGizmoLinear<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeGizmoLinearPy(pub Py<PyAny>);
-impl Clone for GeometryNodeGizmoLinearPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeGizmoLinearPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeGizmoLinear<'py> {
-        GeometryNodeGizmoLinear(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeGizmoLinear<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeGizmoLinear";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeGizmoLinear<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeGizmoLinear<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeGizmoLinear<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Show a linear gizmo in the viewport for a value.
+    GeometryNodeGizmoLinear, GeometryNodeGizmoLinearPy, "GeometryNodeGizmoLinear"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeGizmoLinear<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeGizmoLinear<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGizmoLinear<'py> {}
 impl<'py> GeometryNodeGizmoLinear<'py> {
-  pub fn unbind(self) -> GeometryNodeGizmoLinearPy {
-     GeometryNodeGizmoLinearPy(self.0.unbind())
-  }
     pub fn get_color_id(&self) -> PyResult<GeometryNodesGizmoColorItems> {
         let x = self.bound().getattr("color_id")?;
         x.extract()

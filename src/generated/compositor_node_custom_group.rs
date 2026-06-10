@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Custom Compositor Group Node for Python nodes.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeCustomGroup<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeCustomGroupPy(pub Py<PyAny>);
-impl Clone for CompositorNodeCustomGroupPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeCustomGroupPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeCustomGroup<'py> {
-        CompositorNodeCustomGroup(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeCustomGroup<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeCustomGroup";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeCustomGroup<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeCustomGroup<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeCustomGroup<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Custom Compositor Group Node for Python nodes.
+    CompositorNodeCustomGroup, CompositorNodeCustomGroupPy, "CompositorNodeCustomGroup"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeCustomGroup<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeCustomGroup<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeCustomGroup<'py> {}
 impl<'py> CompositorNodeCustomGroup<'py> {
-  pub fn unbind(self) -> CompositorNodeCustomGroupPy {
-     CompositorNodeCustomGroupPy(self.0.unbind())
-  }
     pub fn get_node_tree(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()

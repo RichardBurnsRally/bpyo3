@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Provide a selection of faces that use the specified material.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeMaterialSelection<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeMaterialSelectionPy(pub Py<PyAny>);
-impl Clone for GeometryNodeMaterialSelectionPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeMaterialSelectionPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeMaterialSelection<'py> {
-        GeometryNodeMaterialSelection(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeMaterialSelection<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeMaterialSelection";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeMaterialSelection<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeMaterialSelection<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeMaterialSelection<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Provide a selection of faces that use the specified material.
+    GeometryNodeMaterialSelection, GeometryNodeMaterialSelectionPy, "GeometryNodeMaterialSelection"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeMaterialSelection<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeMaterialSelection<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMaterialSelection<'py> {}
 impl<'py> GeometryNodeMaterialSelection<'py> {
-  pub fn unbind(self) -> GeometryNodeMaterialSelectionPy {
-     GeometryNodeMaterialSelectionPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeMaterialSelectionInputNodeSocketMaterial {

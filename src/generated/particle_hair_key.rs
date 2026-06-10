@@ -130,56 +130,11 @@ impl BpyPropCollectionTarget for SetParticleHairKeyTarget {
     }
 }
 
-/// Particle key for hair particle system.
-#[derive(Clone, Debug)]
-pub struct ParticleHairKey<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ParticleHairKeyPy(pub Py<PyAny>);
-impl Clone for ParticleHairKeyPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ParticleHairKeyPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ParticleHairKey<'py> {
-        ParticleHairKey(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ParticleHairKey<'py> {
-    const PYTHON_TYPE: &'static str = "ParticleHairKey";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ParticleHairKey<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ParticleHairKey<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ParticleHairKey<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Particle key for hair particle system.
+    ParticleHairKey, ParticleHairKeyPy, "ParticleHairKey"
+);
 impl<'py> ParticleHairKey<'py> {
-  pub fn unbind(self) -> ParticleHairKeyPy {
-     ParticleHairKeyPy(self.0.unbind())
-  }
     /// Relative time of key over hair length.
     pub fn get_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time")?;

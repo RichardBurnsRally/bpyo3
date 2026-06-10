@@ -44,57 +44,12 @@ impl BpyPropCollectionTarget for SetPointCloudTarget {
     }
 }
 
-/// Point cloud data-block.
-#[derive(Clone, Debug)]
-pub struct PointCloud<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct PointCloudPy(pub Py<PyAny>);
-impl Clone for PointCloudPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl PointCloudPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> PointCloud<'py> {
-        PointCloud(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for PointCloud<'py> {
-    const PYTHON_TYPE: &'static str = "PointCloud";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for PointCloud<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a PointCloud<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for PointCloud<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Point cloud data-block.
+    PointCloud, PointCloudPy, "PointCloud"
+);
 impl<'py> IsID<'py> for PointCloud<'py> {}
 impl<'py> PointCloud<'py> {
-  pub fn unbind(self) -> PointCloudPy {
-     PointCloudPy(self.0.unbind())
-  }
     pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, Point<'py>>> {
         let x = self.bound().getattr("points")?;
         x.extract()

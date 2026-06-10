@@ -70,55 +70,10 @@ impl BpyPropCollectionTarget for SetNodesModifierPanelTarget {
     }
 }
 
-#[derive(Clone, Debug)]
-pub struct NodesModifierPanel<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodesModifierPanelPy(pub Py<PyAny>);
-impl Clone for NodesModifierPanelPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodesModifierPanelPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodesModifierPanel<'py> {
-        NodesModifierPanel(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodesModifierPanel<'py> {
-    const PYTHON_TYPE: &'static str = "NodesModifierPanel";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodesModifierPanel<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodesModifierPanel<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodesModifierPanel<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    NodesModifierPanel, NodesModifierPanelPy, "NodesModifierPanel"
+);
 impl<'py> NodesModifierPanel<'py> {
-  pub fn unbind(self) -> NodesModifierPanelPy {
-     NodesModifierPanelPy(self.0.unbind())
-  }
     /// Whether the panel is expanded or closed.
     pub fn get_is_open(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_open")?;

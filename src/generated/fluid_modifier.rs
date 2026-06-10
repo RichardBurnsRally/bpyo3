@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Fluid simulation modifier.
-#[derive(Clone, Debug)]
-pub struct FluidModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FluidModifierPy(pub Py<PyAny>);
-impl Clone for FluidModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FluidModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FluidModifier<'py> {
-        FluidModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FluidModifier<'py> {
-    const PYTHON_TYPE: &'static str = "FluidModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FluidModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FluidModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FluidModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Fluid simulation modifier.
+    FluidModifier, FluidModifierPy, "FluidModifier"
+);
 impl<'py> IsModifier<'py> for FluidModifier<'py> {}
 impl<'py> FluidModifier<'py> {
-  pub fn unbind(self) -> FluidModifierPy {
-     FluidModifierPy(self.0.unbind())
-  }
     pub fn get_domain_settings(&self) -> PyResult<FluidDomainSettings<'py>> {
         let x = self.bound().getattr("domain_settings")?;
         if x.is_none() {

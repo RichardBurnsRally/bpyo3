@@ -340,56 +340,11 @@ impl BpyPropCollectionTarget for SetSplineTarget {
     }
 }
 
-/// Element of a curve, either NURBS, Bézier or Polyline or a character with text objects.
-#[derive(Clone, Debug)]
-pub struct Spline<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SplinePy(pub Py<PyAny>);
-impl Clone for SplinePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SplinePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Spline<'py> {
-        Spline(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Spline<'py> {
-    const PYTHON_TYPE: &'static str = "Spline";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Spline<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Spline<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Spline<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Element of a curve, either NURBS, Bézier or Polyline or a character with text objects.
+    Spline, SplinePy, "Spline"
+);
 impl<'py> Spline<'py> {
-  pub fn unbind(self) -> SplinePy {
-     SplinePy(self.0.unbind())
-  }
     /// Collection of points that make up this poly or nurbs spline.
     pub fn get_points(&self) -> PyResult<SplinePoints<'py>> {
         let x = self.bound().getattr("points")?;

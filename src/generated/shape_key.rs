@@ -160,56 +160,11 @@ impl BpyPropCollectionTarget for SetShapeKeyTarget {
     }
 }
 
-/// Shape key in a shape keys data-block.
-#[derive(Clone, Debug)]
-pub struct ShapeKey<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShapeKeyPy(pub Py<PyAny>);
-impl Clone for ShapeKeyPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShapeKeyPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShapeKey<'py> {
-        ShapeKey(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShapeKey<'py> {
-    const PYTHON_TYPE: &'static str = "ShapeKey";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShapeKey<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShapeKey<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShapeKey<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Shape key in a shape keys data-block.
+    ShapeKey, ShapeKeyPy, "ShapeKey"
+);
 impl<'py> ShapeKey<'py> {
-  pub fn unbind(self) -> ShapeKeyPy {
-     ShapeKeyPy(self.0.unbind())
-  }
     /// Name of Shape Key.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;

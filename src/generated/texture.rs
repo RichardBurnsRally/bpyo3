@@ -250,59 +250,12 @@ impl BpyPropCollectionTarget for SetTextureTarget {
     }
 }
 
-/// Texture data-block used by materials, lights, worlds and brushes.
-#[derive(Clone, Debug)]
-pub struct Texture<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct TexturePy(pub Py<PyAny>);
-impl Clone for TexturePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl TexturePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Texture<'py> {
-        Texture(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Texture<'py> {
-    const PYTHON_TYPE: &'static str = "Texture";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Texture<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Texture<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Texture<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Texture data-block used by materials, lights, worlds and brushes.
+    Texture, TexturePy, "Texture"
+);
 impl<'py> IsID<'py> for Texture<'py> {}
 impl<'py> IsTexture<'py> for Texture<'py> {}
-impl<'py> Texture<'py> {
-  pub fn unbind(self) -> TexturePy {
-     TexturePy(self.0.unbind())
-  }
-}
 /// Texture data-block used by materials, lights, worlds and brushes.
 pub trait IsTexture<'py>: IsID<'py> {
     fn get_type(&self) -> PyResult<TextureTypeItems> {

@@ -310,57 +310,12 @@ impl BpyPropCollectionTarget for SetScreenTarget {
     }
 }
 
-/// Screen data-block, defining the layout of areas in a window.
-#[derive(Clone, Debug)]
-pub struct Screen<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ScreenPy(pub Py<PyAny>);
-impl Clone for ScreenPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ScreenPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Screen<'py> {
-        Screen(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Screen<'py> {
-    const PYTHON_TYPE: &'static str = "Screen";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Screen<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Screen<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Screen<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Screen data-block, defining the layout of areas in a window.
+    Screen, ScreenPy, "Screen"
+);
 impl<'py> IsID<'py> for Screen<'py> {}
 impl<'py> Screen<'py> {
-  pub fn unbind(self) -> ScreenPy {
-     ScreenPy(self.0.unbind())
-  }
     /// Areas the screen is subdivided into.
     pub fn get_areas(&self) -> PyResult<BpyPropCollection<'py, Area<'py>>> {
         let x = self.bound().getattr("areas")?;

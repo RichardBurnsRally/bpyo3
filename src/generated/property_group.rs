@@ -44,58 +44,11 @@ impl BpyPropCollectionTarget for SetPropertyGroupTarget {
     }
 }
 
-/// Group of ID properties.
-#[derive(Clone, Debug)]
-pub struct PropertyGroup<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct PropertyGroupPy(pub Py<PyAny>);
-impl Clone for PropertyGroupPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl PropertyGroupPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> PropertyGroup<'py> {
-        PropertyGroup(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for PropertyGroup<'py> {
-    const PYTHON_TYPE: &'static str = "PropertyGroup";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for PropertyGroup<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a PropertyGroup<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for PropertyGroup<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Group of ID properties.
+    PropertyGroup, PropertyGroupPy, "PropertyGroup"
+);
 impl<'py> IsPropertyGroup<'py> for PropertyGroup<'py> {}
-impl<'py> PropertyGroup<'py> {
-  pub fn unbind(self) -> PropertyGroupPy {
-     PropertyGroupPy(self.0.unbind())
-  }
-}
 /// Group of ID properties.
 pub trait IsPropertyGroup<'py>: BpyStruct<'py> {
     /// Unique name used in the code and scripting.

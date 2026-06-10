@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of movie tracking tracks.
-#[derive(Clone, Debug)]
-pub struct MovieTrackingObjectTracks<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MovieTrackingObjectTracksPy(pub Py<PyAny>);
-impl Clone for MovieTrackingObjectTracksPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MovieTrackingObjectTracksPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MovieTrackingObjectTracks<'py> {
-        MovieTrackingObjectTracks(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MovieTrackingObjectTracks<'py> {
-    const PYTHON_TYPE: &'static str = "MovieTrackingObjectTracks";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MovieTrackingObjectTracks<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MovieTrackingObjectTracks<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MovieTrackingObjectTracks<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of movie tracking tracks.
+    MovieTrackingObjectTracks, MovieTrackingObjectTracksPy, "MovieTrackingObjectTracks"
+);
 impl<'py> MovieTrackingObjectTracks<'py> {
-  pub fn unbind(self) -> MovieTrackingObjectTracksPy {
-     MovieTrackingObjectTracksPy(self.0.unbind())
-  }
     /// Active track in this tracking data object.
     pub fn get_active(&self) -> PyResult<Option<MovieTrackingTrack<'py>>> {
         let x = self.bound().getattr("active")?;

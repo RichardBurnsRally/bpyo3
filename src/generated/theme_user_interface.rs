@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Theme settings for user interface elements.
-#[derive(Clone, Debug)]
-pub struct ThemeUserInterface<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ThemeUserInterfacePy(pub Py<PyAny>);
-impl Clone for ThemeUserInterfacePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ThemeUserInterfacePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeUserInterface<'py> {
-        ThemeUserInterface(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ThemeUserInterface<'py> {
-    const PYTHON_TYPE: &'static str = "ThemeUserInterface";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ThemeUserInterface<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ThemeUserInterface<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ThemeUserInterface<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Theme settings for user interface elements.
+    ThemeUserInterface, ThemeUserInterfacePy, "ThemeUserInterface"
+);
 impl<'py> ThemeUserInterface<'py> {
-  pub fn unbind(self) -> ThemeUserInterfacePy {
-     ThemeUserInterfacePy(self.0.unbind())
-  }
     pub fn get_wcol_regular(&self) -> PyResult<ThemeWidgetColors<'py>> {
         let x = self.bound().getattr("wcol_regular")?;
         if x.is_none() {

@@ -110,56 +110,11 @@ impl BpyPropCollectionTarget for SetMaskSplinePointUWTarget {
     }
 }
 
-/// Single point in spline segment defining feather.
-#[derive(Clone, Debug)]
-pub struct MaskSplinePointUW<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MaskSplinePointUWPy(pub Py<PyAny>);
-impl Clone for MaskSplinePointUWPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MaskSplinePointUWPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MaskSplinePointUW<'py> {
-        MaskSplinePointUW(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MaskSplinePointUW<'py> {
-    const PYTHON_TYPE: &'static str = "MaskSplinePointUW";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MaskSplinePointUW<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MaskSplinePointUW<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MaskSplinePointUW<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Single point in spline segment defining feather.
+    MaskSplinePointUW, MaskSplinePointUWPy, "MaskSplinePointUW"
+);
 impl<'py> MaskSplinePointUW<'py> {
-  pub fn unbind(self) -> MaskSplinePointUWPy {
-     MaskSplinePointUWPy(self.0.unbind())
-  }
     /// U coordinate of point along spline segment.
     pub fn get_u(&self) -> PyResult<f32> {
         let x = self.bound().getattr("u")?;

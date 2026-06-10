@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Create rectangular mask suitable for use as a simple matte.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeBoxMask<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeBoxMaskPy(pub Py<PyAny>);
-impl Clone for CompositorNodeBoxMaskPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeBoxMaskPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeBoxMask<'py> {
-        CompositorNodeBoxMask(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeBoxMask<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeBoxMask";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeBoxMask<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeBoxMask<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeBoxMask<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Create rectangular mask suitable for use as a simple matte.
+    CompositorNodeBoxMask, CompositorNodeBoxMaskPy, "CompositorNodeBoxMask"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeBoxMask<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeBoxMask<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeBoxMask<'py> {}
 impl<'py> CompositorNodeBoxMask<'py> {
-  pub fn unbind(self) -> CompositorNodeBoxMaskPy {
-     CompositorNodeBoxMaskPy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

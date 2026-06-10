@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Simplify Stroke modifier.
-#[derive(Clone, Debug)]
-pub struct GreasePencilSimplifyModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GreasePencilSimplifyModifierPy(pub Py<PyAny>);
-impl Clone for GreasePencilSimplifyModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GreasePencilSimplifyModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GreasePencilSimplifyModifier<'py> {
-        GreasePencilSimplifyModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GreasePencilSimplifyModifier<'py> {
-    const PYTHON_TYPE: &'static str = "GreasePencilSimplifyModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GreasePencilSimplifyModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GreasePencilSimplifyModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GreasePencilSimplifyModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Simplify Stroke modifier.
+    GreasePencilSimplifyModifier, GreasePencilSimplifyModifierPy, "GreasePencilSimplifyModifier"
+);
 impl<'py> IsModifier<'py> for GreasePencilSimplifyModifier<'py> {}
 impl<'py> GreasePencilSimplifyModifier<'py> {
-  pub fn unbind(self) -> GreasePencilSimplifyModifierPy {
-     GreasePencilSimplifyModifierPy(self.0.unbind())
-  }
     /// Layer name.
     pub fn get_tree_node_filter(&self) -> PyResult<String> {
         let x = self.bound().getattr("tree_node_filter")?;

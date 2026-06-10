@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Particle system instancing modifier.
-#[derive(Clone, Debug)]
-pub struct ParticleInstanceModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ParticleInstanceModifierPy(pub Py<PyAny>);
-impl Clone for ParticleInstanceModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ParticleInstanceModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ParticleInstanceModifier<'py> {
-        ParticleInstanceModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ParticleInstanceModifier<'py> {
-    const PYTHON_TYPE: &'static str = "ParticleInstanceModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ParticleInstanceModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ParticleInstanceModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ParticleInstanceModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Particle system instancing modifier.
+    ParticleInstanceModifier, ParticleInstanceModifierPy, "ParticleInstanceModifier"
+);
 impl<'py> IsModifier<'py> for ParticleInstanceModifier<'py> {}
 impl<'py> ParticleInstanceModifier<'py> {
-  pub fn unbind(self) -> ParticleInstanceModifierPy {
-     ParticleInstanceModifierPy(self.0.unbind())
-  }
     /// Object that has the particle system.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;

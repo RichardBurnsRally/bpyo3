@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Set softness attribute on Grease Pencil geometry.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeSetGreasePencilSoftness<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeSetGreasePencilSoftnessPy(pub Py<PyAny>);
-impl Clone for GeometryNodeSetGreasePencilSoftnessPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeSetGreasePencilSoftnessPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSetGreasePencilSoftness<'py> {
-        GeometryNodeSetGreasePencilSoftness(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeSetGreasePencilSoftness<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeSetGreasePencilSoftness";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeSetGreasePencilSoftness<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeSetGreasePencilSoftness<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeSetGreasePencilSoftness<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Set softness attribute on Grease Pencil geometry.
+    GeometryNodeSetGreasePencilSoftness, GeometryNodeSetGreasePencilSoftnessPy, "GeometryNodeSetGreasePencilSoftness"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeSetGreasePencilSoftness<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetGreasePencilSoftness<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetGreasePencilSoftness<'py> {}
 impl<'py> GeometryNodeSetGreasePencilSoftness<'py> {
-  pub fn unbind(self) -> GeometryNodeSetGreasePencilSoftnessPy {
-     GeometryNodeSetGreasePencilSoftnessPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeSetGreasePencilSoftnessInputNodeSocketGeometry {

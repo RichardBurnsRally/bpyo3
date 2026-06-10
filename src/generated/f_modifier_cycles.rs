@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Repeat the values of the modified F-Curve.
-#[derive(Clone, Debug)]
-pub struct FModifierCycles<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FModifierCyclesPy(pub Py<PyAny>);
-impl Clone for FModifierCyclesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FModifierCyclesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FModifierCycles<'py> {
-        FModifierCycles(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FModifierCycles<'py> {
-    const PYTHON_TYPE: &'static str = "FModifierCycles";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FModifierCycles<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FModifierCycles<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FModifierCycles<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Repeat the values of the modified F-Curve.
+    FModifierCycles, FModifierCyclesPy, "FModifierCycles"
+);
 impl<'py> IsFModifier<'py> for FModifierCycles<'py> {}
 impl<'py> FModifierCycles<'py> {
-  pub fn unbind(self) -> FModifierCyclesPy {
-     FModifierCyclesPy(self.0.unbind())
-  }
     /// Cycling mode to use before first keyframe.
     pub fn get_mode_before(&self) -> PyResult<FModifierCyclesModeBefore> {
         let x = self.bound().getattr("mode_before")?;

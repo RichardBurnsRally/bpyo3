@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Calculate a random value or color based on an input seed.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeTexWhiteNoise<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeTexWhiteNoisePy(pub Py<PyAny>);
-impl Clone for ShaderNodeTexWhiteNoisePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeTexWhiteNoisePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeTexWhiteNoise<'py> {
-        ShaderNodeTexWhiteNoise(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeTexWhiteNoise<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeTexWhiteNoise";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeTexWhiteNoise<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeTexWhiteNoise<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeTexWhiteNoise<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Calculate a random value or color based on an input seed.
+    ShaderNodeTexWhiteNoise, ShaderNodeTexWhiteNoisePy, "ShaderNodeTexWhiteNoise"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeTexWhiteNoise<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexWhiteNoise<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexWhiteNoise<'py> {}
 impl<'py> ShaderNodeTexWhiteNoise<'py> {
-  pub fn unbind(self) -> ShaderNodeTexWhiteNoisePy {
-     ShaderNodeTexWhiteNoisePy(self.0.unbind())
-  }
     /// Number of dimensions to output noise for.
     pub fn get_noise_dimensions(&self) -> PyResult<ShaderNodeTexWhiteNoiseNoiseDimensions> {
         let x = self.bound().getattr("noise_dimensions")?;

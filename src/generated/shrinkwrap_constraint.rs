@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Create constraint-based shrinkwrap relationship.
-#[derive(Clone, Debug)]
-pub struct ShrinkwrapConstraint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShrinkwrapConstraintPy(pub Py<PyAny>);
-impl Clone for ShrinkwrapConstraintPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShrinkwrapConstraintPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShrinkwrapConstraint<'py> {
-        ShrinkwrapConstraint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShrinkwrapConstraint<'py> {
-    const PYTHON_TYPE: &'static str = "ShrinkwrapConstraint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShrinkwrapConstraint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShrinkwrapConstraint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShrinkwrapConstraint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Create constraint-based shrinkwrap relationship.
+    ShrinkwrapConstraint, ShrinkwrapConstraintPy, "ShrinkwrapConstraint"
+);
 impl<'py> IsConstraint<'py> for ShrinkwrapConstraint<'py> {}
 impl<'py> ShrinkwrapConstraint<'py> {
-  pub fn unbind(self) -> ShrinkwrapConstraintPy {
-     ShrinkwrapConstraintPy(self.0.unbind())
-  }
     /// Target Mesh object.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;

@@ -13,55 +13,10 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct ThemeSpaceGradient<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ThemeSpaceGradientPy(pub Py<PyAny>);
-impl Clone for ThemeSpaceGradientPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ThemeSpaceGradientPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeSpaceGradient<'py> {
-        ThemeSpaceGradient(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ThemeSpaceGradient<'py> {
-    const PYTHON_TYPE: &'static str = "ThemeSpaceGradient";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ThemeSpaceGradient<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ThemeSpaceGradient<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ThemeSpaceGradient<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    ThemeSpaceGradient, ThemeSpaceGradientPy, "ThemeSpaceGradient"
+);
 impl<'py> ThemeSpaceGradient<'py> {
-  pub fn unbind(self) -> ThemeSpaceGradientPy {
-     ThemeSpaceGradientPy(self.0.unbind())
-  }
     pub fn get_gradients(&self) -> PyResult<ThemeGradientColors<'py>> {
         let x = self.bound().getattr("gradients")?;
         if x.is_none() {

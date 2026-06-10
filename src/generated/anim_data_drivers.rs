@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of Driver F-Curves.
-#[derive(Clone, Debug)]
-pub struct AnimDataDrivers<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct AnimDataDriversPy(pub Py<PyAny>);
-impl Clone for AnimDataDriversPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl AnimDataDriversPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> AnimDataDrivers<'py> {
-        AnimDataDrivers(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for AnimDataDrivers<'py> {
-    const PYTHON_TYPE: &'static str = "AnimDataDrivers";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for AnimDataDrivers<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a AnimDataDrivers<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for AnimDataDrivers<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of Driver F-Curves.
+    AnimDataDrivers, AnimDataDriversPy, "AnimDataDrivers"
+);
 impl<'py> AnimDataDrivers<'py> {
-  pub fn unbind(self) -> AnimDataDriversPy {
-     AnimDataDriversPy(self.0.unbind())
-  }
     /// new.
     pub fn new(
         &self,

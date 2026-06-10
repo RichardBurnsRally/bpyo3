@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Color Mix Strip.
-#[derive(Clone, Debug)]
-pub struct ColorMixStrip<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ColorMixStripPy(pub Py<PyAny>);
-impl Clone for ColorMixStripPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ColorMixStripPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ColorMixStrip<'py> {
-        ColorMixStrip(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ColorMixStrip<'py> {
-    const PYTHON_TYPE: &'static str = "ColorMixStrip";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ColorMixStrip<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ColorMixStrip<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ColorMixStrip<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Color Mix Strip.
+    ColorMixStrip, ColorMixStripPy, "ColorMixStrip"
+);
 impl<'py> IsEffectStrip<'py> for ColorMixStrip<'py> {}
 impl<'py> IsStrip<'py> for ColorMixStrip<'py> {}
 impl<'py> ColorMixStrip<'py> {
-  pub fn unbind(self) -> ColorMixStripPy {
-     ColorMixStripPy(self.0.unbind())
-  }
     pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()

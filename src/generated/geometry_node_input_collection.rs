@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Output a single collection.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeInputCollection<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeInputCollectionPy(pub Py<PyAny>);
-impl Clone for GeometryNodeInputCollectionPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeInputCollectionPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputCollection<'py> {
-        GeometryNodeInputCollection(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeInputCollection<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeInputCollection";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeInputCollection<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeInputCollection<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeInputCollection<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Output a single collection.
+    GeometryNodeInputCollection, GeometryNodeInputCollectionPy, "GeometryNodeInputCollection"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputCollection<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputCollection<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputCollection<'py> {}
 impl<'py> GeometryNodeInputCollection<'py> {
-  pub fn unbind(self) -> GeometryNodeInputCollectionPy {
-     GeometryNodeInputCollectionPy(self.0.unbind())
-  }
     pub fn get_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("collection")?;
         x.extract()

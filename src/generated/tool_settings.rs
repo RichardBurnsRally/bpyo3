@@ -13,55 +13,10 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct ToolSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ToolSettingsPy(pub Py<PyAny>);
-impl Clone for ToolSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ToolSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ToolSettings<'py> {
-        ToolSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ToolSettings<'py> {
-    const PYTHON_TYPE: &'static str = "ToolSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ToolSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ToolSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ToolSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    ToolSettings, ToolSettingsPy, "ToolSettings"
+);
 impl<'py> ToolSettings<'py> {
-  pub fn unbind(self) -> ToolSettingsPy {
-     ToolSettingsPy(self.0.unbind())
-  }
     pub fn get_sculpt(&self) -> PyResult<Sculpt<'py>> {
         let x = self.bound().getattr("sculpt")?;
         if x.is_none() {

@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Floating-point number socket of a node.
-#[derive(Clone, Debug)]
-pub struct NodeTreeInterfaceSocketFloatDistance<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeTreeInterfaceSocketFloatDistancePy(pub Py<PyAny>);
-impl Clone for NodeTreeInterfaceSocketFloatDistancePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeTreeInterfaceSocketFloatDistancePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeTreeInterfaceSocketFloatDistance<'py> {
-        NodeTreeInterfaceSocketFloatDistance(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketFloatDistance<'py> {
-    const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketFloatDistance";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeTreeInterfaceSocketFloatDistance<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeTreeInterfaceSocketFloatDistance<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketFloatDistance<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Floating-point number socket of a node.
+    NodeTreeInterfaceSocketFloatDistance, NodeTreeInterfaceSocketFloatDistancePy, "NodeTreeInterfaceSocketFloatDistance"
+);
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketFloatDistance<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketFloatDistance<'py> {}
 impl<'py> NodeTreeInterfaceSocketFloatDistance<'py> {
-  pub fn unbind(self) -> NodeTreeInterfaceSocketFloatDistancePy {
-     NodeTreeInterfaceSocketFloatDistancePy(self.0.unbind())
-  }
     /// Subtype of the default value.
     pub fn get_subtype(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("subtype")?;

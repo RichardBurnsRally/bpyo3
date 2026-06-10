@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Create a gradient between two masks.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeDoubleEdgeMask<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeDoubleEdgeMaskPy(pub Py<PyAny>);
-impl Clone for CompositorNodeDoubleEdgeMaskPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeDoubleEdgeMaskPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeDoubleEdgeMask<'py> {
-        CompositorNodeDoubleEdgeMask(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeDoubleEdgeMask<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeDoubleEdgeMask";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeDoubleEdgeMask<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeDoubleEdgeMask<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeDoubleEdgeMask<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Create a gradient between two masks.
+    CompositorNodeDoubleEdgeMask, CompositorNodeDoubleEdgeMaskPy, "CompositorNodeDoubleEdgeMask"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeDoubleEdgeMask<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeDoubleEdgeMask<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeDoubleEdgeMask<'py> {}
 impl<'py> CompositorNodeDoubleEdgeMask<'py> {
-  pub fn unbind(self) -> CompositorNodeDoubleEdgeMaskPy {
-     CompositorNodeDoubleEdgeMaskPy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

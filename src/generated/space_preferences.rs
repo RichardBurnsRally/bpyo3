@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Blender preferences space data.
-#[derive(Clone, Debug)]
-pub struct SpacePreferences<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SpacePreferencesPy(pub Py<PyAny>);
-impl Clone for SpacePreferencesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SpacePreferencesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SpacePreferences<'py> {
-        SpacePreferences(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SpacePreferences<'py> {
-    const PYTHON_TYPE: &'static str = "SpacePreferences";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SpacePreferences<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SpacePreferences<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SpacePreferences<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Blender preferences space data.
+    SpacePreferences, SpacePreferencesPy, "SpacePreferences"
+);
 impl<'py> IsSpace<'py> for SpacePreferences<'py> {}
 impl<'py> SpacePreferences<'py> {
-  pub fn unbind(self) -> SpacePreferencesPy {
-     SpacePreferencesPy(self.0.unbind())
-  }
     pub fn get_show_region_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_ui")?;
         x.extract()

@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Safe areas used in 3D view and the sequencer.
-#[derive(Clone, Debug)]
-pub struct DisplaySafeAreas<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct DisplaySafeAreasPy(pub Py<PyAny>);
-impl Clone for DisplaySafeAreasPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl DisplaySafeAreasPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> DisplaySafeAreas<'py> {
-        DisplaySafeAreas(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for DisplaySafeAreas<'py> {
-    const PYTHON_TYPE: &'static str = "DisplaySafeAreas";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for DisplaySafeAreas<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a DisplaySafeAreas<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for DisplaySafeAreas<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Safe areas used in 3D view and the sequencer.
+    DisplaySafeAreas, DisplaySafeAreasPy, "DisplaySafeAreas"
+);
 impl<'py> DisplaySafeAreas<'py> {
-  pub fn unbind(self) -> DisplaySafeAreasPy {
-     DisplaySafeAreasPy(self.0.unbind())
-  }
     /// Safe area for text and graphics.
     pub fn get_title(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("title")?;

@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Smoothing effect modifier.
-#[derive(Clone, Debug)]
-pub struct LaplacianSmoothModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LaplacianSmoothModifierPy(pub Py<PyAny>);
-impl Clone for LaplacianSmoothModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LaplacianSmoothModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LaplacianSmoothModifier<'py> {
-        LaplacianSmoothModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LaplacianSmoothModifier<'py> {
-    const PYTHON_TYPE: &'static str = "LaplacianSmoothModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LaplacianSmoothModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LaplacianSmoothModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LaplacianSmoothModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Smoothing effect modifier.
+    LaplacianSmoothModifier, LaplacianSmoothModifierPy, "LaplacianSmoothModifier"
+);
 impl<'py> IsModifier<'py> for LaplacianSmoothModifier<'py> {}
 impl<'py> LaplacianSmoothModifier<'py> {
-  pub fn unbind(self) -> LaplacianSmoothModifierPy {
-     LaplacianSmoothModifierPy(self.0.unbind())
-  }
     /// Smooth object along X axis.
     pub fn get_use_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_x")?;

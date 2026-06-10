@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of Grease Pencil layers.
-#[derive(Clone, Debug)]
-pub struct GreasePencilv3LayerGroup<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GreasePencilv3LayerGroupPy(pub Py<PyAny>);
-impl Clone for GreasePencilv3LayerGroupPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GreasePencilv3LayerGroupPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GreasePencilv3LayerGroup<'py> {
-        GreasePencilv3LayerGroup(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GreasePencilv3LayerGroup<'py> {
-    const PYTHON_TYPE: &'static str = "GreasePencilv3LayerGroup";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GreasePencilv3LayerGroup<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GreasePencilv3LayerGroup<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GreasePencilv3LayerGroup<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of Grease Pencil layers.
+    GreasePencilv3LayerGroup, GreasePencilv3LayerGroupPy, "GreasePencilv3LayerGroup"
+);
 impl<'py> GreasePencilv3LayerGroup<'py> {
-  pub fn unbind(self) -> GreasePencilv3LayerGroupPy {
-     GreasePencilv3LayerGroupPy(self.0.unbind())
-  }
     /// Active Grease Pencil layer group.
     pub fn get_active(&self) -> PyResult<Option<GreasePencilLayerGroup<'py>>> {
         let x = self.bound().getattr("active")?;

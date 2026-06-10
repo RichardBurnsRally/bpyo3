@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Match-moving reconstruction data from tracker.
-#[derive(Clone, Debug)]
-pub struct MovieTrackingReconstruction<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MovieTrackingReconstructionPy(pub Py<PyAny>);
-impl Clone for MovieTrackingReconstructionPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MovieTrackingReconstructionPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MovieTrackingReconstruction<'py> {
-        MovieTrackingReconstruction(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MovieTrackingReconstruction<'py> {
-    const PYTHON_TYPE: &'static str = "MovieTrackingReconstruction";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MovieTrackingReconstruction<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MovieTrackingReconstruction<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MovieTrackingReconstruction<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Match-moving reconstruction data from tracker.
+    MovieTrackingReconstruction, MovieTrackingReconstructionPy, "MovieTrackingReconstruction"
+);
 impl<'py> MovieTrackingReconstruction<'py> {
-  pub fn unbind(self) -> MovieTrackingReconstructionPy {
-     MovieTrackingReconstructionPy(self.0.unbind())
-  }
     /// Whether the tracking data contains valid reconstruction information.
     pub fn get_is_valid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_valid")?;

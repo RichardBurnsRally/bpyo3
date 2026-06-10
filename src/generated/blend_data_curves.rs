@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of curves.
-#[derive(Clone, Debug)]
-pub struct BlendDataCurves<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BlendDataCurvesPy(pub Py<PyAny>);
-impl Clone for BlendDataCurvesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BlendDataCurvesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> BlendDataCurves<'py> {
-        BlendDataCurves(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for BlendDataCurves<'py> {
-    const PYTHON_TYPE: &'static str = "BlendDataCurves";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for BlendDataCurves<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a BlendDataCurves<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for BlendDataCurves<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of curves.
+    BlendDataCurves, BlendDataCurvesPy, "BlendDataCurves"
+);
 impl<'py> BlendDataCurves<'py> {
-  pub fn unbind(self) -> BlendDataCurvesPy {
-     BlendDataCurvesPy(self.0.unbind())
-  }
     /// Add a new curve to the main database.
     pub fn new<A>(
         &self,

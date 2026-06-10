@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct BatchRenameAction<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BatchRenameActionPy(pub Py<PyAny>);
-impl Clone for BatchRenameActionPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BatchRenameActionPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> BatchRenameAction<'py> {
-        BatchRenameAction(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for BatchRenameAction<'py> {
-    const PYTHON_TYPE: &'static str = "BatchRenameAction";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for BatchRenameAction<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a BatchRenameAction<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for BatchRenameAction<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    BatchRenameAction, BatchRenameActionPy, "BatchRenameAction"
+);
 impl<'py> IsPropertyGroup<'py> for BatchRenameAction<'py> {}
 impl<'py> BatchRenameAction<'py> {
-  pub fn unbind(self) -> BatchRenameActionPy {
-     BatchRenameActionPy(self.0.unbind())
-  }
     pub fn get_type(&self) -> PyResult<BatchRenameActionType> {
         let x = self.bound().getattr("type")?;
         x.extract()

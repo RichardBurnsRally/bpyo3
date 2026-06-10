@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Settings for image formats.
-#[derive(Clone, Debug)]
-pub struct ImageFormatSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ImageFormatSettingsPy(pub Py<PyAny>);
-impl Clone for ImageFormatSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ImageFormatSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ImageFormatSettings<'py> {
-        ImageFormatSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ImageFormatSettings<'py> {
-    const PYTHON_TYPE: &'static str = "ImageFormatSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ImageFormatSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ImageFormatSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ImageFormatSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Settings for image formats.
+    ImageFormatSettings, ImageFormatSettingsPy, "ImageFormatSettings"
+);
 impl<'py> ImageFormatSettings<'py> {
-  pub fn unbind(self) -> ImageFormatSettingsPy {
-     ImageFormatSettingsPy(self.0.unbind())
-  }
     /// The type of media to save.
     pub fn get_media_type(&self) -> PyResult<ImageFormatSettingsMediaType> {
         let x = self.bound().getattr("media_type")?;

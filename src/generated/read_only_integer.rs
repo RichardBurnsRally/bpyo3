@@ -57,55 +57,10 @@ impl BpyPropCollectionTarget for SetReadOnlyIntegerTarget {
     }
 }
 
-#[derive(Clone, Debug)]
-pub struct ReadOnlyInteger<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ReadOnlyIntegerPy(pub Py<PyAny>);
-impl Clone for ReadOnlyIntegerPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ReadOnlyIntegerPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ReadOnlyInteger<'py> {
-        ReadOnlyInteger(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ReadOnlyInteger<'py> {
-    const PYTHON_TYPE: &'static str = "ReadOnlyInteger";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ReadOnlyInteger<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ReadOnlyInteger<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ReadOnlyInteger<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    ReadOnlyInteger, ReadOnlyIntegerPy, "ReadOnlyInteger"
+);
 impl<'py> ReadOnlyInteger<'py> {
-  pub fn unbind(self) -> ReadOnlyIntegerPy {
-     ReadOnlyIntegerPy(self.0.unbind())
-  }
     pub fn get_value(&self) -> PyResult<i64> {
         let x = self.bound().getattr("value")?;
         x.extract()

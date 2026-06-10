@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Curve data-block used for storing text.
-#[derive(Clone, Debug)]
-pub struct TextCurve<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct TextCurvePy(pub Py<PyAny>);
-impl Clone for TextCurvePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl TextCurvePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> TextCurve<'py> {
-        TextCurve(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for TextCurve<'py> {
-    const PYTHON_TYPE: &'static str = "TextCurve";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for TextCurve<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a TextCurve<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for TextCurve<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Curve data-block used for storing text.
+    TextCurve, TextCurvePy, "TextCurve"
+);
 impl<'py> IsCurve<'py> for TextCurve<'py> {}
 impl<'py> IsID<'py> for TextCurve<'py> {}
 impl<'py> TextCurve<'py> {
-  pub fn unbind(self) -> TextCurvePy {
-     TextCurvePy(self.0.unbind())
-  }
     /// Text horizontal alignment from the object or text box center.
     pub fn get_align_x(&self) -> PyResult<TextCurveAlignX> {
         let x = self.bound().getattr("align_x")?;

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Add lens flares, fog and glows around bright parts of the image.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeGlare<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeGlarePy(pub Py<PyAny>);
-impl Clone for CompositorNodeGlarePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeGlarePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeGlare<'py> {
-        CompositorNodeGlare(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeGlare<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeGlare";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeGlare<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeGlare<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeGlare<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Add lens flares, fog and glows around bright parts of the image.
+    CompositorNodeGlare, CompositorNodeGlarePy, "CompositorNodeGlare"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeGlare<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeGlare<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeGlare<'py> {}
 impl<'py> CompositorNodeGlare<'py> {
-  pub fn unbind(self) -> CompositorNodeGlarePy {
-     CompositorNodeGlarePy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

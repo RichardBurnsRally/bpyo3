@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Light probe that captures low frequency lighting inside a volume.
-#[derive(Clone, Debug)]
-pub struct LightProbeVolume<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LightProbeVolumePy(pub Py<PyAny>);
-impl Clone for LightProbeVolumePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LightProbeVolumePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LightProbeVolume<'py> {
-        LightProbeVolume(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LightProbeVolume<'py> {
-    const PYTHON_TYPE: &'static str = "LightProbeVolume";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LightProbeVolume<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LightProbeVolume<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LightProbeVolume<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Light probe that captures low frequency lighting inside a volume.
+    LightProbeVolume, LightProbeVolumePy, "LightProbeVolume"
+);
 impl<'py> IsLightProbe<'py> for LightProbeVolume<'py> {}
 impl<'py> IsID<'py> for LightProbeVolume<'py> {}
 impl<'py> LightProbeVolume<'py> {
-  pub fn unbind(self) -> LightProbeVolumePy {
-     LightProbeVolumePy(self.0.unbind())
-  }
     /// Modify the intensity of the lighting captured by this probe.
     pub fn get_intensity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("intensity")?;

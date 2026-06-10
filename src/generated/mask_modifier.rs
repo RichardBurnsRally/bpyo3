@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Mask modifier to hide parts of the mesh.
-#[derive(Clone, Debug)]
-pub struct MaskModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MaskModifierPy(pub Py<PyAny>);
-impl Clone for MaskModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MaskModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MaskModifier<'py> {
-        MaskModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MaskModifier<'py> {
-    const PYTHON_TYPE: &'static str = "MaskModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MaskModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MaskModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MaskModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Mask modifier to hide parts of the mesh.
+    MaskModifier, MaskModifierPy, "MaskModifier"
+);
 impl<'py> IsModifier<'py> for MaskModifier<'py> {}
 impl<'py> MaskModifier<'py> {
-  pub fn unbind(self) -> MaskModifierPy {
-     MaskModifierPy(self.0.unbind())
-  }
     pub fn get_mode(&self) -> PyResult<MaskModifierMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()

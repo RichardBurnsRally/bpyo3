@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Motion Path settings for animation visualization.
-#[derive(Clone, Debug)]
-pub struct AnimVizMotionPaths<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct AnimVizMotionPathsPy(pub Py<PyAny>);
-impl Clone for AnimVizMotionPathsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl AnimVizMotionPathsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> AnimVizMotionPaths<'py> {
-        AnimVizMotionPaths(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for AnimVizMotionPaths<'py> {
-    const PYTHON_TYPE: &'static str = "AnimVizMotionPaths";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for AnimVizMotionPaths<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a AnimVizMotionPaths<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for AnimVizMotionPaths<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Motion Path settings for animation visualization.
+    AnimVizMotionPaths, AnimVizMotionPathsPy, "AnimVizMotionPaths"
+);
 impl<'py> AnimVizMotionPaths<'py> {
-  pub fn unbind(self) -> AnimVizMotionPathsPy {
-     AnimVizMotionPathsPy(self.0.unbind())
-  }
     /// Type of range to show for Motion Paths.
     pub fn get_type(&self) -> PyResult<MotionpathDisplayTypeItems> {
         let x = self.bound().getattr("type")?;

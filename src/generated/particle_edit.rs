@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Properties of particle editing mode.
-#[derive(Clone, Debug)]
-pub struct ParticleEdit<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ParticleEditPy(pub Py<PyAny>);
-impl Clone for ParticleEditPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ParticleEditPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ParticleEdit<'py> {
-        ParticleEdit(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ParticleEdit<'py> {
-    const PYTHON_TYPE: &'static str = "ParticleEdit";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ParticleEdit<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ParticleEdit<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ParticleEdit<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Properties of particle editing mode.
+    ParticleEdit, ParticleEditPy, "ParticleEdit"
+);
 impl<'py> ParticleEdit<'py> {
-  pub fn unbind(self) -> ParticleEditPy {
-     ParticleEditPy(self.0.unbind())
-  }
     pub fn get_tool(&self) -> PyResult<ParticleEditTool> {
         let x = self.bound().getattr("tool")?;
         x.extract()

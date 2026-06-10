@@ -90,56 +90,11 @@ impl BpyPropCollectionTarget for SetMeshLoopColorLayerTarget {
     }
 }
 
-/// Layer of vertex colors in a Mesh data-block.
-#[derive(Clone, Debug)]
-pub struct MeshLoopColorLayer<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MeshLoopColorLayerPy(pub Py<PyAny>);
-impl Clone for MeshLoopColorLayerPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MeshLoopColorLayerPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MeshLoopColorLayer<'py> {
-        MeshLoopColorLayer(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MeshLoopColorLayer<'py> {
-    const PYTHON_TYPE: &'static str = "MeshLoopColorLayer";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MeshLoopColorLayer<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MeshLoopColorLayer<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MeshLoopColorLayer<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Layer of vertex colors in a Mesh data-block.
+    MeshLoopColorLayer, MeshLoopColorLayerPy, "MeshLoopColorLayer"
+);
 impl<'py> MeshLoopColorLayer<'py> {
-  pub fn unbind(self) -> MeshLoopColorLayerPy {
-     MeshLoopColorLayerPy(self.0.unbind())
-  }
     /// Name of Vertex color layer.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;

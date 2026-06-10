@@ -13,60 +13,15 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Perform a matrix multiplication on two input matrices.
-#[derive(Clone, Debug)]
-pub struct FunctionNodeMatrixMultiply<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FunctionNodeMatrixMultiplyPy(pub Py<PyAny>);
-impl Clone for FunctionNodeMatrixMultiplyPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FunctionNodeMatrixMultiplyPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeMatrixMultiply<'py> {
-        FunctionNodeMatrixMultiply(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FunctionNodeMatrixMultiply<'py> {
-    const PYTHON_TYPE: &'static str = "FunctionNodeMatrixMultiply";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FunctionNodeMatrixMultiply<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FunctionNodeMatrixMultiply<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FunctionNodeMatrixMultiply<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Perform a matrix multiplication on two input matrices.
+    FunctionNodeMatrixMultiply, FunctionNodeMatrixMultiplyPy, "FunctionNodeMatrixMultiply"
+);
 impl<'py> IsFunctionNode<'py> for FunctionNodeMatrixMultiply<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeMatrixMultiply<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeMatrixMultiply<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeMatrixMultiply<'py> {}
 impl<'py> FunctionNodeMatrixMultiply<'py> {
-  pub fn unbind(self) -> FunctionNodeMatrixMultiplyPy {
-     FunctionNodeMatrixMultiplyPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeMatrixMultiplyInputNodeSocketMatrix {

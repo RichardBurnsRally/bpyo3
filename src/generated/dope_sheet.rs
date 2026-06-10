@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Settings for filtering the channels shown in animation editors.
-#[derive(Clone, Debug)]
-pub struct DopeSheet<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct DopeSheetPy(pub Py<PyAny>);
-impl Clone for DopeSheetPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl DopeSheetPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> DopeSheet<'py> {
-        DopeSheet(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for DopeSheet<'py> {
-    const PYTHON_TYPE: &'static str = "DopeSheet";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for DopeSheet<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a DopeSheet<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for DopeSheet<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Settings for filtering the channels shown in animation editors.
+    DopeSheet, DopeSheetPy, "DopeSheet"
+);
 impl<'py> DopeSheet<'py> {
-  pub fn unbind(self) -> DopeSheetPy {
-     DopeSheetPy(self.0.unbind())
-  }
     /// ID-Block representing source data, usually ID_SCE (i.e. Scene).
     pub fn get_source(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("source")?;

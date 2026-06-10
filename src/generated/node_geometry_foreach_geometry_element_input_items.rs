@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of input items.
-#[derive(Clone, Debug)]
-pub struct NodeGeometryForeachGeometryElementInputItems<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeGeometryForeachGeometryElementInputItemsPy(pub Py<PyAny>);
-impl Clone for NodeGeometryForeachGeometryElementInputItemsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeGeometryForeachGeometryElementInputItemsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeGeometryForeachGeometryElementInputItems<'py> {
-        NodeGeometryForeachGeometryElementInputItems(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeGeometryForeachGeometryElementInputItems<'py> {
-    const PYTHON_TYPE: &'static str = "NodeGeometryForeachGeometryElementInputItems";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeGeometryForeachGeometryElementInputItems<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeGeometryForeachGeometryElementInputItems<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeGeometryForeachGeometryElementInputItems<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of input items.
+    NodeGeometryForeachGeometryElementInputItems, NodeGeometryForeachGeometryElementInputItemsPy, "NodeGeometryForeachGeometryElementInputItems"
+);
 impl<'py> NodeGeometryForeachGeometryElementInputItems<'py> {
-  pub fn unbind(self) -> NodeGeometryForeachGeometryElementInputItemsPy {
-     NodeGeometryForeachGeometryElementInputItemsPy(self.0.unbind())
-  }
     /// Add an item at the end.
     pub fn new(
         &self,

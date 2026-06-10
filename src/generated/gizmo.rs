@@ -567,56 +567,11 @@ impl BpyPropCollectionTarget for SetGizmoTarget {
     }
 }
 
-/// Collection of gizmos.
-#[derive(Clone, Debug)]
-pub struct Gizmo<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GizmoPy(pub Py<PyAny>);
-impl Clone for GizmoPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GizmoPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Gizmo<'py> {
-        Gizmo(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Gizmo<'py> {
-    const PYTHON_TYPE: &'static str = "Gizmo";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Gizmo<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Gizmo<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Gizmo<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of gizmos.
+    Gizmo, GizmoPy, "Gizmo"
+);
 impl<'py> Gizmo<'py> {
-  pub fn unbind(self) -> GizmoPy {
-     GizmoPy(self.0.unbind())
-  }
     pub fn get_properties(&self) -> PyResult<GizmoProperties<'py>> {
         let x = self.bound().getattr("properties")?;
         if x.is_none() {

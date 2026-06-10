@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Declaration of sockets and ui panels of a node group.
-#[derive(Clone, Debug)]
-pub struct NodeTreeInterface<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeTreeInterfacePy(pub Py<PyAny>);
-impl Clone for NodeTreeInterfacePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeTreeInterfacePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeTreeInterface<'py> {
-        NodeTreeInterface(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeTreeInterface<'py> {
-    const PYTHON_TYPE: &'static str = "NodeTreeInterface";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeTreeInterface<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeTreeInterface<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeTreeInterface<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Declaration of sockets and ui panels of a node group.
+    NodeTreeInterface, NodeTreeInterfacePy, "NodeTreeInterface"
+);
 impl<'py> NodeTreeInterface<'py> {
-  pub fn unbind(self) -> NodeTreeInterfacePy {
-     NodeTreeInterfacePy(self.0.unbind())
-  }
     /// Items in the node interface.
     pub fn get_items_tree(&self) -> PyResult<BpyPropCollection<'py, SomeNodeTreeInterfaceItem<'py>>> {
         let x = self.bound().getattr("items_tree")?;

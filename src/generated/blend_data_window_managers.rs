@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of window managers.
-#[derive(Clone, Debug)]
-pub struct BlendDataWindowManagers<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BlendDataWindowManagersPy(pub Py<PyAny>);
-impl Clone for BlendDataWindowManagersPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BlendDataWindowManagersPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> BlendDataWindowManagers<'py> {
-        BlendDataWindowManagers(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for BlendDataWindowManagers<'py> {
-    const PYTHON_TYPE: &'static str = "BlendDataWindowManagers";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for BlendDataWindowManagers<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a BlendDataWindowManagers<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for BlendDataWindowManagers<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of window managers.
+    BlendDataWindowManagers, BlendDataWindowManagersPy, "BlendDataWindowManagers"
+);
 impl<'py> BlendDataWindowManagers<'py> {
-  pub fn unbind(self) -> BlendDataWindowManagersPy {
-     BlendDataWindowManagersPy(self.0.unbind())
-  }
     /// tag.
     pub fn tag(
         &self,

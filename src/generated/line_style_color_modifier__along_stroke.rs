@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Change line color along stroke.
-#[derive(Clone, Debug)]
-pub struct LineStyleColorModifier_AlongStroke<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LineStyleColorModifier_AlongStrokePy(pub Py<PyAny>);
-impl Clone for LineStyleColorModifier_AlongStrokePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LineStyleColorModifier_AlongStrokePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleColorModifier_AlongStroke<'py> {
-        LineStyleColorModifier_AlongStroke(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LineStyleColorModifier_AlongStroke<'py> {
-    const PYTHON_TYPE: &'static str = "LineStyleColorModifier_AlongStroke";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LineStyleColorModifier_AlongStroke<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LineStyleColorModifier_AlongStroke<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LineStyleColorModifier_AlongStroke<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Change line color along stroke.
+    LineStyleColorModifier_AlongStroke, LineStyleColorModifier_AlongStrokePy, "LineStyleColorModifier_AlongStroke"
+);
 impl<'py> IsLineStyleColorModifier<'py> for LineStyleColorModifier_AlongStroke<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleColorModifier_AlongStroke<'py> {}
 impl<'py> LineStyleColorModifier_AlongStroke<'py> {
-  pub fn unbind(self) -> LineStyleColorModifier_AlongStrokePy {
-     LineStyleColorModifier_AlongStrokePy(self.0.unbind())
-  }
     /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleColorModifierTypeItems> {
         let x = self.bound().getattr("type")?;

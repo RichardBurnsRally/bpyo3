@@ -190,58 +190,11 @@ impl BpyPropCollectionTarget for SetSomeConstraintTarget {
     }
 }
 
-/// Constraint modifying the transformation of objects and bones.
-#[derive(Clone, Debug)]
-pub struct Constraint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ConstraintPy(pub Py<PyAny>);
-impl Clone for ConstraintPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ConstraintPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Constraint<'py> {
-        Constraint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Constraint<'py> {
-    const PYTHON_TYPE: &'static str = "Constraint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Constraint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Constraint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Constraint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Constraint modifying the transformation of objects and bones.
+    Constraint, ConstraintPy, "Constraint"
+);
 impl<'py> IsConstraint<'py> for Constraint<'py> {}
-impl<'py> Constraint<'py> {
-  pub fn unbind(self) -> ConstraintPy {
-     ConstraintPy(self.0.unbind())
-  }
-}
 /// Constraint modifying the transformation of objects and bones.
 pub trait IsConstraint<'py>: BpyStruct<'py> {
     /// Constraint name.

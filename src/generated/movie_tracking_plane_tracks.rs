@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of movie tracking plane tracks.
-#[derive(Clone, Debug)]
-pub struct MovieTrackingPlaneTracks<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MovieTrackingPlaneTracksPy(pub Py<PyAny>);
-impl Clone for MovieTrackingPlaneTracksPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MovieTrackingPlaneTracksPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MovieTrackingPlaneTracks<'py> {
-        MovieTrackingPlaneTracks(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MovieTrackingPlaneTracks<'py> {
-    const PYTHON_TYPE: &'static str = "MovieTrackingPlaneTracks";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MovieTrackingPlaneTracks<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MovieTrackingPlaneTracks<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MovieTrackingPlaneTracks<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of movie tracking plane tracks.
+    MovieTrackingPlaneTracks, MovieTrackingPlaneTracksPy, "MovieTrackingPlaneTracks"
+);
 impl<'py> MovieTrackingPlaneTracks<'py> {
-  pub fn unbind(self) -> MovieTrackingPlaneTracksPy {
-     MovieTrackingPlaneTracksPy(self.0.unbind())
-  }
     /// Active plane track in this tracking data object. Deprecated, use objects[name].plane_tracks.active.
     pub fn get_active(&self) -> PyResult<Option<MovieTrackingPlaneTrack<'py>>> {
         let x = self.bound().getattr("active")?;

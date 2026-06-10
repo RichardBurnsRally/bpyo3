@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Runtime state information about the VR session.
-#[derive(Clone, Debug)]
-pub struct XrSessionState<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct XrSessionStatePy(pub Py<PyAny>);
-impl Clone for XrSessionStatePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl XrSessionStatePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> XrSessionState<'py> {
-        XrSessionState(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for XrSessionState<'py> {
-    const PYTHON_TYPE: &'static str = "XrSessionState";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for XrSessionState<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a XrSessionState<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for XrSessionState<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Runtime state information about the VR session.
+    XrSessionState, XrSessionStatePy, "XrSessionState"
+);
 impl<'py> XrSessionState<'py> {
-  pub fn unbind(self) -> XrSessionStatePy {
-     XrSessionStatePy(self.0.unbind())
-  }
     /// Last known location of the viewer pose (center between the eyes) in world space.
     pub fn get_viewer_pose_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("viewer_pose_location")?;

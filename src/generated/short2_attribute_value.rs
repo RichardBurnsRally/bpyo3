@@ -70,56 +70,11 @@ impl BpyPropCollectionTarget for SetShort2AttributeValueTarget {
     }
 }
 
-/// 2D value in geometry attribute.
-#[derive(Clone, Debug)]
-pub struct Short2AttributeValue<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct Short2AttributeValuePy(pub Py<PyAny>);
-impl Clone for Short2AttributeValuePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl Short2AttributeValuePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Short2AttributeValue<'py> {
-        Short2AttributeValue(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Short2AttributeValue<'py> {
-    const PYTHON_TYPE: &'static str = "Short2AttributeValue";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Short2AttributeValue<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Short2AttributeValue<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Short2AttributeValue<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// 2D value in geometry attribute.
+    Short2AttributeValue, Short2AttributeValuePy, "Short2AttributeValue"
+);
 impl<'py> Short2AttributeValue<'py> {
-  pub fn unbind(self) -> Short2AttributeValuePy {
-     Short2AttributeValuePy(self.0.unbind())
-  }
     /// 2D vector.
     pub fn get_value(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("value")?;

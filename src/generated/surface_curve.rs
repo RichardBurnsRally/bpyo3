@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Curve data-block used for storing surfaces.
-#[derive(Clone, Debug)]
-pub struct SurfaceCurve<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SurfaceCurvePy(pub Py<PyAny>);
-impl Clone for SurfaceCurvePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SurfaceCurvePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SurfaceCurve<'py> {
-        SurfaceCurve(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SurfaceCurve<'py> {
-    const PYTHON_TYPE: &'static str = "SurfaceCurve";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SurfaceCurve<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SurfaceCurve<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SurfaceCurve<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Curve data-block used for storing surfaces.
+    SurfaceCurve, SurfaceCurvePy, "SurfaceCurve"
+);
 impl<'py> IsCurve<'py> for SurfaceCurve<'py> {}
 impl<'py> IsID<'py> for SurfaceCurve<'py> {}
 impl<'py> SurfaceCurve<'py> {
-  pub fn unbind(self) -> SurfaceCurvePy {
-     SurfaceCurvePy(self.0.unbind())
-  }
 }
 impl<'py> IntoItems<ObjectTypeCurveItems> for SurfaceCurve<'py> {
     const INTO_ITEMS: ObjectTypeCurveItems = ObjectTypeCurveItems::Surface;

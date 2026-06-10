@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve the position of each Bézier control point's handles.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeInputCurveHandlePositions<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeInputCurveHandlePositionsPy(pub Py<PyAny>);
-impl Clone for GeometryNodeInputCurveHandlePositionsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeInputCurveHandlePositionsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputCurveHandlePositions<'py> {
-        GeometryNodeInputCurveHandlePositions(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeInputCurveHandlePositions<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeInputCurveHandlePositions";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeInputCurveHandlePositions<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeInputCurveHandlePositions<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeInputCurveHandlePositions<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve the position of each Bézier control point's handles.
+    GeometryNodeInputCurveHandlePositions, GeometryNodeInputCurveHandlePositionsPy, "GeometryNodeInputCurveHandlePositions"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputCurveHandlePositions<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputCurveHandlePositions<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputCurveHandlePositions<'py> {}
 impl<'py> GeometryNodeInputCurveHandlePositions<'py> {
-  pub fn unbind(self) -> GeometryNodeInputCurveHandlePositionsPy {
-     GeometryNodeInputCurveHandlePositionsPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInputCurveHandlePositionsInputNodeSocketBool {

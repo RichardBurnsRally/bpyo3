@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Theme settings for the Text Editor.
-#[derive(Clone, Debug)]
-pub struct ThemeTextEditor<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ThemeTextEditorPy(pub Py<PyAny>);
-impl Clone for ThemeTextEditorPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ThemeTextEditorPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeTextEditor<'py> {
-        ThemeTextEditor(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ThemeTextEditor<'py> {
-    const PYTHON_TYPE: &'static str = "ThemeTextEditor";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ThemeTextEditor<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ThemeTextEditor<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ThemeTextEditor<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Theme settings for the Text Editor.
+    ThemeTextEditor, ThemeTextEditorPy, "ThemeTextEditor"
+);
 impl<'py> ThemeTextEditor<'py> {
-  pub fn unbind(self) -> ThemeTextEditorPy {
-     ThemeTextEditorPy(self.0.unbind())
-  }
     /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;

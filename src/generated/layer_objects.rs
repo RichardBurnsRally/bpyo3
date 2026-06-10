@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collections of objects.
-#[derive(Clone, Debug)]
-pub struct LayerObjects<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LayerObjectsPy(pub Py<PyAny>);
-impl Clone for LayerObjectsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LayerObjectsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LayerObjects<'py> {
-        LayerObjects(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LayerObjects<'py> {
-    const PYTHON_TYPE: &'static str = "LayerObjects";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LayerObjects<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LayerObjects<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LayerObjects<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collections of objects.
+    LayerObjects, LayerObjectsPy, "LayerObjects"
+);
 impl<'py> LayerObjects<'py> {
-  pub fn unbind(self) -> LayerObjectsPy {
-     LayerObjectsPy(self.0.unbind())
-  }
     /// Active object for this layer.
     pub fn get_active(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("active")?;

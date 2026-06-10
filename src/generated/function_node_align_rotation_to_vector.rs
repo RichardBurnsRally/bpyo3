@@ -13,60 +13,15 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Orient a rotation along the given direction.
-#[derive(Clone, Debug)]
-pub struct FunctionNodeAlignRotationToVector<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FunctionNodeAlignRotationToVectorPy(pub Py<PyAny>);
-impl Clone for FunctionNodeAlignRotationToVectorPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FunctionNodeAlignRotationToVectorPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeAlignRotationToVector<'py> {
-        FunctionNodeAlignRotationToVector(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FunctionNodeAlignRotationToVector<'py> {
-    const PYTHON_TYPE: &'static str = "FunctionNodeAlignRotationToVector";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FunctionNodeAlignRotationToVector<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FunctionNodeAlignRotationToVector<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FunctionNodeAlignRotationToVector<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Orient a rotation along the given direction.
+    FunctionNodeAlignRotationToVector, FunctionNodeAlignRotationToVectorPy, "FunctionNodeAlignRotationToVector"
+);
 impl<'py> IsFunctionNode<'py> for FunctionNodeAlignRotationToVector<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeAlignRotationToVector<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeAlignRotationToVector<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeAlignRotationToVector<'py> {}
 impl<'py> FunctionNodeAlignRotationToVector<'py> {
-  pub fn unbind(self) -> FunctionNodeAlignRotationToVectorPy {
-     FunctionNodeAlignRotationToVectorPy(self.0.unbind())
-  }
     /// Axis to align to the vector.
     pub fn get_axis(&self) -> PyResult<FunctionNodeAlignRotationToVectorAxis> {
         let x = self.bound().getattr("axis")?;

@@ -560,57 +560,12 @@ impl BpyPropCollectionTarget for SetMaterialTarget {
     }
 }
 
-/// Material data-block to define the appearance of geometric objects for rendering.
-#[derive(Clone, Debug)]
-pub struct Material<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MaterialPy(pub Py<PyAny>);
-impl Clone for MaterialPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MaterialPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Material<'py> {
-        Material(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Material<'py> {
-    const PYTHON_TYPE: &'static str = "Material";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Material<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Material<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Material<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Material data-block to define the appearance of geometric objects for rendering.
+    Material, MaterialPy, "Material"
+);
 impl<'py> IsID<'py> for Material<'py> {}
 impl<'py> Material<'py> {
-  pub fn unbind(self) -> MaterialPy {
-     MaterialPy(self.0.unbind())
-  }
     /// Controls the blending and the compatibility with certain features.
     pub fn get_surface_render_method(&self) -> PyResult<MaterialSurfaceRenderMethod> {
         let x = self.bound().getattr("surface_render_method")?;

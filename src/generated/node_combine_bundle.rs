@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Combine multiple socket values into one..
-#[derive(Clone, Debug)]
-pub struct NodeCombineBundle<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeCombineBundlePy(pub Py<PyAny>);
-impl Clone for NodeCombineBundlePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeCombineBundlePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeCombineBundle<'py> {
-        NodeCombineBundle(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeCombineBundle<'py> {
-    const PYTHON_TYPE: &'static str = "NodeCombineBundle";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeCombineBundle<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeCombineBundle<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeCombineBundle<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Combine multiple socket values into one..
+    NodeCombineBundle, NodeCombineBundlePy, "NodeCombineBundle"
+);
 impl<'py> IsNodeInternal<'py> for NodeCombineBundle<'py> {}
 impl<'py> IsNode<'py> for NodeCombineBundle<'py> {}
 impl<'py> NodeCombineBundle<'py> {
-  pub fn unbind(self) -> NodeCombineBundlePy {
-     NodeCombineBundlePy(self.0.unbind())
-  }
     pub fn get_bundle_items(&self) -> PyResult<NodeCombineBundleItems<'py>> {
         let x = self.bound().getattr("bundle_items")?;
         x.extract()

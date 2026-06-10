@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Offset a control point index within its curve.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeOffsetPointInCurve<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeOffsetPointInCurvePy(pub Py<PyAny>);
-impl Clone for GeometryNodeOffsetPointInCurvePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeOffsetPointInCurvePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeOffsetPointInCurve<'py> {
-        GeometryNodeOffsetPointInCurve(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeOffsetPointInCurve<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeOffsetPointInCurve";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeOffsetPointInCurve<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeOffsetPointInCurve<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeOffsetPointInCurve<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Offset a control point index within its curve.
+    GeometryNodeOffsetPointInCurve, GeometryNodeOffsetPointInCurvePy, "GeometryNodeOffsetPointInCurve"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeOffsetPointInCurve<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeOffsetPointInCurve<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeOffsetPointInCurve<'py> {}
 impl<'py> GeometryNodeOffsetPointInCurve<'py> {
-  pub fn unbind(self) -> GeometryNodeOffsetPointInCurvePy {
-     GeometryNodeOffsetPointInCurvePy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeOffsetPointInCurveInputNodeSocketInt {

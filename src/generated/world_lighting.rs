@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Lighting for a World data-block.
-#[derive(Clone, Debug)]
-pub struct WorldLighting<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct WorldLightingPy(pub Py<PyAny>);
-impl Clone for WorldLightingPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl WorldLightingPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> WorldLighting<'py> {
-        WorldLighting(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for WorldLighting<'py> {
-    const PYTHON_TYPE: &'static str = "WorldLighting";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for WorldLighting<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a WorldLighting<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for WorldLighting<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Lighting for a World data-block.
+    WorldLighting, WorldLightingPy, "WorldLighting"
+);
 impl<'py> WorldLighting<'py> {
-  pub fn unbind(self) -> WorldLightingPy {
-     WorldLightingPy(self.0.unbind())
-  }
     /// Factor for ambient occlusion blending.
     pub fn get_ao_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ao_factor")?;

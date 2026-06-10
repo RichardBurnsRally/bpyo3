@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Dynamic Paint canvas settings.
-#[derive(Clone, Debug)]
-pub struct DynamicPaintCanvasSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct DynamicPaintCanvasSettingsPy(pub Py<PyAny>);
-impl Clone for DynamicPaintCanvasSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl DynamicPaintCanvasSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> DynamicPaintCanvasSettings<'py> {
-        DynamicPaintCanvasSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for DynamicPaintCanvasSettings<'py> {
-    const PYTHON_TYPE: &'static str = "DynamicPaintCanvasSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for DynamicPaintCanvasSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a DynamicPaintCanvasSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for DynamicPaintCanvasSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Dynamic Paint canvas settings.
+    DynamicPaintCanvasSettings, DynamicPaintCanvasSettingsPy, "DynamicPaintCanvasSettings"
+);
 impl<'py> DynamicPaintCanvasSettings<'py> {
-  pub fn unbind(self) -> DynamicPaintCanvasSettingsPy {
-     DynamicPaintCanvasSettingsPy(self.0.unbind())
-  }
     /// Paint surface list.
     pub fn get_canvas_surfaces(&self) -> PyResult<DynamicPaintSurfaces<'py>> {
         let x = self.bound().getattr("canvas_surfaces")?;

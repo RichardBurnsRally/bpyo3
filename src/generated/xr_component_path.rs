@@ -44,55 +44,10 @@ impl BpyPropCollectionTarget for SetXrComponentPathTarget {
     }
 }
 
-#[derive(Clone, Debug)]
-pub struct XrComponentPath<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct XrComponentPathPy(pub Py<PyAny>);
-impl Clone for XrComponentPathPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl XrComponentPathPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> XrComponentPath<'py> {
-        XrComponentPath(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for XrComponentPath<'py> {
-    const PYTHON_TYPE: &'static str = "XrComponentPath";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for XrComponentPath<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a XrComponentPath<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for XrComponentPath<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    XrComponentPath, XrComponentPathPy, "XrComponentPath"
+);
 impl<'py> XrComponentPath<'py> {
-  pub fn unbind(self) -> XrComponentPathPy {
-     XrComponentPathPy(self.0.unbind())
-  }
     /// OpenXR component path.
     pub fn get_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("path")?;

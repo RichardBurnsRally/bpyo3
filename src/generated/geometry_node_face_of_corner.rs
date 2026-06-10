@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve the face each face corner is part of.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeFaceOfCorner<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeFaceOfCornerPy(pub Py<PyAny>);
-impl Clone for GeometryNodeFaceOfCornerPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeFaceOfCornerPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeFaceOfCorner<'py> {
-        GeometryNodeFaceOfCorner(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeFaceOfCorner<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeFaceOfCorner";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeFaceOfCorner<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeFaceOfCorner<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeFaceOfCorner<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve the face each face corner is part of.
+    GeometryNodeFaceOfCorner, GeometryNodeFaceOfCornerPy, "GeometryNodeFaceOfCorner"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeFaceOfCorner<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeFaceOfCorner<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeFaceOfCorner<'py> {}
 impl<'py> GeometryNodeFaceOfCorner<'py> {
-  pub fn unbind(self) -> GeometryNodeFaceOfCornerPy {
-     GeometryNodeFaceOfCornerPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeFaceOfCornerInputNodeSocketInt {

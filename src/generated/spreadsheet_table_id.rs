@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Data used to identify a spreadsheet table.
-#[derive(Clone, Debug)]
-pub struct SpreadsheetTableID<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SpreadsheetTableIDPy(pub Py<PyAny>);
-impl Clone for SpreadsheetTableIDPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SpreadsheetTableIDPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SpreadsheetTableID<'py> {
-        SpreadsheetTableID(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SpreadsheetTableID<'py> {
-    const PYTHON_TYPE: &'static str = "SpreadsheetTableID";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SpreadsheetTableID<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SpreadsheetTableID<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SpreadsheetTableID<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Data used to identify a spreadsheet table.
+    SpreadsheetTableID, SpreadsheetTableIDPy, "SpreadsheetTableID"
+);
 impl<'py> SpreadsheetTableID<'py> {
-  pub fn unbind(self) -> SpreadsheetTableIDPy {
-     SpreadsheetTableIDPy(self.0.unbind())
-  }
     /// The type of the table identifier.
     pub fn get_type(&self) -> PyResult<SpreadsheetTableIDType> {
         let x = self.bound().getattr("type")?;

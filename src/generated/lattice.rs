@@ -140,57 +140,12 @@ impl BpyPropCollectionTarget for SetLatticeTarget {
     }
 }
 
-/// Lattice data-block defining a grid for deforming other objects.
-#[derive(Clone, Debug)]
-pub struct Lattice<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LatticePy(pub Py<PyAny>);
-impl Clone for LatticePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LatticePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Lattice<'py> {
-        Lattice(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Lattice<'py> {
-    const PYTHON_TYPE: &'static str = "Lattice";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Lattice<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Lattice<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Lattice<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Lattice data-block defining a grid for deforming other objects.
+    Lattice, LatticePy, "Lattice"
+);
 impl<'py> IsID<'py> for Lattice<'py> {}
 impl<'py> Lattice<'py> {
-  pub fn unbind(self) -> LatticePy {
-     LatticePy(self.0.unbind())
-  }
     /// Points in U direction (cannot be changed when there are shape keys).
     pub fn get_points_u(&self) -> PyResult<i64> {
         let x = self.bound().getattr("points_u")?;

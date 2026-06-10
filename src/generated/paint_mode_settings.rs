@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Properties of paint mode.
-#[derive(Clone, Debug)]
-pub struct PaintModeSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct PaintModeSettingsPy(pub Py<PyAny>);
-impl Clone for PaintModeSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl PaintModeSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> PaintModeSettings<'py> {
-        PaintModeSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for PaintModeSettings<'py> {
-    const PYTHON_TYPE: &'static str = "PaintModeSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for PaintModeSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a PaintModeSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for PaintModeSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Properties of paint mode.
+    PaintModeSettings, PaintModeSettingsPy, "PaintModeSettings"
+);
 impl<'py> PaintModeSettings<'py> {
-  pub fn unbind(self) -> PaintModeSettingsPy {
-     PaintModeSettingsPy(self.0.unbind())
-  }
     /// Source to select canvas from.
     pub fn get_canvas_source(&self) -> PyResult<PaintModeSettingsCanvasSource> {
         let x = self.bound().getattr("canvas_source")?;

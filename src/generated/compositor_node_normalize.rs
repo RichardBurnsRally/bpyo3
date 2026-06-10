@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Map values to 0 to 1 range, based on the minimum and maximum pixel values.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeNormalize<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeNormalizePy(pub Py<PyAny>);
-impl Clone for CompositorNodeNormalizePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeNormalizePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeNormalize<'py> {
-        CompositorNodeNormalize(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeNormalize<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeNormalize";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeNormalize<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeNormalize<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeNormalize<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Map values to 0 to 1 range, based on the minimum and maximum pixel values.
+    CompositorNodeNormalize, CompositorNodeNormalizePy, "CompositorNodeNormalize"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeNormalize<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeNormalize<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeNormalize<'py> {}
 impl<'py> CompositorNodeNormalize<'py> {
-  pub fn unbind(self) -> CompositorNodeNormalizePy {
-     CompositorNodeNormalizePy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

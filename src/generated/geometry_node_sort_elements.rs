@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Rearrange geometry elements, changing their indices.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeSortElements<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeSortElementsPy(pub Py<PyAny>);
-impl Clone for GeometryNodeSortElementsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeSortElementsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSortElements<'py> {
-        GeometryNodeSortElements(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeSortElements<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeSortElements";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeSortElements<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeSortElements<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeSortElements<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Rearrange geometry elements, changing their indices.
+    GeometryNodeSortElements, GeometryNodeSortElementsPy, "GeometryNodeSortElements"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeSortElements<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSortElements<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSortElements<'py> {}
 impl<'py> GeometryNodeSortElements<'py> {
-  pub fn unbind(self) -> GeometryNodeSortElementsPy {
-     GeometryNodeSortElementsPy(self.0.unbind())
-  }
     pub fn get_domain(&self) -> PyResult<GeometryNodeSortElementsDomain> {
         let x = self.bound().getattr("domain")?;
         x.extract()

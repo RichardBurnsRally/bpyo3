@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of animation strips.
-#[derive(Clone, Debug)]
-pub struct ActionStrips<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ActionStripsPy(pub Py<PyAny>);
-impl Clone for ActionStripsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ActionStripsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ActionStrips<'py> {
-        ActionStrips(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ActionStrips<'py> {
-    const PYTHON_TYPE: &'static str = "ActionStrips";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ActionStrips<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ActionStrips<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ActionStrips<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of animation strips.
+    ActionStrips, ActionStripsPy, "ActionStrips"
+);
 impl<'py> ActionStrips<'py> {
-  pub fn unbind(self) -> ActionStripsPy {
-     ActionStripsPy(self.0.unbind())
-  }
     /// Add a new strip to the layer. Currently a layer can only have one strip, with infinite boundaries..
     pub fn new(
         &self,

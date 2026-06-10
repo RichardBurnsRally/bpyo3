@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Set the Grease Pencil depth order to use.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeSetGreasePencilDepth<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeSetGreasePencilDepthPy(pub Py<PyAny>);
-impl Clone for GeometryNodeSetGreasePencilDepthPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeSetGreasePencilDepthPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSetGreasePencilDepth<'py> {
-        GeometryNodeSetGreasePencilDepth(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeSetGreasePencilDepth<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeSetGreasePencilDepth";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeSetGreasePencilDepth<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeSetGreasePencilDepth<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeSetGreasePencilDepth<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Set the Grease Pencil depth order to use.
+    GeometryNodeSetGreasePencilDepth, GeometryNodeSetGreasePencilDepthPy, "GeometryNodeSetGreasePencilDepth"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeSetGreasePencilDepth<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetGreasePencilDepth<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetGreasePencilDepth<'py> {}
 impl<'py> GeometryNodeSetGreasePencilDepth<'py> {
-  pub fn unbind(self) -> GeometryNodeSetGreasePencilDepthPy {
-     GeometryNodeSetGreasePencilDepthPy(self.0.unbind())
-  }
     pub fn get_depth_order(&self) -> PyResult<StrokeDepthOrderItems> {
         let x = self.bound().getattr("depth_order")?;
         x.extract()

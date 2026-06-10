@@ -44,55 +44,10 @@ impl BpyPropCollectionTarget for SetActionStripTarget {
     }
 }
 
-#[derive(Clone, Debug)]
-pub struct ActionStrip<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ActionStripPy(pub Py<PyAny>);
-impl Clone for ActionStripPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ActionStripPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ActionStrip<'py> {
-        ActionStrip(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ActionStrip<'py> {
-    const PYTHON_TYPE: &'static str = "ActionStrip";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ActionStrip<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ActionStrip<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ActionStrip<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    ActionStrip, ActionStripPy, "ActionStrip"
+);
 impl<'py> ActionStrip<'py> {
-  pub fn unbind(self) -> ActionStripPy {
-     ActionStripPy(self.0.unbind())
-  }
     pub fn get_type(&self) -> PyResult<ActionStripType> {
         let x = self.bound().getattr("type")?;
         x.extract()

@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Geometry attribute that stores 2D integer vectors.
-#[derive(Clone, Debug)]
-pub struct Short2Attribute<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct Short2AttributePy(pub Py<PyAny>);
-impl Clone for Short2AttributePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl Short2AttributePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Short2Attribute<'py> {
-        Short2Attribute(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Short2Attribute<'py> {
-    const PYTHON_TYPE: &'static str = "Short2Attribute";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Short2Attribute<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Short2Attribute<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Short2Attribute<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Geometry attribute that stores 2D integer vectors.
+    Short2Attribute, Short2AttributePy, "Short2Attribute"
+);
 impl<'py> IsAttribute<'py> for Short2Attribute<'py> {}
 impl<'py> Short2Attribute<'py> {
-  pub fn unbind(self) -> Short2AttributePy {
-     Short2AttributePy(self.0.unbind())
-  }
     pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, Short2AttributeValue<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()

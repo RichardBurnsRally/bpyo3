@@ -72,56 +72,11 @@ impl BpyPropCollectionTarget for SetFloat4x4AttributeValueTarget {
     }
 }
 
-/// Matrix value in geometry attribute.
-#[derive(Clone, Debug)]
-pub struct Float4x4AttributeValue<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct Float4x4AttributeValuePy(pub Py<PyAny>);
-impl Clone for Float4x4AttributeValuePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl Float4x4AttributeValuePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Float4x4AttributeValue<'py> {
-        Float4x4AttributeValue(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Float4x4AttributeValue<'py> {
-    const PYTHON_TYPE: &'static str = "Float4x4AttributeValue";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Float4x4AttributeValue<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Float4x4AttributeValue<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Float4x4AttributeValue<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Matrix value in geometry attribute.
+    Float4x4AttributeValue, Float4x4AttributeValuePy, "Float4x4AttributeValue"
+);
 impl<'py> Float4x4AttributeValue<'py> {
-  pub fn unbind(self) -> Float4x4AttributeValuePy {
-     Float4x4AttributeValuePy(self.0.unbind())
-  }
     /// Matrix.
     pub fn get_value(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("value")?;

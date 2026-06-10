@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Generate a new surface with regular topology that follows the shape of the input mesh.
-#[derive(Clone, Debug)]
-pub struct RemeshModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct RemeshModifierPy(pub Py<PyAny>);
-impl Clone for RemeshModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl RemeshModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> RemeshModifier<'py> {
-        RemeshModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for RemeshModifier<'py> {
-    const PYTHON_TYPE: &'static str = "RemeshModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for RemeshModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a RemeshModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for RemeshModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Generate a new surface with regular topology that follows the shape of the input mesh.
+    RemeshModifier, RemeshModifierPy, "RemeshModifier"
+);
 impl<'py> IsModifier<'py> for RemeshModifier<'py> {}
 impl<'py> RemeshModifier<'py> {
-  pub fn unbind(self) -> RemeshModifierPy {
-     RemeshModifierPy(self.0.unbind())
-  }
     pub fn get_mode(&self) -> PyResult<RemeshModifierMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()

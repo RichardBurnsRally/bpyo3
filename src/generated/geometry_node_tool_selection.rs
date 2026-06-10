@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// User selection of the edited geometry, for tool execution.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeToolSelection<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeToolSelectionPy(pub Py<PyAny>);
-impl Clone for GeometryNodeToolSelectionPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeToolSelectionPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeToolSelection<'py> {
-        GeometryNodeToolSelection(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeToolSelection<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeToolSelection";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeToolSelection<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeToolSelection<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeToolSelection<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// User selection of the edited geometry, for tool execution.
+    GeometryNodeToolSelection, GeometryNodeToolSelectionPy, "GeometryNodeToolSelection"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeToolSelection<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeToolSelection<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeToolSelection<'py> {}
 impl<'py> GeometryNodeToolSelection<'py> {
-  pub fn unbind(self) -> GeometryNodeToolSelectionPy {
-     GeometryNodeToolSelectionPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeToolSelectionOutputNodeSocketBool {

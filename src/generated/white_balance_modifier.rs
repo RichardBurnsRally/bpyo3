@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// White balance modifier for sequence strip.
-#[derive(Clone, Debug)]
-pub struct WhiteBalanceModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct WhiteBalanceModifierPy(pub Py<PyAny>);
-impl Clone for WhiteBalanceModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl WhiteBalanceModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> WhiteBalanceModifier<'py> {
-        WhiteBalanceModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for WhiteBalanceModifier<'py> {
-    const PYTHON_TYPE: &'static str = "WhiteBalanceModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for WhiteBalanceModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a WhiteBalanceModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for WhiteBalanceModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// White balance modifier for sequence strip.
+    WhiteBalanceModifier, WhiteBalanceModifierPy, "WhiteBalanceModifier"
+);
 impl<'py> IsStripModifier<'py> for WhiteBalanceModifier<'py> {}
 impl<'py> WhiteBalanceModifier<'py> {
-  pub fn unbind(self) -> WhiteBalanceModifierPy {
-     WhiteBalanceModifierPy(self.0.unbind())
-  }
     /// This color defines white in the strip.
     pub fn get_white_value(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("white_value")?;

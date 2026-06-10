@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct TextureNodeValToRGB<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct TextureNodeValToRGBPy(pub Py<PyAny>);
-impl Clone for TextureNodeValToRGBPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl TextureNodeValToRGBPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> TextureNodeValToRGB<'py> {
-        TextureNodeValToRGB(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for TextureNodeValToRGB<'py> {
-    const PYTHON_TYPE: &'static str = "TextureNodeValToRGB";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for TextureNodeValToRGB<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a TextureNodeValToRGB<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for TextureNodeValToRGB<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    TextureNodeValToRGB, TextureNodeValToRGBPy, "TextureNodeValToRGB"
+);
 impl<'py> IsTextureNode<'py> for TextureNodeValToRGB<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeValToRGB<'py> {}
 impl<'py> IsNode<'py> for TextureNodeValToRGB<'py> {}
 impl<'py> TextureNodeValToRGB<'py> {
-  pub fn unbind(self) -> TextureNodeValToRGBPy {
-     TextureNodeValToRGBPy(self.0.unbind())
-  }
     pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("color_ramp")?;
         if x.is_none() {

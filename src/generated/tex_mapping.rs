@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Texture coordinate mapping settings.
-#[derive(Clone, Debug)]
-pub struct TexMapping<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct TexMappingPy(pub Py<PyAny>);
-impl Clone for TexMappingPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl TexMappingPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> TexMapping<'py> {
-        TexMapping(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for TexMapping<'py> {
-    const PYTHON_TYPE: &'static str = "TexMapping";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for TexMapping<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a TexMapping<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for TexMapping<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Texture coordinate mapping settings.
+    TexMapping, TexMappingPy, "TexMapping"
+);
 impl<'py> TexMapping<'py> {
-  pub fn unbind(self) -> TexMappingPy {
-     TexMappingPy(self.0.unbind())
-  }
     /// Type of vector that the mapping transforms.
     pub fn get_vector_type(&self) -> PyResult<MappingTypeItems> {
         let x = self.bound().getattr("vector_type")?;

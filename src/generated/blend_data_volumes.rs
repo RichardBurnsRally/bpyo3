@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of volumes.
-#[derive(Clone, Debug)]
-pub struct BlendDataVolumes<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BlendDataVolumesPy(pub Py<PyAny>);
-impl Clone for BlendDataVolumesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BlendDataVolumesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> BlendDataVolumes<'py> {
-        BlendDataVolumes(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for BlendDataVolumes<'py> {
-    const PYTHON_TYPE: &'static str = "BlendDataVolumes";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for BlendDataVolumes<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a BlendDataVolumes<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for BlendDataVolumes<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of volumes.
+    BlendDataVolumes, BlendDataVolumesPy, "BlendDataVolumes"
+);
 impl<'py> BlendDataVolumes<'py> {
-  pub fn unbind(self) -> BlendDataVolumesPy {
-     BlendDataVolumesPy(self.0.unbind())
-  }
     /// Add a new volume to the main database.
     pub fn new(
         &self,

@@ -44,58 +44,11 @@ impl BpyPropCollectionTarget for SetViewerPathElemTarget {
     }
 }
 
-/// Element of a viewer path.
-#[derive(Clone, Debug)]
-pub struct ViewerPathElem<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ViewerPathElemPy(pub Py<PyAny>);
-impl Clone for ViewerPathElemPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ViewerPathElemPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ViewerPathElem<'py> {
-        ViewerPathElem(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ViewerPathElem<'py> {
-    const PYTHON_TYPE: &'static str = "ViewerPathElem";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ViewerPathElem<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ViewerPathElem<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ViewerPathElem<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Element of a viewer path.
+    ViewerPathElem, ViewerPathElemPy, "ViewerPathElem"
+);
 impl<'py> IsViewerPathElem<'py> for ViewerPathElem<'py> {}
-impl<'py> ViewerPathElem<'py> {
-  pub fn unbind(self) -> ViewerPathElemPy {
-     ViewerPathElemPy(self.0.unbind())
-  }
-}
 /// Element of a viewer path.
 pub trait IsViewerPathElem<'py>: BpyStruct<'py> {
     /// Type of the path element.

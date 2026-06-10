@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Provide a selection based on the handle types of Bézier control points.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeCurveHandleTypeSelection<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeCurveHandleTypeSelectionPy(pub Py<PyAny>);
-impl Clone for GeometryNodeCurveHandleTypeSelectionPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeCurveHandleTypeSelectionPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeCurveHandleTypeSelection<'py> {
-        GeometryNodeCurveHandleTypeSelection(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeCurveHandleTypeSelection<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeCurveHandleTypeSelection";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeCurveHandleTypeSelection<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeCurveHandleTypeSelection<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeCurveHandleTypeSelection<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Provide a selection based on the handle types of Bézier control points.
+    GeometryNodeCurveHandleTypeSelection, GeometryNodeCurveHandleTypeSelectionPy, "GeometryNodeCurveHandleTypeSelection"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeCurveHandleTypeSelection<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCurveHandleTypeSelection<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCurveHandleTypeSelection<'py> {}
 impl<'py> GeometryNodeCurveHandleTypeSelection<'py> {
-  pub fn unbind(self) -> GeometryNodeCurveHandleTypeSelectionPy {
-     GeometryNodeCurveHandleTypeSelectionPy(self.0.unbind())
-  }
     pub fn get_handle_type(&self) -> PyResult<GeometryNodeCurveHandleTypeSelectionHandleType> {
         let x = self.bound().getattr("handle_type")?;
         x.extract()

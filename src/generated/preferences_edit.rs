@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Settings for interacting with Blender data.
-#[derive(Clone, Debug)]
-pub struct PreferencesEdit<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct PreferencesEditPy(pub Py<PyAny>);
-impl Clone for PreferencesEditPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl PreferencesEditPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> PreferencesEdit<'py> {
-        PreferencesEdit(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for PreferencesEdit<'py> {
-    const PYTHON_TYPE: &'static str = "PreferencesEdit";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for PreferencesEdit<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a PreferencesEdit<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for PreferencesEdit<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Settings for interacting with Blender data.
+    PreferencesEdit, PreferencesEditPy, "PreferencesEdit"
+);
 impl<'py> PreferencesEdit<'py> {
-  pub fn unbind(self) -> PreferencesEditPy {
-     PreferencesEditPy(self.0.unbind())
-  }
     /// Toggle whether the material is linked to object data or the object block.
     pub fn get_material_link(&self) -> PyResult<PreferencesEditMaterialLink> {
         let x = self.bound().getattr("material_link")?;

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve the rotation of each instance in the geometry.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeInputInstanceRotation<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeInputInstanceRotationPy(pub Py<PyAny>);
-impl Clone for GeometryNodeInputInstanceRotationPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeInputInstanceRotationPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputInstanceRotation<'py> {
-        GeometryNodeInputInstanceRotation(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeInputInstanceRotation<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeInputInstanceRotation";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeInputInstanceRotation<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeInputInstanceRotation<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeInputInstanceRotation<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve the rotation of each instance in the geometry.
+    GeometryNodeInputInstanceRotation, GeometryNodeInputInstanceRotationPy, "GeometryNodeInputInstanceRotation"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputInstanceRotation<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputInstanceRotation<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputInstanceRotation<'py> {}
 impl<'py> GeometryNodeInputInstanceRotation<'py> {
-  pub fn unbind(self) -> GeometryNodeInputInstanceRotationPy {
-     GeometryNodeInputInstanceRotationPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInputInstanceRotationOutputNodeSocketRotation {

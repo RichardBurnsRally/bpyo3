@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of annotation frames.
-#[derive(Clone, Debug)]
-pub struct AnnotationFrames<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct AnnotationFramesPy(pub Py<PyAny>);
-impl Clone for AnnotationFramesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl AnnotationFramesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> AnnotationFrames<'py> {
-        AnnotationFrames(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for AnnotationFrames<'py> {
-    const PYTHON_TYPE: &'static str = "AnnotationFrames";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for AnnotationFrames<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a AnnotationFrames<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for AnnotationFrames<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of annotation frames.
+    AnnotationFrames, AnnotationFramesPy, "AnnotationFrames"
+);
 impl<'py> AnnotationFrames<'py> {
-  pub fn unbind(self) -> AnnotationFramesPy {
-     AnnotationFramesPy(self.0.unbind())
-  }
     /// Add a new annotation frame.
     pub fn new(
         &self,

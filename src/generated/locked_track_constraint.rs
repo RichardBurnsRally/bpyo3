@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Point toward the target along the track axis, while locking the other axis.
-#[derive(Clone, Debug)]
-pub struct LockedTrackConstraint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LockedTrackConstraintPy(pub Py<PyAny>);
-impl Clone for LockedTrackConstraintPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LockedTrackConstraintPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LockedTrackConstraint<'py> {
-        LockedTrackConstraint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LockedTrackConstraint<'py> {
-    const PYTHON_TYPE: &'static str = "LockedTrackConstraint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LockedTrackConstraint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LockedTrackConstraint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LockedTrackConstraint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Point toward the target along the track axis, while locking the other axis.
+    LockedTrackConstraint, LockedTrackConstraintPy, "LockedTrackConstraint"
+);
 impl<'py> IsConstraint<'py> for LockedTrackConstraint<'py> {}
 impl<'py> LockedTrackConstraint<'py> {
-  pub fn unbind(self) -> LockedTrackConstraintPy {
-     LockedTrackConstraintPy(self.0.unbind())
-  }
     /// Target along length of bone: Head is 0, Tail is 1.
     pub fn get_head_tail(&self) -> PyResult<f32> {
         let x = self.bound().getattr("head_tail")?;

@@ -70,56 +70,11 @@ impl BpyPropCollectionTarget for SetByteIntAttributeValueTarget {
     }
 }
 
-/// 8-bit value in geometry attribute.
-#[derive(Clone, Debug)]
-pub struct ByteIntAttributeValue<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ByteIntAttributeValuePy(pub Py<PyAny>);
-impl Clone for ByteIntAttributeValuePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ByteIntAttributeValuePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ByteIntAttributeValue<'py> {
-        ByteIntAttributeValue(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ByteIntAttributeValue<'py> {
-    const PYTHON_TYPE: &'static str = "ByteIntAttributeValue";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ByteIntAttributeValue<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ByteIntAttributeValue<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ByteIntAttributeValue<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// 8-bit value in geometry attribute.
+    ByteIntAttributeValue, ByteIntAttributeValuePy, "ByteIntAttributeValue"
+);
 impl<'py> ByteIntAttributeValue<'py> {
-  pub fn unbind(self) -> ByteIntAttributeValuePy {
-     ByteIntAttributeValuePy(self.0.unbind())
-  }
     pub fn get_value(&self) -> PyResult<i64> {
         let x = self.bound().getattr("value")?;
         x.extract()

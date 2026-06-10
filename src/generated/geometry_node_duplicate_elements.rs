@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Generate an arbitrary number copies of each selected input element.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeDuplicateElements<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeDuplicateElementsPy(pub Py<PyAny>);
-impl Clone for GeometryNodeDuplicateElementsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeDuplicateElementsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeDuplicateElements<'py> {
-        GeometryNodeDuplicateElements(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeDuplicateElements<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeDuplicateElements";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeDuplicateElements<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeDuplicateElements<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeDuplicateElements<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Generate an arbitrary number copies of each selected input element.
+    GeometryNodeDuplicateElements, GeometryNodeDuplicateElementsPy, "GeometryNodeDuplicateElements"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeDuplicateElements<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeDuplicateElements<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeDuplicateElements<'py> {}
 impl<'py> GeometryNodeDuplicateElements<'py> {
-  pub fn unbind(self) -> GeometryNodeDuplicateElementsPy {
-     GeometryNodeDuplicateElementsPy(self.0.unbind())
-  }
     /// Which domain to duplicate.
     pub fn get_domain(&self) -> PyResult<GeometryNodeDuplicateElementsDomain> {
         let x = self.bound().getattr("domain")?;

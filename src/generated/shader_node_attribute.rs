@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve attributes attached to objects or geometry.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeAttribute<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeAttributePy(pub Py<PyAny>);
-impl Clone for ShaderNodeAttributePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeAttributePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeAttribute<'py> {
-        ShaderNodeAttribute(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeAttribute<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeAttribute";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeAttribute<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeAttribute<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeAttribute<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve attributes attached to objects or geometry.
+    ShaderNodeAttribute, ShaderNodeAttributePy, "ShaderNodeAttribute"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeAttribute<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeAttribute<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeAttribute<'py> {}
 impl<'py> ShaderNodeAttribute<'py> {
-  pub fn unbind(self) -> ShaderNodeAttributePy {
-     ShaderNodeAttributePy(self.0.unbind())
-  }
     /// General type of the attribute.
     pub fn get_attribute_type(&self) -> PyResult<ShaderNodeAttributeAttributeType> {
         let x = self.bound().getattr("attribute_type")?;

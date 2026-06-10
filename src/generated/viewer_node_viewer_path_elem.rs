@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct ViewerNodeViewerPathElem<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ViewerNodeViewerPathElemPy(pub Py<PyAny>);
-impl Clone for ViewerNodeViewerPathElemPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ViewerNodeViewerPathElemPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ViewerNodeViewerPathElem<'py> {
-        ViewerNodeViewerPathElem(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ViewerNodeViewerPathElem<'py> {
-    const PYTHON_TYPE: &'static str = "ViewerNodeViewerPathElem";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ViewerNodeViewerPathElem<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ViewerNodeViewerPathElem<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ViewerNodeViewerPathElem<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    ViewerNodeViewerPathElem, ViewerNodeViewerPathElemPy, "ViewerNodeViewerPathElem"
+);
 impl<'py> IsViewerPathElem<'py> for ViewerNodeViewerPathElem<'py> {}
 impl<'py> ViewerNodeViewerPathElem<'py> {
-  pub fn unbind(self) -> ViewerNodeViewerPathElemPy {
-     ViewerNodeViewerPathElemPy(self.0.unbind())
-  }
     pub fn get_node_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("node_id")?;
         x.extract()

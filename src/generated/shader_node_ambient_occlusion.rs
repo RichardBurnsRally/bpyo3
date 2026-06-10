@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Compute how much the hemisphere above the shading point is occluded, for example to add weathering effects to corners. Note: For Cycles, this may slow down renders significantly.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeAmbientOcclusion<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeAmbientOcclusionPy(pub Py<PyAny>);
-impl Clone for ShaderNodeAmbientOcclusionPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeAmbientOcclusionPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeAmbientOcclusion<'py> {
-        ShaderNodeAmbientOcclusion(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeAmbientOcclusion<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeAmbientOcclusion";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeAmbientOcclusion<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeAmbientOcclusion<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeAmbientOcclusion<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Compute how much the hemisphere above the shading point is occluded, for example to add weathering effects to corners. Note: For Cycles, this may slow down renders significantly.
+    ShaderNodeAmbientOcclusion, ShaderNodeAmbientOcclusionPy, "ShaderNodeAmbientOcclusion"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeAmbientOcclusion<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeAmbientOcclusion<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeAmbientOcclusion<'py> {}
 impl<'py> ShaderNodeAmbientOcclusion<'py> {
-  pub fn unbind(self) -> ShaderNodeAmbientOcclusionPy {
-     ShaderNodeAmbientOcclusionPy(self.0.unbind())
-  }
     /// Number of rays to trace per shader evaluation.
     pub fn get_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("samples")?;

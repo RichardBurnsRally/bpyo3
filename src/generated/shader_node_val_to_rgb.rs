@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Map values to colors with the use of a gradient.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeValToRGB<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeValToRGBPy(pub Py<PyAny>);
-impl Clone for ShaderNodeValToRGBPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeValToRGBPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeValToRGB<'py> {
-        ShaderNodeValToRGB(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeValToRGB<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeValToRGB";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeValToRGB<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeValToRGB<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeValToRGB<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Map values to colors with the use of a gradient.
+    ShaderNodeValToRGB, ShaderNodeValToRGBPy, "ShaderNodeValToRGB"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeValToRGB<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeValToRGB<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeValToRGB<'py> {}
 impl<'py> ShaderNodeValToRGB<'py> {
-  pub fn unbind(self) -> ShaderNodeValToRGBPy {
-     ShaderNodeValToRGBPy(self.0.unbind())
-  }
     pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("color_ramp")?;
         if x.is_none() {

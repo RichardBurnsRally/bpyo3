@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Profile Path editor used to build a profile path.
-#[derive(Clone, Debug)]
-pub struct CurveProfile<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CurveProfilePy(pub Py<PyAny>);
-impl Clone for CurveProfilePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CurveProfilePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CurveProfile<'py> {
-        CurveProfile(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CurveProfile<'py> {
-    const PYTHON_TYPE: &'static str = "CurveProfile";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CurveProfile<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CurveProfile<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CurveProfile<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Profile Path editor used to build a profile path.
+    CurveProfile, CurveProfilePy, "CurveProfile"
+);
 impl<'py> CurveProfile<'py> {
-  pub fn unbind(self) -> CurveProfilePy {
-     CurveProfilePy(self.0.unbind())
-  }
     pub fn get_preset(&self) -> PyResult<CurveProfilePreset> {
         let x = self.bound().getattr("preset")?;
         x.extract()

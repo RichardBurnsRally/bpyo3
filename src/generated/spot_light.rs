@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Directional cone Light.
-#[derive(Clone, Debug)]
-pub struct SpotLight<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SpotLightPy(pub Py<PyAny>);
-impl Clone for SpotLightPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SpotLightPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SpotLight<'py> {
-        SpotLight(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SpotLight<'py> {
-    const PYTHON_TYPE: &'static str = "SpotLight";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SpotLight<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SpotLight<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SpotLight<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Directional cone Light.
+    SpotLight, SpotLightPy, "SpotLight"
+);
 impl<'py> IsLight<'py> for SpotLight<'py> {}
 impl<'py> IsID<'py> for SpotLight<'py> {}
 impl<'py> SpotLight<'py> {
-  pub fn unbind(self) -> SpotLightPy {
-     SpotLightPy(self.0.unbind())
-  }
     /// The energy this light would emit over its entire area if it wasn't limited by the spot angle, in units of radiant power (W).
     pub fn get_energy(&self) -> PyResult<f32> {
         let x = self.bound().getattr("energy")?;

@@ -90,58 +90,11 @@ impl BpyPropCollectionTarget for SetSpaceTarget {
     }
 }
 
-/// Space data for a screen area.
-#[derive(Clone, Debug)]
-pub struct Space<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SpacePy(pub Py<PyAny>);
-impl Clone for SpacePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SpacePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Space<'py> {
-        Space(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Space<'py> {
-    const PYTHON_TYPE: &'static str = "Space";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Space<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Space<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Space<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Space data for a screen area.
+    Space, SpacePy, "Space"
+);
 impl<'py> IsSpace<'py> for Space<'py> {}
-impl<'py> Space<'py> {
-  pub fn unbind(self) -> SpacePy {
-     SpacePy(self.0.unbind())
-  }
-}
 /// Space data for a screen area.
 pub trait IsSpace<'py>: BpyStruct<'py> {
     /// Space data type.

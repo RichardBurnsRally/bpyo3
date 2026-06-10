@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Theme settings for widget state colors.
-#[derive(Clone, Debug)]
-pub struct ThemeWidgetStateColors<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ThemeWidgetStateColorsPy(pub Py<PyAny>);
-impl Clone for ThemeWidgetStateColorsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ThemeWidgetStateColorsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeWidgetStateColors<'py> {
-        ThemeWidgetStateColors(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ThemeWidgetStateColors<'py> {
-    const PYTHON_TYPE: &'static str = "ThemeWidgetStateColors";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ThemeWidgetStateColors<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ThemeWidgetStateColors<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ThemeWidgetStateColors<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Theme settings for widget state colors.
+    ThemeWidgetStateColors, ThemeWidgetStateColorsPy, "ThemeWidgetStateColors"
+);
 impl<'py> ThemeWidgetStateColors<'py> {
-  pub fn unbind(self) -> ThemeWidgetStateColorsPy {
-     ThemeWidgetStateColorsPy(self.0.unbind())
-  }
     /// Color for error items.
     pub fn get_error(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("error")?;

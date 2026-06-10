@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Store the result of a field on a geometry as an attribute with the specified name.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeStoreNamedAttribute<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeStoreNamedAttributePy(pub Py<PyAny>);
-impl Clone for GeometryNodeStoreNamedAttributePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeStoreNamedAttributePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeStoreNamedAttribute<'py> {
-        GeometryNodeStoreNamedAttribute(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeStoreNamedAttribute<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeStoreNamedAttribute";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeStoreNamedAttribute<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeStoreNamedAttribute<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeStoreNamedAttribute<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Store the result of a field on a geometry as an attribute with the specified name.
+    GeometryNodeStoreNamedAttribute, GeometryNodeStoreNamedAttributePy, "GeometryNodeStoreNamedAttribute"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeStoreNamedAttribute<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeStoreNamedAttribute<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeStoreNamedAttribute<'py> {}
 impl<'py> GeometryNodeStoreNamedAttribute<'py> {
-  pub fn unbind(self) -> GeometryNodeStoreNamedAttributePy {
-     GeometryNodeStoreNamedAttributePy(self.0.unbind())
-  }
     /// Type of data stored in attribute.
     pub fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
         let x = self.bound().getattr("data_type")?;

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve the edges of an object as it appears to Cycles. Note: as meshes are triangulated before being processed by Cycles, topology will always appear triangulated.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeWireframe<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeWireframePy(pub Py<PyAny>);
-impl Clone for ShaderNodeWireframePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeWireframePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeWireframe<'py> {
-        ShaderNodeWireframe(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeWireframe<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeWireframe";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeWireframe<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeWireframe<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeWireframe<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve the edges of an object as it appears to Cycles. Note: as meshes are triangulated before being processed by Cycles, topology will always appear triangulated.
+    ShaderNodeWireframe, ShaderNodeWireframePy, "ShaderNodeWireframe"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeWireframe<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeWireframe<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeWireframe<'py> {}
 impl<'py> ShaderNodeWireframe<'py> {
-  pub fn unbind(self) -> ShaderNodeWireframePy {
-     ShaderNodeWireframePy(self.0.unbind())
-  }
     /// Use screen pixel size instead of world units.
     pub fn get_use_pixel_size(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pixel_size")?;

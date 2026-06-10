@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// View Layer settings for EEVEE.
-#[derive(Clone, Debug)]
-pub struct ViewLayerEEVEE<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ViewLayerEEVEEPy(pub Py<PyAny>);
-impl Clone for ViewLayerEEVEEPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ViewLayerEEVEEPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ViewLayerEEVEE<'py> {
-        ViewLayerEEVEE(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ViewLayerEEVEE<'py> {
-    const PYTHON_TYPE: &'static str = "ViewLayerEEVEE";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ViewLayerEEVEE<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ViewLayerEEVEE<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ViewLayerEEVEE<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// View Layer settings for EEVEE.
+    ViewLayerEEVEE, ViewLayerEEVEEPy, "ViewLayerEEVEE"
+);
 impl<'py> ViewLayerEEVEE<'py> {
-  pub fn unbind(self) -> ViewLayerEEVEEPy {
-     ViewLayerEEVEEPy(self.0.unbind())
-  }
     /// Deliver volume direct light pass.
     pub fn get_use_pass_volume_direct(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_volume_direct")?;

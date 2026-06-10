@@ -13,60 +13,15 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Create a rotation from a primary and (ideally orthogonal) secondary axis.
-#[derive(Clone, Debug)]
-pub struct FunctionNodeAxesToRotation<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FunctionNodeAxesToRotationPy(pub Py<PyAny>);
-impl Clone for FunctionNodeAxesToRotationPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FunctionNodeAxesToRotationPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeAxesToRotation<'py> {
-        FunctionNodeAxesToRotation(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FunctionNodeAxesToRotation<'py> {
-    const PYTHON_TYPE: &'static str = "FunctionNodeAxesToRotation";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FunctionNodeAxesToRotation<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FunctionNodeAxesToRotation<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FunctionNodeAxesToRotation<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Create a rotation from a primary and (ideally orthogonal) secondary axis.
+    FunctionNodeAxesToRotation, FunctionNodeAxesToRotationPy, "FunctionNodeAxesToRotation"
+);
 impl<'py> IsFunctionNode<'py> for FunctionNodeAxesToRotation<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeAxesToRotation<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeAxesToRotation<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeAxesToRotation<'py> {}
 impl<'py> FunctionNodeAxesToRotation<'py> {
-  pub fn unbind(self) -> FunctionNodeAxesToRotationPy {
-     FunctionNodeAxesToRotationPy(self.0.unbind())
-  }
     /// Axis that is aligned exactly to the provided primary direction.
     pub fn get_primary_axis(&self) -> PyResult<FunctionNodeAxesToRotationPrimaryAxis> {
         let x = self.bound().getattr("primary_axis")?;

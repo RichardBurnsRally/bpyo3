@@ -13,60 +13,15 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Combine a translation vector, a rotation, and a scale vector into a transformation matrix.
-#[derive(Clone, Debug)]
-pub struct FunctionNodeCombineTransform<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FunctionNodeCombineTransformPy(pub Py<PyAny>);
-impl Clone for FunctionNodeCombineTransformPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FunctionNodeCombineTransformPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeCombineTransform<'py> {
-        FunctionNodeCombineTransform(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FunctionNodeCombineTransform<'py> {
-    const PYTHON_TYPE: &'static str = "FunctionNodeCombineTransform";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FunctionNodeCombineTransform<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FunctionNodeCombineTransform<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FunctionNodeCombineTransform<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Combine a translation vector, a rotation, and a scale vector into a transformation matrix.
+    FunctionNodeCombineTransform, FunctionNodeCombineTransformPy, "FunctionNodeCombineTransform"
+);
 impl<'py> IsFunctionNode<'py> for FunctionNodeCombineTransform<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeCombineTransform<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeCombineTransform<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeCombineTransform<'py> {}
 impl<'py> FunctionNodeCombineTransform<'py> {
-  pub fn unbind(self) -> FunctionNodeCombineTransformPy {
-     FunctionNodeCombineTransformPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeCombineTransformInputNodeSocketVectorTranslation {

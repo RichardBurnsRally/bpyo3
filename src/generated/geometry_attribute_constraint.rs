@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Create a constraint-based relationship with an attribute from geometry.
-#[derive(Clone, Debug)]
-pub struct GeometryAttributeConstraint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryAttributeConstraintPy(pub Py<PyAny>);
-impl Clone for GeometryAttributeConstraintPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryAttributeConstraintPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryAttributeConstraint<'py> {
-        GeometryAttributeConstraint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryAttributeConstraint<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryAttributeConstraint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryAttributeConstraint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryAttributeConstraint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryAttributeConstraint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Create a constraint-based relationship with an attribute from geometry.
+    GeometryAttributeConstraint, GeometryAttributeConstraintPy, "GeometryAttributeConstraint"
+);
 impl<'py> IsConstraint<'py> for GeometryAttributeConstraint<'py> {}
 impl<'py> GeometryAttributeConstraint<'py> {
-  pub fn unbind(self) -> GeometryAttributeConstraintPy {
-     GeometryAttributeConstraintPy(self.0.unbind())
-  }
     /// Target geometry object.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;

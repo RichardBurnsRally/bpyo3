@@ -13,60 +13,15 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Check if a given string exists within another string.
-#[derive(Clone, Debug)]
-pub struct FunctionNodeMatchString<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FunctionNodeMatchStringPy(pub Py<PyAny>);
-impl Clone for FunctionNodeMatchStringPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FunctionNodeMatchStringPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeMatchString<'py> {
-        FunctionNodeMatchString(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FunctionNodeMatchString<'py> {
-    const PYTHON_TYPE: &'static str = "FunctionNodeMatchString";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FunctionNodeMatchString<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FunctionNodeMatchString<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FunctionNodeMatchString<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Check if a given string exists within another string.
+    FunctionNodeMatchString, FunctionNodeMatchStringPy, "FunctionNodeMatchString"
+);
 impl<'py> IsFunctionNode<'py> for FunctionNodeMatchString<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeMatchString<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeMatchString<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeMatchString<'py> {}
 impl<'py> FunctionNodeMatchString<'py> {
-  pub fn unbind(self) -> FunctionNodeMatchStringPy {
-     FunctionNodeMatchStringPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeMatchStringInputNodeSocketString {

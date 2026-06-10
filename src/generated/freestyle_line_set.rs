@@ -570,56 +570,11 @@ impl BpyPropCollectionTarget for SetFreestyleLineSetTarget {
     }
 }
 
-/// Line set for associating lines and style parameters.
-#[derive(Clone, Debug)]
-pub struct FreestyleLineSet<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FreestyleLineSetPy(pub Py<PyAny>);
-impl Clone for FreestyleLineSetPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FreestyleLineSetPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FreestyleLineSet<'py> {
-        FreestyleLineSet(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FreestyleLineSet<'py> {
-    const PYTHON_TYPE: &'static str = "FreestyleLineSet";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FreestyleLineSet<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FreestyleLineSet<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FreestyleLineSet<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Line set for associating lines and style parameters.
+    FreestyleLineSet, FreestyleLineSetPy, "FreestyleLineSet"
+);
 impl<'py> FreestyleLineSet<'py> {
-  pub fn unbind(self) -> FreestyleLineSetPy {
-     FreestyleLineSetPy(self.0.unbind())
-  }
     /// Line style settings.
     pub fn get_linestyle(&self) -> PyResult<FreestyleLineStyle<'py>> {
         let x = self.bound().getattr("linestyle")?;

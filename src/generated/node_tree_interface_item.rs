@@ -67,58 +67,11 @@ impl BpyPropCollectionTarget for SetNodeTreeInterfaceItemTarget {
     }
 }
 
-/// Item in a node tree interface.
-#[derive(Clone, Debug)]
-pub struct NodeTreeInterfaceItem<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeTreeInterfaceItemPy(pub Py<PyAny>);
-impl Clone for NodeTreeInterfaceItemPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeTreeInterfaceItemPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeTreeInterfaceItem<'py> {
-        NodeTreeInterfaceItem(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeTreeInterfaceItem<'py> {
-    const PYTHON_TYPE: &'static str = "NodeTreeInterfaceItem";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeTreeInterfaceItem<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeTreeInterfaceItem<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeTreeInterfaceItem<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Item in a node tree interface.
+    NodeTreeInterfaceItem, NodeTreeInterfaceItemPy, "NodeTreeInterfaceItem"
+);
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceItem<'py> {}
-impl<'py> NodeTreeInterfaceItem<'py> {
-  pub fn unbind(self) -> NodeTreeInterfaceItemPy {
-     NodeTreeInterfaceItemPy(self.0.unbind())
-  }
-}
 /// Item in a node tree interface.
 pub trait IsNodeTreeInterfaceItem<'py>: BpyStruct<'py> {
     /// Type of interface item.

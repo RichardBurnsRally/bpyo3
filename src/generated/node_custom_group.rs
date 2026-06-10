@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Base node type for custom registered node group types.
-#[derive(Clone, Debug)]
-pub struct NodeCustomGroup<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeCustomGroupPy(pub Py<PyAny>);
-impl Clone for NodeCustomGroupPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeCustomGroupPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeCustomGroup<'py> {
-        NodeCustomGroup(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeCustomGroup<'py> {
-    const PYTHON_TYPE: &'static str = "NodeCustomGroup";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeCustomGroup<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeCustomGroup<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeCustomGroup<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Base node type for custom registered node group types.
+    NodeCustomGroup, NodeCustomGroupPy, "NodeCustomGroup"
+);
 impl<'py> IsNode<'py> for NodeCustomGroup<'py> {}
 impl<'py> NodeCustomGroup<'py> {
-  pub fn unbind(self) -> NodeCustomGroupPy {
-     NodeCustomGroupPy(self.0.unbind())
-  }
     pub fn get_node_tree(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()

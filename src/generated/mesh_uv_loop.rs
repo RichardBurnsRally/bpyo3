@@ -90,56 +90,11 @@ impl BpyPropCollectionTarget for SetMeshUVLoopTarget {
     }
 }
 
-/// (Deprecated) Layer of UV coordinates in a Mesh data-block.
-#[derive(Clone, Debug)]
-pub struct MeshUVLoop<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MeshUVLoopPy(pub Py<PyAny>);
-impl Clone for MeshUVLoopPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MeshUVLoopPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MeshUVLoop<'py> {
-        MeshUVLoop(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MeshUVLoop<'py> {
-    const PYTHON_TYPE: &'static str = "MeshUVLoop";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MeshUVLoop<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MeshUVLoop<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MeshUVLoop<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// (Deprecated) Layer of UV coordinates in a Mesh data-block.
+    MeshUVLoop, MeshUVLoopPy, "MeshUVLoop"
+);
 impl<'py> MeshUVLoop<'py> {
-  pub fn unbind(self) -> MeshUVLoopPy {
-     MeshUVLoopPy(self.0.unbind())
-  }
     pub fn get_uv(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("uv")?;
         x.extract()

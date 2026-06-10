@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Make the storage of a volume grid more efficient by collapsing data into tiles or inner nodes.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeGridPrune<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeGridPrunePy(pub Py<PyAny>);
-impl Clone for GeometryNodeGridPrunePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeGridPrunePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeGridPrune<'py> {
-        GeometryNodeGridPrune(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeGridPrune<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeGridPrune";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeGridPrune<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeGridPrune<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeGridPrune<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Make the storage of a volume grid more efficient by collapsing data into tiles or inner nodes.
+    GeometryNodeGridPrune, GeometryNodeGridPrunePy, "GeometryNodeGridPrune"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeGridPrune<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeGridPrune<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGridPrune<'py> {}
 impl<'py> GeometryNodeGridPrune<'py> {
-  pub fn unbind(self) -> GeometryNodeGridPrunePy {
-     GeometryNodeGridPrunePy(self.0.unbind())
-  }
     /// Node socket data type.
     pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("data_type")?;

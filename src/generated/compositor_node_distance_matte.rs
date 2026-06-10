@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Create matte based on 3D distance between colors.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeDistanceMatte<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeDistanceMattePy(pub Py<PyAny>);
-impl Clone for CompositorNodeDistanceMattePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeDistanceMattePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeDistanceMatte<'py> {
-        CompositorNodeDistanceMatte(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeDistanceMatte<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeDistanceMatte";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeDistanceMatte<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeDistanceMatte<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeDistanceMatte<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Create matte based on 3D distance between colors.
+    CompositorNodeDistanceMatte, CompositorNodeDistanceMattePy, "CompositorNodeDistanceMatte"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeDistanceMatte<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeDistanceMatte<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeDistanceMatte<'py> {}
 impl<'py> CompositorNodeDistanceMatte<'py> {
-  pub fn unbind(self) -> CompositorNodeDistanceMattePy {
-     CompositorNodeDistanceMattePy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

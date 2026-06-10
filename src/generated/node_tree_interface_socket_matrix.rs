@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Matrix value socket of a node.
-#[derive(Clone, Debug)]
-pub struct NodeTreeInterfaceSocketMatrix<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeTreeInterfaceSocketMatrixPy(pub Py<PyAny>);
-impl Clone for NodeTreeInterfaceSocketMatrixPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeTreeInterfaceSocketMatrixPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeTreeInterfaceSocketMatrix<'py> {
-        NodeTreeInterfaceSocketMatrix(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketMatrix<'py> {
-    const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketMatrix";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeTreeInterfaceSocketMatrix<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeTreeInterfaceSocketMatrix<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketMatrix<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Matrix value socket of a node.
+    NodeTreeInterfaceSocketMatrix, NodeTreeInterfaceSocketMatrixPy, "NodeTreeInterfaceSocketMatrix"
+);
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketMatrix<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketMatrix<'py> {}
 impl<'py> NodeTreeInterfaceSocketMatrix<'py> {
-  pub fn unbind(self) -> NodeTreeInterfaceSocketMatrixPy {
-     NodeTreeInterfaceSocketMatrixPy(self.0.unbind())
-  }
     /// Draw interface socket settings.
     pub fn draw(
         &self,

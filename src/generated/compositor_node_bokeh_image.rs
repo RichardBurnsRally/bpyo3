@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Generate image with bokeh shape for use with the Bokeh Blur filter node.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeBokehImage<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeBokehImagePy(pub Py<PyAny>);
-impl Clone for CompositorNodeBokehImagePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeBokehImagePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeBokehImage<'py> {
-        CompositorNodeBokehImage(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeBokehImage<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeBokehImage";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeBokehImage<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeBokehImage<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeBokehImage<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Generate image with bokeh shape for use with the Bokeh Blur filter node.
+    CompositorNodeBokehImage, CompositorNodeBokehImagePy, "CompositorNodeBokehImage"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeBokehImage<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeBokehImage<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeBokehImage<'py> {}
 impl<'py> CompositorNodeBokehImage<'py> {
-  pub fn unbind(self) -> CompositorNodeBokehImagePy {
-     CompositorNodeBokehImagePy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

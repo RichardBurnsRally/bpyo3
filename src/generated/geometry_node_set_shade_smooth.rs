@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Control the smoothness of mesh normals around each face by changing the "shade smooth" attribute.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeSetShadeSmooth<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeSetShadeSmoothPy(pub Py<PyAny>);
-impl Clone for GeometryNodeSetShadeSmoothPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeSetShadeSmoothPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSetShadeSmooth<'py> {
-        GeometryNodeSetShadeSmooth(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeSetShadeSmooth<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeSetShadeSmooth";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeSetShadeSmooth<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeSetShadeSmooth<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeSetShadeSmooth<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Control the smoothness of mesh normals around each face by changing the "shade smooth" attribute.
+    GeometryNodeSetShadeSmooth, GeometryNodeSetShadeSmoothPy, "GeometryNodeSetShadeSmooth"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeSetShadeSmooth<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetShadeSmooth<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetShadeSmooth<'py> {}
 impl<'py> GeometryNodeSetShadeSmooth<'py> {
-  pub fn unbind(self) -> GeometryNodeSetShadeSmoothPy {
-     GeometryNodeSetShadeSmoothPy(self.0.unbind())
-  }
     pub fn get_domain(&self) -> PyResult<AttributeDomainEdgeFaceItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()

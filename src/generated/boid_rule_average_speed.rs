@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct BoidRuleAverageSpeed<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BoidRuleAverageSpeedPy(pub Py<PyAny>);
-impl Clone for BoidRuleAverageSpeedPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BoidRuleAverageSpeedPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> BoidRuleAverageSpeed<'py> {
-        BoidRuleAverageSpeed(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for BoidRuleAverageSpeed<'py> {
-    const PYTHON_TYPE: &'static str = "BoidRuleAverageSpeed";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for BoidRuleAverageSpeed<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a BoidRuleAverageSpeed<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for BoidRuleAverageSpeed<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    BoidRuleAverageSpeed, BoidRuleAverageSpeedPy, "BoidRuleAverageSpeed"
+);
 impl<'py> IsBoidRule<'py> for BoidRuleAverageSpeed<'py> {}
 impl<'py> BoidRuleAverageSpeed<'py> {
-  pub fn unbind(self) -> BoidRuleAverageSpeedPy {
-     BoidRuleAverageSpeedPy(self.0.unbind())
-  }
     /// How fast velocity's direction is randomized.
     pub fn get_wander(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wander")?;

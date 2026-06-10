@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Add target position to UV coordinates.
-#[derive(Clone, Debug)]
-pub struct UVWarpModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct UVWarpModifierPy(pub Py<PyAny>);
-impl Clone for UVWarpModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl UVWarpModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> UVWarpModifier<'py> {
-        UVWarpModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for UVWarpModifier<'py> {
-    const PYTHON_TYPE: &'static str = "UVWarpModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for UVWarpModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a UVWarpModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for UVWarpModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Add target position to UV coordinates.
+    UVWarpModifier, UVWarpModifierPy, "UVWarpModifier"
+);
 impl<'py> IsModifier<'py> for UVWarpModifier<'py> {}
 impl<'py> UVWarpModifier<'py> {
-  pub fn unbind(self) -> UVWarpModifierPy {
-     UVWarpModifierPy(self.0.unbind())
-  }
     /// Pole axis for rotation.
     pub fn get_axis_u(&self) -> PyResult<AxisXyzItems> {
         let x = self.bound().getattr("axis_u")?;

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Lambertian diffuse transmission.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeBsdfTranslucent<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeBsdfTranslucentPy(pub Py<PyAny>);
-impl Clone for ShaderNodeBsdfTranslucentPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeBsdfTranslucentPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeBsdfTranslucent<'py> {
-        ShaderNodeBsdfTranslucent(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeBsdfTranslucent<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeBsdfTranslucent";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeBsdfTranslucent<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeBsdfTranslucent<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeBsdfTranslucent<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Lambertian diffuse transmission.
+    ShaderNodeBsdfTranslucent, ShaderNodeBsdfTranslucentPy, "ShaderNodeBsdfTranslucent"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeBsdfTranslucent<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBsdfTranslucent<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBsdfTranslucent<'py> {}
 impl<'py> ShaderNodeBsdfTranslucent<'py> {
-  pub fn unbind(self) -> ShaderNodeBsdfTranslucentPy {
-     ShaderNodeBsdfTranslucentPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeBsdfTranslucentInputNodeSocketColor {

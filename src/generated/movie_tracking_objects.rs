@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of movie tracking objects.
-#[derive(Clone, Debug)]
-pub struct MovieTrackingObjects<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MovieTrackingObjectsPy(pub Py<PyAny>);
-impl Clone for MovieTrackingObjectsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MovieTrackingObjectsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MovieTrackingObjects<'py> {
-        MovieTrackingObjects(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MovieTrackingObjects<'py> {
-    const PYTHON_TYPE: &'static str = "MovieTrackingObjects";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MovieTrackingObjects<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MovieTrackingObjects<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MovieTrackingObjects<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of movie tracking objects.
+    MovieTrackingObjects, MovieTrackingObjectsPy, "MovieTrackingObjects"
+);
 impl<'py> MovieTrackingObjects<'py> {
-  pub fn unbind(self) -> MovieTrackingObjectsPy {
-     MovieTrackingObjectsPy(self.0.unbind())
-  }
     /// Active object in this tracking data object.
     pub fn get_active(&self) -> PyResult<Option<MovieTrackingObject<'py>>> {
         let x = self.bound().getattr("active")?;

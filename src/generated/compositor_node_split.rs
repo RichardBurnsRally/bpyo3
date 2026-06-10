@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Combine two images for side-by-side display. Typically used in combination with a Viewer node.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeSplit<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeSplitPy(pub Py<PyAny>);
-impl Clone for CompositorNodeSplitPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeSplitPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeSplit<'py> {
-        CompositorNodeSplit(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeSplit<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeSplit";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeSplit<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeSplit<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeSplit<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Combine two images for side-by-side display. Typically used in combination with a Viewer node.
+    CompositorNodeSplit, CompositorNodeSplitPy, "CompositorNodeSplit"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeSplit<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeSplit<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeSplit<'py> {}
 impl<'py> CompositorNodeSplit<'py> {
-  pub fn unbind(self) -> CompositorNodeSplitPy {
-     CompositorNodeSplitPy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

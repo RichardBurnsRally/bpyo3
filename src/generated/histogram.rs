@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Statistical view of the levels of color in an image.
-#[derive(Clone, Debug)]
-pub struct Histogram<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct HistogramPy(pub Py<PyAny>);
-impl Clone for HistogramPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl HistogramPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Histogram<'py> {
-        Histogram(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Histogram<'py> {
-    const PYTHON_TYPE: &'static str = "Histogram";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Histogram<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Histogram<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Histogram<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Statistical view of the levels of color in an image.
+    Histogram, HistogramPy, "Histogram"
+);
 impl<'py> Histogram<'py> {
-  pub fn unbind(self) -> HistogramPy {
-     HistogramPy(self.0.unbind())
-  }
     /// Channels to display in the histogram.
     pub fn get_mode(&self) -> PyResult<HistogramMode> {
         let x = self.bound().getattr("mode")?;

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Generates normals with round corners. Note: only supported in Cycles, and may slow down renders.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeBevel<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeBevelPy(pub Py<PyAny>);
-impl Clone for ShaderNodeBevelPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeBevelPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeBevel<'py> {
-        ShaderNodeBevel(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeBevel<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeBevel";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeBevel<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeBevel<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeBevel<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Generates normals with round corners. Note: only supported in Cycles, and may slow down renders.
+    ShaderNodeBevel, ShaderNodeBevelPy, "ShaderNodeBevel"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeBevel<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBevel<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBevel<'py> {}
 impl<'py> ShaderNodeBevel<'py> {
-  pub fn unbind(self) -> ShaderNodeBevelPy {
-     ShaderNodeBevelPy(self.0.unbind())
-  }
     /// Number of rays to trace per shader evaluation.
     pub fn get_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("samples")?;

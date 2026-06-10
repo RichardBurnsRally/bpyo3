@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of node trees.
-#[derive(Clone, Debug)]
-pub struct BlendDataNodeTrees<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BlendDataNodeTreesPy(pub Py<PyAny>);
-impl Clone for BlendDataNodeTreesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BlendDataNodeTreesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> BlendDataNodeTrees<'py> {
-        BlendDataNodeTrees(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for BlendDataNodeTrees<'py> {
-    const PYTHON_TYPE: &'static str = "BlendDataNodeTrees";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for BlendDataNodeTrees<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a BlendDataNodeTrees<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for BlendDataNodeTrees<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of node trees.
+    BlendDataNodeTrees, BlendDataNodeTreesPy, "BlendDataNodeTrees"
+);
 impl<'py> BlendDataNodeTrees<'py> {
-  pub fn unbind(self) -> BlendDataNodeTreesPy {
-     BlendDataNodeTreesPy(self.0.unbind())
-  }
     /// Add a new node tree to the main database.
     pub fn new(
         &self,

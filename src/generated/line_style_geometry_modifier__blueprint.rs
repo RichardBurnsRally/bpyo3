@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Produce a blueprint using circular, elliptic, and square contour strokes.
-#[derive(Clone, Debug)]
-pub struct LineStyleGeometryModifier_Blueprint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LineStyleGeometryModifier_BlueprintPy(pub Py<PyAny>);
-impl Clone for LineStyleGeometryModifier_BlueprintPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LineStyleGeometryModifier_BlueprintPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleGeometryModifier_Blueprint<'py> {
-        LineStyleGeometryModifier_Blueprint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LineStyleGeometryModifier_Blueprint<'py> {
-    const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_Blueprint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LineStyleGeometryModifier_Blueprint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LineStyleGeometryModifier_Blueprint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LineStyleGeometryModifier_Blueprint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Produce a blueprint using circular, elliptic, and square contour strokes.
+    LineStyleGeometryModifier_Blueprint, LineStyleGeometryModifier_BlueprintPy, "LineStyleGeometryModifier_Blueprint"
+);
 impl<'py> IsLineStyleGeometryModifier<'py> for LineStyleGeometryModifier_Blueprint<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_Blueprint<'py> {}
 impl<'py> LineStyleGeometryModifier_Blueprint<'py> {
-  pub fn unbind(self) -> LineStyleGeometryModifier_BlueprintPy {
-     LineStyleGeometryModifier_BlueprintPy(self.0.unbind())
-  }
     /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;

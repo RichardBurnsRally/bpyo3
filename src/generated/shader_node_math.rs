@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Perform math operations.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeMath<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeMathPy(pub Py<PyAny>);
-impl Clone for ShaderNodeMathPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeMathPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeMath<'py> {
-        ShaderNodeMath(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeMath<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeMath";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeMath<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeMath<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeMath<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Perform math operations.
+    ShaderNodeMath, ShaderNodeMathPy, "ShaderNodeMath"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeMath<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeMath<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeMath<'py> {}
 impl<'py> ShaderNodeMath<'py> {
-  pub fn unbind(self) -> ShaderNodeMathPy {
-     ShaderNodeMathPy(self.0.unbind())
-  }
     pub fn get_operation(&self) -> PyResult<NodeMathItems> {
         let x = self.bound().getattr("operation")?;
         x.extract()

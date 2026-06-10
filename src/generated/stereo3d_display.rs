@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Settings for stereo 3D display.
-#[derive(Clone, Debug)]
-pub struct Stereo3dDisplay<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct Stereo3dDisplayPy(pub Py<PyAny>);
-impl Clone for Stereo3dDisplayPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl Stereo3dDisplayPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Stereo3dDisplay<'py> {
-        Stereo3dDisplay(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Stereo3dDisplay<'py> {
-    const PYTHON_TYPE: &'static str = "Stereo3dDisplay";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Stereo3dDisplay<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Stereo3dDisplay<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Stereo3dDisplay<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Settings for stereo 3D display.
+    Stereo3dDisplay, Stereo3dDisplayPy, "Stereo3dDisplay"
+);
 impl<'py> Stereo3dDisplay<'py> {
-  pub fn unbind(self) -> Stereo3dDisplayPy {
-     Stereo3dDisplayPy(self.0.unbind())
-  }
     pub fn get_display_mode(&self) -> PyResult<Stereo3DDisplayItems> {
         let x = self.bound().getattr("display_mode")?;
         x.extract()

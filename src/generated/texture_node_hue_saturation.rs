@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct TextureNodeHueSaturation<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct TextureNodeHueSaturationPy(pub Py<PyAny>);
-impl Clone for TextureNodeHueSaturationPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl TextureNodeHueSaturationPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> TextureNodeHueSaturation<'py> {
-        TextureNodeHueSaturation(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for TextureNodeHueSaturation<'py> {
-    const PYTHON_TYPE: &'static str = "TextureNodeHueSaturation";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for TextureNodeHueSaturation<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a TextureNodeHueSaturation<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for TextureNodeHueSaturation<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    TextureNodeHueSaturation, TextureNodeHueSaturationPy, "TextureNodeHueSaturation"
+);
 impl<'py> IsTextureNode<'py> for TextureNodeHueSaturation<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeHueSaturation<'py> {}
 impl<'py> IsNode<'py> for TextureNodeHueSaturation<'py> {}
 impl<'py> TextureNodeHueSaturation<'py> {
-  pub fn unbind(self) -> TextureNodeHueSaturationPy {
-     TextureNodeHueSaturationPy(self.0.unbind())
-  }
 }

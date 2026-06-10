@@ -13,55 +13,10 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct CurvePaintSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CurvePaintSettingsPy(pub Py<PyAny>);
-impl Clone for CurvePaintSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CurvePaintSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CurvePaintSettings<'py> {
-        CurvePaintSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CurvePaintSettings<'py> {
-    const PYTHON_TYPE: &'static str = "CurvePaintSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CurvePaintSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CurvePaintSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CurvePaintSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    CurvePaintSettings, CurvePaintSettingsPy, "CurvePaintSettings"
+);
 impl<'py> CurvePaintSettings<'py> {
-  pub fn unbind(self) -> CurvePaintSettingsPy {
-     CurvePaintSettingsPy(self.0.unbind())
-  }
     /// Type of curve to use for new strokes.
     pub fn get_curve_type(&self) -> PyResult<CurvePaintSettingsCurveType> {
         let x = self.bound().getattr("curve_type")?;

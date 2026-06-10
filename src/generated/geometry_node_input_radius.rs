@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve the radius at each point on curve or point cloud geometry.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeInputRadius<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeInputRadiusPy(pub Py<PyAny>);
-impl Clone for GeometryNodeInputRadiusPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeInputRadiusPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputRadius<'py> {
-        GeometryNodeInputRadius(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeInputRadius<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeInputRadius";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeInputRadius<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeInputRadius<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeInputRadius<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve the radius at each point on curve or point cloud geometry.
+    GeometryNodeInputRadius, GeometryNodeInputRadiusPy, "GeometryNodeInputRadius"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputRadius<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputRadius<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputRadius<'py> {}
 impl<'py> GeometryNodeInputRadius<'py> {
-  pub fn unbind(self) -> GeometryNodeInputRadiusPy {
-     GeometryNodeInputRadiusPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInputRadiusOutputNodeSocketFloat {

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve whether each face is marked for smooth or sharp normals.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeInputShadeSmooth<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeInputShadeSmoothPy(pub Py<PyAny>);
-impl Clone for GeometryNodeInputShadeSmoothPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeInputShadeSmoothPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputShadeSmooth<'py> {
-        GeometryNodeInputShadeSmooth(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeInputShadeSmooth<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeInputShadeSmooth";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeInputShadeSmooth<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeInputShadeSmooth<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeInputShadeSmooth<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve whether each face is marked for smooth or sharp normals.
+    GeometryNodeInputShadeSmooth, GeometryNodeInputShadeSmoothPy, "GeometryNodeInputShadeSmooth"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputShadeSmooth<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputShadeSmooth<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputShadeSmooth<'py> {}
 impl<'py> GeometryNodeInputShadeSmooth<'py> {
-  pub fn unbind(self) -> GeometryNodeInputShadeSmoothPy {
-     GeometryNodeInputShadeSmoothPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInputShadeSmoothOutputNodeSocketBool {

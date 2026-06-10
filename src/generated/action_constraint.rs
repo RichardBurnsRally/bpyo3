@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Map an action to the transform axes of a bone.
-#[derive(Clone, Debug)]
-pub struct ActionConstraint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ActionConstraintPy(pub Py<PyAny>);
-impl Clone for ActionConstraintPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ActionConstraintPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ActionConstraint<'py> {
-        ActionConstraint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ActionConstraint<'py> {
-    const PYTHON_TYPE: &'static str = "ActionConstraint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ActionConstraint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ActionConstraint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ActionConstraint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Map an action to the transform axes of a bone.
+    ActionConstraint, ActionConstraintPy, "ActionConstraint"
+);
 impl<'py> IsConstraint<'py> for ActionConstraint<'py> {}
 impl<'py> ActionConstraint<'py> {
-  pub fn unbind(self) -> ActionConstraintPy {
-     ActionConstraintPy(self.0.unbind())
-  }
     /// Target object.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;

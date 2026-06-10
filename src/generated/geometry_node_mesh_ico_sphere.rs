@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Generate a spherical mesh that consists of equally sized triangles.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeMeshIcoSphere<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeMeshIcoSpherePy(pub Py<PyAny>);
-impl Clone for GeometryNodeMeshIcoSpherePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeMeshIcoSpherePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeMeshIcoSphere<'py> {
-        GeometryNodeMeshIcoSphere(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeMeshIcoSphere<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeMeshIcoSphere";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeMeshIcoSphere<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeMeshIcoSphere<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeMeshIcoSphere<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Generate a spherical mesh that consists of equally sized triangles.
+    GeometryNodeMeshIcoSphere, GeometryNodeMeshIcoSpherePy, "GeometryNodeMeshIcoSphere"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeMeshIcoSphere<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeMeshIcoSphere<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMeshIcoSphere<'py> {}
 impl<'py> GeometryNodeMeshIcoSphere<'py> {
-  pub fn unbind(self) -> GeometryNodeMeshIcoSpherePy {
-     GeometryNodeMeshIcoSpherePy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeMeshIcoSphereInputNodeSocketFloatDistance {

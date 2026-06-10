@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Stretch to meet the target object.
-#[derive(Clone, Debug)]
-pub struct StretchToConstraint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct StretchToConstraintPy(pub Py<PyAny>);
-impl Clone for StretchToConstraintPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl StretchToConstraintPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> StretchToConstraint<'py> {
-        StretchToConstraint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for StretchToConstraint<'py> {
-    const PYTHON_TYPE: &'static str = "StretchToConstraint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for StretchToConstraint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a StretchToConstraint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for StretchToConstraint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Stretch to meet the target object.
+    StretchToConstraint, StretchToConstraintPy, "StretchToConstraint"
+);
 impl<'py> IsConstraint<'py> for StretchToConstraint<'py> {}
 impl<'py> StretchToConstraint<'py> {
-  pub fn unbind(self) -> StretchToConstraintPy {
-     StretchToConstraintPy(self.0.unbind())
-  }
     /// Target along length of bone: Head is 0, Tail is 1.
     pub fn get_head_tail(&self) -> PyResult<f32> {
         let x = self.bound().getattr("head_tail")?;

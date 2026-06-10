@@ -44,56 +44,11 @@ impl BpyPropCollectionTarget for SetMeshSkinVertexLayerTarget {
     }
 }
 
-/// Per-vertex skin data for use with the Skin modifier.
-#[derive(Clone, Debug)]
-pub struct MeshSkinVertexLayer<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MeshSkinVertexLayerPy(pub Py<PyAny>);
-impl Clone for MeshSkinVertexLayerPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MeshSkinVertexLayerPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MeshSkinVertexLayer<'py> {
-        MeshSkinVertexLayer(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MeshSkinVertexLayer<'py> {
-    const PYTHON_TYPE: &'static str = "MeshSkinVertexLayer";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MeshSkinVertexLayer<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MeshSkinVertexLayer<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MeshSkinVertexLayer<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Per-vertex skin data for use with the Skin modifier.
+    MeshSkinVertexLayer, MeshSkinVertexLayerPy, "MeshSkinVertexLayer"
+);
 impl<'py> MeshSkinVertexLayer<'py> {
-  pub fn unbind(self) -> MeshSkinVertexLayerPy {
-     MeshSkinVertexLayerPy(self.0.unbind())
-  }
     /// Name of skin layer.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;

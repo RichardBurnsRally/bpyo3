@@ -110,56 +110,11 @@ impl BpyPropCollectionTarget for SetAreaTarget {
     }
 }
 
-/// Area in a subdivided screen, containing an editor.
-#[derive(Clone, Debug)]
-pub struct Area<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct AreaPy(pub Py<PyAny>);
-impl Clone for AreaPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl AreaPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Area<'py> {
-        Area(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Area<'py> {
-    const PYTHON_TYPE: &'static str = "Area";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Area<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Area<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Area<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Area in a subdivided screen, containing an editor.
+    Area, AreaPy, "Area"
+);
 impl<'py> Area<'py> {
-  pub fn unbind(self) -> AreaPy {
-     AreaPy(self.0.unbind())
-  }
     /// Spaces contained in this area, the first being the active space (NOTE: Useful for example to restore a previously used 3D view space in a certain area to get the old view orientation).
     pub fn get_spaces(&self) -> PyResult<AreaSpaces<'py>> {
         let x = self.bound().getattr("spaces")?;

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Add background light emission. Note: This node should only be used for the world surface output.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeBackground<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeBackgroundPy(pub Py<PyAny>);
-impl Clone for ShaderNodeBackgroundPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeBackgroundPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeBackground<'py> {
-        ShaderNodeBackground(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeBackground<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeBackground";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeBackground<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeBackground<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeBackground<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Add background light emission. Note: This node should only be used for the world surface output.
+    ShaderNodeBackground, ShaderNodeBackgroundPy, "ShaderNodeBackground"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeBackground<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBackground<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBackground<'py> {}
 impl<'py> ShaderNodeBackground<'py> {
-  pub fn unbind(self) -> ShaderNodeBackgroundPy {
-     ShaderNodeBackgroundPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeBackgroundInputNodeSocketColor {

@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Remove a piece of stroke at the beginning and the end of stroke backbone.
-#[derive(Clone, Debug)]
-pub struct LineStyleGeometryModifier_TipRemover<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LineStyleGeometryModifier_TipRemoverPy(pub Py<PyAny>);
-impl Clone for LineStyleGeometryModifier_TipRemoverPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LineStyleGeometryModifier_TipRemoverPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleGeometryModifier_TipRemover<'py> {
-        LineStyleGeometryModifier_TipRemover(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LineStyleGeometryModifier_TipRemover<'py> {
-    const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_TipRemover";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LineStyleGeometryModifier_TipRemover<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LineStyleGeometryModifier_TipRemover<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LineStyleGeometryModifier_TipRemover<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Remove a piece of stroke at the beginning and the end of stroke backbone.
+    LineStyleGeometryModifier_TipRemover, LineStyleGeometryModifier_TipRemoverPy, "LineStyleGeometryModifier_TipRemover"
+);
 impl<'py> IsLineStyleGeometryModifier<'py> for LineStyleGeometryModifier_TipRemover<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_TipRemover<'py> {}
 impl<'py> LineStyleGeometryModifier_TipRemover<'py> {
-  pub fn unbind(self) -> LineStyleGeometryModifier_TipRemoverPy {
-     LineStyleGeometryModifier_TipRemoverPy(self.0.unbind())
-  }
     /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;

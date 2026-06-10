@@ -13,60 +13,15 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Build a rotation from an axis and a rotation around that axis.
-#[derive(Clone, Debug)]
-pub struct FunctionNodeAxisAngleToRotation<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FunctionNodeAxisAngleToRotationPy(pub Py<PyAny>);
-impl Clone for FunctionNodeAxisAngleToRotationPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FunctionNodeAxisAngleToRotationPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeAxisAngleToRotation<'py> {
-        FunctionNodeAxisAngleToRotation(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FunctionNodeAxisAngleToRotation<'py> {
-    const PYTHON_TYPE: &'static str = "FunctionNodeAxisAngleToRotation";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FunctionNodeAxisAngleToRotation<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FunctionNodeAxisAngleToRotation<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FunctionNodeAxisAngleToRotation<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Build a rotation from an axis and a rotation around that axis.
+    FunctionNodeAxisAngleToRotation, FunctionNodeAxisAngleToRotationPy, "FunctionNodeAxisAngleToRotation"
+);
 impl<'py> IsFunctionNode<'py> for FunctionNodeAxisAngleToRotation<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeAxisAngleToRotation<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeAxisAngleToRotation<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeAxisAngleToRotation<'py> {}
 impl<'py> FunctionNodeAxisAngleToRotation<'py> {
-  pub fn unbind(self) -> FunctionNodeAxisAngleToRotationPy {
-     FunctionNodeAxisAngleToRotationPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeAxisAngleToRotationInputNodeSocketVector {

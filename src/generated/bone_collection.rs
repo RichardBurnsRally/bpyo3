@@ -180,56 +180,11 @@ impl BpyPropCollectionTarget for SetBoneCollectionTarget {
     }
 }
 
-/// Bone collection in an Armature data-block.
-#[derive(Clone, Debug)]
-pub struct BoneCollection<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BoneCollectionPy(pub Py<PyAny>);
-impl Clone for BoneCollectionPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BoneCollectionPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> BoneCollection<'py> {
-        BoneCollection(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for BoneCollection<'py> {
-    const PYTHON_TYPE: &'static str = "BoneCollection";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for BoneCollection<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a BoneCollection<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for BoneCollection<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Bone collection in an Armature data-block.
+    BoneCollection, BoneCollectionPy, "BoneCollection"
+);
 impl<'py> BoneCollection<'py> {
-  pub fn unbind(self) -> BoneCollectionPy {
-     BoneCollectionPy(self.0.unbind())
-  }
     /// Unique within the Armature.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;

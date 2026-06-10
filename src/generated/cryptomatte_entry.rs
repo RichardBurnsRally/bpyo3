@@ -57,55 +57,10 @@ impl BpyPropCollectionTarget for SetCryptomatteEntryTarget {
     }
 }
 
-#[derive(Clone, Debug)]
-pub struct CryptomatteEntry<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CryptomatteEntryPy(pub Py<PyAny>);
-impl Clone for CryptomatteEntryPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CryptomatteEntryPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CryptomatteEntry<'py> {
-        CryptomatteEntry(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CryptomatteEntry<'py> {
-    const PYTHON_TYPE: &'static str = "CryptomatteEntry";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CryptomatteEntry<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CryptomatteEntry<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CryptomatteEntry<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    CryptomatteEntry, CryptomatteEntryPy, "CryptomatteEntry"
+);
 impl<'py> CryptomatteEntry<'py> {
-  pub fn unbind(self) -> CryptomatteEntryPy {
-     CryptomatteEntryPy(self.0.unbind())
-  }
     pub fn get_encoded_hash(&self) -> PyResult<f32> {
         let x = self.bound().getattr("encoded_hash")?;
         x.extract()

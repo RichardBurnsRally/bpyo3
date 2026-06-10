@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Match real world lights with IES files, which store the directional intensity distribution of light sources.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeTexIES<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeTexIESPy(pub Py<PyAny>);
-impl Clone for ShaderNodeTexIESPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeTexIESPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeTexIES<'py> {
-        ShaderNodeTexIES(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeTexIES<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeTexIES";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeTexIES<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeTexIES<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeTexIES<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Match real world lights with IES files, which store the directional intensity distribution of light sources.
+    ShaderNodeTexIES, ShaderNodeTexIESPy, "ShaderNodeTexIES"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeTexIES<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexIES<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexIES<'py> {}
 impl<'py> ShaderNodeTexIES<'py> {
-  pub fn unbind(self) -> ShaderNodeTexIESPy {
-     ShaderNodeTexIESPy(self.0.unbind())
-  }
     /// Internal IES file.
     pub fn get_ies(&self) -> PyResult<Option<Text<'py>>> {
         let x = self.bound().getattr("ies")?;

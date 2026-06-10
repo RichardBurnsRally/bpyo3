@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Limit the distance from target object.
-#[derive(Clone, Debug)]
-pub struct LimitDistanceConstraint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LimitDistanceConstraintPy(pub Py<PyAny>);
-impl Clone for LimitDistanceConstraintPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LimitDistanceConstraintPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LimitDistanceConstraint<'py> {
-        LimitDistanceConstraint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LimitDistanceConstraint<'py> {
-    const PYTHON_TYPE: &'static str = "LimitDistanceConstraint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LimitDistanceConstraint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LimitDistanceConstraint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LimitDistanceConstraint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Limit the distance from target object.
+    LimitDistanceConstraint, LimitDistanceConstraintPy, "LimitDistanceConstraint"
+);
 impl<'py> IsConstraint<'py> for LimitDistanceConstraint<'py> {}
 impl<'py> LimitDistanceConstraint<'py> {
-  pub fn unbind(self) -> LimitDistanceConstraintPy {
-     LimitDistanceConstraintPy(self.0.unbind())
-  }
     /// Target along length of bone: Head is 0, Tail is 1.
     pub fn get_head_tail(&self) -> PyResult<f32> {
         let x = self.bound().getattr("head_tail")?;

@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Change alpha transparency based on the distance from an object.
-#[derive(Clone, Debug)]
-pub struct LineStyleAlphaModifier_DistanceFromObject<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LineStyleAlphaModifier_DistanceFromObjectPy(pub Py<PyAny>);
-impl Clone for LineStyleAlphaModifier_DistanceFromObjectPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LineStyleAlphaModifier_DistanceFromObjectPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleAlphaModifier_DistanceFromObject<'py> {
-        LineStyleAlphaModifier_DistanceFromObject(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LineStyleAlphaModifier_DistanceFromObject<'py> {
-    const PYTHON_TYPE: &'static str = "LineStyleAlphaModifier_DistanceFromObject";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LineStyleAlphaModifier_DistanceFromObject<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LineStyleAlphaModifier_DistanceFromObject<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LineStyleAlphaModifier_DistanceFromObject<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Change alpha transparency based on the distance from an object.
+    LineStyleAlphaModifier_DistanceFromObject, LineStyleAlphaModifier_DistanceFromObjectPy, "LineStyleAlphaModifier_DistanceFromObject"
+);
 impl<'py> IsLineStyleAlphaModifier<'py> for LineStyleAlphaModifier_DistanceFromObject<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleAlphaModifier_DistanceFromObject<'py> {}
 impl<'py> LineStyleAlphaModifier_DistanceFromObject<'py> {
-  pub fn unbind(self) -> LineStyleAlphaModifier_DistanceFromObjectPy {
-     LineStyleAlphaModifier_DistanceFromObjectPy(self.0.unbind())
-  }
     /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleAlphaModifierTypeItems> {
         let x = self.bound().getattr("type")?;

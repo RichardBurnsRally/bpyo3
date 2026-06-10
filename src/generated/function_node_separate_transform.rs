@@ -13,60 +13,15 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Split a transformation matrix into a translation vector, a rotation, and a scale vector.
-#[derive(Clone, Debug)]
-pub struct FunctionNodeSeparateTransform<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FunctionNodeSeparateTransformPy(pub Py<PyAny>);
-impl Clone for FunctionNodeSeparateTransformPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FunctionNodeSeparateTransformPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeSeparateTransform<'py> {
-        FunctionNodeSeparateTransform(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FunctionNodeSeparateTransform<'py> {
-    const PYTHON_TYPE: &'static str = "FunctionNodeSeparateTransform";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FunctionNodeSeparateTransform<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FunctionNodeSeparateTransform<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FunctionNodeSeparateTransform<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Split a transformation matrix into a translation vector, a rotation, and a scale vector.
+    FunctionNodeSeparateTransform, FunctionNodeSeparateTransformPy, "FunctionNodeSeparateTransform"
+);
 impl<'py> IsFunctionNode<'py> for FunctionNodeSeparateTransform<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeSeparateTransform<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeSeparateTransform<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeSeparateTransform<'py> {}
 impl<'py> FunctionNodeSeparateTransform<'py> {
-  pub fn unbind(self) -> FunctionNodeSeparateTransformPy {
-     FunctionNodeSeparateTransformPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeSeparateTransformInputNodeSocketMatrix {

@@ -110,56 +110,11 @@ impl BpyPropCollectionTarget for SetFModifierEnvelopeControlPointTarget {
     }
 }
 
-/// Control point for envelope F-Modifier.
-#[derive(Clone, Debug)]
-pub struct FModifierEnvelopeControlPoint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FModifierEnvelopeControlPointPy(pub Py<PyAny>);
-impl Clone for FModifierEnvelopeControlPointPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FModifierEnvelopeControlPointPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FModifierEnvelopeControlPoint<'py> {
-        FModifierEnvelopeControlPoint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FModifierEnvelopeControlPoint<'py> {
-    const PYTHON_TYPE: &'static str = "FModifierEnvelopeControlPoint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FModifierEnvelopeControlPoint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FModifierEnvelopeControlPoint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FModifierEnvelopeControlPoint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Control point for envelope F-Modifier.
+    FModifierEnvelopeControlPoint, FModifierEnvelopeControlPointPy, "FModifierEnvelopeControlPoint"
+);
 impl<'py> FModifierEnvelopeControlPoint<'py> {
-  pub fn unbind(self) -> FModifierEnvelopeControlPointPy {
-     FModifierEnvelopeControlPointPy(self.0.unbind())
-  }
     /// Lower bound of envelope at this control-point.
     pub fn get_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("min")?;

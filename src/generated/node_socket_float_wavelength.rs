@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Floating-point number socket of a node.
-#[derive(Clone, Debug)]
-pub struct NodeSocketFloatWavelength<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeSocketFloatWavelengthPy(pub Py<PyAny>);
-impl Clone for NodeSocketFloatWavelengthPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeSocketFloatWavelengthPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSocketFloatWavelength<'py> {
-        NodeSocketFloatWavelength(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeSocketFloatWavelength<'py> {
-    const PYTHON_TYPE: &'static str = "NodeSocketFloatWavelength";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeSocketFloatWavelength<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeSocketFloatWavelength<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeSocketFloatWavelength<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Floating-point number socket of a node.
+    NodeSocketFloatWavelength, NodeSocketFloatWavelengthPy, "NodeSocketFloatWavelength"
+);
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketFloatWavelength<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketFloatWavelength<'py> {}
 impl<'py> NodeSocketFloatWavelength<'py> {
-  pub fn unbind(self) -> NodeSocketFloatWavelengthPy {
-     NodeSocketFloatWavelengthPy(self.0.unbind())
-  }
     /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<f32> {
         let x = self.bound().getattr("default_value")?;

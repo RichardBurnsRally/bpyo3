@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Change alpha transparency based on a material attribute.
-#[derive(Clone, Debug)]
-pub struct LineStyleAlphaModifier_Material<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LineStyleAlphaModifier_MaterialPy(pub Py<PyAny>);
-impl Clone for LineStyleAlphaModifier_MaterialPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LineStyleAlphaModifier_MaterialPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleAlphaModifier_Material<'py> {
-        LineStyleAlphaModifier_Material(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LineStyleAlphaModifier_Material<'py> {
-    const PYTHON_TYPE: &'static str = "LineStyleAlphaModifier_Material";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LineStyleAlphaModifier_Material<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LineStyleAlphaModifier_Material<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LineStyleAlphaModifier_Material<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Change alpha transparency based on a material attribute.
+    LineStyleAlphaModifier_Material, LineStyleAlphaModifier_MaterialPy, "LineStyleAlphaModifier_Material"
+);
 impl<'py> IsLineStyleAlphaModifier<'py> for LineStyleAlphaModifier_Material<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleAlphaModifier_Material<'py> {}
 impl<'py> LineStyleAlphaModifier_Material<'py> {
-  pub fn unbind(self) -> LineStyleAlphaModifier_MaterialPy {
-     LineStyleAlphaModifier_MaterialPy(self.0.unbind())
-  }
     /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleAlphaModifierTypeItems> {
         let x = self.bound().getattr("type")?;

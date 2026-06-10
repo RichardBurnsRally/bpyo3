@@ -320,59 +320,12 @@ impl BpyPropCollectionTarget for SetSomeLightTarget {
     }
 }
 
-/// Light data-block for lighting a scene.
-#[derive(Clone, Debug)]
-pub struct Light<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LightPy(pub Py<PyAny>);
-impl Clone for LightPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LightPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Light<'py> {
-        Light(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Light<'py> {
-    const PYTHON_TYPE: &'static str = "Light";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Light<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Light<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Light<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Light data-block for lighting a scene.
+    Light, LightPy, "Light"
+);
 impl<'py> IsID<'py> for Light<'py> {}
 impl<'py> IsLight<'py> for Light<'py> {}
-impl<'py> Light<'py> {
-  pub fn unbind(self) -> LightPy {
-     LightPy(self.0.unbind())
-  }
-}
 /// Light data-block for lighting a scene.
 pub trait IsLight<'py>: IsID<'py> {
     /// Type of light.

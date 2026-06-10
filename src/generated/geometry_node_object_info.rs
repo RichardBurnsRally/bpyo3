@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve information from an object.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeObjectInfo<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeObjectInfoPy(pub Py<PyAny>);
-impl Clone for GeometryNodeObjectInfoPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeObjectInfoPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeObjectInfo<'py> {
-        GeometryNodeObjectInfo(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeObjectInfo<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeObjectInfo";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeObjectInfo<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeObjectInfo<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeObjectInfo<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve information from an object.
+    GeometryNodeObjectInfo, GeometryNodeObjectInfoPy, "GeometryNodeObjectInfo"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeObjectInfo<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeObjectInfo<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeObjectInfo<'py> {}
 impl<'py> GeometryNodeObjectInfo<'py> {
-  pub fn unbind(self) -> GeometryNodeObjectInfoPy {
-     GeometryNodeObjectInfoPy(self.0.unbind())
-  }
     /// The transformation of the vector and geometry outputs.
     pub fn get_transform_space(&self) -> PyResult<GeometryNodeObjectInfoTransformSpace> {
         let x = self.bound().getattr("transform_space")?;

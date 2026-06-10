@@ -110,56 +110,11 @@ impl BpyPropCollectionTarget for SetMeshSkinVertexTarget {
     }
 }
 
-/// Per-vertex skin data for use with the Skin modifier.
-#[derive(Clone, Debug)]
-pub struct MeshSkinVertex<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MeshSkinVertexPy(pub Py<PyAny>);
-impl Clone for MeshSkinVertexPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MeshSkinVertexPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MeshSkinVertex<'py> {
-        MeshSkinVertex(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MeshSkinVertex<'py> {
-    const PYTHON_TYPE: &'static str = "MeshSkinVertex";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MeshSkinVertex<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MeshSkinVertex<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MeshSkinVertex<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Per-vertex skin data for use with the Skin modifier.
+    MeshSkinVertex, MeshSkinVertexPy, "MeshSkinVertex"
+);
 impl<'py> MeshSkinVertex<'py> {
-  pub fn unbind(self) -> MeshSkinVertexPy {
-     MeshSkinVertexPy(self.0.unbind())
-  }
     /// Radius of the skin.
     pub fn get_radius(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("radius")?;

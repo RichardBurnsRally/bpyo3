@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of background images.
-#[derive(Clone, Debug)]
-pub struct CameraBackgroundImages<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CameraBackgroundImagesPy(pub Py<PyAny>);
-impl Clone for CameraBackgroundImagesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CameraBackgroundImagesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CameraBackgroundImages<'py> {
-        CameraBackgroundImages(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CameraBackgroundImages<'py> {
-    const PYTHON_TYPE: &'static str = "CameraBackgroundImages";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CameraBackgroundImages<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CameraBackgroundImages<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CameraBackgroundImages<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of background images.
+    CameraBackgroundImages, CameraBackgroundImagesPy, "CameraBackgroundImages"
+);
 impl<'py> CameraBackgroundImages<'py> {
-  pub fn unbind(self) -> CameraBackgroundImagesPy {
-     CameraBackgroundImagesPy(self.0.unbind())
-  }
     /// Add new background image.
     pub fn new(
         &self,

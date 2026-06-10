@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Geometry attribute that stores 8-bit integers.
-#[derive(Clone, Debug)]
-pub struct ByteIntAttribute<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ByteIntAttributePy(pub Py<PyAny>);
-impl Clone for ByteIntAttributePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ByteIntAttributePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ByteIntAttribute<'py> {
-        ByteIntAttribute(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ByteIntAttribute<'py> {
-    const PYTHON_TYPE: &'static str = "ByteIntAttribute";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ByteIntAttribute<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ByteIntAttribute<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ByteIntAttribute<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Geometry attribute that stores 8-bit integers.
+    ByteIntAttribute, ByteIntAttributePy, "ByteIntAttribute"
+);
 impl<'py> IsAttribute<'py> for ByteIntAttribute<'py> {}
 impl<'py> ByteIntAttribute<'py> {
-  pub fn unbind(self) -> ByteIntAttributePy {
-     ByteIntAttributePy(self.0.unbind())
-  }
     pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, ByteIntAttributeValue<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()

@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Effector weights for physics simulation.
-#[derive(Clone, Debug)]
-pub struct EffectorWeights<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct EffectorWeightsPy(pub Py<PyAny>);
-impl Clone for EffectorWeightsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl EffectorWeightsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> EffectorWeights<'py> {
-        EffectorWeights(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for EffectorWeights<'py> {
-    const PYTHON_TYPE: &'static str = "EffectorWeights";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for EffectorWeights<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a EffectorWeights<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for EffectorWeights<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Effector weights for physics simulation.
+    EffectorWeights, EffectorWeightsPy, "EffectorWeights"
+);
 impl<'py> EffectorWeights<'py> {
-  pub fn unbind(self) -> EffectorWeightsPy {
-     EffectorWeightsPy(self.0.unbind())
-  }
     /// Use force fields when growing hair.
     pub fn get_apply_to_hair_growing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("apply_to_hair_growing")?;

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Generate a polygon with four points.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeCurvePrimitiveQuadrilateral<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeCurvePrimitiveQuadrilateralPy(pub Py<PyAny>);
-impl Clone for GeometryNodeCurvePrimitiveQuadrilateralPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeCurvePrimitiveQuadrilateralPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeCurvePrimitiveQuadrilateral<'py> {
-        GeometryNodeCurvePrimitiveQuadrilateral(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeCurvePrimitiveQuadrilateral<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeCurvePrimitiveQuadrilateral";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeCurvePrimitiveQuadrilateral<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeCurvePrimitiveQuadrilateral<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeCurvePrimitiveQuadrilateral<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Generate a polygon with four points.
+    GeometryNodeCurvePrimitiveQuadrilateral, GeometryNodeCurvePrimitiveQuadrilateralPy, "GeometryNodeCurvePrimitiveQuadrilateral"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeCurvePrimitiveQuadrilateral<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCurvePrimitiveQuadrilateral<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCurvePrimitiveQuadrilateral<'py> {}
 impl<'py> GeometryNodeCurvePrimitiveQuadrilateral<'py> {
-  pub fn unbind(self) -> GeometryNodeCurvePrimitiveQuadrilateralPy {
-     GeometryNodeCurvePrimitiveQuadrilateralPy(self.0.unbind())
-  }
     pub fn get_mode(&self) -> PyResult<GeometryNodeCurvePrimitiveQuadrilateralMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()

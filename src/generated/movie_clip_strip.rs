@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Sequence strip to load a video from the clip editor.
-#[derive(Clone, Debug)]
-pub struct MovieClipStrip<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MovieClipStripPy(pub Py<PyAny>);
-impl Clone for MovieClipStripPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MovieClipStripPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MovieClipStrip<'py> {
-        MovieClipStrip(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MovieClipStrip<'py> {
-    const PYTHON_TYPE: &'static str = "MovieClipStrip";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MovieClipStrip<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MovieClipStrip<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MovieClipStrip<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Sequence strip to load a video from the clip editor.
+    MovieClipStrip, MovieClipStripPy, "MovieClipStrip"
+);
 impl<'py> IsStrip<'py> for MovieClipStrip<'py> {}
 impl<'py> MovieClipStrip<'py> {
-  pub fn unbind(self) -> MovieClipStripPy {
-     MovieClipStripPy(self.0.unbind())
-  }
     /// Movie clip that this strip uses.
     pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
         let x = self.bound().getattr("clip")?;

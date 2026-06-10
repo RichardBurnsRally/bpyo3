@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Tone mapping modifier.
-#[derive(Clone, Debug)]
-pub struct SequencerTonemapModifierData<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SequencerTonemapModifierDataPy(pub Py<PyAny>);
-impl Clone for SequencerTonemapModifierDataPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SequencerTonemapModifierDataPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SequencerTonemapModifierData<'py> {
-        SequencerTonemapModifierData(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SequencerTonemapModifierData<'py> {
-    const PYTHON_TYPE: &'static str = "SequencerTonemapModifierData";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SequencerTonemapModifierData<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SequencerTonemapModifierData<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SequencerTonemapModifierData<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Tone mapping modifier.
+    SequencerTonemapModifierData, SequencerTonemapModifierDataPy, "SequencerTonemapModifierData"
+);
 impl<'py> IsStripModifier<'py> for SequencerTonemapModifierData<'py> {}
 impl<'py> SequencerTonemapModifierData<'py> {
-  pub fn unbind(self) -> SequencerTonemapModifierDataPy {
-     SequencerTonemapModifierDataPy(self.0.unbind())
-  }
     /// Tone mapping algorithm.
     pub fn get_tonemap_type(&self) -> PyResult<SequencerTonemapModifierDataTonemapType> {
         let x = self.bound().getattr("tonemap_type")?;

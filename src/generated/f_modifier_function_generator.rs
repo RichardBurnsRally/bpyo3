@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Generate values using a built-in function.
-#[derive(Clone, Debug)]
-pub struct FModifierFunctionGenerator<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FModifierFunctionGeneratorPy(pub Py<PyAny>);
-impl Clone for FModifierFunctionGeneratorPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FModifierFunctionGeneratorPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FModifierFunctionGenerator<'py> {
-        FModifierFunctionGenerator(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FModifierFunctionGenerator<'py> {
-    const PYTHON_TYPE: &'static str = "FModifierFunctionGenerator";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FModifierFunctionGenerator<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FModifierFunctionGenerator<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FModifierFunctionGenerator<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Generate values using a built-in function.
+    FModifierFunctionGenerator, FModifierFunctionGeneratorPy, "FModifierFunctionGenerator"
+);
 impl<'py> IsFModifier<'py> for FModifierFunctionGenerator<'py> {}
 impl<'py> FModifierFunctionGenerator<'py> {
-  pub fn unbind(self) -> FModifierFunctionGeneratorPy {
-     FModifierFunctionGeneratorPy(self.0.unbind())
-  }
     /// Scale factor determining the maximum/minimum values.
     pub fn get_amplitude(&self) -> PyResult<f32> {
         let x = self.bound().getattr("amplitude")?;

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Output light information to a light object.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeOutputLight<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeOutputLightPy(pub Py<PyAny>);
-impl Clone for ShaderNodeOutputLightPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeOutputLightPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeOutputLight<'py> {
-        ShaderNodeOutputLight(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeOutputLight<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeOutputLight";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeOutputLight<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeOutputLight<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeOutputLight<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Output light information to a light object.
+    ShaderNodeOutputLight, ShaderNodeOutputLightPy, "ShaderNodeOutputLight"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeOutputLight<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeOutputLight<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeOutputLight<'py> {}
 impl<'py> ShaderNodeOutputLight<'py> {
-  pub fn unbind(self) -> ShaderNodeOutputLightPy {
-     ShaderNodeOutputLightPy(self.0.unbind())
-  }
     /// True if this node is used as the active output.
     pub fn get_is_active_output(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_active_output")?;

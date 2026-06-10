@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Create a "hole" in the image with zero alpha transparency, which is useful for compositing. Note: the holdout shader can only create alpha when transparency is enabled in the film settings.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeHoldout<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeHoldoutPy(pub Py<PyAny>);
-impl Clone for ShaderNodeHoldoutPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeHoldoutPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeHoldout<'py> {
-        ShaderNodeHoldout(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeHoldout<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeHoldout";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeHoldout<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeHoldout<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeHoldout<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Create a "hole" in the image with zero alpha transparency, which is useful for compositing. Note: the holdout shader can only create alpha when transparency is enabled in the film settings.
+    ShaderNodeHoldout, ShaderNodeHoldoutPy, "ShaderNodeHoldout"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeHoldout<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeHoldout<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeHoldout<'py> {}
 impl<'py> ShaderNodeHoldout<'py> {
-  pub fn unbind(self) -> ShaderNodeHoldoutPy {
-     ShaderNodeHoldoutPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeHoldoutInputNodeSocketFloat {

@@ -13,60 +13,15 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Convert the given floating-point number to an integer, with a choice of methods.
-#[derive(Clone, Debug)]
-pub struct FunctionNodeFloatToInt<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FunctionNodeFloatToIntPy(pub Py<PyAny>);
-impl Clone for FunctionNodeFloatToIntPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FunctionNodeFloatToIntPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeFloatToInt<'py> {
-        FunctionNodeFloatToInt(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FunctionNodeFloatToInt<'py> {
-    const PYTHON_TYPE: &'static str = "FunctionNodeFloatToInt";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FunctionNodeFloatToInt<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FunctionNodeFloatToInt<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FunctionNodeFloatToInt<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Convert the given floating-point number to an integer, with a choice of methods.
+    FunctionNodeFloatToInt, FunctionNodeFloatToIntPy, "FunctionNodeFloatToInt"
+);
 impl<'py> IsFunctionNode<'py> for FunctionNodeFloatToInt<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeFloatToInt<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeFloatToInt<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeFloatToInt<'py> {}
 impl<'py> FunctionNodeFloatToInt<'py> {
-  pub fn unbind(self) -> FunctionNodeFloatToIntPy {
-     FunctionNodeFloatToIntPy(self.0.unbind())
-  }
     /// Method used to convert the float to an integer.
     pub fn get_rounding_mode(&self) -> PyResult<NodeFloatToIntItems> {
         let x = self.bound().getattr("rounding_mode")?;

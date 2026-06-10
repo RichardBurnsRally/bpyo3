@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of spaces.
-#[derive(Clone, Debug)]
-pub struct AreaSpaces<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct AreaSpacesPy(pub Py<PyAny>);
-impl Clone for AreaSpacesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl AreaSpacesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> AreaSpaces<'py> {
-        AreaSpaces(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for AreaSpaces<'py> {
-    const PYTHON_TYPE: &'static str = "AreaSpaces";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for AreaSpaces<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a AreaSpaces<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for AreaSpaces<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of spaces.
+    AreaSpaces, AreaSpacesPy, "AreaSpaces"
+);
 impl<'py> AreaSpaces<'py> {
-  pub fn unbind(self) -> AreaSpacesPy {
-     AreaSpacesPy(self.0.unbind())
-  }
     /// Space currently being displayed in this area.
     pub fn get_active(&self) -> PyResult<SomeSpace<'py>> {
         let x = self.bound().getattr("active")?;

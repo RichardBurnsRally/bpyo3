@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Calculate the interpolated value of a mesh attribute on the closest point of its surface.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeSampleNearestSurface<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeSampleNearestSurfacePy(pub Py<PyAny>);
-impl Clone for GeometryNodeSampleNearestSurfacePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeSampleNearestSurfacePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSampleNearestSurface<'py> {
-        GeometryNodeSampleNearestSurface(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeSampleNearestSurface<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeSampleNearestSurface";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeSampleNearestSurface<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeSampleNearestSurface<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeSampleNearestSurface<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Calculate the interpolated value of a mesh attribute on the closest point of its surface.
+    GeometryNodeSampleNearestSurface, GeometryNodeSampleNearestSurfacePy, "GeometryNodeSampleNearestSurface"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeSampleNearestSurface<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSampleNearestSurface<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSampleNearestSurface<'py> {}
 impl<'py> GeometryNodeSampleNearestSurface<'py> {
-  pub fn unbind(self) -> GeometryNodeSampleNearestSurfacePy {
-     GeometryNodeSampleNearestSurfacePy(self.0.unbind())
-  }
     pub fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()

@@ -150,56 +150,11 @@ impl BpyPropCollectionTarget for SetUserSolidLightTarget {
     }
 }
 
-/// Light used for Studio lighting in solid shading mode.
-#[derive(Clone, Debug)]
-pub struct UserSolidLight<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct UserSolidLightPy(pub Py<PyAny>);
-impl Clone for UserSolidLightPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl UserSolidLightPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> UserSolidLight<'py> {
-        UserSolidLight(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for UserSolidLight<'py> {
-    const PYTHON_TYPE: &'static str = "UserSolidLight";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for UserSolidLight<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a UserSolidLight<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for UserSolidLight<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Light used for Studio lighting in solid shading mode.
+    UserSolidLight, UserSolidLightPy, "UserSolidLight"
+);
 impl<'py> UserSolidLight<'py> {
-  pub fn unbind(self) -> UserSolidLightPy {
-     UserSolidLightPy(self.0.unbind())
-  }
     /// Enable this light in solid shading mode.
     pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;

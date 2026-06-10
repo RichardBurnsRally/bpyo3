@@ -130,56 +130,11 @@ impl BpyPropCollectionTarget for SetTextBoxTarget {
     }
 }
 
-/// Text bounding box for layout.
-#[derive(Clone, Debug)]
-pub struct TextBox<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct TextBoxPy(pub Py<PyAny>);
-impl Clone for TextBoxPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl TextBoxPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> TextBox<'py> {
-        TextBox(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for TextBox<'py> {
-    const PYTHON_TYPE: &'static str = "TextBox";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for TextBox<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a TextBox<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for TextBox<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Text bounding box for layout.
+    TextBox, TextBoxPy, "TextBox"
+);
 impl<'py> TextBox<'py> {
-  pub fn unbind(self) -> TextBoxPy {
-     TextBoxPy(self.0.unbind())
-  }
     pub fn get_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("x")?;
         x.extract()

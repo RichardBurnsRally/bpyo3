@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve face corners connected to edges.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeCornersOfEdge<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeCornersOfEdgePy(pub Py<PyAny>);
-impl Clone for GeometryNodeCornersOfEdgePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeCornersOfEdgePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeCornersOfEdge<'py> {
-        GeometryNodeCornersOfEdge(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeCornersOfEdge<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeCornersOfEdge";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeCornersOfEdge<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeCornersOfEdge<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeCornersOfEdge<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve face corners connected to edges.
+    GeometryNodeCornersOfEdge, GeometryNodeCornersOfEdgePy, "GeometryNodeCornersOfEdge"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeCornersOfEdge<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCornersOfEdge<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCornersOfEdge<'py> {}
 impl<'py> GeometryNodeCornersOfEdge<'py> {
-  pub fn unbind(self) -> GeometryNodeCornersOfEdgePy {
-     GeometryNodeCornersOfEdgePy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeCornersOfEdgeInputNodeSocketInt {

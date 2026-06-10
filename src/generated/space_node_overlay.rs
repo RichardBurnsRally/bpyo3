@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Settings for display of overlays in the Node Editor.
-#[derive(Clone, Debug)]
-pub struct SpaceNodeOverlay<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SpaceNodeOverlayPy(pub Py<PyAny>);
-impl Clone for SpaceNodeOverlayPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SpaceNodeOverlayPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceNodeOverlay<'py> {
-        SpaceNodeOverlay(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SpaceNodeOverlay<'py> {
-    const PYTHON_TYPE: &'static str = "SpaceNodeOverlay";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SpaceNodeOverlay<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SpaceNodeOverlay<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SpaceNodeOverlay<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Settings for display of overlays in the Node Editor.
+    SpaceNodeOverlay, SpaceNodeOverlayPy, "SpaceNodeOverlay"
+);
 impl<'py> SpaceNodeOverlay<'py> {
-  pub fn unbind(self) -> SpaceNodeOverlayPy {
-     SpaceNodeOverlayPy(self.0.unbind())
-  }
     /// Display overlays like colored or dashed wires.
     pub fn get_show_overlays(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_overlays")?;

@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Color management specific to display device.
-#[derive(Clone, Debug)]
-pub struct ColorManagedDisplaySettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ColorManagedDisplaySettingsPy(pub Py<PyAny>);
-impl Clone for ColorManagedDisplaySettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ColorManagedDisplaySettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ColorManagedDisplaySettings<'py> {
-        ColorManagedDisplaySettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ColorManagedDisplaySettings<'py> {
-    const PYTHON_TYPE: &'static str = "ColorManagedDisplaySettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ColorManagedDisplaySettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ColorManagedDisplaySettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ColorManagedDisplaySettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Color management specific to display device.
+    ColorManagedDisplaySettings, ColorManagedDisplaySettingsPy, "ColorManagedDisplaySettings"
+);
 impl<'py> ColorManagedDisplaySettings<'py> {
-  pub fn unbind(self) -> ColorManagedDisplaySettingsPy {
-     ColorManagedDisplaySettingsPy(self.0.unbind())
-  }
     /// Display name. For viewing, this is the display device that will be emulated by limiting the gamut and HDR colors. For image and video output, this is the display space used for writing..
     pub fn get_display_device(&self) -> PyResult<ColorManagedDisplaySettingsDisplayDevice> {
         let x = self.bound().getattr("display_device")?;

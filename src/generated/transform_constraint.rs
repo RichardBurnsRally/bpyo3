@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Map transformations of the target to the object.
-#[derive(Clone, Debug)]
-pub struct TransformConstraint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct TransformConstraintPy(pub Py<PyAny>);
-impl Clone for TransformConstraintPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl TransformConstraintPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> TransformConstraint<'py> {
-        TransformConstraint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for TransformConstraint<'py> {
-    const PYTHON_TYPE: &'static str = "TransformConstraint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for TransformConstraint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a TransformConstraint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for TransformConstraint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Map transformations of the target to the object.
+    TransformConstraint, TransformConstraintPy, "TransformConstraint"
+);
 impl<'py> IsConstraint<'py> for TransformConstraint<'py> {}
 impl<'py> TransformConstraint<'py> {
-  pub fn unbind(self) -> TransformConstraintPy {
-     TransformConstraintPy(self.0.unbind())
-  }
     /// Target object.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;

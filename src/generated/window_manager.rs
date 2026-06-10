@@ -140,57 +140,12 @@ impl BpyPropCollectionTarget for SetWindowManagerTarget {
     }
 }
 
-/// Window manager data-block defining open windows and other user interface data.
-#[derive(Clone, Debug)]
-pub struct WindowManager<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct WindowManagerPy(pub Py<PyAny>);
-impl Clone for WindowManagerPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl WindowManagerPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> WindowManager<'py> {
-        WindowManager(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for WindowManager<'py> {
-    const PYTHON_TYPE: &'static str = "WindowManager";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for WindowManager<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a WindowManager<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for WindowManager<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Window manager data-block defining open windows and other user interface data.
+    WindowManager, WindowManagerPy, "WindowManager"
+);
 impl<'py> IsID<'py> for WindowManager<'py> {}
 impl<'py> WindowManager<'py> {
-  pub fn unbind(self) -> WindowManagerPy {
-     WindowManagerPy(self.0.unbind())
-  }
     /// Operator registry.
     pub fn get_operators(&self) -> PyResult<BpyPropCollection<'py, Operator<'py>>> {
         let x = self.bound().getattr("operators")?;

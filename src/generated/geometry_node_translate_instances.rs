@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Move top-level geometry instances in local or global space.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeTranslateInstances<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeTranslateInstancesPy(pub Py<PyAny>);
-impl Clone for GeometryNodeTranslateInstancesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeTranslateInstancesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeTranslateInstances<'py> {
-        GeometryNodeTranslateInstances(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeTranslateInstances<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeTranslateInstances";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeTranslateInstances<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeTranslateInstances<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeTranslateInstances<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Move top-level geometry instances in local or global space.
+    GeometryNodeTranslateInstances, GeometryNodeTranslateInstancesPy, "GeometryNodeTranslateInstances"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeTranslateInstances<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeTranslateInstances<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeTranslateInstances<'py> {}
 impl<'py> GeometryNodeTranslateInstances<'py> {
-  pub fn unbind(self) -> GeometryNodeTranslateInstancesPy {
-     GeometryNodeTranslateInstancesPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeTranslateInstancesInputNodeSocketGeometry {

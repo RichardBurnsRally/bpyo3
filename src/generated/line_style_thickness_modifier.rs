@@ -44,59 +44,12 @@ impl BpyPropCollectionTarget for SetLineStyleThicknessModifierTarget {
     }
 }
 
-/// Base type to define line thickness modifiers.
-#[derive(Clone, Debug)]
-pub struct LineStyleThicknessModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LineStyleThicknessModifierPy(pub Py<PyAny>);
-impl Clone for LineStyleThicknessModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LineStyleThicknessModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleThicknessModifier<'py> {
-        LineStyleThicknessModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LineStyleThicknessModifier<'py> {
-    const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LineStyleThicknessModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LineStyleThicknessModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LineStyleThicknessModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Base type to define line thickness modifiers.
+    LineStyleThicknessModifier, LineStyleThicknessModifierPy, "LineStyleThicknessModifier"
+);
 impl<'py> IsLineStyleModifier<'py> for LineStyleThicknessModifier<'py> {}
 impl<'py> IsLineStyleThicknessModifier<'py> for LineStyleThicknessModifier<'py> {}
-impl<'py> LineStyleThicknessModifier<'py> {
-  pub fn unbind(self) -> LineStyleThicknessModifierPy {
-     LineStyleThicknessModifierPy(self.0.unbind())
-  }
-}
 /// Base type to define line thickness modifiers.
 pub trait IsLineStyleThicknessModifier<'py>: IsLineStyleModifier<'py> {
     /// Name of the modifier.

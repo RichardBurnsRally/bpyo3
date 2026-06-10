@@ -100,57 +100,12 @@ impl BpyPropCollectionTarget for SetLibraryTarget {
     }
 }
 
-/// External .blend file from which data is linked.
-#[derive(Clone, Debug)]
-pub struct Library<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LibraryPy(pub Py<PyAny>);
-impl Clone for LibraryPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LibraryPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Library<'py> {
-        Library(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Library<'py> {
-    const PYTHON_TYPE: &'static str = "Library";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Library<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Library<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Library<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// External .blend file from which data is linked.
+    Library, LibraryPy, "Library"
+);
 impl<'py> IsID<'py> for Library<'py> {}
 impl<'py> Library<'py> {
-  pub fn unbind(self) -> LibraryPy {
-     LibraryPy(self.0.unbind())
-  }
     /// Path to the library .blend file.
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;

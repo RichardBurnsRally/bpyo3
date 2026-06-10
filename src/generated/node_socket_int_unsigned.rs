@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Integer number socket of a node.
-#[derive(Clone, Debug)]
-pub struct NodeSocketIntUnsigned<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeSocketIntUnsignedPy(pub Py<PyAny>);
-impl Clone for NodeSocketIntUnsignedPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeSocketIntUnsignedPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSocketIntUnsigned<'py> {
-        NodeSocketIntUnsigned(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeSocketIntUnsigned<'py> {
-    const PYTHON_TYPE: &'static str = "NodeSocketIntUnsigned";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeSocketIntUnsigned<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeSocketIntUnsigned<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeSocketIntUnsigned<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Integer number socket of a node.
+    NodeSocketIntUnsigned, NodeSocketIntUnsignedPy, "NodeSocketIntUnsigned"
+);
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketIntUnsigned<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketIntUnsigned<'py> {}
 impl<'py> NodeSocketIntUnsigned<'py> {
-  pub fn unbind(self) -> NodeSocketIntUnsignedPy {
-     NodeSocketIntUnsignedPy(self.0.unbind())
-  }
     /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<i64> {
         let x = self.bound().getattr("default_value")?;

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Generate a tangent direction for the Anisotropic BSDF.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeTangent<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeTangentPy(pub Py<PyAny>);
-impl Clone for ShaderNodeTangentPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeTangentPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeTangent<'py> {
-        ShaderNodeTangent(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeTangent<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeTangent";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeTangent<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeTangent<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeTangent<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Generate a tangent direction for the Anisotropic BSDF.
+    ShaderNodeTangent, ShaderNodeTangentPy, "ShaderNodeTangent"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeTangent<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTangent<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTangent<'py> {}
 impl<'py> ShaderNodeTangent<'py> {
-  pub fn unbind(self) -> ShaderNodeTangentPy {
-     ShaderNodeTangentPy(self.0.unbind())
-  }
     /// Method to use for the tangent.
     pub fn get_direction_type(&self) -> PyResult<ShaderNodeTangentDirectionType> {
         let x = self.bound().getattr("direction_type")?;

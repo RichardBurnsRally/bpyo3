@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct Sculpt<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SculptPy(pub Py<PyAny>);
-impl Clone for SculptPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SculptPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Sculpt<'py> {
-        Sculpt(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Sculpt<'py> {
-    const PYTHON_TYPE: &'static str = "Sculpt";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Sculpt<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Sculpt<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Sculpt<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    Sculpt, SculptPy, "Sculpt"
+);
 impl<'py> IsPaint<'py> for Sculpt<'py> {}
 impl<'py> Sculpt<'py> {
-  pub fn unbind(self) -> SculptPy {
-     SculptPy(self.0.unbind())
-  }
     /// Disallow changes to the X axis of vertices.
     pub fn get_lock_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_x")?;

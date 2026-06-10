@@ -13,55 +13,10 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct MaterialLineArt<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MaterialLineArtPy(pub Py<PyAny>);
-impl Clone for MaterialLineArtPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MaterialLineArtPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MaterialLineArt<'py> {
-        MaterialLineArt(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MaterialLineArt<'py> {
-    const PYTHON_TYPE: &'static str = "MaterialLineArt";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MaterialLineArt<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MaterialLineArt<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MaterialLineArt<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    MaterialLineArt, MaterialLineArtPy, "MaterialLineArt"
+);
 impl<'py> MaterialLineArt<'py> {
-  pub fn unbind(self) -> MaterialLineArtPy {
-     MaterialLineArtPy(self.0.unbind())
-  }
     /// Use material masks to filter out occluded strokes.
     pub fn get_use_material_mask(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_material_mask")?;

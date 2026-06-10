@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve a unit length vector indicating the direction pointing away from the geometry at each element.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeInputNormal<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeInputNormalPy(pub Py<PyAny>);
-impl Clone for GeometryNodeInputNormalPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeInputNormalPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputNormal<'py> {
-        GeometryNodeInputNormal(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeInputNormal<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeInputNormal";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeInputNormal<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeInputNormal<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeInputNormal<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve a unit length vector indicating the direction pointing away from the geometry at each element.
+    GeometryNodeInputNormal, GeometryNodeInputNormalPy, "GeometryNodeInputNormal"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputNormal<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputNormal<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputNormal<'py> {}
 impl<'py> GeometryNodeInputNormal<'py> {
-  pub fn unbind(self) -> GeometryNodeInputNormalPy {
-     GeometryNodeInputNormalPy(self.0.unbind())
-  }
     /// Always use face normals for the face corner domain, matching old behavior of the node.
     pub fn get_legacy_corner_normals(&self) -> PyResult<bool> {
         let x = self.bound().getattr("legacy_corner_normals")?;

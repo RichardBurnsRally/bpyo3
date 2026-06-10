@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Parenting settings for masking element.
-#[derive(Clone, Debug)]
-pub struct MaskParent<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MaskParentPy(pub Py<PyAny>);
-impl Clone for MaskParentPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MaskParentPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MaskParent<'py> {
-        MaskParent(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MaskParent<'py> {
-    const PYTHON_TYPE: &'static str = "MaskParent";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MaskParent<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MaskParent<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MaskParent<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Parenting settings for masking element.
+    MaskParent, MaskParentPy, "MaskParent"
+);
 impl<'py> MaskParent<'py> {
-  pub fn unbind(self) -> MaskParentPy {
-     MaskParentPy(self.0.unbind())
-  }
     /// ID-block to which masking element would be parented to or to its property.
     pub fn get_id(&self) -> PyResult<Option<SomeID<'py>>> {
         let x = self.bound().getattr("id")?;

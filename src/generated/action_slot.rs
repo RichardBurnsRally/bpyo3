@@ -120,56 +120,11 @@ impl BpyPropCollectionTarget for SetActionSlotTarget {
     }
 }
 
-/// Identifier for a set of channels in this Action, that can be used by a data-block to specify what it gets animated by.
-#[derive(Clone, Debug)]
-pub struct ActionSlot<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ActionSlotPy(pub Py<PyAny>);
-impl Clone for ActionSlotPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ActionSlotPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ActionSlot<'py> {
-        ActionSlot(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ActionSlot<'py> {
-    const PYTHON_TYPE: &'static str = "ActionSlot";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ActionSlot<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ActionSlot<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ActionSlot<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Identifier for a set of channels in this Action, that can be used by a data-block to specify what it gets animated by.
+    ActionSlot, ActionSlotPy, "ActionSlot"
+);
 impl<'py> ActionSlot<'py> {
-  pub fn unbind(self) -> ActionSlotPy {
-     ActionSlotPy(self.0.unbind())
-  }
     /// Used when connecting an Action to a data-block, to find the correct slot handle. This is the display name, prefixed by two characters determined by the slot's ID type.
     pub fn get_identifier(&self) -> PyResult<String> {
         let x = self.bound().getattr("identifier")?;

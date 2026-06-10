@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Convert each input geometry into an instance, which can be much faster than the Join Geometry node when the inputs are large.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeGeometryToInstance<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeGeometryToInstancePy(pub Py<PyAny>);
-impl Clone for GeometryNodeGeometryToInstancePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeGeometryToInstancePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeGeometryToInstance<'py> {
-        GeometryNodeGeometryToInstance(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeGeometryToInstance<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeGeometryToInstance";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeGeometryToInstance<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeGeometryToInstance<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeGeometryToInstance<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Convert each input geometry into an instance, which can be much faster than the Join Geometry node when the inputs are large.
+    GeometryNodeGeometryToInstance, GeometryNodeGeometryToInstancePy, "GeometryNodeGeometryToInstance"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeGeometryToInstance<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeGeometryToInstance<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGeometryToInstance<'py> {}
 impl<'py> GeometryNodeGeometryToInstance<'py> {
-  pub fn unbind(self) -> GeometryNodeGeometryToInstancePy {
-     GeometryNodeGeometryToInstancePy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeGeometryToInstanceInputNodeSocketGeometry {

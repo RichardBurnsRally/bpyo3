@@ -13,60 +13,15 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Perform a comparison operation on the two given inputs.
-#[derive(Clone, Debug)]
-pub struct FunctionNodeCompare<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FunctionNodeComparePy(pub Py<PyAny>);
-impl Clone for FunctionNodeComparePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FunctionNodeComparePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeCompare<'py> {
-        FunctionNodeCompare(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FunctionNodeCompare<'py> {
-    const PYTHON_TYPE: &'static str = "FunctionNodeCompare";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FunctionNodeCompare<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FunctionNodeCompare<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FunctionNodeCompare<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Perform a comparison operation on the two given inputs.
+    FunctionNodeCompare, FunctionNodeComparePy, "FunctionNodeCompare"
+);
 impl<'py> IsFunctionNode<'py> for FunctionNodeCompare<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeCompare<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeCompare<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeCompare<'py> {}
 impl<'py> FunctionNodeCompare<'py> {
-  pub fn unbind(self) -> FunctionNodeComparePy {
-     FunctionNodeComparePy(self.0.unbind())
-  }
     pub fn get_operation(&self) -> PyResult<NodeCompareOperationItems> {
         let x = self.bound().getattr("operation")?;
         x.extract()

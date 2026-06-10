@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Generate a cuboid mesh with variable side lengths and subdivisions.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeMeshCube<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeMeshCubePy(pub Py<PyAny>);
-impl Clone for GeometryNodeMeshCubePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeMeshCubePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeMeshCube<'py> {
-        GeometryNodeMeshCube(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeMeshCube<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeMeshCube";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeMeshCube<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeMeshCube<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeMeshCube<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Generate a cuboid mesh with variable side lengths and subdivisions.
+    GeometryNodeMeshCube, GeometryNodeMeshCubePy, "GeometryNodeMeshCube"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeMeshCube<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeMeshCube<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMeshCube<'py> {}
 impl<'py> GeometryNodeMeshCube<'py> {
-  pub fn unbind(self) -> GeometryNodeMeshCubePy {
-     GeometryNodeMeshCubePy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeMeshCubeInputNodeSocketVectorTranslation {

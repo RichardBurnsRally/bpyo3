@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Sequence strip creating a gaussian blur.
-#[derive(Clone, Debug)]
-pub struct GaussianBlurStrip<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GaussianBlurStripPy(pub Py<PyAny>);
-impl Clone for GaussianBlurStripPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GaussianBlurStripPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GaussianBlurStrip<'py> {
-        GaussianBlurStrip(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GaussianBlurStrip<'py> {
-    const PYTHON_TYPE: &'static str = "GaussianBlurStrip";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GaussianBlurStrip<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GaussianBlurStrip<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GaussianBlurStrip<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Sequence strip creating a gaussian blur.
+    GaussianBlurStrip, GaussianBlurStripPy, "GaussianBlurStrip"
+);
 impl<'py> IsEffectStrip<'py> for GaussianBlurStrip<'py> {}
 impl<'py> IsStrip<'py> for GaussianBlurStrip<'py> {}
 impl<'py> GaussianBlurStrip<'py> {
-  pub fn unbind(self) -> GaussianBlurStripPy {
-     GaussianBlurStripPy(self.0.unbind())
-  }
     pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()

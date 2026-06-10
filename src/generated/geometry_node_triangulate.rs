@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Convert all faces in a mesh to triangular faces.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeTriangulate<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeTriangulatePy(pub Py<PyAny>);
-impl Clone for GeometryNodeTriangulatePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeTriangulatePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeTriangulate<'py> {
-        GeometryNodeTriangulate(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeTriangulate<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeTriangulate";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeTriangulate<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeTriangulate<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeTriangulate<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Convert all faces in a mesh to triangular faces.
+    GeometryNodeTriangulate, GeometryNodeTriangulatePy, "GeometryNodeTriangulate"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeTriangulate<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeTriangulate<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeTriangulate<'py> {}
 impl<'py> GeometryNodeTriangulate<'py> {
-  pub fn unbind(self) -> GeometryNodeTriangulatePy {
-     GeometryNodeTriangulatePy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeTriangulateInputNodeSocketGeometry {

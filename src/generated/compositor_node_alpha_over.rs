@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Overlay a foreground image onto a background image.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeAlphaOver<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeAlphaOverPy(pub Py<PyAny>);
-impl Clone for CompositorNodeAlphaOverPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeAlphaOverPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeAlphaOver<'py> {
-        CompositorNodeAlphaOver(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeAlphaOver<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeAlphaOver";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeAlphaOver<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeAlphaOver<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeAlphaOver<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Overlay a foreground image onto a background image.
+    CompositorNodeAlphaOver, CompositorNodeAlphaOverPy, "CompositorNodeAlphaOver"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeAlphaOver<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeAlphaOver<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeAlphaOver<'py> {}
 impl<'py> CompositorNodeAlphaOver<'py> {
-  pub fn unbind(self) -> CompositorNodeAlphaOverPy {
-     CompositorNodeAlphaOverPy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

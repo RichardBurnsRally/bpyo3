@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Produce a blending factor depending on the angle between the surface normal and the view direction using Fresnel equations. Typically used for mixing reflections at grazing angles.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeFresnel<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeFresnelPy(pub Py<PyAny>);
-impl Clone for ShaderNodeFresnelPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeFresnelPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeFresnel<'py> {
-        ShaderNodeFresnel(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeFresnel<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeFresnel";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeFresnel<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeFresnel<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeFresnel<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Produce a blending factor depending on the angle between the surface normal and the view direction using Fresnel equations. Typically used for mixing reflections at grazing angles.
+    ShaderNodeFresnel, ShaderNodeFresnelPy, "ShaderNodeFresnel"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeFresnel<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeFresnel<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeFresnel<'py> {}
 impl<'py> ShaderNodeFresnel<'py> {
-  pub fn unbind(self) -> ShaderNodeFresnelPy {
-     ShaderNodeFresnelPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeFresnelInputNodeSocketFloat {

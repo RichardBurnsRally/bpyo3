@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Limit the time/value ranges of the modified F-Curve.
-#[derive(Clone, Debug)]
-pub struct FModifierLimits<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FModifierLimitsPy(pub Py<PyAny>);
-impl Clone for FModifierLimitsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FModifierLimitsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FModifierLimits<'py> {
-        FModifierLimits(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FModifierLimits<'py> {
-    const PYTHON_TYPE: &'static str = "FModifierLimits";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FModifierLimits<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FModifierLimits<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FModifierLimits<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Limit the time/value ranges of the modified F-Curve.
+    FModifierLimits, FModifierLimitsPy, "FModifierLimits"
+);
 impl<'py> IsFModifier<'py> for FModifierLimits<'py> {}
 impl<'py> FModifierLimits<'py> {
-  pub fn unbind(self) -> FModifierLimitsPy {
-     FModifierLimitsPy(self.0.unbind())
-  }
     /// Use the minimum X value.
     pub fn get_use_min_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_min_x")?;

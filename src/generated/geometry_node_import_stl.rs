@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Import a mesh from an STL file.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeImportSTL<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeImportSTLPy(pub Py<PyAny>);
-impl Clone for GeometryNodeImportSTLPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeImportSTLPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeImportSTL<'py> {
-        GeometryNodeImportSTL(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeImportSTL<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeImportSTL";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeImportSTL<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeImportSTL<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeImportSTL<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Import a mesh from an STL file.
+    GeometryNodeImportSTL, GeometryNodeImportSTLPy, "GeometryNodeImportSTL"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeImportSTL<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeImportSTL<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeImportSTL<'py> {}
 impl<'py> GeometryNodeImportSTL<'py> {
-  pub fn unbind(self) -> GeometryNodeImportSTLPy {
-     GeometryNodeImportSTLPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeImportSTLInputNodeSocketStringFilePath {

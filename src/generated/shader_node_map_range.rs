@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Remap a value from a range to a target range.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeMapRange<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeMapRangePy(pub Py<PyAny>);
-impl Clone for ShaderNodeMapRangePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeMapRangePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeMapRange<'py> {
-        ShaderNodeMapRange(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeMapRange<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeMapRange";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeMapRange<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeMapRange<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeMapRange<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Remap a value from a range to a target range.
+    ShaderNodeMapRange, ShaderNodeMapRangePy, "ShaderNodeMapRange"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeMapRange<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeMapRange<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeMapRange<'py> {}
 impl<'py> ShaderNodeMapRange<'py> {
-  pub fn unbind(self) -> ShaderNodeMapRangePy {
-     ShaderNodeMapRangePy(self.0.unbind())
-  }
     /// Clamp the result to the target range [To Min, To Max].
     pub fn get_clamp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("clamp")?;

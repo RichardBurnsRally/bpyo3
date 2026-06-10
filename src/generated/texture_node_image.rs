@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct TextureNodeImage<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct TextureNodeImagePy(pub Py<PyAny>);
-impl Clone for TextureNodeImagePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl TextureNodeImagePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> TextureNodeImage<'py> {
-        TextureNodeImage(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for TextureNodeImage<'py> {
-    const PYTHON_TYPE: &'static str = "TextureNodeImage";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for TextureNodeImage<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a TextureNodeImage<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for TextureNodeImage<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    TextureNodeImage, TextureNodeImagePy, "TextureNodeImage"
+);
 impl<'py> IsTextureNode<'py> for TextureNodeImage<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeImage<'py> {}
 impl<'py> IsNode<'py> for TextureNodeImage<'py> {}
 impl<'py> TextureNodeImage<'py> {
-  pub fn unbind(self) -> TextureNodeImagePy {
-     TextureNodeImagePy(self.0.unbind())
-  }
     pub fn get_image(&self) -> PyResult<Option<Image<'py>>> {
         let x = self.bound().getattr("image")?;
         x.extract()

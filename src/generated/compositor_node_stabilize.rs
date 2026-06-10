@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Stabilize footage using 2D stabilization motion tracking settings.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeStabilize<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeStabilizePy(pub Py<PyAny>);
-impl Clone for CompositorNodeStabilizePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeStabilizePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeStabilize<'py> {
-        CompositorNodeStabilize(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeStabilize<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeStabilize";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeStabilize<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeStabilize<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeStabilize<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Stabilize footage using 2D stabilization motion tracking settings.
+    CompositorNodeStabilize, CompositorNodeStabilizePy, "CompositorNodeStabilize"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeStabilize<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeStabilize<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeStabilize<'py> {}
 impl<'py> CompositorNodeStabilize<'py> {
-  pub fn unbind(self) -> CompositorNodeStabilizePy {
-     CompositorNodeStabilizePy(self.0.unbind())
-  }
     pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
         let x = self.bound().getattr("clip")?;
         x.extract()

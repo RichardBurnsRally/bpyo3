@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Blur an image, using several blur modes.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeBlur<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeBlurPy(pub Py<PyAny>);
-impl Clone for CompositorNodeBlurPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeBlurPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeBlur<'py> {
-        CompositorNodeBlur(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeBlur<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeBlur";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeBlur<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeBlur<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeBlur<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Blur an image, using several blur modes.
+    CompositorNodeBlur, CompositorNodeBlurPy, "CompositorNodeBlur"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeBlur<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeBlur<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeBlur<'py> {}
 impl<'py> CompositorNodeBlur<'py> {
-  pub fn unbind(self) -> CompositorNodeBlurPy {
-     CompositorNodeBlurPy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

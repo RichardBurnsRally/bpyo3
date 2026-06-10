@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Omnidirectional point Light.
-#[derive(Clone, Debug)]
-pub struct PointLight<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct PointLightPy(pub Py<PyAny>);
-impl Clone for PointLightPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl PointLightPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> PointLight<'py> {
-        PointLight(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for PointLight<'py> {
-    const PYTHON_TYPE: &'static str = "PointLight";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for PointLight<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a PointLight<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for PointLight<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Omnidirectional point Light.
+    PointLight, PointLightPy, "PointLight"
+);
 impl<'py> IsLight<'py> for PointLight<'py> {}
 impl<'py> IsID<'py> for PointLight<'py> {}
 impl<'py> PointLight<'py> {
-  pub fn unbind(self) -> PointLightPy {
-     PointLightPy(self.0.unbind())
-  }
     /// Apply falloff to avoid sharp edges when the light geometry intersects with other objects.
     pub fn get_use_soft_falloff(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_soft_falloff")?;

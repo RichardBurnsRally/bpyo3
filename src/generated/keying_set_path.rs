@@ -170,56 +170,11 @@ impl BpyPropCollectionTarget for SetKeyingSetPathTarget {
     }
 }
 
-/// Path to a setting for use in a Keying Set.
-#[derive(Clone, Debug)]
-pub struct KeyingSetPath<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct KeyingSetPathPy(pub Py<PyAny>);
-impl Clone for KeyingSetPathPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl KeyingSetPathPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> KeyingSetPath<'py> {
-        KeyingSetPath(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for KeyingSetPath<'py> {
-    const PYTHON_TYPE: &'static str = "KeyingSetPath";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for KeyingSetPath<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a KeyingSetPath<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for KeyingSetPath<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Path to a setting for use in a Keying Set.
+    KeyingSetPath, KeyingSetPathPy, "KeyingSetPath"
+);
 impl<'py> KeyingSetPath<'py> {
-  pub fn unbind(self) -> KeyingSetPathPy {
-     KeyingSetPathPy(self.0.unbind())
-  }
     /// ID-Block that keyframes for Keying Set should be added to (for Absolute Keying Sets only).
     pub fn get_id(&self) -> PyResult<Option<SomeID<'py>>> {
         let x = self.bound().getattr("id")?;

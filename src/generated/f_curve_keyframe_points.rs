@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of keyframe points.
-#[derive(Clone, Debug)]
-pub struct FCurveKeyframePoints<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FCurveKeyframePointsPy(pub Py<PyAny>);
-impl Clone for FCurveKeyframePointsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FCurveKeyframePointsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FCurveKeyframePoints<'py> {
-        FCurveKeyframePoints(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FCurveKeyframePoints<'py> {
-    const PYTHON_TYPE: &'static str = "FCurveKeyframePoints";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FCurveKeyframePoints<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FCurveKeyframePoints<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FCurveKeyframePoints<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of keyframe points.
+    FCurveKeyframePoints, FCurveKeyframePointsPy, "FCurveKeyframePoints"
+);
 impl<'py> FCurveKeyframePoints<'py> {
-  pub fn unbind(self) -> FCurveKeyframePointsPy {
-     FCurveKeyframePointsPy(self.0.unbind())
-  }
     /// Add a keyframe point to a F-Curve.
     pub fn insert(
         &self,

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Output surface material information for use in rendering.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeOutputMaterial<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeOutputMaterialPy(pub Py<PyAny>);
-impl Clone for ShaderNodeOutputMaterialPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeOutputMaterialPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeOutputMaterial<'py> {
-        ShaderNodeOutputMaterial(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeOutputMaterial<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeOutputMaterial";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeOutputMaterial<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeOutputMaterial<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeOutputMaterial<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Output surface material information for use in rendering.
+    ShaderNodeOutputMaterial, ShaderNodeOutputMaterialPy, "ShaderNodeOutputMaterial"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeOutputMaterial<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeOutputMaterial<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeOutputMaterial<'py> {}
 impl<'py> ShaderNodeOutputMaterial<'py> {
-  pub fn unbind(self) -> ShaderNodeOutputMaterialPy {
-     ShaderNodeOutputMaterialPy(self.0.unbind())
-  }
     /// True if this node is used as the active output.
     pub fn get_is_active_output(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_active_output")?;

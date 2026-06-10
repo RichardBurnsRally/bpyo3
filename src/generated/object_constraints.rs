@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of object constraints.
-#[derive(Clone, Debug)]
-pub struct ObjectConstraints<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ObjectConstraintsPy(pub Py<PyAny>);
-impl Clone for ObjectConstraintsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ObjectConstraintsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ObjectConstraints<'py> {
-        ObjectConstraints(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ObjectConstraints<'py> {
-    const PYTHON_TYPE: &'static str = "ObjectConstraints";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ObjectConstraints<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ObjectConstraints<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ObjectConstraints<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of object constraints.
+    ObjectConstraints, ObjectConstraintsPy, "ObjectConstraints"
+);
 impl<'py> ObjectConstraints<'py> {
-  pub fn unbind(self) -> ObjectConstraintsPy {
-     ObjectConstraintsPy(self.0.unbind())
-  }
     /// Active Object constraint.
     pub fn get_active(&self) -> PyResult<Option<SomeConstraint<'py>>> {
         let x = self.bound().getattr("active")?;

@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Use the target object for location limitation.
-#[derive(Clone, Debug)]
-pub struct FloorConstraint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FloorConstraintPy(pub Py<PyAny>);
-impl Clone for FloorConstraintPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FloorConstraintPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FloorConstraint<'py> {
-        FloorConstraint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FloorConstraint<'py> {
-    const PYTHON_TYPE: &'static str = "FloorConstraint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FloorConstraint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FloorConstraint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FloorConstraint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Use the target object for location limitation.
+    FloorConstraint, FloorConstraintPy, "FloorConstraint"
+);
 impl<'py> IsConstraint<'py> for FloorConstraint<'py> {}
 impl<'py> FloorConstraint<'py> {
-  pub fn unbind(self) -> FloorConstraintPy {
-     FloorConstraintPy(self.0.unbind())
-  }
     /// Target object.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;

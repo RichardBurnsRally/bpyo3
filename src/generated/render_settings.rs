@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Rendering settings for a Scene data-block.
-#[derive(Clone, Debug)]
-pub struct RenderSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct RenderSettingsPy(pub Py<PyAny>);
-impl Clone for RenderSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl RenderSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> RenderSettings<'py> {
-        RenderSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for RenderSettings<'py> {
-    const PYTHON_TYPE: &'static str = "RenderSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for RenderSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a RenderSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for RenderSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Rendering settings for a Scene data-block.
+    RenderSettings, RenderSettingsPy, "RenderSettings"
+);
 impl<'py> RenderSettings<'py> {
-  pub fn unbind(self) -> RenderSettingsPy {
-     RenderSettingsPy(self.0.unbind())
-  }
     pub fn get_image_settings(&self) -> PyResult<ImageFormatSettings<'py>> {
         let x = self.bound().getattr("image_settings")?;
         if x.is_none() {

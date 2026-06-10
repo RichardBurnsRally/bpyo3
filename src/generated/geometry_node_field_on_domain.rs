@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve values from a field on a different domain besides the domain from the context.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeFieldOnDomain<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeFieldOnDomainPy(pub Py<PyAny>);
-impl Clone for GeometryNodeFieldOnDomainPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeFieldOnDomainPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeFieldOnDomain<'py> {
-        GeometryNodeFieldOnDomain(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeFieldOnDomain<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeFieldOnDomain";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeFieldOnDomain<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeFieldOnDomain<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeFieldOnDomain<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve values from a field on a different domain besides the domain from the context.
+    GeometryNodeFieldOnDomain, GeometryNodeFieldOnDomainPy, "GeometryNodeFieldOnDomain"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeFieldOnDomain<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeFieldOnDomain<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeFieldOnDomain<'py> {}
 impl<'py> GeometryNodeFieldOnDomain<'py> {
-  pub fn unbind(self) -> GeometryNodeFieldOnDomainPy {
-     GeometryNodeFieldOnDomainPy(self.0.unbind())
-  }
     /// Domain the field is evaluated in.
     pub fn get_domain(&self) -> PyResult<AttributeDomainItems> {
         let x = self.bound().getattr("domain")?;

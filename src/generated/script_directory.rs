@@ -44,55 +44,10 @@ impl BpyPropCollectionTarget for SetScriptDirectoryTarget {
     }
 }
 
-#[derive(Clone, Debug)]
-pub struct ScriptDirectory<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ScriptDirectoryPy(pub Py<PyAny>);
-impl Clone for ScriptDirectoryPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ScriptDirectoryPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ScriptDirectory<'py> {
-        ScriptDirectory(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ScriptDirectory<'py> {
-    const PYTHON_TYPE: &'static str = "ScriptDirectory";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ScriptDirectory<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ScriptDirectory<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ScriptDirectory<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    ScriptDirectory, ScriptDirectoryPy, "ScriptDirectory"
+);
 impl<'py> ScriptDirectory<'py> {
-  pub fn unbind(self) -> ScriptDirectoryPy {
-     ScriptDirectoryPy(self.0.unbind())
-  }
     /// Identifier for the Python scripts directory.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;

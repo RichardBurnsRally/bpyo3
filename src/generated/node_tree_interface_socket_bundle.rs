@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Bundle socket of a node.
-#[derive(Clone, Debug)]
-pub struct NodeTreeInterfaceSocketBundle<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeTreeInterfaceSocketBundlePy(pub Py<PyAny>);
-impl Clone for NodeTreeInterfaceSocketBundlePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeTreeInterfaceSocketBundlePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeTreeInterfaceSocketBundle<'py> {
-        NodeTreeInterfaceSocketBundle(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeTreeInterfaceSocketBundle<'py> {
-    const PYTHON_TYPE: &'static str = "NodeTreeInterfaceSocketBundle";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeTreeInterfaceSocketBundle<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeTreeInterfaceSocketBundle<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeTreeInterfaceSocketBundle<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Bundle socket of a node.
+    NodeTreeInterfaceSocketBundle, NodeTreeInterfaceSocketBundlePy, "NodeTreeInterfaceSocketBundle"
+);
 impl<'py> IsNodeTreeInterfaceSocket<'py> for NodeTreeInterfaceSocketBundle<'py> {}
 impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketBundle<'py> {}
 impl<'py> NodeTreeInterfaceSocketBundle<'py> {
-  pub fn unbind(self) -> NodeTreeInterfaceSocketBundlePy {
-     NodeTreeInterfaceSocketBundlePy(self.0.unbind())
-  }
     /// Draw interface socket settings.
     pub fn draw(
         &self,

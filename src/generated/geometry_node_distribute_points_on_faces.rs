@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Generate points spread out on the surface of a mesh.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeDistributePointsOnFaces<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeDistributePointsOnFacesPy(pub Py<PyAny>);
-impl Clone for GeometryNodeDistributePointsOnFacesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeDistributePointsOnFacesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeDistributePointsOnFaces<'py> {
-        GeometryNodeDistributePointsOnFaces(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeDistributePointsOnFaces<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeDistributePointsOnFaces";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeDistributePointsOnFaces<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeDistributePointsOnFaces<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeDistributePointsOnFaces<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Generate points spread out on the surface of a mesh.
+    GeometryNodeDistributePointsOnFaces, GeometryNodeDistributePointsOnFacesPy, "GeometryNodeDistributePointsOnFaces"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeDistributePointsOnFaces<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeDistributePointsOnFaces<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeDistributePointsOnFaces<'py> {}
 impl<'py> GeometryNodeDistributePointsOnFaces<'py> {
-  pub fn unbind(self) -> GeometryNodeDistributePointsOnFacesPy {
-     GeometryNodeDistributePointsOnFacesPy(self.0.unbind())
-  }
     /// Method to use for scattering points.
     pub fn get_distribute_method(&self) -> PyResult<GeometryNodeDistributePointsOnFacesDistributeMethod> {
         let x = self.bound().getattr("distribute_method")?;

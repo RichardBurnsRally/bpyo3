@@ -13,55 +13,10 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct UvSculpt<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct UvSculptPy(pub Py<PyAny>);
-impl Clone for UvSculptPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl UvSculptPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> UvSculpt<'py> {
-        UvSculpt(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for UvSculpt<'py> {
-    const PYTHON_TYPE: &'static str = "UvSculpt";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for UvSculpt<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a UvSculpt<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for UvSculpt<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    UvSculpt, UvSculptPy, "UvSculpt"
+);
 impl<'py> UvSculpt<'py> {
-  pub fn unbind(self) -> UvSculptPy {
-     UvSculptPy(self.0.unbind())
-  }
     pub fn get_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("size")?;
         x.extract()

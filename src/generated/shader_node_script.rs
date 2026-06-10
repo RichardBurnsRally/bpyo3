@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Generate an OSL shader from a file or text data-block. Note: OSL shaders are not supported on all GPU backends.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeScript<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeScriptPy(pub Py<PyAny>);
-impl Clone for ShaderNodeScriptPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeScriptPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeScript<'py> {
-        ShaderNodeScript(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeScript<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeScript";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeScript<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeScript<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeScript<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Generate an OSL shader from a file or text data-block. Note: OSL shaders are not supported on all GPU backends.
+    ShaderNodeScript, ShaderNodeScriptPy, "ShaderNodeScript"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeScript<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeScript<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeScript<'py> {}
 impl<'py> ShaderNodeScript<'py> {
-  pub fn unbind(self) -> ShaderNodeScriptPy {
-     ShaderNodeScriptPy(self.0.unbind())
-  }
     /// Internal shader script to define the shader.
     pub fn get_script(&self) -> PyResult<Option<Text<'py>>> {
         let x = self.bound().getattr("script")?;

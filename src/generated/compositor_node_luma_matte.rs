@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Create a matte based on luminance (brightness) difference.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeLumaMatte<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeLumaMattePy(pub Py<PyAny>);
-impl Clone for CompositorNodeLumaMattePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeLumaMattePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeLumaMatte<'py> {
-        CompositorNodeLumaMatte(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeLumaMatte<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeLumaMatte";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeLumaMatte<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeLumaMatte<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeLumaMatte<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Create a matte based on luminance (brightness) difference.
+    CompositorNodeLumaMatte, CompositorNodeLumaMattePy, "CompositorNodeLumaMatte"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeLumaMatte<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeLumaMatte<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeLumaMatte<'py> {}
 impl<'py> CompositorNodeLumaMatte<'py> {
-  pub fn unbind(self) -> CompositorNodeLumaMattePy {
-     CompositorNodeLumaMattePy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

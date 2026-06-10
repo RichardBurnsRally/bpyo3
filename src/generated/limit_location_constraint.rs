@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Limit the location of the constrained object.
-#[derive(Clone, Debug)]
-pub struct LimitLocationConstraint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LimitLocationConstraintPy(pub Py<PyAny>);
-impl Clone for LimitLocationConstraintPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LimitLocationConstraintPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LimitLocationConstraint<'py> {
-        LimitLocationConstraint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LimitLocationConstraint<'py> {
-    const PYTHON_TYPE: &'static str = "LimitLocationConstraint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LimitLocationConstraint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LimitLocationConstraint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LimitLocationConstraint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Limit the location of the constrained object.
+    LimitLocationConstraint, LimitLocationConstraintPy, "LimitLocationConstraint"
+);
 impl<'py> IsConstraint<'py> for LimitLocationConstraint<'py> {}
 impl<'py> LimitLocationConstraint<'py> {
-  pub fn unbind(self) -> LimitLocationConstraintPy {
-     LimitLocationConstraintPy(self.0.unbind())
-  }
     /// Use the minimum X value.
     pub fn get_use_min_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_min_x")?;

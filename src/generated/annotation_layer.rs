@@ -340,56 +340,11 @@ impl BpyPropCollectionTarget for SetAnnotationLayerTarget {
     }
 }
 
-/// Collection of related sketches.
-#[derive(Clone, Debug)]
-pub struct AnnotationLayer<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct AnnotationLayerPy(pub Py<PyAny>);
-impl Clone for AnnotationLayerPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl AnnotationLayerPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> AnnotationLayer<'py> {
-        AnnotationLayer(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for AnnotationLayer<'py> {
-    const PYTHON_TYPE: &'static str = "AnnotationLayer";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for AnnotationLayer<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a AnnotationLayer<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for AnnotationLayer<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of related sketches.
+    AnnotationLayer, AnnotationLayerPy, "AnnotationLayer"
+);
 impl<'py> AnnotationLayer<'py> {
-  pub fn unbind(self) -> AnnotationLayerPy {
-     AnnotationLayerPy(self.0.unbind())
-  }
     /// Layer name.
     pub fn get_info(&self) -> PyResult<String> {
         let x = self.bound().getattr("info")?;

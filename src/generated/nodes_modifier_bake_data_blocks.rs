@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of data-blocks that can be referenced by baked data.
-#[derive(Clone, Debug)]
-pub struct NodesModifierBakeDataBlocks<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodesModifierBakeDataBlocksPy(pub Py<PyAny>);
-impl Clone for NodesModifierBakeDataBlocksPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodesModifierBakeDataBlocksPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodesModifierBakeDataBlocks<'py> {
-        NodesModifierBakeDataBlocks(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodesModifierBakeDataBlocks<'py> {
-    const PYTHON_TYPE: &'static str = "NodesModifierBakeDataBlocks";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodesModifierBakeDataBlocks<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodesModifierBakeDataBlocks<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodesModifierBakeDataBlocks<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of data-blocks that can be referenced by baked data.
+    NodesModifierBakeDataBlocks, NodesModifierBakeDataBlocksPy, "NodesModifierBakeDataBlocks"
+);
 impl<'py> NodesModifierBakeDataBlocks<'py> {
-  pub fn unbind(self) -> NodesModifierBakeDataBlocksPy {
-     NodesModifierBakeDataBlocksPy(self.0.unbind())
-  }
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()

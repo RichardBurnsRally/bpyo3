@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Get volume grid from a volume geometry with the specified name.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeGetNamedGrid<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeGetNamedGridPy(pub Py<PyAny>);
-impl Clone for GeometryNodeGetNamedGridPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeGetNamedGridPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeGetNamedGrid<'py> {
-        GeometryNodeGetNamedGrid(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeGetNamedGrid<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeGetNamedGrid";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeGetNamedGrid<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeGetNamedGrid<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeGetNamedGrid<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Get volume grid from a volume geometry with the specified name.
+    GeometryNodeGetNamedGrid, GeometryNodeGetNamedGridPy, "GeometryNodeGetNamedGrid"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeGetNamedGrid<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeGetNamedGrid<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGetNamedGrid<'py> {}
 impl<'py> GeometryNodeGetNamedGrid<'py> {
-  pub fn unbind(self) -> GeometryNodeGetNamedGridPy {
-     GeometryNodeGetNamedGridPy(self.0.unbind())
-  }
     /// Node socket data type.
     pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("data_type")?;

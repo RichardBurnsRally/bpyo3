@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of Dynamic Paint Canvas surfaces.
-#[derive(Clone, Debug)]
-pub struct DynamicPaintSurfaces<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct DynamicPaintSurfacesPy(pub Py<PyAny>);
-impl Clone for DynamicPaintSurfacesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl DynamicPaintSurfacesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> DynamicPaintSurfaces<'py> {
-        DynamicPaintSurfaces(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for DynamicPaintSurfaces<'py> {
-    const PYTHON_TYPE: &'static str = "DynamicPaintSurfaces";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for DynamicPaintSurfaces<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a DynamicPaintSurfaces<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for DynamicPaintSurfaces<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of Dynamic Paint Canvas surfaces.
+    DynamicPaintSurfaces, DynamicPaintSurfacesPy, "DynamicPaintSurfaces"
+);
 impl<'py> DynamicPaintSurfaces<'py> {
-  pub fn unbind(self) -> DynamicPaintSurfacesPy {
-     DynamicPaintSurfacesPy(self.0.unbind())
-  }
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()

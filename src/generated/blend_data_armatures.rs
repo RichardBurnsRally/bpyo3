@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of armatures.
-#[derive(Clone, Debug)]
-pub struct BlendDataArmatures<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BlendDataArmaturesPy(pub Py<PyAny>);
-impl Clone for BlendDataArmaturesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BlendDataArmaturesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> BlendDataArmatures<'py> {
-        BlendDataArmatures(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for BlendDataArmatures<'py> {
-    const PYTHON_TYPE: &'static str = "BlendDataArmatures";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for BlendDataArmatures<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a BlendDataArmatures<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for BlendDataArmatures<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of armatures.
+    BlendDataArmatures, BlendDataArmaturesPy, "BlendDataArmatures"
+);
 impl<'py> BlendDataArmatures<'py> {
-  pub fn unbind(self) -> BlendDataArmaturesPy {
-     BlendDataArmaturesPy(self.0.unbind())
-  }
     /// Add a new armature to the main database.
     pub fn new(
         &self,

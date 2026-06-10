@@ -44,56 +44,11 @@ impl BpyPropCollectionTarget for SetNodesModifierWarningTarget {
     }
 }
 
-/// Warning created during evaluation of a geometry nodes modifier.
-#[derive(Clone, Debug)]
-pub struct NodesModifierWarning<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodesModifierWarningPy(pub Py<PyAny>);
-impl Clone for NodesModifierWarningPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodesModifierWarningPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodesModifierWarning<'py> {
-        NodesModifierWarning(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodesModifierWarning<'py> {
-    const PYTHON_TYPE: &'static str = "NodesModifierWarning";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodesModifierWarning<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodesModifierWarning<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodesModifierWarning<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Warning created during evaluation of a geometry nodes modifier.
+    NodesModifierWarning, NodesModifierWarningPy, "NodesModifierWarning"
+);
 impl<'py> NodesModifierWarning<'py> {
-  pub fn unbind(self) -> NodesModifierWarningPy {
-     NodesModifierWarningPy(self.0.unbind())
-  }
     pub fn get_message(&self) -> PyResult<String> {
         let x = self.bound().getattr("message")?;
         x.extract()

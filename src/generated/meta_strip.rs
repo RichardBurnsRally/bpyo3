@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Sequence strip to group other strips as a single sequence strip.
-#[derive(Clone, Debug)]
-pub struct MetaStrip<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MetaStripPy(pub Py<PyAny>);
-impl Clone for MetaStripPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MetaStripPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MetaStrip<'py> {
-        MetaStrip(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MetaStrip<'py> {
-    const PYTHON_TYPE: &'static str = "MetaStrip";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MetaStrip<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MetaStrip<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MetaStrip<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Sequence strip to group other strips as a single sequence strip.
+    MetaStrip, MetaStripPy, "MetaStrip"
+);
 impl<'py> IsStrip<'py> for MetaStrip<'py> {}
 impl<'py> MetaStrip<'py> {
-  pub fn unbind(self) -> MetaStripPy {
-     MetaStripPy(self.0.unbind())
-  }
     /// Strips nested in meta strip.
     pub fn get_strips(&self) -> PyResult<StripsMeta<'py>> {
         let x = self.bound().getattr("strips")?;

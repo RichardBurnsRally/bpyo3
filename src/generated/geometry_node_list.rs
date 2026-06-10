@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Create a list of values.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeList<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeListPy(pub Py<PyAny>);
-impl Clone for GeometryNodeListPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeListPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeList<'py> {
-        GeometryNodeList(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeList<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeList";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeList<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeList<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeList<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Create a list of values.
+    GeometryNodeList, GeometryNodeListPy, "GeometryNodeList"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeList<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeList<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeList<'py> {}
 impl<'py> GeometryNodeList<'py> {
-  pub fn unbind(self) -> GeometryNodeListPy {
-     GeometryNodeListPy(self.0.unbind())
-  }
     pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()

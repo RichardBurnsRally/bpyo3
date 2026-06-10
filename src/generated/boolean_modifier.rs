@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Boolean operations modifier.
-#[derive(Clone, Debug)]
-pub struct BooleanModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BooleanModifierPy(pub Py<PyAny>);
-impl Clone for BooleanModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BooleanModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> BooleanModifier<'py> {
-        BooleanModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for BooleanModifier<'py> {
-    const PYTHON_TYPE: &'static str = "BooleanModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for BooleanModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a BooleanModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for BooleanModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Boolean operations modifier.
+    BooleanModifier, BooleanModifierPy, "BooleanModifier"
+);
 impl<'py> IsModifier<'py> for BooleanModifier<'py> {}
 impl<'py> BooleanModifier<'py> {
-  pub fn unbind(self) -> BooleanModifierPy {
-     BooleanModifierPy(self.0.unbind())
-  }
     /// Mesh object to use for Boolean operation.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;

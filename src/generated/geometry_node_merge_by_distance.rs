@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Merge vertices or points within a given distance.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeMergeByDistance<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeMergeByDistancePy(pub Py<PyAny>);
-impl Clone for GeometryNodeMergeByDistancePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeMergeByDistancePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeMergeByDistance<'py> {
-        GeometryNodeMergeByDistance(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeMergeByDistance<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeMergeByDistance";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeMergeByDistance<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeMergeByDistance<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeMergeByDistance<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Merge vertices or points within a given distance.
+    GeometryNodeMergeByDistance, GeometryNodeMergeByDistancePy, "GeometryNodeMergeByDistance"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeMergeByDistance<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeMergeByDistance<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMergeByDistance<'py> {}
 impl<'py> GeometryNodeMergeByDistance<'py> {
-  pub fn unbind(self) -> GeometryNodeMergeByDistancePy {
-     GeometryNodeMergeByDistancePy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeMergeByDistanceInputNodeSocketGeometry {

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve the curve a control point is part of.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeCurveOfPoint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeCurveOfPointPy(pub Py<PyAny>);
-impl Clone for GeometryNodeCurveOfPointPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeCurveOfPointPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeCurveOfPoint<'py> {
-        GeometryNodeCurveOfPoint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeCurveOfPoint<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeCurveOfPoint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeCurveOfPoint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeCurveOfPoint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeCurveOfPoint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve the curve a control point is part of.
+    GeometryNodeCurveOfPoint, GeometryNodeCurveOfPointPy, "GeometryNodeCurveOfPoint"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeCurveOfPoint<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCurveOfPoint<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCurveOfPoint<'py> {}
 impl<'py> GeometryNodeCurveOfPoint<'py> {
-  pub fn unbind(self) -> GeometryNodeCurveOfPointPy {
-     GeometryNodeCurveOfPointPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeCurveOfPointInputNodeSocketInt {

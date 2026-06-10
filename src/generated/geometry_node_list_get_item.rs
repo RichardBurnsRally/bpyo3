@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve a value from a list.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeListGetItem<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeListGetItemPy(pub Py<PyAny>);
-impl Clone for GeometryNodeListGetItemPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeListGetItemPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeListGetItem<'py> {
-        GeometryNodeListGetItem(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeListGetItem<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeListGetItem";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeListGetItem<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeListGetItem<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeListGetItem<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve a value from a list.
+    GeometryNodeListGetItem, GeometryNodeListGetItemPy, "GeometryNodeListGetItem"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeListGetItem<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeListGetItem<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeListGetItem<'py> {}
 impl<'py> GeometryNodeListGetItem<'py> {
-  pub fn unbind(self) -> GeometryNodeListGetItemPy {
-     GeometryNodeListGetItemPy(self.0.unbind())
-  }
     pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()

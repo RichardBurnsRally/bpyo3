@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Modifier affecting/generating custom normals.
-#[derive(Clone, Debug)]
-pub struct NormalEditModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NormalEditModifierPy(pub Py<PyAny>);
-impl Clone for NormalEditModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NormalEditModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NormalEditModifier<'py> {
-        NormalEditModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NormalEditModifier<'py> {
-    const PYTHON_TYPE: &'static str = "NormalEditModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NormalEditModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NormalEditModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NormalEditModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Modifier affecting/generating custom normals.
+    NormalEditModifier, NormalEditModifierPy, "NormalEditModifier"
+);
 impl<'py> IsModifier<'py> for NormalEditModifier<'py> {}
 impl<'py> NormalEditModifier<'py> {
-  pub fn unbind(self) -> NormalEditModifierPy {
-     NormalEditModifierPy(self.0.unbind())
-  }
     /// How to affect (generate) normals.
     pub fn get_mode(&self) -> PyResult<NormalEditModifierMode> {
         let x = self.bound().getattr("mode")?;

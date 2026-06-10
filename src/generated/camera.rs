@@ -970,57 +970,12 @@ impl BpyPropCollectionTarget for SetCameraTarget {
     }
 }
 
-/// Camera data-block for storing camera settings.
-#[derive(Clone, Debug)]
-pub struct Camera<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CameraPy(pub Py<PyAny>);
-impl Clone for CameraPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CameraPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Camera<'py> {
-        Camera(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Camera<'py> {
-    const PYTHON_TYPE: &'static str = "Camera";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Camera<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Camera<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Camera<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Camera data-block for storing camera settings.
+    Camera, CameraPy, "Camera"
+);
 impl<'py> IsID<'py> for Camera<'py> {}
 impl<'py> Camera<'py> {
-  pub fn unbind(self) -> CameraPy {
-     CameraPy(self.0.unbind())
-  }
     /// Camera types.
     pub fn get_type(&self) -> PyResult<CameraType> {
         let x = self.bound().getattr("type")?;

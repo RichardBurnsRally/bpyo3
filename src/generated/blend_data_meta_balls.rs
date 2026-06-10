@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of metaballs.
-#[derive(Clone, Debug)]
-pub struct BlendDataMetaBalls<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BlendDataMetaBallsPy(pub Py<PyAny>);
-impl Clone for BlendDataMetaBallsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BlendDataMetaBallsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> BlendDataMetaBalls<'py> {
-        BlendDataMetaBalls(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for BlendDataMetaBalls<'py> {
-    const PYTHON_TYPE: &'static str = "BlendDataMetaBalls";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for BlendDataMetaBalls<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a BlendDataMetaBalls<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for BlendDataMetaBalls<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of metaballs.
+    BlendDataMetaBalls, BlendDataMetaBallsPy, "BlendDataMetaBalls"
+);
 impl<'py> BlendDataMetaBalls<'py> {
-  pub fn unbind(self) -> BlendDataMetaBallsPy {
-     BlendDataMetaBallsPy(self.0.unbind())
-  }
     /// Add a new metaball to the main database.
     pub fn new(
         &self,

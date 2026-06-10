@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve data from a point on a curve at a certain distance from its start.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeSampleCurve<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeSampleCurvePy(pub Py<PyAny>);
-impl Clone for GeometryNodeSampleCurvePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeSampleCurvePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSampleCurve<'py> {
-        GeometryNodeSampleCurve(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeSampleCurve<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeSampleCurve";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeSampleCurve<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeSampleCurve<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeSampleCurve<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve data from a point on a curve at a certain distance from its start.
+    GeometryNodeSampleCurve, GeometryNodeSampleCurvePy, "GeometryNodeSampleCurve"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeSampleCurve<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSampleCurve<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSampleCurve<'py> {}
 impl<'py> GeometryNodeSampleCurve<'py> {
-  pub fn unbind(self) -> GeometryNodeSampleCurvePy {
-     GeometryNodeSampleCurvePy(self.0.unbind())
-  }
     /// Method for sampling input.
     pub fn get_mode(&self) -> PyResult<GeometryNodeSampleCurveMode> {
         let x = self.bound().getattr("mode")?;

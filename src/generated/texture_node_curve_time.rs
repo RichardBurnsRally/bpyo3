@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct TextureNodeCurveTime<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct TextureNodeCurveTimePy(pub Py<PyAny>);
-impl Clone for TextureNodeCurveTimePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl TextureNodeCurveTimePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> TextureNodeCurveTime<'py> {
-        TextureNodeCurveTime(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for TextureNodeCurveTime<'py> {
-    const PYTHON_TYPE: &'static str = "TextureNodeCurveTime";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for TextureNodeCurveTime<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a TextureNodeCurveTime<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for TextureNodeCurveTime<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    TextureNodeCurveTime, TextureNodeCurveTimePy, "TextureNodeCurveTime"
+);
 impl<'py> IsTextureNode<'py> for TextureNodeCurveTime<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeCurveTime<'py> {}
 impl<'py> IsNode<'py> for TextureNodeCurveTime<'py> {}
 impl<'py> TextureNodeCurveTime<'py> {
-  pub fn unbind(self) -> TextureNodeCurveTimePy {
-     TextureNodeCurveTimePy(self.0.unbind())
-  }
     pub fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve")?;
         if x.is_none() {

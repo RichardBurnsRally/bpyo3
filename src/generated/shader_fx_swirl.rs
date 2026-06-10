@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Swirl effect.
-#[derive(Clone, Debug)]
-pub struct ShaderFxSwirl<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderFxSwirlPy(pub Py<PyAny>);
-impl Clone for ShaderFxSwirlPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderFxSwirlPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderFxSwirl<'py> {
-        ShaderFxSwirl(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderFxSwirl<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderFxSwirl";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderFxSwirl<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderFxSwirl<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderFxSwirl<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Swirl effect.
+    ShaderFxSwirl, ShaderFxSwirlPy, "ShaderFxSwirl"
+);
 impl<'py> IsShaderFx<'py> for ShaderFxSwirl<'py> {}
 impl<'py> ShaderFxSwirl<'py> {
-  pub fn unbind(self) -> ShaderFxSwirlPy {
-     ShaderFxSwirlPy(self.0.unbind())
-  }
     /// Radius to apply.
     pub fn get_radius(&self) -> PyResult<i64> {
         let x = self.bound().getattr("radius")?;

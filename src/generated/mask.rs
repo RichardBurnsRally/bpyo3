@@ -110,57 +110,12 @@ impl BpyPropCollectionTarget for SetMaskTarget {
     }
 }
 
-/// Mask data-block defining mask for compositing.
-#[derive(Clone, Debug)]
-pub struct Mask<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MaskPy(pub Py<PyAny>);
-impl Clone for MaskPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MaskPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Mask<'py> {
-        Mask(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Mask<'py> {
-    const PYTHON_TYPE: &'static str = "Mask";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Mask<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Mask<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Mask<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Mask data-block defining mask for compositing.
+    Mask, MaskPy, "Mask"
+);
 impl<'py> IsID<'py> for Mask<'py> {}
 impl<'py> Mask<'py> {
-  pub fn unbind(self) -> MaskPy {
-     MaskPy(self.0.unbind())
-  }
     /// Collection of layers which defines this mask.
     pub fn get_layers(&self) -> PyResult<MaskLayers<'py>> {
         let x = self.bound().getattr("layers")?;

@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Floating-point number socket of a node.
-#[derive(Clone, Debug)]
-pub struct NodeSocketFloatFrequency<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeSocketFloatFrequencyPy(pub Py<PyAny>);
-impl Clone for NodeSocketFloatFrequencyPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeSocketFloatFrequencyPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSocketFloatFrequency<'py> {
-        NodeSocketFloatFrequency(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeSocketFloatFrequency<'py> {
-    const PYTHON_TYPE: &'static str = "NodeSocketFloatFrequency";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeSocketFloatFrequency<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeSocketFloatFrequency<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeSocketFloatFrequency<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Floating-point number socket of a node.
+    NodeSocketFloatFrequency, NodeSocketFloatFrequencyPy, "NodeSocketFloatFrequency"
+);
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketFloatFrequency<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketFloatFrequency<'py> {}
 impl<'py> NodeSocketFloatFrequency<'py> {
-  pub fn unbind(self) -> NodeSocketFloatFrequencyPy {
-     NodeSocketFloatFrequencyPy(self.0.unbind())
-  }
     /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<f32> {
         let x = self.bound().getattr("default_value")?;

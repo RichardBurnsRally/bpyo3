@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Geometry attribute that stores RGBA colors as positive integer values using 8-bits per channel.
-#[derive(Clone, Debug)]
-pub struct ByteColorAttribute<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ByteColorAttributePy(pub Py<PyAny>);
-impl Clone for ByteColorAttributePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ByteColorAttributePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ByteColorAttribute<'py> {
-        ByteColorAttribute(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ByteColorAttribute<'py> {
-    const PYTHON_TYPE: &'static str = "ByteColorAttribute";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ByteColorAttribute<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ByteColorAttribute<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ByteColorAttribute<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Geometry attribute that stores RGBA colors as positive integer values using 8-bits per channel.
+    ByteColorAttribute, ByteColorAttributePy, "ByteColorAttribute"
+);
 impl<'py> IsAttribute<'py> for ByteColorAttribute<'py> {}
 impl<'py> ByteColorAttribute<'py> {
-  pub fn unbind(self) -> ByteColorAttributePy {
-     ByteColorAttributePy(self.0.unbind())
-  }
     pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, ByteColorAttributeValue<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()

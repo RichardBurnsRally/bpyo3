@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Control how many evaluated points should be generated on every curve segment.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeSetSplineResolution<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeSetSplineResolutionPy(pub Py<PyAny>);
-impl Clone for GeometryNodeSetSplineResolutionPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeSetSplineResolutionPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSetSplineResolution<'py> {
-        GeometryNodeSetSplineResolution(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeSetSplineResolution<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeSetSplineResolution";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeSetSplineResolution<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeSetSplineResolution<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeSetSplineResolution<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Control how many evaluated points should be generated on every curve segment.
+    GeometryNodeSetSplineResolution, GeometryNodeSetSplineResolutionPy, "GeometryNodeSetSplineResolution"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeSetSplineResolution<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetSplineResolution<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetSplineResolution<'py> {}
 impl<'py> GeometryNodeSetSplineResolution<'py> {
-  pub fn unbind(self) -> GeometryNodeSetSplineResolutionPy {
-     GeometryNodeSetSplineResolutionPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeSetSplineResolutionInputNodeSocketGeometry {

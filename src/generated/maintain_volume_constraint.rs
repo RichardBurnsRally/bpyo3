@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Maintain a constant volume along a single scaling axis.
-#[derive(Clone, Debug)]
-pub struct MaintainVolumeConstraint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MaintainVolumeConstraintPy(pub Py<PyAny>);
-impl Clone for MaintainVolumeConstraintPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MaintainVolumeConstraintPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MaintainVolumeConstraint<'py> {
-        MaintainVolumeConstraint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MaintainVolumeConstraint<'py> {
-    const PYTHON_TYPE: &'static str = "MaintainVolumeConstraint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MaintainVolumeConstraint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MaintainVolumeConstraint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MaintainVolumeConstraint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Maintain a constant volume along a single scaling axis.
+    MaintainVolumeConstraint, MaintainVolumeConstraintPy, "MaintainVolumeConstraint"
+);
 impl<'py> IsConstraint<'py> for MaintainVolumeConstraint<'py> {}
 impl<'py> MaintainVolumeConstraint<'py> {
-  pub fn unbind(self) -> MaintainVolumeConstraintPy {
-     MaintainVolumeConstraintPy(self.0.unbind())
-  }
     /// The free scaling axis of the object.
     pub fn get_free_axis(&self) -> PyResult<MaintainVolumeConstraintFreeAxis> {
         let x = self.bound().getattr("free_axis")?;

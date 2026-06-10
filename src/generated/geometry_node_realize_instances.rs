@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Convert instances into real geometry data.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeRealizeInstances<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeRealizeInstancesPy(pub Py<PyAny>);
-impl Clone for GeometryNodeRealizeInstancesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeRealizeInstancesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeRealizeInstances<'py> {
-        GeometryNodeRealizeInstances(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeRealizeInstances<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeRealizeInstances";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeRealizeInstances<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeRealizeInstances<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeRealizeInstances<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Convert instances into real geometry data.
+    GeometryNodeRealizeInstances, GeometryNodeRealizeInstancesPy, "GeometryNodeRealizeInstances"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeRealizeInstances<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeRealizeInstances<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeRealizeInstances<'py> {}
 impl<'py> GeometryNodeRealizeInstances<'py> {
-  pub fn unbind(self) -> GeometryNodeRealizeInstancesPy {
-     GeometryNodeRealizeInstancesPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeRealizeInstancesInputNodeSocketGeometry {

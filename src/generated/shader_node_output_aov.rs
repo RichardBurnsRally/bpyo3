@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Arbitrary Output Variables. Provide custom render passes for arbitrary shader node outputs.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeOutputAOV<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeOutputAOVPy(pub Py<PyAny>);
-impl Clone for ShaderNodeOutputAOVPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeOutputAOVPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeOutputAOV<'py> {
-        ShaderNodeOutputAOV(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeOutputAOV<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeOutputAOV";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeOutputAOV<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeOutputAOV<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeOutputAOV<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Arbitrary Output Variables. Provide custom render passes for arbitrary shader node outputs.
+    ShaderNodeOutputAOV, ShaderNodeOutputAOVPy, "ShaderNodeOutputAOV"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeOutputAOV<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeOutputAOV<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeOutputAOV<'py> {}
 impl<'py> ShaderNodeOutputAOV<'py> {
-  pub fn unbind(self) -> ShaderNodeOutputAOVPy {
-     ShaderNodeOutputAOVPy(self.0.unbind())
-  }
     /// Name of the AOV that this output writes to.
     pub fn get_aov_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("aov_name")?;

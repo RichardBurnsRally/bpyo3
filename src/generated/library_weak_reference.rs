@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Read-only external reference to a linked data-block and its library file.
-#[derive(Clone, Debug)]
-pub struct LibraryWeakReference<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LibraryWeakReferencePy(pub Py<PyAny>);
-impl Clone for LibraryWeakReferencePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LibraryWeakReferencePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LibraryWeakReference<'py> {
-        LibraryWeakReference(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LibraryWeakReference<'py> {
-    const PYTHON_TYPE: &'static str = "LibraryWeakReference";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LibraryWeakReference<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LibraryWeakReference<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LibraryWeakReference<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Read-only external reference to a linked data-block and its library file.
+    LibraryWeakReference, LibraryWeakReferencePy, "LibraryWeakReference"
+);
 impl<'py> LibraryWeakReference<'py> {
-  pub fn unbind(self) -> LibraryWeakReferencePy {
-     LibraryWeakReferencePy(self.0.unbind())
-  }
     /// Path to the library .blend file.
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;

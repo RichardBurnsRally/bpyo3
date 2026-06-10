@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Depth of Field settings.
-#[derive(Clone, Debug)]
-pub struct CameraDOFSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CameraDOFSettingsPy(pub Py<PyAny>);
-impl Clone for CameraDOFSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CameraDOFSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CameraDOFSettings<'py> {
-        CameraDOFSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CameraDOFSettings<'py> {
-    const PYTHON_TYPE: &'static str = "CameraDOFSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CameraDOFSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CameraDOFSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CameraDOFSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Depth of Field settings.
+    CameraDOFSettings, CameraDOFSettingsPy, "CameraDOFSettings"
+);
 impl<'py> CameraDOFSettings<'py> {
-  pub fn unbind(self) -> CameraDOFSettingsPy {
-     CameraDOFSettingsPy(self.0.unbind())
-  }
     /// Use Depth of Field.
     pub fn get_use_dof(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_dof")?;

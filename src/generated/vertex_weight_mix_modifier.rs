@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Mix the weights of two vertex groups.
-#[derive(Clone, Debug)]
-pub struct VertexWeightMixModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct VertexWeightMixModifierPy(pub Py<PyAny>);
-impl Clone for VertexWeightMixModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl VertexWeightMixModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> VertexWeightMixModifier<'py> {
-        VertexWeightMixModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for VertexWeightMixModifier<'py> {
-    const PYTHON_TYPE: &'static str = "VertexWeightMixModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for VertexWeightMixModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a VertexWeightMixModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for VertexWeightMixModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Mix the weights of two vertex groups.
+    VertexWeightMixModifier, VertexWeightMixModifierPy, "VertexWeightMixModifier"
+);
 impl<'py> IsModifier<'py> for VertexWeightMixModifier<'py> {}
 impl<'py> VertexWeightMixModifier<'py> {
-  pub fn unbind(self) -> VertexWeightMixModifierPy {
-     VertexWeightMixModifierPy(self.0.unbind())
-  }
     /// First vertex group name.
     pub fn get_vertex_group_a(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_a")?;

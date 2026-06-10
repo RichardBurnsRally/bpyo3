@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Add sinus displacement to stroke backbone geometry.
-#[derive(Clone, Debug)]
-pub struct LineStyleGeometryModifier_SinusDisplacement<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LineStyleGeometryModifier_SinusDisplacementPy(pub Py<PyAny>);
-impl Clone for LineStyleGeometryModifier_SinusDisplacementPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LineStyleGeometryModifier_SinusDisplacementPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleGeometryModifier_SinusDisplacement<'py> {
-        LineStyleGeometryModifier_SinusDisplacement(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LineStyleGeometryModifier_SinusDisplacement<'py> {
-    const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier_SinusDisplacement";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LineStyleGeometryModifier_SinusDisplacement<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LineStyleGeometryModifier_SinusDisplacement<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LineStyleGeometryModifier_SinusDisplacement<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Add sinus displacement to stroke backbone geometry.
+    LineStyleGeometryModifier_SinusDisplacement, LineStyleGeometryModifier_SinusDisplacementPy, "LineStyleGeometryModifier_SinusDisplacement"
+);
 impl<'py> IsLineStyleGeometryModifier<'py> for LineStyleGeometryModifier_SinusDisplacement<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_SinusDisplacement<'py> {}
 impl<'py> LineStyleGeometryModifier_SinusDisplacement<'py> {
-  pub fn unbind(self) -> LineStyleGeometryModifier_SinusDisplacementPy {
-     LineStyleGeometryModifier_SinusDisplacementPy(self.0.unbind())
-  }
     /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;

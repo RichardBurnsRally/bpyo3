@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Light linking settings of objects and children collections of a collection.
-#[derive(Clone, Debug)]
-pub struct CollectionLightLinking<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CollectionLightLinkingPy(pub Py<PyAny>);
-impl Clone for CollectionLightLinkingPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CollectionLightLinkingPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CollectionLightLinking<'py> {
-        CollectionLightLinking(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CollectionLightLinking<'py> {
-    const PYTHON_TYPE: &'static str = "CollectionLightLinking";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CollectionLightLinking<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CollectionLightLinking<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CollectionLightLinking<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Light linking settings of objects and children collections of a collection.
+    CollectionLightLinking, CollectionLightLinkingPy, "CollectionLightLinking"
+);
 impl<'py> CollectionLightLinking<'py> {
-  pub fn unbind(self) -> CollectionLightLinkingPy {
-     CollectionLightLinkingPy(self.0.unbind())
-  }
     /// Light or shadow receiving state of the object or collection.
     pub fn get_link_state(&self) -> PyResult<CollectionLightLinkingLinkState> {
         let x = self.bound().getattr("link_state")?;

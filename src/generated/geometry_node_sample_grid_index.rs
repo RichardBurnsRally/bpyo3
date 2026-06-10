@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve volume grid values at specific voxels.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeSampleGridIndex<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeSampleGridIndexPy(pub Py<PyAny>);
-impl Clone for GeometryNodeSampleGridIndexPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeSampleGridIndexPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSampleGridIndex<'py> {
-        GeometryNodeSampleGridIndex(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeSampleGridIndex<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeSampleGridIndex";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeSampleGridIndex<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeSampleGridIndex<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeSampleGridIndex<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve volume grid values at specific voxels.
+    GeometryNodeSampleGridIndex, GeometryNodeSampleGridIndexPy, "GeometryNodeSampleGridIndex"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeSampleGridIndex<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSampleGridIndex<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSampleGridIndex<'py> {}
 impl<'py> GeometryNodeSampleGridIndex<'py> {
-  pub fn unbind(self) -> GeometryNodeSampleGridIndexPy {
-     GeometryNodeSampleGridIndexPy(self.0.unbind())
-  }
     /// Node socket data type.
     pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("data_type")?;

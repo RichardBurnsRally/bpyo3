@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Input image or movie file.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeImage<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeImagePy(pub Py<PyAny>);
-impl Clone for CompositorNodeImagePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeImagePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeImage<'py> {
-        CompositorNodeImage(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeImage<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeImage";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeImage<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeImage<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeImage<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Input image or movie file.
+    CompositorNodeImage, CompositorNodeImagePy, "CompositorNodeImage"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeImage<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeImage<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeImage<'py> {}
 impl<'py> CompositorNodeImage<'py> {
-  pub fn unbind(self) -> CompositorNodeImagePy {
-     CompositorNodeImagePy(self.0.unbind())
-  }
     pub fn get_image(&self) -> PyResult<Option<Image<'py>>> {
         let x = self.bound().getattr("image")?;
         x.extract()

@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Settings for Grease Pencil interpolation tools.
-#[derive(Clone, Debug)]
-pub struct GPencilInterpolateSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GPencilInterpolateSettingsPy(pub Py<PyAny>);
-impl Clone for GPencilInterpolateSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GPencilInterpolateSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GPencilInterpolateSettings<'py> {
-        GPencilInterpolateSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GPencilInterpolateSettings<'py> {
-    const PYTHON_TYPE: &'static str = "GPencilInterpolateSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GPencilInterpolateSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GPencilInterpolateSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GPencilInterpolateSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Settings for Grease Pencil interpolation tools.
+    GPencilInterpolateSettings, GPencilInterpolateSettingsPy, "GPencilInterpolateSettings"
+);
 impl<'py> GPencilInterpolateSettings<'py> {
-  pub fn unbind(self) -> GPencilInterpolateSettingsPy {
-     GPencilInterpolateSettingsPy(self.0.unbind())
-  }
     /// Custom curve to control 'sequence' interpolation between Grease Pencil frames.
     pub fn get_interpolation_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("interpolation_curve")?;

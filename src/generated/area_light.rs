@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Directional area Light.
-#[derive(Clone, Debug)]
-pub struct AreaLight<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct AreaLightPy(pub Py<PyAny>);
-impl Clone for AreaLightPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl AreaLightPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> AreaLight<'py> {
-        AreaLight(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for AreaLight<'py> {
-    const PYTHON_TYPE: &'static str = "AreaLight";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for AreaLight<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a AreaLight<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for AreaLight<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Directional area Light.
+    AreaLight, AreaLightPy, "AreaLight"
+);
 impl<'py> IsLight<'py> for AreaLight<'py> {}
 impl<'py> IsID<'py> for AreaLight<'py> {}
 impl<'py> AreaLight<'py> {
-  pub fn unbind(self) -> AreaLightPy {
-     AreaLightPy(self.0.unbind())
-  }
     /// Light energy emitted over the entire area of the light in all directions, in units of radiant power (W).
     pub fn get_energy(&self) -> PyResult<f32> {
         let x = self.bound().getattr("energy")?;

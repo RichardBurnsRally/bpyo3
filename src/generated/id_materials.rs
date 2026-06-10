@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of materials.
-#[derive(Clone, Debug)]
-pub struct IDMaterials<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct IDMaterialsPy(pub Py<PyAny>);
-impl Clone for IDMaterialsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl IDMaterialsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> IDMaterials<'py> {
-        IDMaterials(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for IDMaterials<'py> {
-    const PYTHON_TYPE: &'static str = "IDMaterials";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for IDMaterials<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a IDMaterials<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for IDMaterials<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of materials.
+    IDMaterials, IDMaterialsPy, "IDMaterials"
+);
 impl<'py> IDMaterials<'py> {
-  pub fn unbind(self) -> IDMaterialsPy {
-     IDMaterialsPy(self.0.unbind())
-  }
     /// Add a new material to the data-block.
     pub fn append(
         &self,

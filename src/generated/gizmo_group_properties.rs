@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Input properties of a Gizmo Group.
-#[derive(Clone, Debug)]
-pub struct GizmoGroupProperties<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GizmoGroupPropertiesPy(pub Py<PyAny>);
-impl Clone for GizmoGroupPropertiesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GizmoGroupPropertiesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GizmoGroupProperties<'py> {
-        GizmoGroupProperties(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GizmoGroupProperties<'py> {
-    const PYTHON_TYPE: &'static str = "GizmoGroupProperties";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GizmoGroupProperties<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GizmoGroupProperties<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GizmoGroupProperties<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Input properties of a Gizmo Group.
+    GizmoGroupProperties, GizmoGroupPropertiesPy, "GizmoGroupProperties"
+);
 impl<'py> GizmoGroupProperties<'py> {
-  pub fn unbind(self) -> GizmoGroupPropertiesPy {
-     GizmoGroupPropertiesPy(self.0.unbind())
-  }
     /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.
     pub fn bl_system_properties_get(
         &self,

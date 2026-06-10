@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Freestyle settings for a ViewLayer data-block.
-#[derive(Clone, Debug)]
-pub struct FreestyleSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FreestyleSettingsPy(pub Py<PyAny>);
-impl Clone for FreestyleSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FreestyleSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FreestyleSettings<'py> {
-        FreestyleSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FreestyleSettings<'py> {
-    const PYTHON_TYPE: &'static str = "FreestyleSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FreestyleSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FreestyleSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FreestyleSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Freestyle settings for a ViewLayer data-block.
+    FreestyleSettings, FreestyleSettingsPy, "FreestyleSettings"
+);
 impl<'py> FreestyleSettings<'py> {
-  pub fn unbind(self) -> FreestyleSettingsPy {
-     FreestyleSettingsPy(self.0.unbind())
-  }
     /// A list of style modules (to be applied from top to bottom).
     pub fn get_modules(&self) -> PyResult<FreestyleModules<'py>> {
         let x = self.bound().getattr("modules")?;

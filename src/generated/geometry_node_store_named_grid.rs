@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Store grid data in a volume geometry with the specified name.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeStoreNamedGrid<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeStoreNamedGridPy(pub Py<PyAny>);
-impl Clone for GeometryNodeStoreNamedGridPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeStoreNamedGridPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeStoreNamedGrid<'py> {
-        GeometryNodeStoreNamedGrid(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeStoreNamedGrid<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeStoreNamedGrid";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeStoreNamedGrid<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeStoreNamedGrid<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeStoreNamedGrid<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Store grid data in a volume geometry with the specified name.
+    GeometryNodeStoreNamedGrid, GeometryNodeStoreNamedGridPy, "GeometryNodeStoreNamedGrid"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeStoreNamedGrid<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeStoreNamedGrid<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeStoreNamedGrid<'py> {}
 impl<'py> GeometryNodeStoreNamedGrid<'py> {
-  pub fn unbind(self) -> GeometryNodeStoreNamedGridPy {
-     GeometryNodeStoreNamedGridPy(self.0.unbind())
-  }
     /// Type of grid data.
     pub fn get_data_type(&self) -> PyResult<VolumeGridDataTypeItems> {
         let x = self.bound().getattr("data_type")?;

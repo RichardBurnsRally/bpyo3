@@ -13,60 +13,15 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Apply a secondary rotation to a given rotation value.
-#[derive(Clone, Debug)]
-pub struct FunctionNodeRotateRotation<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FunctionNodeRotateRotationPy(pub Py<PyAny>);
-impl Clone for FunctionNodeRotateRotationPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FunctionNodeRotateRotationPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeRotateRotation<'py> {
-        FunctionNodeRotateRotation(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FunctionNodeRotateRotation<'py> {
-    const PYTHON_TYPE: &'static str = "FunctionNodeRotateRotation";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FunctionNodeRotateRotation<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FunctionNodeRotateRotation<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FunctionNodeRotateRotation<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Apply a secondary rotation to a given rotation value.
+    FunctionNodeRotateRotation, FunctionNodeRotateRotationPy, "FunctionNodeRotateRotation"
+);
 impl<'py> IsFunctionNode<'py> for FunctionNodeRotateRotation<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeRotateRotation<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeRotateRotation<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeRotateRotation<'py> {}
 impl<'py> FunctionNodeRotateRotation<'py> {
-  pub fn unbind(self) -> FunctionNodeRotateRotationPy {
-     FunctionNodeRotateRotationPy(self.0.unbind())
-  }
     /// Base orientation for the rotation.
     pub fn get_rotation_space(&self) -> PyResult<FunctionNodeRotateRotationRotationSpace> {
         let x = self.bound().getattr("rotation_space")?;

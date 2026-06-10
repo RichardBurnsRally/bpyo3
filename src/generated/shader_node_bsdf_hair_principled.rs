@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Physically-based, easy-to-use shader for rendering hair and fur.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeBsdfHairPrincipled<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeBsdfHairPrincipledPy(pub Py<PyAny>);
-impl Clone for ShaderNodeBsdfHairPrincipledPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeBsdfHairPrincipledPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeBsdfHairPrincipled<'py> {
-        ShaderNodeBsdfHairPrincipled(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeBsdfHairPrincipled<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeBsdfHairPrincipled";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeBsdfHairPrincipled<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeBsdfHairPrincipled<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeBsdfHairPrincipled<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Physically-based, easy-to-use shader for rendering hair and fur.
+    ShaderNodeBsdfHairPrincipled, ShaderNodeBsdfHairPrincipledPy, "ShaderNodeBsdfHairPrincipled"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeBsdfHairPrincipled<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBsdfHairPrincipled<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBsdfHairPrincipled<'py> {}
 impl<'py> ShaderNodeBsdfHairPrincipled<'py> {
-  pub fn unbind(self) -> ShaderNodeBsdfHairPrincipledPy {
-     ShaderNodeBsdfHairPrincipledPy(self.0.unbind())
-  }
     /// Select from Chiang or Huang model.
     pub fn get_model(&self) -> PyResult<ShaderNodeBsdfHairPrincipledModel> {
         let x = self.bound().getattr("model")?;

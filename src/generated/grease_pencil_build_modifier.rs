@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Animate strokes appearing and disappearing.
-#[derive(Clone, Debug)]
-pub struct GreasePencilBuildModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GreasePencilBuildModifierPy(pub Py<PyAny>);
-impl Clone for GreasePencilBuildModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GreasePencilBuildModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GreasePencilBuildModifier<'py> {
-        GreasePencilBuildModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GreasePencilBuildModifier<'py> {
-    const PYTHON_TYPE: &'static str = "GreasePencilBuildModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GreasePencilBuildModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GreasePencilBuildModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GreasePencilBuildModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Animate strokes appearing and disappearing.
+    GreasePencilBuildModifier, GreasePencilBuildModifierPy, "GreasePencilBuildModifier"
+);
 impl<'py> IsModifier<'py> for GreasePencilBuildModifier<'py> {}
 impl<'py> GreasePencilBuildModifier<'py> {
-  pub fn unbind(self) -> GreasePencilBuildModifierPy {
-     GreasePencilBuildModifierPy(self.0.unbind())
-  }
     /// Layer name.
     pub fn get_tree_node_filter(&self) -> PyResult<String> {
         let x = self.bound().getattr("tree_node_filter")?;

@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Join multiple bundles together.
-#[derive(Clone, Debug)]
-pub struct NodeJoinBundle<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeJoinBundlePy(pub Py<PyAny>);
-impl Clone for NodeJoinBundlePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeJoinBundlePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeJoinBundle<'py> {
-        NodeJoinBundle(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeJoinBundle<'py> {
-    const PYTHON_TYPE: &'static str = "NodeJoinBundle";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeJoinBundle<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeJoinBundle<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeJoinBundle<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Join multiple bundles together.
+    NodeJoinBundle, NodeJoinBundlePy, "NodeJoinBundle"
+);
 impl<'py> IsNodeInternal<'py> for NodeJoinBundle<'py> {}
 impl<'py> IsNode<'py> for NodeJoinBundle<'py> {}
 impl<'py> NodeJoinBundle<'py> {
-  pub fn unbind(self) -> NodeJoinBundlePy {
-     NodeJoinBundlePy(self.0.unbind())
-  }
 }

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Generate fractal Perlin noise.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeTexNoise<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeTexNoisePy(pub Py<PyAny>);
-impl Clone for ShaderNodeTexNoisePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeTexNoisePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeTexNoise<'py> {
-        ShaderNodeTexNoise(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeTexNoise<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeTexNoise";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeTexNoise<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeTexNoise<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeTexNoise<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Generate fractal Perlin noise.
+    ShaderNodeTexNoise, ShaderNodeTexNoisePy, "ShaderNodeTexNoise"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeTexNoise<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexNoise<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexNoise<'py> {}
 impl<'py> ShaderNodeTexNoise<'py> {
-  pub fn unbind(self) -> ShaderNodeTexNoisePy {
-     ShaderNodeTexNoisePy(self.0.unbind())
-  }
     /// Texture coordinate mapping settings.
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;

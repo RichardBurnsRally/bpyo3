@@ -110,56 +110,11 @@ impl BpyPropCollectionTarget for SetMaskSplineTarget {
     }
 }
 
-/// Single spline used for defining mask shape.
-#[derive(Clone, Debug)]
-pub struct MaskSpline<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MaskSplinePy(pub Py<PyAny>);
-impl Clone for MaskSplinePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MaskSplinePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MaskSpline<'py> {
-        MaskSpline(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MaskSpline<'py> {
-    const PYTHON_TYPE: &'static str = "MaskSpline";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MaskSpline<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MaskSpline<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MaskSpline<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Single spline used for defining mask shape.
+    MaskSpline, MaskSplinePy, "MaskSpline"
+);
 impl<'py> MaskSpline<'py> {
-  pub fn unbind(self) -> MaskSplinePy {
-     MaskSplinePy(self.0.unbind())
-  }
     /// The method used for calculating the feather offset.
     pub fn get_offset_mode(&self) -> PyResult<MaskSplineOffsetMode> {
         let x = self.bound().getattr("offset_mode")?;

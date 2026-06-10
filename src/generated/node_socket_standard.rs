@@ -13,58 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct NodeSocketStandard<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeSocketStandardPy(pub Py<PyAny>);
-impl Clone for NodeSocketStandardPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeSocketStandardPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeSocketStandard<'py> {
-        NodeSocketStandard(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeSocketStandard<'py> {
-    const PYTHON_TYPE: &'static str = "NodeSocketStandard";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeSocketStandard<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeSocketStandard<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeSocketStandard<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    NodeSocketStandard, NodeSocketStandardPy, "NodeSocketStandard"
+);
 impl<'py> IsNodeSocket<'py> for NodeSocketStandard<'py> {}
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketStandard<'py> {}
-impl<'py> NodeSocketStandard<'py> {
-  pub fn unbind(self) -> NodeSocketStandardPy {
-     NodeSocketStandardPy(self.0.unbind())
-  }
-}
 pub trait IsNodeSocketStandard<'py>: IsNodeSocket<'py> {
     /// Draw socket.
     fn draw<T0>(

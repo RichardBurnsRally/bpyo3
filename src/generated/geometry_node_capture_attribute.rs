@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Store the result of a field on a geometry and output the data as a node socket. Allows remembering or interpolating data as the geometry changes, such as positions before deformation.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeCaptureAttribute<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeCaptureAttributePy(pub Py<PyAny>);
-impl Clone for GeometryNodeCaptureAttributePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeCaptureAttributePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeCaptureAttribute<'py> {
-        GeometryNodeCaptureAttribute(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeCaptureAttribute<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeCaptureAttribute";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeCaptureAttribute<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeCaptureAttribute<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeCaptureAttribute<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Store the result of a field on a geometry and output the data as a node socket. Allows remembering or interpolating data as the geometry changes, such as positions before deformation.
+    GeometryNodeCaptureAttribute, GeometryNodeCaptureAttributePy, "GeometryNodeCaptureAttribute"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeCaptureAttribute<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeCaptureAttribute<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCaptureAttribute<'py> {}
 impl<'py> GeometryNodeCaptureAttribute<'py> {
-  pub fn unbind(self) -> GeometryNodeCaptureAttributePy {
-     GeometryNodeCaptureAttributePy(self.0.unbind())
-  }
     pub fn get_capture_items(&self) -> PyResult<NodeGeometryCaptureAttributeItems<'py>> {
         let x = self.bound().getattr("capture_items")?;
         x.extract()

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Glass-like shader mixing refraction and reflection at grazing angles.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeBsdfGlass<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeBsdfGlassPy(pub Py<PyAny>);
-impl Clone for ShaderNodeBsdfGlassPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeBsdfGlassPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeBsdfGlass<'py> {
-        ShaderNodeBsdfGlass(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeBsdfGlass<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeBsdfGlass";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeBsdfGlass<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeBsdfGlass<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeBsdfGlass<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Glass-like shader mixing refraction and reflection at grazing angles.
+    ShaderNodeBsdfGlass, ShaderNodeBsdfGlassPy, "ShaderNodeBsdfGlass"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeBsdfGlass<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBsdfGlass<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBsdfGlass<'py> {}
 impl<'py> ShaderNodeBsdfGlass<'py> {
-  pub fn unbind(self) -> ShaderNodeBsdfGlassPy {
-     ShaderNodeBsdfGlassPy(self.0.unbind())
-  }
     /// Light scattering distribution on rough surface.
     pub fn get_distribution(&self) -> PyResult<ShaderNodeBsdfGlassDistribution> {
         let x = self.bound().getattr("distribution")?;

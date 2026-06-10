@@ -120,55 +120,10 @@ impl BpyPropCollectionTarget for SetNodeCompositorFileOutputItemTarget {
     }
 }
 
-#[derive(Clone, Debug)]
-pub struct NodeCompositorFileOutputItem<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeCompositorFileOutputItemPy(pub Py<PyAny>);
-impl Clone for NodeCompositorFileOutputItemPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeCompositorFileOutputItemPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeCompositorFileOutputItem<'py> {
-        NodeCompositorFileOutputItem(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeCompositorFileOutputItem<'py> {
-    const PYTHON_TYPE: &'static str = "NodeCompositorFileOutputItem";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeCompositorFileOutputItem<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeCompositorFileOutputItem<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeCompositorFileOutputItem<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    NodeCompositorFileOutputItem, NodeCompositorFileOutputItemPy, "NodeCompositorFileOutputItem"
+);
 impl<'py> NodeCompositorFileOutputItem<'py> {
-  pub fn unbind(self) -> NodeCompositorFileOutputItemPy {
-     NodeCompositorFileOutputItemPy(self.0.unbind())
-  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

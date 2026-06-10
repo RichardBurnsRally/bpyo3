@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Settings for display of overlays in the UV/Image editor.
-#[derive(Clone, Debug)]
-pub struct SpaceImageOverlay<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SpaceImageOverlayPy(pub Py<PyAny>);
-impl Clone for SpaceImageOverlayPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SpaceImageOverlayPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SpaceImageOverlay<'py> {
-        SpaceImageOverlay(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SpaceImageOverlay<'py> {
-    const PYTHON_TYPE: &'static str = "SpaceImageOverlay";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SpaceImageOverlay<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SpaceImageOverlay<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SpaceImageOverlay<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Settings for display of overlays in the UV/Image editor.
+    SpaceImageOverlay, SpaceImageOverlayPy, "SpaceImageOverlay"
+);
 impl<'py> SpaceImageOverlay<'py> {
-  pub fn unbind(self) -> SpaceImageOverlayPy {
-     SpaceImageOverlayPy(self.0.unbind())
-  }
     /// Display overlays like UV Maps and Metadata.
     pub fn get_show_overlays(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_overlays")?;

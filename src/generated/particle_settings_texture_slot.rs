@@ -610,57 +610,12 @@ impl BpyPropCollectionTarget for SetParticleSettingsTextureSlotTarget {
     }
 }
 
-/// Texture slot for textures in a Particle Settings data-block.
-#[derive(Clone, Debug)]
-pub struct ParticleSettingsTextureSlot<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ParticleSettingsTextureSlotPy(pub Py<PyAny>);
-impl Clone for ParticleSettingsTextureSlotPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ParticleSettingsTextureSlotPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ParticleSettingsTextureSlot<'py> {
-        ParticleSettingsTextureSlot(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ParticleSettingsTextureSlot<'py> {
-    const PYTHON_TYPE: &'static str = "ParticleSettingsTextureSlot";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ParticleSettingsTextureSlot<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ParticleSettingsTextureSlot<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ParticleSettingsTextureSlot<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Texture slot for textures in a Particle Settings data-block.
+    ParticleSettingsTextureSlot, ParticleSettingsTextureSlotPy, "ParticleSettingsTextureSlot"
+);
 impl<'py> IsTextureSlot<'py> for ParticleSettingsTextureSlot<'py> {}
 impl<'py> ParticleSettingsTextureSlot<'py> {
-  pub fn unbind(self) -> ParticleSettingsTextureSlotPy {
-     ParticleSettingsTextureSlotPy(self.0.unbind())
-  }
     /// Texture coordinates used to map the texture onto the background.
     pub fn get_texture_coords(&self) -> PyResult<ParticleSettingsTextureSlotTextureCoords> {
         let x = self.bound().getattr("texture_coords")?;

@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Input color space settings.
-#[derive(Clone, Debug)]
-pub struct ColorManagedSequencerColorspaceSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ColorManagedSequencerColorspaceSettingsPy(pub Py<PyAny>);
-impl Clone for ColorManagedSequencerColorspaceSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ColorManagedSequencerColorspaceSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ColorManagedSequencerColorspaceSettings<'py> {
-        ColorManagedSequencerColorspaceSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ColorManagedSequencerColorspaceSettings<'py> {
-    const PYTHON_TYPE: &'static str = "ColorManagedSequencerColorspaceSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ColorManagedSequencerColorspaceSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ColorManagedSequencerColorspaceSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ColorManagedSequencerColorspaceSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Input color space settings.
+    ColorManagedSequencerColorspaceSettings, ColorManagedSequencerColorspaceSettingsPy, "ColorManagedSequencerColorspaceSettings"
+);
 impl<'py> ColorManagedSequencerColorspaceSettings<'py> {
-  pub fn unbind(self) -> ColorManagedSequencerColorspaceSettingsPy {
-     ColorManagedSequencerColorspaceSettingsPy(self.0.unbind())
-  }
     /// Color space that the sequencer operates in.
     pub fn get_name(&self) -> PyResult<ColorSpaceConvertDefaultItems> {
         let x = self.bound().getattr("name")?;

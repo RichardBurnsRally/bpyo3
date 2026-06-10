@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Sample an image file as a texture.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeTexImage<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeTexImagePy(pub Py<PyAny>);
-impl Clone for ShaderNodeTexImagePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeTexImagePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeTexImage<'py> {
-        ShaderNodeTexImage(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeTexImage<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeTexImage";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeTexImage<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeTexImage<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeTexImage<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Sample an image file as a texture.
+    ShaderNodeTexImage, ShaderNodeTexImagePy, "ShaderNodeTexImage"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeTexImage<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeTexImage<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexImage<'py> {}
 impl<'py> ShaderNodeTexImage<'py> {
-  pub fn unbind(self) -> ShaderNodeTexImagePy {
-     ShaderNodeTexImagePy(self.0.unbind())
-  }
     pub fn get_image(&self) -> PyResult<Option<Image<'py>>> {
         let x = self.bound().getattr("image")?;
         x.extract()

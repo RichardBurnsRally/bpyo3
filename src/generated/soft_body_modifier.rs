@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Soft body simulation modifier.
-#[derive(Clone, Debug)]
-pub struct SoftBodyModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SoftBodyModifierPy(pub Py<PyAny>);
-impl Clone for SoftBodyModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SoftBodyModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SoftBodyModifier<'py> {
-        SoftBodyModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SoftBodyModifier<'py> {
-    const PYTHON_TYPE: &'static str = "SoftBodyModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SoftBodyModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SoftBodyModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SoftBodyModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Soft body simulation modifier.
+    SoftBodyModifier, SoftBodyModifierPy, "SoftBodyModifier"
+);
 impl<'py> IsModifier<'py> for SoftBodyModifier<'py> {}
 impl<'py> SoftBodyModifier<'py> {
-  pub fn unbind(self) -> SoftBodyModifierPy {
-     SoftBodyModifierPy(self.0.unbind())
-  }
     pub fn get_settings(&self) -> PyResult<SoftBodySettings<'py>> {
         let x = self.bound().getattr("settings")?;
         if x.is_none() {

@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Theme settings for the Node Editor.
-#[derive(Clone, Debug)]
-pub struct ThemeNodeEditor<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ThemeNodeEditorPy(pub Py<PyAny>);
-impl Clone for ThemeNodeEditorPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ThemeNodeEditorPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeNodeEditor<'py> {
-        ThemeNodeEditor(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ThemeNodeEditor<'py> {
-    const PYTHON_TYPE: &'static str = "ThemeNodeEditor";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ThemeNodeEditor<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ThemeNodeEditor<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ThemeNodeEditor<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Theme settings for the Node Editor.
+    ThemeNodeEditor, ThemeNodeEditorPy, "ThemeNodeEditor"
+);
 impl<'py> ThemeNodeEditor<'py> {
-  pub fn unbind(self) -> ThemeNodeEditorPy {
-     ThemeNodeEditorPy(self.0.unbind())
-  }
     /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;

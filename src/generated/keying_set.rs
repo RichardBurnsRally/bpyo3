@@ -140,56 +140,11 @@ impl BpyPropCollectionTarget for SetKeyingSetTarget {
     }
 }
 
-/// Settings that should be keyframed together.
-#[derive(Clone, Debug)]
-pub struct KeyingSet<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct KeyingSetPy(pub Py<PyAny>);
-impl Clone for KeyingSetPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl KeyingSetPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> KeyingSet<'py> {
-        KeyingSet(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for KeyingSet<'py> {
-    const PYTHON_TYPE: &'static str = "KeyingSet";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for KeyingSet<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a KeyingSet<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for KeyingSet<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Settings that should be keyframed together.
+    KeyingSet, KeyingSetPy, "KeyingSet"
+);
 impl<'py> KeyingSet<'py> {
-  pub fn unbind(self) -> KeyingSetPy {
-     KeyingSetPy(self.0.unbind())
-  }
     /// If this is set, the Keying Set gets a custom ID, otherwise it takes the name of the class used to define the Keying Set (for example, if the class name is "BUILTIN_KSI_location", and bl_idname is not set by the script, then bl_idname = "BUILTIN_KSI_location").
     pub fn get_bl_idname(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_idname")?;

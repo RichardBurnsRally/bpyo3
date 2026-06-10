@@ -13,55 +13,10 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct ShaderNodes<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodesPy(pub Py<PyAny>);
-impl Clone for ShaderNodesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodes<'py> {
-        ShaderNodes(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodes<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodes";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodes<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodes<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodes<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    ShaderNodes, ShaderNodesPy, "ShaderNodes"
+);
 impl<'py> ShaderNodes<'py> {
-  pub fn unbind(self) -> ShaderNodesPy {
-     ShaderNodesPy(self.0.unbind())
-  }
     pub fn new<A>(
         &self,
     ) -> PyResult<(A)>

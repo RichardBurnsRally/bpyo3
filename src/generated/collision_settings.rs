@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collision settings for object in physics simulation.
-#[derive(Clone, Debug)]
-pub struct CollisionSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CollisionSettingsPy(pub Py<PyAny>);
-impl Clone for CollisionSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CollisionSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CollisionSettings<'py> {
-        CollisionSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CollisionSettings<'py> {
-    const PYTHON_TYPE: &'static str = "CollisionSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CollisionSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CollisionSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CollisionSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collision settings for object in physics simulation.
+    CollisionSettings, CollisionSettingsPy, "CollisionSettings"
+);
 impl<'py> CollisionSettings<'py> {
-  pub fn unbind(self) -> CollisionSettingsPy {
-     CollisionSettingsPy(self.0.unbind())
-  }
     /// Enable this object as a collider for physics systems.
     pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;

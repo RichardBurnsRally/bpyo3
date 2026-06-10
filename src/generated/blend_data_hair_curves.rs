@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of hair curves.
-#[derive(Clone, Debug)]
-pub struct BlendDataHairCurves<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BlendDataHairCurvesPy(pub Py<PyAny>);
-impl Clone for BlendDataHairCurvesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BlendDataHairCurvesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> BlendDataHairCurves<'py> {
-        BlendDataHairCurves(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for BlendDataHairCurves<'py> {
-    const PYTHON_TYPE: &'static str = "BlendDataHairCurves";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for BlendDataHairCurves<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a BlendDataHairCurves<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for BlendDataHairCurves<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of hair curves.
+    BlendDataHairCurves, BlendDataHairCurvesPy, "BlendDataHairCurves"
+);
 impl<'py> BlendDataHairCurves<'py> {
-  pub fn unbind(self) -> BlendDataHairCurvesPy {
-     BlendDataHairCurvesPy(self.0.unbind())
-  }
     /// Add a new hair to the main database.
     pub fn new(
         &self,

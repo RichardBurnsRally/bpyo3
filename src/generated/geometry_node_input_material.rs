@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Output a single material.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeInputMaterial<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeInputMaterialPy(pub Py<PyAny>);
-impl Clone for GeometryNodeInputMaterialPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeInputMaterialPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputMaterial<'py> {
-        GeometryNodeInputMaterial(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeInputMaterial<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeInputMaterial";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeInputMaterial<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeInputMaterial<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeInputMaterial<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Output a single material.
+    GeometryNodeInputMaterial, GeometryNodeInputMaterialPy, "GeometryNodeInputMaterial"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputMaterial<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputMaterial<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputMaterial<'py> {}
 impl<'py> GeometryNodeInputMaterial<'py> {
-  pub fn unbind(self) -> GeometryNodeInputMaterialPy {
-     GeometryNodeInputMaterialPy(self.0.unbind())
-  }
     pub fn get_material(&self) -> PyResult<Option<Material<'py>>> {
         let x = self.bound().getattr("material")?;
         x.extract()

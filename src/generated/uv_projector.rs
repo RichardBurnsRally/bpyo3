@@ -44,56 +44,11 @@ impl BpyPropCollectionTarget for SetUVProjectorTarget {
     }
 }
 
-/// UV projector used by the UV project modifier.
-#[derive(Clone, Debug)]
-pub struct UVProjector<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct UVProjectorPy(pub Py<PyAny>);
-impl Clone for UVProjectorPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl UVProjectorPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> UVProjector<'py> {
-        UVProjector(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for UVProjector<'py> {
-    const PYTHON_TYPE: &'static str = "UVProjector";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for UVProjector<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a UVProjector<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for UVProjector<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// UV projector used by the UV project modifier.
+    UVProjector, UVProjectorPy, "UVProjector"
+);
 impl<'py> UVProjector<'py> {
-  pub fn unbind(self) -> UVProjectorPy {
-     UVProjectorPy(self.0.unbind())
-  }
     /// Object to use as projector transform.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;

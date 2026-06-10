@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Preferences related to viewing data.
-#[derive(Clone, Debug)]
-pub struct PreferencesView<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct PreferencesViewPy(pub Py<PyAny>);
-impl Clone for PreferencesViewPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl PreferencesViewPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> PreferencesView<'py> {
-        PreferencesView(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for PreferencesView<'py> {
-    const PYTHON_TYPE: &'static str = "PreferencesView";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for PreferencesView<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a PreferencesView<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for PreferencesView<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Preferences related to viewing data.
+    PreferencesView, PreferencesViewPy, "PreferencesView"
+);
 impl<'py> PreferencesView<'py> {
-  pub fn unbind(self) -> PreferencesViewPy {
-     PreferencesViewPy(self.0.unbind())
-  }
     /// Changes the size of the fonts and widgets in the interface.
     pub fn get_ui_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ui_scale")?;

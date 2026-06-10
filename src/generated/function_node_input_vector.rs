@@ -13,60 +13,15 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Provide a vector value that can be connected to other nodes in the tree.
-#[derive(Clone, Debug)]
-pub struct FunctionNodeInputVector<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FunctionNodeInputVectorPy(pub Py<PyAny>);
-impl Clone for FunctionNodeInputVectorPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FunctionNodeInputVectorPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeInputVector<'py> {
-        FunctionNodeInputVector(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FunctionNodeInputVector<'py> {
-    const PYTHON_TYPE: &'static str = "FunctionNodeInputVector";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FunctionNodeInputVector<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FunctionNodeInputVector<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FunctionNodeInputVector<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Provide a vector value that can be connected to other nodes in the tree.
+    FunctionNodeInputVector, FunctionNodeInputVectorPy, "FunctionNodeInputVector"
+);
 impl<'py> IsFunctionNode<'py> for FunctionNodeInputVector<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeInputVector<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeInputVector<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeInputVector<'py> {}
 impl<'py> FunctionNodeInputVector<'py> {
-  pub fn unbind(self) -> FunctionNodeInputVectorPy {
-     FunctionNodeInputVectorPy(self.0.unbind())
-  }
     pub fn get_vector(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("vector")?;
         x.extract()

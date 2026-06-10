@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Reflection for materials such as cloth. Typically mixed with other shaders (such as a Diffuse Shader) and is not particularly useful on its own.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeBsdfSheen<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeBsdfSheenPy(pub Py<PyAny>);
-impl Clone for ShaderNodeBsdfSheenPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeBsdfSheenPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeBsdfSheen<'py> {
-        ShaderNodeBsdfSheen(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeBsdfSheen<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeBsdfSheen";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeBsdfSheen<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeBsdfSheen<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeBsdfSheen<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Reflection for materials such as cloth. Typically mixed with other shaders (such as a Diffuse Shader) and is not particularly useful on its own.
+    ShaderNodeBsdfSheen, ShaderNodeBsdfSheenPy, "ShaderNodeBsdfSheen"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeBsdfSheen<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBsdfSheen<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBsdfSheen<'py> {}
 impl<'py> ShaderNodeBsdfSheen<'py> {
-  pub fn unbind(self) -> ShaderNodeBsdfSheenPy {
-     ShaderNodeBsdfSheenPy(self.0.unbind())
-  }
     /// Sheen shading model.
     pub fn get_distribution(&self) -> PyResult<ShaderNodeBsdfSheenDistribution> {
         let x = self.bound().getattr("distribution")?;

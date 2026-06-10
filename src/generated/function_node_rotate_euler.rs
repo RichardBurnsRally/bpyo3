@@ -13,60 +13,15 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Apply a secondary Euler rotation to a given Euler rotation.
-#[derive(Clone, Debug)]
-pub struct FunctionNodeRotateEuler<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FunctionNodeRotateEulerPy(pub Py<PyAny>);
-impl Clone for FunctionNodeRotateEulerPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FunctionNodeRotateEulerPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeRotateEuler<'py> {
-        FunctionNodeRotateEuler(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FunctionNodeRotateEuler<'py> {
-    const PYTHON_TYPE: &'static str = "FunctionNodeRotateEuler";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FunctionNodeRotateEuler<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FunctionNodeRotateEuler<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FunctionNodeRotateEuler<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Apply a secondary Euler rotation to a given Euler rotation.
+    FunctionNodeRotateEuler, FunctionNodeRotateEulerPy, "FunctionNodeRotateEuler"
+);
 impl<'py> IsFunctionNode<'py> for FunctionNodeRotateEuler<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeRotateEuler<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeRotateEuler<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeRotateEuler<'py> {}
 impl<'py> FunctionNodeRotateEuler<'py> {
-  pub fn unbind(self) -> FunctionNodeRotateEulerPy {
-     FunctionNodeRotateEulerPy(self.0.unbind())
-  }
     /// Method used to describe the rotation.
     pub fn get_rotation_type(&self) -> PyResult<FunctionNodeRotateEulerRotationType> {
         let x = self.bound().getattr("rotation_type")?;

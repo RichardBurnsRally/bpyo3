@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Create elliptical mask suitable for use as a simple matte or vignette mask.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeEllipseMask<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeEllipseMaskPy(pub Py<PyAny>);
-impl Clone for CompositorNodeEllipseMaskPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeEllipseMaskPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeEllipseMask<'py> {
-        CompositorNodeEllipseMask(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeEllipseMask<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeEllipseMask";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeEllipseMask<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeEllipseMask<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeEllipseMask<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Create elliptical mask suitable for use as a simple matte or vignette mask.
+    CompositorNodeEllipseMask, CompositorNodeEllipseMaskPy, "CompositorNodeEllipseMask"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeEllipseMask<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeEllipseMask<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeEllipseMask<'py> {}
 impl<'py> CompositorNodeEllipseMask<'py> {
-  pub fn unbind(self) -> CompositorNodeEllipseMaskPy {
-     CompositorNodeEllipseMaskPy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

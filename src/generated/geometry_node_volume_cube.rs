@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Generate a dense volume with a field that controls the density at each grid voxel based on its position.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeVolumeCube<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeVolumeCubePy(pub Py<PyAny>);
-impl Clone for GeometryNodeVolumeCubePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeVolumeCubePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeVolumeCube<'py> {
-        GeometryNodeVolumeCube(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeVolumeCube<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeVolumeCube";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeVolumeCube<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeVolumeCube<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeVolumeCube<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Generate a dense volume with a field that controls the density at each grid voxel based on its position.
+    GeometryNodeVolumeCube, GeometryNodeVolumeCubePy, "GeometryNodeVolumeCube"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeVolumeCube<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeVolumeCube<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeVolumeCube<'py> {}
 impl<'py> GeometryNodeVolumeCube<'py> {
-  pub fn unbind(self) -> GeometryNodeVolumeCubePy {
-     GeometryNodeVolumeCubePy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeVolumeCubeInputNodeSocketFloat {

@@ -130,57 +130,12 @@ impl BpyPropCollectionTarget for SetLineStyleTextureSlotTarget {
     }
 }
 
-/// Texture slot for textures in a LineStyle data-block.
-#[derive(Clone, Debug)]
-pub struct LineStyleTextureSlot<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LineStyleTextureSlotPy(pub Py<PyAny>);
-impl Clone for LineStyleTextureSlotPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LineStyleTextureSlotPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleTextureSlot<'py> {
-        LineStyleTextureSlot(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LineStyleTextureSlot<'py> {
-    const PYTHON_TYPE: &'static str = "LineStyleTextureSlot";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LineStyleTextureSlot<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LineStyleTextureSlot<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LineStyleTextureSlot<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Texture slot for textures in a LineStyle data-block.
+    LineStyleTextureSlot, LineStyleTextureSlotPy, "LineStyleTextureSlot"
+);
 impl<'py> IsTextureSlot<'py> for LineStyleTextureSlot<'py> {}
 impl<'py> LineStyleTextureSlot<'py> {
-  pub fn unbind(self) -> LineStyleTextureSlotPy {
-     LineStyleTextureSlotPy(self.0.unbind())
-  }
     pub fn get_mapping_x(&self) -> PyResult<LineStyleTextureSlotMappingX> {
         let x = self.bound().getattr("mapping_x")?;
         x.extract()

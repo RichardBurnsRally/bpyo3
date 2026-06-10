@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of metaball elements.
-#[derive(Clone, Debug)]
-pub struct MetaBallElements<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MetaBallElementsPy(pub Py<PyAny>);
-impl Clone for MetaBallElementsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MetaBallElementsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MetaBallElements<'py> {
-        MetaBallElements(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MetaBallElements<'py> {
-    const PYTHON_TYPE: &'static str = "MetaBallElements";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MetaBallElements<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MetaBallElements<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MetaBallElements<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of metaball elements.
+    MetaBallElements, MetaBallElementsPy, "MetaBallElements"
+);
 impl<'py> MetaBallElements<'py> {
-  pub fn unbind(self) -> MetaBallElementsPy {
-     MetaBallElementsPy(self.0.unbind())
-  }
     /// Last selected element.
     pub fn get_active(&self) -> PyResult<MetaElement<'py>> {
         let x = self.bound().getattr("active")?;

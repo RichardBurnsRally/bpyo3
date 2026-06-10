@@ -13,58 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct NodeInternal<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeInternalPy(pub Py<PyAny>);
-impl Clone for NodeInternalPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeInternalPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeInternal<'py> {
-        NodeInternal(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeInternal<'py> {
-    const PYTHON_TYPE: &'static str = "NodeInternal";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeInternal<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeInternal<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeInternal<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    NodeInternal, NodeInternalPy, "NodeInternal"
+);
 impl<'py> IsNode<'py> for NodeInternal<'py> {}
 impl<'py> IsNodeInternal<'py> for NodeInternal<'py> {}
-impl<'py> NodeInternal<'py> {
-  pub fn unbind(self) -> NodeInternalPy {
-     NodeInternalPy(self.0.unbind())
-  }
-}
 pub trait IsNodeInternal<'py>: IsNode<'py> {
     /// If non-null output is returned, the node can be added to the tree.
     fn poll_instance<T0>(

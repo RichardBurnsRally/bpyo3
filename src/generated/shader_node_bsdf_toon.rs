@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Diffuse and Glossy shaders with cartoon light effects.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeBsdfToon<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeBsdfToonPy(pub Py<PyAny>);
-impl Clone for ShaderNodeBsdfToonPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeBsdfToonPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeBsdfToon<'py> {
-        ShaderNodeBsdfToon(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeBsdfToon<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeBsdfToon";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeBsdfToon<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeBsdfToon<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeBsdfToon<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Diffuse and Glossy shaders with cartoon light effects.
+    ShaderNodeBsdfToon, ShaderNodeBsdfToonPy, "ShaderNodeBsdfToon"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeBsdfToon<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBsdfToon<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBsdfToon<'py> {}
 impl<'py> ShaderNodeBsdfToon<'py> {
-  pub fn unbind(self) -> ShaderNodeBsdfToonPy {
-     ShaderNodeBsdfToonPy(self.0.unbind())
-  }
     /// Toon BSDF component to use.
     pub fn get_component(&self) -> PyResult<ShaderNodeBsdfToonComponent> {
         let x = self.bound().getattr("component")?;

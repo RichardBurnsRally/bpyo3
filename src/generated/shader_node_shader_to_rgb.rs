@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Convert rendering effect (such as light and shadow) to color. Typically used for non-photorealistic rendering, to apply additional effects on the output of BSDFs. Note: only supported in EEVEE.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeShaderToRGB<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeShaderToRGBPy(pub Py<PyAny>);
-impl Clone for ShaderNodeShaderToRGBPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeShaderToRGBPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeShaderToRGB<'py> {
-        ShaderNodeShaderToRGB(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeShaderToRGB<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeShaderToRGB";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeShaderToRGB<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeShaderToRGB<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeShaderToRGB<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Convert rendering effect (such as light and shadow) to color. Typically used for non-photorealistic rendering, to apply additional effects on the output of BSDFs. Note: only supported in EEVEE.
+    ShaderNodeShaderToRGB, ShaderNodeShaderToRGBPy, "ShaderNodeShaderToRGB"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeShaderToRGB<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeShaderToRGB<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeShaderToRGB<'py> {}
 impl<'py> ShaderNodeShaderToRGB<'py> {
-  pub fn unbind(self) -> ShaderNodeShaderToRGBPy {
-     ShaderNodeShaderToRGBPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeShaderToRGBInputNodeSocketShader {

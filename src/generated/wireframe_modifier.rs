@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Wireframe effect modifier.
-#[derive(Clone, Debug)]
-pub struct WireframeModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct WireframeModifierPy(pub Py<PyAny>);
-impl Clone for WireframeModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl WireframeModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> WireframeModifier<'py> {
-        WireframeModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for WireframeModifier<'py> {
-    const PYTHON_TYPE: &'static str = "WireframeModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for WireframeModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a WireframeModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for WireframeModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Wireframe effect modifier.
+    WireframeModifier, WireframeModifierPy, "WireframeModifier"
+);
 impl<'py> IsModifier<'py> for WireframeModifier<'py> {}
 impl<'py> WireframeModifier<'py> {
-  pub fn unbind(self) -> WireframeModifierPy {
-     WireframeModifierPy(self.0.unbind())
-  }
     /// Thickness factor.
     pub fn get_thickness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thickness")?;

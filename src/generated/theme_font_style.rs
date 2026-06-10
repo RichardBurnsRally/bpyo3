@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Theme settings for Font.
-#[derive(Clone, Debug)]
-pub struct ThemeFontStyle<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ThemeFontStylePy(pub Py<PyAny>);
-impl Clone for ThemeFontStylePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ThemeFontStylePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ThemeFontStyle<'py> {
-        ThemeFontStyle(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ThemeFontStyle<'py> {
-    const PYTHON_TYPE: &'static str = "ThemeFontStyle";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ThemeFontStyle<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ThemeFontStyle<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ThemeFontStyle<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Theme settings for Font.
+    ThemeFontStyle, ThemeFontStylePy, "ThemeFontStyle"
+);
 impl<'py> ThemeFontStyle<'py> {
-  pub fn unbind(self) -> ThemeFontStylePy {
-     ThemeFontStylePy(self.0.unbind())
-  }
     /// Font size in points.
     pub fn get_points(&self) -> PyResult<f32> {
         let x = self.bound().getattr("points")?;

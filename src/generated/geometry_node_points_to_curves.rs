@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Split all points to curve by its group ID and reorder by weight.
-#[derive(Clone, Debug)]
-pub struct GeometryNodePointsToCurves<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodePointsToCurvesPy(pub Py<PyAny>);
-impl Clone for GeometryNodePointsToCurvesPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodePointsToCurvesPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodePointsToCurves<'py> {
-        GeometryNodePointsToCurves(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodePointsToCurves<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodePointsToCurves";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodePointsToCurves<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodePointsToCurves<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodePointsToCurves<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Split all points to curve by its group ID and reorder by weight.
+    GeometryNodePointsToCurves, GeometryNodePointsToCurvesPy, "GeometryNodePointsToCurves"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodePointsToCurves<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodePointsToCurves<'py> {}
 impl<'py> IsNode<'py> for GeometryNodePointsToCurves<'py> {}
 impl<'py> GeometryNodePointsToCurves<'py> {
-  pub fn unbind(self) -> GeometryNodePointsToCurvesPy {
-     GeometryNodePointsToCurvesPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodePointsToCurvesInputNodeSocketGeometry {

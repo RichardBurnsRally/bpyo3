@@ -44,56 +44,11 @@ impl BpyPropCollectionTarget for SetNodeTreePathTarget {
     }
 }
 
-/// Element of the node space tree path.
-#[derive(Clone, Debug)]
-pub struct NodeTreePath<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeTreePathPy(pub Py<PyAny>);
-impl Clone for NodeTreePathPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeTreePathPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeTreePath<'py> {
-        NodeTreePath(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeTreePath<'py> {
-    const PYTHON_TYPE: &'static str = "NodeTreePath";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeTreePath<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeTreePath<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeTreePath<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Element of the node space tree path.
+    NodeTreePath, NodeTreePathPy, "NodeTreePath"
+);
 impl<'py> NodeTreePath<'py> {
-  pub fn unbind(self) -> NodeTreePathPy {
-     NodeTreePathPy(self.0.unbind())
-  }
     /// Base node tree from context.
     pub fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("node_tree")?;

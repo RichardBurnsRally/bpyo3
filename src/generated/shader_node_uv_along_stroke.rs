@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// UV coordinates that map a texture along the stroke length.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeUVAlongStroke<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeUVAlongStrokePy(pub Py<PyAny>);
-impl Clone for ShaderNodeUVAlongStrokePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeUVAlongStrokePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeUVAlongStroke<'py> {
-        ShaderNodeUVAlongStroke(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeUVAlongStroke<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeUVAlongStroke";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeUVAlongStroke<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeUVAlongStroke<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeUVAlongStroke<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// UV coordinates that map a texture along the stroke length.
+    ShaderNodeUVAlongStroke, ShaderNodeUVAlongStrokePy, "ShaderNodeUVAlongStroke"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeUVAlongStroke<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeUVAlongStroke<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeUVAlongStroke<'py> {}
 impl<'py> ShaderNodeUVAlongStroke<'py> {
-  pub fn unbind(self) -> ShaderNodeUVAlongStrokePy {
-     ShaderNodeUVAlongStrokePy(self.0.unbind())
-  }
     /// Lower half of the texture is for tips of the stroke.
     pub fn get_use_tips(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_tips")?;

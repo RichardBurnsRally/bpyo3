@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Cache Mesh.
-#[derive(Clone, Debug)]
-pub struct MeshCacheModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MeshCacheModifierPy(pub Py<PyAny>);
-impl Clone for MeshCacheModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MeshCacheModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MeshCacheModifier<'py> {
-        MeshCacheModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MeshCacheModifier<'py> {
-    const PYTHON_TYPE: &'static str = "MeshCacheModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MeshCacheModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MeshCacheModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MeshCacheModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Cache Mesh.
+    MeshCacheModifier, MeshCacheModifierPy, "MeshCacheModifier"
+);
 impl<'py> IsModifier<'py> for MeshCacheModifier<'py> {}
 impl<'py> MeshCacheModifier<'py> {
-  pub fn unbind(self) -> MeshCacheModifierPy {
-     MeshCacheModifierPy(self.0.unbind())
-  }
     pub fn get_cache_format(&self) -> PyResult<MeshCacheModifierCacheFormat> {
         let x = self.bound().getattr("cache_format")?;
         x.extract()

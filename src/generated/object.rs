@@ -1549,57 +1549,12 @@ impl BpyPropCollectionTarget for SetObjectTarget {
     }
 }
 
-/// Object data-block defining an object in a scene.
-#[derive(Clone, Debug)]
-pub struct Object<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ObjectPy(pub Py<PyAny>);
-impl Clone for ObjectPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ObjectPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Object<'py> {
-        Object(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Object<'py> {
-    const PYTHON_TYPE: &'static str = "Object";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Object<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Object<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Object<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Object data-block defining an object in a scene.
+    Object, ObjectPy, "Object"
+);
 impl<'py> IsID<'py> for Object<'py> {}
 impl<'py> Object<'py> {
-  pub fn unbind(self) -> ObjectPy {
-     ObjectPy(self.0.unbind())
-  }
     /// Object data.
     pub fn get_data(&self) -> PyResult<Option<SomeID<'py>>> {
         let x = self.bound().getattr("data")?;

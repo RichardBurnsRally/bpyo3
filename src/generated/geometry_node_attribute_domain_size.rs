@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve the number of elements in a geometry for each attribute domain.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeAttributeDomainSize<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeAttributeDomainSizePy(pub Py<PyAny>);
-impl Clone for GeometryNodeAttributeDomainSizePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeAttributeDomainSizePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeAttributeDomainSize<'py> {
-        GeometryNodeAttributeDomainSize(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeAttributeDomainSize<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeAttributeDomainSize";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeAttributeDomainSize<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeAttributeDomainSize<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeAttributeDomainSize<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve the number of elements in a geometry for each attribute domain.
+    GeometryNodeAttributeDomainSize, GeometryNodeAttributeDomainSizePy, "GeometryNodeAttributeDomainSize"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeAttributeDomainSize<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeAttributeDomainSize<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeAttributeDomainSize<'py> {}
 impl<'py> GeometryNodeAttributeDomainSize<'py> {
-  pub fn unbind(self) -> GeometryNodeAttributeDomainSizePy {
-     GeometryNodeAttributeDomainSizePy(self.0.unbind())
-  }
     pub fn get_component(&self) -> PyResult<GeometryComponentTypeItems> {
         let x = self.bound().getattr("component")?;
         x.extract()

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve the scale of each instance in the geometry.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeInputInstanceScale<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeInputInstanceScalePy(pub Py<PyAny>);
-impl Clone for GeometryNodeInputInstanceScalePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeInputInstanceScalePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputInstanceScale<'py> {
-        GeometryNodeInputInstanceScale(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeInputInstanceScale<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeInputInstanceScale";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeInputInstanceScale<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeInputInstanceScale<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeInputInstanceScale<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve the scale of each instance in the geometry.
+    GeometryNodeInputInstanceScale, GeometryNodeInputInstanceScalePy, "GeometryNodeInputInstanceScale"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputInstanceScale<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputInstanceScale<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputInstanceScale<'py> {}
 impl<'py> GeometryNodeInputInstanceScale<'py> {
-  pub fn unbind(self) -> GeometryNodeInputInstanceScalePy {
-     GeometryNodeInputInstanceScalePy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInputInstanceScaleOutputNodeSocketVector {

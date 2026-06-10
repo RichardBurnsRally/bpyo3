@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Assign a material to geometry elements.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeSetMaterial<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeSetMaterialPy(pub Py<PyAny>);
-impl Clone for GeometryNodeSetMaterialPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeSetMaterialPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSetMaterial<'py> {
-        GeometryNodeSetMaterial(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeSetMaterial<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeSetMaterial";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeSetMaterial<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeSetMaterial<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeSetMaterial<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Assign a material to geometry elements.
+    GeometryNodeSetMaterial, GeometryNodeSetMaterialPy, "GeometryNodeSetMaterial"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeSetMaterial<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetMaterial<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetMaterial<'py> {}
 impl<'py> GeometryNodeSetMaterial<'py> {
-  pub fn unbind(self) -> GeometryNodeSetMaterialPy {
-     GeometryNodeSetMaterialPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeSetMaterialInputNodeSocketGeometry {

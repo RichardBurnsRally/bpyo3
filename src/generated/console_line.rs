@@ -70,56 +70,11 @@ impl BpyPropCollectionTarget for SetConsoleLineTarget {
     }
 }
 
-/// Input line for the interactive console.
-#[derive(Clone, Debug)]
-pub struct ConsoleLine<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ConsoleLinePy(pub Py<PyAny>);
-impl Clone for ConsoleLinePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ConsoleLinePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ConsoleLine<'py> {
-        ConsoleLine(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ConsoleLine<'py> {
-    const PYTHON_TYPE: &'static str = "ConsoleLine";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ConsoleLine<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ConsoleLine<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ConsoleLine<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Input line for the interactive console.
+    ConsoleLine, ConsoleLinePy, "ConsoleLine"
+);
 impl<'py> ConsoleLine<'py> {
-  pub fn unbind(self) -> ConsoleLinePy {
-     ConsoleLinePy(self.0.unbind())
-  }
     /// Text in the line.
     pub fn get_body(&self) -> PyResult<String> {
         let x = self.bound().getattr("body")?;

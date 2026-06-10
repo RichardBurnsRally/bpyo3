@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Metallic reflection with microfacet distribution, and metallic fresnel.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeBsdfMetallic<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeBsdfMetallicPy(pub Py<PyAny>);
-impl Clone for ShaderNodeBsdfMetallicPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeBsdfMetallicPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeBsdfMetallic<'py> {
-        ShaderNodeBsdfMetallic(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeBsdfMetallic<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeBsdfMetallic";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeBsdfMetallic<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeBsdfMetallic<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeBsdfMetallic<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Metallic reflection with microfacet distribution, and metallic fresnel.
+    ShaderNodeBsdfMetallic, ShaderNodeBsdfMetallicPy, "ShaderNodeBsdfMetallic"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeBsdfMetallic<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeBsdfMetallic<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeBsdfMetallic<'py> {}
 impl<'py> ShaderNodeBsdfMetallic<'py> {
-  pub fn unbind(self) -> ShaderNodeBsdfMetallicPy {
-     ShaderNodeBsdfMetallicPy(self.0.unbind())
-  }
     /// Light scattering distribution on rough surface.
     pub fn get_distribution(&self) -> PyResult<ShaderNodeBsdfMetallicDistribution> {
         let x = self.bound().getattr("distribution")?;

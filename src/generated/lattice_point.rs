@@ -120,56 +120,11 @@ impl BpyPropCollectionTarget for SetLatticePointTarget {
     }
 }
 
-/// Point in the lattice grid.
-#[derive(Clone, Debug)]
-pub struct LatticePoint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LatticePointPy(pub Py<PyAny>);
-impl Clone for LatticePointPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LatticePointPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LatticePoint<'py> {
-        LatticePoint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LatticePoint<'py> {
-    const PYTHON_TYPE: &'static str = "LatticePoint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LatticePoint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LatticePoint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LatticePoint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Point in the lattice grid.
+    LatticePoint, LatticePointPy, "LatticePoint"
+);
 impl<'py> LatticePoint<'py> {
-  pub fn unbind(self) -> LatticePointPy {
-     LatticePointPy(self.0.unbind())
-  }
     /// Selection status.
     pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;

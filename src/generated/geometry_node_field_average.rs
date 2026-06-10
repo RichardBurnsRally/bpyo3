@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Calculate the mean and median of a given field.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeFieldAverage<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeFieldAveragePy(pub Py<PyAny>);
-impl Clone for GeometryNodeFieldAveragePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeFieldAveragePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeFieldAverage<'py> {
-        GeometryNodeFieldAverage(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeFieldAverage<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeFieldAverage";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeFieldAverage<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeFieldAverage<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeFieldAverage<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Calculate the mean and median of a given field.
+    GeometryNodeFieldAverage, GeometryNodeFieldAveragePy, "GeometryNodeFieldAverage"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeFieldAverage<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeFieldAverage<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeFieldAverage<'py> {}
 impl<'py> GeometryNodeFieldAverage<'py> {
-  pub fn unbind(self) -> GeometryNodeFieldAveragePy {
-     GeometryNodeFieldAveragePy(self.0.unbind())
-  }
     /// Type of data the outputs are calculated from.
     pub fn get_data_type(&self) -> PyResult<GeometryNodeFieldAverageDataType> {
         let x = self.bound().getattr("data_type")?;

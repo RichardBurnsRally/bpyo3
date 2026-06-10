@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct SimulationZoneViewerPathElem<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SimulationZoneViewerPathElemPy(pub Py<PyAny>);
-impl Clone for SimulationZoneViewerPathElemPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SimulationZoneViewerPathElemPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SimulationZoneViewerPathElem<'py> {
-        SimulationZoneViewerPathElem(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SimulationZoneViewerPathElem<'py> {
-    const PYTHON_TYPE: &'static str = "SimulationZoneViewerPathElem";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SimulationZoneViewerPathElem<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SimulationZoneViewerPathElem<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SimulationZoneViewerPathElem<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    SimulationZoneViewerPathElem, SimulationZoneViewerPathElemPy, "SimulationZoneViewerPathElem"
+);
 impl<'py> IsViewerPathElem<'py> for SimulationZoneViewerPathElem<'py> {}
 impl<'py> SimulationZoneViewerPathElem<'py> {
-  pub fn unbind(self) -> SimulationZoneViewerPathElemPy {
-     SimulationZoneViewerPathElemPy(self.0.unbind())
-  }
     pub fn get_sim_output_node_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("sim_output_node_id")?;
         x.extract()

@@ -13,60 +13,15 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Extract a string segment from a larger string.
-#[derive(Clone, Debug)]
-pub struct FunctionNodeSliceString<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FunctionNodeSliceStringPy(pub Py<PyAny>);
-impl Clone for FunctionNodeSliceStringPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FunctionNodeSliceStringPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeSliceString<'py> {
-        FunctionNodeSliceString(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FunctionNodeSliceString<'py> {
-    const PYTHON_TYPE: &'static str = "FunctionNodeSliceString";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FunctionNodeSliceString<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FunctionNodeSliceString<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FunctionNodeSliceString<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Extract a string segment from a larger string.
+    FunctionNodeSliceString, FunctionNodeSliceStringPy, "FunctionNodeSliceString"
+);
 impl<'py> IsFunctionNode<'py> for FunctionNodeSliceString<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeSliceString<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeSliceString<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeSliceString<'py> {}
 impl<'py> FunctionNodeSliceString<'py> {
-  pub fn unbind(self) -> FunctionNodeSliceStringPy {
-     FunctionNodeSliceStringPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeSliceStringInputNodeSocketString {

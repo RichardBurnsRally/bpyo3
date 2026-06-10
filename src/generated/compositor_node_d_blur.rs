@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Blur an image along a direction.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeDBlur<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeDBlurPy(pub Py<PyAny>);
-impl Clone for CompositorNodeDBlurPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeDBlurPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeDBlur<'py> {
-        CompositorNodeDBlur(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeDBlur<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeDBlur";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeDBlur<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeDBlur<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeDBlur<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Blur an image along a direction.
+    CompositorNodeDBlur, CompositorNodeDBlurPy, "CompositorNodeDBlur"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeDBlur<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeDBlur<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeDBlur<'py> {}
 impl<'py> CompositorNodeDBlur<'py> {
-  pub fn unbind(self) -> CompositorNodeDBlurPy {
-     CompositorNodeDBlurPy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

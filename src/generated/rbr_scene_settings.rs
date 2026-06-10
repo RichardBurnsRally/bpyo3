@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct RBRSceneSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct RBRSceneSettingsPy(pub Py<PyAny>);
-impl Clone for RBRSceneSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl RBRSceneSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> RBRSceneSettings<'py> {
-        RBRSceneSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for RBRSceneSettings<'py> {
-    const PYTHON_TYPE: &'static str = "RBRSceneSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for RBRSceneSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a RBRSceneSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for RBRSceneSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    RBRSceneSettings, RBRSceneSettingsPy, "RBRSceneSettings"
+);
 impl<'py> IsPropertyGroup<'py> for RBRSceneSettings<'py> {}
 impl<'py> RBRSceneSettings<'py> {
-  pub fn unbind(self) -> RBRSceneSettingsPy {
-     RBRSceneSettingsPy(self.0.unbind())
-  }
     pub fn get_geom_block_specular_glossiness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("geom_block_specular_glossiness")?;
         x.extract()

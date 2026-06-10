@@ -13,55 +13,10 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct BrushCurvesSculptSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BrushCurvesSculptSettingsPy(pub Py<PyAny>);
-impl Clone for BrushCurvesSculptSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BrushCurvesSculptSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> BrushCurvesSculptSettings<'py> {
-        BrushCurvesSculptSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for BrushCurvesSculptSettings<'py> {
-    const PYTHON_TYPE: &'static str = "BrushCurvesSculptSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for BrushCurvesSculptSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a BrushCurvesSculptSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for BrushCurvesSculptSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    BrushCurvesSculptSettings, BrushCurvesSculptSettingsPy, "BrushCurvesSculptSettings"
+);
 impl<'py> BrushCurvesSculptSettings<'py> {
-  pub fn unbind(self) -> BrushCurvesSculptSettingsPy {
-     BrushCurvesSculptSettingsPy(self.0.unbind())
-  }
     /// Number of curves added by the Add brush.
     pub fn get_add_amount(&self) -> PyResult<i64> {
         let x = self.bound().getattr("add_amount")?;

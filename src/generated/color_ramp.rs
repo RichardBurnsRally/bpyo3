@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Color ramp mapping a scalar value to a color.
-#[derive(Clone, Debug)]
-pub struct ColorRamp<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ColorRampPy(pub Py<PyAny>);
-impl Clone for ColorRampPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ColorRampPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ColorRamp<'py> {
-        ColorRamp(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ColorRamp<'py> {
-    const PYTHON_TYPE: &'static str = "ColorRamp";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ColorRamp<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ColorRamp<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ColorRamp<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Color ramp mapping a scalar value to a color.
+    ColorRamp, ColorRampPy, "ColorRamp"
+);
 impl<'py> ColorRamp<'py> {
-  pub fn unbind(self) -> ColorRampPy {
-     ColorRampPy(self.0.unbind())
-  }
     pub fn get_elements(&self) -> PyResult<ColorRampElements<'py>> {
         let x = self.bound().getattr("elements")?;
         x.extract()

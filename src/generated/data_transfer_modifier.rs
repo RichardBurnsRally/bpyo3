@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Modifier transferring some data from a source mesh.
-#[derive(Clone, Debug)]
-pub struct DataTransferModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct DataTransferModifierPy(pub Py<PyAny>);
-impl Clone for DataTransferModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl DataTransferModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> DataTransferModifier<'py> {
-        DataTransferModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for DataTransferModifier<'py> {
-    const PYTHON_TYPE: &'static str = "DataTransferModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for DataTransferModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a DataTransferModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for DataTransferModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Modifier transferring some data from a source mesh.
+    DataTransferModifier, DataTransferModifierPy, "DataTransferModifier"
+);
 impl<'py> IsModifier<'py> for DataTransferModifier<'py> {}
 impl<'py> DataTransferModifier<'py> {
-  pub fn unbind(self) -> DataTransferModifierPy {
-     DataTransferModifierPy(self.0.unbind())
-  }
     /// Object to transfer data from.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;

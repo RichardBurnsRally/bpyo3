@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of capture attribute items.
-#[derive(Clone, Debug)]
-pub struct NodeGeometryCaptureAttributeItems<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeGeometryCaptureAttributeItemsPy(pub Py<PyAny>);
-impl Clone for NodeGeometryCaptureAttributeItemsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeGeometryCaptureAttributeItemsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeGeometryCaptureAttributeItems<'py> {
-        NodeGeometryCaptureAttributeItems(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeGeometryCaptureAttributeItems<'py> {
-    const PYTHON_TYPE: &'static str = "NodeGeometryCaptureAttributeItems";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeGeometryCaptureAttributeItems<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeGeometryCaptureAttributeItems<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeGeometryCaptureAttributeItems<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of capture attribute items.
+    NodeGeometryCaptureAttributeItems, NodeGeometryCaptureAttributeItemsPy, "NodeGeometryCaptureAttributeItems"
+);
 impl<'py> NodeGeometryCaptureAttributeItems<'py> {
-  pub fn unbind(self) -> NodeGeometryCaptureAttributeItemsPy {
-     NodeGeometryCaptureAttributeItemsPy(self.0.unbind())
-  }
     /// Add an item at the end.
     pub fn new(
         &self,

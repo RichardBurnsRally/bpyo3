@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve an integer value indicating the position of each element in the list, starting at zero.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeInputIndex<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeInputIndexPy(pub Py<PyAny>);
-impl Clone for GeometryNodeInputIndexPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeInputIndexPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputIndex<'py> {
-        GeometryNodeInputIndex(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeInputIndex<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeInputIndex";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeInputIndex<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeInputIndex<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeInputIndex<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve an integer value indicating the position of each element in the list, starting at zero.
+    GeometryNodeInputIndex, GeometryNodeInputIndexPy, "GeometryNodeInputIndex"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputIndex<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputIndex<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputIndex<'py> {}
 impl<'py> GeometryNodeInputIndex<'py> {
-  pub fn unbind(self) -> GeometryNodeInputIndexPy {
-     GeometryNodeInputIndexPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInputIndexOutputNodeSocketInt {

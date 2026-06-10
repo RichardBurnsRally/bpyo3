@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Cut, subtract, or join multiple SDF volume grid inputs.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeSDFGridBoolean<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeSDFGridBooleanPy(pub Py<PyAny>);
-impl Clone for GeometryNodeSDFGridBooleanPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeSDFGridBooleanPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeSDFGridBoolean<'py> {
-        GeometryNodeSDFGridBoolean(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeSDFGridBoolean<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeSDFGridBoolean";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeSDFGridBoolean<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeSDFGridBoolean<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeSDFGridBoolean<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Cut, subtract, or join multiple SDF volume grid inputs.
+    GeometryNodeSDFGridBoolean, GeometryNodeSDFGridBooleanPy, "GeometryNodeSDFGridBoolean"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeSDFGridBoolean<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSDFGridBoolean<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSDFGridBoolean<'py> {}
 impl<'py> GeometryNodeSDFGridBoolean<'py> {
-  pub fn unbind(self) -> GeometryNodeSDFGridBooleanPy {
-     GeometryNodeSDFGridBooleanPy(self.0.unbind())
-  }
     pub fn get_operation(&self) -> PyResult<GeometryNodeSDFGridBooleanOperation> {
         let x = self.bound().getattr("operation")?;
         x.extract()

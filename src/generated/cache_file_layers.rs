@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of cache layers.
-#[derive(Clone, Debug)]
-pub struct CacheFileLayers<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CacheFileLayersPy(pub Py<PyAny>);
-impl Clone for CacheFileLayersPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CacheFileLayersPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CacheFileLayers<'py> {
-        CacheFileLayers(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CacheFileLayers<'py> {
-    const PYTHON_TYPE: &'static str = "CacheFileLayers";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CacheFileLayers<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CacheFileLayers<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CacheFileLayers<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of cache layers.
+    CacheFileLayers, CacheFileLayersPy, "CacheFileLayers"
+);
 impl<'py> CacheFileLayers<'py> {
-  pub fn unbind(self) -> CacheFileLayersPy {
-     CacheFileLayersPy(self.0.unbind())
-  }
     /// Active layer of the CacheFile.
     pub fn get_active(&self) -> PyResult<Option<CacheFileLayer<'py>>> {
         let x = self.bound().getattr("active")?;

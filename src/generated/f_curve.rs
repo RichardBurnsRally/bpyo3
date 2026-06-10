@@ -200,56 +200,11 @@ impl BpyPropCollectionTarget for SetFCurveTarget {
     }
 }
 
-/// F-Curve defining values of a period of time.
-#[derive(Clone, Debug)]
-pub struct FCurve<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FCurvePy(pub Py<PyAny>);
-impl Clone for FCurvePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FCurvePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FCurve<'py> {
-        FCurve(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FCurve<'py> {
-    const PYTHON_TYPE: &'static str = "FCurve";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FCurve<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FCurve<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FCurve<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// F-Curve defining values of a period of time.
+    FCurve, FCurvePy, "FCurve"
+);
 impl<'py> FCurve<'py> {
-  pub fn unbind(self) -> FCurvePy {
-     FCurvePy(self.0.unbind())
-  }
     /// Method used for evaluating value of F-Curve outside first and last keyframes.
     pub fn get_extrapolation(&self) -> PyResult<FCurveExtrapolation> {
         let x = self.bound().getattr("extrapolation")?;

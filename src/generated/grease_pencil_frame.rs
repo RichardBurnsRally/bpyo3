@@ -80,56 +80,11 @@ impl BpyPropCollectionTarget for SetGreasePencilFrameTarget {
     }
 }
 
-/// A Grease Pencil keyframe.
-#[derive(Clone, Debug)]
-pub struct GreasePencilFrame<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GreasePencilFramePy(pub Py<PyAny>);
-impl Clone for GreasePencilFramePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GreasePencilFramePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GreasePencilFrame<'py> {
-        GreasePencilFrame(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GreasePencilFrame<'py> {
-    const PYTHON_TYPE: &'static str = "GreasePencilFrame";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GreasePencilFrame<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GreasePencilFrame<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GreasePencilFrame<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// A Grease Pencil keyframe.
+    GreasePencilFrame, GreasePencilFramePy, "GreasePencilFrame"
+);
 impl<'py> GreasePencilFrame<'py> {
-  pub fn unbind(self) -> GreasePencilFramePy {
-     GreasePencilFramePy(self.0.unbind())
-  }
     /// A Grease Pencil drawing.
     pub fn get_drawing(&self) -> PyResult<Option<GreasePencilDrawing<'py>>> {
         let x = self.bound().getattr("drawing")?;

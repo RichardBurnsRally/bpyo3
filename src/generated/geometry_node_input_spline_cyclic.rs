@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve whether each spline endpoint connects to the beginning.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeInputSplineCyclic<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeInputSplineCyclicPy(pub Py<PyAny>);
-impl Clone for GeometryNodeInputSplineCyclicPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeInputSplineCyclicPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputSplineCyclic<'py> {
-        GeometryNodeInputSplineCyclic(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeInputSplineCyclic<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeInputSplineCyclic";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeInputSplineCyclic<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeInputSplineCyclic<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeInputSplineCyclic<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve whether each spline endpoint connects to the beginning.
+    GeometryNodeInputSplineCyclic, GeometryNodeInputSplineCyclicPy, "GeometryNodeInputSplineCyclic"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputSplineCyclic<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputSplineCyclic<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputSplineCyclic<'py> {}
 impl<'py> GeometryNodeInputSplineCyclic<'py> {
-  pub fn unbind(self) -> GeometryNodeInputSplineCyclicPy {
-     GeometryNodeInputSplineCyclicPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInputSplineCyclicOutputNodeSocketBool {

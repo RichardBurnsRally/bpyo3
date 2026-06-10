@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Settings for input devices.
-#[derive(Clone, Debug)]
-pub struct PreferencesInput<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct PreferencesInputPy(pub Py<PyAny>);
-impl Clone for PreferencesInputPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl PreferencesInputPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> PreferencesInput<'py> {
-        PreferencesInput(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for PreferencesInput<'py> {
-    const PYTHON_TYPE: &'static str = "PreferencesInput";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for PreferencesInput<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a PreferencesInput<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for PreferencesInput<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Settings for input devices.
+    PreferencesInput, PreferencesInputPy, "PreferencesInput"
+);
 impl<'py> PreferencesInput<'py> {
-  pub fn unbind(self) -> PreferencesInputPy {
-     PreferencesInputPy(self.0.unbind())
-  }
     /// Which style to use for viewport scaling.
     pub fn get_view_zoom_method(&self) -> PyResult<PreferencesInputViewZoomMethod> {
         let x = self.bound().getattr("view_zoom_method")?;

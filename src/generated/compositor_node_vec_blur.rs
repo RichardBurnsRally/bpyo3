@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Uses the vector speed render pass to blur the image pixels in 2D.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeVecBlur<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeVecBlurPy(pub Py<PyAny>);
-impl Clone for CompositorNodeVecBlurPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeVecBlurPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeVecBlur<'py> {
-        CompositorNodeVecBlur(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeVecBlur<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeVecBlur";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeVecBlur<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeVecBlur<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeVecBlur<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Uses the vector speed render pass to blur the image pixels in 2D.
+    CompositorNodeVecBlur, CompositorNodeVecBlurPy, "CompositorNodeVecBlur"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeVecBlur<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeVecBlur<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeVecBlur<'py> {}
 impl<'py> CompositorNodeVecBlur<'py> {
-  pub fn unbind(self) -> CompositorNodeVecBlurPy {
-     CompositorNodeVecBlurPy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

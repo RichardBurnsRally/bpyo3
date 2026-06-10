@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Driver for the value of a setting based on an external value.
-#[derive(Clone, Debug)]
-pub struct Driver<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct DriverPy(pub Py<PyAny>);
-impl Clone for DriverPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl DriverPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Driver<'py> {
-        Driver(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Driver<'py> {
-    const PYTHON_TYPE: &'static str = "Driver";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Driver<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Driver<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Driver<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Driver for the value of a setting based on an external value.
+    Driver, DriverPy, "Driver"
+);
 impl<'py> Driver<'py> {
-  pub fn unbind(self) -> DriverPy {
-     DriverPy(self.0.unbind())
-  }
     /// Driver type.
     pub fn get_type(&self) -> PyResult<DriverType> {
         let x = self.bound().getattr("type")?;

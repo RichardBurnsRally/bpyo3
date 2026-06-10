@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Constraint influencing Objects inside Rigid Body Simulation.
-#[derive(Clone, Debug)]
-pub struct RigidBodyConstraint<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct RigidBodyConstraintPy(pub Py<PyAny>);
-impl Clone for RigidBodyConstraintPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl RigidBodyConstraintPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> RigidBodyConstraint<'py> {
-        RigidBodyConstraint(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for RigidBodyConstraint<'py> {
-    const PYTHON_TYPE: &'static str = "RigidBodyConstraint";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for RigidBodyConstraint<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a RigidBodyConstraint<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for RigidBodyConstraint<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Constraint influencing Objects inside Rigid Body Simulation.
+    RigidBodyConstraint, RigidBodyConstraintPy, "RigidBodyConstraint"
+);
 impl<'py> RigidBodyConstraint<'py> {
-  pub fn unbind(self) -> RigidBodyConstraintPy {
-     RigidBodyConstraintPy(self.0.unbind())
-  }
     /// Type of Rigid Body Constraint.
     pub fn get_type(&self) -> PyResult<RigidbodyConstraintTypeItems> {
         let x = self.bound().getattr("type")?;

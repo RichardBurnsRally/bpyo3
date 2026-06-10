@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Similar to the Principled BSDF node but uses the specular workflow instead of metallic, which functions by specifying the facing (along normal) reflection color. Energy is not conserved, so the result may not be physically accurate.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeEeveeSpecular<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeEeveeSpecularPy(pub Py<PyAny>);
-impl Clone for ShaderNodeEeveeSpecularPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeEeveeSpecularPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeEeveeSpecular<'py> {
-        ShaderNodeEeveeSpecular(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeEeveeSpecular<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeEeveeSpecular";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeEeveeSpecular<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeEeveeSpecular<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeEeveeSpecular<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Similar to the Principled BSDF node but uses the specular workflow instead of metallic, which functions by specifying the facing (along normal) reflection color. Energy is not conserved, so the result may not be physically accurate.
+    ShaderNodeEeveeSpecular, ShaderNodeEeveeSpecularPy, "ShaderNodeEeveeSpecular"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeEeveeSpecular<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeEeveeSpecular<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeEeveeSpecular<'py> {}
 impl<'py> ShaderNodeEeveeSpecular<'py> {
-  pub fn unbind(self) -> ShaderNodeEeveeSpecularPy {
-     ShaderNodeEeveeSpecularPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeEeveeSpecularInputNodeSocketColor {

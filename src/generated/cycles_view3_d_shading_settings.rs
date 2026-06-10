@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct CyclesView3DShadingSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CyclesView3DShadingSettingsPy(pub Py<PyAny>);
-impl Clone for CyclesView3DShadingSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CyclesView3DShadingSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CyclesView3DShadingSettings<'py> {
-        CyclesView3DShadingSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CyclesView3DShadingSettings<'py> {
-    const PYTHON_TYPE: &'static str = "CyclesView3DShadingSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CyclesView3DShadingSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CyclesView3DShadingSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CyclesView3DShadingSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    CyclesView3DShadingSettings, CyclesView3DShadingSettingsPy, "CyclesView3DShadingSettings"
+);
 impl<'py> IsPropertyGroup<'py> for CyclesView3DShadingSettings<'py> {}
 impl<'py> CyclesView3DShadingSettings<'py> {
-  pub fn unbind(self) -> CyclesView3DShadingSettingsPy {
-     CyclesView3DShadingSettingsPy(self.0.unbind())
-  }
     /// Render pass to show in the 3D Viewport.
     pub fn get_render_pass(&self) -> PyResult<CyclesView3DShadingSettingsRenderPass> {
         let x = self.bound().getattr("render_pass")?;

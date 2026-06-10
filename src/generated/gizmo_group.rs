@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Storage of an operator being executed, or registered after execution.
-#[derive(Clone, Debug)]
-pub struct GizmoGroup<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GizmoGroupPy(pub Py<PyAny>);
-impl Clone for GizmoGroupPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GizmoGroupPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GizmoGroup<'py> {
-        GizmoGroup(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GizmoGroup<'py> {
-    const PYTHON_TYPE: &'static str = "GizmoGroup";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GizmoGroup<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GizmoGroup<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GizmoGroup<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Storage of an operator being executed, or registered after execution.
+    GizmoGroup, GizmoGroupPy, "GizmoGroup"
+);
 impl<'py> GizmoGroup<'py> {
-  pub fn unbind(self) -> GizmoGroupPy {
-     GizmoGroupPy(self.0.unbind())
-  }
     pub fn get_bl_idname(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_idname")?;
         x.extract()

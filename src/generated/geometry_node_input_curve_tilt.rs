@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Retrieve the angle at each control point used to twist the curve's normal around its tangent.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeInputCurveTilt<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeInputCurveTiltPy(pub Py<PyAny>);
-impl Clone for GeometryNodeInputCurveTiltPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeInputCurveTiltPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeInputCurveTilt<'py> {
-        GeometryNodeInputCurveTilt(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeInputCurveTilt<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeInputCurveTilt";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeInputCurveTilt<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeInputCurveTilt<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeInputCurveTilt<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Retrieve the angle at each control point used to twist the curve's normal around its tangent.
+    GeometryNodeInputCurveTilt, GeometryNodeInputCurveTiltPy, "GeometryNodeInputCurveTilt"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeInputCurveTilt<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeInputCurveTilt<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputCurveTilt<'py> {}
 impl<'py> GeometryNodeInputCurveTilt<'py> {
-  pub fn unbind(self) -> GeometryNodeInputCurveTiltPy {
-     GeometryNodeInputCurveTiltPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeInputCurveTiltOutputNodeSocketFloat {

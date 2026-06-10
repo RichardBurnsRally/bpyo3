@@ -13,60 +13,15 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Build a rotation from quaternion components.
-#[derive(Clone, Debug)]
-pub struct FunctionNodeQuaternionToRotation<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FunctionNodeQuaternionToRotationPy(pub Py<PyAny>);
-impl Clone for FunctionNodeQuaternionToRotationPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FunctionNodeQuaternionToRotationPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeQuaternionToRotation<'py> {
-        FunctionNodeQuaternionToRotation(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FunctionNodeQuaternionToRotation<'py> {
-    const PYTHON_TYPE: &'static str = "FunctionNodeQuaternionToRotation";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FunctionNodeQuaternionToRotation<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FunctionNodeQuaternionToRotation<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FunctionNodeQuaternionToRotation<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Build a rotation from quaternion components.
+    FunctionNodeQuaternionToRotation, FunctionNodeQuaternionToRotationPy, "FunctionNodeQuaternionToRotation"
+);
 impl<'py> IsFunctionNode<'py> for FunctionNodeQuaternionToRotation<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeQuaternionToRotation<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeQuaternionToRotation<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeQuaternionToRotation<'py> {}
 impl<'py> FunctionNodeQuaternionToRotation<'py> {
-  pub fn unbind(self) -> FunctionNodeQuaternionToRotationPy {
-     FunctionNodeQuaternionToRotationPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeQuaternionToRotationInputNodeSocketFloat {

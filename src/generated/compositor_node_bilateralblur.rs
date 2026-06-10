@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Adaptively blur image, while retaining sharp edges.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeBilateralblur<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeBilateralblurPy(pub Py<PyAny>);
-impl Clone for CompositorNodeBilateralblurPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeBilateralblurPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeBilateralblur<'py> {
-        CompositorNodeBilateralblur(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeBilateralblur<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeBilateralblur";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeBilateralblur<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeBilateralblur<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeBilateralblur<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Adaptively blur image, while retaining sharp edges.
+    CompositorNodeBilateralblur, CompositorNodeBilateralblurPy, "CompositorNodeBilateralblur"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeBilateralblur<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeBilateralblur<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeBilateralblur<'py> {}
 impl<'py> CompositorNodeBilateralblur<'py> {
-  pub fn unbind(self) -> CompositorNodeBilateralblurPy {
-     CompositorNodeBilateralblurPy(self.0.unbind())
-  }
     pub fn update(
         &self,
     ) -> PyResult<()>

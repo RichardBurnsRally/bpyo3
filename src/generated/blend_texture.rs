@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Procedural color blending texture.
-#[derive(Clone, Debug)]
-pub struct BlendTexture<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BlendTexturePy(pub Py<PyAny>);
-impl Clone for BlendTexturePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BlendTexturePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> BlendTexture<'py> {
-        BlendTexture(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for BlendTexture<'py> {
-    const PYTHON_TYPE: &'static str = "BlendTexture";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for BlendTexture<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a BlendTexture<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for BlendTexture<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Procedural color blending texture.
+    BlendTexture, BlendTexturePy, "BlendTexture"
+);
 impl<'py> IsTexture<'py> for BlendTexture<'py> {}
 impl<'py> IsID<'py> for BlendTexture<'py> {}
 impl<'py> BlendTexture<'py> {
-  pub fn unbind(self) -> BlendTexturePy {
-     BlendTexturePy(self.0.unbind())
-  }
     /// Style of the color blending.
     pub fn get_progression(&self) -> PyResult<BlendTextureProgression> {
         let x = self.bound().getattr("progression")?;

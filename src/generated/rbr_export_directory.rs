@@ -44,56 +44,11 @@ impl BpyPropCollectionTarget for SetRBRExportDirectoryTarget {
     }
 }
 
-#[derive(Clone, Debug)]
-pub struct RBRExportDirectory<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct RBRExportDirectoryPy(pub Py<PyAny>);
-impl Clone for RBRExportDirectoryPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl RBRExportDirectoryPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> RBRExportDirectory<'py> {
-        RBRExportDirectory(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for RBRExportDirectory<'py> {
-    const PYTHON_TYPE: &'static str = "RBRExportDirectory";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for RBRExportDirectory<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a RBRExportDirectory<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for RBRExportDirectory<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    RBRExportDirectory, RBRExportDirectoryPy, "RBRExportDirectory"
+);
 impl<'py> IsPropertyGroup<'py> for RBRExportDirectory<'py> {}
 impl<'py> RBRExportDirectory<'py> {
-  pub fn unbind(self) -> RBRExportDirectoryPy {
-     RBRExportDirectoryPy(self.0.unbind())
-  }
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

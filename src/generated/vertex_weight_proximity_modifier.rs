@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Set the weights of vertices in a group from a target object's distance.
-#[derive(Clone, Debug)]
-pub struct VertexWeightProximityModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct VertexWeightProximityModifierPy(pub Py<PyAny>);
-impl Clone for VertexWeightProximityModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl VertexWeightProximityModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> VertexWeightProximityModifier<'py> {
-        VertexWeightProximityModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for VertexWeightProximityModifier<'py> {
-    const PYTHON_TYPE: &'static str = "VertexWeightProximityModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for VertexWeightProximityModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a VertexWeightProximityModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for VertexWeightProximityModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Set the weights of vertices in a group from a target object's distance.
+    VertexWeightProximityModifier, VertexWeightProximityModifierPy, "VertexWeightProximityModifier"
+);
 impl<'py> IsModifier<'py> for VertexWeightProximityModifier<'py> {}
 impl<'py> VertexWeightProximityModifier<'py> {
-  pub fn unbind(self) -> VertexWeightProximityModifierPy {
-     VertexWeightProximityModifierPy(self.0.unbind())
-  }
     /// Vertex group name.
     pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;

@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Collection of Grease Pencils.
-#[derive(Clone, Debug)]
-pub struct BlendDataGreasePencilsV3<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct BlendDataGreasePencilsV3Py(pub Py<PyAny>);
-impl Clone for BlendDataGreasePencilsV3Py {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl BlendDataGreasePencilsV3Py {
-    pub fn bind<'py>(&self, py: Python<'py>) -> BlendDataGreasePencilsV3<'py> {
-        BlendDataGreasePencilsV3(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for BlendDataGreasePencilsV3<'py> {
-    const PYTHON_TYPE: &'static str = "BlendDataGreasePencilsV3";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for BlendDataGreasePencilsV3<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a BlendDataGreasePencilsV3<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for BlendDataGreasePencilsV3<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Collection of Grease Pencils.
+    BlendDataGreasePencilsV3, BlendDataGreasePencilsV3Py, "BlendDataGreasePencilsV3"
+);
 impl<'py> BlendDataGreasePencilsV3<'py> {
-  pub fn unbind(self) -> BlendDataGreasePencilsV3Py {
-     BlendDataGreasePencilsV3Py(self.0.unbind())
-  }
     /// tag.
     pub fn tag(
         &self,

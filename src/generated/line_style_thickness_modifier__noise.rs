@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Line thickness based on random noise.
-#[derive(Clone, Debug)]
-pub struct LineStyleThicknessModifier_Noise<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LineStyleThicknessModifier_NoisePy(pub Py<PyAny>);
-impl Clone for LineStyleThicknessModifier_NoisePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LineStyleThicknessModifier_NoisePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleThicknessModifier_Noise<'py> {
-        LineStyleThicknessModifier_Noise(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LineStyleThicknessModifier_Noise<'py> {
-    const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier_Noise";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LineStyleThicknessModifier_Noise<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LineStyleThicknessModifier_Noise<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LineStyleThicknessModifier_Noise<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Line thickness based on random noise.
+    LineStyleThicknessModifier_Noise, LineStyleThicknessModifier_NoisePy, "LineStyleThicknessModifier_Noise"
+);
 impl<'py> IsLineStyleThicknessModifier<'py> for LineStyleThicknessModifier_Noise<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleThicknessModifier_Noise<'py> {}
 impl<'py> LineStyleThicknessModifier_Noise<'py> {
-  pub fn unbind(self) -> LineStyleThicknessModifier_NoisePy {
-     LineStyleThicknessModifier_NoisePy(self.0.unbind())
-  }
     /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleThicknessModifierTypeItems> {
         let x = self.bound().getattr("type")?;

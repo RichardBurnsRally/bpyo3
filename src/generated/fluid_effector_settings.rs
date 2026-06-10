@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Smoke collision settings.
-#[derive(Clone, Debug)]
-pub struct FluidEffectorSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FluidEffectorSettingsPy(pub Py<PyAny>);
-impl Clone for FluidEffectorSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FluidEffectorSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FluidEffectorSettings<'py> {
-        FluidEffectorSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FluidEffectorSettings<'py> {
-    const PYTHON_TYPE: &'static str = "FluidEffectorSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FluidEffectorSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FluidEffectorSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FluidEffectorSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Smoke collision settings.
+    FluidEffectorSettings, FluidEffectorSettingsPy, "FluidEffectorSettings"
+);
 impl<'py> FluidEffectorSettings<'py> {
-  pub fn unbind(self) -> FluidEffectorSettingsPy {
-     FluidEffectorSettingsPy(self.0.unbind())
-  }
     /// Change type of effector in the simulation.
     pub fn get_effector_type(&self) -> PyResult<FluidEffectorSettingsEffectorType> {
         let x = self.bound().getattr("effector_type")?;

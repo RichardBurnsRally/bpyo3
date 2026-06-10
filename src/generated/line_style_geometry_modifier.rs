@@ -44,59 +44,12 @@ impl BpyPropCollectionTarget for SetLineStyleGeometryModifierTarget {
     }
 }
 
-/// Base type to define stroke geometry modifiers.
-#[derive(Clone, Debug)]
-pub struct LineStyleGeometryModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LineStyleGeometryModifierPy(pub Py<PyAny>);
-impl Clone for LineStyleGeometryModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LineStyleGeometryModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleGeometryModifier<'py> {
-        LineStyleGeometryModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LineStyleGeometryModifier<'py> {
-    const PYTHON_TYPE: &'static str = "LineStyleGeometryModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LineStyleGeometryModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LineStyleGeometryModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LineStyleGeometryModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Base type to define stroke geometry modifiers.
+    LineStyleGeometryModifier, LineStyleGeometryModifierPy, "LineStyleGeometryModifier"
+);
 impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier<'py> {}
 impl<'py> IsLineStyleGeometryModifier<'py> for LineStyleGeometryModifier<'py> {}
-impl<'py> LineStyleGeometryModifier<'py> {
-  pub fn unbind(self) -> LineStyleGeometryModifierPy {
-     LineStyleGeometryModifierPy(self.0.unbind())
-  }
-}
 /// Base type to define stroke geometry modifiers.
 pub trait IsLineStyleGeometryModifier<'py>: IsLineStyleModifier<'py> {
     /// Name of the modifier.

@@ -13,55 +13,10 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct NodeClosureInputItems<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeClosureInputItemsPy(pub Py<PyAny>);
-impl Clone for NodeClosureInputItemsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeClosureInputItemsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeClosureInputItems<'py> {
-        NodeClosureInputItems(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeClosureInputItems<'py> {
-    const PYTHON_TYPE: &'static str = "NodeClosureInputItems";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeClosureInputItems<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeClosureInputItems<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeClosureInputItems<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    NodeClosureInputItems, NodeClosureInputItemsPy, "NodeClosureInputItems"
+);
 impl<'py> NodeClosureInputItems<'py> {
-  pub fn unbind(self) -> NodeClosureInputItemsPy {
-     NodeClosureInputItemsPy(self.0.unbind())
-  }
     /// Add an item at the end.
     pub fn new(
         &self,

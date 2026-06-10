@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Absorb light as it passes through the volume.
-#[derive(Clone, Debug)]
-pub struct ShaderNodeVolumeAbsorption<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ShaderNodeVolumeAbsorptionPy(pub Py<PyAny>);
-impl Clone for ShaderNodeVolumeAbsorptionPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ShaderNodeVolumeAbsorptionPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ShaderNodeVolumeAbsorption<'py> {
-        ShaderNodeVolumeAbsorption(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ShaderNodeVolumeAbsorption<'py> {
-    const PYTHON_TYPE: &'static str = "ShaderNodeVolumeAbsorption";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ShaderNodeVolumeAbsorption<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ShaderNodeVolumeAbsorption<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ShaderNodeVolumeAbsorption<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Absorb light as it passes through the volume.
+    ShaderNodeVolumeAbsorption, ShaderNodeVolumeAbsorptionPy, "ShaderNodeVolumeAbsorption"
+);
 impl<'py> IsShaderNode<'py> for ShaderNodeVolumeAbsorption<'py> {}
 impl<'py> IsNodeInternal<'py> for ShaderNodeVolumeAbsorption<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeVolumeAbsorption<'py> {}
 impl<'py> ShaderNodeVolumeAbsorption<'py> {
-  pub fn unbind(self) -> ShaderNodeVolumeAbsorptionPy {
-     ShaderNodeVolumeAbsorptionPy(self.0.unbind())
-  }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeVolumeAbsorptionInputNodeSocketColor {

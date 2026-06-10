@@ -13,55 +13,10 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct SpreadsheetTableIDGeometry<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SpreadsheetTableIDGeometryPy(pub Py<PyAny>);
-impl Clone for SpreadsheetTableIDGeometryPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SpreadsheetTableIDGeometryPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SpreadsheetTableIDGeometry<'py> {
-        SpreadsheetTableIDGeometry(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SpreadsheetTableIDGeometry<'py> {
-    const PYTHON_TYPE: &'static str = "SpreadsheetTableIDGeometry";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SpreadsheetTableIDGeometry<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SpreadsheetTableIDGeometry<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SpreadsheetTableIDGeometry<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    SpreadsheetTableIDGeometry, SpreadsheetTableIDGeometryPy, "SpreadsheetTableIDGeometry"
+);
 impl<'py> SpreadsheetTableIDGeometry<'py> {
-  pub fn unbind(self) -> SpreadsheetTableIDGeometryPy {
-     SpreadsheetTableIDGeometryPy(self.0.unbind())
-  }
     pub fn get_object_eval_state(&self) -> PyResult<SpreadsheetTableIDGeometryObjectEvalState> {
         let x = self.bound().getattr("object_eval_state")?;
         x.extract()

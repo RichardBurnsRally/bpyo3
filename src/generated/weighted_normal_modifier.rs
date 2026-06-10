@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct WeightedNormalModifier<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct WeightedNormalModifierPy(pub Py<PyAny>);
-impl Clone for WeightedNormalModifierPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl WeightedNormalModifierPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> WeightedNormalModifier<'py> {
-        WeightedNormalModifier(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for WeightedNormalModifier<'py> {
-    const PYTHON_TYPE: &'static str = "WeightedNormalModifier";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for WeightedNormalModifier<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a WeightedNormalModifier<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for WeightedNormalModifier<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    WeightedNormalModifier, WeightedNormalModifierPy, "WeightedNormalModifier"
+);
 impl<'py> IsModifier<'py> for WeightedNormalModifier<'py> {}
 impl<'py> WeightedNormalModifier<'py> {
-  pub fn unbind(self) -> WeightedNormalModifierPy {
-     WeightedNormalModifierPy(self.0.unbind())
-  }
     /// Corrective factor applied to faces' weights, 50 is neutral, lower values increase weight of weak faces, higher values increase weight of strong faces.
     pub fn get_weight(&self) -> PyResult<i64> {
         let x = self.bound().getattr("weight")?;

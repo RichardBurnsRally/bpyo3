@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Procedural noise texture.
-#[derive(Clone, Debug)]
-pub struct NoiseTexture<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NoiseTexturePy(pub Py<PyAny>);
-impl Clone for NoiseTexturePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NoiseTexturePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NoiseTexture<'py> {
-        NoiseTexture(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NoiseTexture<'py> {
-    const PYTHON_TYPE: &'static str = "NoiseTexture";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NoiseTexture<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NoiseTexture<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NoiseTexture<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Procedural noise texture.
+    NoiseTexture, NoiseTexturePy, "NoiseTexture"
+);
 impl<'py> IsTexture<'py> for NoiseTexture<'py> {}
 impl<'py> IsID<'py> for NoiseTexture<'py> {}
 impl<'py> NoiseTexture<'py> {
-  pub fn unbind(self) -> NoiseTexturePy {
-     NoiseTexturePy(self.0.unbind())
-  }
 }

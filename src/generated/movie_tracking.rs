@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Match-moving data for tracking.
-#[derive(Clone, Debug)]
-pub struct MovieTracking<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MovieTrackingPy(pub Py<PyAny>);
-impl Clone for MovieTrackingPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MovieTrackingPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MovieTracking<'py> {
-        MovieTracking(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MovieTracking<'py> {
-    const PYTHON_TYPE: &'static str = "MovieTracking";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MovieTracking<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MovieTracking<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MovieTracking<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Match-moving data for tracking.
+    MovieTracking, MovieTrackingPy, "MovieTracking"
+);
 impl<'py> MovieTracking<'py> {
-  pub fn unbind(self) -> MovieTrackingPy {
-     MovieTrackingPy(self.0.unbind())
-  }
     pub fn get_settings(&self) -> PyResult<MovieTrackingSettings<'py>> {
         let x = self.bound().getattr("settings")?;
         if x.is_none() {

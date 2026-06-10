@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Quality options for the raytracing pipeline.
-#[derive(Clone, Debug)]
-pub struct RaytraceEEVEE<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct RaytraceEEVEEPy(pub Py<PyAny>);
-impl Clone for RaytraceEEVEEPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl RaytraceEEVEEPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> RaytraceEEVEE<'py> {
-        RaytraceEEVEE(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for RaytraceEEVEE<'py> {
-    const PYTHON_TYPE: &'static str = "RaytraceEEVEE";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for RaytraceEEVEE<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a RaytraceEEVEE<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for RaytraceEEVEE<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Quality options for the raytracing pipeline.
+    RaytraceEEVEE, RaytraceEEVEEPy, "RaytraceEEVEE"
+);
 impl<'py> RaytraceEEVEE<'py> {
-  pub fn unbind(self) -> RaytraceEEVEEPy {
-     RaytraceEEVEEPy(self.0.unbind())
-  }
     /// Determines the number of rays per pixel. Higher resolution uses more memory..
     pub fn get_resolution_scale(&self) -> PyResult<RaytraceEEVEEResolutionScale> {
         let x = self.bound().getattr("resolution_scale")?;

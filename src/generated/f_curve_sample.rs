@@ -90,56 +90,11 @@ impl BpyPropCollectionTarget for SetFCurveSampleTarget {
     }
 }
 
-/// Sample point for F-Curve.
-#[derive(Clone, Debug)]
-pub struct FCurveSample<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FCurveSamplePy(pub Py<PyAny>);
-impl Clone for FCurveSamplePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FCurveSamplePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FCurveSample<'py> {
-        FCurveSample(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FCurveSample<'py> {
-    const PYTHON_TYPE: &'static str = "FCurveSample";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FCurveSample<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FCurveSample<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FCurveSample<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Sample point for F-Curve.
+    FCurveSample, FCurveSamplePy, "FCurveSample"
+);
 impl<'py> FCurveSample<'py> {
-  pub fn unbind(self) -> FCurveSamplePy {
-     FCurveSamplePy(self.0.unbind())
-  }
     /// Selection status.
     pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;

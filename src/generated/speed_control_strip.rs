@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Sequence strip to control the speed of other strips.
-#[derive(Clone, Debug)]
-pub struct SpeedControlStrip<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SpeedControlStripPy(pub Py<PyAny>);
-impl Clone for SpeedControlStripPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SpeedControlStripPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SpeedControlStrip<'py> {
-        SpeedControlStrip(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SpeedControlStrip<'py> {
-    const PYTHON_TYPE: &'static str = "SpeedControlStrip";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SpeedControlStrip<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SpeedControlStrip<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SpeedControlStrip<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Sequence strip to control the speed of other strips.
+    SpeedControlStrip, SpeedControlStripPy, "SpeedControlStrip"
+);
 impl<'py> IsEffectStrip<'py> for SpeedControlStrip<'py> {}
 impl<'py> IsStrip<'py> for SpeedControlStrip<'py> {}
 impl<'py> SpeedControlStrip<'py> {
-  pub fn unbind(self) -> SpeedControlStripPy {
-     SpeedControlStripPy(self.0.unbind())
-  }
     pub fn get_input_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_count")?;
         x.extract()

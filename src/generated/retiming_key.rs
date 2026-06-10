@@ -70,56 +70,11 @@ impl BpyPropCollectionTarget for SetRetimingKeyTarget {
     }
 }
 
-/// Key mapped to particular frame that can be moved to change playback speed.
-#[derive(Clone, Debug)]
-pub struct RetimingKey<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct RetimingKeyPy(pub Py<PyAny>);
-impl Clone for RetimingKeyPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl RetimingKeyPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> RetimingKey<'py> {
-        RetimingKey(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for RetimingKey<'py> {
-    const PYTHON_TYPE: &'static str = "RetimingKey";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for RetimingKey<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a RetimingKey<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for RetimingKey<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Key mapped to particular frame that can be moved to change playback speed.
+    RetimingKey, RetimingKeyPy, "RetimingKey"
+);
 impl<'py> RetimingKey<'py> {
-  pub fn unbind(self) -> RetimingKeyPy {
-     RetimingKeyPy(self.0.unbind())
-  }
     /// Position of retiming key in timeline.
     pub fn get_timeline_frame(&self) -> PyResult<i64> {
         let x = self.bound().getattr("timeline_frame")?;

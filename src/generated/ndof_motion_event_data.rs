@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// NDOF motion data for window manager events.
-#[derive(Clone, Debug)]
-pub struct NDOFMotionEventData<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NDOFMotionEventDataPy(pub Py<PyAny>);
-impl Clone for NDOFMotionEventDataPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NDOFMotionEventDataPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NDOFMotionEventData<'py> {
-        NDOFMotionEventData(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NDOFMotionEventData<'py> {
-    const PYTHON_TYPE: &'static str = "NDOFMotionEventData";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NDOFMotionEventData<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NDOFMotionEventData<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NDOFMotionEventData<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// NDOF motion data for window manager events.
+    NDOFMotionEventData, NDOFMotionEventDataPy, "NDOFMotionEventData"
+);
 impl<'py> NDOFMotionEventData<'py> {
-  pub fn unbind(self) -> NDOFMotionEventDataPy {
-     NDOFMotionEventDataPy(self.0.unbind())
-  }
     /// The translation of this motion event. The range on each axis is [-1 to 1], before being multiplied by the sensitivity preference. This is typically scaled by the time-delta before use..
     pub fn get_translation(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("translation")?;

@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Constant direction parallel ray Light.
-#[derive(Clone, Debug)]
-pub struct SunLight<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct SunLightPy(pub Py<PyAny>);
-impl Clone for SunLightPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl SunLightPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> SunLight<'py> {
-        SunLight(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for SunLight<'py> {
-    const PYTHON_TYPE: &'static str = "SunLight";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for SunLight<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a SunLight<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for SunLight<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Constant direction parallel ray Light.
+    SunLight, SunLightPy, "SunLight"
+);
 impl<'py> IsLight<'py> for SunLight<'py> {}
 impl<'py> IsID<'py> for SunLight<'py> {}
 impl<'py> SunLight<'py> {
-  pub fn unbind(self) -> SunLightPy {
-     SunLightPy(self.0.unbind())
-  }
     /// Angular diameter of the Sun as seen from the Earth.
     pub fn get_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle")?;

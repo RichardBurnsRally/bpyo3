@@ -250,56 +250,11 @@ impl BpyPropCollectionTarget for SetKeyframeTarget {
     }
 }
 
-/// Bézier curve point with two handles defining a Keyframe on an F-Curve.
-#[derive(Clone, Debug)]
-pub struct Keyframe<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct KeyframePy(pub Py<PyAny>);
-impl Clone for KeyframePy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl KeyframePy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> Keyframe<'py> {
-        Keyframe(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for Keyframe<'py> {
-    const PYTHON_TYPE: &'static str = "Keyframe";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for Keyframe<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a Keyframe<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for Keyframe<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Bézier curve point with two handles defining a Keyframe on an F-Curve.
+    Keyframe, KeyframePy, "Keyframe"
+);
 impl<'py> Keyframe<'py> {
-  pub fn unbind(self) -> KeyframePy {
-     KeyframePy(self.0.unbind())
-  }
     /// Left handle selection status.
     pub fn get_select_left_handle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_left_handle")?;

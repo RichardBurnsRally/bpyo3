@@ -13,55 +13,10 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct ObjectLightLinking<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct ObjectLightLinkingPy(pub Py<PyAny>);
-impl Clone for ObjectLightLinkingPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl ObjectLightLinkingPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> ObjectLightLinking<'py> {
-        ObjectLightLinking(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for ObjectLightLinking<'py> {
-    const PYTHON_TYPE: &'static str = "ObjectLightLinking";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for ObjectLightLinking<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a ObjectLightLinking<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for ObjectLightLinking<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    ObjectLightLinking, ObjectLightLinkingPy, "ObjectLightLinking"
+);
 impl<'py> ObjectLightLinking<'py> {
-  pub fn unbind(self) -> ObjectLightLinkingPy {
-     ObjectLightLinkingPy(self.0.unbind())
-  }
     /// Collection which defines light linking relation of this emitter.
     pub fn get_receiver_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("receiver_collection")?;

@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Converts values that are relative to the image size to be in terms of pixels.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeRelativeToPixel<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeRelativeToPixelPy(pub Py<PyAny>);
-impl Clone for CompositorNodeRelativeToPixelPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeRelativeToPixelPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeRelativeToPixel<'py> {
-        CompositorNodeRelativeToPixel(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeRelativeToPixel<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeRelativeToPixel";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeRelativeToPixel<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeRelativeToPixel<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeRelativeToPixel<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Converts values that are relative to the image size to be in terms of pixels.
+    CompositorNodeRelativeToPixel, CompositorNodeRelativeToPixelPy, "CompositorNodeRelativeToPixel"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeRelativeToPixel<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeRelativeToPixel<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeRelativeToPixel<'py> {}
 impl<'py> CompositorNodeRelativeToPixel<'py> {
-  pub fn unbind(self) -> CompositorNodeRelativeToPixelPy {
-     CompositorNodeRelativeToPixelPy(self.0.unbind())
-  }
     /// The type of data.
     pub fn get_data_type(&self) -> PyResult<CompositorNodeRelativeToPixelDataType> {
         let x = self.bound().getattr("data_type")?;

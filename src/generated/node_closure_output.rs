@@ -13,57 +13,12 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct NodeClosureOutput<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct NodeClosureOutputPy(pub Py<PyAny>);
-impl Clone for NodeClosureOutputPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl NodeClosureOutputPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> NodeClosureOutput<'py> {
-        NodeClosureOutput(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for NodeClosureOutput<'py> {
-    const PYTHON_TYPE: &'static str = "NodeClosureOutput";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for NodeClosureOutput<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a NodeClosureOutput<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for NodeClosureOutput<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    NodeClosureOutput, NodeClosureOutputPy, "NodeClosureOutput"
+);
 impl<'py> IsNodeInternal<'py> for NodeClosureOutput<'py> {}
 impl<'py> IsNode<'py> for NodeClosureOutput<'py> {}
 impl<'py> NodeClosureOutput<'py> {
-  pub fn unbind(self) -> NodeClosureOutputPy {
-     NodeClosureOutputPy(self.0.unbind())
-  }
     pub fn get_input_items(&self) -> PyResult<NodeClosureInputItems<'py>> {
         let x = self.bound().getattr("input_items")?;
         x.extract()

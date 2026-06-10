@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// 3D volume grids.
-#[derive(Clone, Debug)]
-pub struct VolumeGrids<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct VolumeGridsPy(pub Py<PyAny>);
-impl Clone for VolumeGridsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl VolumeGridsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> VolumeGrids<'py> {
-        VolumeGrids(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for VolumeGrids<'py> {
-    const PYTHON_TYPE: &'static str = "VolumeGrids";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for VolumeGrids<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a VolumeGrids<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for VolumeGrids<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// 3D volume grids.
+    VolumeGrids, VolumeGridsPy, "VolumeGrids"
+);
 impl<'py> VolumeGrids<'py> {
-  pub fn unbind(self) -> VolumeGridsPy {
-     VolumeGridsPy(self.0.unbind())
-  }
     /// Index of active volume grid.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;

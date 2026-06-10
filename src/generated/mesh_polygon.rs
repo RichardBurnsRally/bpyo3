@@ -220,56 +220,11 @@ impl BpyPropCollectionTarget for SetMeshPolygonTarget {
     }
 }
 
-/// Polygon in a Mesh data-block.
-#[derive(Clone, Debug)]
-pub struct MeshPolygon<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct MeshPolygonPy(pub Py<PyAny>);
-impl Clone for MeshPolygonPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl MeshPolygonPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> MeshPolygon<'py> {
-        MeshPolygon(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for MeshPolygon<'py> {
-    const PYTHON_TYPE: &'static str = "MeshPolygon";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for MeshPolygon<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a MeshPolygon<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for MeshPolygon<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Polygon in a Mesh data-block.
+    MeshPolygon, MeshPolygonPy, "MeshPolygon"
+);
 impl<'py> MeshPolygon<'py> {
-  pub fn unbind(self) -> MeshPolygonPy {
-     MeshPolygonPy(self.0.unbind())
-  }
     /// Vertex indices.
     pub fn get_vertices(&self) -> PyResult<Vec<i64>> {
         let x = self.bound().getattr("vertices")?;

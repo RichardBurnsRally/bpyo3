@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-#[derive(Clone, Debug)]
-pub struct TextureNodeCombineColor<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct TextureNodeCombineColorPy(pub Py<PyAny>);
-impl Clone for TextureNodeCombineColorPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl TextureNodeCombineColorPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> TextureNodeCombineColor<'py> {
-        TextureNodeCombineColor(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for TextureNodeCombineColor<'py> {
-    const PYTHON_TYPE: &'static str = "TextureNodeCombineColor";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for TextureNodeCombineColor<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a TextureNodeCombineColor<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for TextureNodeCombineColor<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    TextureNodeCombineColor, TextureNodeCombineColorPy, "TextureNodeCombineColor"
+);
 impl<'py> IsTextureNode<'py> for TextureNodeCombineColor<'py> {}
 impl<'py> IsNodeInternal<'py> for TextureNodeCombineColor<'py> {}
 impl<'py> IsNode<'py> for TextureNodeCombineColor<'py> {}
 impl<'py> TextureNodeCombineColor<'py> {
-  pub fn unbind(self) -> TextureNodeCombineColorPy {
-     TextureNodeCombineColorPy(self.0.unbind())
-  }
     /// Mode of color processing.
     pub fn get_mode(&self) -> PyResult<NodeCombsepColorItems> {
         let x = self.bound().getattr("mode")?;

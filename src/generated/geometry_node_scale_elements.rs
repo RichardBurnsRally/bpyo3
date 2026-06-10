@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Scale groups of connected edges and faces.
-#[derive(Clone, Debug)]
-pub struct GeometryNodeScaleElements<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct GeometryNodeScaleElementsPy(pub Py<PyAny>);
-impl Clone for GeometryNodeScaleElementsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl GeometryNodeScaleElementsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> GeometryNodeScaleElements<'py> {
-        GeometryNodeScaleElements(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for GeometryNodeScaleElements<'py> {
-    const PYTHON_TYPE: &'static str = "GeometryNodeScaleElements";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for GeometryNodeScaleElements<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a GeometryNodeScaleElements<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for GeometryNodeScaleElements<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Scale groups of connected edges and faces.
+    GeometryNodeScaleElements, GeometryNodeScaleElementsPy, "GeometryNodeScaleElements"
+);
 impl<'py> IsGeometryNode<'py> for GeometryNodeScaleElements<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeScaleElements<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeScaleElements<'py> {}
 impl<'py> GeometryNodeScaleElements<'py> {
-  pub fn unbind(self) -> GeometryNodeScaleElementsPy {
-     GeometryNodeScaleElementsPy(self.0.unbind())
-  }
     /// Element type to transform.
     pub fn get_domain(&self) -> PyResult<GeometryNodeScaleElementsDomain> {
         let x = self.bound().getattr("domain")?;

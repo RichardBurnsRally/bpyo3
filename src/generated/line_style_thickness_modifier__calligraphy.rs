@@ -13,58 +13,13 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Change line thickness so that stroke looks like made with a calligraphic pen.
-#[derive(Clone, Debug)]
-pub struct LineStyleThicknessModifier_Calligraphy<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct LineStyleThicknessModifier_CalligraphyPy(pub Py<PyAny>);
-impl Clone for LineStyleThicknessModifier_CalligraphyPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl LineStyleThicknessModifier_CalligraphyPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> LineStyleThicknessModifier_Calligraphy<'py> {
-        LineStyleThicknessModifier_Calligraphy(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for LineStyleThicknessModifier_Calligraphy<'py> {
-    const PYTHON_TYPE: &'static str = "LineStyleThicknessModifier_Calligraphy";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for LineStyleThicknessModifier_Calligraphy<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a LineStyleThicknessModifier_Calligraphy<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for LineStyleThicknessModifier_Calligraphy<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Change line thickness so that stroke looks like made with a calligraphic pen.
+    LineStyleThicknessModifier_Calligraphy, LineStyleThicknessModifier_CalligraphyPy, "LineStyleThicknessModifier_Calligraphy"
+);
 impl<'py> IsLineStyleThicknessModifier<'py> for LineStyleThicknessModifier_Calligraphy<'py> {}
 impl<'py> IsLineStyleModifier<'py> for LineStyleThicknessModifier_Calligraphy<'py> {}
 impl<'py> LineStyleThicknessModifier_Calligraphy<'py> {
-  pub fn unbind(self) -> LineStyleThicknessModifier_CalligraphyPy {
-     LineStyleThicknessModifier_CalligraphyPy(self.0.unbind())
-  }
     /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleThicknessModifierTypeItems> {
         let x = self.bound().getattr("type")?;

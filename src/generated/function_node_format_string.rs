@@ -13,60 +13,15 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Insert values into a string using a Python and path template compatible formatting syntax.
-#[derive(Clone, Debug)]
-pub struct FunctionNodeFormatString<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct FunctionNodeFormatStringPy(pub Py<PyAny>);
-impl Clone for FunctionNodeFormatStringPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl FunctionNodeFormatStringPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> FunctionNodeFormatString<'py> {
-        FunctionNodeFormatString(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for FunctionNodeFormatString<'py> {
-    const PYTHON_TYPE: &'static str = "FunctionNodeFormatString";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for FunctionNodeFormatString<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a FunctionNodeFormatString<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for FunctionNodeFormatString<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Insert values into a string using a Python and path template compatible formatting syntax.
+    FunctionNodeFormatString, FunctionNodeFormatStringPy, "FunctionNodeFormatString"
+);
 impl<'py> IsFunctionNode<'py> for FunctionNodeFormatString<'py> {}
 impl<'py> IsNodeInternal<'py> for FunctionNodeFormatString<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeFormatString<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeFormatString<'py> {}
 impl<'py> FunctionNodeFormatString<'py> {
-  pub fn unbind(self) -> FunctionNodeFormatStringPy {
-     FunctionNodeFormatStringPy(self.0.unbind())
-  }
     pub fn get_format_items(&self) -> PyResult<NodeFunctionFormatStringItems<'py>> {
         let x = self.bound().getattr("format_items")?;
         x.extract()

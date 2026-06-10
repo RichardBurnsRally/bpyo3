@@ -13,56 +13,11 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Mist settings for a World data-block.
-#[derive(Clone, Debug)]
-pub struct WorldMistSettings<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct WorldMistSettingsPy(pub Py<PyAny>);
-impl Clone for WorldMistSettingsPy {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl WorldMistSettingsPy {
-    pub fn bind<'py>(&self, py: Python<'py>) -> WorldMistSettings<'py> {
-        WorldMistSettings(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for WorldMistSettings<'py> {
-    const PYTHON_TYPE: &'static str = "WorldMistSettings";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for WorldMistSettings<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a WorldMistSettings<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for WorldMistSettings<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Mist settings for a World data-block.
+    WorldMistSettings, WorldMistSettingsPy, "WorldMistSettings"
+);
 impl<'py> WorldMistSettings<'py> {
-  pub fn unbind(self) -> WorldMistSettingsPy {
-     WorldMistSettingsPy(self.0.unbind())
-  }
     /// Occlude objects with the environment color as they are further away.
     pub fn get_use_mist(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mist")?;

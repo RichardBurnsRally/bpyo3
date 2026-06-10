@@ -13,59 +13,14 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
-/// Generate matte for individual objects and materials using Cryptomatte render passes.
-#[derive(Clone, Debug)]
-pub struct CompositorNodeCryptomatteV2<'py>(pub Bound<'py, PyAny>);
-#[derive(Debug)]
-pub struct CompositorNodeCryptomatteV2Py(pub Py<PyAny>);
-impl Clone for CompositorNodeCryptomatteV2Py {
-    fn clone(&self) -> Self {
-        Python::attach(|py| Self(self.0.clone_ref(py)))
-    }
-}
-impl CompositorNodeCryptomatteV2Py {
-    pub fn bind<'py>(&self, py: Python<'py>) -> CompositorNodeCryptomatteV2<'py> {
-        CompositorNodeCryptomatteV2(self.0.bind(py).clone())
-    }
-}
-impl<'py> BpyStruct<'py> for CompositorNodeCryptomatteV2<'py> {
-    const PYTHON_TYPE: &'static str = "CompositorNodeCryptomatteV2";
-    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
-        Self(raw)
-    }
-    fn bound(&self) -> &Bound<'py, PyAny> {
-        &self.0
-    }
-}
-impl<'py> FromPyObject<'_, 'py> for CompositorNodeCryptomatteV2<'py> {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
-        Ok(Self(ob.to_owned()))
-    }
-}
-impl<'a, 'py: 'a> IntoPyObject<'py> for &'a CompositorNodeCryptomatteV2<'py> {
-    type Target = PyAny;
-    type Output = Borrowed<'a, 'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0.as_borrowed())
-    }
-}
-impl<'py> IntoPyObject<'py> for CompositorNodeCryptomatteV2<'py> {
-    type Target = PyAny;
-    type Output = Bound<'py, Self::Target>;
-    type Error = PyErr;
-    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
-        Ok(self.0)
-    }
-}
+bpy_struct!(
+    /// Generate matte for individual objects and materials using Cryptomatte render passes.
+    CompositorNodeCryptomatteV2, CompositorNodeCryptomatteV2Py, "CompositorNodeCryptomatteV2"
+);
 impl<'py> IsCompositorNode<'py> for CompositorNodeCryptomatteV2<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeCryptomatteV2<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeCryptomatteV2<'py> {}
 impl<'py> CompositorNodeCryptomatteV2<'py> {
-  pub fn unbind(self) -> CompositorNodeCryptomatteV2Py {
-     CompositorNodeCryptomatteV2Py(self.0.unbind())
-  }
     /// Where the Cryptomatte passes are loaded from.
     pub fn get_source(&self) -> PyResult<CompositorNodeCryptomatteV2Source> {
         let x = self.bound().getattr("source")?;
