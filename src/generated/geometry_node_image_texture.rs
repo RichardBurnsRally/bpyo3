@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Sample values from an image texture.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeImageTexture<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,17 +66,21 @@ impl<'py> GeometryNodeImageTexture<'py> {
   pub fn unbind(self) -> GeometryNodeImageTexturePy {
      GeometryNodeImageTexturePy(self.0.unbind())
   }
+    /// Method for smoothing values between pixels.
     pub fn get_interpolation(&self) -> PyResult<GeometryNodeImageTextureInterpolation> {
         let x = self.bound().getattr("interpolation")?;
         x.extract()
     }
+    /// Method for smoothing values between pixels.
     pub fn set_interpolation(&self, v: GeometryNodeImageTextureInterpolation) -> PyResult<()> {
         self.bound().setattr("interpolation", v)
     }
+    /// How the image is extrapolated past its original bounds.
     pub fn get_extension(&self) -> PyResult<GeometryNodeImageTextureExtension> {
         let x = self.bound().getattr("extension")?;
         x.extract()
     }
+    /// How the image is extrapolated past its original bounds.
     pub fn set_extension(&self, v: GeometryNodeImageTextureExtension) -> PyResult<()> {
         self.bound().setattr("extension", v)
     }

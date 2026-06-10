@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Modifier to cast to other shapes.
 #[derive(Clone, Debug)]
 pub struct CastModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,24 +64,30 @@ impl<'py> CastModifier<'py> {
   pub fn unbind(self) -> CastModifierPy {
      CastModifierPy(self.0.unbind())
   }
+    /// Target object shape.
     pub fn get_cast_type(&self) -> PyResult<CastModifierCastType> {
         let x = self.bound().getattr("cast_type")?;
         x.extract()
     }
+    /// Target object shape.
     pub fn set_cast_type(&self, v: CastModifierCastType) -> PyResult<()> {
         self.bound().setattr("cast_type", v)
     }
+    /// Control object: if available, its location determines the center of the effect.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
+    /// Control object: if available, its location determines the center of the effect.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
+    /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
+    /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
@@ -105,17 +112,21 @@ impl<'py> CastModifier<'py> {
     pub fn set_use_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_z", v)
     }
+    /// Use radius as size of projection shape (0 = auto).
     pub fn get_use_radius_as_size(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_radius_as_size")?;
         x.extract()
     }
+    /// Use radius as size of projection shape (0 = auto).
     pub fn set_use_radius_as_size(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_radius_as_size", v)
     }
+    /// Use object transform to control projection shape.
     pub fn get_use_transform(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_transform")?;
         x.extract()
     }
+    /// Use object transform to control projection shape.
     pub fn set_use_transform(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_transform", v)
     }
@@ -126,24 +137,30 @@ impl<'py> CastModifier<'py> {
     pub fn set_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("factor", v)
     }
+    /// Only deform vertices within this distance from the center of the effect (leave as 0 for infinite.).
     pub fn get_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("radius")?;
         x.extract()
     }
+    /// Only deform vertices within this distance from the center of the effect (leave as 0 for infinite.).
     pub fn set_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("radius", v)
     }
+    /// Size of projection shape (leave as 0 for auto).
     pub fn get_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
+    /// Size of projection shape (leave as 0 for auto).
     pub fn set_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
+    /// Vertex group name.
     pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
+    /// Vertex group name.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }

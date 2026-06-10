@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Provide a True/False value that can be connected to other nodes in the tree.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeInputBool<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -66,10 +67,12 @@ impl<'py> FunctionNodeInputBool<'py> {
   pub fn unbind(self) -> FunctionNodeInputBoolPy {
      FunctionNodeInputBoolPy(self.0.unbind())
   }
+    /// Input value used for unconnected socket.
     pub fn get_boolean(&self) -> PyResult<bool> {
         let x = self.bound().getattr("boolean")?;
         x.extract()
     }
+    /// Input value used for unconnected socket.
     pub fn set_boolean(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("boolean", v)
     }

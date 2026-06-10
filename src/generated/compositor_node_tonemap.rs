@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Map one set of colors to another in order to approximate the appearance of high dynamic range.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeTonemap<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a cuboid mesh with variable side lengths and subdivisions.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeMeshCube<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

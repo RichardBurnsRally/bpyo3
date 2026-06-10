@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum XrSessionSettingsControllerDrawStyle {
+    /// Draw dark controller.
     Dark,
+    /// Draw light controller.
     Light,
+    /// Draw dark controller with aiming axis ray.
     DarkRay,
+    /// Draw light controller with aiming axis ray.
     LightRay,
 }
 impl XrSessionSettingsControllerDrawStyle {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Geometry socket of a node.
 #[derive(Clone, Debug)]
 pub struct NodeSocketGeometry<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

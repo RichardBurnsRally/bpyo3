@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Set the radius of the curve at each control point.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetCurveRadius<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

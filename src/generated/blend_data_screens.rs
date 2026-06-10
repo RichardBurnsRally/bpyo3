@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of screens.
 #[derive(Clone, Debug)]
 pub struct BlendDataScreens<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataScreens<'py> {
   pub fn unbind(self) -> BlendDataScreensPy {
      BlendDataScreensPy(self.0.unbind())
   }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FluidEffectorSettingsGuideMode {
+    /// Compare velocities from previous frame with new velocities from current frame and keep the maximum.
     Maximum,
+    /// Compare velocities from previous frame with new velocities from current frame and keep the minimum.
     Minimum,
+    /// Always write new guide velocities for every frame (each frame only contains current velocities from guiding objects).
     Override,
+    /// Take average of velocities from previous frame and new velocities from current frame.
     Averaged,
 }
 impl FluidEffectorSettingsGuideMode {

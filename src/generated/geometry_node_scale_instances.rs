@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Scale geometry instances in local or global space.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeScaleInstances<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

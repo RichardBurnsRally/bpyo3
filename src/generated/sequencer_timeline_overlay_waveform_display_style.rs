@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SequencerTimelineOverlayWaveformDisplayStyle {
+    /// Display full waveform.
     FullWaveforms,
+    /// Display upper half of the absolute value waveform.
     HalfWaveforms,
 }
 impl SequencerTimelineOverlayWaveformDisplayStyle {

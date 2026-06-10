@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate points inside a volume.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeDistributePointsInVolume<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

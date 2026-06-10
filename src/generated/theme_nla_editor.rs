@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Theme settings for the NLA Editor.
 #[derive(Clone, Debug)]
 pub struct ThemeNLAEditor<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> ThemeNLAEditor<'py> {
   pub fn unbind(self) -> ThemeNLAEditorPy {
      ThemeNLAEditorPy(self.0.unbind())
   }
+    /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         if x.is_none() {
@@ -76,101 +78,129 @@ impl<'py> ThemeNLAEditor<'py> {
     pub fn set_grid(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("grid", v)
     }
+    /// Animation data-block has active action.
     pub fn get_active_action(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("active_action")?;
         x.extract()
     }
+    /// Animation data-block has active action.
     pub fn set_active_action(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("active_action", v)
     }
+    /// Animation data-block does not have active action.
     pub fn get_active_action_unset(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("active_action_unset")?;
         x.extract()
     }
+    /// Animation data-block does not have active action.
     pub fn set_active_action_unset(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("active_action_unset", v)
     }
+    /// Unselected Action-Clip Strip.
     pub fn get_strips(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("strips")?;
         x.extract()
     }
+    /// Unselected Action-Clip Strip.
     pub fn set_strips(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("strips", v)
     }
+    /// Selected Action-Clip Strip.
     pub fn get_strips_selected(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("strips_selected")?;
         x.extract()
     }
+    /// Selected Action-Clip Strip.
     pub fn set_strips_selected(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("strips_selected", v)
     }
+    /// Unselected Transition Strip.
     pub fn get_transition_strips(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("transition_strips")?;
         x.extract()
     }
+    /// Unselected Transition Strip.
     pub fn set_transition_strips(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("transition_strips", v)
     }
+    /// Selected Transition Strip.
     pub fn get_transition_strips_selected(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("transition_strips_selected")?;
         x.extract()
     }
+    /// Selected Transition Strip.
     pub fn set_transition_strips_selected(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("transition_strips_selected", v)
     }
+    /// Unselected Meta Strip (for grouping related strips).
     pub fn get_meta_strips(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("meta_strips")?;
         x.extract()
     }
+    /// Unselected Meta Strip (for grouping related strips).
     pub fn set_meta_strips(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("meta_strips", v)
     }
+    /// Selected Meta Strip (for grouping related strips).
     pub fn get_meta_strips_selected(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("meta_strips_selected")?;
         x.extract()
     }
+    /// Selected Meta Strip (for grouping related strips).
     pub fn set_meta_strips_selected(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("meta_strips_selected", v)
     }
+    /// Unselected Sound Strip (for timing speaker sounds).
     pub fn get_sound_strips(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("sound_strips")?;
         x.extract()
     }
+    /// Unselected Sound Strip (for timing speaker sounds).
     pub fn set_sound_strips(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("sound_strips", v)
     }
+    /// Selected Sound Strip (for timing speaker sounds).
     pub fn get_sound_strips_selected(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("sound_strips_selected")?;
         x.extract()
     }
+    /// Selected Sound Strip (for timing speaker sounds).
     pub fn set_sound_strips_selected(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("sound_strips_selected", v)
     }
+    /// Color for strip/action being "tweaked" or edited.
     pub fn get_tweak(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("tweak")?;
         x.extract()
     }
+    /// Color for strip/action being "tweaked" or edited.
     pub fn set_tweak(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("tweak", v)
     }
+    /// Warning/error indicator color for strips referencing the strip being tweaked.
     pub fn get_tweak_duplicate(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("tweak_duplicate")?;
         x.extract()
     }
+    /// Warning/error indicator color for strips referencing the strip being tweaked.
     pub fn set_tweak_duplicate(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("tweak_duplicate", v)
     }
+    /// Color of keyframe border.
     pub fn get_keyframe_border(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("keyframe_border")?;
         x.extract()
     }
+    /// Color of keyframe border.
     pub fn set_keyframe_border(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("keyframe_border", v)
     }
+    /// Color of selected keyframe border.
     pub fn get_keyframe_border_selected(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("keyframe_border_selected")?;
         x.extract()
     }
+    /// Color of selected keyframe border.
     pub fn set_keyframe_border_selected(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("keyframe_border_selected", v)
     }

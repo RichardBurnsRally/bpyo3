@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushGpencilSettingsFillExtendMode {
+    /// Extend strokes in straight lines.
     Extend,
+    /// Connect endpoints that are close together.
     Radius,
 }
 impl BrushGpencilSettingsFillExtendMode {

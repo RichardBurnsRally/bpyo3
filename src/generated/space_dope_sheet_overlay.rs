@@ -62,17 +62,21 @@ impl<'py> SpaceDopeSheetOverlay<'py> {
   pub fn unbind(self) -> SpaceDopeSheetOverlayPy {
      SpaceDopeSheetOverlayPy(self.0.unbind())
   }
+    /// Display overlays.
     pub fn get_show_overlays(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_overlays")?;
         x.extract()
     }
+    /// Display overlays.
     pub fn set_show_overlays(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_overlays", v)
     }
+    /// When using scene time synchronization in the sequence editor, display the range of the current scene strip.
     pub fn get_show_scene_strip_range(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_scene_strip_range")?;
         x.extract()
     }
+    /// When using scene time synchronization in the sequence editor, display the range of the current scene strip.
     pub fn set_show_scene_strip_range(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_scene_strip_range", v)
     }

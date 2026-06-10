@@ -15,13 +15,21 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NodeCompareOperationItems {
+    /// True when the first input is smaller than second input.
     LessThan,
+    /// True when the first input is smaller than the second input or equal.
     LessEqual,
+    /// True when the first input is greater than the second input.
     GreaterThan,
+    /// True when the first input is greater than the second input or equal.
     GreaterEqual,
+    /// True when both inputs are approximately equal.
     Equal,
+    /// True when both inputs are not approximately equal.
     NotEqual,
+    /// True when the first input is brighter.
     Brighter,
+    /// True when the first input is darker.
     Darker,
 }
 impl NodeCompareOperationItems {

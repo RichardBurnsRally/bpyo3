@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetByteIntAttributeValueTarget {
     }
 }
 
+/// 8-bit value in geometry attribute.
 #[derive(Clone, Debug)]
 pub struct ByteIntAttributeValue<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

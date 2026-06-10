@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Base type to define modifiers.
 #[derive(Clone, Debug)]
 pub struct LineStyleModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,5 +65,6 @@ impl<'py> LineStyleModifier<'py> {
      LineStyleModifierPy(self.0.unbind())
   }
 }
+/// Base type to define modifiers.
 pub trait IsLineStyleModifier<'py>: BpyStruct<'py> {
 }

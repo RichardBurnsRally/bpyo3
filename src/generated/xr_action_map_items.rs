@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of XR action map items.
 #[derive(Clone, Debug)]
 pub struct XrActionMapItems<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> XrActionMapItems<'py> {
   pub fn unbind(self) -> XrActionMapItemsPy {
      XrActionMapItemsPy(self.0.unbind())
   }
+    /// new.
     pub fn new(
         &self,
         name: &str,
@@ -76,6 +78,7 @@ impl<'py> XrActionMapItems<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// new_from_item.
     pub fn new_from_item(
         &self,
         item: &XrActionMapItem<'py>,
@@ -88,6 +91,7 @@ impl<'py> XrActionMapItems<'py> {
         let result = self.bound().call_method("new_from_item", args, None)?;
         Ok(result.extract()?)
     }
+    /// remove.
     pub fn remove(
         &self,
         item: &XrActionMapItem<'py>,
@@ -100,6 +104,7 @@ impl<'py> XrActionMapItems<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// find.
     pub fn find(
         &self,
         name: &str,

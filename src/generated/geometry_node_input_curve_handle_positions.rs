@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the position of each Bézier control point's handles.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputCurveHandlePositions<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SimpleDeformModifierDeformMethod {
+    /// Rotate around the Z axis of the modifier space.
     Twist,
+    /// Bend the mesh over the Z axis of the modifier space.
     Bend,
+    /// Linearly scale along Z axis of the modifier space.
     Taper,
+    /// Stretch the object along the Z axis of the modifier space.
     Stretch,
 }
 impl SimpleDeformModifierDeformMethod {

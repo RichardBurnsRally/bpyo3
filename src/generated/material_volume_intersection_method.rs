@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MaterialVolumeIntersectionMethod {
+    /// Each face is considered as a medium interface. Gives correct results for manifold geometry that contains no inner parts..
     Fast,
+    /// Faces are considered as medium interface only when they have different consecutive facing. Gives correct results as long as the max ray depth is not exceeded. Have significant memory overhead compared to the fast method..
     Accurate,
 }
 impl MaterialVolumeIntersectionMethod {

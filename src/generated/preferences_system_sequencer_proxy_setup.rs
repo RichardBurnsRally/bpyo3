@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesSystemSequencerProxySetup {
+    /// Set up proxies manually.
     Manual,
+    /// Build proxies for added movie and image strips in each preview size.
     Automatic,
 }
 impl PreferencesSystemSequencerProxySetup {

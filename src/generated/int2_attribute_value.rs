@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetInt2AttributeValueTarget {
     }
 }
 
+/// 2D value in geometry attribute.
 #[derive(Clone, Debug)]
 pub struct Int2AttributeValue<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -119,10 +120,12 @@ impl<'py> Int2AttributeValue<'py> {
   pub fn unbind(self) -> Int2AttributeValuePy {
      Int2AttributeValuePy(self.0.unbind())
   }
+    /// 2D vector.
     pub fn get_value(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }
+    /// 2D vector.
     pub fn set_value(&self, v: [i64; 2]) -> PyResult<()> {
         self.bound().setattr("value", v)
     }

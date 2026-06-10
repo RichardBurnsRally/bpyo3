@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum AttributeDomainPointEdgeFaceCurveItems {
+    /// Attribute on point.
     Point,
+    /// Attribute on mesh edge.
     Edge,
+    /// Attribute on mesh faces.
     Face,
+    /// Attribute on spline.
     Curve,
 }
 impl AttributeDomainPointEdgeFaceCurveItems {

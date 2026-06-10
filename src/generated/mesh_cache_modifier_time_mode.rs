@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MeshCacheModifierTimeMode {
+    /// Control playback using a frame-number (ignoring time FPS and start frame from the file).
     Frame,
+    /// Control playback using time in seconds.
     Time,
+    /// Control playback using a value between 0 and 1.
     Factor,
 }
 impl MeshCacheModifierTimeMode {

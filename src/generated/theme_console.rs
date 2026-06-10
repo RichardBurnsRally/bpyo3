@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Theme settings for the Console.
 #[derive(Clone, Debug)]
 pub struct ThemeConsole<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> ThemeConsole<'py> {
   pub fn unbind(self) -> ThemeConsolePy {
      ThemeConsolePy(self.0.unbind())
   }
+    /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         if x.is_none() {

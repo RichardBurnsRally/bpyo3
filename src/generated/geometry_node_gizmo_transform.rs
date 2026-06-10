@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Show a transform gizmo in the viewport.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeGizmoTransform<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

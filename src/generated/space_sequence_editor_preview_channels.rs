@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceSequenceEditorPreviewChannels {
+    /// Display image with RGB colors and alpha transparency.
     ColorAlpha,
+    /// Display image with RGB colors.
     Color,
 }
 impl SpaceSequenceEditorPreviewChannels {

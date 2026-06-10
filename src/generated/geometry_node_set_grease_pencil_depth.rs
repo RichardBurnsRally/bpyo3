@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Set the Grease Pencil depth order to use.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetGreasePencilDepth<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

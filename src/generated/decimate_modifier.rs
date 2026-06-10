@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Decimation modifier.
 #[derive(Clone, Debug)]
 pub struct DecimateModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -70,83 +71,106 @@ impl<'py> DecimateModifier<'py> {
     pub fn set_decimate_type(&self, v: DecimateModifierDecimateType) -> PyResult<()> {
         self.bound().setattr("decimate_type", v)
     }
+    /// Ratio of triangles to reduce to (collapse only).
     pub fn get_ratio(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ratio")?;
         x.extract()
     }
+    /// Ratio of triangles to reduce to (collapse only).
     pub fn set_ratio(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ratio", v)
     }
+    /// Number of times reduce the geometry (unsubdivide only).
     pub fn get_iterations(&self) -> PyResult<i64> {
         let x = self.bound().getattr("iterations")?;
         x.extract()
     }
+    /// Number of times reduce the geometry (unsubdivide only).
     pub fn set_iterations(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("iterations", v)
     }
+    /// Only dissolve angles below this (planar only).
     pub fn get_angle_limit(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle_limit")?;
         x.extract()
     }
+    /// Only dissolve angles below this (planar only).
     pub fn set_angle_limit(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle_limit", v)
     }
+    /// Vertex group name (collapse only).
     pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
+    /// Vertex group name (collapse only).
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
+    /// Invert vertex group influence (collapse only).
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
+    /// Invert vertex group influence (collapse only).
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
+    /// Keep triangulated faces resulting from decimation (collapse only).
     pub fn get_use_collapse_triangulate(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_collapse_triangulate")?;
         x.extract()
     }
+    /// Keep triangulated faces resulting from decimation (collapse only).
     pub fn set_use_collapse_triangulate(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_collapse_triangulate", v)
     }
+    /// Maintain symmetry on an axis.
     pub fn get_use_symmetry(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_symmetry")?;
         x.extract()
     }
+    /// Maintain symmetry on an axis.
     pub fn set_use_symmetry(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_symmetry", v)
     }
+    /// Axis of symmetry.
     pub fn get_symmetry_axis(&self) -> PyResult<AxisXyzItems> {
         let x = self.bound().getattr("symmetry_axis")?;
         x.extract()
     }
+    /// Axis of symmetry.
     pub fn set_symmetry_axis(&self, v: AxisXyzItems) -> PyResult<()> {
         self.bound().setattr("symmetry_axis", v)
     }
+    /// Vertex group strength.
     pub fn get_vertex_group_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("vertex_group_factor")?;
         x.extract()
     }
+    /// Vertex group strength.
     pub fn set_vertex_group_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("vertex_group_factor", v)
     }
+    /// Dissolve all vertices in between face boundaries (planar only).
     pub fn get_use_dissolve_boundaries(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_dissolve_boundaries")?;
         x.extract()
     }
+    /// Dissolve all vertices in between face boundaries (planar only).
     pub fn set_use_dissolve_boundaries(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_dissolve_boundaries", v)
     }
+    /// Limit merging geometry.
     pub fn get_delimit(&self) -> PyResult<HashSet<MeshDelimitModeItems>> {
         let x = self.bound().getattr("delimit")?;
         x.extract()
     }
+    /// Limit merging geometry.
     pub fn set_delimit(&self, v: HashSet<MeshDelimitModeItems>) -> PyResult<()> {
         self.bound().setattr("delimit", v)
     }
+    /// The current number of faces in the decimated mesh.
     pub fn get_face_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("face_count")?;
         x.extract()

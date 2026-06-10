@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a tangent direction for the Anisotropic BSDF.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTangent<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,24 +66,30 @@ impl<'py> ShaderNodeTangent<'py> {
   pub fn unbind(self) -> ShaderNodeTangentPy {
      ShaderNodeTangentPy(self.0.unbind())
   }
+    /// Method to use for the tangent.
     pub fn get_direction_type(&self) -> PyResult<ShaderNodeTangentDirectionType> {
         let x = self.bound().getattr("direction_type")?;
         x.extract()
     }
+    /// Method to use for the tangent.
     pub fn set_direction_type(&self, v: ShaderNodeTangentDirectionType) -> PyResult<()> {
         self.bound().setattr("direction_type", v)
     }
+    /// Axis for radial tangents.
     pub fn get_axis(&self) -> PyResult<ShaderNodeTangentAxis> {
         let x = self.bound().getattr("axis")?;
         x.extract()
     }
+    /// Axis for radial tangents.
     pub fn set_axis(&self, v: ShaderNodeTangentAxis) -> PyResult<()> {
         self.bound().setattr("axis", v)
     }
+    /// UV Map for tangent generated from UV.
     pub fn get_uv_map(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_map")?;
         x.extract()
     }
+    /// UV Map for tangent generated from UV.
     pub fn set_uv_map(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("uv_map", v)
     }

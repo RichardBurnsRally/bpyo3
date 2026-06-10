@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BakeSettingsDisplacementSpace {
+    /// Bake the displacement in object space.
     Object,
+    /// Bake the displacement in tangent space.
     Tangent,
 }
 impl BakeSettingsDisplacementSpace {

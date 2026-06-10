@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Convert all faces in a mesh to triangular faces.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeTriangulate<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

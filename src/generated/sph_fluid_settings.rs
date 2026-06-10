@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Settings for particle fluids physics.
 #[derive(Clone, Debug)]
 pub struct SPHFluidSettings<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,143 +63,183 @@ impl<'py> SPHFluidSettings<'py> {
   pub fn unbind(self) -> SPHFluidSettingsPy {
      SPHFluidSettingsPy(self.0.unbind())
   }
+    /// The code used to calculate internal forces on particles.
     pub fn get_solver(&self) -> PyResult<SPHFluidSettingsSolver> {
         let x = self.bound().getattr("solver")?;
         x.extract()
     }
+    /// The code used to calculate internal forces on particles.
     pub fn set_solver(&self, v: SPHFluidSettingsSolver) -> PyResult<()> {
         self.bound().setattr("solver", v)
     }
+    /// Spring force.
     pub fn get_spring_force(&self) -> PyResult<f32> {
         let x = self.bound().getattr("spring_force")?;
         x.extract()
     }
+    /// Spring force.
     pub fn set_spring_force(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("spring_force", v)
     }
+    /// Fluid interaction radius.
     pub fn get_fluid_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fluid_radius")?;
         x.extract()
     }
+    /// Fluid interaction radius.
     pub fn set_fluid_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fluid_radius", v)
     }
+    /// Spring rest length (factor of particle radius).
     pub fn get_rest_length(&self) -> PyResult<f32> {
         let x = self.bound().getattr("rest_length")?;
         x.extract()
     }
+    /// Spring rest length (factor of particle radius).
     pub fn set_rest_length(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("rest_length", v)
     }
+    /// Use viscoelastic springs instead of Hooke's springs.
     pub fn get_use_viscoelastic_springs(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_viscoelastic_springs")?;
         x.extract()
     }
+    /// Use viscoelastic springs instead of Hooke's springs.
     pub fn set_use_viscoelastic_springs(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_viscoelastic_springs", v)
     }
+    /// Use the initial length as spring rest length instead of 2 * particle size.
     pub fn get_use_initial_rest_length(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_initial_rest_length")?;
         x.extract()
     }
+    /// Use the initial length as spring rest length instead of 2 * particle size.
     pub fn set_use_initial_rest_length(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_initial_rest_length", v)
     }
+    /// How much the spring rest length can change after the elastic limit is crossed.
     pub fn get_plasticity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("plasticity")?;
         x.extract()
     }
+    /// How much the spring rest length can change after the elastic limit is crossed.
     pub fn set_plasticity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("plasticity", v)
     }
+    /// How much the spring has to be stretched/compressed in order to change its rest length.
     pub fn get_yield_ratio(&self) -> PyResult<f32> {
         let x = self.bound().getattr("yield_ratio")?;
         x.extract()
     }
+    /// How much the spring has to be stretched/compressed in order to change its rest length.
     pub fn set_yield_ratio(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("yield_ratio", v)
     }
+    /// Create springs for this number of frames since particles birth (0 is always).
     pub fn get_spring_frames(&self) -> PyResult<i64> {
         let x = self.bound().getattr("spring_frames")?;
         x.extract()
     }
+    /// Create springs for this number of frames since particles birth (0 is always).
     pub fn set_spring_frames(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("spring_frames", v)
     }
+    /// Linear viscosity.
     pub fn get_linear_viscosity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("linear_viscosity")?;
         x.extract()
     }
+    /// Linear viscosity.
     pub fn set_linear_viscosity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("linear_viscosity", v)
     }
+    /// Creates viscosity for expanding fluid.
     pub fn get_stiff_viscosity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("stiff_viscosity")?;
         x.extract()
     }
+    /// Creates viscosity for expanding fluid.
     pub fn set_stiff_viscosity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("stiff_viscosity", v)
     }
+    /// How incompressible the fluid is (speed of sound).
     pub fn get_stiffness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("stiffness")?;
         x.extract()
     }
+    /// How incompressible the fluid is (speed of sound).
     pub fn set_stiffness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("stiffness", v)
     }
+    /// How strongly the fluid tries to keep from clustering (factor of stiffness).
     pub fn get_repulsion(&self) -> PyResult<f32> {
         let x = self.bound().getattr("repulsion")?;
         x.extract()
     }
+    /// How strongly the fluid tries to keep from clustering (factor of stiffness).
     pub fn set_repulsion(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("repulsion", v)
     }
+    /// Fluid rest density.
     pub fn get_rest_density(&self) -> PyResult<f32> {
         let x = self.bound().getattr("rest_density")?;
         x.extract()
     }
+    /// Fluid rest density.
     pub fn set_rest_density(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("rest_density", v)
     }
+    /// Artificial buoyancy force in negative gravity direction based on pressure differences inside the fluid.
     pub fn get_buoyancy(&self) -> PyResult<f32> {
         let x = self.bound().getattr("buoyancy")?;
         x.extract()
     }
+    /// Artificial buoyancy force in negative gravity direction based on pressure differences inside the fluid.
     pub fn set_buoyancy(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("buoyancy", v)
     }
+    /// Repulsion is a factor of stiffness.
     pub fn get_use_factor_repulsion(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_factor_repulsion")?;
         x.extract()
     }
+    /// Repulsion is a factor of stiffness.
     pub fn set_use_factor_repulsion(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_factor_repulsion", v)
     }
+    /// Density is calculated as a factor of default density (depends on particle size).
     pub fn get_use_factor_density(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_factor_density")?;
         x.extract()
     }
+    /// Density is calculated as a factor of default density (depends on particle size).
     pub fn set_use_factor_density(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_factor_density", v)
     }
+    /// Interaction radius is a factor of 4 * particle size.
     pub fn get_use_factor_radius(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_factor_radius")?;
         x.extract()
     }
+    /// Interaction radius is a factor of 4 * particle size.
     pub fn set_use_factor_radius(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_factor_radius", v)
     }
+    /// Stiff viscosity is a factor of normal viscosity.
     pub fn get_use_factor_stiff_viscosity(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_factor_stiff_viscosity")?;
         x.extract()
     }
+    /// Stiff viscosity is a factor of normal viscosity.
     pub fn set_use_factor_stiff_viscosity(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_factor_stiff_viscosity", v)
     }
+    /// Spring rest length is a factor of 2 * particle size.
     pub fn get_use_factor_rest_length(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_factor_rest_length")?;
         x.extract()
     }
+    /// Spring rest length is a factor of 2 * particle size.
     pub fn set_use_factor_rest_length(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_factor_rest_length", v)
     }

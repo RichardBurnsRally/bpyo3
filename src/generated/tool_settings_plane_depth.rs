@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ToolSettingsPlaneDepth {
+    /// Start placing on the surface, using the 3D cursor position as a fallback.
     Surface,
+    /// Start placement using a point projected onto the orientation axis at the 3D cursor position.
     CursorPlane,
+    /// Start placement using a point projected onto the view plane at the 3D cursor position.
     CursorView,
 }
 impl ToolSettingsPlaneDepth {

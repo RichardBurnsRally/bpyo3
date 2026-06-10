@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of lights.
 #[derive(Clone, Debug)]
 pub struct BlendDataLights<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataLights<'py> {
   pub fn unbind(self) -> BlendDataLightsPy {
      BlendDataLightsPy(self.0.unbind())
   }
+    /// Add a new light to the main database.
     pub fn new<A>(
         &self,
         name: &str,
@@ -77,6 +79,7 @@ impl<'py> BlendDataLights<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(A::unchecked_from_bound(result))
     }
+    /// Remove a light from the current blendfile.
     pub fn remove<T0>(
         &self,
         light: &T0,
@@ -104,6 +107,7 @@ impl<'py> BlendDataLights<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

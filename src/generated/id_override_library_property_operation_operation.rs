@@ -15,12 +15,19 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum IDOverrideLibraryPropertyOperationOperation {
+    /// Does nothing, prevents adding actual overrides (NOT USED).
     Noop,
+    /// Replace value of reference by overriding one.
     Replace,
+    /// Stores and apply difference between reference and local value (NOT USED).
     DiffAdd,
+    /// Stores and apply difference between reference and local value (NOT USED).
     DiffSub,
+    /// Stores and apply multiplication factor between reference and local value (NOT USED).
     FactMultiply,
+    /// Insert a new item into collection after the one referenced in subitem_reference_name/_id or _index.
     InsertAfter,
+    /// Insert a new item into collection before the one referenced in subitem_reference_name/_id or _index (NOT USED).
     InsertBefore,
 }
 impl IDOverrideLibraryPropertyOperationOperation {

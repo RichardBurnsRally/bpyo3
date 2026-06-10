@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SnapAnimationElementItems {
+    /// Snap to frame.
     Frame,
+    /// Snap to seconds.
     Second,
+    /// Snap to nearest marker.
     Marker,
 }
 impl SnapAnimationElementItems {

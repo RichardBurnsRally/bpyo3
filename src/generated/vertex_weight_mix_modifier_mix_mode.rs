@@ -15,14 +15,23 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum VertexWeightMixModifierMixMode {
+    /// Replace VGroup A's weights by VGroup B's ones.
     Set,
+    /// Add VGroup B's weights to VGroup A's ones.
     Add,
+    /// Subtract VGroup B's weights from VGroup A's ones.
     Sub,
+    /// Multiply VGroup A's weights by VGroup B's ones.
     Mul,
+    /// Divide VGroup A's weights by VGroup B's ones.
     Div,
+    /// Difference between VGroup A's and VGroup B's weights.
     Dif,
+    /// Average value of VGroup A's and VGroup B's weights.
     Avg,
+    /// Minimum of VGroup A's and VGroup B's weights.
     Min,
+    /// Maximum of VGroup A's and VGroup B's weights.
     Max,
 }
 impl VertexWeightMixModifierMixMode {

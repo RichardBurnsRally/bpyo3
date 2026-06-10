@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Sequence strip to load a video from a mask.
 #[derive(Clone, Debug)]
 pub struct MaskStrip<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,52 +64,66 @@ impl<'py> MaskStrip<'py> {
   pub fn unbind(self) -> MaskStripPy {
      MaskStripPy(self.0.unbind())
   }
+    /// Mask that this strip uses.
     pub fn get_mask(&self) -> PyResult<Option<Mask<'py>>> {
         let x = self.bound().getattr("mask")?;
         x.extract()
     }
+    /// Mask that this strip uses.
     pub fn set_mask(&self, v: Option<&Mask<'py>>) -> PyResult<()> {
         self.bound().setattr("mask", v)
     }
+    /// Remove fields from video movies.
     pub fn get_use_deinterlace(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_deinterlace")?;
         x.extract()
     }
+    /// Remove fields from video movies.
     pub fn set_use_deinterlace(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_deinterlace", v)
     }
+    /// Representation of alpha information in the RGBA pixels.
     pub fn get_alpha_mode(&self) -> PyResult<MaskStripAlphaMode> {
         let x = self.bound().getattr("alpha_mode")?;
         x.extract()
     }
+    /// Representation of alpha information in the RGBA pixels.
     pub fn set_alpha_mode(&self, v: MaskStripAlphaMode) -> PyResult<()> {
         self.bound().setattr("alpha_mode", v)
     }
+    /// Flip on the X axis.
     pub fn get_use_flip_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_flip_x")?;
         x.extract()
     }
+    /// Flip on the X axis.
     pub fn set_use_flip_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_flip_x", v)
     }
+    /// Flip on the Y axis.
     pub fn get_use_flip_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_flip_y")?;
         x.extract()
     }
+    /// Flip on the Y axis.
     pub fn set_use_flip_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_flip_y", v)
     }
+    /// Convert input to float data.
     pub fn get_use_float(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_float")?;
         x.extract()
     }
+    /// Convert input to float data.
     pub fn set_use_float(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_float", v)
     }
+    /// Reverse frame order.
     pub fn get_use_reverse_frames(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_reverse_frames")?;
         x.extract()
     }
+    /// Reverse frame order.
     pub fn set_use_reverse_frames(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_reverse_frames", v)
     }
@@ -119,24 +134,30 @@ impl<'py> MaskStrip<'py> {
     pub fn set_color_multiply(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("color_multiply", v)
     }
+    /// Multiply alpha along with color channels.
     pub fn get_multiply_alpha(&self) -> PyResult<bool> {
         let x = self.bound().getattr("multiply_alpha")?;
         x.extract()
     }
+    /// Multiply alpha along with color channels.
     pub fn set_multiply_alpha(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("multiply_alpha", v)
     }
+    /// Adjust the intensity of the input's color.
     pub fn get_color_saturation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("color_saturation")?;
         x.extract()
     }
+    /// Adjust the intensity of the input's color.
     pub fn set_color_saturation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("color_saturation", v)
     }
+    /// Only display every nth frame.
     pub fn get_strobe(&self) -> PyResult<f32> {
         let x = self.bound().getattr("strobe")?;
         x.extract()
     }
+    /// Only display every nth frame.
     pub fn set_strobe(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("strobe", v)
     }
@@ -154,17 +175,21 @@ impl<'py> MaskStrip<'py> {
         }
         x.extract()
     }
+    /// Animation start offset (trim start).
     pub fn get_animation_offset_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("animation_offset_start")?;
         x.extract()
     }
+    /// Animation start offset (trim start).
     pub fn set_animation_offset_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("animation_offset_start", v)
     }
+    /// Animation end offset (trim end).
     pub fn get_animation_offset_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("animation_offset_end")?;
         x.extract()
     }
+    /// Animation end offset (trim end).
     pub fn set_animation_offset_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("animation_offset_end", v)
     }

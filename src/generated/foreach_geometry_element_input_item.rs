@@ -120,6 +120,7 @@ impl<'py> ForeachGeometryElementInputItem<'py> {
     pub fn set_socket_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("socket_type", v)
     }
+    /// Color of the corresponding socket type in the node editor.
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()

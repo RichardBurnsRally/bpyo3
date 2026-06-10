@@ -93,10 +93,12 @@ impl<'py> XrComponentPath<'py> {
   pub fn unbind(self) -> XrComponentPathPy {
      XrComponentPathPy(self.0.unbind())
   }
+    /// OpenXR component path.
     pub fn get_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("path")?;
         x.extract()
     }
+    /// OpenXR component path.
     pub fn set_path(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("path", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Lambertian emission shader.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeEmission<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -23,10 +23,15 @@ pub enum WorkspaceObjectModeItems {
     WeightPaint,
     TexturePaint,
     ParticleEdit,
+    /// Edit Grease Pencil Strokes.
     EditGpencil,
+    /// Sculpt Grease Pencil Strokes.
     SculptGreasePencil,
+    /// Paint Grease Pencil Strokes.
     PaintGreasePencil,
+    /// Grease Pencil Vertex Paint Strokes.
     VertexGreasePencil,
+    /// Grease Pencil Weight Paint Strokes.
     WeightGreasePencil,
 }
 impl WorkspaceObjectModeItems {

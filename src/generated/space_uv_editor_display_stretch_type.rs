@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceUVEditorDisplayStretchType {
+    /// Angular distortion between UV and 3D angles.
     Angle,
+    /// Area distortion between UV and 3D faces.
     Area,
 }
 impl SpaceUVEditorDisplayStretchType {

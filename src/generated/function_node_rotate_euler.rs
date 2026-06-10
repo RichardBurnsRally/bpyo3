@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Apply a secondary Euler rotation to a given Euler rotation.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeRotateEuler<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -66,17 +67,21 @@ impl<'py> FunctionNodeRotateEuler<'py> {
   pub fn unbind(self) -> FunctionNodeRotateEulerPy {
      FunctionNodeRotateEulerPy(self.0.unbind())
   }
+    /// Method used to describe the rotation.
     pub fn get_rotation_type(&self) -> PyResult<FunctionNodeRotateEulerRotationType> {
         let x = self.bound().getattr("rotation_type")?;
         x.extract()
     }
+    /// Method used to describe the rotation.
     pub fn set_rotation_type(&self, v: FunctionNodeRotateEulerRotationType) -> PyResult<()> {
         self.bound().setattr("rotation_type", v)
     }
+    /// Base orientation for rotation.
     pub fn get_space(&self) -> PyResult<FunctionNodeRotateEulerSpace> {
         let x = self.bound().getattr("space")?;
         x.extract()
     }
+    /// Base orientation for rotation.
     pub fn set_space(&self, v: FunctionNodeRotateEulerSpace) -> PyResult<()> {
         self.bound().setattr("space", v)
     }

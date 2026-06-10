@@ -15,15 +15,25 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SnapElementItems {
+    /// Snap to increments.
     Increment,
+    /// Snap to grid.
     Grid,
+    /// Snap to vertices.
     Vertex,
+    /// Snap to edges.
     Edge,
+    /// Snap by projecting onto faces.
     Face,
+    /// Snap to volume.
     Volume,
+    /// Snap to the middle of edges.
     EdgeMidpoint,
+    /// Snap to the nearest point on an edge.
     EdgePerpendicular,
+    /// Snap by projecting onto faces.
     FaceProject,
+    /// Snap to nearest point on faces.
     FaceNearest,
 }
 impl SnapElementItems {

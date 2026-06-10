@@ -140,6 +140,7 @@ impl BpyPropCollectionTarget for SetLayerCollectionTarget {
     }
 }
 
+/// Layer collection.
 #[derive(Clone, Debug)]
 pub struct LayerCollection<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -189,6 +190,7 @@ impl<'py> LayerCollection<'py> {
   pub fn unbind(self) -> LayerCollectionPy {
      LayerCollectionPy(self.0.unbind())
   }
+    /// Collection this layer collection is wrapping.
     pub fn get_collection(&self) -> PyResult<Collection<'py>> {
         let x = self.bound().getattr("collection")?;
         if x.is_none() {
@@ -196,46 +198,58 @@ impl<'py> LayerCollection<'py> {
         }
         x.extract()
     }
+    /// Name of this layer collection (same as its collection one).
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Layer collection children.
     pub fn get_children(&self) -> PyResult<BpyPropCollection<'py, LayerCollection<'py>>> {
         let x = self.bound().getattr("children")?;
         x.extract()
     }
+    /// Exclude from view layer.
     pub fn get_exclude(&self) -> PyResult<bool> {
         let x = self.bound().getattr("exclude")?;
         x.extract()
     }
+    /// Exclude from view layer.
     pub fn set_exclude(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("exclude", v)
     }
+    /// Mask out objects in collection from view layer.
     pub fn get_holdout(&self) -> PyResult<bool> {
         let x = self.bound().getattr("holdout")?;
         x.extract()
     }
+    /// Mask out objects in collection from view layer.
     pub fn set_holdout(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("holdout", v)
     }
+    /// Objects in collection only contribute indirectly (through shadows and reflections) in the view layer.
     pub fn get_indirect_only(&self) -> PyResult<bool> {
         let x = self.bound().getattr("indirect_only")?;
         x.extract()
     }
+    /// Objects in collection only contribute indirectly (through shadows and reflections) in the view layer.
     pub fn set_indirect_only(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("indirect_only", v)
     }
+    /// Temporarily hide in viewport.
     pub fn get_hide_viewport(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide_viewport")?;
         x.extract()
     }
+    /// Temporarily hide in viewport.
     pub fn set_hide_viewport(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide_viewport", v)
     }
+    /// Whether this collection is visible for the view layer, take into account the collection parent.
     pub fn get_is_visible(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_visible")?;
         x.extract()
     }
+    /// Whether this collection is visible, take into account the collection parent and the viewport.
     pub fn visible_get(
         &self,
     ) -> PyResult<(bool)>

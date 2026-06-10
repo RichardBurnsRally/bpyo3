@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Change the type of curves.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCurveSplineType<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeCurveSplineType<'py> {
   pub fn unbind(self) -> GeometryNodeCurveSplineTypePy {
      GeometryNodeCurveSplineTypePy(self.0.unbind())
   }
+    /// The curve type to change the selected curves to.
     pub fn get_spline_type(&self) -> PyResult<CurvesTypeItems> {
         let x = self.bound().getattr("spline_type")?;
         x.extract()
     }
+    /// The curve type to change the selected curves to.
     pub fn set_spline_type(&self, v: CurvesTypeItems) -> PyResult<()> {
         self.bound().setattr("spline_type", v)
     }

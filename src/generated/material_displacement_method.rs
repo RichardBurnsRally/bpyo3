@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MaterialDisplacementMethod {
+    /// Bump mapping to simulate the appearance of displacement.
     Bump,
+    /// Use true displacement of surface only, requires fine subdivision.
     Displacement,
+    /// Combination of true displacement and bump mapping for finer detail.
     Both,
 }
 impl MaterialDisplacementMethod {

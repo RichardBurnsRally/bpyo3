@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a string representation of the given input value.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeValueToString<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

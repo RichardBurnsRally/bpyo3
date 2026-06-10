@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Invert colors, producing a negative.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeInvert<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

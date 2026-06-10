@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Perform bitwise operations on 32-bit integers.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeBitMath<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

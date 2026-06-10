@@ -15,12 +15,19 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CameraPanoramaType {
+    /// Spherical camera for environment maps, also known as Lat Long panorama.
     Equirectangular,
+    /// Single face of an equiangular cubemap.
     EquiangularCubemapFace,
+    /// Mirror ball mapping for environment maps.
     Mirrorball,
+    /// Ideal for fulldomes, ignore the sensor dimensions.
     FisheyeEquidistant,
+    /// Similar to most fisheye modern lens, takes sensor dimensions into consideration.
     FisheyeEquisolid,
+    /// Defines the lens projection as polynomial to allow real world camera lenses to be mimicked.
     FisheyeLensPolynomial,
+    /// Projection onto a virtual cylinder from its center, similar as a rotating panoramic camera.
     CentralCylindrical,
 }
 impl CameraPanoramaType {

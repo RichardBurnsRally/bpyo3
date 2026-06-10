@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ToolSettingsVertexGroupSubset {
+    /// All Vertex Groups.
     All,
+    /// Vertex Groups assigned to Deform Bones.
     BoneDeform,
+    /// Vertex Groups assigned to non Deform Bones.
     OtherDeform,
 }
 impl ToolSettingsVertexGroupSubset {

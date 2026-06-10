@@ -16,7 +16,9 @@ use super::*;
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ToolSettingsVertexGroupUser {
     None,
+    /// Show vertices with no weights in the active group.
     Active,
+    /// Show vertices with no weights in any group.
     All,
 }
 impl ToolSettingsVertexGroupUser {

@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesFilePathsFilePreviewType {
+    /// Do not create blend previews.
     None,
+    /// Automatically select best preview type.
     Auto,
+    /// Capture the entire window.
     Screenshot,
+    /// Workbench render of scene.
     Camera,
 }
 impl PreferencesFilePathsFilePreviewType {

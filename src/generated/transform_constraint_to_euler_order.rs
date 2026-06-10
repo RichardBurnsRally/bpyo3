@@ -15,12 +15,19 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum TransformConstraintToEulerOrder {
+    /// Euler using the default rotation order.
     Auto,
+    /// Euler using the XYZ rotation order.
     Xyz,
+    /// Euler using the XZY rotation order.
     Xzy,
+    /// Euler using the YXZ rotation order.
     Yxz,
+    /// Euler using the YZX rotation order.
     Yzx,
+    /// Euler using the ZXY rotation order.
     Zxy,
+    /// Euler using the ZYX rotation order.
     Zyx,
 }
 impl TransformConstraintToEulerOrder {

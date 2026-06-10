@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Expose connected data from inside a node group as inputs to its interface.
 #[derive(Clone, Debug)]
 pub struct NodeGroupInput<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

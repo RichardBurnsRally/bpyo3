@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BeztripleInterpolationEasingItems {
+    /// Easing type is chosen automatically based on what the type of interpolation used (e.g. Ease In for transitional types, and Ease Out for dynamic effects).
     Auto,
+    /// Only on the end closest to the next keyframe.
     EaseIn,
+    /// Only on the end closest to the first keyframe.
     EaseOut,
+    /// Segment between both keyframes.
     EaseInOut,
 }
 impl BeztripleInterpolationEasingItems {

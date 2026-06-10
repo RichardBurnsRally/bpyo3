@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum WindowManagerAddonSupport {
+    /// Officially supported.
     Official,
+    /// Maintained by community developers.
     Community,
 }
 impl WindowManagerAddonSupport {

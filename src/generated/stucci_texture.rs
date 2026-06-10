@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Procedural noise texture.
 #[derive(Clone, Debug)]
 pub struct StucciTexture<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,24 +65,30 @@ impl<'py> StucciTexture<'py> {
   pub fn unbind(self) -> StucciTexturePy {
      StucciTexturePy(self.0.unbind())
   }
+    /// Turbulence of the noise.
     pub fn get_turbulence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("turbulence")?;
         x.extract()
     }
+    /// Turbulence of the noise.
     pub fn set_turbulence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("turbulence", v)
     }
+    /// Noise basis used for turbulence.
     pub fn get_noise_basis(&self) -> PyResult<StucciTextureNoiseBasis> {
         let x = self.bound().getattr("noise_basis")?;
         x.extract()
     }
+    /// Noise basis used for turbulence.
     pub fn set_noise_basis(&self, v: StucciTextureNoiseBasis) -> PyResult<()> {
         self.bound().setattr("noise_basis", v)
     }
+    /// Scaling for noise input.
     pub fn get_noise_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("noise_scale")?;
         x.extract()
     }
+    /// Scaling for noise input.
     pub fn set_noise_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("noise_scale", v)
     }

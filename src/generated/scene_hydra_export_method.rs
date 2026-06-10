@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SceneHydraExportMethod {
+    /// Fast interactive editing through native Hydra integration.
     Hydra,
+    /// Export scene through USD file, for accurate comparison with USD file export.
     Usd,
 }
 impl SceneHydraExportMethod {

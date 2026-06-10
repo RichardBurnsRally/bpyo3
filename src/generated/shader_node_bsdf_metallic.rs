@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Metallic reflection with microfacet distribution, and metallic fresnel.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfMetallic<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,17 +66,21 @@ impl<'py> ShaderNodeBsdfMetallic<'py> {
   pub fn unbind(self) -> ShaderNodeBsdfMetallicPy {
      ShaderNodeBsdfMetallicPy(self.0.unbind())
   }
+    /// Light scattering distribution on rough surface.
     pub fn get_distribution(&self) -> PyResult<ShaderNodeBsdfMetallicDistribution> {
         let x = self.bound().getattr("distribution")?;
         x.extract()
     }
+    /// Light scattering distribution on rough surface.
     pub fn set_distribution(&self, v: ShaderNodeBsdfMetallicDistribution) -> PyResult<()> {
         self.bound().setattr("distribution", v)
     }
+    /// Fresnel method used to tint the metal.
     pub fn get_fresnel_type(&self) -> PyResult<ShaderNodeBsdfMetallicFresnelType> {
         let x = self.bound().getattr("fresnel_type")?;
         x.extract()
     }
+    /// Fresnel method used to tint the metal.
     pub fn set_fresnel_type(&self, v: ShaderNodeBsdfMetallicFresnelType) -> PyResult<()> {
         self.bound().setattr("fresnel_type", v)
     }

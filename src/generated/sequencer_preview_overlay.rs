@@ -62,31 +62,39 @@ impl<'py> SequencerPreviewOverlay<'py> {
   pub fn unbind(self) -> SequencerPreviewOverlayPy {
      SequencerPreviewOverlayPy(self.0.unbind())
   }
+    /// Show TV title safe and action safe areas in preview.
     pub fn get_show_safe_areas(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_safe_areas")?;
         x.extract()
     }
+    /// Show TV title safe and action safe areas in preview.
     pub fn set_show_safe_areas(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_safe_areas", v)
     }
+    /// Show safe areas to fit content in a different aspect ratio.
     pub fn get_show_safe_center(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_safe_center")?;
         x.extract()
     }
+    /// Show safe areas to fit content in a different aspect ratio.
     pub fn set_show_safe_center(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_safe_center", v)
     }
+    /// Show metadata of first visible strip.
     pub fn get_show_metadata(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_metadata")?;
         x.extract()
     }
+    /// Show metadata of first visible strip.
     pub fn set_show_metadata(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_metadata", v)
     }
+    /// Show annotations for this view.
     pub fn get_show_annotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_annotation")?;
         x.extract()
     }
+    /// Show annotations for this view.
     pub fn set_show_annotation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_annotation", v)
     }

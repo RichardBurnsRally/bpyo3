@@ -120,24 +120,30 @@ impl<'py> CyclesDeviceSettings<'py> {
   pub fn unbind(self) -> CyclesDeviceSettingsPy {
      CyclesDeviceSettingsPy(self.0.unbind())
   }
+    /// Unique identifier of the device.
     pub fn get_id(&self) -> PyResult<String> {
         let x = self.bound().getattr("id")?;
         x.extract()
     }
+    /// Unique identifier of the device.
     pub fn set_id(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("id", v)
     }
+    /// Name of the device.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Name of the device.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Use device for rendering.
     pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
+    /// Use device for rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate an arbitrary number copies of each selected input element.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeDuplicateElements<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeDuplicateElements<'py> {
   pub fn unbind(self) -> GeometryNodeDuplicateElementsPy {
      GeometryNodeDuplicateElementsPy(self.0.unbind())
   }
+    /// Which domain to duplicate.
     pub fn get_domain(&self) -> PyResult<GeometryNodeDuplicateElementsDomain> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
+    /// Which domain to duplicate.
     pub fn set_domain(&self, v: GeometryNodeDuplicateElementsDomain) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }

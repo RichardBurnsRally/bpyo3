@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Perform various math operations on the given integer inputs.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeIntegerMath<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

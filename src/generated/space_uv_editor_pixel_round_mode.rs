@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceUVEditorPixelRoundMode {
+    /// Don't round to pixels.
     Disabled,
+    /// Round to pixel corners.
     Corner,
+    /// Round to pixel centers.
     Center,
 }
 impl SpaceUVEditorPixelRoundMode {

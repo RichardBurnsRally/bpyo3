@@ -270,6 +270,7 @@ impl BpyPropCollectionTarget for SetMetaElementTarget {
     }
 }
 
+/// Blobby element in a metaball data-block.
 #[derive(Clone, Debug)]
 pub struct MetaElement<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -319,10 +320,12 @@ impl<'py> MetaElement<'py> {
   pub fn unbind(self) -> MetaElementPy {
      MetaElementPy(self.0.unbind())
   }
+    /// Metaball type.
     pub fn get_type(&self) -> PyResult<MetaelemTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Metaball type.
     pub fn set_type(&self, v: MetaelemTypeItems) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
@@ -333,10 +336,12 @@ impl<'py> MetaElement<'py> {
     pub fn set_co(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("co", v)
     }
+    /// Normalized quaternion rotation.
     pub fn get_rotation(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
+    /// Normalized quaternion rotation.
     pub fn set_rotation(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("rotation", v)
     }
@@ -347,59 +352,75 @@ impl<'py> MetaElement<'py> {
     pub fn set_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("radius", v)
     }
+    /// Size of element, use of components depends on element type.
     pub fn get_size_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("size_x")?;
         x.extract()
     }
+    /// Size of element, use of components depends on element type.
     pub fn set_size_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("size_x", v)
     }
+    /// Size of element, use of components depends on element type.
     pub fn get_size_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("size_y")?;
         x.extract()
     }
+    /// Size of element, use of components depends on element type.
     pub fn set_size_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("size_y", v)
     }
+    /// Size of element, use of components depends on element type.
     pub fn get_size_z(&self) -> PyResult<f32> {
         let x = self.bound().getattr("size_z")?;
         x.extract()
     }
+    /// Size of element, use of components depends on element type.
     pub fn set_size_z(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("size_z", v)
     }
+    /// Stiffness defines how much of the element to fill.
     pub fn get_stiffness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("stiffness")?;
         x.extract()
     }
+    /// Stiffness defines how much of the element to fill.
     pub fn set_stiffness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("stiffness", v)
     }
+    /// Set metaball as negative one.
     pub fn get_use_negative(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_negative")?;
         x.extract()
     }
+    /// Set metaball as negative one.
     pub fn set_use_negative(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_negative", v)
     }
+    /// Scale stiffness instead of radius.
     pub fn get_use_scale_stiffness(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_scale_stiffness")?;
         x.extract()
     }
+    /// Scale stiffness instead of radius.
     pub fn set_use_scale_stiffness(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_scale_stiffness", v)
     }
+    /// Select element.
     pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
+    /// Select element.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
+    /// Hide element.
     pub fn get_hide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide")?;
         x.extract()
     }
+    /// Hide element.
     pub fn set_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Cache Mesh.
 #[derive(Clone, Debug)]
 pub struct MeshCacheModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -77,10 +78,12 @@ impl<'py> MeshCacheModifier<'py> {
     pub fn set_interpolation(&self, v: MeshCacheModifierInterpolation) -> PyResult<()> {
         self.bound().setattr("interpolation", v)
     }
+    /// Method to control playback time.
     pub fn get_time_mode(&self) -> PyResult<MeshCacheModifierTimeMode> {
         let x = self.bound().getattr("time_mode")?;
         x.extract()
     }
+    /// Method to control playback time.
     pub fn set_time_mode(&self, v: MeshCacheModifierTimeMode) -> PyResult<()> {
         self.bound().setattr("time_mode", v)
     }
@@ -98,31 +101,39 @@ impl<'py> MeshCacheModifier<'py> {
     pub fn set_deform_mode(&self, v: MeshCacheModifierDeformMode) -> PyResult<()> {
         self.bound().setattr("deform_mode", v)
     }
+    /// Path to external displacements file.
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
+    /// Path to external displacements file.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
+    /// Influence of the deformation.
     pub fn get_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("factor")?;
         x.extract()
     }
+    /// Influence of the deformation.
     pub fn set_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("factor", v)
     }
+    /// Name of the Vertex Group which determines the influence of the modifier per point.
     pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
+    /// Name of the Vertex Group which determines the influence of the modifier per point.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
+    /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
+    /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
@@ -147,38 +158,48 @@ impl<'py> MeshCacheModifier<'py> {
     pub fn set_flip_axis(&self, v: [bool; 3]) -> PyResult<()> {
         self.bound().setattr("flip_axis", v)
     }
+    /// Add this to the start frame.
     pub fn get_frame_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
+    /// Add this to the start frame.
     pub fn set_frame_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
+    /// Evaluation time in seconds.
     pub fn get_frame_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_scale")?;
         x.extract()
     }
+    /// Evaluation time in seconds.
     pub fn set_frame_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_scale", v)
     }
+    /// The frame to evaluate (starting at 0).
     pub fn get_eval_frame(&self) -> PyResult<f32> {
         let x = self.bound().getattr("eval_frame")?;
         x.extract()
     }
+    /// The frame to evaluate (starting at 0).
     pub fn set_eval_frame(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("eval_frame", v)
     }
+    /// Evaluation time in seconds.
     pub fn get_eval_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("eval_time")?;
         x.extract()
     }
+    /// Evaluation time in seconds.
     pub fn set_eval_time(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("eval_time", v)
     }
+    /// Evaluation time in seconds.
     pub fn get_eval_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("eval_factor")?;
         x.extract()
     }
+    /// Evaluation time in seconds.
     pub fn set_eval_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("eval_factor", v)
     }

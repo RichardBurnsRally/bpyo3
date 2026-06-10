@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Boolean value socket of a node.
 #[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketBool<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,13 +65,16 @@ impl<'py> NodeTreeInterfaceSocketBool<'py> {
   pub fn unbind(self) -> NodeTreeInterfaceSocketBoolPy {
      NodeTreeInterfaceSocketBoolPy(self.0.unbind())
   }
+    /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<bool> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
+    /// Input value used for unconnected socket.
     pub fn set_default_value(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }
+    /// Draw interface socket settings.
     pub fn draw(
         &self,
         context: &Context<'py>,
@@ -85,6 +89,7 @@ impl<'py> NodeTreeInterfaceSocketBool<'py> {
         let result = self.bound().call_method("draw", args, None)?;
         Ok(())
     }
+    /// Initialize a node socket instance.
     pub fn init_socket<T0, T1>(
         &self,
         node: &T0,
@@ -104,6 +109,7 @@ impl<'py> NodeTreeInterfaceSocketBool<'py> {
         let result = self.bound().call_method("init_socket", args, None)?;
         Ok(())
     }
+    /// Setup template parameters from an existing socket.
     pub fn from_socket<T0, T1>(
         &self,
         node: &T0,

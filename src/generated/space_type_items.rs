@@ -16,23 +16,41 @@ use super::*;
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceTypeItems {
     Empty,
+    /// Manipulate objects in a 3D environment.
     View3D,
+    /// View and edit images and UV Maps.
     ImageEditor,
+    /// Editor for node-based shading and compositing tools.
     NodeEditor,
+    /// Non-linear editor for arranging and mixing scenes, video, audio, and effects.
     SequenceEditor,
+    /// Motion tracking tools.
     ClipEditor,
+    /// Adjust timing of keyframes.
     DopesheetEditor,
+    /// Edit drivers and keyframe interpolation.
     GraphEditor,
+    /// Combine and layer Actions.
     NlaEditor,
+    /// Edit scripts and in-file documentation.
     TextEditor,
+    /// Interactive programmatic console for advanced editing and script development.
     Console,
+    /// Log of operations, warnings and error messages.
     Info,
+    /// Global bar at the top of the screen for global per-window settings.
     Topbar,
+    /// Global bar at the bottom of the screen for general status information.
     Statusbar,
+    /// Overview of scene graph and all available data-blocks.
     Outliner,
+    /// Edit properties of active object and related data-blocks.
     Properties,
+    /// Browse for files and assets.
     FileBrowser,
+    /// Explore geometry data in a table.
     Spreadsheet,
+    /// Edit persistent configuration settings.
     Preferences,
 }
 impl SpaceTypeItems {

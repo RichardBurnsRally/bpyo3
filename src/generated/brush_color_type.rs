@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushColorType {
+    /// Paint with a single color.
     Color,
+    /// Paint with a gradient.
     Gradient,
 }
 impl BrushColorType {

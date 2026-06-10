@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Geometry attribute that stores integer values.
 #[derive(Clone, Debug)]
 pub struct IntAttribute<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

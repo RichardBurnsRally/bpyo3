@@ -210,6 +210,7 @@ impl BpyPropCollectionTarget for SetMaskLayerTarget {
     }
 }
 
+/// Single layer used for masking pixels.
 #[derive(Clone, Debug)]
 pub struct MaskLayer<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -259,84 +260,107 @@ impl<'py> MaskLayer<'py> {
   pub fn unbind(self) -> MaskLayerPy {
      MaskLayerPy(self.0.unbind())
   }
+    /// Unique name of layer.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Unique name of layer.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Collection of splines which defines this layer.
     pub fn get_splines(&self) -> PyResult<MaskSplines<'py>> {
         let x = self.bound().getattr("splines")?;
         x.extract()
     }
+    /// Restrict visibility in the viewport.
     pub fn get_hide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide")?;
         x.extract()
     }
+    /// Restrict visibility in the viewport.
     pub fn set_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide", v)
     }
+    /// Restrict selection in the viewport.
     pub fn get_hide_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide_select")?;
         x.extract()
     }
+    /// Restrict selection in the viewport.
     pub fn set_hide_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide_select", v)
     }
+    /// Restrict renderability.
     pub fn get_hide_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide_render")?;
         x.extract()
     }
+    /// Restrict renderability.
     pub fn set_hide_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide_render", v)
     }
+    /// Layer is selected for editing in the Dope Sheet.
     pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
+    /// Layer is selected for editing in the Dope Sheet.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
+    /// Render Opacity.
     pub fn get_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("alpha")?;
         x.extract()
     }
+    /// Render Opacity.
     pub fn set_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("alpha", v)
     }
+    /// Method of blending mask layers.
     pub fn get_blend(&self) -> PyResult<MaskLayerBlend> {
         let x = self.bound().getattr("blend")?;
         x.extract()
     }
+    /// Method of blending mask layers.
     pub fn set_blend(&self, v: MaskLayerBlend) -> PyResult<()> {
         self.bound().setattr("blend", v)
     }
+    /// Invert the mask black/white.
     pub fn get_invert(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert")?;
         x.extract()
     }
+    /// Invert the mask black/white.
     pub fn set_invert(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert", v)
     }
+    /// Falloff type of the feather.
     pub fn get_falloff(&self) -> PyResult<ProportionalFalloffCurveOnlyItems> {
         let x = self.bound().getattr("falloff")?;
         x.extract()
     }
+    /// Falloff type of the feather.
     pub fn set_falloff(&self, v: ProportionalFalloffCurveOnlyItems) -> PyResult<()> {
         self.bound().setattr("falloff", v)
     }
+    /// Calculate holes when filling overlapping curves.
     pub fn get_use_fill_holes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_fill_holes")?;
         x.extract()
     }
+    /// Calculate holes when filling overlapping curves.
     pub fn set_use_fill_holes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_fill_holes", v)
     }
+    /// Calculate self intersections and overlap before filling.
     pub fn get_use_fill_overlap(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_fill_overlap")?;
         x.extract()
     }
+    /// Calculate self intersections and overlap before filling.
     pub fn set_use_fill_overlap(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_fill_overlap", v)
     }

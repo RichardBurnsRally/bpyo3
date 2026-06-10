@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FFmpegSettingsFfmpegPreset {
+    /// Recommended if you have lots of time and want the best compression efficiency.
     Best,
+    /// The default and recommended for most applications.
     Good,
+    /// Recommended for fast encoding.
     Realtime,
 }
 impl FFmpegSettingsFfmpegPreset {

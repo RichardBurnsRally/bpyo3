@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// The angle between the normals of connected manifold faces.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputMeshEdgeAngle<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

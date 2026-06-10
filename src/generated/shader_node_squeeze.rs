@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Deprecated.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeSqueeze<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

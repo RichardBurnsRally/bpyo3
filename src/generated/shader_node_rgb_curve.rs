@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Apply color corrections for each color channel.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeRGBCurve<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

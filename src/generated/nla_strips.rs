@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of NLA Strips.
 #[derive(Clone, Debug)]
 pub struct NlaStrips<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> NlaStrips<'py> {
   pub fn unbind(self) -> NlaStripsPy {
      NlaStripsPy(self.0.unbind())
   }
+    /// Add a new Action-Clip strip to the track.
     pub fn new(
         &self,
         name: &str,
@@ -78,6 +80,7 @@ impl<'py> NlaStrips<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a NLA Strip.
     pub fn remove(
         &self,
         strip: &NlaStrip<'py>,

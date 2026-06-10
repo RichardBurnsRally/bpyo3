@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushGpencilSettingsFillLayerMode {
+    /// Visible layers.
     Visible,
+    /// Only active layer.
     Active,
+    /// Layer above active.
     Above,
+    /// Layer below active.
     Below,
+    /// All layers above active.
     AllAbove,
+    /// All layers below active.
     AllBelow,
 }
 impl BrushGpencilSettingsFillLayerMode {

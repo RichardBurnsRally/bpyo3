@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Convert a wavelength value to an RGB value.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeWavelength<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

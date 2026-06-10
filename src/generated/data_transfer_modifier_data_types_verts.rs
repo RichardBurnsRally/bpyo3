@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum DataTransferModifierDataTypesVerts {
+    /// Transfer active or all vertex groups.
     VgroupWeights,
+    /// Transfer bevel weights.
     BevelWeightVert,
+    /// Transfer color attributes.
     ColorVertex,
 }
 impl DataTransferModifierDataTypesVerts {

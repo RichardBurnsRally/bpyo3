@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Rotate image by specified angle.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeRotate<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

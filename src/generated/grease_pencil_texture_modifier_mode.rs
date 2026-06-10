@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GreasePencilTextureModifierMode {
+    /// Manipulate only stroke texture coordinates.
     Stroke,
+    /// Manipulate only fill texture coordinates.
     Fill,
+    /// Manipulate both stroke and fill texture coordinates.
     StrokeAndFill,
 }
 impl GreasePencilTextureModifierMode {

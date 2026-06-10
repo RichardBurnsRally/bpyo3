@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// A Grease Pencil drawing.
 #[derive(Clone, Debug)]
 pub struct GreasePencilDrawing<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,26 +63,32 @@ impl<'py> GreasePencilDrawing<'py> {
   pub fn unbind(self) -> GreasePencilDrawingPy {
      GreasePencilDrawingPy(self.0.unbind())
   }
+    /// Drawing type.
     pub fn get_type(&self) -> PyResult<GreasePencilDrawingType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// The number of keyframes this drawing is used by.
     pub fn get_user_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("user_count")?;
         x.extract()
     }
+    /// Offset indices of the first point of each curve.
     pub fn get_curve_offsets(&self) -> PyResult<BpyPropCollection<'py, IntAttributeValue<'py>>> {
         let x = self.bound().getattr("curve_offsets")?;
         x.extract()
     }
+    /// Geometry attributes.
     pub fn get_attributes(&self) -> PyResult<AttributeGroupGreasePencilDrawing<'py>> {
         let x = self.bound().getattr("attributes")?;
         x.extract()
     }
+    /// Geometry color attributes.
     pub fn get_color_attributes(&self) -> PyResult<AttributeGroupGreasePencilDrawing<'py>> {
         let x = self.bound().getattr("color_attributes")?;
         x.extract()
     }
+    /// Add new strokes with provided sizes at the end.
     pub fn add_strokes(
         &self,
         sizes: [i64; 1],
@@ -94,6 +101,7 @@ impl<'py> GreasePencilDrawing<'py> {
         let result = self.bound().call_method("add_strokes", args, None)?;
         Ok(())
     }
+    /// Remove all strokes. If indices are provided, remove only the strokes with the given indices..
     pub fn remove_strokes(
         &self,
         indices: Option<[i64; 1]>,
@@ -109,6 +117,7 @@ impl<'py> GreasePencilDrawing<'py> {
         let result = self.bound().call_method("remove_strokes", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Resize all existing strokes. If indices are provided, resize only the strokes with the given indices. If the new size for a stroke is smaller, the stroke is trimmed. If the new size for a stroke is larger, the new end values are default initialized..
     pub fn resize_strokes(
         &self,
         sizes: [i64; 1],
@@ -126,6 +135,7 @@ impl<'py> GreasePencilDrawing<'py> {
         let result = self.bound().call_method("resize_strokes", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Reorder the strokes by the new indices..
     pub fn reorder_strokes(
         &self,
         new_indices: [i64; 1],
@@ -138,6 +148,7 @@ impl<'py> GreasePencilDrawing<'py> {
         let result = self.bound().call_method("reorder_strokes", args, None)?;
         Ok(())
     }
+    /// Set the curve type. If indices are provided, set only the types with the given curve indices..
     pub fn set_types(
         &self,
         type_: Option<CurvesTypeItems>,
@@ -157,6 +168,7 @@ impl<'py> GreasePencilDrawing<'py> {
         let result = self.bound().call_method("set_types", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Indicate that the positions of points in the drawing have changed.
     pub fn tag_positions_changed(
         &self,
     ) -> PyResult<()>
@@ -167,6 +179,7 @@ impl<'py> GreasePencilDrawing<'py> {
         let result = self.bound().call_method("tag_positions_changed", args, None)?;
         Ok(())
     }
+    /// Assign points to vertex group.
     pub fn vertex_group_assign(
         &self,
         vgroup_name: &str,
@@ -183,6 +196,7 @@ impl<'py> GreasePencilDrawing<'py> {
         let result = self.bound().call_method("vertex_group_assign", args, None)?;
         Ok(())
     }
+    /// Remove points from vertex group.
     pub fn vertex_group_remove(
         &self,
         vgroup_name: &str,
@@ -197,6 +211,7 @@ impl<'py> GreasePencilDrawing<'py> {
         let result = self.bound().call_method("vertex_group_remove", args, None)?;
         Ok(())
     }
+    /// Set the weights of vertices in a grease pencil drawing.
     pub fn set_vertex_weights(
         &self,
         vertex_group_name: &str,

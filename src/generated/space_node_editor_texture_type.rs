@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceNodeEditorTextureType {
+    /// Edit texture nodes from World.
     World,
+    /// Edit texture nodes from Brush.
     Brush,
+    /// Edit texture nodes from Line Style.
     Linestyle,
 }
 impl SpaceNodeEditorTextureType {

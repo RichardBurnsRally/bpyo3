@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ItascSolver {
+    /// Selective Damped Least Square.
     Sdls,
+    /// Damped Least Square with Numerical Filtering.
     Dls,
 }
 impl ItascSolver {

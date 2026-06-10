@@ -66,6 +66,7 @@ impl<'py> NodeSocketStandard<'py> {
   }
 }
 pub trait IsNodeSocketStandard<'py>: IsNodeSocket<'py> {
+    /// Draw socket.
     fn draw<T0>(
         &self,
         context: &Context<'py>,
@@ -86,6 +87,7 @@ pub trait IsNodeSocketStandard<'py>: IsNodeSocket<'py> {
         let result = self.bound().call_method("draw", args, None)?;
         Ok(())
     }
+    /// Color of the socket icon.
     fn draw_color<T0>(
         &self,
         context: &Context<'py>,

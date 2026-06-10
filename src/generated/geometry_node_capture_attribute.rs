@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Store the result of a field on a geometry and output the data as a node socket. Allows remembering or interpolating data as the geometry changes, such as positions before deformation.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCaptureAttribute<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -69,24 +70,30 @@ impl<'py> GeometryNodeCaptureAttribute<'py> {
         let x = self.bound().getattr("capture_items")?;
         x.extract()
     }
+    /// Index of the active item.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Index of the active item.
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
+    /// Index of the active item.
     pub fn get_active_item(&self) -> PyResult<Option<RepeatItem<'py>>> {
         let x = self.bound().getattr("active_item")?;
         x.extract()
     }
+    /// Index of the active item.
     pub fn set_active_item(&self, v: Option<&RepeatItem<'py>>) -> PyResult<()> {
         self.bound().setattr("active_item", v)
     }
+    /// Which domain to store the data in.
     pub fn get_domain(&self) -> PyResult<AttributeDomainItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
+    /// Which domain to store the data in.
     pub fn set_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }

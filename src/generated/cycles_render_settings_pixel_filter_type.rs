@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesRenderSettingsPixelFilterType {
+    /// Box filter.
     Box,
+    /// Gaussian filter.
     Gaussian,
+    /// Blackman-Harris filter.
     BlackmanHarris,
 }
 impl CyclesRenderSettingsPixelFilterType {

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeVectorTransformVectorType {
+    /// Transform a point.
     Point,
+    /// Transform a direction vector.
     Vector,
+    /// Transform a normal vector with unit length.
     Normal,
 }
 impl ShaderNodeVectorTransformVectorType {

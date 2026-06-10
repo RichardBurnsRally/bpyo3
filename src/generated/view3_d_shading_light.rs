@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum View3DShadingLight {
+    /// Display using studio lighting.
     Studio,
+    /// Display using matcap material and lighting.
     Matcap,
+    /// Display using flat lighting.
     Flat,
 }
 impl View3DShadingLight {

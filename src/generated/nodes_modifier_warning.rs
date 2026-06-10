@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetNodesModifierWarningTarget {
     }
 }
 
+/// Warning created during evaluation of a geometry nodes modifier.
 #[derive(Clone, Debug)]
 pub struct NodesModifierWarning<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

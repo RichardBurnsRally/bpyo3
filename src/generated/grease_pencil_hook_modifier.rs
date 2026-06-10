@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Hook modifier to modify the location of stroke points.
 #[derive(Clone, Debug)]
 pub struct GreasePencilHookModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,104 +64,133 @@ impl<'py> GreasePencilHookModifier<'py> {
   pub fn unbind(self) -> GreasePencilHookModifierPy {
      GreasePencilHookModifierPy(self.0.unbind())
   }
+    /// Layer name.
     pub fn get_tree_node_filter(&self) -> PyResult<String> {
         let x = self.bound().getattr("tree_node_filter")?;
         x.extract()
     }
+    /// Layer name.
     pub fn set_tree_node_filter(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("tree_node_filter", v)
     }
+    /// Use layer pass filter.
     pub fn get_use_layer_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_layer_pass_filter")?;
         x.extract()
     }
+    /// Use layer pass filter.
     pub fn set_use_layer_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_layer_pass_filter", v)
     }
+    /// Layer pass filter.
     pub fn get_layer_pass_filter(&self) -> PyResult<i64> {
         let x = self.bound().getattr("layer_pass_filter")?;
         x.extract()
     }
+    /// Layer pass filter.
     pub fn set_layer_pass_filter(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("layer_pass_filter", v)
     }
+    /// Invert layer filter.
     pub fn get_invert_layer_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_layer_filter")?;
         x.extract()
     }
+    /// Invert layer filter.
     pub fn set_invert_layer_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_layer_filter", v)
     }
+    /// Invert layer pass filter.
     pub fn get_invert_layer_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_layer_pass_filter")?;
         x.extract()
     }
+    /// Invert layer pass filter.
     pub fn set_invert_layer_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_layer_pass_filter", v)
     }
+    /// Filter by layer group name.
     pub fn get_use_layer_group_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_layer_group_filter")?;
         x.extract()
     }
+    /// Filter by layer group name.
     pub fn set_use_layer_group_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_layer_group_filter", v)
     }
+    /// Material used for filtering.
     pub fn get_material_filter(&self) -> PyResult<Option<Material<'py>>> {
         let x = self.bound().getattr("material_filter")?;
         x.extract()
     }
+    /// Material used for filtering.
     pub fn set_material_filter(&self, v: Option<&Material<'py>>) -> PyResult<()> {
         self.bound().setattr("material_filter", v)
     }
+    /// Use material pass filter.
     pub fn get_use_material_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_material_pass_filter")?;
         x.extract()
     }
+    /// Use material pass filter.
     pub fn set_use_material_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_material_pass_filter", v)
     }
+    /// Material pass.
     pub fn get_material_pass_filter(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_pass_filter")?;
         x.extract()
     }
+    /// Material pass.
     pub fn set_material_pass_filter(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("material_pass_filter", v)
     }
+    /// Invert material filter.
     pub fn get_invert_material_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_material_filter")?;
         x.extract()
     }
+    /// Invert material filter.
     pub fn set_invert_material_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_material_filter", v)
     }
+    /// Invert material pass filter.
     pub fn get_invert_material_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_material_pass_filter")?;
         x.extract()
     }
+    /// Invert material pass filter.
     pub fn set_invert_material_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_material_pass_filter", v)
     }
+    /// Vertex group name for modulating the deform.
     pub fn get_vertex_group_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_name")?;
         x.extract()
     }
+    /// Vertex group name for modulating the deform.
     pub fn set_vertex_group_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_name", v)
     }
+    /// Invert vertex group weights.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
+    /// Invert vertex group weights.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
+    /// Use a custom curve to define a factor along the strokes.
     pub fn get_use_custom_curve(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_custom_curve")?;
         x.extract()
     }
+    /// Use a custom curve to define a factor along the strokes.
     pub fn set_use_custom_curve(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_custom_curve", v)
     }
+    /// Custom curve to apply effect.
     pub fn get_custom_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("custom_curve")?;
         if x.is_none() {
@@ -182,24 +212,30 @@ impl<'py> GreasePencilHookModifier<'py> {
     pub fn set_open_falloff_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_falloff_panel", v)
     }
+    /// Parent Object for hook, also recalculates and clears offset.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
+    /// Parent Object for hook, also recalculates and clears offset.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
+    /// Name of Parent Bone for hook (if applicable), also recalculates and clears offset.
     pub fn get_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("subtarget")?;
         x.extract()
     }
+    /// Name of Parent Bone for hook (if applicable), also recalculates and clears offset.
     pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("subtarget", v)
     }
+    /// Relative force of the hook.
     pub fn get_strength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("strength")?;
         x.extract()
     }
+    /// Relative force of the hook.
     pub fn set_strength(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("strength", v)
     }
@@ -210,10 +246,12 @@ impl<'py> GreasePencilHookModifier<'py> {
     pub fn set_falloff_type(&self, v: GreasePencilHookModifierFalloffType) -> PyResult<()> {
         self.bound().setattr("falloff_type", v)
     }
+    /// If not zero, the distance from the hook where influence ends.
     pub fn get_falloff_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("falloff_radius")?;
         x.extract()
     }
+    /// If not zero, the distance from the hook where influence ends.
     pub fn set_falloff_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("falloff_radius", v)
     }
@@ -224,17 +262,21 @@ impl<'py> GreasePencilHookModifier<'py> {
     pub fn set_center(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("center", v)
     }
+    /// Reverse the transformation between this object and its target.
     pub fn get_matrix_inverse(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("matrix_inverse")?;
         x.extract()
     }
+    /// Reverse the transformation between this object and its target.
     pub fn set_matrix_inverse(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
         self.bound().setattr("matrix_inverse", v)
     }
+    /// Compensate for non-uniform object scale.
     pub fn get_use_falloff_uniform(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_falloff_uniform")?;
         x.extract()
     }
+    /// Compensate for non-uniform object scale.
     pub fn set_use_falloff_uniform(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_falloff_uniform", v)
     }

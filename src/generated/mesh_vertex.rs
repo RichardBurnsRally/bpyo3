@@ -140,6 +140,7 @@ impl BpyPropCollectionTarget for SetMeshVertexTarget {
     }
 }
 
+/// Vertex in a Mesh data-block.
 #[derive(Clone, Debug)]
 pub struct MeshVertex<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -196,6 +197,7 @@ impl<'py> MeshVertex<'py> {
     pub fn set_co(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("co", v)
     }
+    /// Vertex Normal.
     pub fn get_normal(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("normal")?;
         x.extract()
@@ -214,14 +216,17 @@ impl<'py> MeshVertex<'py> {
     pub fn set_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide", v)
     }
+    /// Weights for the vertex groups this vertex is member of.
     pub fn get_groups(&self) -> PyResult<BpyPropCollection<'py, VertexGroupElement<'py>>> {
         let x = self.bound().getattr("groups")?;
         x.extract()
     }
+    /// Index of this vertex.
     pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }
+    /// For meshes with modifiers applied, the coordinate of the vertex with no deforming modifiers applied, as used for generated texture coordinates.
     pub fn get_undeformed_co(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("undeformed_co")?;
         x.extract()

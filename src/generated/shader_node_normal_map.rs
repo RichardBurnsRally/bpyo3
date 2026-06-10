@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a perturbed normal from an RGB normal map image. Typically used for faking highly detailed surfaces.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeNormalMap<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,17 +66,21 @@ impl<'py> ShaderNodeNormalMap<'py> {
   pub fn unbind(self) -> ShaderNodeNormalMapPy {
      ShaderNodeNormalMapPy(self.0.unbind())
   }
+    /// Space of the input normal.
     pub fn get_space(&self) -> PyResult<ShaderNodeNormalMapSpace> {
         let x = self.bound().getattr("space")?;
         x.extract()
     }
+    /// Space of the input normal.
     pub fn set_space(&self, v: ShaderNodeNormalMapSpace) -> PyResult<()> {
         self.bound().setattr("space", v)
     }
+    /// UV Map for tangent space maps.
     pub fn get_uv_map(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_map")?;
         x.extract()
     }
+    /// UV Map for tangent space maps.
     pub fn set_uv_map(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("uv_map", v)
     }

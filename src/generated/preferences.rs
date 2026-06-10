@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Global preferences.
 #[derive(Clone, Debug)]
 pub struct Preferences<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,10 +63,12 @@ impl<'py> Preferences<'py> {
   pub fn unbind(self) -> PreferencesPy {
      PreferencesPy(self.0.unbind())
   }
+    /// Preferences.
     pub fn get_active_section(&self) -> PyResult<PreferenceSectionItems> {
         let x = self.bound().getattr("active_section")?;
         x.extract()
     }
+    /// Preferences.
     pub fn set_active_section(&self, v: PreferenceSectionItems) -> PyResult<()> {
         self.bound().setattr("active_section", v)
     }
@@ -92,13 +95,16 @@ impl<'py> Preferences<'py> {
         let x = self.bound().getattr("autoexec_paths")?;
         x.extract()
     }
+    /// Sort the recently searched items at the top.
     pub fn get_use_recent_searches(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_recent_searches")?;
         x.extract()
     }
+    /// Sort the recently searched items at the top.
     pub fn set_use_recent_searches(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_recent_searches", v)
     }
+    /// Preferences related to viewing data.
     pub fn get_view(&self) -> PyResult<PreferencesView<'py>> {
         let x = self.bound().getattr("view")?;
         if x.is_none() {
@@ -106,6 +112,7 @@ impl<'py> Preferences<'py> {
         }
         x.extract()
     }
+    /// Settings for interacting with Blender data.
     pub fn get_edit(&self) -> PyResult<PreferencesEdit<'py>> {
         let x = self.bound().getattr("edit")?;
         if x.is_none() {
@@ -113,6 +120,7 @@ impl<'py> Preferences<'py> {
         }
         x.extract()
     }
+    /// Settings for input devices.
     pub fn get_inputs(&self) -> PyResult<PreferencesInput<'py>> {
         let x = self.bound().getattr("inputs")?;
         if x.is_none() {
@@ -120,6 +128,7 @@ impl<'py> Preferences<'py> {
         }
         x.extract()
     }
+    /// Shortcut setup for keyboards and other input devices.
     pub fn get_keymap(&self) -> PyResult<PreferencesKeymap<'py>> {
         let x = self.bound().getattr("keymap")?;
         if x.is_none() {
@@ -127,6 +136,7 @@ impl<'py> Preferences<'py> {
         }
         x.extract()
     }
+    /// Default paths for external files.
     pub fn get_filepaths(&self) -> PyResult<PreferencesFilePaths<'py>> {
         let x = self.bound().getattr("filepaths")?;
         if x.is_none() {
@@ -134,6 +144,7 @@ impl<'py> Preferences<'py> {
         }
         x.extract()
     }
+    /// Settings for extensions.
     pub fn get_extensions(&self) -> PyResult<PreferencesExtensions<'py>> {
         let x = self.bound().getattr("extensions")?;
         if x.is_none() {
@@ -141,6 +152,7 @@ impl<'py> Preferences<'py> {
         }
         x.extract()
     }
+    /// Graphics driver and operating system settings.
     pub fn get_system(&self) -> PyResult<PreferencesSystem<'py>> {
         let x = self.bound().getattr("system")?;
         if x.is_none() {
@@ -148,6 +160,7 @@ impl<'py> Preferences<'py> {
         }
         x.extract()
     }
+    /// Preferences that work only for apps.
     pub fn get_apps(&self) -> PyResult<PreferencesApps<'py>> {
         let x = self.bound().getattr("apps")?;
         if x.is_none() {
@@ -155,6 +168,7 @@ impl<'py> Preferences<'py> {
         }
         x.extract()
     }
+    /// Settings for features that are still early in their development stage.
     pub fn get_experimental(&self) -> PyResult<PreferencesExperimental<'py>> {
         let x = self.bound().getattr("experimental")?;
         if x.is_none() {
@@ -162,6 +176,7 @@ impl<'py> Preferences<'py> {
         }
         x.extract()
     }
+    /// Version of Blender the userpref.blend was saved with.
     pub fn get_version(&self) -> PyResult<[i64; 3]> {
         let x = self.bound().getattr("version")?;
         x.extract()
@@ -170,17 +185,21 @@ impl<'py> Preferences<'py> {
         let x = self.bound().getattr("studio_lights")?;
         x.extract()
     }
+    /// Save preferences on exit when modified (unless factory settings have been loaded).
     pub fn get_use_preferences_save(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_preferences_save")?;
         x.extract()
     }
+    /// Save preferences on exit when modified (unless factory settings have been loaded).
     pub fn set_use_preferences_save(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_preferences_save", v)
     }
+    /// Preferences have changed.
     pub fn get_is_dirty(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_dirty")?;
         x.extract()
     }
+    /// Preferences have changed.
     pub fn set_is_dirty(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_dirty", v)
     }

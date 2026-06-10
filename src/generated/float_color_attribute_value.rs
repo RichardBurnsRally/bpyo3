@@ -90,6 +90,7 @@ impl BpyPropCollectionTarget for SetFloatColorAttributeValueTarget {
     }
 }
 
+/// Color value in geometry attribute.
 #[derive(Clone, Debug)]
 pub struct FloatColorAttributeValue<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -139,17 +140,21 @@ impl<'py> FloatColorAttributeValue<'py> {
   pub fn unbind(self) -> FloatColorAttributeValuePy {
      FloatColorAttributeValuePy(self.0.unbind())
   }
+    /// RGBA color in scene linear color space.
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
+    /// RGBA color in scene linear color space.
     pub fn set_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
+    /// RGBA color in sRGB color space.
     pub fn get_color_srgb(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color_srgb")?;
         x.extract()
     }
+    /// RGBA color in sRGB color space.
     pub fn set_color_srgb(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("color_srgb", v)
     }

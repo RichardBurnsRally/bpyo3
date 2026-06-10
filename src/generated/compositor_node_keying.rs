@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Perform both chroma keying (to remove the backdrop) and despill (to correct color cast from the backdrop).
 #[derive(Clone, Debug)]
 pub struct CompositorNodeKeying<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

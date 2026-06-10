@@ -101,10 +101,12 @@ impl<'py> RBRWorldWeatherPtr<'py> {
     pub fn set_world(&self, v: Option<&World<'py>>) -> PyResult<()> {
         self.bound().setattr("world", v)
     }
+    /// Overcast Time of Day.
     pub fn get_overcast_time_of_day(&self) -> PyResult<RBRWorldWeatherPtrOvercastTimeOfDay> {
         let x = self.bound().getattr("overcast_time_of_day")?;
         x.extract()
     }
+    /// Overcast Time of Day.
     pub fn set_overcast_time_of_day(&self, v: RBRWorldWeatherPtrOvercastTimeOfDay) -> PyResult<()> {
         self.bound().setattr("overcast_time_of_day", v)
     }

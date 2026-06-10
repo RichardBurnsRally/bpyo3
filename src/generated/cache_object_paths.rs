@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of object paths.
 #[derive(Clone, Debug)]
 pub struct CacheObjectPaths<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

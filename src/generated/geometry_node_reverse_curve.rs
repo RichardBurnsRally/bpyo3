@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Change the direction of curves by swapping their start and end data.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeReverseCurve<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

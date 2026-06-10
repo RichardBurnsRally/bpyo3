@@ -78,6 +78,7 @@ impl BpyPropCollectionTarget for SetMovieReconstructedCameraTarget {
     }
 }
 
+/// Match-moving reconstructed camera data from tracker.
 #[derive(Clone, Debug)]
 pub struct MovieReconstructedCamera<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -127,14 +128,17 @@ impl<'py> MovieReconstructedCamera<'py> {
   pub fn unbind(self) -> MovieReconstructedCameraPy {
      MovieReconstructedCameraPy(self.0.unbind())
   }
+    /// Frame number marker is keyframed on.
     pub fn get_frame(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame")?;
         x.extract()
     }
+    /// Worldspace transformation matrix.
     pub fn get_matrix(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("matrix")?;
         x.extract()
     }
+    /// Average error of reconstruction.
     pub fn get_average_error(&self) -> PyResult<f32> {
         let x = self.bound().getattr("average_error")?;
         x.extract()

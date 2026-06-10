@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RBRMaterialPickerSnowSubsurface {
+    /// Snow on Gravel.
     Gravel,
+    /// Snow on Ice.
     Ice,
+    /// Snowbank Base.
     Bank,
 }
 impl RBRMaterialPickerSnowSubsurface {

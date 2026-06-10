@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Parameters defining how an Image data-block is used by another data-block.
 #[derive(Clone, Debug)]
 pub struct ImageUser<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,64 +63,81 @@ impl<'py> ImageUser<'py> {
   pub fn unbind(self) -> ImageUserPy {
      ImageUserPy(self.0.unbind())
   }
+    /// Always refresh image on frame changes.
     pub fn get_use_auto_refresh(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_refresh")?;
         x.extract()
     }
+    /// Always refresh image on frame changes.
     pub fn set_use_auto_refresh(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_refresh", v)
     }
+    /// Current frame number in image sequence or movie.
     pub fn get_frame_current(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_current")?;
         x.extract()
     }
+    /// Current frame number in image sequence or movie.
     pub fn set_frame_current(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_current", v)
     }
+    /// Cycle the images in the movie.
     pub fn get_use_cyclic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cyclic")?;
         x.extract()
     }
+    /// Cycle the images in the movie.
     pub fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cyclic", v)
     }
+    /// Number of images of a movie to use.
     pub fn get_frame_duration(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_duration")?;
         x.extract()
     }
+    /// Number of images of a movie to use.
     pub fn set_frame_duration(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_duration", v)
     }
+    /// Offset the number of the frame to use in the animation.
     pub fn get_frame_offset(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_offset")?;
         x.extract()
     }
+    /// Offset the number of the frame to use in the animation.
     pub fn set_frame_offset(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_offset", v)
     }
+    /// Global starting frame of the movie/sequence, assuming first picture has a #1.
     pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
+    /// Global starting frame of the movie/sequence, assuming first picture has a #1.
     pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
+    /// Layer in multilayer image.
     pub fn get_multilayer_layer(&self) -> PyResult<i64> {
         let x = self.bound().getattr("multilayer_layer")?;
         x.extract()
     }
+    /// Pass in multilayer image.
     pub fn get_multilayer_pass(&self) -> PyResult<i64> {
         let x = self.bound().getattr("multilayer_pass")?;
         x.extract()
     }
+    /// View in multilayer image.
     pub fn get_multilayer_view(&self) -> PyResult<i64> {
         let x = self.bound().getattr("multilayer_view")?;
         x.extract()
     }
+    /// Tile in tiled image.
     pub fn get_tile(&self) -> PyResult<i64> {
         let x = self.bound().getattr("tile")?;
         x.extract()
     }
+    /// Tile in tiled image.
     pub fn set_tile(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("tile", v)
     }

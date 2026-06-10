@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create matte based on differences in color channels.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeChannelMatte<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

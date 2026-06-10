@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Round corners by generating circular arcs on each control point.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeFilletCurve<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

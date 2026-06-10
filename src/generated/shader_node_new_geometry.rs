@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve geometric information about the current shading point.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeNewGeometry<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

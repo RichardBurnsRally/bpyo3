@@ -120,6 +120,7 @@ impl BpyPropCollectionTarget for SetLatticePointTarget {
     }
 }
 
+/// Point in the lattice grid.
 #[derive(Clone, Debug)]
 pub struct LatticePoint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -169,13 +170,16 @@ impl<'py> LatticePoint<'py> {
   pub fn unbind(self) -> LatticePointPy {
      LatticePointPy(self.0.unbind())
   }
+    /// Selection status.
     pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
+    /// Selection status.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
+    /// Original undeformed location used to calculate the strength of the deform effect (edit/animate the Deformed Location instead).
     pub fn get_co(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("co")?;
         x.extract()
@@ -187,13 +191,16 @@ impl<'py> LatticePoint<'py> {
     pub fn set_co_deform(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("co_deform", v)
     }
+    /// Softbody goal weight.
     pub fn get_weight_softbody(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight_softbody")?;
         x.extract()
     }
+    /// Softbody goal weight.
     pub fn set_weight_softbody(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight_softbody", v)
     }
+    /// Weights for the vertex groups this point is member of.
     pub fn get_groups(&self) -> PyResult<BpyPropCollection<'py, VertexGroupElement<'py>>> {
         let x = self.bound().getattr("groups")?;
         x.extract()

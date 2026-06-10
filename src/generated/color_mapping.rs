@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Color mapping settings.
 #[derive(Clone, Debug)]
 pub struct ColorMapping<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,10 +63,12 @@ impl<'py> ColorMapping<'py> {
   pub fn unbind(self) -> ColorMappingPy {
      ColorMappingPy(self.0.unbind())
   }
+    /// Toggle color ramp operations.
     pub fn get_use_color_ramp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_color_ramp")?;
         x.extract()
     }
+    /// Toggle color ramp operations.
     pub fn set_use_color_ramp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_color_ramp", v)
     }
@@ -76,38 +79,48 @@ impl<'py> ColorMapping<'py> {
         }
         x.extract()
     }
+    /// Adjust the brightness of the texture.
     pub fn get_brightness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("brightness")?;
         x.extract()
     }
+    /// Adjust the brightness of the texture.
     pub fn set_brightness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("brightness", v)
     }
+    /// Adjust the contrast of the texture.
     pub fn get_contrast(&self) -> PyResult<f32> {
         let x = self.bound().getattr("contrast")?;
         x.extract()
     }
+    /// Adjust the contrast of the texture.
     pub fn set_contrast(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("contrast", v)
     }
+    /// Adjust the saturation of colors in the texture.
     pub fn get_saturation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("saturation")?;
         x.extract()
     }
+    /// Adjust the saturation of colors in the texture.
     pub fn set_saturation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("saturation", v)
     }
+    /// Mode used to mix with texture output color.
     pub fn get_blend_type(&self) -> PyResult<ColorMappingBlendType> {
         let x = self.bound().getattr("blend_type")?;
         x.extract()
     }
+    /// Mode used to mix with texture output color.
     pub fn set_blend_type(&self, v: ColorMappingBlendType) -> PyResult<()> {
         self.bound().setattr("blend_type", v)
     }
+    /// Blend color to mix with texture output color.
     pub fn get_blend_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("blend_color")?;
         x.extract()
     }
+    /// Blend color to mix with texture output color.
     pub fn set_blend_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("blend_color", v)
     }

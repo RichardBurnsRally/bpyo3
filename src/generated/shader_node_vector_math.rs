@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Perform vector math operation.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeVectorMath<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

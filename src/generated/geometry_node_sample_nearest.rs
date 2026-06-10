@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Find the element of a geometry closest to a position. Similar to the "Index of Nearest" node.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSampleNearest<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

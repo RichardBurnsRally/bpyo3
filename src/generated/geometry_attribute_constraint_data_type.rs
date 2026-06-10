@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryAttributeConstraintDataType {
+    /// Vector data type, affects position.
     Vector,
+    /// Quaternion data type, affects rotation.
     Quaternion,
+    /// 4x4 Matrix data type, affects transform.
     Float4X4,
 }
 impl GeometryAttributeConstraintDataType {

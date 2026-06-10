@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RBRWorldWeatherPtrOvercastTimeOfDay {
+    /// Morning.
     Morning,
+    /// Noon.
     Noon,
+    /// Evening.
     Evening,
 }
 impl RBRWorldWeatherPtrOvercastTimeOfDay {

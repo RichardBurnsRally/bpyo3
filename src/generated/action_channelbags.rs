@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// For each action slot, a list of animation channels that are meant for that slot.
 #[derive(Clone, Debug)]
 pub struct ActionChannelbags<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> ActionChannelbags<'py> {
   pub fn unbind(self) -> ActionChannelbagsPy {
      ActionChannelbagsPy(self.0.unbind())
   }
+    /// Add a new channelbag to the strip, to contain animation channels for a specific slot.
     pub fn new(
         &self,
         slot: &ActionSlot<'py>,
@@ -74,6 +76,7 @@ impl<'py> ActionChannelbags<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove the channelbag from the strip.
     pub fn remove(
         &self,
         channelbag: &ActionChannelbag<'py>,

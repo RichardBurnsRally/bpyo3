@@ -190,6 +190,7 @@ impl BpyPropCollectionTarget for SetSplinePointTarget {
     }
 }
 
+/// Spline point without handles.
 #[derive(Clone, Debug)]
 pub struct SplinePoint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -239,52 +240,66 @@ impl<'py> SplinePoint<'py> {
   pub fn unbind(self) -> SplinePointPy {
      SplinePointPy(self.0.unbind())
   }
+    /// Selection status.
     pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
+    /// Selection status.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
+    /// Visibility status.
     pub fn get_hide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide")?;
         x.extract()
     }
+    /// Visibility status.
     pub fn set_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide", v)
     }
+    /// Point coordinates.
     pub fn get_co(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("co")?;
         x.extract()
     }
+    /// Point coordinates.
     pub fn set_co(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("co", v)
     }
+    /// NURBS weight.
     pub fn get_weight(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight")?;
         x.extract()
     }
+    /// NURBS weight.
     pub fn set_weight(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight", v)
     }
+    /// Tilt in 3D View.
     pub fn get_tilt(&self) -> PyResult<f32> {
         let x = self.bound().getattr("tilt")?;
         x.extract()
     }
+    /// Tilt in 3D View.
     pub fn set_tilt(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("tilt", v)
     }
+    /// Softbody goal weight.
     pub fn get_weight_softbody(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight_softbody")?;
         x.extract()
     }
+    /// Softbody goal weight.
     pub fn set_weight_softbody(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight_softbody", v)
     }
+    /// Radius for beveling.
     pub fn get_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("radius")?;
         x.extract()
     }
+    /// Radius for beveling.
     pub fn set_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("radius", v)
     }

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CurveMappingTone {
+    /// Combined curve is applied to each channel individually, which may result in a change of hue.
     Standard,
+    /// Keeps the hue constant.
     Filmlike,
 }
 impl CurveMappingTone {

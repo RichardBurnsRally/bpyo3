@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a 2D Bézier spline from the given control points and handles.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCurvePrimitiveBezierSegment<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeCurvePrimitiveBezierSegment<'py> {
   pub fn unbind(self) -> GeometryNodeCurvePrimitiveBezierSegmentPy {
      GeometryNodeCurvePrimitiveBezierSegmentPy(self.0.unbind())
   }
+    /// Method used to determine control handles.
     pub fn get_mode(&self) -> PyResult<GeometryNodeCurvePrimitiveBezierSegmentMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Method used to determine control handles.
     pub fn set_mode(&self, v: GeometryNodeCurvePrimitiveBezierSegmentMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }

@@ -63,10 +63,12 @@ impl<'py> CyclesPreferences<'py> {
   pub fn unbind(self) -> CyclesPreferencesPy {
      CyclesPreferencesPy(self.0.unbind())
   }
+    /// Device to use for computation (rendering with Cycles).
     pub fn get_compute_device_type(&self) -> PyResult<DummyNullItems> {
         let x = self.bound().getattr("compute_device_type")?;
         x.extract()
     }
+    /// Device to use for computation (rendering with Cycles).
     pub fn set_compute_device_type(&self, v: DummyNullItems) -> PyResult<()> {
         self.bound().setattr("compute_device_type", v)
     }
@@ -74,38 +76,48 @@ impl<'py> CyclesPreferences<'py> {
         let x = self.bound().getattr("devices")?;
         x.extract()
     }
+    /// Make more room for large scenes to fit by distributing memory across interconnected devices (e.g. via NVLink) rather than duplicating it.
     pub fn get_peer_memory(&self) -> PyResult<bool> {
         let x = self.bound().getattr("peer_memory")?;
         x.extract()
     }
+    /// Make more room for large scenes to fit by distributing memory across interconnected devices (e.g. via NVLink) rather than duplicating it.
     pub fn set_peer_memory(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("peer_memory", v)
     }
+    /// MetalRT for ray tracing uses less memory for scenes which use curves extensively, and can give better performance in specific cases.
     pub fn get_metalrt(&self) -> PyResult<CyclesPreferencesMetalrt> {
         let x = self.bound().getattr("metalrt")?;
         x.extract()
     }
+    /// MetalRT for ray tracing uses less memory for scenes which use curves extensively, and can give better performance in specific cases.
     pub fn set_metalrt(&self, v: CyclesPreferencesMetalrt) -> PyResult<()> {
         self.bound().setattr("metalrt", v)
     }
+    /// HIP RT enables AMD hardware ray tracing on RDNA2 and above.
     pub fn get_use_hiprt(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_hiprt")?;
         x.extract()
     }
+    /// HIP RT enables AMD hardware ray tracing on RDNA2 and above.
     pub fn set_use_hiprt(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_hiprt", v)
     }
+    /// Embree on GPU enables the use of hardware ray tracing on Intel GPUs, providing better overall performance.
     pub fn get_use_oneapirt(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_oneapirt")?;
         x.extract()
     }
+    /// Embree on GPU enables the use of hardware ray tracing on Intel GPUs, providing better overall performance.
     pub fn set_use_oneapirt(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_oneapirt", v)
     }
+    /// Kernels can be optimized based on scene content. Optimized kernels are requested at the start of a render. If optimized kernels are not available, rendering will proceed using generic kernels until the optimized set is available in the cache. This can result in additional CPU usage for a brief time (tens of seconds).
     pub fn get_kernel_optimization_level(&self) -> PyResult<CyclesPreferencesKernelOptimizationLevel> {
         let x = self.bound().getattr("kernel_optimization_level")?;
         x.extract()
     }
+    /// Kernels can be optimized based on scene content. Optimized kernels are requested at the start of a render. If optimized kernels are not available, rendering will proceed using generic kernels until the optimized set is available in the cache. This can result in additional CPU usage for a brief time (tens of seconds).
     pub fn set_kernel_optimization_level(&self, v: CyclesPreferencesKernelOptimizationLevel) -> PyResult<()> {
         self.bound().setattr("kernel_optimization_level", v)
     }

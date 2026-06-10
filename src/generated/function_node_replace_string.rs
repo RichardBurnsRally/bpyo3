@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Replace a given string segment with another.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeReplaceString<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

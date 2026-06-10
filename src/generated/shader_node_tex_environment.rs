@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Sample an image file as an environment texture. Typically used to light the scene with the background node.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTexEnvironment<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -72,6 +73,7 @@ impl<'py> ShaderNodeTexEnvironment<'py> {
     pub fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
         self.bound().setattr("image", v)
     }
+    /// Texture coordinate mapping settings.
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         if x.is_none() {
@@ -79,6 +81,7 @@ impl<'py> ShaderNodeTexEnvironment<'py> {
         }
         x.extract()
     }
+    /// Color mapping settings.
     pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
         if x.is_none() {
@@ -86,20 +89,25 @@ impl<'py> ShaderNodeTexEnvironment<'py> {
         }
         x.extract()
     }
+    /// Projection of the input image.
     pub fn get_projection(&self) -> PyResult<ShaderNodeTexEnvironmentProjection> {
         let x = self.bound().getattr("projection")?;
         x.extract()
     }
+    /// Projection of the input image.
     pub fn set_projection(&self, v: ShaderNodeTexEnvironmentProjection) -> PyResult<()> {
         self.bound().setattr("projection", v)
     }
+    /// Texture interpolation.
     pub fn get_interpolation(&self) -> PyResult<ShaderNodeTexEnvironmentInterpolation> {
         let x = self.bound().getattr("interpolation")?;
         x.extract()
     }
+    /// Texture interpolation.
     pub fn set_interpolation(&self, v: ShaderNodeTexEnvironmentInterpolation) -> PyResult<()> {
         self.bound().setattr("interpolation", v)
     }
+    /// Parameters defining which layer, pass and frame of the image is displayed.
     pub fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
         let x = self.bound().getattr("image_user")?;
         if x.is_none() {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Input render passes from a scene render.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeRLayers<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

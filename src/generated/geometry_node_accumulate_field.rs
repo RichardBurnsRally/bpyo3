@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Add the values of an evaluated field together and output the running total for each element.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeAccumulateField<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeAccumulateField<'py> {
   pub fn unbind(self) -> GeometryNodeAccumulateFieldPy {
      GeometryNodeAccumulateFieldPy(self.0.unbind())
   }
+    /// Type of data that is accumulated.
     pub fn get_data_type(&self) -> PyResult<GeometryNodeAccumulateFieldDataType> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
+    /// Type of data that is accumulated.
     pub fn set_data_type(&self, v: GeometryNodeAccumulateFieldDataType) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }

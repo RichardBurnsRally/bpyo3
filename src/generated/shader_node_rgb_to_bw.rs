@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Convert a color's luminance to a grayscale value.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeRGBToBW<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

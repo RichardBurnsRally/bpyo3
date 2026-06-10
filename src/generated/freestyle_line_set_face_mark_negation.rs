@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FreestyleLineSetFaceMarkNegation {
+    /// Select feature edges satisfying the given face mark conditions.
     Inclusive,
+    /// Select feature edges not satisfying the given face mark conditions.
     Exclusive,
 }
 impl FreestyleLineSetFaceMarkNegation {

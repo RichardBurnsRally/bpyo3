@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Procedural noise texture.
 #[derive(Clone, Debug)]
 pub struct WoodTexture<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,24 +65,30 @@ impl<'py> WoodTexture<'py> {
   pub fn unbind(self) -> WoodTexturePy {
      WoodTexturePy(self.0.unbind())
   }
+    /// Scaling for noise input.
     pub fn get_noise_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("noise_scale")?;
         x.extract()
     }
+    /// Scaling for noise input.
     pub fn set_noise_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("noise_scale", v)
     }
+    /// Turbulence of the bandnoise and ringnoise types.
     pub fn get_turbulence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("turbulence")?;
         x.extract()
     }
+    /// Turbulence of the bandnoise and ringnoise types.
     pub fn set_turbulence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("turbulence", v)
     }
+    /// Noise basis used for turbulence.
     pub fn get_noise_basis(&self) -> PyResult<WoodTextureNoiseBasis> {
         let x = self.bound().getattr("noise_basis")?;
         x.extract()
     }
+    /// Noise basis used for turbulence.
     pub fn set_noise_basis(&self, v: WoodTextureNoiseBasis) -> PyResult<()> {
         self.bound().setattr("noise_basis", v)
     }
@@ -106,10 +113,12 @@ impl<'py> WoodTexture<'py> {
     pub fn set_noise_basis_2(&self, v: WoodTextureNoiseBasis2) -> PyResult<()> {
         self.bound().setattr("noise_basis_2", v)
     }
+    /// Size of derivative offset used for calculating normal.
     pub fn get_nabla(&self) -> PyResult<f32> {
         let x = self.bound().getattr("nabla")?;
         x.extract()
     }
+    /// Size of derivative offset used for calculating normal.
     pub fn set_nabla(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("nabla", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the number of evaluated points that will be generated for every control point on curves.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputSplineResolution<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

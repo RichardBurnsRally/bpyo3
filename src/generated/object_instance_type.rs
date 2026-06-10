@@ -16,8 +16,11 @@ use super::*;
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ObjectInstanceType {
     None,
+    /// Instantiate child objects on all vertices.
     Verts,
+    /// Instantiate child objects on all faces.
     Faces,
+    /// Enable collection instancing.
     Collection,
 }
 impl ObjectInstanceType {

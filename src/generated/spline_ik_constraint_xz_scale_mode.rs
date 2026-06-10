@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SplineIKConstraintXzScaleMode {
+    /// Don't scale the X and Z axes.
     None,
+    /// Use the original scaling of the bones.
     BoneOriginal,
+    /// Scale of the X and Z axes is the inverse of the Y-Scale.
     InversePreserve,
+    /// Scale of the X and Z axes are adjusted to preserve the volume of the bones.
     VolumePreserve,
 }
 impl SplineIKConstraintXzScaleMode {

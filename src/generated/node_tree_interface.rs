@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Declaration of sockets and ui panels of a node group.
 #[derive(Clone, Debug)]
 pub struct NodeTreeInterface<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,27 +63,33 @@ impl<'py> NodeTreeInterface<'py> {
   pub fn unbind(self) -> NodeTreeInterfacePy {
      NodeTreeInterfacePy(self.0.unbind())
   }
+    /// Items in the node interface.
     pub fn get_items_tree(&self) -> PyResult<BpyPropCollection<'py, SomeNodeTreeInterfaceItem<'py>>> {
         let x = self.bound().getattr("items_tree")?;
         x.extract()
     }
+    /// Index of the active item.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Index of the active item.
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
+    /// Active item.
     pub fn get_active(&self) -> PyResult<Option<SomeNodeTreeInterfaceItem<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active item.
     pub fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNodeTreeInterfaceItem<'py>,
     {
         self.bound().setattr("active", v.map(|x| x.bound()))
     }
+    /// Add a new socket to the interface.
     pub fn new_socket(
         &self,
         name: &str,
@@ -112,6 +119,7 @@ impl<'py> NodeTreeInterface<'py> {
         let result = self.bound().call_method("new_socket", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Add a new panel to the interface.
     pub fn new_panel(
         &self,
         name: &str,
@@ -133,6 +141,7 @@ impl<'py> NodeTreeInterface<'py> {
         let result = self.bound().call_method("new_panel", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Add a copy of an item to the interface.
     pub fn copy<T0>(
         &self,
         item: &T0,
@@ -147,6 +156,7 @@ impl<'py> NodeTreeInterface<'py> {
         let result = self.bound().call_method("copy", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove an item from the interface.
     pub fn remove<T0>(
         &self,
         item: &T0,
@@ -166,6 +176,7 @@ impl<'py> NodeTreeInterface<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Remove all items from the interface.
     pub fn clear(
         &self,
     ) -> PyResult<()>
@@ -176,6 +187,7 @@ impl<'py> NodeTreeInterface<'py> {
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
+    /// Move an item to another position.
     pub fn move_<T0>(
         &self,
         item: &T0,
@@ -192,6 +204,7 @@ impl<'py> NodeTreeInterface<'py> {
         let result = self.bound().call_method("move", args, None)?;
         Ok(())
     }
+    /// Move an item to a new panel and/or position..
     pub fn move_to_parent<T0>(
         &self,
         item: &T0,

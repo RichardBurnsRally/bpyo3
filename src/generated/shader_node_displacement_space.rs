@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeDisplacementSpace {
+    /// Displacement is in object space, affected by object scale.
     Object,
+    /// Displacement is in world space, not affected by object scale.
     World,
 }
 impl ShaderNodeDisplacementSpace {

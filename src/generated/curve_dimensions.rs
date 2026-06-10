@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CurveDimensions {
+    /// Clamp the Z axis of the curve.
     N2D,
+    /// Allow editing on the Z axis of this curve, also allows tilt and curve radius to be used.
     N3D,
 }
 impl CurveDimensions {

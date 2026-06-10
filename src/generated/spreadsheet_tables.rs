@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Active table and persisted state of previously displayed tables.
 #[derive(Clone, Debug)]
 pub struct SpreadsheetTables<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

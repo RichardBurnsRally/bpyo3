@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Count how many items are in a given list.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeListLength<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

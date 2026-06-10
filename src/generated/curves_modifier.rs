@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// RGB curves modifier for sequence strip.
 #[derive(Clone, Debug)]
 pub struct CurvesModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Compute the divergence of the gradient of the input grid.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeGridLaplacian<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

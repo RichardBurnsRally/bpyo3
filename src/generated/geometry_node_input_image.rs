@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Input an image data-block.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputImage<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

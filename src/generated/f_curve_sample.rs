@@ -90,6 +90,7 @@ impl BpyPropCollectionTarget for SetFCurveSampleTarget {
     }
 }
 
+/// Sample point for F-Curve.
 #[derive(Clone, Debug)]
 pub struct FCurveSample<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -139,17 +140,21 @@ impl<'py> FCurveSample<'py> {
   pub fn unbind(self) -> FCurveSamplePy {
      FCurveSamplePy(self.0.unbind())
   }
+    /// Selection status.
     pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
+    /// Selection status.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
+    /// Point coordinates.
     pub fn get_co(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("co")?;
         x.extract()
     }
+    /// Point coordinates.
     pub fn set_co(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("co", v)
     }

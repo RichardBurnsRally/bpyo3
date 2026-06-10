@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Round off concave internal corners in a signed distance field. Only affects areas with negative principal curvature, creating smoother transitions between surfaces.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSDFGridFillet<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

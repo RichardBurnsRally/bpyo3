@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum DtMethodPolyItems {
+    /// Copy from identical topology meshes.
     Topology,
+    /// Copy from nearest face (using center points).
     Nearest,
+    /// Copy from source face which normal is the closest to destination one.
     Normal,
+    /// Interpolate all source polygons intersected by the projection of destination one along its own normal.
     PolyinterpPnorproj,
 }
 impl DtMethodPolyItems {

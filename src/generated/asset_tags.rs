@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of custom asset tags.
 #[derive(Clone, Debug)]
 pub struct AssetTags<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> AssetTags<'py> {
   pub fn unbind(self) -> AssetTagsPy {
      AssetTagsPy(self.0.unbind())
   }
+    /// Add a new tag to this asset.
     pub fn new(
         &self,
         name: &str,
@@ -79,6 +81,7 @@ impl<'py> AssetTags<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove an existing tag from this asset.
     pub fn remove(
         &self,
         tag: &AssetTag<'py>,

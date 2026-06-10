@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Image socket of a node.
 #[derive(Clone, Debug)]
 pub struct NodeSocketImage<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,10 +65,12 @@ impl<'py> NodeSocketImage<'py> {
   pub fn unbind(self) -> NodeSocketImagePy {
      NodeSocketImagePy(self.0.unbind())
   }
+    /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<Option<Image<'py>>> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
+    /// Input value used for unconnected socket.
     pub fn set_default_value(&self, v: Option<&Image<'py>>) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }

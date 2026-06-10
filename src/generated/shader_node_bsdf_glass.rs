@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Glass-like shader mixing refraction and reflection at grazing angles.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfGlass<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeBsdfGlass<'py> {
   pub fn unbind(self) -> ShaderNodeBsdfGlassPy {
      ShaderNodeBsdfGlassPy(self.0.unbind())
   }
+    /// Light scattering distribution on rough surface.
     pub fn get_distribution(&self) -> PyResult<ShaderNodeBsdfGlassDistribution> {
         let x = self.bound().getattr("distribution")?;
         x.extract()
     }
+    /// Light scattering distribution on rough surface.
     pub fn set_distribution(&self, v: ShaderNodeBsdfGlassDistribution) -> PyResult<()> {
         self.bound().setattr("distribution", v)
     }

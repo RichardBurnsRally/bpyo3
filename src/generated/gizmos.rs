@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of gizmos.
 #[derive(Clone, Debug)]
 pub struct Gizmos<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> Gizmos<'py> {
   pub fn unbind(self) -> GizmosPy {
      GizmosPy(self.0.unbind())
   }
+    /// Add gizmo.
     pub fn new(
         &self,
         type_: &str,
@@ -74,6 +76,7 @@ impl<'py> Gizmos<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Delete gizmo.
     pub fn remove(
         &self,
         gizmo: &Gizmo<'py>,
@@ -86,6 +89,7 @@ impl<'py> Gizmos<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Delete all gizmos.
     pub fn clear(
         &self,
     ) -> PyResult<()>

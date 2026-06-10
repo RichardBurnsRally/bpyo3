@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Directional cone Light.
 #[derive(Clone, Debug)]
 pub struct SpotLight<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,94 +65,120 @@ impl<'py> SpotLight<'py> {
   pub fn unbind(self) -> SpotLightPy {
      SpotLightPy(self.0.unbind())
   }
+    /// The energy this light would emit over its entire area if it wasn't limited by the spot angle, in units of radiant power (W).
     pub fn get_energy(&self) -> PyResult<f32> {
         let x = self.bound().getattr("energy")?;
         x.extract()
     }
+    /// The energy this light would emit over its entire area if it wasn't limited by the spot angle, in units of radiant power (W).
     pub fn set_energy(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("energy", v)
     }
+    /// Shadow map clip start, below which objects will not generate shadows.
     pub fn get_shadow_buffer_clip_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_buffer_clip_start")?;
         x.extract()
     }
+    /// Shadow map clip start, below which objects will not generate shadows.
     pub fn set_shadow_buffer_clip_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_buffer_clip_start", v)
     }
+    /// Light size for ray shadow sampling (Raytraced shadows).
     pub fn get_shadow_soft_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_soft_size")?;
         x.extract()
     }
+    /// Light size for ray shadow sampling (Raytraced shadows).
     pub fn set_shadow_soft_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_soft_size", v)
     }
+    /// Blur shadow aliasing using Percentage Closer Filtering.
     pub fn get_shadow_filter_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_filter_radius")?;
         x.extract()
     }
+    /// Blur shadow aliasing using Percentage Closer Filtering.
     pub fn set_shadow_filter_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_filter_radius", v)
     }
+    /// Minimum size of a shadow map pixel. Higher values use less memory at the cost of shadow quality..
     pub fn get_shadow_maximum_resolution(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_maximum_resolution")?;
         x.extract()
     }
+    /// Minimum size of a shadow map pixel. Higher values use less memory at the cost of shadow quality..
     pub fn set_shadow_maximum_resolution(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_maximum_resolution", v)
     }
+    /// Enable jittered soft shadows to increase shadow precision (disabled in viewport unless enabled in the render settings). Has a high performance impact..
     pub fn get_use_shadow_jitter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_shadow_jitter")?;
         x.extract()
     }
+    /// Enable jittered soft shadows to increase shadow precision (disabled in viewport unless enabled in the render settings). Has a high performance impact..
     pub fn set_use_shadow_jitter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_shadow_jitter", v)
     }
+    /// Apply shadow tracing to each jittered sample to reduce under-sampling artifacts.
     pub fn get_shadow_jitter_overblur(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_jitter_overblur")?;
         x.extract()
     }
+    /// Apply shadow tracing to each jittered sample to reduce under-sampling artifacts.
     pub fn set_shadow_jitter_overblur(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_jitter_overblur", v)
     }
+    /// Limit the resolution at 1 unit from the light origin instead of relative to the shadowed pixel.
     pub fn get_use_absolute_resolution(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_absolute_resolution")?;
         x.extract()
     }
+    /// Limit the resolution at 1 unit from the light origin instead of relative to the shadowed pixel.
     pub fn set_use_absolute_resolution(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_absolute_resolution", v)
     }
+    /// Cast a square spot light shape.
     pub fn get_use_square(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_square")?;
         x.extract()
     }
+    /// Cast a square spot light shape.
     pub fn set_use_square(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_square", v)
     }
+    /// The softness of the spotlight edge.
     pub fn get_spot_blend(&self) -> PyResult<f32> {
         let x = self.bound().getattr("spot_blend")?;
         x.extract()
     }
+    /// The softness of the spotlight edge.
     pub fn set_spot_blend(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("spot_blend", v)
     }
+    /// Angular diameter of the spotlight beam.
     pub fn get_spot_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("spot_size")?;
         x.extract()
     }
+    /// Angular diameter of the spotlight beam.
     pub fn set_spot_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("spot_size", v)
     }
+    /// Display transparent cone in 3D view to visualize which objects are contained in it.
     pub fn get_show_cone(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_cone")?;
         x.extract()
     }
+    /// Display transparent cone in 3D view to visualize which objects are contained in it.
     pub fn set_show_cone(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_cone", v)
     }
+    /// Apply falloff to avoid sharp edges when the light geometry intersects with other objects.
     pub fn get_use_soft_falloff(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_soft_falloff")?;
         x.extract()
     }
+    /// Apply falloff to avoid sharp edges when the light geometry intersects with other objects.
     pub fn set_use_soft_falloff(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_soft_falloff", v)
     }

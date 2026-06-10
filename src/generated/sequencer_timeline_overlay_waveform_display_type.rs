@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SequencerTimelineOverlayWaveformDisplayType {
+    /// Display waveforms for all sound strips.
     AllWaveforms,
+    /// Display waveforms depending on strip setting.
     DefaultWaveforms,
+    /// Don't display waveforms for any sound strips.
     NoWaveforms,
 }
 impl SequencerTimelineOverlayWaveformDisplayType {

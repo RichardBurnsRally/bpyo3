@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Motion Path settings for animation visualization.
 #[derive(Clone, Debug)]
 pub struct AnimVizMotionPaths<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,98 +63,125 @@ impl<'py> AnimVizMotionPaths<'py> {
   pub fn unbind(self) -> AnimVizMotionPathsPy {
      AnimVizMotionPathsPy(self.0.unbind())
   }
+    /// Type of range to show for Motion Paths.
     pub fn get_type(&self) -> PyResult<MotionpathDisplayTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Type of range to show for Motion Paths.
     pub fn set_type(&self, v: MotionpathDisplayTypeItems) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
+    /// Type of range to calculate for Motion Paths.
     pub fn get_range(&self) -> PyResult<MotionpathRangeItems> {
         let x = self.bound().getattr("range")?;
         x.extract()
     }
+    /// Type of range to calculate for Motion Paths.
     pub fn set_range(&self, v: MotionpathRangeItems) -> PyResult<()> {
         self.bound().setattr("range", v)
     }
+    /// When calculating Bone Paths, use Head or Tips.
     pub fn get_bake_location(&self) -> PyResult<MotionpathBakeLocationItems> {
         let x = self.bound().getattr("bake_location")?;
         x.extract()
     }
+    /// When calculating Bone Paths, use Head or Tips.
     pub fn set_bake_location(&self, v: MotionpathBakeLocationItems) -> PyResult<()> {
         self.bound().setattr("bake_location", v)
     }
+    /// Show frame numbers on Motion Paths.
     pub fn get_show_frame_numbers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_frame_numbers")?;
         x.extract()
     }
+    /// Show frame numbers on Motion Paths.
     pub fn set_show_frame_numbers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_frame_numbers", v)
     }
+    /// Emphasize position of keyframes on Motion Paths.
     pub fn get_show_keyframe_highlight(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_keyframe_highlight")?;
         x.extract()
     }
+    /// Emphasize position of keyframes on Motion Paths.
     pub fn set_show_keyframe_highlight(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_keyframe_highlight", v)
     }
+    /// Show frame numbers of Keyframes on Motion Paths.
     pub fn get_show_keyframe_numbers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_keyframe_numbers")?;
         x.extract()
     }
+    /// Show frame numbers of Keyframes on Motion Paths.
     pub fn set_show_keyframe_numbers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_keyframe_numbers", v)
     }
+    /// For bone motion paths, search whole Action for keyframes instead of in group with matching name only (is slower).
     pub fn get_show_keyframe_action_all(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_keyframe_action_all")?;
         x.extract()
     }
+    /// For bone motion paths, search whole Action for keyframes instead of in group with matching name only (is slower).
     pub fn set_show_keyframe_action_all(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_keyframe_action_all", v)
     }
+    /// Number of frames between paths shown (not for 'On Keyframes' Onion-skinning method).
     pub fn get_frame_step(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_step")?;
         x.extract()
     }
+    /// Number of frames between paths shown (not for 'On Keyframes' Onion-skinning method).
     pub fn set_frame_step(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_step", v)
     }
+    /// Starting frame of range of paths to display/calculate (not for 'Around Frame' Onion-skinning method).
     pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
+    /// Starting frame of range of paths to display/calculate (not for 'Around Frame' Onion-skinning method).
     pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
+    /// End frame of range of paths to display/calculate (not for 'Around Frame' Onion-skinning method).
     pub fn get_frame_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
+    /// End frame of range of paths to display/calculate (not for 'Around Frame' Onion-skinning method).
     pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
+    /// Number of frames to show before the current frame (only for 'Around Frame' Onion-skinning method).
     pub fn get_frame_before(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_before")?;
         x.extract()
     }
+    /// Number of frames to show before the current frame (only for 'Around Frame' Onion-skinning method).
     pub fn set_frame_before(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_before", v)
     }
+    /// Number of frames to show after the current frame (only for 'Around Frame' Onion-skinning method).
     pub fn get_frame_after(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_after")?;
         x.extract()
     }
+    /// Number of frames to show after the current frame (only for 'Around Frame' Onion-skinning method).
     pub fn set_frame_after(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_after", v)
     }
+    /// Are there any bone paths that will need updating (read-only).
     pub fn get_has_motion_paths(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_motion_paths")?;
         x.extract()
     }
+    /// Motion path points will be baked into the camera space of the active camera. This means they will only look right when looking through that camera. Switching cameras using markers is not supported..
     pub fn get_use_camera_space_bake(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_camera_space_bake")?;
         x.extract()
     }
+    /// Motion path points will be baked into the camera space of the active camera. This means they will only look right when looking through that camera. Switching cameras using markers is not supported..
     pub fn set_use_camera_space_bake(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_camera_space_bake", v)
     }

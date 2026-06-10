@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceImageEditorMaskDisplayType {
+    /// Display white edges with black outline.
     Outline,
+    /// Display dashed black-white edges.
     Dash,
+    /// Display black edges.
     Black,
+    /// Display white edges.
     White,
 }
 impl SpaceImageEditorMaskDisplayType {

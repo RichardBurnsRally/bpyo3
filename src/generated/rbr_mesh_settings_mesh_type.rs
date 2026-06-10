@@ -16,9 +16,13 @@ use super::*;
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RBRMeshSettingsMeshType {
     None,
+    /// Instanced interactive object visual geometry.
     InteractiveObject,
+    /// Instanced invisible shape collision mesh.
     StaticShapeCollision,
+    /// Interactive tape fence.
     Fence,
+    /// Water splash particle emitter.
     WaterSplash,
 }
 impl RBRMeshSettingsMeshType {

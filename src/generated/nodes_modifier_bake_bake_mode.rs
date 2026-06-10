@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NodesModifierBakeBakeMode {
+    /// Bake a frame range.
     Animation,
+    /// Bake a single frame.
     Still,
 }
 impl NodesModifierBakeBakeMode {

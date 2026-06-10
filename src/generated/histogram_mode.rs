@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum HistogramMode {
+    /// Luma.
     Luma,
+    /// Red Green Blue.
     Rgb,
+    /// Red.
     R,
+    /// Green.
     G,
+    /// Blue.
     B,
+    /// Alpha.
     A,
 }
 impl HistogramMode {

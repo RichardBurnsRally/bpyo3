@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Divide mesh faces to form a smooth surface, using the Catmull-Clark subdivision method.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSubdivisionSurface<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

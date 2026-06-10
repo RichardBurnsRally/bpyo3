@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of vertex groups.
 #[derive(Clone, Debug)]
 pub struct VertexGroups<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,20 +63,25 @@ impl<'py> VertexGroups<'py> {
   pub fn unbind(self) -> VertexGroupsPy {
      VertexGroupsPy(self.0.unbind())
   }
+    /// Vertex groups of the object.
     pub fn get_active(&self) -> PyResult<Option<VertexGroup<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Vertex groups of the object.
     pub fn set_active(&self, v: Option<&VertexGroup<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Active index in vertex group array.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Active index in vertex group array.
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
+    /// Add vertex group to object.
     pub fn new(
         &self,
         name: Option<&str>,
@@ -91,6 +97,7 @@ impl<'py> VertexGroups<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Delete vertex group from object.
     pub fn remove(
         &self,
         group: &VertexGroup<'py>,
@@ -103,6 +110,7 @@ impl<'py> VertexGroups<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Delete all vertex groups from object.
     pub fn clear(
         &self,
     ) -> PyResult<()>

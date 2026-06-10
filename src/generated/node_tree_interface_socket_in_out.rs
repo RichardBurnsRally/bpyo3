@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NodeTreeInterfaceSocketInOut {
+    /// Generate a input node socket.
     Input,
+    /// Generate a output node socket.
     Output,
 }
 impl NodeTreeInterfaceSocketInOut {

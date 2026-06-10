@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Compute the closest location on the target geometry.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeProximity<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeProximity<'py> {
   pub fn unbind(self) -> GeometryNodeProximityPy {
      GeometryNodeProximityPy(self.0.unbind())
   }
+    /// Element of the target geometry to calculate the distance from.
     pub fn get_target_element(&self) -> PyResult<GeometryNodeProximityTargetElement> {
         let x = self.bound().getattr("target_element")?;
         x.extract()
     }
+    /// Element of the target geometry to calculate the distance from.
     pub fn set_target_element(&self, v: GeometryNodeProximityTargetElement) -> PyResult<()> {
         self.bound().setattr("target_element", v)
     }

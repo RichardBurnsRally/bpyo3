@@ -170,6 +170,7 @@ impl BpyPropCollectionTarget for SetMeshEdgeTarget {
     }
 }
 
+/// Edge in a Mesh data-block.
 #[derive(Clone, Debug)]
 pub struct MeshEdge<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -219,10 +220,12 @@ impl<'py> MeshEdge<'py> {
   pub fn unbind(self) -> MeshEdgePy {
      MeshEdgePy(self.0.unbind())
   }
+    /// Vertex indices.
     pub fn get_vertices(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("vertices")?;
         x.extract()
     }
+    /// Vertex indices.
     pub fn set_vertices(&self, v: [i64; 2]) -> PyResult<()> {
         self.bound().setattr("vertices", v)
     }
@@ -240,24 +243,30 @@ impl<'py> MeshEdge<'py> {
     pub fn set_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide", v)
     }
+    /// Seam edge for UV unwrapping.
     pub fn get_use_seam(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_seam")?;
         x.extract()
     }
+    /// Seam edge for UV unwrapping.
     pub fn set_use_seam(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_seam", v)
     }
+    /// Sharp edge for shading.
     pub fn get_use_edge_sharp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_edge_sharp")?;
         x.extract()
     }
+    /// Sharp edge for shading.
     pub fn set_use_edge_sharp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_edge_sharp", v)
     }
+    /// Edge is not connected to any faces.
     pub fn get_is_loose(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_loose")?;
         x.extract()
     }
+    /// Index of this edge.
     pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()

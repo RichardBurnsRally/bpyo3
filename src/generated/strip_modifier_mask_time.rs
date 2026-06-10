@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum StripModifierMaskTime {
+    /// Mask animation is offset to start of strip.
     Relative,
+    /// Mask animation is in sync with scene frame.
     Absolute,
 }
 impl StripModifierMaskTime {

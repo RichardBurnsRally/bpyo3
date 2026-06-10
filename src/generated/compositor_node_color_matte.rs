@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create matte using a given color, for green or blue screen footage.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeColorMatte<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

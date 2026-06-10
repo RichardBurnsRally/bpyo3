@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Input color space settings.
 #[derive(Clone, Debug)]
 pub struct ColorManagedSequencerColorspaceSettings<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,10 +63,12 @@ impl<'py> ColorManagedSequencerColorspaceSettings<'py> {
   pub fn unbind(self) -> ColorManagedSequencerColorspaceSettingsPy {
      ColorManagedSequencerColorspaceSettingsPy(self.0.unbind())
   }
+    /// Color space that the sequencer operates in.
     pub fn get_name(&self) -> PyResult<ColorSpaceConvertDefaultItems> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Color space that the sequencer operates in.
     pub fn set_name(&self, v: ColorSpaceConvertDefaultItems) -> PyResult<()> {
         self.bound().setattr("name", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Calculate the interpolated value of a mesh attribute on the closest point of its surface.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSampleNearestSurface<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

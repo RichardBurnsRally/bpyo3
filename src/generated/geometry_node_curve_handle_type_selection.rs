@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Provide a selection based on the handle types of Bézier control points.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCurveHandleTypeSelection<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -72,10 +73,12 @@ impl<'py> GeometryNodeCurveHandleTypeSelection<'py> {
     pub fn set_handle_type(&self, v: GeometryNodeCurveHandleTypeSelectionHandleType) -> PyResult<()> {
         self.bound().setattr("handle_type", v)
     }
+    /// Whether to check the type of left and right handles.
     pub fn get_mode(&self) -> PyResult<HashSet<NodeGeometryCurveHandleSideItems>> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Whether to check the type of left and right handles.
     pub fn set_mode(&self, v: HashSet<NodeGeometryCurveHandleSideItems>) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }

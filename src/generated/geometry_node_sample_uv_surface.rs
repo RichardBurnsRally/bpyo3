@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Calculate the interpolated values of a mesh attribute at a UV coordinate.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSampleUVSurface<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

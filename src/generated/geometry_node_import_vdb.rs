@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Import volume data from a .vdb file.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeImportVDB<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

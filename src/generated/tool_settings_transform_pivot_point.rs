@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ToolSettingsTransformPivotPoint {
+    /// Pivot around bounding box center of selected object(s).
     BoundingBoxCenter,
+    /// Pivot around the 3D cursor.
     Cursor,
+    /// Pivot around each object's own origin.
     IndividualOrigins,
+    /// Pivot around the median point of selected objects.
     MedianPoint,
+    /// Pivot around active object.
     ActiveElement,
 }
 impl ToolSettingsTransformPivotPoint {

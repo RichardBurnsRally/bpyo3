@@ -15,14 +15,23 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SoundChannels {
+    /// Invalid.
     Invalid,
+    /// Mono.
     Mono,
+    /// Stereo.
     Stereo,
+    /// Stereo FX.
     StereoLfe,
+    /// 4 Channels.
     Channels4,
+    /// 5 Channels.
     Channels5,
+    /// 5.1 Surround.
     Surround51,
+    /// 6.1 Surround.
     Surround61,
+    /// 7.1 Surround.
     Surround71,
 }
 impl SoundChannels {

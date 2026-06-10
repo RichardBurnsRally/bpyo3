@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BakeMarginTypeItems {
+    /// Use pixels from adjacent faces across UV seams.
     AdjacentFaces,
+    /// Extend border pixels outwards.
     Extend,
 }
 impl BakeMarginTypeItems {

@@ -110,6 +110,7 @@ impl BpyPropCollectionTarget for SetColorRampElementTarget {
     }
 }
 
+/// Element defining a color at a position in the color ramp.
 #[derive(Clone, Debug)]
 pub struct ColorRampElement<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -159,24 +160,30 @@ impl<'py> ColorRampElement<'py> {
   pub fn unbind(self) -> ColorRampElementPy {
      ColorRampElementPy(self.0.unbind())
   }
+    /// Set color of selected color stop.
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
+    /// Set color of selected color stop.
     pub fn set_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
+    /// Set alpha of selected color stop.
     pub fn get_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("alpha")?;
         x.extract()
     }
+    /// Set alpha of selected color stop.
     pub fn set_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("alpha", v)
     }
+    /// Set position of selected color stop.
     pub fn get_position(&self) -> PyResult<f32> {
         let x = self.bound().getattr("position")?;
         x.extract()
     }
+    /// Set position of selected color stop.
     pub fn set_position(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("position", v)
     }

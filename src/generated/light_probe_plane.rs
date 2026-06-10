@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Light probe that captures incoming light from a single direction on a plane.
 #[derive(Clone, Debug)]
 pub struct LightProbePlane<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

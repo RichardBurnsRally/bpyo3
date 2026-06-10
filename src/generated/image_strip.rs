@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Sequence strip to load one or more images.
 #[derive(Clone, Debug)]
 pub struct ImageStrip<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -78,20 +79,25 @@ impl<'py> ImageStrip<'py> {
         let x = self.bound().getattr("retiming_keys")?;
         x.extract()
     }
+    /// Use Multiple Views (when available).
     pub fn get_use_multiview(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_multiview")?;
         x.extract()
     }
+    /// Use Multiple Views (when available).
     pub fn set_use_multiview(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_multiview", v)
     }
+    /// Mode to load image views.
     pub fn get_views_format(&self) -> PyResult<ViewsFormatItems> {
         let x = self.bound().getattr("views_format")?;
         x.extract()
     }
+    /// Mode to load image views.
     pub fn set_views_format(&self, v: ViewsFormatItems) -> PyResult<()> {
         self.bound().setattr("views_format", v)
     }
+    /// Settings for stereo 3D.
     pub fn get_stereo_3d_format(&self) -> PyResult<Stereo3dFormat<'py>> {
         let x = self.bound().getattr("stereo_3d_format")?;
         if x.is_none() {
@@ -99,45 +105,57 @@ impl<'py> ImageStrip<'py> {
         }
         x.extract()
     }
+    /// Remove fields from video movies.
     pub fn get_use_deinterlace(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_deinterlace")?;
         x.extract()
     }
+    /// Remove fields from video movies.
     pub fn set_use_deinterlace(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_deinterlace", v)
     }
+    /// Representation of alpha information in the RGBA pixels.
     pub fn get_alpha_mode(&self) -> PyResult<ImageStripAlphaMode> {
         let x = self.bound().getattr("alpha_mode")?;
         x.extract()
     }
+    /// Representation of alpha information in the RGBA pixels.
     pub fn set_alpha_mode(&self, v: ImageStripAlphaMode) -> PyResult<()> {
         self.bound().setattr("alpha_mode", v)
     }
+    /// Flip on the X axis.
     pub fn get_use_flip_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_flip_x")?;
         x.extract()
     }
+    /// Flip on the X axis.
     pub fn set_use_flip_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_flip_x", v)
     }
+    /// Flip on the Y axis.
     pub fn get_use_flip_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_flip_y")?;
         x.extract()
     }
+    /// Flip on the Y axis.
     pub fn set_use_flip_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_flip_y", v)
     }
+    /// Convert input to float data.
     pub fn get_use_float(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_float")?;
         x.extract()
     }
+    /// Convert input to float data.
     pub fn set_use_float(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_float", v)
     }
+    /// Reverse frame order.
     pub fn get_use_reverse_frames(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_reverse_frames")?;
         x.extract()
     }
+    /// Reverse frame order.
     pub fn set_use_reverse_frames(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_reverse_frames", v)
     }
@@ -148,24 +166,30 @@ impl<'py> ImageStrip<'py> {
     pub fn set_color_multiply(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("color_multiply", v)
     }
+    /// Multiply alpha along with color channels.
     pub fn get_multiply_alpha(&self) -> PyResult<bool> {
         let x = self.bound().getattr("multiply_alpha")?;
         x.extract()
     }
+    /// Multiply alpha along with color channels.
     pub fn set_multiply_alpha(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("multiply_alpha", v)
     }
+    /// Adjust the intensity of the input's color.
     pub fn get_color_saturation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("color_saturation")?;
         x.extract()
     }
+    /// Adjust the intensity of the input's color.
     pub fn set_color_saturation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("color_saturation", v)
     }
+    /// Only display every nth frame.
     pub fn get_strobe(&self) -> PyResult<f32> {
         let x = self.bound().getattr("strobe")?;
         x.extract()
     }
+    /// Only display every nth frame.
     pub fn set_strobe(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("strobe", v)
     }
@@ -183,10 +207,12 @@ impl<'py> ImageStrip<'py> {
         }
         x.extract()
     }
+    /// Use a preview proxy and/or time-code index for this strip.
     pub fn get_use_proxy(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_proxy")?;
         x.extract()
     }
+    /// Use a preview proxy and/or time-code index for this strip.
     pub fn set_use_proxy(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_proxy", v)
     }
@@ -197,20 +223,25 @@ impl<'py> ImageStrip<'py> {
         }
         x.extract()
     }
+    /// Animation start offset (trim start).
     pub fn get_animation_offset_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("animation_offset_start")?;
         x.extract()
     }
+    /// Animation start offset (trim start).
     pub fn set_animation_offset_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("animation_offset_start", v)
     }
+    /// Animation end offset (trim end).
     pub fn get_animation_offset_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("animation_offset_end")?;
         x.extract()
     }
+    /// Animation end offset (trim end).
     pub fn set_animation_offset_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("animation_offset_end", v)
     }
+    /// Input color space settings.
     pub fn get_colorspace_settings(&self) -> PyResult<ColorManagedInputColorspaceSettings<'py>> {
         let x = self.bound().getattr("colorspace_settings")?;
         if x.is_none() {

@@ -16,16 +16,27 @@ use super::*;
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum TextureTypeItems {
     None,
+    /// Procedural - create a ramp texture.
     Blend,
+    /// Procedural - create a cloud-like fractal noise texture.
     Clouds,
+    /// Procedural - noise texture distorted by two noise algorithms.
     DistortedNoise,
+    /// Allow for images or movies to be used as textures.
     Image,
+    /// Procedural - color texture based on trigonometric functions.
     Magic,
+    /// Procedural - marble-like noise texture with wave generated bands.
     Marble,
+    /// Procedural - highly flexible fractal noise texture.
     Musgrave,
+    /// Procedural - random noise, gives a different result every time, for every frame, for every pixel.
     Noise,
+    /// Procedural - create a fractal noise texture.
     Stucci,
+    /// Procedural - create cell-like patterns based on Worley noise.
     Voronoi,
+    /// Procedural - wave generated bands or rings, with optional noise.
     Wood,
 }
 impl TextureTypeItems {

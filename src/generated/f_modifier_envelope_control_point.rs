@@ -110,6 +110,7 @@ impl BpyPropCollectionTarget for SetFModifierEnvelopeControlPointTarget {
     }
 }
 
+/// Control point for envelope F-Modifier.
 #[derive(Clone, Debug)]
 pub struct FModifierEnvelopeControlPoint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -159,24 +160,30 @@ impl<'py> FModifierEnvelopeControlPoint<'py> {
   pub fn unbind(self) -> FModifierEnvelopeControlPointPy {
      FModifierEnvelopeControlPointPy(self.0.unbind())
   }
+    /// Lower bound of envelope at this control-point.
     pub fn get_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("min")?;
         x.extract()
     }
+    /// Lower bound of envelope at this control-point.
     pub fn set_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("min", v)
     }
+    /// Upper bound of envelope at this control-point.
     pub fn get_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("max")?;
         x.extract()
     }
+    /// Upper bound of envelope at this control-point.
     pub fn set_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("max", v)
     }
+    /// Frame this control-point occurs on.
     pub fn get_frame(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame")?;
         x.extract()
     }
+    /// Frame this control-point occurs on.
     pub fn set_frame(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame", v)
     }

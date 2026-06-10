@@ -62,10 +62,12 @@ impl<'py> MaterialLineArt<'py> {
   pub fn unbind(self) -> MaterialLineArtPy {
      MaterialLineArtPy(self.0.unbind())
   }
+    /// Use material masks to filter out occluded strokes.
     pub fn get_use_material_mask(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_material_mask")?;
         x.extract()
     }
+    /// Use material masks to filter out occluded strokes.
     pub fn set_use_material_mask(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_material_mask", v)
     }
@@ -76,24 +78,30 @@ impl<'py> MaterialLineArt<'py> {
     pub fn set_use_material_mask_bits(&self, v: [bool; 8]) -> PyResult<()> {
         self.bound().setattr("use_material_mask_bits", v)
     }
+    /// Faces with this material will behave as if it has set number of layers in occlusion.
     pub fn get_mat_occlusion(&self) -> PyResult<i64> {
         let x = self.bound().getattr("mat_occlusion")?;
         x.extract()
     }
+    /// Faces with this material will behave as if it has set number of layers in occlusion.
     pub fn set_mat_occlusion(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("mat_occlusion", v)
     }
+    /// The intersection line will be included into the object with the higher intersection priority value.
     pub fn get_intersection_priority(&self) -> PyResult<i64> {
         let x = self.bound().getattr("intersection_priority")?;
         x.extract()
     }
+    /// The intersection line will be included into the object with the higher intersection priority value.
     pub fn set_intersection_priority(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("intersection_priority", v)
     }
+    /// Override object and collection intersection priority value.
     pub fn get_use_intersection_priority_override(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_intersection_priority_override")?;
         x.extract()
     }
+    /// Override object and collection intersection priority value.
     pub fn set_use_intersection_priority_override(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_intersection_priority_override", v)
     }

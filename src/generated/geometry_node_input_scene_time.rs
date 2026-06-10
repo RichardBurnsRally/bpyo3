@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the current time in the scene's animation in units of seconds or frames.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputSceneTime<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceFileBrowseModeItems {
+    /// Built-in file manager for opening, saving, and linking data.
     Files,
+    /// Manage assets in the current file and access linked asset libraries.
     Assets,
 }
 impl SpaceFileBrowseModeItems {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Grease Pencil node in the layer tree. Either a layer or a group.
 #[derive(Clone, Debug)]
 pub struct GreasePencilTreeNode<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,56 +65,72 @@ impl<'py> GreasePencilTreeNode<'py> {
      GreasePencilTreeNodePy(self.0.unbind())
   }
 }
+/// Grease Pencil node in the layer tree. Either a layer or a group.
 pub trait IsGreasePencilTreeNode<'py>: BpyStruct<'py> {
+    /// The name of the tree node.
     fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// The name of the tree node.
     fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Set tree node visibility.
     fn get_hide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide")?;
         x.extract()
     }
+    /// Set tree node visibility.
     fn set_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide", v)
     }
+    /// Protect tree node from editing.
     fn get_lock(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock")?;
         x.extract()
     }
+    /// Protect tree node from editing.
     fn set_lock(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock", v)
     }
+    /// Tree node is selected.
     fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
+    /// Tree node is selected.
     fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
+    /// Display onion skins before and after the current frame.
     fn get_use_onion_skinning(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_onion_skinning")?;
         x.extract()
     }
+    /// Display onion skins before and after the current frame.
     fn set_use_onion_skinning(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_onion_skinning", v)
     }
+    /// The visibility of drawings in this tree node is affected by the layers in the masks list.
     fn get_use_masks(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_masks")?;
         x.extract()
     }
+    /// The visibility of drawings in this tree node is affected by the layers in the masks list.
     fn set_use_masks(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_masks", v)
     }
+    /// Color of the channel in the dope sheet.
     fn get_channel_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("channel_color")?;
         x.extract()
     }
+    /// Color of the channel in the dope sheet.
     fn set_channel_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("channel_color", v)
     }
+    /// The layer tree node after (i.e. above) this one.
     fn get_next_node(&self) -> PyResult<SomeGreasePencilTreeNode<'py>> {
         let x = self.bound().getattr("next_node")?;
         if x.is_none() {
@@ -121,6 +138,7 @@ pub trait IsGreasePencilTreeNode<'py>: BpyStruct<'py> {
         }
         x.extract()
     }
+    /// The layer tree node before (i.e. below) this one.
     fn get_prev_node(&self) -> PyResult<SomeGreasePencilTreeNode<'py>> {
         let x = self.bound().getattr("prev_node")?;
         if x.is_none() {
@@ -128,6 +146,7 @@ pub trait IsGreasePencilTreeNode<'py>: BpyStruct<'py> {
         }
         x.extract()
     }
+    /// The parent group of this layer tree node.
     fn get_parent_group(&self) -> PyResult<GreasePencilLayerGroup<'py>> {
         let x = self.bound().getattr("parent_group")?;
         if x.is_none() {

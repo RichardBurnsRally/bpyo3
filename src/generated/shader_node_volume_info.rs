@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Read volume data attributes from volume grids.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeVolumeInfo<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

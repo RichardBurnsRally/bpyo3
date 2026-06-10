@@ -90,6 +90,7 @@ impl BpyPropCollectionTarget for SetMeshLoopColorLayerTarget {
     }
 }
 
+/// Layer of vertex colors in a Mesh data-block.
 #[derive(Clone, Debug)]
 pub struct MeshLoopColorLayer<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -139,24 +140,30 @@ impl<'py> MeshLoopColorLayer<'py> {
   pub fn unbind(self) -> MeshLoopColorLayerPy {
      MeshLoopColorLayerPy(self.0.unbind())
   }
+    /// Name of Vertex color layer.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Name of Vertex color layer.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Sets the layer as active for display and editing.
     pub fn get_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Sets the layer as active for display and editing.
     pub fn set_active(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Sets the layer as active for rendering.
     pub fn get_active_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr("active_render")?;
         x.extract()
     }
+    /// Sets the layer as active for rendering.
     pub fn set_active_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("active_render", v)
     }

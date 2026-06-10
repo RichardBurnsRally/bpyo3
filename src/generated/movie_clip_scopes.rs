@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Scopes for statistical view of a movie clip.
 #[derive(Clone, Debug)]
 pub struct MovieClipScopes<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

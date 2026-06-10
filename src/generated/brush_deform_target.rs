@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushDeformTarget {
+    /// Brush deformation displaces the vertices of the mesh.
     Geometry,
+    /// Brush deforms the mesh by deforming the constraints of a cloth simulation.
     ClothSim,
 }
 impl BrushDeformTarget {

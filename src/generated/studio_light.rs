@@ -87,6 +87,7 @@ impl BpyPropCollectionTarget for SetStudioLightTarget {
     }
 }
 
+/// Studio light.
 #[derive(Clone, Debug)]
 pub struct StudioLight<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -144,6 +145,7 @@ impl<'py> StudioLight<'py> {
         let x = self.bound().getattr("is_user_defined")?;
         x.extract()
     }
+    /// Studio light image file has separate "diffuse" and "specular" passes.
     pub fn get_has_specular_highlight_pass(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_specular_highlight_pass")?;
         x.extract()
@@ -160,10 +162,12 @@ impl<'py> StudioLight<'py> {
         let x = self.bound().getattr("path")?;
         x.extract()
     }
+    /// Lights used to display objects in solid draw mode.
     pub fn get_solid_lights(&self) -> PyResult<BpyPropCollection<'py, UserSolidLight<'py>>> {
         let x = self.bound().getattr("solid_lights")?;
         x.extract()
     }
+    /// Color of the ambient light that uniformly lit the scene.
     pub fn get_light_ambient(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("light_ambient")?;
         x.extract()

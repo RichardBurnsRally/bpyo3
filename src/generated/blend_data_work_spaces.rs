@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of workspaces.
 #[derive(Clone, Debug)]
 pub struct BlendDataWorkSpaces<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataWorkSpaces<'py> {
   pub fn unbind(self) -> BlendDataWorkSpacesPy {
      BlendDataWorkSpacesPy(self.0.unbind())
   }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

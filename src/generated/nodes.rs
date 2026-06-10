@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of Nodes.
 #[derive(Clone, Debug)]
 pub struct Nodes<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,16 +63,19 @@ impl<'py> Nodes<'py> {
   pub fn unbind(self) -> NodesPy {
      NodesPy(self.0.unbind())
   }
+    /// Active node in this tree.
     pub fn get_active(&self) -> PyResult<Option<SomeNode<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active node in this tree.
     pub fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNode<'py>,
     {
         self.bound().setattr("active", v.map(|x| x.bound()))
     }
+    /// Remove a node from this node tree.
     pub fn remove<T0>(
         &self,
         node: &T0,
@@ -86,6 +90,7 @@ impl<'py> Nodes<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Remove all nodes from this node tree.
     pub fn clear(
         &self,
     ) -> PyResult<()>

@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpeedControlStripSpeedControl {
+    /// Adjust input playback speed, so its duration fits strip length.
     Stretch,
+    /// Multiply with the speed factor.
     Multiply,
+    /// Frame number of the input strip.
     FrameNumber,
+    /// Percentage of the input strip length.
     Length,
 }
 impl SpeedControlStripSpeedControl {

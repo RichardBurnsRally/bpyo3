@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetCollectionObjectTarget {
     }
 }
 
+/// Object of a collection with its collection related settings.
 #[derive(Clone, Debug)]
 pub struct CollectionObject<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -93,6 +94,7 @@ impl<'py> CollectionObject<'py> {
   pub fn unbind(self) -> CollectionObjectPy {
      CollectionObjectPy(self.0.unbind())
   }
+    /// Light linking settings of the collection.
     pub fn get_light_linking(&self) -> PyResult<CollectionLightLinking<'py>> {
         let x = self.bound().getattr("light_linking")?;
         if x.is_none() {

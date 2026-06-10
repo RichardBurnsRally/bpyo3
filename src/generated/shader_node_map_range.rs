@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Remap a value from a range to a target range.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeMapRange<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeMapRange<'py> {
   pub fn unbind(self) -> ShaderNodeMapRangePy {
      ShaderNodeMapRangePy(self.0.unbind())
   }
+    /// Clamp the result to the target range [To Min, To Max].
     pub fn get_clamp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("clamp")?;
         x.extract()
     }
+    /// Clamp the result to the target range [To Min, To Max].
     pub fn set_clamp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("clamp", v)
     }

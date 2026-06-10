@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the index of the material used for each element in the geometry's list of materials.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputMaterialIndex<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

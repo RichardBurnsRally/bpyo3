@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeVectorDisplacementSpace {
+    /// Tangent space vector displacement mapping.
     Tangent,
+    /// Object space vector displacement mapping.
     Object,
+    /// World space vector displacement mapping.
     World,
 }
 impl ShaderNodeVectorDisplacementSpace {

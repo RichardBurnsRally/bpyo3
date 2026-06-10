@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Model all three physical processes in a volume, represented by their coefficients.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeVolumeCoefficients<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeVolumeCoefficients<'py> {
   pub fn unbind(self) -> ShaderNodeVolumeCoefficientsPy {
      ShaderNodeVolumeCoefficientsPy(self.0.unbind())
   }
+    /// Phase function for the scattered light.
     pub fn get_phase(&self) -> PyResult<ShaderNodeVolumeCoefficientsPhase> {
         let x = self.bound().getattr("phase")?;
         x.extract()
     }
+    /// Phase function for the scattered light.
     pub fn set_phase(&self, v: ShaderNodeVolumeCoefficientsPhase) -> PyResult<()> {
         self.bound().setattr("phase", v)
     }

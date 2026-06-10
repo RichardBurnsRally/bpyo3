@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RenderSettingsPreviewPixelSize {
+    /// Automatic pixel size, depends on the user interface scale.
     Auto,
+    /// Render at full resolution.
     N1,
+    /// Render at 50% resolution.
     N2,
+    /// Render at 25% resolution.
     N4,
+    /// Render at 12.5% resolution.
     N8,
 }
 impl RenderSettingsPreviewPixelSize {

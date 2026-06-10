@@ -15,6 +15,7 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpreadsheetTableIDType {
+    /// Table contains geometry data.
     Geometry,
 }
 impl SpreadsheetTableIDType {

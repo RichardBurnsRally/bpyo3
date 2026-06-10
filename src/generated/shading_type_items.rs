@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShadingTypeItems {
+    /// Display only edges of geometry without surface shading.
     Wireframe,
+    /// Display objects with flat lighting and basic surface shading.
     Solid,
+    /// Preview materials using predefined environment lights.
     Material,
+    /// Preview the final scene using the active render engine.
     Rendered,
 }
 impl ShadingTypeItems {

@@ -63,31 +63,39 @@ impl<'py> BoidRuleFollowLeader<'py> {
   pub fn unbind(self) -> BoidRuleFollowLeaderPy {
      BoidRuleFollowLeaderPy(self.0.unbind())
   }
+    /// Follow this object instead of a boid.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
+    /// Follow this object instead of a boid.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
+    /// Distance behind leader to follow.
     pub fn get_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("distance")?;
         x.extract()
     }
+    /// Distance behind leader to follow.
     pub fn set_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("distance", v)
     }
+    /// How many boids in a line.
     pub fn get_queue_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("queue_count")?;
         x.extract()
     }
+    /// How many boids in a line.
     pub fn set_queue_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("queue_count", v)
     }
+    /// Follow leader in a line.
     pub fn get_use_line(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_line")?;
         x.extract()
     }
+    /// Follow leader in a line.
     pub fn set_use_line(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_line", v)
     }

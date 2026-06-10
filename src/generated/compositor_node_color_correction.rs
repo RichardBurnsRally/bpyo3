@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Adjust the color of an image, separately in several tonal ranges (highlights, midtones and shadows).
 #[derive(Clone, Debug)]
 pub struct CompositorNodeColorCorrection<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MarbleTextureNoiseType {
+    /// Generate soft noise (smooth transitions).
     SoftNoise,
+    /// Generate hard noise (sharp transitions).
     HardNoise,
 }
 impl MarbleTextureNoiseType {

@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MaterialBlendMethod {
+    /// Render surface without transparency.
     Opaque,
+    /// Use the alpha threshold to clip the visibility (binary visibility).
     Clip,
+    /// Use noise to dither the binary visibility (works well with multi-samples).
     Hashed,
+    /// Render polygon transparent, depending on alpha channel of the texture.
     Blend,
 }
 impl MaterialBlendMethod {

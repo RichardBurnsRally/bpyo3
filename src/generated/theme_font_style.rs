@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Theme settings for Font.
 #[derive(Clone, Debug)]
 pub struct ThemeFontStyle<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,38 +63,48 @@ impl<'py> ThemeFontStyle<'py> {
   pub fn unbind(self) -> ThemeFontStylePy {
      ThemeFontStylePy(self.0.unbind())
   }
+    /// Font size in points.
     pub fn get_points(&self) -> PyResult<f32> {
         let x = self.bound().getattr("points")?;
         x.extract()
     }
+    /// Font size in points.
     pub fn set_points(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("points", v)
     }
+    /// Weight of the characters. 100-900, 400 is normal..
     pub fn get_character_weight(&self) -> PyResult<i64> {
         let x = self.bound().getattr("character_weight")?;
         x.extract()
     }
+    /// Weight of the characters. 100-900, 400 is normal..
     pub fn set_character_weight(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("character_weight", v)
     }
+    /// Shadow type (0 none, 3, 5 blur, 6 outline).
     pub fn get_shadow(&self) -> PyResult<i64> {
         let x = self.bound().getattr("shadow")?;
         x.extract()
     }
+    /// Shadow type (0 none, 3, 5 blur, 6 outline).
     pub fn set_shadow(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("shadow", v)
     }
+    /// Shadow offset in pixels.
     pub fn get_shadow_offset_x(&self) -> PyResult<i64> {
         let x = self.bound().getattr("shadow_offset_x")?;
         x.extract()
     }
+    /// Shadow offset in pixels.
     pub fn set_shadow_offset_x(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("shadow_offset_x", v)
     }
+    /// Shadow offset in pixels.
     pub fn get_shadow_offset_y(&self) -> PyResult<i64> {
         let x = self.bound().getattr("shadow_offset_y")?;
         x.extract()
     }
+    /// Shadow offset in pixels.
     pub fn set_shadow_offset_y(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("shadow_offset_y", v)
     }
@@ -104,10 +115,12 @@ impl<'py> ThemeFontStyle<'py> {
     pub fn set_shadow_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_alpha", v)
     }
+    /// Shadow color in gray value.
     pub fn get_shadow_value(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_value")?;
         x.extract()
     }
+    /// Shadow color in gray value.
     pub fn set_shadow_value(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_value", v)
     }

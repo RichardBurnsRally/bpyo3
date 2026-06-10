@@ -15,28 +15,51 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesView3DShadingSettingsRenderPass {
+    /// Show the Combined Render pass.
     Combined,
+    /// Show the Emission render pass.
     Emission,
+    /// Show the Background render pass.
     Background,
+    /// Show the Ambient Occlusion render pass.
     Ao,
+    /// Show the Shadow Catcher render pass.
     ShadowCatcher,
+    /// Show the Diffuse Direct render pass.
     DiffuseDirect,
+    /// Show the Diffuse Indirect render pass.
     DiffuseIndirect,
+    /// Show the Diffuse Color render pass.
     DiffuseColor,
+    /// Show the Glossy Direct render pass.
     GlossyDirect,
+    /// Show the Glossy Indirect render pass.
     GlossyIndirect,
+    /// Show the Glossy Color render pass.
     GlossyColor,
+    /// Show the Transmission Direct render pass.
     TransmissionDirect,
+    /// Show the Transmission Indirect render pass.
     TransmissionIndirect,
+    /// Show the Transmission Color render pass.
     TransmissionColor,
+    /// Show the Volume Direct render pass.
     VolumeDirect,
+    /// Show the Volume Indirect render pass.
     VolumeIndirect,
+    /// Show the Position render pass.
     Position,
+    /// Show the Normal render pass.
     Normal,
+    /// Show the UV render pass.
     Uv,
+    /// Show the Mist render pass.
     Mist,
+    /// Albedo pass used by denoiser.
     DenoisingAlbedo,
+    /// Normal pass used by denoiser.
     DenoisingNormal,
+    /// Per-pixel number of samples.
     SampleCount,
 }
 impl CyclesView3DShadingSettingsRenderPass {

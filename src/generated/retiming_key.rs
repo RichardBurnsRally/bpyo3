@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetRetimingKeyTarget {
     }
 }
 
+/// Key mapped to particular frame that can be moved to change playback speed.
 #[derive(Clone, Debug)]
 pub struct RetimingKey<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -119,13 +120,16 @@ impl<'py> RetimingKey<'py> {
   pub fn unbind(self) -> RetimingKeyPy {
      RetimingKeyPy(self.0.unbind())
   }
+    /// Position of retiming key in timeline.
     pub fn get_timeline_frame(&self) -> PyResult<i64> {
         let x = self.bound().getattr("timeline_frame")?;
         x.extract()
     }
+    /// Position of retiming key in timeline.
     pub fn set_timeline_frame(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("timeline_frame", v)
     }
+    /// Remove retiming key.
     pub fn remove(
         &self,
     ) -> PyResult<()>

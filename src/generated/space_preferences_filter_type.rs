@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpacePreferencesFilterType {
+    /// Filter based on the operator name.
     Name,
+    /// Filter based on key bindings.
     Key,
 }
 impl SpacePreferencesFilterType {

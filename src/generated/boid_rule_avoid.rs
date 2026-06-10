@@ -63,24 +63,30 @@ impl<'py> BoidRuleAvoid<'py> {
   pub fn unbind(self) -> BoidRuleAvoidPy {
      BoidRuleAvoidPy(self.0.unbind())
   }
+    /// Object to avoid.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
+    /// Object to avoid.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
+    /// Predict target movement.
     pub fn get_use_predict(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_predict")?;
         x.extract()
     }
+    /// Predict target movement.
     pub fn set_use_predict(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_predict", v)
     }
+    /// Avoid object if danger from it is above this threshold.
     pub fn get_fear_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fear_factor")?;
         x.extract()
     }
+    /// Avoid object if danger from it is above this threshold.
     pub fn set_fear_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fear_factor", v)
     }

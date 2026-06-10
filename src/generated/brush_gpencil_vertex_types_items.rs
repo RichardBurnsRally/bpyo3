@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushGpencilVertexTypesItems {
+    /// Paint a color on stroke points.
     Draw,
+    /// Smooth out the colors of adjacent stroke points.
     Blur,
+    /// Smooth out colors with the average color under the brush.
     Average,
+    /// Smudge colors by grabbing and dragging them.
     Smear,
+    /// Replace the color of stroke points that already have a color applied.
     Replace,
 }
 impl BrushGpencilVertexTypesItems {

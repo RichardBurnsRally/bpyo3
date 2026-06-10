@@ -110,6 +110,7 @@ impl BpyPropCollectionTarget for SetNodeLinkTarget {
     }
 }
 
+/// Link between nodes in a node tree.
 #[derive(Clone, Debug)]
 pub struct NodeLink<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -159,17 +160,21 @@ impl<'py> NodeLink<'py> {
   pub fn unbind(self) -> NodeLinkPy {
      NodeLinkPy(self.0.unbind())
   }
+    /// Link is valid.
     pub fn get_is_valid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_valid")?;
         x.extract()
     }
+    /// Link is valid.
     pub fn set_is_valid(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_valid", v)
     }
+    /// Link is muted and can be ignored.
     pub fn get_is_muted(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_muted")?;
         x.extract()
     }
+    /// Link is muted and can be ignored.
     pub fn set_is_muted(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_muted", v)
     }
@@ -201,14 +206,17 @@ impl<'py> NodeLink<'py> {
         }
         x.extract()
     }
+    /// Link is hidden due to invisible sockets.
     pub fn get_is_hidden(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_hidden")?;
         x.extract()
     }
+    /// Used to sort multiple links coming into the same input. The highest ID is at the top..
     pub fn get_multi_input_sort_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("multi_input_sort_id")?;
         x.extract()
     }
+    /// Swap the order of two links connected to the same multi-input socket.
     pub fn swap_multi_input_sort_id(
         &self,
         other: &NodeLink<'py>,

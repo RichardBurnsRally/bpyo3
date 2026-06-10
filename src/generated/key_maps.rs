@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of keymaps.
 #[derive(Clone, Debug)]
 pub struct KeyMaps<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> KeyMaps<'py> {
   pub fn unbind(self) -> KeyMapsPy {
      KeyMapsPy(self.0.unbind())
   }
+    /// Ensure the keymap exists. This will return the one with the given name/space type/region type, or create a new one if it does not exist yet..
     pub fn new(
         &self,
         name: &str,
@@ -91,6 +93,7 @@ impl<'py> KeyMaps<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// remove.
     pub fn remove(
         &self,
         keymap: &KeyMap<'py>,
@@ -103,6 +106,7 @@ impl<'py> KeyMaps<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Remove all keymaps..
     pub fn clear(
         &self,
     ) -> PyResult<()>
@@ -113,6 +117,7 @@ impl<'py> KeyMaps<'py> {
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
+    /// find.
     pub fn find(
         &self,
         name: &str,
@@ -134,6 +139,7 @@ impl<'py> KeyMaps<'py> {
         let result = self.bound().call_method("find", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// find_match.
     pub fn find_match(
         &self,
         keymap: &KeyMap<'py>,
@@ -146,6 +152,7 @@ impl<'py> KeyMaps<'py> {
         let result = self.bound().call_method("find_match", args, None)?;
         Ok(result.extract()?)
     }
+    /// find_modal.
     pub fn find_modal(
         &self,
         name: &str,

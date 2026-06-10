@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate multiple strokes from one stroke.
 #[derive(Clone, Debug)]
 pub struct GreasePencilMultiplyModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,80 +64,102 @@ impl<'py> GreasePencilMultiplyModifier<'py> {
   pub fn unbind(self) -> GreasePencilMultiplyModifierPy {
      GreasePencilMultiplyModifierPy(self.0.unbind())
   }
+    /// Layer name.
     pub fn get_tree_node_filter(&self) -> PyResult<String> {
         let x = self.bound().getattr("tree_node_filter")?;
         x.extract()
     }
+    /// Layer name.
     pub fn set_tree_node_filter(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("tree_node_filter", v)
     }
+    /// Use layer pass filter.
     pub fn get_use_layer_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_layer_pass_filter")?;
         x.extract()
     }
+    /// Use layer pass filter.
     pub fn set_use_layer_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_layer_pass_filter", v)
     }
+    /// Layer pass filter.
     pub fn get_layer_pass_filter(&self) -> PyResult<i64> {
         let x = self.bound().getattr("layer_pass_filter")?;
         x.extract()
     }
+    /// Layer pass filter.
     pub fn set_layer_pass_filter(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("layer_pass_filter", v)
     }
+    /// Invert layer filter.
     pub fn get_invert_layer_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_layer_filter")?;
         x.extract()
     }
+    /// Invert layer filter.
     pub fn set_invert_layer_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_layer_filter", v)
     }
+    /// Invert layer pass filter.
     pub fn get_invert_layer_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_layer_pass_filter")?;
         x.extract()
     }
+    /// Invert layer pass filter.
     pub fn set_invert_layer_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_layer_pass_filter", v)
     }
+    /// Filter by layer group name.
     pub fn get_use_layer_group_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_layer_group_filter")?;
         x.extract()
     }
+    /// Filter by layer group name.
     pub fn set_use_layer_group_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_layer_group_filter", v)
     }
+    /// Material used for filtering.
     pub fn get_material_filter(&self) -> PyResult<Option<Material<'py>>> {
         let x = self.bound().getattr("material_filter")?;
         x.extract()
     }
+    /// Material used for filtering.
     pub fn set_material_filter(&self, v: Option<&Material<'py>>) -> PyResult<()> {
         self.bound().setattr("material_filter", v)
     }
+    /// Use material pass filter.
     pub fn get_use_material_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_material_pass_filter")?;
         x.extract()
     }
+    /// Use material pass filter.
     pub fn set_use_material_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_material_pass_filter", v)
     }
+    /// Material pass.
     pub fn get_material_pass_filter(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_pass_filter")?;
         x.extract()
     }
+    /// Material pass.
     pub fn set_material_pass_filter(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("material_pass_filter", v)
     }
+    /// Invert material filter.
     pub fn get_invert_material_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_material_filter")?;
         x.extract()
     }
+    /// Invert material filter.
     pub fn set_invert_material_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_material_filter", v)
     }
+    /// Invert material pass filter.
     pub fn get_invert_material_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_material_pass_filter")?;
         x.extract()
     }
+    /// Invert material pass filter.
     pub fn set_invert_material_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_material_pass_filter", v)
     }
@@ -154,52 +177,66 @@ impl<'py> GreasePencilMultiplyModifier<'py> {
     pub fn set_open_influence_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_influence_panel", v)
     }
+    /// Fade the stroke thickness for each generated stroke.
     pub fn get_use_fade(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_fade")?;
         x.extract()
     }
+    /// Fade the stroke thickness for each generated stroke.
     pub fn set_use_fade(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_fade", v)
     }
+    /// How many copies of strokes be displayed.
     pub fn get_duplicates(&self) -> PyResult<i64> {
         let x = self.bound().getattr("duplicates")?;
         x.extract()
     }
+    /// How many copies of strokes be displayed.
     pub fn set_duplicates(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("duplicates", v)
     }
+    /// Distance of duplications.
     pub fn get_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("distance")?;
         x.extract()
     }
+    /// Distance of duplications.
     pub fn set_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("distance", v)
     }
+    /// Offset of duplicates, -1 to 1 (inner to outer).
     pub fn get_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
+    /// Offset of duplicates, -1 to 1 (inner to outer).
     pub fn set_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
+    /// Fade influence of stroke's thickness.
     pub fn get_fading_thickness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fading_thickness")?;
         x.extract()
     }
+    /// Fade influence of stroke's thickness.
     pub fn set_fading_thickness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fading_thickness", v)
     }
+    /// Fade influence of stroke's opacity.
     pub fn get_fading_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fading_opacity")?;
         x.extract()
     }
+    /// Fade influence of stroke's opacity.
     pub fn set_fading_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fading_opacity", v)
     }
+    /// Fade center.
     pub fn get_fading_center(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fading_center")?;
         x.extract()
     }
+    /// Fade center.
     pub fn set_fading_center(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fading_center", v)
     }

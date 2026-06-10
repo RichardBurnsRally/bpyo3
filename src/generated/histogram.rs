@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Statistical view of the levels of color in an image.
 #[derive(Clone, Debug)]
 pub struct Histogram<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,17 +63,21 @@ impl<'py> Histogram<'py> {
   pub fn unbind(self) -> HistogramPy {
      HistogramPy(self.0.unbind())
   }
+    /// Channels to display in the histogram.
     pub fn get_mode(&self) -> PyResult<HistogramMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Channels to display in the histogram.
     pub fn set_mode(&self, v: HistogramMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
+    /// Display lines rather than filled shapes.
     pub fn get_show_line(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_line")?;
         x.extract()
     }
+    /// Display lines rather than filled shapes.
     pub fn set_show_line(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_line", v)
     }

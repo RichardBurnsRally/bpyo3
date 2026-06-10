@@ -180,6 +180,7 @@ impl BpyPropCollectionTarget for SetMetaBallTarget {
     }
 }
 
+/// Metaball data-block to define blobby surfaces.
 #[derive(Clone, Debug)]
 pub struct MetaBall<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -230,56 +231,71 @@ impl<'py> MetaBall<'py> {
   pub fn unbind(self) -> MetaBallPy {
      MetaBallPy(self.0.unbind())
   }
+    /// Metaball elements.
     pub fn get_elements(&self) -> PyResult<MetaBallElements<'py>> {
         let x = self.bound().getattr("elements")?;
         x.extract()
     }
+    /// Metaball edit update behavior.
     pub fn get_update_method(&self) -> PyResult<MetaBallUpdateMethod> {
         let x = self.bound().getattr("update_method")?;
         x.extract()
     }
+    /// Metaball edit update behavior.
     pub fn set_update_method(&self, v: MetaBallUpdateMethod) -> PyResult<()> {
         self.bound().setattr("update_method", v)
     }
+    /// Polygonization resolution in the 3D viewport.
     pub fn get_resolution(&self) -> PyResult<f32> {
         let x = self.bound().getattr("resolution")?;
         x.extract()
     }
+    /// Polygonization resolution in the 3D viewport.
     pub fn set_resolution(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("resolution", v)
     }
+    /// Polygonization resolution in rendering.
     pub fn get_render_resolution(&self) -> PyResult<f32> {
         let x = self.bound().getattr("render_resolution")?;
         x.extract()
     }
+    /// Polygonization resolution in rendering.
     pub fn set_render_resolution(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("render_resolution", v)
     }
+    /// Influence of metaball elements.
     pub fn get_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("threshold")?;
         x.extract()
     }
+    /// Influence of metaball elements.
     pub fn set_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("threshold", v)
     }
+    /// Adjust active object's texture space automatically when transforming object.
     pub fn get_use_auto_texspace(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_texspace")?;
         x.extract()
     }
+    /// Adjust active object's texture space automatically when transforming object.
     pub fn set_use_auto_texspace(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_texspace", v)
     }
+    /// Texture space location.
     pub fn get_texspace_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("texspace_location")?;
         x.extract()
     }
+    /// Texture space location.
     pub fn set_texspace_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("texspace_location", v)
     }
+    /// Texture space size.
     pub fn get_texspace_size(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("texspace_size")?;
         x.extract()
     }
+    /// Texture space size.
     pub fn set_texspace_size(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("texspace_size", v)
     }
@@ -287,10 +303,12 @@ impl<'py> MetaBall<'py> {
         let x = self.bound().getattr("materials")?;
         x.extract()
     }
+    /// True when used in editmode.
     pub fn get_is_editmode(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_editmode")?;
         x.extract()
     }
+    /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         if x.is_none() {
@@ -298,6 +316,7 @@ impl<'py> MetaBall<'py> {
         }
         x.extract()
     }
+    /// Cycles mesh settings.
     pub fn get_cycles(&self) -> PyResult<CyclesMeshSettings<'py>> {
         let x = self.bound().getattr("cycles")?;
         if x.is_none() {
@@ -305,6 +324,7 @@ impl<'py> MetaBall<'py> {
         }
         x.extract()
     }
+    /// Transform metaball elements by a matrix.
     pub fn transform(
         &self,
         matrix: [[f32; 4]; 4],
@@ -317,6 +337,7 @@ impl<'py> MetaBall<'py> {
         let result = self.bound().call_method("transform", args, None)?;
         Ok(())
     }
+    /// update_gpu_tag.
     pub fn update_gpu_tag(
         &self,
     ) -> PyResult<()>

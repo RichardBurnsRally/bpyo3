@@ -90,6 +90,7 @@ impl BpyPropCollectionTarget for SetAnnotationFrameTarget {
     }
 }
 
+/// Collection of related sketches on a particular frame.
 #[derive(Clone, Debug)]
 pub struct AnnotationFrame<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -139,21 +140,26 @@ impl<'py> AnnotationFrame<'py> {
   pub fn unbind(self) -> AnnotationFramePy {
      AnnotationFramePy(self.0.unbind())
   }
+    /// Freehand curves defining the sketch on this frame.
     pub fn get_strokes(&self) -> PyResult<BpyPropCollection<'py, AnnotationStroke<'py>>> {
         let x = self.bound().getattr("strokes")?;
         x.extract()
     }
+    /// The frame on which this sketch appears.
     pub fn get_frame_number(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_number")?;
         x.extract()
     }
+    /// The frame on which this sketch appears.
     pub fn set_frame_number(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_number", v)
     }
+    /// Frame is selected for editing in the Dope Sheet.
     pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
+    /// Frame is selected for editing in the Dope Sheet.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }

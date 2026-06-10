@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of cache layers.
 #[derive(Clone, Debug)]
 pub struct CacheFileLayers<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,13 +63,16 @@ impl<'py> CacheFileLayers<'py> {
   pub fn unbind(self) -> CacheFileLayersPy {
      CacheFileLayersPy(self.0.unbind())
   }
+    /// Active layer of the CacheFile.
     pub fn get_active(&self) -> PyResult<Option<CacheFileLayer<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active layer of the CacheFile.
     pub fn set_active(&self, v: Option<&CacheFileLayer<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Add a new layer.
     pub fn new(
         &self,
         filepath: &str,
@@ -81,6 +85,7 @@ impl<'py> CacheFileLayers<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove an existing layer from the cache file.
     pub fn remove(
         &self,
         layer: &CacheFileLayer<'py>,

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NormalEditModifierMode {
+    /// From an ellipsoid (shape defined by the boundbox's dimensions, target is optional).
     Radial,
+    /// Normals 'track' (point to) the target object.
     Directional,
 }
 impl NormalEditModifierMode {

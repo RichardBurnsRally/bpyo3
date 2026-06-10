@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Reflection and transmission shaders optimized for hair rendering.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfHair<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeBsdfHair<'py> {
   pub fn unbind(self) -> ShaderNodeBsdfHairPy {
      ShaderNodeBsdfHairPy(self.0.unbind())
   }
+    /// Hair BSDF component to use.
     pub fn get_component(&self) -> PyResult<ShaderNodeBsdfHairComponent> {
         let x = self.bound().getattr("component")?;
         x.extract()
     }
+    /// Hair BSDF component to use.
     pub fn set_component(&self, v: ShaderNodeBsdfHairComponent) -> PyResult<()> {
         self.bound().setattr("component", v)
     }

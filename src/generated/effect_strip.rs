@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Sequence strip applying an effect on the images created by other strips.
 #[derive(Clone, Debug)]
 pub struct EffectStrip<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,46 +66,59 @@ impl<'py> EffectStrip<'py> {
      EffectStripPy(self.0.unbind())
   }
 }
+/// Sequence strip applying an effect on the images created by other strips.
 pub trait IsEffectStrip<'py>: IsStrip<'py> {
+    /// Remove fields from video movies.
     fn get_use_deinterlace(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_deinterlace")?;
         x.extract()
     }
+    /// Remove fields from video movies.
     fn set_use_deinterlace(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_deinterlace", v)
     }
+    /// Representation of alpha information in the RGBA pixels.
     fn get_alpha_mode(&self) -> PyResult<EffectStripAlphaMode> {
         let x = self.bound().getattr("alpha_mode")?;
         x.extract()
     }
+    /// Representation of alpha information in the RGBA pixels.
     fn set_alpha_mode(&self, v: EffectStripAlphaMode) -> PyResult<()> {
         self.bound().setattr("alpha_mode", v)
     }
+    /// Flip on the X axis.
     fn get_use_flip_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_flip_x")?;
         x.extract()
     }
+    /// Flip on the X axis.
     fn set_use_flip_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_flip_x", v)
     }
+    /// Flip on the Y axis.
     fn get_use_flip_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_flip_y")?;
         x.extract()
     }
+    /// Flip on the Y axis.
     fn set_use_flip_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_flip_y", v)
     }
+    /// Convert input to float data.
     fn get_use_float(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_float")?;
         x.extract()
     }
+    /// Convert input to float data.
     fn set_use_float(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_float", v)
     }
+    /// Reverse frame order.
     fn get_use_reverse_frames(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_reverse_frames")?;
         x.extract()
     }
+    /// Reverse frame order.
     fn set_use_reverse_frames(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_reverse_frames", v)
     }
@@ -115,24 +129,30 @@ pub trait IsEffectStrip<'py>: IsStrip<'py> {
     fn set_color_multiply(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("color_multiply", v)
     }
+    /// Multiply alpha along with color channels.
     fn get_multiply_alpha(&self) -> PyResult<bool> {
         let x = self.bound().getattr("multiply_alpha")?;
         x.extract()
     }
+    /// Multiply alpha along with color channels.
     fn set_multiply_alpha(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("multiply_alpha", v)
     }
+    /// Adjust the intensity of the input's color.
     fn get_color_saturation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("color_saturation")?;
         x.extract()
     }
+    /// Adjust the intensity of the input's color.
     fn set_color_saturation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("color_saturation", v)
     }
+    /// Only display every nth frame.
     fn get_strobe(&self) -> PyResult<f32> {
         let x = self.bound().getattr("strobe")?;
         x.extract()
     }
+    /// Only display every nth frame.
     fn set_strobe(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("strobe", v)
     }
@@ -150,10 +170,12 @@ pub trait IsEffectStrip<'py>: IsStrip<'py> {
         }
         x.extract()
     }
+    /// Use a preview proxy and/or time-code index for this strip.
     fn get_use_proxy(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_proxy")?;
         x.extract()
     }
+    /// Use a preview proxy and/or time-code index for this strip.
     fn set_use_proxy(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_proxy", v)
     }

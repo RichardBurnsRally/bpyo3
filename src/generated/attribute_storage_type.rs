@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum AttributeStorageType {
+    /// Store a value for every element.
     Array,
+    /// Store a single value for the entire domain.
     Single,
 }
 impl AttributeStorageType {

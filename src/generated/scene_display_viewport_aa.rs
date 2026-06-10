@@ -15,12 +15,19 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SceneDisplayViewportAa {
+    /// Scene will be rendering without any anti-aliasing.
     Off,
+    /// Scene will be rendered using a single pass anti-aliasing method (FXAA).
     Fxaa,
+    /// Scene will be rendered using 5 anti-aliasing samples.
     N5,
+    /// Scene will be rendered using 8 anti-aliasing samples.
     N8,
+    /// Scene will be rendered using 11 anti-aliasing samples.
     N11,
+    /// Scene will be rendered using 16 anti-aliasing samples.
     N16,
+    /// Scene will be rendered using 32 anti-aliasing samples.
     N32,
 }
 impl SceneDisplayViewportAa {

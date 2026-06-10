@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushUseSceneSpacing {
+    /// Calculate brush spacing relative to the view.
     View,
+    /// Calculate brush spacing relative to the scene using the stroke location.
     Scene,
 }
 impl BrushUseSceneSpacing {

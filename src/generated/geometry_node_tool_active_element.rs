@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Active element indices of the edited geometry, for tool execution.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeToolActiveElement<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

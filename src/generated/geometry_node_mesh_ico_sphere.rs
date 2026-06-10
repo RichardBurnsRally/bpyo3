@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a spherical mesh that consists of equally sized triangles.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeMeshIcoSphere<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

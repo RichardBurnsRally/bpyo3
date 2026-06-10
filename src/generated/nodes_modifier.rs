@@ -63,27 +63,33 @@ impl<'py> NodesModifier<'py> {
   pub fn unbind(self) -> NodesModifierPy {
      NodesModifierPy(self.0.unbind())
   }
+    /// Node group that controls what this modifier does.
     pub fn get_node_group(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr("node_group")?;
         x.extract()
     }
+    /// Node group that controls what this modifier does.
     pub fn set_node_group<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNodeTree<'py>,
     {
         self.bound().setattr("node_group", v.map(|x| x.bound()))
     }
+    /// Location on disk where the bake data is stored.
     pub fn get_bake_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("bake_directory")?;
         x.extract()
     }
+    /// Location on disk where the bake data is stored.
     pub fn set_bake_directory(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bake_directory", v)
     }
+    /// Where to store the baked data.
     pub fn get_bake_target(&self) -> PyResult<NodesModifierBakeTarget> {
         let x = self.bound().getattr("bake_target")?;
         x.extract()
     }
+    /// Where to store the baked data.
     pub fn set_bake_target(&self, v: NodesModifierBakeTarget) -> PyResult<()> {
         self.bound().setattr("bake_target", v)
     }
@@ -155,6 +161,7 @@ impl<'py> NodesModifier<'py> {
     pub fn set_open_warnings_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("open_warnings_panel", v)
     }
+    /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.
     pub fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,

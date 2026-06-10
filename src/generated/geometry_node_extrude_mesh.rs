@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate new vertices, edges, or faces from selected elements and move them based on an offset while keeping them connected by their boundary.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeExtrudeMesh<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

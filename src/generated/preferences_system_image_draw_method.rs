@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesSystemImageDrawMethod {
+    /// Automatically choose method based on GPU and image.
     Auto,
+    /// Use CPU for display transform and display image with 2D texture.
     N2Dtexture,
+    /// Use GLSL shaders for display transform and display image with 2D texture.
     Glsl,
 }
 impl PreferencesSystemImageDrawMethod {

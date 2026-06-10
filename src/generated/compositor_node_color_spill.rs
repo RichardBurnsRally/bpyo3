@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Remove colors from a blue or green screen, by reducing one RGB channel compared to the others.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeColorSpill<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

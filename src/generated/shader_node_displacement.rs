@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Displace the surface along the surface normal.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeDisplacement<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeDisplacement<'py> {
   pub fn unbind(self) -> ShaderNodeDisplacementPy {
      ShaderNodeDisplacementPy(self.0.unbind())
   }
+    /// Space of the input height.
     pub fn get_space(&self) -> PyResult<ShaderNodeDisplacementSpace> {
         let x = self.bound().getattr("space")?;
         x.extract()
     }
+    /// Space of the input height.
     pub fn set_space(&self, v: ShaderNodeDisplacementSpace) -> PyResult<()> {
         self.bound().setattr("space", v)
     }

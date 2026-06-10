@@ -189,45 +189,57 @@ impl<'py> NodesModifierBake<'py> {
   pub fn unbind(self) -> NodesModifierBakePy {
      NodesModifierBakePy(self.0.unbind())
   }
+    /// Location on disk where the bake data is stored.
     pub fn get_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("directory")?;
         x.extract()
     }
+    /// Location on disk where the bake data is stored.
     pub fn set_directory(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("directory", v)
     }
+    /// Frame where the baking starts.
     pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
+    /// Frame where the baking starts.
     pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
+    /// Frame where the baking ends.
     pub fn get_frame_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
+    /// Frame where the baking ends.
     pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
+    /// Override the simulation frame range from the scene.
     pub fn get_use_custom_simulation_frame_range(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_custom_simulation_frame_range")?;
         x.extract()
     }
+    /// Override the simulation frame range from the scene.
     pub fn set_use_custom_simulation_frame_range(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_custom_simulation_frame_range", v)
     }
+    /// Specify a path where the baked data should be stored manually.
     pub fn get_use_custom_path(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_custom_path")?;
         x.extract()
     }
+    /// Specify a path where the baked data should be stored manually.
     pub fn set_use_custom_path(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_custom_path", v)
     }
+    /// Where to store the baked data.
     pub fn get_bake_target(&self) -> PyResult<NodesModifierBakeBakeTarget> {
         let x = self.bound().getattr("bake_target")?;
         x.extract()
     }
+    /// Where to store the baked data.
     pub fn set_bake_target(&self, v: NodesModifierBakeBakeTarget) -> PyResult<()> {
         self.bound().setattr("bake_target", v)
     }
@@ -238,10 +250,12 @@ impl<'py> NodesModifierBake<'py> {
     pub fn set_bake_mode(&self, v: NodesModifierBakeBakeMode) -> PyResult<()> {
         self.bound().setattr("bake_mode", v)
     }
+    /// Identifier for this bake which remains unchanged even when the bake node is renamed, grouped or ungrouped.
     pub fn get_bake_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("bake_id")?;
         x.extract()
     }
+    /// Bake node or simulation output node that corresponds to this bake. This node may be deeply nested in the modifier node group. It can be none in some cases like missing linked data blocks..
     pub fn get_node(&self) -> PyResult<SomeNode<'py>> {
         let x = self.bound().getattr("node")?;
         if x.is_none() {

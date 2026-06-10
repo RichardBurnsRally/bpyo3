@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Modify the stroke geometry so that it corresponds to its main direction line.
 #[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_GuidingLines<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,28 +65,35 @@ impl<'py> LineStyleGeometryModifier_GuidingLines<'py> {
   pub fn unbind(self) -> LineStyleGeometryModifier_GuidingLinesPy {
      LineStyleGeometryModifier_GuidingLinesPy(self.0.unbind())
   }
+    /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
+    /// True if the modifier tab is expanded.
     pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
+    /// True if the modifier tab is expanded.
     pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
+    /// Displacement that is applied to the main direction line along its normal.
     pub fn get_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
+    /// Displacement that is applied to the main direction line along its normal.
     pub fn set_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }

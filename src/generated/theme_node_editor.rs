@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Theme settings for the Node Editor.
 #[derive(Clone, Debug)]
 pub struct ThemeNodeEditor<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> ThemeNodeEditor<'py> {
   pub fn unbind(self) -> ThemeNodeEditorPy {
      ThemeNodeEditorPy(self.0.unbind())
   }
+    /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         if x.is_none() {
@@ -174,24 +176,30 @@ impl<'py> ThemeNodeEditor<'py> {
     pub fn set_distor_node(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("distor_node", v)
     }
+    /// Curving of the noodle.
     pub fn get_noodle_curving(&self) -> PyResult<i64> {
         let x = self.bound().getattr("noodle_curving")?;
         x.extract()
     }
+    /// Curving of the noodle.
     pub fn set_noodle_curving(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("noodle_curving", v)
     }
+    /// Number of subdivisions for the dot grid displayed in the background.
     pub fn get_grid_levels(&self) -> PyResult<i64> {
         let x = self.bound().getattr("grid_levels")?;
         x.extract()
     }
+    /// Number of subdivisions for the dot grid displayed in the background.
     pub fn set_grid_levels(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("grid_levels", v)
     }
+    /// Opacity for the dashed lines in wires.
     pub fn get_dash_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("dash_alpha")?;
         x.extract()
     }
+    /// Opacity for the dashed lines in wires.
     pub fn set_dash_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("dash_alpha", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Replace stroke backbone geometry by a Bézier curve approximation of the original backbone geometry.
 #[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_BezierCurve<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,28 +65,35 @@ impl<'py> LineStyleGeometryModifier_BezierCurve<'py> {
   pub fn unbind(self) -> LineStyleGeometryModifier_BezierCurvePy {
      LineStyleGeometryModifier_BezierCurvePy(self.0.unbind())
   }
+    /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
+    /// True if the modifier tab is expanded.
     pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
+    /// True if the modifier tab is expanded.
     pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
+    /// Maximum distance allowed between the new Bézier curve and the original backbone geometry.
     pub fn get_error(&self) -> PyResult<f32> {
         let x = self.bound().getattr("error")?;
         x.extract()
     }
+    /// Maximum distance allowed between the new Bézier curve and the original backbone geometry.
     pub fn set_error(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("error", v)
     }

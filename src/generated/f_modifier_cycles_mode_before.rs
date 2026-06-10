@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FModifierCyclesModeBefore {
+    /// Don't do anything.
     None,
+    /// Repeat keyframe range as-is.
     Repeat,
+    /// Repeat keyframe range, but with offset based on gradient between start and end values.
     RepeatOffset,
+    /// Alternate between forward and reverse playback of keyframe range.
     Mirror,
 }
 impl FModifierCyclesModeBefore {

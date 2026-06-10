@@ -57,6 +57,7 @@ impl BpyPropCollectionTarget for SetEnumPropertyItemTarget {
     }
 }
 
+/// Definition of a choice in an RNA enum property.
 #[derive(Clone, Debug)]
 pub struct EnumPropertyItem<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -106,22 +107,27 @@ impl<'py> EnumPropertyItem<'py> {
   pub fn unbind(self) -> EnumPropertyItemPy {
      EnumPropertyItemPy(self.0.unbind())
   }
+    /// Human readable name.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Description of the item's purpose.
     pub fn get_description(&self) -> PyResult<String> {
         let x = self.bound().getattr("description")?;
         x.extract()
     }
+    /// Unique name used in the code and scripting.
     pub fn get_identifier(&self) -> PyResult<String> {
         let x = self.bound().getattr("identifier")?;
         x.extract()
     }
+    /// Value of the item.
     pub fn get_value(&self) -> PyResult<i64> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }
+    /// Icon of the item.
     pub fn get_icon(&self) -> PyResult<IconItems> {
         let x = self.bound().getattr("icon")?;
         x.extract()

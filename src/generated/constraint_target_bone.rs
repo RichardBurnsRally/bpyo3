@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetConstraintTargetBoneTarget {
     }
 }
 
+/// Target bone for multi-target constraints.
 #[derive(Clone, Debug)]
 pub struct ConstraintTargetBone<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -119,24 +120,30 @@ impl<'py> ConstraintTargetBone<'py> {
   pub fn unbind(self) -> ConstraintTargetBonePy {
      ConstraintTargetBonePy(self.0.unbind())
   }
+    /// Target armature.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
+    /// Target armature.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
+    /// Target armature bone.
     pub fn get_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("subtarget")?;
         x.extract()
     }
+    /// Target armature bone.
     pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("subtarget", v)
     }
+    /// Blending weight of this bone.
     pub fn get_weight(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight")?;
         x.extract()
     }
+    /// Blending weight of this bone.
     pub fn set_weight(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight", v)
     }

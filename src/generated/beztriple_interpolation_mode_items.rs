@@ -15,18 +15,31 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BeztripleInterpolationModeItems {
+    /// No interpolation, value of A gets held until B is encountered.
     Constant,
+    /// Straight-line interpolation between A and B (i.e. no ease in/out).
     Linear,
+    /// Smooth interpolation between A and B, with some control over curve shape.
     Bezier,
+    /// Sinusoidal easing (weakest, almost linear but with a slight curvature).
     Sine,
+    /// Quadratic easing.
     Quad,
+    /// Cubic easing.
     Cubic,
+    /// Quartic easing.
     Quart,
+    /// Quintic easing.
     Quint,
+    /// Exponential easing (dramatic).
     Expo,
+    /// Circular easing (strongest and most dynamic).
     Circ,
+    /// Cubic easing with overshoot and settle.
     Back,
+    /// Exponentially decaying parabolic bounce, like when objects collide.
     Bounce,
+    /// Exponentially decaying sine wave, like an elastic band.
     Elastic,
 }
 impl BeztripleInterpolationModeItems {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Graphics driver and operating system settings.
 #[derive(Clone, Debug)]
 pub struct PreferencesSystem<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,10 +63,12 @@ impl<'py> PreferencesSystem<'py> {
   pub fn unbind(self) -> PreferencesSystemPy {
      PreferencesSystemPy(self.0.unbind())
   }
+    /// Size multiplier to use when displaying custom user interface elements, so that they are scaled correctly on screens with different DPI. This value is based on operating system DPI settings and Blender display scale..
     pub fn get_ui_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ui_scale")?;
         x.extract()
     }
+    /// Suggested line thickness and point size in pixels, for add-ons displaying custom user interface elements, based on operating system settings and Blender UI scale.
     pub fn get_ui_line_width(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ui_line_width")?;
         x.extract()
@@ -78,231 +81,296 @@ impl<'py> PreferencesSystem<'py> {
         let x = self.bound().getattr("pixel_size")?;
         x.extract()
     }
+    /// Memory cache limit (in megabytes).
     pub fn get_memory_cache_limit(&self) -> PyResult<i64> {
         let x = self.bound().getattr("memory_cache_limit")?;
         x.extract()
     }
+    /// Memory cache limit (in megabytes).
     pub fn set_memory_cache_limit(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("memory_cache_limit", v)
     }
+    /// When and how proxies are created.
     pub fn get_sequencer_proxy_setup(&self) -> PyResult<PreferencesSystemSequencerProxySetup> {
         let x = self.bound().getattr("sequencer_proxy_setup")?;
         x.extract()
     }
+    /// When and how proxies are created.
     pub fn set_sequencer_proxy_setup(&self, v: PreferencesSystemSequencerProxySetup) -> PyResult<()> {
         self.bound().setattr("sequencer_proxy_setup", v)
     }
+    /// Maximum number of lines to store for the console buffer.
     pub fn get_scrollback(&self) -> PyResult<i64> {
         let x = self.bound().getattr("scrollback")?;
         x.extract()
     }
+    /// Maximum number of lines to store for the console buffer.
     pub fn set_scrollback(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("scrollback", v)
     }
+    /// Enable overlay smooth wires, reducing aliasing.
     pub fn get_use_overlay_smooth_wire(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_overlay_smooth_wire")?;
         x.extract()
     }
+    /// Enable overlay smooth wires, reducing aliasing.
     pub fn set_use_overlay_smooth_wire(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_overlay_smooth_wire", v)
     }
+    /// Enable edit mode edge smoothing, reducing aliasing (requires restart).
     pub fn get_use_edit_mode_smooth_wire(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_edit_mode_smooth_wire")?;
         x.extract()
     }
+    /// Enable edit mode edge smoothing, reducing aliasing (requires restart).
     pub fn set_use_edit_mode_smooth_wire(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_edit_mode_smooth_wire", v)
     }
+    /// Display tool/property regions over the main region.
     pub fn get_use_region_overlap(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_region_overlap")?;
         x.extract()
     }
+    /// Display tool/property regions over the main region.
     pub fn set_use_region_overlap(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_region_overlap", v)
     }
+    /// Method of anti-aliasing in 3d viewport.
     pub fn get_viewport_aa(&self) -> PyResult<PreferencesSystemViewportAa> {
         let x = self.bound().getattr("viewport_aa")?;
         x.extract()
     }
+    /// Method of anti-aliasing in 3d viewport.
     pub fn set_viewport_aa(&self, v: PreferencesSystemViewportAa) -> PyResult<()> {
         self.bound().setattr("viewport_aa", v)
     }
+    /// Lights used to display objects in solid shading mode.
     pub fn get_solid_lights(&self) -> PyResult<BpyPropCollection<'py, UserSolidLight<'py>>> {
         let x = self.bound().getattr("solid_lights")?;
         x.extract()
     }
+    /// Color of the ambient light that uniformly lit the scene.
     pub fn get_light_ambient(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("light_ambient")?;
         x.extract()
     }
+    /// Color of the ambient light that uniformly lit the scene.
     pub fn set_light_ambient(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("light_ambient", v)
     }
+    /// View the result of the studio light editor in the viewport.
     pub fn get_use_studio_light_edit(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_studio_light_edit")?;
         x.extract()
     }
+    /// View the result of the studio light editor in the viewport.
     pub fn set_use_studio_light_edit(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_studio_light_edit", v)
     }
+    /// Clip alpha below this threshold in the 3D textured view.
     pub fn get_gl_clip_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("gl_clip_alpha")?;
         x.extract()
     }
+    /// Clip alpha below this threshold in the 3D textured view.
     pub fn set_gl_clip_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("gl_clip_alpha", v)
     }
+    /// Method used for displaying images on the screen.
     pub fn get_image_draw_method(&self) -> PyResult<PreferencesSystemImageDrawMethod> {
         let x = self.bound().getattr("image_draw_method")?;
         x.extract()
     }
+    /// Method used for displaying images on the screen.
     pub fn set_image_draw_method(&self, v: PreferencesSystemImageDrawMethod) -> PyResult<()> {
         self.bound().setattr("image_draw_method", v)
     }
+    /// Quality of anisotropic filtering.
     pub fn get_anisotropic_filter(&self) -> PyResult<PreferencesSystemAnisotropicFilter> {
         let x = self.bound().getattr("anisotropic_filter")?;
         x.extract()
     }
+    /// Quality of anisotropic filtering.
     pub fn set_anisotropic_filter(&self, v: PreferencesSystemAnisotropicFilter) -> PyResult<()> {
         self.bound().setattr("anisotropic_filter", v)
     }
+    /// Limit the texture size to save graphics memory.
     pub fn get_gl_texture_limit(&self) -> PyResult<PreferencesSystemGlTextureLimit> {
         let x = self.bound().getattr("gl_texture_limit")?;
         x.extract()
     }
+    /// Limit the texture size to save graphics memory.
     pub fn set_gl_texture_limit(&self, v: PreferencesSystemGlTextureLimit) -> PyResult<()> {
         self.bound().setattr("gl_texture_limit", v)
     }
+    /// Time since last access of a GL texture in seconds after which it is freed (set to 0 to keep textures allocated).
     pub fn get_texture_time_out(&self) -> PyResult<i64> {
         let x = self.bound().getattr("texture_time_out")?;
         x.extract()
     }
+    /// Time since last access of a GL texture in seconds after which it is freed (set to 0 to keep textures allocated).
     pub fn set_texture_time_out(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("texture_time_out", v)
     }
+    /// Number of seconds between each run of the GL texture garbage collector.
     pub fn get_texture_collection_rate(&self) -> PyResult<i64> {
         let x = self.bound().getattr("texture_collection_rate")?;
         x.extract()
     }
+    /// Number of seconds between each run of the GL texture garbage collector.
     pub fn set_texture_collection_rate(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("texture_collection_rate", v)
     }
+    /// Time since last access of a GL vertex buffer object in seconds after which it is freed (set to 0 to keep VBO allocated).
     pub fn get_vbo_time_out(&self) -> PyResult<i64> {
         let x = self.bound().getattr("vbo_time_out")?;
         x.extract()
     }
+    /// Time since last access of a GL vertex buffer object in seconds after which it is freed (set to 0 to keep VBO allocated).
     pub fn set_vbo_time_out(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("vbo_time_out", v)
     }
+    /// Number of seconds between each run of the GL vertex buffer object garbage collector.
     pub fn get_vbo_collection_rate(&self) -> PyResult<i64> {
         let x = self.bound().getattr("vbo_collection_rate")?;
         x.extract()
     }
+    /// Number of seconds between each run of the GL vertex buffer object garbage collector.
     pub fn set_vbo_collection_rate(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("vbo_collection_rate", v)
     }
+    /// Enable GPU acceleration for evaluating the last subdivision surface modifiers in the stack.
     pub fn get_use_gpu_subdivision(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpu_subdivision")?;
         x.extract()
     }
+    /// Enable GPU acceleration for evaluating the last subdivision surface modifiers in the stack.
     pub fn set_use_gpu_subdivision(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpu_subdivision", v)
     }
+    /// GPU backend to use (requires restarting Blender for changes to take effect).
     pub fn get_gpu_backend(&self) -> PyResult<PreferencesSystemGpuBackend> {
         let x = self.bound().getattr("gpu_backend")?;
         x.extract()
     }
+    /// GPU backend to use (requires restarting Blender for changes to take effect).
     pub fn set_gpu_backend(&self, v: PreferencesSystemGpuBackend) -> PyResult<()> {
         self.bound().setattr("gpu_backend", v)
     }
+    /// Preferred device to select during detection (requires restarting Blender for changes to take effect).
     pub fn get_gpu_preferred_device(&self) -> PyResult<PreferencesSystemGpuPreferredDevice> {
         let x = self.bound().getattr("gpu_preferred_device")?;
         x.extract()
     }
+    /// Preferred device to select during detection (requires restarting Blender for changes to take effect).
     pub fn set_gpu_preferred_device(&self, v: PreferencesSystemGpuPreferredDevice) -> PyResult<()> {
         self.bound().setattr("gpu_preferred_device", v)
     }
+    /// Number of shader compilation threads or subprocesses, clamped at the max threads supported by the CPU (requires restarting Blender for changes to take effect). A higher number increases the RAM usage while reducing compilation time. A value of 0 will use automatic configuration. (OpenGL only).
     pub fn get_gpu_shader_workers(&self) -> PyResult<i64> {
         let x = self.bound().getattr("gpu_shader_workers")?;
         x.extract()
     }
+    /// Number of shader compilation threads or subprocesses, clamped at the max threads supported by the CPU (requires restarting Blender for changes to take effect). A higher number increases the RAM usage while reducing compilation time. A value of 0 will use automatic configuration. (OpenGL only).
     pub fn set_gpu_shader_workers(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("gpu_shader_workers", v)
     }
+    /// Compilation method used for compiling shaders in parallel. Subprocess requires a lot more RAM for each worker but might compile shaders faster on some systems. Requires restarting Blender for changes to take effect. (OpenGL only).
     pub fn get_shader_compilation_method(&self) -> PyResult<PreferencesSystemShaderCompilationMethod> {
         let x = self.bound().getattr("shader_compilation_method")?;
         x.extract()
     }
+    /// Compilation method used for compiling shaders in parallel. Subprocess requires a lot more RAM for each worker but might compile shaders faster on some systems. Requires restarting Blender for changes to take effect. (OpenGL only).
     pub fn set_shader_compilation_method(&self, v: PreferencesSystemShaderCompilationMethod) -> PyResult<()> {
         self.bound().setattr("shader_compilation_method", v)
     }
+    /// Allow Blender to access the internet. Add-ons that follow this setting will only connect to the internet if enabled. However, Blender cannot prevent third-party add-ons from violating this rule..
     pub fn get_use_online_access(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_online_access")?;
         x.extract()
     }
+    /// Allow Blender to access the internet. Add-ons that follow this setting will only connect to the internet if enabled. However, Blender cannot prevent third-party add-ons from violating this rule..
     pub fn set_use_online_access(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_online_access", v)
     }
+    /// The time in seconds to wait for online operations before a connection may fail with a time-out error. Zero uses the systems default..
     pub fn get_network_timeout(&self) -> PyResult<i64> {
         let x = self.bound().getattr("network_timeout")?;
         x.extract()
     }
+    /// The time in seconds to wait for online operations before a connection may fail with a time-out error. Zero uses the systems default..
     pub fn set_network_timeout(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("network_timeout", v)
     }
+    /// Limit the number of simultaneous internet connections online operations may make at once. Zero disables the limit..
     pub fn get_network_connection_limit(&self) -> PyResult<i64> {
         let x = self.bound().getattr("network_connection_limit")?;
         x.extract()
     }
+    /// Limit the number of simultaneous internet connections online operations may make at once. Zero disables the limit..
     pub fn set_network_connection_limit(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("network_connection_limit", v)
     }
+    /// Number of samples used by the audio mixing buffer.
     pub fn get_audio_mixing_buffer(&self) -> PyResult<PreferencesSystemAudioMixingBuffer> {
         let x = self.bound().getattr("audio_mixing_buffer")?;
         x.extract()
     }
+    /// Number of samples used by the audio mixing buffer.
     pub fn set_audio_mixing_buffer(&self, v: PreferencesSystemAudioMixingBuffer) -> PyResult<()> {
         self.bound().setattr("audio_mixing_buffer", v)
     }
+    /// Audio output device.
     pub fn get_audio_device(&self) -> PyResult<PreferencesSystemAudioDevice> {
         let x = self.bound().getattr("audio_device")?;
         x.extract()
     }
+    /// Audio output device.
     pub fn set_audio_device(&self, v: PreferencesSystemAudioDevice) -> PyResult<()> {
         self.bound().setattr("audio_device", v)
     }
+    /// Audio sample rate.
     pub fn get_audio_sample_rate(&self) -> PyResult<PreferencesSystemAudioSampleRate> {
         let x = self.bound().getattr("audio_sample_rate")?;
         x.extract()
     }
+    /// Audio sample rate.
     pub fn set_audio_sample_rate(&self, v: PreferencesSystemAudioSampleRate) -> PyResult<()> {
         self.bound().setattr("audio_sample_rate", v)
     }
+    /// Audio sample format.
     pub fn get_audio_sample_format(&self) -> PyResult<PreferencesSystemAudioSampleFormat> {
         let x = self.bound().getattr("audio_sample_format")?;
         x.extract()
     }
+    /// Audio sample format.
     pub fn set_audio_sample_format(&self, v: PreferencesSystemAudioSampleFormat) -> PyResult<()> {
         self.bound().setattr("audio_sample_format", v)
     }
+    /// Audio channel count.
     pub fn get_audio_channels(&self) -> PyResult<PreferencesSystemAudioChannels> {
         let x = self.bound().getattr("audio_channels")?;
         x.extract()
     }
+    /// Audio channel count.
     pub fn set_audio_channels(&self, v: PreferencesSystemAudioChannels) -> PyResult<()> {
         self.bound().setattr("audio_channels", v)
     }
+    /// For backwards compatibility only.
     pub fn get_legacy_compute_device_type(&self) -> PyResult<i64> {
         let x = self.bound().getattr("legacy_compute_device_type")?;
         x.extract()
     }
+    /// Make this Blender version open blend files for all users. Requires elevated privileges..
     pub fn get_register_all_users(&self) -> PyResult<bool> {
         let x = self.bound().getattr("register_all_users")?;
         x.extract()
     }
+    /// Make this Blender version open blend files for all users. Requires elevated privileges..
     pub fn set_register_all_users(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("register_all_users", v)
     }
+    /// Whether this blender installation is a sandboxed Microsoft Store version.
     pub fn get_is_microsoft_store_install(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_microsoft_store_install")?;
         x.extract()

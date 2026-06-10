@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Maintain a constant volume along a single scaling axis.
 #[derive(Clone, Debug)]
 pub struct MaintainVolumeConstraint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,24 +64,30 @@ impl<'py> MaintainVolumeConstraint<'py> {
   pub fn unbind(self) -> MaintainVolumeConstraintPy {
      MaintainVolumeConstraintPy(self.0.unbind())
   }
+    /// The free scaling axis of the object.
     pub fn get_free_axis(&self) -> PyResult<MaintainVolumeConstraintFreeAxis> {
         let x = self.bound().getattr("free_axis")?;
         x.extract()
     }
+    /// The free scaling axis of the object.
     pub fn set_free_axis(&self, v: MaintainVolumeConstraintFreeAxis) -> PyResult<()> {
         self.bound().setattr("free_axis", v)
     }
+    /// The way the constraint treats original non-free axis scaling.
     pub fn get_mode(&self) -> PyResult<MaintainVolumeConstraintMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// The way the constraint treats original non-free axis scaling.
     pub fn set_mode(&self, v: MaintainVolumeConstraintMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
+    /// Volume of the bone at rest.
     pub fn get_volume(&self) -> PyResult<f32> {
         let x = self.bound().getattr("volume")?;
         x.extract()
     }
+    /// Volume of the bone at rest.
     pub fn set_volume(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("volume", v)
     }

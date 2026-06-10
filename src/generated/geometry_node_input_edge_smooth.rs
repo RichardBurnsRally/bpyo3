@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve whether each edge is marked for smooth or split normals.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputEdgeSmooth<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

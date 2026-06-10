@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Copy the scale of the target.
 #[derive(Clone, Debug)]
 pub struct CopyScaleConstraint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,66 +64,84 @@ impl<'py> CopyScaleConstraint<'py> {
   pub fn unbind(self) -> CopyScaleConstraintPy {
      CopyScaleConstraintPy(self.0.unbind())
   }
+    /// Target object.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
+    /// Target object.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
+    /// Armature bone, mesh or lattice vertex group, ....
     pub fn get_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("subtarget")?;
         x.extract()
     }
+    /// Armature bone, mesh or lattice vertex group, ....
     pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("subtarget", v)
     }
+    /// Copy the target's X scale.
     pub fn get_use_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_x")?;
         x.extract()
     }
+    /// Copy the target's X scale.
     pub fn set_use_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_x", v)
     }
+    /// Copy the target's Y scale.
     pub fn get_use_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_y")?;
         x.extract()
     }
+    /// Copy the target's Y scale.
     pub fn set_use_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_y", v)
     }
+    /// Copy the target's Z scale.
     pub fn get_use_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_z")?;
         x.extract()
     }
+    /// Copy the target's Z scale.
     pub fn set_use_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_z", v)
     }
+    /// Raise the target's scale to the specified power.
     pub fn get_power(&self) -> PyResult<f32> {
         let x = self.bound().getattr("power")?;
         x.extract()
     }
+    /// Raise the target's scale to the specified power.
     pub fn set_power(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("power", v)
     }
+    /// Redistribute the copied change in volume equally between the three axes of the owner.
     pub fn get_use_make_uniform(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_make_uniform")?;
         x.extract()
     }
+    /// Redistribute the copied change in volume equally between the three axes of the owner.
     pub fn set_use_make_uniform(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_make_uniform", v)
     }
+    /// Combine original scale with copied scale.
     pub fn get_use_offset(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_offset")?;
         x.extract()
     }
+    /// Combine original scale with copied scale.
     pub fn set_use_offset(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_offset", v)
     }
+    /// Use addition instead of multiplication to combine scale (2.7 compatibility).
     pub fn get_use_add(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_add")?;
         x.extract()
     }
+    /// Use addition instead of multiplication to combine scale (2.7 compatibility).
     pub fn set_use_add(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_add", v)
     }

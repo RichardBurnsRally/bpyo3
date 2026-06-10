@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SolidifyModifierNonmanifoldBoundaryMode {
+    /// No shape correction.
     None,
+    /// Round open perimeter shape.
     Round,
+    /// Flat open perimeter shape.
     Flat,
 }
 impl SolidifyModifierNonmanifoldBoundaryMode {

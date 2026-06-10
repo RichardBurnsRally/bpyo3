@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Hold each interpolated value from the F-Curve for several frames without changing the timing.
 #[derive(Clone, Debug)]
 pub struct FModifierStepped<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,45 +64,57 @@ impl<'py> FModifierStepped<'py> {
   pub fn unbind(self) -> FModifierSteppedPy {
      FModifierSteppedPy(self.0.unbind())
   }
+    /// Number of frames to hold each value.
     pub fn get_frame_step(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_step")?;
         x.extract()
     }
+    /// Number of frames to hold each value.
     pub fn set_frame_step(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_step", v)
     }
+    /// Reference number of frames before frames get held (use to get hold for '1-3' vs '5-7' holding patterns).
     pub fn get_frame_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_offset")?;
         x.extract()
     }
+    /// Reference number of frames before frames get held (use to get hold for '1-3' vs '5-7' holding patterns).
     pub fn set_frame_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_offset", v)
     }
+    /// Restrict modifier to only act after its 'start' frame.
     pub fn get_use_frame_start(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_frame_start")?;
         x.extract()
     }
+    /// Restrict modifier to only act after its 'start' frame.
     pub fn set_use_frame_start(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_frame_start", v)
     }
+    /// Restrict modifier to only act before its 'end' frame.
     pub fn get_use_frame_end(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_frame_end")?;
         x.extract()
     }
+    /// Restrict modifier to only act before its 'end' frame.
     pub fn set_use_frame_end(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_frame_end", v)
     }
+    /// Frame that modifier's influence starts (if applicable).
     pub fn get_frame_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
+    /// Frame that modifier's influence starts (if applicable).
     pub fn set_frame_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
+    /// Frame that modifier's influence ends (if applicable).
     pub fn get_frame_end(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
+    /// Frame that modifier's influence ends (if applicable).
     pub fn set_frame_end(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }

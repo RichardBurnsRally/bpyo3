@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ImageSource {
+    /// Single image file.
     File,
+    /// Multiple image files, as a sequence.
     Sequence,
+    /// Movie file.
     Movie,
+    /// Generated image.
     Generated,
+    /// Compositing node viewer.
     Viewer,
+    /// Tiled UDIM image texture.
     Tiled,
 }
 impl ImageSource {

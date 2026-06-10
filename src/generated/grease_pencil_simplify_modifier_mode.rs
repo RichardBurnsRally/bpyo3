@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GreasePencilSimplifyModifierMode {
+    /// Delete alternating vertices in the stroke, except extremes.
     Fixed,
+    /// Use a Ramer-Douglas-Peucker algorithm to simplify the stroke preserving main shape.
     Adaptive,
+    /// Re-sample the stroke with segments of the specified length.
     Sample,
+    /// Simplify the stroke by merging vertices closer than a given distance.
     Merge,
 }
 impl GreasePencilSimplifyModifierMode {

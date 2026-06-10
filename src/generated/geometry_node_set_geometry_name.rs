@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Set the name of a geometry for easier debugging.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetGeometryName<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

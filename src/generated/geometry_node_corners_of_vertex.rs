@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve face corners connected to vertices.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCornersOfVertex<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

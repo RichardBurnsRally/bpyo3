@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum DataTransferModifierDataTypesPolys {
+    /// Transfer flat/smooth mark.
     Smooth,
+    /// Transfer Freestyle face mark.
     FreestyleFace,
 }
 impl DataTransferModifierDataTypesPolys {

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeStringToCurvesOverflow {
+    /// Let the text use more space than the specified height.
     Overflow,
+    /// Scale the text size to fit inside the width and height.
     ScaleToFit,
+    /// Only output curves that fit within the width and height. Output the remainder to the "Remainder" output..
     Truncate,
 }
 impl GeometryNodeStringToCurvesOverflow {

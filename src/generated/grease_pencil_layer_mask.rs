@@ -90,6 +90,7 @@ impl BpyPropCollectionTarget for SetGreasePencilLayerMaskTarget {
     }
 }
 
+/// List of Mask Layers.
 #[derive(Clone, Debug)]
 pub struct GreasePencilLayerMask<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -139,24 +140,30 @@ impl<'py> GreasePencilLayerMask<'py> {
   pub fn unbind(self) -> GreasePencilLayerMaskPy {
      GreasePencilLayerMaskPy(self.0.unbind())
   }
+    /// Mask layer name.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Mask layer name.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Set mask Visibility.
     pub fn get_hide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide")?;
         x.extract()
     }
+    /// Set mask Visibility.
     pub fn set_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide", v)
     }
+    /// Invert mask.
     pub fn get_invert(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert")?;
         x.extract()
     }
+    /// Invert mask.
     pub fn set_invert(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert", v)
     }

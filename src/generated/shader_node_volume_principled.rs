@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Combine all volume shading components into a single easy to use node.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeVolumePrincipled<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

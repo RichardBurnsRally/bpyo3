@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum TransformConstraintMixModeRot {
+    /// Replace component values.
     Replace,
+    /// Add component values together.
     Add,
+    /// Apply new rotation before original, as if it was on a parent.
     Before,
+    /// Apply new rotation after original, as if it was on a child.
     After,
 }
 impl TransformConstraintMixModeRot {

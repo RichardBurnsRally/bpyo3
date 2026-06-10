@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Control the brightness and contrast of the input color.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBrightContrast<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

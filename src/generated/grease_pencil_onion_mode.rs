@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GreasePencilOnionMode {
+    /// Frames in absolute range of the scene frame.
     Absolute,
+    /// Frames in relative range of the Grease Pencil keyframes.
     Relative,
+    /// Only selected keyframes.
     Selected,
 }
 impl GreasePencilOnionMode {

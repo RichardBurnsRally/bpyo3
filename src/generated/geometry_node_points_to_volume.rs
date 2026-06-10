@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a fog volume sphere around every point.
 #[derive(Clone, Debug)]
 pub struct GeometryNodePointsToVolume<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceNodeEditorBackdropChannels {
+    /// Display image with RGB colors and alpha transparency.
     ColorAlpha,
+    /// Display image with RGB colors.
     Color,
+    /// Display alpha transparency channel.
     Alpha,
     Red,
     Green,

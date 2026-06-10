@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a point cloud with positions and radii defined by fields.
 #[derive(Clone, Debug)]
 pub struct GeometryNodePoints<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

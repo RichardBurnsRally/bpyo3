@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Smooth areas of an image in which noise is noticeable, while leaving complex areas untouched.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeDespeckle<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

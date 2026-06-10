@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the position of the mouse cursor.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeToolMousePosition<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FunctionNodeRotateEulerRotationType {
+    /// Rotate around an axis by an angle.
     AxisAngle,
+    /// Rotate around the X, Y, and Z axes.
     Euler,
 }
 impl FunctionNodeRotateEulerRotationType {

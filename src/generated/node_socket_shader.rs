@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Shader socket of a node.
 #[derive(Clone, Debug)]
 pub struct NodeSocketShader<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

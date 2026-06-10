@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ClipEditorModeItems {
+    /// Show tracking and solving tools.
     Tracking,
+    /// Show mask editing tools.
     Mask,
 }
 impl ClipEditorModeItems {

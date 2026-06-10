@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Clamp a value between a minimum and a maximum.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeClamp<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

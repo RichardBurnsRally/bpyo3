@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeTexIESMode {
+    /// Use internal text data-block.
     Internal,
+    /// Use external .ies file.
     External,
 }
 impl ShaderNodeTexIESMode {

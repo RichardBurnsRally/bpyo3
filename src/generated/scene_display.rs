@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Scene display settings for 3D viewport.
 #[derive(Clone, Debug)]
 pub struct SceneDisplay<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,62 +63,79 @@ impl<'py> SceneDisplay<'py> {
   pub fn unbind(self) -> SceneDisplayPy {
      SceneDisplayPy(self.0.unbind())
   }
+    /// Direction of the light for shadows and highlights.
     pub fn get_light_direction(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("light_direction")?;
         x.extract()
     }
+    /// Direction of the light for shadows and highlights.
     pub fn set_light_direction(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("light_direction", v)
     }
+    /// Shadow termination angle.
     pub fn get_shadow_shift(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_shift")?;
         x.extract()
     }
+    /// Shadow termination angle.
     pub fn set_shadow_shift(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_shift", v)
     }
+    /// Shadow factor hardness.
     pub fn get_shadow_focus(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_focus")?;
         x.extract()
     }
+    /// Shadow factor hardness.
     pub fn set_shadow_focus(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_focus", v)
     }
+    /// Distance of object that contribute to the cavity/edge effect.
     pub fn get_matcap_ssao_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("matcap_ssao_distance")?;
         x.extract()
     }
+    /// Distance of object that contribute to the cavity/edge effect.
     pub fn set_matcap_ssao_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("matcap_ssao_distance", v)
     }
+    /// Attenuation constant.
     pub fn get_matcap_ssao_attenuation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("matcap_ssao_attenuation")?;
         x.extract()
     }
+    /// Attenuation constant.
     pub fn set_matcap_ssao_attenuation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("matcap_ssao_attenuation", v)
     }
+    /// Number of samples.
     pub fn get_matcap_ssao_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("matcap_ssao_samples")?;
         x.extract()
     }
+    /// Number of samples.
     pub fn set_matcap_ssao_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("matcap_ssao_samples", v)
     }
+    /// Method of anti-aliasing when rendering final image.
     pub fn get_render_aa(&self) -> PyResult<SceneDisplayRenderAa> {
         let x = self.bound().getattr("render_aa")?;
         x.extract()
     }
+    /// Method of anti-aliasing when rendering final image.
     pub fn set_render_aa(&self, v: SceneDisplayRenderAa) -> PyResult<()> {
         self.bound().setattr("render_aa", v)
     }
+    /// Method of anti-aliasing when rendering 3d viewport.
     pub fn get_viewport_aa(&self) -> PyResult<SceneDisplayViewportAa> {
         let x = self.bound().getattr("viewport_aa")?;
         x.extract()
     }
+    /// Method of anti-aliasing when rendering 3d viewport.
     pub fn set_viewport_aa(&self, v: SceneDisplayViewportAa) -> PyResult<()> {
         self.bound().setattr("viewport_aa", v)
     }
+    /// Shading settings for OpenGL render engine.
     pub fn get_shading(&self) -> PyResult<View3DShading<'py>> {
         let x = self.bound().getattr("shading")?;
         if x.is_none() {

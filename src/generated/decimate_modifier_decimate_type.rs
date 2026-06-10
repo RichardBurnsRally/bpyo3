@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum DecimateModifierDecimateType {
+    /// Use edge collapsing.
     Collapse,
+    /// Use un-subdivide face reduction.
     Unsubdiv,
+    /// Dissolve geometry to form planar polygons.
     Dissolve,
 }
 impl DecimateModifierDecimateType {

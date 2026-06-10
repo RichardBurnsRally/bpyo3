@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Show a linear gizmo in the viewport for a value.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeGizmoLinear<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

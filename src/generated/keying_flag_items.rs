@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum KeyingFlagItems {
+    /// Only insert keyframes where they're needed in the relevant F-Curves.
     InsertkeyNeeded,
+    /// Insert keyframes based on 'visual transforms'.
     InsertkeyVisual,
 }
 impl KeyingFlagItems {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Compute the inverse of the given rotation.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeInvertRotation<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

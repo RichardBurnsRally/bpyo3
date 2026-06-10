@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum StrokeDepthOrderItems {
+    /// Display strokes using Grease Pencil layer order and stroke order to define depth.
     N2D,
+    /// Display strokes using real 3D position in 3D space.
     N3D,
 }
 impl StrokeDepthOrderItems {

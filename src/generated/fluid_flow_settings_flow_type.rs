@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FluidFlowSettingsFlowType {
+    /// Add smoke.
     Smoke,
+    /// Add fire and smoke.
     Both,
+    /// Add fire.
     Fire,
+    /// Add liquid.
     Liquid,
 }
 impl FluidFlowSettingsFlowType {

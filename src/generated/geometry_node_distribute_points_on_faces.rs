@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate points spread out on the surface of a mesh.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeDistributePointsOnFaces<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,17 +66,21 @@ impl<'py> GeometryNodeDistributePointsOnFaces<'py> {
   pub fn unbind(self) -> GeometryNodeDistributePointsOnFacesPy {
      GeometryNodeDistributePointsOnFacesPy(self.0.unbind())
   }
+    /// Method to use for scattering points.
     pub fn get_distribute_method(&self) -> PyResult<GeometryNodeDistributePointsOnFacesDistributeMethod> {
         let x = self.bound().getattr("distribute_method")?;
         x.extract()
     }
+    /// Method to use for scattering points.
     pub fn set_distribute_method(&self, v: GeometryNodeDistributePointsOnFacesDistributeMethod) -> PyResult<()> {
         self.bound().setattr("distribute_method", v)
     }
+    /// Output the normal and rotation values that have been output before the node started taking smooth normals into account.
     pub fn get_use_legacy_normal(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_legacy_normal")?;
         x.extract()
     }
+    /// Output the normal and rotation values that have been output before the node started taking smooth normals into account.
     pub fn set_use_legacy_normal(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_legacy_normal", v)
     }

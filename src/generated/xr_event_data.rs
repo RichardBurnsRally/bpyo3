@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// XR Data for Window Manager Event.
 #[derive(Clone, Debug)]
 pub struct XrEventData<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,54 +63,67 @@ impl<'py> XrEventData<'py> {
   pub fn unbind(self) -> XrEventDataPy {
      XrEventDataPy(self.0.unbind())
   }
+    /// XR action set name.
     pub fn get_action_set(&self) -> PyResult<String> {
         let x = self.bound().getattr("action_set")?;
         x.extract()
     }
+    /// XR action name.
     pub fn get_action(&self) -> PyResult<String> {
         let x = self.bound().getattr("action")?;
         x.extract()
     }
+    /// User path of the action. E.g. "/user/hand/left".
     pub fn get_user_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("user_path")?;
         x.extract()
     }
+    /// Other user path, for bimanual actions. E.g. "/user/hand/right".
     pub fn get_user_path_other(&self) -> PyResult<String> {
         let x = self.bound().getattr("user_path_other")?;
         x.extract()
     }
+    /// XR action type.
     pub fn get_type(&self) -> PyResult<XrEventDataType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// XR action values corresponding to type.
     pub fn get_state(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("state")?;
         x.extract()
     }
+    /// State of the other user path for bimanual actions.
     pub fn get_state_other(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("state_other")?;
         x.extract()
     }
+    /// Input threshold for float/2D vector actions.
     pub fn get_float_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("float_threshold")?;
         x.extract()
     }
+    /// Location of the action's corresponding controller aim in world space.
     pub fn get_controller_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("controller_location")?;
         x.extract()
     }
+    /// Rotation of the action's corresponding controller aim in world space.
     pub fn get_controller_rotation(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("controller_rotation")?;
         x.extract()
     }
+    /// Controller aim location of the other user path for bimanual actions.
     pub fn get_controller_location_other(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("controller_location_other")?;
         x.extract()
     }
+    /// Controller aim rotation of the other user path for bimanual actions.
     pub fn get_controller_rotation_other(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("controller_rotation_other")?;
         x.extract()
     }
+    /// Whether bimanual interaction is occurring.
     pub fn get_bimanual(&self) -> PyResult<bool> {
         let x = self.bound().getattr("bimanual")?;
         x.extract()

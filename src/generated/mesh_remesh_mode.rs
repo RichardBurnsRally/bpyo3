@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MeshRemeshMode {
+    /// Use the voxel remesher.
     Voxel,
+    /// Use the quad remesher.
     Quad,
 }
 impl MeshRemeshMode {

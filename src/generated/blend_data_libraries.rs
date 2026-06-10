@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of libraries.
 #[derive(Clone, Debug)]
 pub struct BlendDataLibraries<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataLibraries<'py> {
   pub fn unbind(self) -> BlendDataLibrariesPy {
      BlendDataLibrariesPy(self.0.unbind())
   }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,
@@ -74,6 +76,7 @@ impl<'py> BlendDataLibraries<'py> {
         let result = self.bound().call_method("tag", args, None)?;
         Ok(())
     }
+    /// Remove a library from the current blendfile.
     pub fn remove(
         &self,
         library: &Library<'py>,

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Additional data stored for an asset data-block.
 #[derive(Clone, Debug)]
 pub struct AssetMetaData<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,52 +63,66 @@ impl<'py> AssetMetaData<'py> {
   pub fn unbind(self) -> AssetMetaDataPy {
      AssetMetaDataPy(self.0.unbind())
   }
+    /// Name of the creator of the asset.
     pub fn get_author(&self) -> PyResult<String> {
         let x = self.bound().getattr("author")?;
         x.extract()
     }
+    /// Name of the creator of the asset.
     pub fn set_author(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("author", v)
     }
+    /// A description of the asset to be displayed for the user.
     pub fn get_description(&self) -> PyResult<String> {
         let x = self.bound().getattr("description")?;
         x.extract()
     }
+    /// A description of the asset to be displayed for the user.
     pub fn set_description(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("description", v)
     }
+    /// Copyright notice for this asset. An empty copyright notice does not necessarily indicate that this is copyright-free. Contact the author if any clarification is needed..
     pub fn get_copyright(&self) -> PyResult<String> {
         let x = self.bound().getattr("copyright")?;
         x.extract()
     }
+    /// Copyright notice for this asset. An empty copyright notice does not necessarily indicate that this is copyright-free. Contact the author if any clarification is needed..
     pub fn set_copyright(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("copyright", v)
     }
+    /// The type of license this asset is distributed under. An empty license name does not necessarily indicate that this is free of licensing terms. Contact the author if any clarification is needed..
     pub fn get_license(&self) -> PyResult<String> {
         let x = self.bound().getattr("license")?;
         x.extract()
     }
+    /// The type of license this asset is distributed under. An empty license name does not necessarily indicate that this is free of licensing terms. Contact the author if any clarification is needed..
     pub fn set_license(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("license", v)
     }
+    /// Custom tags (name tokens) for the asset, used for filtering and general asset management.
     pub fn get_tags(&self) -> PyResult<AssetTags<'py>> {
         let x = self.bound().getattr("tags")?;
         x.extract()
     }
+    /// Index of the tag set for editing.
     pub fn get_active_tag(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_tag")?;
         x.extract()
     }
+    /// Index of the tag set for editing.
     pub fn set_active_tag(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_tag", v)
     }
+    /// Identifier for the asset's catalog, used by Blender to look up the asset's catalog path. Must be a UUID according to RFC4122..
     pub fn get_catalog_id(&self) -> PyResult<String> {
         let x = self.bound().getattr("catalog_id")?;
         x.extract()
     }
+    /// Identifier for the asset's catalog, used by Blender to look up the asset's catalog path. Must be a UUID according to RFC4122..
     pub fn set_catalog_id(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("catalog_id", v)
     }
+    /// Simple name of the asset's catalog, for debugging and data recovery purposes.
     pub fn get_catalog_simple_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("catalog_simple_name")?;
         x.extract()

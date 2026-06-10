@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum XrActionMapItemHapticMode {
+    /// Apply haptics on button press.
     Press,
+    /// Apply haptics on button release.
     Release,
+    /// Apply haptics on button press and release.
     PressRelease,
+    /// Apply haptics repeatedly for the duration of the button press.
     Repeat,
 }
 impl XrActionMapItemHapticMode {

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesEditObjectAlign {
+    /// Align newly added objects to the world coordinate system.
     World,
+    /// Align newly added objects to the active 3D view orientation.
     View,
+    /// Align newly added objects to the 3D Cursor's rotation.
     Cursor,
 }
 impl PreferencesEditObjectAlign {

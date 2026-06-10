@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Color management settings used for displaying images on the display.
 #[derive(Clone, Debug)]
 pub struct ColorManagedViewSettings<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,34 +63,43 @@ impl<'py> ColorManagedViewSettings<'py> {
   pub fn unbind(self) -> ColorManagedViewSettingsPy {
      ColorManagedViewSettingsPy(self.0.unbind())
   }
+    /// Additional transform applied before view transform for artistic needs.
     pub fn get_look(&self) -> PyResult<ColorManagedViewSettingsLook> {
         let x = self.bound().getattr("look")?;
         x.extract()
     }
+    /// Additional transform applied before view transform for artistic needs.
     pub fn set_look(&self, v: ColorManagedViewSettingsLook) -> PyResult<()> {
         self.bound().setattr("look", v)
     }
+    /// View used when converting image to a display space.
     pub fn get_view_transform(&self) -> PyResult<ColorManagedViewSettingsViewTransform> {
         let x = self.bound().getattr("view_transform")?;
         x.extract()
     }
+    /// View used when converting image to a display space.
     pub fn set_view_transform(&self, v: ColorManagedViewSettingsViewTransform) -> PyResult<()> {
         self.bound().setattr("view_transform", v)
     }
+    /// Exposure (stops) applied before display transform, multiplying by 2^exposure.
     pub fn get_exposure(&self) -> PyResult<f32> {
         let x = self.bound().getattr("exposure")?;
         x.extract()
     }
+    /// Exposure (stops) applied before display transform, multiplying by 2^exposure.
     pub fn set_exposure(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("exposure", v)
     }
+    /// Additional gamma encoding after display transform, for output with custom gamma.
     pub fn get_gamma(&self) -> PyResult<f32> {
         let x = self.bound().getattr("gamma")?;
         x.extract()
     }
+    /// Additional gamma encoding after display transform, for output with custom gamma.
     pub fn set_gamma(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("gamma", v)
     }
+    /// Color curve mapping applied before display transform.
     pub fn get_curve_mapping(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_mapping")?;
         if x.is_none() {
@@ -97,45 +107,57 @@ impl<'py> ColorManagedViewSettings<'py> {
         }
         x.extract()
     }
+    /// Use RGB curved for pre-display transformation.
     pub fn get_use_curve_mapping(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_curve_mapping")?;
         x.extract()
     }
+    /// Use RGB curved for pre-display transformation.
     pub fn set_use_curve_mapping(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_curve_mapping", v)
     }
+    /// Perform chromatic adaption from a different white point.
     pub fn get_use_white_balance(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_white_balance")?;
         x.extract()
     }
+    /// Perform chromatic adaption from a different white point.
     pub fn set_use_white_balance(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_white_balance", v)
     }
+    /// Color temperature of the scene's white point.
     pub fn get_white_balance_temperature(&self) -> PyResult<f32> {
         let x = self.bound().getattr("white_balance_temperature")?;
         x.extract()
     }
+    /// Color temperature of the scene's white point.
     pub fn set_white_balance_temperature(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("white_balance_temperature", v)
     }
+    /// Color tint of the scene's white point (the default of 10 matches daylight).
     pub fn get_white_balance_tint(&self) -> PyResult<f32> {
         let x = self.bound().getattr("white_balance_tint")?;
         x.extract()
     }
+    /// Color tint of the scene's white point (the default of 10 matches daylight).
     pub fn set_white_balance_tint(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("white_balance_tint", v)
     }
+    /// The color which gets mapped to white (automatically converted to/from temperature and tint).
     pub fn get_white_balance_whitepoint(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("white_balance_whitepoint")?;
         x.extract()
     }
+    /// The color which gets mapped to white (automatically converted to/from temperature and tint).
     pub fn set_white_balance_whitepoint(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("white_balance_whitepoint", v)
     }
+    /// The display and view transform supports high dynamic range colors.
     pub fn get_is_hdr(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_hdr")?;
         x.extract()
     }
+    /// The display and view transform supports automatic emulation for another display device, using the display color spaces mechanism in OpenColorIO v2 configurations.
     pub fn get_support_emulation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("support_emulation")?;
         x.extract()

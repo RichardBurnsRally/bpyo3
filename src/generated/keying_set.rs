@@ -140,6 +140,7 @@ impl BpyPropCollectionTarget for SetKeyingSetTarget {
     }
 }
 
+/// Settings that should be keyframed together.
 #[derive(Clone, Debug)]
 pub struct KeyingSet<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -189,10 +190,12 @@ impl<'py> KeyingSet<'py> {
   pub fn unbind(self) -> KeyingSetPy {
      KeyingSetPy(self.0.unbind())
   }
+    /// If this is set, the Keying Set gets a custom ID, otherwise it takes the name of the class used to define the Keying Set (for example, if the class name is "BUILTIN_KSI_location", and bl_idname is not set by the script, then bl_idname = "BUILTIN_KSI_location").
     pub fn get_bl_idname(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_idname")?;
         x.extract()
     }
+    /// If this is set, the Keying Set gets a custom ID, otherwise it takes the name of the class used to define the Keying Set (for example, if the class name is "BUILTIN_KSI_location", and bl_idname is not set by the script, then bl_idname = "BUILTIN_KSI_location").
     pub fn set_bl_idname(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_idname", v)
     }
@@ -203,13 +206,16 @@ impl<'py> KeyingSet<'py> {
     pub fn set_bl_label(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_label", v)
     }
+    /// A short description of the keying set.
     pub fn get_bl_description(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_description")?;
         x.extract()
     }
+    /// A short description of the keying set.
     pub fn set_bl_description(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_description", v)
     }
+    /// Callback function defines for built-in Keying Sets.
     pub fn get_type_info(&self) -> PyResult<SomeKeyingSetInfo<'py>> {
         let x = self.bound().getattr("type_info")?;
         if x.is_none() {
@@ -217,42 +223,53 @@ impl<'py> KeyingSet<'py> {
         }
         x.extract()
     }
+    /// Keying Set Paths to define settings that get keyframed together.
     pub fn get_paths(&self) -> PyResult<KeyingSetPaths<'py>> {
         let x = self.bound().getattr("paths")?;
         x.extract()
     }
+    /// Keying Set defines specific paths/settings to be keyframed (i.e. is not reliant on context info).
     pub fn get_is_path_absolute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_path_absolute")?;
         x.extract()
     }
+    /// Override default setting to only insert keyframes where they're needed in the relevant F-Curves.
     pub fn get_use_insertkey_override_needed(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_insertkey_override_needed")?;
         x.extract()
     }
+    /// Override default setting to only insert keyframes where they're needed in the relevant F-Curves.
     pub fn set_use_insertkey_override_needed(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_insertkey_override_needed", v)
     }
+    /// Override default setting to insert keyframes based on 'visual transforms'.
     pub fn get_use_insertkey_override_visual(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_insertkey_override_visual")?;
         x.extract()
     }
+    /// Override default setting to insert keyframes based on 'visual transforms'.
     pub fn set_use_insertkey_override_visual(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_insertkey_override_visual", v)
     }
+    /// Only insert keyframes where they're needed in the relevant F-Curves.
     pub fn get_use_insertkey_needed(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_insertkey_needed")?;
         x.extract()
     }
+    /// Only insert keyframes where they're needed in the relevant F-Curves.
     pub fn set_use_insertkey_needed(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_insertkey_needed", v)
     }
+    /// Insert keyframes based on 'visual transforms'.
     pub fn get_use_insertkey_visual(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_insertkey_visual")?;
         x.extract()
     }
+    /// Insert keyframes based on 'visual transforms'.
     pub fn set_use_insertkey_visual(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_insertkey_visual", v)
     }
+    /// Refresh Keying Set to ensure that it is valid for the current context (call before each use of one).
     pub fn refresh(
         &self,
     ) -> PyResult<()>

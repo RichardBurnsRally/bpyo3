@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of meshes.
 #[derive(Clone, Debug)]
 pub struct BlendDataMeshes<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataMeshes<'py> {
   pub fn unbind(self) -> BlendDataMeshesPy {
      BlendDataMeshesPy(self.0.unbind())
   }
+    /// Add a new mesh to the main database.
     pub fn new(
         &self,
         name: &str,
@@ -74,6 +76,7 @@ impl<'py> BlendDataMeshes<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Add a new mesh created from given object (undeformed geometry if object is original, and final evaluated geometry, with all modifiers etc., if object is evaluated).
     pub fn new_from_object(
         &self,
         object: &Object<'py>,
@@ -95,6 +98,7 @@ impl<'py> BlendDataMeshes<'py> {
         let result = self.bound().call_method("new_from_object", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove a mesh from the current blendfile.
     pub fn remove(
         &self,
         mesh: &Mesh<'py>,
@@ -120,6 +124,7 @@ impl<'py> BlendDataMeshes<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

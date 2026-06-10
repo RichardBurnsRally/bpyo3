@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceNodeEditorShaderType {
+    /// Edit shader nodes from Object.
     Object,
+    /// Edit shader nodes from World.
     World,
+    /// Edit shader nodes from Line Style.
     Linestyle,
 }
 impl SpaceNodeEditorShaderType {

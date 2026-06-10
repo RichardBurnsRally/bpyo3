@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Combine the views (left and right) into a single stereo 3D output.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeSwitchView<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

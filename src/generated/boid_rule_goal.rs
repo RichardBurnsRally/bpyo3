@@ -63,17 +63,21 @@ impl<'py> BoidRuleGoal<'py> {
   pub fn unbind(self) -> BoidRuleGoalPy {
      BoidRuleGoalPy(self.0.unbind())
   }
+    /// Goal object.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
+    /// Goal object.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
+    /// Predict target movement.
     pub fn get_use_predict(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_predict")?;
         x.extract()
     }
+    /// Predict target movement.
     pub fn set_use_predict(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_predict", v)
     }

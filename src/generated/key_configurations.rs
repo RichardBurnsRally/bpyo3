@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of KeyConfigs.
 #[derive(Clone, Debug)]
 pub struct KeyConfigurations<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,13 +63,16 @@ impl<'py> KeyConfigurations<'py> {
   pub fn unbind(self) -> KeyConfigurationsPy {
      KeyConfigurationsPy(self.0.unbind())
   }
+    /// Active key configuration (preset).
     pub fn get_active(&self) -> PyResult<Option<KeyConfig<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active key configuration (preset).
     pub fn set_active(&self, v: Option<&KeyConfig<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Default builtin key configuration.
     pub fn get_default(&self) -> PyResult<KeyConfig<'py>> {
         let x = self.bound().getattr("default")?;
         if x.is_none() {
@@ -76,6 +80,7 @@ impl<'py> KeyConfigurations<'py> {
         }
         x.extract()
     }
+    /// Key configuration that can be extended by add-ons, and is added to the active configuration when handling events.
     pub fn get_addon(&self) -> PyResult<KeyConfig<'py>> {
         let x = self.bound().getattr("addon")?;
         if x.is_none() {
@@ -83,6 +88,7 @@ impl<'py> KeyConfigurations<'py> {
         }
         x.extract()
     }
+    /// Final key configuration that combines keymaps from the active and add-on configurations, and can be edited by the user.
     pub fn get_user(&self) -> PyResult<KeyConfig<'py>> {
         let x = self.bound().getattr("user")?;
         if x.is_none() {
@@ -90,6 +96,7 @@ impl<'py> KeyConfigurations<'py> {
         }
         x.extract()
     }
+    /// new.
     pub fn new(
         &self,
         name: &str,
@@ -102,6 +109,7 @@ impl<'py> KeyConfigurations<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// remove.
     pub fn remove(
         &self,
         keyconfig: &KeyConfig<'py>,
@@ -114,6 +122,7 @@ impl<'py> KeyConfigurations<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// find_item_from_operator.
     pub fn find_item_from_operator(
         &self,
         idname: &str,
@@ -143,6 +152,7 @@ impl<'py> KeyConfigurations<'py> {
         let result = self.bound().call_method("find_item_from_operator", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// update.
     pub fn update(
         &self,
         keep_properties: Option<bool>,

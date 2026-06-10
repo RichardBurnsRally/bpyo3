@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MusgraveTextureMusgraveType {
+    /// Use Perlin noise as a basis.
     Multifractal,
+    /// Use Perlin noise with inflection as a basis.
     RidgedMultifractal,
+    /// Use Perlin noise as a basis, with extended controls.
     HybridMultifractal,
+    /// Fractal Brownian Motion, use Brownian noise as a basis.
     Fbm,
+    /// Similar to multifractal.
     HeteroTerrain,
 }
 impl MusgraveTextureMusgraveType {

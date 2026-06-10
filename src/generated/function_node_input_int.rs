@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Provide an integer value that can be connected to other nodes in the tree.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeInputInt<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -66,10 +67,12 @@ impl<'py> FunctionNodeInputInt<'py> {
   pub fn unbind(self) -> FunctionNodeInputIntPy {
      FunctionNodeInputIntPy(self.0.unbind())
   }
+    /// Input value used for unconnected socket.
     pub fn get_integer(&self) -> PyResult<i64> {
         let x = self.bound().getattr("integer")?;
         x.extract()
     }
+    /// Input value used for unconnected socket.
     pub fn set_integer(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("integer", v)
     }

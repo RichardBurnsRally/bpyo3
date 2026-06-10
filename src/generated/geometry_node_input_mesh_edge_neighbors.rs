@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the number of faces that use each edge as one of their sides.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputMeshEdgeNeighbors<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

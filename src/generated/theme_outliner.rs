@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Theme settings for the Outliner.
 #[derive(Clone, Debug)]
 pub struct ThemeOutliner<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> ThemeOutliner<'py> {
   pub fn unbind(self) -> ThemeOutlinerPy {
      ThemeOutlinerPy(self.0.unbind())
   }
+    /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         if x.is_none() {
@@ -111,10 +113,12 @@ impl<'py> ThemeOutliner<'py> {
     pub fn set_edited_object(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("edited_object", v)
     }
+    /// Overlay color on every other row.
     pub fn get_row_alternate(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("row_alternate")?;
         x.extract()
     }
+    /// Overlay color on every other row.
     pub fn set_row_alternate(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("row_alternate", v)
     }

@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetUnknownTypeTarget {
     }
 }
 
+/// Stub RNA type used for pointers to unknown or internal data.
 #[derive(Clone, Debug)]
 pub struct UnknownType<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

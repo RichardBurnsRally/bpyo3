@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Subdivision surface modifier.
 #[derive(Clone, Debug)]
 pub struct SubsurfModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,101 +64,129 @@ impl<'py> SubsurfModifier<'py> {
   pub fn unbind(self) -> SubsurfModifierPy {
      SubsurfModifierPy(self.0.unbind())
   }
+    /// Controls how smoothing is applied to UVs.
     pub fn get_uv_smooth(&self) -> PyResult<SubdivisionUvSmoothItems> {
         let x = self.bound().getattr("uv_smooth")?;
         x.extract()
     }
+    /// Controls how smoothing is applied to UVs.
     pub fn set_uv_smooth(&self, v: SubdivisionUvSmoothItems) -> PyResult<()> {
         self.bound().setattr("uv_smooth", v)
     }
+    /// Accuracy of vertex positions, lower value is faster but less precise.
     pub fn get_quality(&self) -> PyResult<i64> {
         let x = self.bound().getattr("quality")?;
         x.extract()
     }
+    /// Accuracy of vertex positions, lower value is faster but less precise.
     pub fn set_quality(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("quality", v)
     }
+    /// Controls how open boundaries are smoothed.
     pub fn get_boundary_smooth(&self) -> PyResult<SubdivisionBoundarySmoothItems> {
         let x = self.bound().getattr("boundary_smooth")?;
         x.extract()
     }
+    /// Controls how open boundaries are smoothed.
     pub fn set_boundary_smooth(&self, v: SubdivisionBoundarySmoothItems) -> PyResult<()> {
         self.bound().setattr("boundary_smooth", v)
     }
+    /// Select type of subdivision algorithm.
     pub fn get_subdivision_type(&self) -> PyResult<SubsurfModifierSubdivisionType> {
         let x = self.bound().getattr("subdivision_type")?;
         x.extract()
     }
+    /// Select type of subdivision algorithm.
     pub fn set_subdivision_type(&self, v: SubsurfModifierSubdivisionType) -> PyResult<()> {
         self.bound().setattr("subdivision_type", v)
     }
+    /// Number of subdivisions to perform in the 3D viewport.
     pub fn get_levels(&self) -> PyResult<i64> {
         let x = self.bound().getattr("levels")?;
         x.extract()
     }
+    /// Number of subdivisions to perform in the 3D viewport.
     pub fn set_levels(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("levels", v)
     }
+    /// Number of subdivisions to perform when rendering.
     pub fn get_render_levels(&self) -> PyResult<i64> {
         let x = self.bound().getattr("render_levels")?;
         x.extract()
     }
+    /// Number of subdivisions to perform when rendering.
     pub fn set_render_levels(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("render_levels", v)
     }
+    /// Skip displaying interior subdivided edges.
     pub fn get_show_only_control_edges(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_only_control_edges")?;
         x.extract()
     }
+    /// Skip displaying interior subdivided edges.
     pub fn set_show_only_control_edges(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_only_control_edges", v)
     }
+    /// Use mesh crease information to sharpen edges or corners.
     pub fn get_use_creases(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_creases")?;
         x.extract()
     }
+    /// Use mesh crease information to sharpen edges or corners.
     pub fn set_use_creases(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_creases", v)
     }
+    /// Interpolates existing custom normals to resulting mesh.
     pub fn get_use_custom_normals(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_custom_normals")?;
         x.extract()
     }
+    /// Interpolates existing custom normals to resulting mesh.
     pub fn set_use_custom_normals(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_custom_normals", v)
     }
+    /// Place vertices at the surface that would be produced with infinite levels of subdivision (smoothest possible shape).
     pub fn get_use_limit_surface(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_limit_surface")?;
         x.extract()
     }
+    /// Place vertices at the surface that would be produced with infinite levels of subdivision (smoothest possible shape).
     pub fn set_use_limit_surface(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_limit_surface", v)
     }
+    /// Adaptively subdivide mesh based on camera distance.
     pub fn get_use_adaptive_subdivision(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_adaptive_subdivision")?;
         x.extract()
     }
+    /// Adaptively subdivide mesh based on camera distance.
     pub fn set_use_adaptive_subdivision(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_adaptive_subdivision", v)
     }
+    /// How to adaptively subdivide the mesh.
     pub fn get_adaptive_space(&self) -> PyResult<SubsurfModifierAdaptiveSpace> {
         let x = self.bound().getattr("adaptive_space")?;
         x.extract()
     }
+    /// How to adaptively subdivide the mesh.
     pub fn set_adaptive_space(&self, v: SubsurfModifierAdaptiveSpace) -> PyResult<()> {
         self.bound().setattr("adaptive_space", v)
     }
+    /// Target polygon pixel size for adaptive subdivision.
     pub fn get_adaptive_pixel_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("adaptive_pixel_size")?;
         x.extract()
     }
+    /// Target polygon pixel size for adaptive subdivision.
     pub fn set_adaptive_pixel_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("adaptive_pixel_size", v)
     }
+    /// Target object space edge length for adaptive subdivision.
     pub fn get_adaptive_object_edge_length(&self) -> PyResult<f32> {
         let x = self.bound().getattr("adaptive_object_edge_length")?;
         x.extract()
     }
+    /// Target object space edge length for adaptive subdivision.
     pub fn set_adaptive_object_edge_length(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("adaptive_object_edge_length", v)
     }

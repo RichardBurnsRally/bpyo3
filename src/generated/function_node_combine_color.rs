@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Combine four channels into a single color, based on a particular color model.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeCombineColor<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -66,10 +67,12 @@ impl<'py> FunctionNodeCombineColor<'py> {
   pub fn unbind(self) -> FunctionNodeCombineColorPy {
      FunctionNodeCombineColorPy(self.0.unbind())
   }
+    /// Mode of color processing.
     pub fn get_mode(&self) -> PyResult<NodeCombsepColorItems> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Mode of color processing.
     pub fn set_mode(&self, v: NodeCombsepColorItems) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }

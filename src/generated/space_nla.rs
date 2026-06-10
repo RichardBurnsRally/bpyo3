@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// NLA editor space data.
 #[derive(Clone, Debug)]
 pub struct SpaceNLA<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -91,41 +92,52 @@ impl<'py> SpaceNLA<'py> {
     pub fn set_show_region_hud(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_hud", v)
     }
+    /// Show timing as a timecode instead of frames.
     pub fn get_show_seconds(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_seconds")?;
         x.extract()
     }
+    /// Show timing as a timecode instead of frames.
     pub fn set_show_seconds(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_seconds", v)
     }
+    /// Show influence F-Curves on strips.
     pub fn get_show_strip_curves(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_strip_curves")?;
         x.extract()
     }
+    /// Show influence F-Curves on strips.
     pub fn set_show_strip_curves(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_strip_curves", v)
     }
+    /// Show action-local markers on the strips, useful when synchronizing timing across strips.
     pub fn get_show_local_markers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_local_markers")?;
         x.extract()
     }
+    /// Show action-local markers on the strips, useful when synchronizing timing across strips.
     pub fn set_show_local_markers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_local_markers", v)
     }
+    /// If any exists, show markers in a separate row at the bottom of the editor.
     pub fn get_show_markers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_markers")?;
         x.extract()
     }
+    /// If any exists, show markers in a separate row at the bottom of the editor.
     pub fn set_show_markers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_markers", v)
     }
+    /// When transforming strips, changes to the animation data are flushed to other views.
     pub fn get_use_realtime_update(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_realtime_update")?;
         x.extract()
     }
+    /// When transforming strips, changes to the animation data are flushed to other views.
     pub fn set_use_realtime_update(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_realtime_update", v)
     }
+    /// Settings for filtering animation data.
     pub fn get_dopesheet(&self) -> PyResult<DopeSheet<'py>> {
         let x = self.bound().getattr("dopesheet")?;
         if x.is_none() {

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RenderSettingsLineThicknessMode {
+    /// Specify unit line thickness in pixels.
     Absolute,
+    /// Unit line thickness is scaled by the proportion of the present vertical image resolution to 480 pixels.
     Relative,
 }
 impl RenderSettingsLineThicknessMode {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of cache files.
 #[derive(Clone, Debug)]
 pub struct BlendDataCacheFiles<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataCacheFiles<'py> {
   pub fn unbind(self) -> BlendDataCacheFilesPy {
      BlendDataCacheFilesPy(self.0.unbind())
   }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

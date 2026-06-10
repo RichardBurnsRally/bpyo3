@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of curve splines.
 #[derive(Clone, Debug)]
 pub struct CurveSplines<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,13 +63,16 @@ impl<'py> CurveSplines<'py> {
   pub fn unbind(self) -> CurveSplinesPy {
      CurveSplinesPy(self.0.unbind())
   }
+    /// Active curve spline.
     pub fn get_active(&self) -> PyResult<Option<Spline<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active curve spline.
     pub fn set_active(&self, v: Option<&Spline<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Add a new spline to the curve.
     pub fn new(
         &self,
         type_: CurveSplinesNewType,
@@ -81,6 +85,7 @@ impl<'py> CurveSplines<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a spline from a curve.
     pub fn remove(
         &self,
         spline: &Spline<'py>,
@@ -93,6 +98,7 @@ impl<'py> CurveSplines<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Remove all splines from a curve.
     pub fn clear(
         &self,
     ) -> PyResult<()>

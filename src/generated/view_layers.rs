@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of render layers.
 #[derive(Clone, Debug)]
 pub struct ViewLayers<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> ViewLayers<'py> {
   pub fn unbind(self) -> ViewLayersPy {
      ViewLayersPy(self.0.unbind())
   }
+    /// Add a view layer to scene.
     pub fn new(
         &self,
         name: &str,
@@ -74,6 +76,7 @@ impl<'py> ViewLayers<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a view layer.
     pub fn remove(
         &self,
         layer: &ViewLayer<'py>,
@@ -86,6 +89,7 @@ impl<'py> ViewLayers<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Move a view layer.
     pub fn move_(
         &self,
         from_index: i64,

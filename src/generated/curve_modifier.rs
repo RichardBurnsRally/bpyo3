@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Curve deformation modifier.
 #[derive(Clone, Debug)]
 pub struct CurveModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,31 +64,39 @@ impl<'py> CurveModifier<'py> {
   pub fn unbind(self) -> CurveModifierPy {
      CurveModifierPy(self.0.unbind())
   }
+    /// Curve object to deform with.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
+    /// Curve object to deform with.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
+    /// Name of Vertex Group which determines influence of modifier per point.
     pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
+    /// Name of Vertex Group which determines influence of modifier per point.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
+    /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
+    /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
+    /// The axis that the curve deforms along.
     pub fn get_deform_axis(&self) -> PyResult<CurveModifierDeformAxis> {
         let x = self.bound().getattr("deform_axis")?;
         x.extract()
     }
+    /// The axis that the curve deforms along.
     pub fn set_deform_axis(&self, v: CurveModifierDeformAxis) -> PyResult<()> {
         self.bound().setattr("deform_axis", v)
     }

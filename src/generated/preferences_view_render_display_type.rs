@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesViewRenderDisplayType {
+    /// Images are rendered without changing the user interface.
     None,
+    /// Images are rendered in a maximized Image Editor.
     Screen,
+    /// Images are rendered in an Image Editor.
     Area,
+    /// Images are rendered in a new window.
     Window,
 }
 impl PreferencesViewRenderDisplayType {

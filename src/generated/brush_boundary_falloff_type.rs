@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushBoundaryFalloffType {
+    /// Applies the same deformation in the entire boundary.
     Constant,
+    /// Applies the deformation in a localized area limited by the brush radius.
     Radius,
+    /// Applies the brush falloff in a loop pattern.
     Loop,
+    /// Applies the falloff radius in a loop pattern, inverting the displacement direction in each pattern repetition.
     LoopInvert,
 }
 impl BrushBoundaryFalloffType {

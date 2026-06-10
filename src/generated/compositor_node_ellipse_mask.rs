@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create elliptical mask suitable for use as a simple matte or vignette mask.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeEllipseMask<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of textures.
 #[derive(Clone, Debug)]
 pub struct BlendDataTextures<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataTextures<'py> {
   pub fn unbind(self) -> BlendDataTexturesPy {
      BlendDataTexturesPy(self.0.unbind())
   }
+    /// Add a new texture to the main database.
     pub fn new(
         &self,
         name: &str,
@@ -76,6 +78,7 @@ impl<'py> BlendDataTextures<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a texture from the current blendfile.
     pub fn remove<T0>(
         &self,
         texture: &T0,
@@ -103,6 +106,7 @@ impl<'py> BlendDataTextures<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

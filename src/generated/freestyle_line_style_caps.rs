@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FreestyleLineStyleCaps {
+    /// Butt cap (flat).
     Butt,
+    /// Round cap (half-circle).
     Round,
+    /// Square cap (flat and extended).
     Square,
 }
 impl FreestyleLineStyleCaps {

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MovieClipProxyTimecode {
+    /// Ignore generated timecodes, seek in movie stream based on calculated timestamp.
     None,
+    /// Seek based on timestamps read from movie stream, giving the best match between scene and movie times.
     RecordRun,
+    /// Effectively convert movie to an image sequence, ignoring incomplete or dropped frames, and changes in frame rate.
     FreeRunNoGaps,
 }
 impl MovieClipProxyTimecode {

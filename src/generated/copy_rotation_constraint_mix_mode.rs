@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CopyRotationConstraintMixMode {
+    /// Replace the original rotation with copied.
     Replace,
+    /// Add euler component values together.
     Add,
+    /// Apply copied rotation before original, as if the constraint target is a parent.
     Before,
+    /// Apply copied rotation after original, as if the constraint target is a child.
     After,
+    /// Combine rotations like the original Offset checkbox. Does not work well for multiple axis rotations..
     Offset,
 }
 impl CopyRotationConstraintMixMode {

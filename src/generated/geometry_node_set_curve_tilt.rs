@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Set the tilt angle at each curve control point.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetCurveTilt<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ThemeGradientColorsBackgroundType {
+    /// Use a solid color as viewport background.
     SingleColor,
+    /// Use a screen space vertical linear gradient as viewport background.
     Linear,
+    /// Use a radial gradient as viewport background.
     Radial,
 }
 impl ThemeGradientColorsBackgroundType {

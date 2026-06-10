@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// UV coordinates that map a texture along the stroke length.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeUVAlongStroke<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeUVAlongStroke<'py> {
   pub fn unbind(self) -> ShaderNodeUVAlongStrokePy {
      ShaderNodeUVAlongStrokePy(self.0.unbind())
   }
+    /// Lower half of the texture is for tips of the stroke.
     pub fn get_use_tips(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_tips")?;
         x.extract()
     }
+    /// Lower half of the texture is for tips of the stroke.
     pub fn set_use_tips(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_tips", v)
     }

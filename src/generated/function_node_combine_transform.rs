@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Combine a translation vector, a rotation, and a scale vector into a transformation matrix.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeCombineTransform<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

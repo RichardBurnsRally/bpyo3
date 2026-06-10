@@ -63,52 +63,66 @@ impl<'py> WeightedNormalModifier<'py> {
   pub fn unbind(self) -> WeightedNormalModifierPy {
      WeightedNormalModifierPy(self.0.unbind())
   }
+    /// Corrective factor applied to faces' weights, 50 is neutral, lower values increase weight of weak faces, higher values increase weight of strong faces.
     pub fn get_weight(&self) -> PyResult<i64> {
         let x = self.bound().getattr("weight")?;
         x.extract()
     }
+    /// Corrective factor applied to faces' weights, 50 is neutral, lower values increase weight of weak faces, higher values increase weight of strong faces.
     pub fn set_weight(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("weight", v)
     }
+    /// Weighted vertex normal mode to use.
     pub fn get_mode(&self) -> PyResult<WeightedNormalModifierMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Weighted vertex normal mode to use.
     pub fn set_mode(&self, v: WeightedNormalModifierMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
+    /// Threshold value for different weights to be considered equal.
     pub fn get_thresh(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thresh")?;
         x.extract()
     }
+    /// Threshold value for different weights to be considered equal.
     pub fn set_thresh(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("thresh", v)
     }
+    /// Keep sharp edges as computed for default custom normals, instead of setting a single weighted normal for each vertex.
     pub fn get_keep_sharp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("keep_sharp")?;
         x.extract()
     }
+    /// Keep sharp edges as computed for default custom normals, instead of setting a single weighted normal for each vertex.
     pub fn set_keep_sharp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("keep_sharp", v)
     }
+    /// Vertex group name for modifying the selected areas.
     pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
+    /// Vertex group name for modifying the selected areas.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
+    /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
+    /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
+    /// Use influence of face for weighting.
     pub fn get_use_face_influence(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_face_influence")?;
         x.extract()
     }
+    /// Use influence of face for weighting.
     pub fn set_use_face_influence(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_face_influence", v)
     }

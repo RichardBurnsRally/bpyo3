@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FileSelectParamsRecursionLevel {
+    /// Only list current directory's content, with no recursion.
     None,
+    /// List .blend files' content.
     Blend,
+    /// List all sub-directories' content, one level of recursion.
     All1,
+    /// List all sub-directories' content, two levels of recursion.
     All2,
+    /// List all sub-directories' content, three levels of recursion.
     All3,
 }
 impl FileSelectParamsRecursionLevel {

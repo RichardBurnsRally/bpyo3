@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of collection objects.
 #[derive(Clone, Debug)]
 pub struct CollectionObjects<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> CollectionObjects<'py> {
   pub fn unbind(self) -> CollectionObjectsPy {
      CollectionObjectsPy(self.0.unbind())
   }
+    /// Add this object to a collection.
     pub fn link(
         &self,
         object: &Object<'py>,
@@ -74,6 +76,7 @@ impl<'py> CollectionObjects<'py> {
         let result = self.bound().call_method("link", args, None)?;
         Ok(())
     }
+    /// Remove this object from a collection.
     pub fn unlink(
         &self,
         object: &Object<'py>,

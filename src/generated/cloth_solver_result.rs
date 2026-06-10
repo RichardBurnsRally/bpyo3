@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Result of cloth solver iteration.
 #[derive(Clone, Debug)]
 pub struct ClothSolverResult<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,30 +63,37 @@ impl<'py> ClothSolverResult<'py> {
   pub fn unbind(self) -> ClothSolverResultPy {
      ClothSolverResultPy(self.0.unbind())
   }
+    /// Status of the solver iteration.
     pub fn get_status(&self) -> PyResult<HashSet<ClothSolverResultStatus>> {
         let x = self.bound().getattr("status")?;
         x.extract()
     }
+    /// Maximum error during substeps.
     pub fn get_max_error(&self) -> PyResult<f32> {
         let x = self.bound().getattr("max_error")?;
         x.extract()
     }
+    /// Minimum error during substeps.
     pub fn get_min_error(&self) -> PyResult<f32> {
         let x = self.bound().getattr("min_error")?;
         x.extract()
     }
+    /// Average error during substeps.
     pub fn get_avg_error(&self) -> PyResult<f32> {
         let x = self.bound().getattr("avg_error")?;
         x.extract()
     }
+    /// Maximum iterations during substeps.
     pub fn get_max_iterations(&self) -> PyResult<i64> {
         let x = self.bound().getattr("max_iterations")?;
         x.extract()
     }
+    /// Minimum iterations during substeps.
     pub fn get_min_iterations(&self) -> PyResult<i64> {
         let x = self.bound().getattr("min_iterations")?;
         x.extract()
     }
+    /// Average iterations during substeps.
     pub fn get_avg_iterations(&self) -> PyResult<f32> {
         let x = self.bound().getattr("avg_iterations")?;
         x.extract()

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Base type for IK solver parameters.
 #[derive(Clone, Debug)]
 pub struct IKParam<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> IKParam<'py> {
   pub fn unbind(self) -> IKParamPy {
      IKParamPy(self.0.unbind())
   }
+    /// IK solver for which these parameters are defined.
     pub fn get_ik_solver(&self) -> PyResult<IKParamIkSolver> {
         let x = self.bound().getattr("ik_solver")?;
         x.extract()

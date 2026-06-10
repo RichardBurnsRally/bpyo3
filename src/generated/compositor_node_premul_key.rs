@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Convert to and from premultiplied (associated) alpha.
 #[derive(Clone, Debug)]
 pub struct CompositorNodePremulKey<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

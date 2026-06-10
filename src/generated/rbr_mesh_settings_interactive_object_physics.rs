@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RBRMeshSettingsInteractiveObjectPhysics {
+    /// Very soft, can be used for small signs.
     TrafficCone,
+    /// Very heavy object which can easily kill the car.
     TrafficPig,
+    /// Very soft.
     StreetSign,
     BannerFence,
     Log,

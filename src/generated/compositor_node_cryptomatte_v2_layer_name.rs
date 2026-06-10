@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CompositorNodeCryptomatteV2LayerName {
+    /// Use Object layer.
     Cryptoobject,
+    /// Use Material layer.
     Cryptomaterial,
+    /// Use Asset layer.
     Cryptoasset,
 }
 impl CompositorNodeCryptomatteV2LayerName {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Theme settings for background colors and gradient.
 #[derive(Clone, Debug)]
 pub struct ThemeGradientColors<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,10 +63,12 @@ impl<'py> ThemeGradientColors<'py> {
   pub fn unbind(self) -> ThemeGradientColorsPy {
      ThemeGradientColorsPy(self.0.unbind())
   }
+    /// Type of background in the 3D viewport.
     pub fn get_background_type(&self) -> PyResult<ThemeGradientColorsBackgroundType> {
         let x = self.bound().getattr("background_type")?;
         x.extract()
     }
+    /// Type of background in the 3D viewport.
     pub fn set_background_type(&self, v: ThemeGradientColorsBackgroundType) -> PyResult<()> {
         self.bound().setattr("background_type", v)
     }

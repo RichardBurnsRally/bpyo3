@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ColorManagedDisplaySettingsEmulation {
+    /// Directly output image as produced by OpenColorIO. This is not correct in general, but may be used when the system configuration and actual display device is known to match the chosen display.
     Off,
+    /// Display images consistent with most other applications, to preview images and video for export. A best effort is made to emulate the chosen display on the actual display device..
     Auto,
 }
 impl ColorManagedDisplaySettingsEmulation {

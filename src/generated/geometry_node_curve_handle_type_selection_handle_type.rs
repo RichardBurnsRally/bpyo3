@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeCurveHandleTypeSelectionHandleType {
+    /// The handle can be moved anywhere, and does not influence the point's other handle.
     Free,
+    /// The location is automatically calculated to be smooth.
     Auto,
+    /// The location is calculated to point to the next/previous control point.
     Vector,
+    /// The location is constrained to point in the opposite direction as the other handle.
     Align,
 }
 impl GeometryNodeCurveHandleTypeSelectionHandleType {

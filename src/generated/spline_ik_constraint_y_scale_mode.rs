@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SplineIKConstraintYScaleMode {
+    /// Don't scale in the Y axis.
     None,
+    /// Scale the bones to fit the entire length of the curve.
     FitCurve,
+    /// Use the original Y scale of the bone.
     BoneOriginal,
 }
 impl SplineIKConstraintYScaleMode {

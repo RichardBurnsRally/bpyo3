@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Texture socket of a node.
 #[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketTexture<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,16 +65,19 @@ impl<'py> NodeTreeInterfaceSocketTexture<'py> {
   pub fn unbind(self) -> NodeTreeInterfaceSocketTexturePy {
      NodeTreeInterfaceSocketTexturePy(self.0.unbind())
   }
+    /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<Option<SomeTexture<'py>>> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
+    /// Input value used for unconnected socket.
     pub fn set_default_value<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
     {
         self.bound().setattr("default_value", v.map(|x| x.bound()))
     }
+    /// Draw interface socket settings.
     pub fn draw(
         &self,
         context: &Context<'py>,
@@ -88,6 +92,7 @@ impl<'py> NodeTreeInterfaceSocketTexture<'py> {
         let result = self.bound().call_method("draw", args, None)?;
         Ok(())
     }
+    /// Initialize a node socket instance.
     pub fn init_socket<T0, T1>(
         &self,
         node: &T0,
@@ -107,6 +112,7 @@ impl<'py> NodeTreeInterfaceSocketTexture<'py> {
         let result = self.bound().call_method("init_socket", args, None)?;
         Ok(())
     }
+    /// Setup template parameters from an existing socket.
     pub fn from_socket<T0, T1>(
         &self,
         node: &T0,

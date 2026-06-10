@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Custom Geometry Group Node for Python nodes.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCustomGroup<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

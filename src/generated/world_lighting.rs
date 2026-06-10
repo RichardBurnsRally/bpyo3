@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Lighting for a World data-block.
 #[derive(Clone, Debug)]
 pub struct WorldLighting<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,17 +63,21 @@ impl<'py> WorldLighting<'py> {
   pub fn unbind(self) -> WorldLightingPy {
      WorldLightingPy(self.0.unbind())
   }
+    /// Factor for ambient occlusion blending.
     pub fn get_ao_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ao_factor")?;
         x.extract()
     }
+    /// Factor for ambient occlusion blending.
     pub fn set_ao_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ao_factor", v)
     }
+    /// Length of rays, defines how far away other faces give occlusion effect.
     pub fn get_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("distance")?;
         x.extract()
     }
+    /// Length of rays, defines how far away other faces give occlusion effect.
     pub fn set_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("distance", v)
     }

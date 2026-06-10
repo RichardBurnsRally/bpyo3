@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushGpencilSettingsEraserMode {
+    /// Erase strokes, fading their points strength and thickness.
     Soft,
+    /// Erase stroke points.
     Hard,
+    /// Erase entire strokes.
     Stroke,
 }
 impl BrushGpencilSettingsEraserMode {

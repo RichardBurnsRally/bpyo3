@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MetaBallUpdateMethod {
+    /// While editing, update metaball always.
     UpdateAlways,
+    /// While editing, update metaball in half resolution.
     Halfres,
+    /// While editing, update metaball without polygonization.
     Fast,
+    /// While editing, don't update metaball at all.
     Never,
 }
 impl MetaBallUpdateMethod {

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RenderSettingsCompositorDenoiseDevice {
+    /// Use the same device used by the compositor to process the denoise node.
     Auto,
+    /// Use the CPU to process the denoise node.
     Cpu,
+    /// Use the GPU to process the denoise node if available, otherwise fallback to CPU.
     Gpu,
 }
 impl RenderSettingsCompositorDenoiseDevice {

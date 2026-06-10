@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeMeshToPointsMode {
+    /// Create a point in the point cloud for each selected vertex.
     Vertices,
+    /// Create a point in the point cloud for each selected edge.
     Edges,
+    /// Create a point in the point cloud for each selected face.
     Faces,
+    /// Create a point in the point cloud for each selected face corner.
     Corners,
 }
 impl GeometryNodeMeshToPointsMode {

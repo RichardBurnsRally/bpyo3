@@ -72,6 +72,7 @@ impl BpyPropCollectionTarget for SetFloat4x4AttributeValueTarget {
     }
 }
 
+/// Matrix value in geometry attribute.
 #[derive(Clone, Debug)]
 pub struct Float4x4AttributeValue<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -121,10 +122,12 @@ impl<'py> Float4x4AttributeValue<'py> {
   pub fn unbind(self) -> Float4x4AttributeValuePy {
      Float4x4AttributeValuePy(self.0.unbind())
   }
+    /// Matrix.
     pub fn get_value(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }
+    /// Matrix.
     pub fn set_value(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
         self.bound().setattr("value", v)
     }

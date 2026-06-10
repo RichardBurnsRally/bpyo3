@@ -70,59 +70,75 @@ impl<'py> RBRSceneSettings<'py> {
     pub fn set_geom_block_specular_glossiness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("geom_block_specular_glossiness", v)
     }
+    /// Export morning tint set.
     pub fn get_tint_set_morning(&self) -> PyResult<bool> {
         let x = self.bound().getattr("tint_set_morning")?;
         x.extract()
     }
+    /// Export morning tint set.
     pub fn set_tint_set_morning(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("tint_set_morning", v)
     }
+    /// Export noon tint set.
     pub fn get_tint_set_noon(&self) -> PyResult<bool> {
         let x = self.bound().getattr("tint_set_noon")?;
         x.extract()
     }
+    /// Export noon tint set.
     pub fn set_tint_set_noon(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("tint_set_noon", v)
     }
+    /// Export evening tint set.
     pub fn get_tint_set_evening(&self) -> PyResult<bool> {
         let x = self.bound().getattr("tint_set_evening")?;
         x.extract()
     }
+    /// Export evening tint set.
     pub fn set_tint_set_evening(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("tint_set_evening", v)
     }
+    /// Export overcast tint set.
     pub fn get_tint_set_overcast(&self) -> PyResult<bool> {
         let x = self.bound().getattr("tint_set_overcast")?;
         x.extract()
     }
+    /// Export overcast tint set.
     pub fn set_tint_set_overcast(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("tint_set_overcast", v)
     }
+    /// The road surface can be dry.
     pub fn get_surface_type_dry(&self) -> PyResult<bool> {
         let x = self.bound().getattr("surface_type_dry")?;
         x.extract()
     }
+    /// The road surface can be dry.
     pub fn set_surface_type_dry(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("surface_type_dry", v)
     }
+    /// The road surface can be damp.
     pub fn get_surface_type_damp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("surface_type_damp")?;
         x.extract()
     }
+    /// The road surface can be damp.
     pub fn set_surface_type_damp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("surface_type_damp", v)
     }
+    /// The road surface can be wet.
     pub fn get_surface_type_wet(&self) -> PyResult<bool> {
         let x = self.bound().getattr("surface_type_wet")?;
         x.extract()
     }
+    /// The road surface can be wet.
     pub fn set_surface_type_wet(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("surface_type_wet", v)
     }
+    /// Tint set.
     pub fn get_active_tint_set(&self) -> PyResult<DummyNullItems> {
         let x = self.bound().getattr("active_tint_set")?;
         x.extract()
     }
+    /// Tint set.
     pub fn set_active_tint_set(&self, v: DummyNullItems) -> PyResult<()> {
         self.bound().setattr("active_tint_set", v)
     }
@@ -188,24 +204,30 @@ impl<'py> RBRSceneSettings<'py> {
     pub fn set_export_to(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("export_to", v)
     }
+    /// Track number (e.g. 71 for rally school).
     pub fn get_track_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("track_id")?;
         x.extract()
     }
+    /// Track number (e.g. 71 for rally school).
     pub fn set_track_id(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("track_id", v)
     }
+    /// Track name (e.g. Rally School).
     pub fn get_track_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("track_name")?;
         x.extract()
     }
+    /// Track name (e.g. Rally School).
     pub fn set_track_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("track_name", v)
     }
+    /// Track author.
     pub fn get_author(&self) -> PyResult<String> {
         let x = self.bound().getattr("author")?;
         x.extract()
     }
+    /// Track author.
     pub fn set_author(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("author", v)
     }
@@ -216,10 +238,12 @@ impl<'py> RBRSceneSettings<'py> {
     pub fn set_country_code(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("country_code", v)
     }
+    /// Particles used in the stage.
     pub fn get_particles(&self) -> PyResult<String> {
         let x = self.bound().getattr("particles")?;
         x.extract()
     }
+    /// Particles used in the stage.
     pub fn set_particles(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("particles", v)
     }

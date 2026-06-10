@@ -123,6 +123,7 @@ impl<'py> GeometryNodeFieldToGridItem<'py> {
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Color of the corresponding socket type in the node editor.
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()

@@ -110,6 +110,7 @@ impl BpyPropCollectionTarget for SetGreasePencilTimeModifierSegmentTarget {
     }
 }
 
+/// Configuration for a single dash segment.
 #[derive(Clone, Debug)]
 pub struct GreasePencilTimeModifierSegment<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -159,31 +160,39 @@ impl<'py> GreasePencilTimeModifierSegment<'py> {
   pub fn unbind(self) -> GreasePencilTimeModifierSegmentPy {
      GreasePencilTimeModifierSegmentPy(self.0.unbind())
   }
+    /// Name of the dash segment.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Name of the dash segment.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// First frame of the segment.
     pub fn get_segment_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("segment_start")?;
         x.extract()
     }
+    /// First frame of the segment.
     pub fn set_segment_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("segment_start", v)
     }
+    /// Last frame of the segment.
     pub fn get_segment_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("segment_end")?;
         x.extract()
     }
+    /// Last frame of the segment.
     pub fn set_segment_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("segment_end", v)
     }
+    /// Number of cycle repeats.
     pub fn get_segment_repeat(&self) -> PyResult<i64> {
         let x = self.bound().getattr("segment_repeat")?;
         x.extract()
     }
+    /// Number of cycle repeats.
     pub fn set_segment_repeat(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("segment_repeat", v)
     }

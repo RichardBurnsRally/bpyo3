@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of annotation layers.
 #[derive(Clone, Debug)]
 pub struct AnnotationLayers<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,20 +63,25 @@ impl<'py> AnnotationLayers<'py> {
   pub fn unbind(self) -> AnnotationLayersPy {
      AnnotationLayersPy(self.0.unbind())
   }
+    /// Index of active annotation layer.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Index of active annotation layer.
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
+    /// Note/Layer to add annotation strokes to.
     pub fn get_active_note(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("active_note")?;
         x.extract()
     }
+    /// Note/Layer to add annotation strokes to.
     pub fn set_active_note(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
         self.bound().setattr("active_note", v)
     }
+    /// Add a new annotation layer.
     pub fn new(
         &self,
         name: &str,
@@ -93,6 +99,7 @@ impl<'py> AnnotationLayers<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove a annotation layer.
     pub fn remove(
         &self,
         layer: &AnnotationLayer<'py>,

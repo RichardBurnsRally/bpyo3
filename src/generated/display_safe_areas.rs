@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Safe areas used in 3D view and the sequencer.
 #[derive(Clone, Debug)]
 pub struct DisplaySafeAreas<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,31 +63,39 @@ impl<'py> DisplaySafeAreas<'py> {
   pub fn unbind(self) -> DisplaySafeAreasPy {
      DisplaySafeAreasPy(self.0.unbind())
   }
+    /// Safe area for text and graphics.
     pub fn get_title(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("title")?;
         x.extract()
     }
+    /// Safe area for text and graphics.
     pub fn set_title(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("title", v)
     }
+    /// Safe area for general elements.
     pub fn get_action(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("action")?;
         x.extract()
     }
+    /// Safe area for general elements.
     pub fn set_action(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("action", v)
     }
+    /// Safe area for text and graphics in a different aspect ratio.
     pub fn get_title_center(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("title_center")?;
         x.extract()
     }
+    /// Safe area for text and graphics in a different aspect ratio.
     pub fn set_title_center(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("title_center", v)
     }
+    /// Safe area for general elements in a different aspect ratio.
     pub fn get_action_center(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("action_center")?;
         x.extract()
     }
+    /// Safe area for general elements in a different aspect ratio.
     pub fn set_action_center(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("action_center", v)
     }

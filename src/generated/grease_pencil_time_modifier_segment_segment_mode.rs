@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GreasePencilTimeModifierSegmentSegmentMode {
+    /// Apply offset in usual animation direction.
     Normal,
+    /// Apply offset in reverse animation direction.
     Reverse,
+    /// Loop back and forth.
     Pingpong,
 }
 impl GreasePencilTimeModifierSegmentSegmentMode {

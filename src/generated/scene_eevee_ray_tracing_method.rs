@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SceneEEVEERayTracingMethod {
+    /// Use light probes to find scene intersection.
     Probe,
+    /// Raytrace against the depth buffer. Fallback to light probes for invalid rays..
     Screen,
 }
 impl SceneEEVEERayTracingMethod {

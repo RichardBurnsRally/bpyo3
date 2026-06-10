@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Store the result of a field on a geometry as an attribute with the specified name.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeStoreNamedAttribute<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,17 +66,21 @@ impl<'py> GeometryNodeStoreNamedAttribute<'py> {
   pub fn unbind(self) -> GeometryNodeStoreNamedAttributePy {
      GeometryNodeStoreNamedAttributePy(self.0.unbind())
   }
+    /// Type of data stored in attribute.
     pub fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
+    /// Type of data stored in attribute.
     pub fn set_data_type(&self, v: AttributeTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
+    /// Which domain to store the data in.
     pub fn get_domain(&self) -> PyResult<AttributeDomainItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
+    /// Which domain to store the data in.
     pub fn set_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Color ramp mapping a scalar value to a color.
 #[derive(Clone, Debug)]
 pub struct ColorRamp<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -66,27 +67,34 @@ impl<'py> ColorRamp<'py> {
         let x = self.bound().getattr("elements")?;
         x.extract()
     }
+    /// Set interpolation between color stops.
     pub fn get_interpolation(&self) -> PyResult<ColorRampInterpolation> {
         let x = self.bound().getattr("interpolation")?;
         x.extract()
     }
+    /// Set interpolation between color stops.
     pub fn set_interpolation(&self, v: ColorRampInterpolation) -> PyResult<()> {
         self.bound().setattr("interpolation", v)
     }
+    /// Set color interpolation.
     pub fn get_hue_interpolation(&self) -> PyResult<ColorRampHueInterpolation> {
         let x = self.bound().getattr("hue_interpolation")?;
         x.extract()
     }
+    /// Set color interpolation.
     pub fn set_hue_interpolation(&self, v: ColorRampHueInterpolation) -> PyResult<()> {
         self.bound().setattr("hue_interpolation", v)
     }
+    /// Set color mode to use for interpolation.
     pub fn get_color_mode(&self) -> PyResult<ColorRampColorMode> {
         let x = self.bound().getattr("color_mode")?;
         x.extract()
     }
+    /// Set color mode to use for interpolation.
     pub fn set_color_mode(&self, v: ColorRampColorMode) -> PyResult<()> {
         self.bound().setattr("color_mode", v)
     }
+    /// Evaluate Color Ramp.
     pub fn evaluate(
         &self,
         position: f32,

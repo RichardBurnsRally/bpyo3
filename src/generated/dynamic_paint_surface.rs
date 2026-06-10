@@ -780,6 +780,7 @@ impl BpyPropCollectionTarget for SetDynamicPaintSurfaceTarget {
     }
 }
 
+/// A canvas surface layer.
 #[derive(Clone, Debug)]
 pub struct DynamicPaintSurface<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -829,122 +830,156 @@ impl<'py> DynamicPaintSurface<'py> {
   pub fn unbind(self) -> DynamicPaintSurfacePy {
      DynamicPaintSurfacePy(self.0.unbind())
   }
+    /// Surface Format.
     pub fn get_surface_format(&self) -> PyResult<DynamicPaintSurfaceSurfaceFormat> {
         let x = self.bound().getattr("surface_format")?;
         x.extract()
     }
+    /// Surface Format.
     pub fn set_surface_format(&self, v: DynamicPaintSurfaceSurfaceFormat) -> PyResult<()> {
         self.bound().setattr("surface_format", v)
     }
+    /// Surface Type.
     pub fn get_surface_type(&self) -> PyResult<DynamicPaintSurfaceSurfaceType> {
         let x = self.bound().getattr("surface_type")?;
         x.extract()
     }
+    /// Surface Type.
     pub fn set_surface_type(&self, v: DynamicPaintSurfaceSurfaceType) -> PyResult<()> {
         self.bound().setattr("surface_type", v)
     }
+    /// Toggle whether surface is processed or ignored.
     pub fn get_is_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_active")?;
         x.extract()
     }
+    /// Toggle whether surface is processed or ignored.
     pub fn set_is_active(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_active", v)
     }
+    /// Surface name.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Surface name.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Only use brush objects from this collection.
     pub fn get_brush_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("brush_collection")?;
         x.extract()
     }
+    /// Only use brush objects from this collection.
     pub fn set_brush_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
         self.bound().setattr("brush_collection", v)
     }
+    /// Enable to make surface changes disappear over time.
     pub fn get_use_dissolve(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_dissolve")?;
         x.extract()
     }
+    /// Enable to make surface changes disappear over time.
     pub fn set_use_dissolve(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_dissolve", v)
     }
+    /// Approximately in how many frames should dissolve happen.
     pub fn get_dissolve_speed(&self) -> PyResult<i64> {
         let x = self.bound().getattr("dissolve_speed")?;
         x.extract()
     }
+    /// Approximately in how many frames should dissolve happen.
     pub fn set_dissolve_speed(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("dissolve_speed", v)
     }
+    /// Enable to make surface wetness dry over time.
     pub fn get_use_drying(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_drying")?;
         x.extract()
     }
+    /// Enable to make surface wetness dry over time.
     pub fn set_use_drying(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_drying", v)
     }
+    /// Approximately in how many frames should drying happen.
     pub fn get_dry_speed(&self) -> PyResult<i64> {
         let x = self.bound().getattr("dry_speed")?;
         x.extract()
     }
+    /// Approximately in how many frames should drying happen.
     pub fn set_dry_speed(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("dry_speed", v)
     }
+    /// Output image resolution.
     pub fn get_image_resolution(&self) -> PyResult<i64> {
         let x = self.bound().getattr("image_resolution")?;
         x.extract()
     }
+    /// Output image resolution.
     pub fn set_image_resolution(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("image_resolution", v)
     }
+    /// UV map name.
     pub fn get_uv_layer(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_layer")?;
         x.extract()
     }
+    /// UV map name.
     pub fn set_uv_layer(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("uv_layer", v)
     }
+    /// Simulation start frame.
     pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
+    /// Simulation start frame.
     pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
+    /// Simulation end frame.
     pub fn get_frame_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
+    /// Simulation end frame.
     pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
+    /// Do extra frames between scene frames to ensure smooth motion.
     pub fn get_frame_substeps(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_substeps")?;
         x.extract()
     }
+    /// Do extra frames between scene frames to ensure smooth motion.
     pub fn set_frame_substeps(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_substeps", v)
     }
+    /// Use 5× multisampling to smooth paint edges.
     pub fn get_use_antialiasing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_antialiasing")?;
         x.extract()
     }
+    /// Use 5× multisampling to smooth paint edges.
     pub fn set_use_antialiasing(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_antialiasing", v)
     }
+    /// Adjust influence brush objects have on this surface.
     pub fn get_brush_influence_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("brush_influence_scale")?;
         x.extract()
     }
+    /// Adjust influence brush objects have on this surface.
     pub fn set_brush_influence_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("brush_influence_scale", v)
     }
+    /// Adjust radius of proximity brushes or particles for this surface.
     pub fn get_brush_radius_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("brush_radius_scale")?;
         x.extract()
     }
+    /// Adjust radius of proximity brushes or particles for this surface.
     pub fn set_brush_radius_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("brush_radius_scale", v)
     }
@@ -955,10 +990,12 @@ impl<'py> DynamicPaintSurface<'py> {
     pub fn set_init_color_type(&self, v: DynamicPaintSurfaceInitColorType) -> PyResult<()> {
         self.bound().setattr("init_color_type", v)
     }
+    /// Initial color of the surface.
     pub fn get_init_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("init_color")?;
         x.extract()
     }
+    /// Initial color of the surface.
     pub fn set_init_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("init_color", v)
     }
@@ -986,66 +1023,84 @@ impl<'py> DynamicPaintSurface<'py> {
     pub fn set_effect_ui(&self, v: DynamicPaintSurfaceEffectUi) -> PyResult<()> {
         self.bound().setattr("effect_ui", v)
     }
+    /// Use logarithmic drying (makes high values to dry faster than low values).
     pub fn get_use_dry_log(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_dry_log")?;
         x.extract()
     }
+    /// Use logarithmic drying (makes high values to dry faster than low values).
     pub fn set_use_dry_log(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_dry_log", v)
     }
+    /// Use logarithmic dissolve (makes high values to fade faster than low values).
     pub fn get_use_dissolve_log(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_dissolve_log")?;
         x.extract()
     }
+    /// Use logarithmic dissolve (makes high values to fade faster than low values).
     pub fn set_use_dissolve_log(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_dissolve_log", v)
     }
+    /// Process spread effect (spread wet paint around surface).
     pub fn get_use_spread(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_spread")?;
         x.extract()
     }
+    /// Process spread effect (spread wet paint around surface).
     pub fn set_use_spread(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_spread", v)
     }
+    /// How fast spread effect moves on the canvas surface.
     pub fn get_spread_speed(&self) -> PyResult<f32> {
         let x = self.bound().getattr("spread_speed")?;
         x.extract()
     }
+    /// How fast spread effect moves on the canvas surface.
     pub fn set_spread_speed(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("spread_speed", v)
     }
+    /// The wetness level when colors start to shift to the background.
     pub fn get_color_dry_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("color_dry_threshold")?;
         x.extract()
     }
+    /// The wetness level when colors start to shift to the background.
     pub fn set_color_dry_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("color_dry_threshold", v)
     }
+    /// How fast colors get mixed within wet paint.
     pub fn get_color_spread_speed(&self) -> PyResult<f32> {
         let x = self.bound().getattr("color_spread_speed")?;
         x.extract()
     }
+    /// How fast colors get mixed within wet paint.
     pub fn set_color_spread_speed(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("color_spread_speed", v)
     }
+    /// Process drip effect (drip wet paint to gravity direction).
     pub fn get_use_drip(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_drip")?;
         x.extract()
     }
+    /// Process drip effect (drip wet paint to gravity direction).
     pub fn set_use_drip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_drip", v)
     }
+    /// Process shrink effect (shrink paint areas).
     pub fn get_use_shrink(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_shrink")?;
         x.extract()
     }
+    /// Process shrink effect (shrink paint areas).
     pub fn set_use_shrink(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_shrink", v)
     }
+    /// How fast shrink effect moves on the canvas surface.
     pub fn get_shrink_speed(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shrink_speed")?;
         x.extract()
     }
+    /// How fast shrink effect moves on the canvas surface.
     pub fn set_shrink_speed(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shrink_speed", v)
     }
@@ -1056,73 +1111,93 @@ impl<'py> DynamicPaintSurface<'py> {
         }
         x.extract()
     }
+    /// How much surface velocity affects dripping.
     pub fn get_drip_velocity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("drip_velocity")?;
         x.extract()
     }
+    /// How much surface velocity affects dripping.
     pub fn set_drip_velocity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("drip_velocity", v)
     }
+    /// How much surface acceleration affects dripping.
     pub fn get_drip_acceleration(&self) -> PyResult<f32> {
         let x = self.bound().getattr("drip_acceleration")?;
         x.extract()
     }
+    /// How much surface acceleration affects dripping.
     pub fn set_drip_acceleration(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("drip_acceleration", v)
     }
+    /// Multiply color by alpha (recommended for Blender input).
     pub fn get_use_premultiply(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_premultiply")?;
         x.extract()
     }
+    /// Multiply color by alpha (recommended for Blender input).
     pub fn set_use_premultiply(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_premultiply", v)
     }
+    /// Directory to save the textures.
     pub fn get_image_output_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("image_output_path")?;
         x.extract()
     }
+    /// Directory to save the textures.
     pub fn set_image_output_path(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("image_output_path", v)
     }
+    /// Name used to save output from this surface.
     pub fn get_output_name_a(&self) -> PyResult<String> {
         let x = self.bound().getattr("output_name_a")?;
         x.extract()
     }
+    /// Name used to save output from this surface.
     pub fn set_output_name_a(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("output_name_a", v)
     }
+    /// Save this output layer.
     pub fn get_use_output_a(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_output_a")?;
         x.extract()
     }
+    /// Save this output layer.
     pub fn set_use_output_a(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_output_a", v)
     }
+    /// Name used to save output from this surface.
     pub fn get_output_name_b(&self) -> PyResult<String> {
         let x = self.bound().getattr("output_name_b")?;
         x.extract()
     }
+    /// Name used to save output from this surface.
     pub fn set_output_name_b(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("output_name_b", v)
     }
+    /// Save this output layer.
     pub fn get_use_output_b(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_output_b")?;
         x.extract()
     }
+    /// Save this output layer.
     pub fn set_use_output_b(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_output_b", v)
     }
+    /// Maximum level of depth intersection in object space (use 0.0 to disable).
     pub fn get_depth_clamp(&self) -> PyResult<f32> {
         let x = self.bound().getattr("depth_clamp")?;
         x.extract()
     }
+    /// Maximum level of depth intersection in object space (use 0.0 to disable).
     pub fn set_depth_clamp(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("depth_clamp", v)
     }
+    /// Strength of displace when applied to the mesh.
     pub fn get_displace_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("displace_factor")?;
         x.extract()
     }
+    /// Strength of displace when applied to the mesh.
     pub fn set_displace_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("displace_factor", v)
     }
@@ -1140,52 +1215,66 @@ impl<'py> DynamicPaintSurface<'py> {
     pub fn set_displace_type(&self, v: DynamicPaintSurfaceDisplaceType) -> PyResult<()> {
         self.bound().setattr("displace_type", v)
     }
+    /// New displace is added cumulatively on top of existing.
     pub fn get_use_incremental_displace(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_incremental_displace")?;
         x.extract()
     }
+    /// New displace is added cumulatively on top of existing.
     pub fn set_use_incremental_displace(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_incremental_displace", v)
     }
+    /// Wave damping factor.
     pub fn get_wave_damping(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wave_damping")?;
         x.extract()
     }
+    /// Wave damping factor.
     pub fn set_wave_damping(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("wave_damping", v)
     }
+    /// Wave propagation speed.
     pub fn get_wave_speed(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wave_speed")?;
         x.extract()
     }
+    /// Wave propagation speed.
     pub fn set_wave_speed(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("wave_speed", v)
     }
+    /// Wave time scaling factor.
     pub fn get_wave_timescale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wave_timescale")?;
         x.extract()
     }
+    /// Wave time scaling factor.
     pub fn set_wave_timescale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("wave_timescale", v)
     }
+    /// Spring force that pulls water level back to zero.
     pub fn get_wave_spring(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wave_spring")?;
         x.extract()
     }
+    /// Spring force that pulls water level back to zero.
     pub fn set_wave_spring(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("wave_spring", v)
     }
+    /// Limit maximum steepness of wave slope between simulation points (use higher values for smoother waves at expense of reduced detail).
     pub fn get_wave_smoothness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wave_smoothness")?;
         x.extract()
     }
+    /// Limit maximum steepness of wave slope between simulation points (use higher values for smoother waves at expense of reduced detail).
     pub fn set_wave_smoothness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("wave_smoothness", v)
     }
+    /// Pass waves through mesh edges.
     pub fn get_use_wave_open_border(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_wave_open_border")?;
         x.extract()
     }
+    /// Pass waves through mesh edges.
     pub fn set_use_wave_open_border(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_wave_open_border", v)
     }
@@ -1200,6 +1289,7 @@ impl<'py> DynamicPaintSurface<'py> {
         let x = self.bound().getattr("is_cache_user")?;
         x.extract()
     }
+    /// Checks if surface output layer of given name exists.
     pub fn output_exists(
         &self,
         object: &Object<'py>,

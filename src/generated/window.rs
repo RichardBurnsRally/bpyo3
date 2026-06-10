@@ -97,6 +97,7 @@ impl BpyPropCollectionTarget for SetWindowTarget {
     }
 }
 
+/// Open window.
 #[derive(Clone, Debug)]
 pub struct Window<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -146,6 +147,7 @@ impl<'py> Window<'py> {
   pub fn unbind(self) -> WindowPy {
      WindowPy(self.0.unbind())
   }
+    /// Active workspace and scene follow this window.
     pub fn get_parent(&self) -> PyResult<Window<'py>> {
         let x = self.bound().getattr("parent")?;
         if x.is_none() {
@@ -153,6 +155,7 @@ impl<'py> Window<'py> {
         }
         x.extract()
     }
+    /// Active scene to be edited in the window.
     pub fn get_scene(&self) -> PyResult<Scene<'py>> {
         let x = self.bound().getattr("scene")?;
         if x.is_none() {
@@ -160,9 +163,11 @@ impl<'py> Window<'py> {
         }
         x.extract()
     }
+    /// Active scene to be edited in the window.
     pub fn set_scene(&self, v: &Scene<'py>) -> PyResult<()> {
         self.bound().setattr("scene", v)
     }
+    /// Active workspace showing in the window.
     pub fn get_workspace(&self) -> PyResult<WorkSpace<'py>> {
         let x = self.bound().getattr("workspace")?;
         if x.is_none() {
@@ -170,9 +175,11 @@ impl<'py> Window<'py> {
         }
         x.extract()
     }
+    /// Active workspace showing in the window.
     pub fn set_workspace(&self, v: &WorkSpace<'py>) -> PyResult<()> {
         self.bound().setattr("workspace", v)
     }
+    /// Active workspace screen showing in the window.
     pub fn get_screen(&self) -> PyResult<Screen<'py>> {
         let x = self.bound().getattr("screen")?;
         if x.is_none() {
@@ -180,9 +187,11 @@ impl<'py> Window<'py> {
         }
         x.extract()
     }
+    /// Active workspace screen showing in the window.
     pub fn set_screen(&self, v: &Screen<'py>) -> PyResult<()> {
         self.bound().setattr("screen", v)
     }
+    /// The active workspace view layer showing in the window.
     pub fn get_view_layer(&self) -> PyResult<ViewLayer<'py>> {
         let x = self.bound().getattr("view_layer")?;
         if x.is_none() {
@@ -190,25 +199,31 @@ impl<'py> Window<'py> {
         }
         x.extract()
     }
+    /// The active workspace view layer showing in the window.
     pub fn set_view_layer(&self, v: &ViewLayer<'py>) -> PyResult<()> {
         self.bound().setattr("view_layer", v)
     }
+    /// Horizontal location of the window.
     pub fn get_x(&self) -> PyResult<i64> {
         let x = self.bound().getattr("x")?;
         x.extract()
     }
+    /// Vertical location of the window.
     pub fn get_y(&self) -> PyResult<i64> {
         let x = self.bound().getattr("y")?;
         x.extract()
     }
+    /// Window width.
     pub fn get_width(&self) -> PyResult<i64> {
         let x = self.bound().getattr("width")?;
         x.extract()
     }
+    /// Window height.
     pub fn get_height(&self) -> PyResult<i64> {
         let x = self.bound().getattr("height")?;
         x.extract()
     }
+    /// Settings for stereo 3D display.
     pub fn get_stereo_3d_display(&self) -> PyResult<Stereo3dDisplay<'py>> {
         let x = self.bound().getattr("stereo_3d_display")?;
         if x.is_none() {
@@ -216,14 +231,17 @@ impl<'py> Window<'py> {
         }
         x.extract()
     }
+    /// The window has a HDR graphics buffer that wide gamut and high dynamic range colors can be written to, in extended sRGB color space..
     pub fn get_support_hdr_color(&self) -> PyResult<bool> {
         let x = self.bound().getattr("support_hdr_color")?;
         x.extract()
     }
+    /// A list of currently running modal operators.
     pub fn get_modal_operators(&self) -> PyResult<BpyPropCollection<'py, Operator<'py>>> {
         let x = self.bound().getattr("modal_operators")?;
         x.extract()
     }
+    /// Set the cursor position.
     pub fn cursor_warp(
         &self,
         x: i64,
@@ -238,6 +256,7 @@ impl<'py> Window<'py> {
         let result = self.bound().call_method("cursor_warp", args, None)?;
         Ok(())
     }
+    /// Set the cursor.
     pub fn cursor_set(
         &self,
         cursor: WindowCursorItems,
@@ -250,6 +269,7 @@ impl<'py> Window<'py> {
         let result = self.bound().call_method("cursor_set", args, None)?;
         Ok(())
     }
+    /// Set the cursor, so the previous cursor can be restored.
     pub fn cursor_modal_set(
         &self,
         cursor: WindowCursorItems,
@@ -262,6 +282,7 @@ impl<'py> Window<'py> {
         let result = self.bound().call_method("cursor_modal_set", args, None)?;
         Ok(())
     }
+    /// Restore the previous cursor after calling ``cursor_modal_set``.
     pub fn cursor_modal_restore(
         &self,
     ) -> PyResult<()>
@@ -272,6 +293,7 @@ impl<'py> Window<'py> {
         let result = self.bound().call_method("cursor_modal_restore", args, None)?;
         Ok(())
     }
+    /// event_simulate.
     pub fn event_simulate(
         &self,
         type_: EventTypeItems,

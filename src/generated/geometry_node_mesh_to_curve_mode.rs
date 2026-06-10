@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeMeshToCurveMode {
+    /// Convert mesh edges to curve segments. Attributes are propagated to curve points..
     Edges,
+    /// Convert each mesh face to a cyclic curve. Face attributes are propagated to curves..
     Faces,
 }
 impl GeometryNodeMeshToCurveMode {

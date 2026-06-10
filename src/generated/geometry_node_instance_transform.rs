@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the full transformation of each instance in the geometry.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInstanceTransform<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeAttributeAttributeType {
+    /// The attribute is associated with the object geometry, and its value varies from vertex to vertex, or within the object volume.
     Geometry,
+    /// The attribute is associated with the object or mesh data-block itself, and its value is uniform.
     Object,
+    /// The attribute is associated with the instancer particle system or object, falling back to the Object mode if the attribute isn't found, or the object is not instanced.
     Instancer,
+    /// The attribute is associated with the View Layer, Scene or World that is being rendered.
     ViewLayer,
 }
 impl ShaderNodeAttributeAttributeType {

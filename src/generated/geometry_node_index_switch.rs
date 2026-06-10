@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Choose between an arbitrary number of values with an index.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeIndexSwitch<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

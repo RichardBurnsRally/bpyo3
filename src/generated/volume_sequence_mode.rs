@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum VolumeSequenceMode {
+    /// Hide frames outside the specified frame range.
     Clip,
+    /// Repeat the start frame before, and the end frame after the frame range.
     Extend,
+    /// Cycle the frames in the sequence.
     Repeat,
+    /// Repeat the frames, reversing the playback direction every other cycle.
     PingPong,
 }
 impl VolumeSequenceMode {

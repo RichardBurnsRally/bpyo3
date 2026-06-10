@@ -93,10 +93,12 @@ impl<'py> XrUserPath<'py> {
   pub fn unbind(self) -> XrUserPathPy {
      XrUserPathPy(self.0.unbind())
   }
+    /// OpenXR user path.
     pub fn get_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("path")?;
         x.extract()
     }
+    /// OpenXR user path.
     pub fn set_path(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("path", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Thickness modifiers for changing line thickness.
 #[derive(Clone, Debug)]
 pub struct LineStyleThicknessModifiers<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> LineStyleThicknessModifiers<'py> {
   pub fn unbind(self) -> LineStyleThicknessModifiersPy {
      LineStyleThicknessModifiersPy(self.0.unbind())
   }
+    /// Add a thickness modifier to line style.
     pub fn new(
         &self,
         name: &str,
@@ -76,6 +78,7 @@ impl<'py> LineStyleThicknessModifiers<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a thickness modifier from line style.
     pub fn remove<T0>(
         &self,
         modifier: &T0,

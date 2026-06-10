@@ -15,46 +15,87 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NodeMathItems {
+    /// A + B.
     Add,
+    /// A - B.
     Subtract,
+    /// A * B.
     Multiply,
+    /// A / B.
     Divide,
+    /// A * B + C.
     MultiplyAdd,
+    /// A power B.
     Power,
+    /// Logarithm A base B.
     Logarithm,
+    /// Square root of A.
     Sqrt,
+    /// 1 / Square root of A.
     InverseSqrt,
+    /// Magnitude of A.
     Absolute,
+    /// exp(A).
     Exponent,
+    /// The minimum from A and B.
     Minimum,
+    /// The maximum from A and B.
     Maximum,
+    /// 1 if A < B else 0.
     LessThan,
+    /// 1 if A > B else 0.
     GreaterThan,
+    /// Returns the sign of A.
     Sign,
+    /// 1 if (A == B) within tolerance C else 0.
     Compare,
+    /// The minimum from A and B with smoothing C.
     SmoothMin,
+    /// The maximum from A and B with smoothing C.
     SmoothMax,
+    /// Round A to the nearest integer. Round upward if the fraction part is 0.5.
     Round,
+    /// The largest integer smaller than or equal A.
     Floor,
+    /// The smallest integer greater than or equal A.
     Ceil,
+    /// The integer part of A, removing fractional digits.
     Trunc,
+    /// The fraction part of A.
     Fract,
+    /// The remainder of truncated division using fmod(A,B).
     Modulo,
+    /// The remainder of floored division.
     FlooredModulo,
+    /// Wrap value to range, wrap(A,B).
     Wrap,
+    /// Snap to increment, snap(A,B).
     Snap,
+    /// Wraps a value and reverses every other cycle (A,B).
     Pingpong,
+    /// sin(A).
     Sine,
+    /// cos(A).
     Cosine,
+    /// tan(A).
     Tangent,
+    /// arcsin(A).
     Arcsine,
+    /// arccos(A).
     Arccosine,
+    /// arctan(A).
     Arctangent,
+    /// The signed angle arctan(A / B).
     Arctan2,
+    /// sinh(A).
     Sinh,
+    /// cosh(A).
     Cosh,
+    /// tanh(A).
     Tanh,
+    /// Convert from degrees to radians.
     Radians,
+    /// Convert from radians to degrees.
     Degrees,
 }
 impl NodeMathItems {

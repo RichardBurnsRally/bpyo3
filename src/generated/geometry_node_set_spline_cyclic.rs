@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Control whether each spline loops back on itself by changing the "cyclic" attribute.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetSplineCyclic<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

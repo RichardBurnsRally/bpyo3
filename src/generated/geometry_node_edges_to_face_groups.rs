@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Group faces into regions surrounded by the selected boundary edges.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeEdgesToFaceGroups<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ObjectIsModifiedSettings {
+    /// Apply modifier preview settings.
     Preview,
+    /// Apply modifier render settings.
     Render,
 }
 impl ObjectIsModifiedSettings {

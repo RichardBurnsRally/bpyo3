@@ -15,6 +15,7 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ActionStripType {
+    /// Strip with a set of F-Curves for each action slot.
     Keyframe,
 }
 impl ActionStripType {

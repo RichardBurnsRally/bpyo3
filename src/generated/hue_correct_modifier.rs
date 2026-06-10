@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Hue correction modifier for sequence strip.
 #[derive(Clone, Debug)]
 pub struct HueCorrectModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -120,14 +120,17 @@ impl<'py> ForeachGeometryElementGenerationItem<'py> {
     pub fn set_socket_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("socket_type", v)
     }
+    /// Color of the corresponding socket type in the node editor.
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
+    /// Domain that the field is evaluated on.
     pub fn get_domain(&self) -> PyResult<AttributeDomainItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
+    /// Domain that the field is evaluated on.
     pub fn set_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }

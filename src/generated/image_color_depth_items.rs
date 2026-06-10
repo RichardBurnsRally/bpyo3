@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ImageColorDepthItems {
+    /// 8-bit color channels.
     N8,
+    /// 10-bit color channels.
     N10,
+    /// 12-bit color channels.
     N12,
+    /// 16-bit color channels.
     N16,
+    /// 32-bit color channels.
     N32,
 }
 impl ImageColorDepthItems {

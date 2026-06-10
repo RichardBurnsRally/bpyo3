@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Explosion effect modifier based on a particle system.
 #[derive(Clone, Debug)]
 pub struct ExplodeModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -70,59 +71,75 @@ impl<'py> ExplodeModifier<'py> {
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
+    /// Clean vertex group edges.
     pub fn get_protect(&self) -> PyResult<f32> {
         let x = self.bound().getattr("protect")?;
         x.extract()
     }
+    /// Clean vertex group edges.
     pub fn set_protect(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("protect", v)
     }
+    /// Cut face edges for nicer shrapnel.
     pub fn get_use_edge_cut(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_edge_cut")?;
         x.extract()
     }
+    /// Cut face edges for nicer shrapnel.
     pub fn set_use_edge_cut(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_edge_cut", v)
     }
+    /// Show mesh when particles are unborn.
     pub fn get_show_unborn(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_unborn")?;
         x.extract()
     }
+    /// Show mesh when particles are unborn.
     pub fn set_show_unborn(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_unborn", v)
     }
+    /// Show mesh when particles are alive.
     pub fn get_show_alive(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_alive")?;
         x.extract()
     }
+    /// Show mesh when particles are alive.
     pub fn set_show_alive(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_alive", v)
     }
+    /// Show mesh when particles are dead.
     pub fn get_show_dead(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_dead")?;
         x.extract()
     }
+    /// Show mesh when particles are dead.
     pub fn set_show_dead(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_dead", v)
     }
+    /// Use particle size for the shrapnel.
     pub fn get_use_size(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_size")?;
         x.extract()
     }
+    /// Use particle size for the shrapnel.
     pub fn set_use_size(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_size", v)
     }
+    /// UV map to change with particle age.
     pub fn get_particle_uv(&self) -> PyResult<String> {
         let x = self.bound().getattr("particle_uv")?;
         x.extract()
     }
+    /// UV map to change with particle age.
     pub fn set_particle_uv(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("particle_uv", v)
     }
+    /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
+    /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }

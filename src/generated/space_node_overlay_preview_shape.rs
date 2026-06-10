@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceNodeOverlayPreviewShape {
+    /// Use the default flat previews.
     Flat,
+    /// Use the material preview scene for the node previews.
     N3D,
 }
 impl SpaceNodeOverlayPreviewShape {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve values from specific geometry elements.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSampleIndex<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -79,10 +80,12 @@ impl<'py> GeometryNodeSampleIndex<'py> {
     pub fn set_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }
+    /// Clamp the indices to the size of the attribute domain instead of outputting a default value for invalid indices.
     pub fn get_clamp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("clamp")?;
         x.extract()
     }
+    /// Clamp the indices to the size of the attribute domain instead of outputting a default value for invalid indices.
     pub fn set_clamp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("clamp", v)
     }

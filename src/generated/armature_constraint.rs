@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Applies transformations done by the Armature modifier.
 #[derive(Clone, Debug)]
 pub struct ArmatureConstraint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,28 +64,35 @@ impl<'py> ArmatureConstraint<'py> {
   pub fn unbind(self) -> ArmatureConstraintPy {
      ArmatureConstraintPy(self.0.unbind())
   }
+    /// Target Bones.
     pub fn get_targets(&self) -> PyResult<ArmatureConstraintTargets<'py>> {
         let x = self.bound().getattr("targets")?;
         x.extract()
     }
+    /// Deform rotation interpolation with quaternions.
     pub fn get_use_deform_preserve_volume(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_deform_preserve_volume")?;
         x.extract()
     }
+    /// Deform rotation interpolation with quaternions.
     pub fn set_use_deform_preserve_volume(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_deform_preserve_volume", v)
     }
+    /// Multiply weights by envelope for all bones, instead of acting like Vertex Group based blending. The specified weights are still used, and only the listed bones are considered..
     pub fn get_use_bone_envelopes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bone_envelopes")?;
         x.extract()
     }
+    /// Multiply weights by envelope for all bones, instead of acting like Vertex Group based blending. The specified weights are still used, and only the listed bones are considered..
     pub fn set_use_bone_envelopes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bone_envelopes", v)
     }
+    /// Use the current bone location for envelopes and choosing B-Bone segments instead of rest position.
     pub fn get_use_current_location(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_current_location")?;
         x.extract()
     }
+    /// Use the current bone location for envelopes and choosing B-Bone segments instead of rest position.
     pub fn set_use_current_location(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_current_location", v)
     }

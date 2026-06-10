@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Material shader node.
 #[derive(Clone, Debug)]
 pub struct ShaderNode<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -66,6 +67,7 @@ impl<'py> ShaderNode<'py> {
      ShaderNodePy(self.0.unbind())
   }
 }
+/// Material shader node.
 pub trait IsShaderNode<'py>: IsNodeInternal<'py> {
 }
 pub enum SomeShaderNode<'py> {

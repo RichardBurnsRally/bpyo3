@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Import a point cloud from a PLY file.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeImportPLY<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeTexEnvironmentProjection {
+    /// Equirectangular or latitude-longitude projection.
     Equirectangular,
+    /// Projection from an orthographic photo of a mirror ball.
     MirrorBall,
 }
 impl ShaderNodeTexEnvironmentProjection {

@@ -77,10 +77,12 @@ impl<'py> RBRCameraSettings<'py> {
     pub fn set_helicam(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("helicam", v)
     }
+    /// Higher values shake the camera more. Not visible in blender..
     pub fn get_shake(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shake")?;
         x.extract()
     }
+    /// Higher values shake the camera more. Not visible in blender..
     pub fn set_shake(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shake", v)
     }

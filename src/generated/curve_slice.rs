@@ -77,6 +77,7 @@ impl BpyPropCollectionTarget for SetCurveSliceTarget {
     }
 }
 
+/// A single curve from a curves data-block.
 #[derive(Clone, Debug)]
 pub struct CurveSlice<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -126,18 +127,22 @@ impl<'py> CurveSlice<'py> {
   pub fn unbind(self) -> CurveSlicePy {
      CurveSlicePy(self.0.unbind())
   }
+    /// Control points of the curve.
     pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, CurvePoint<'py>>> {
         let x = self.bound().getattr("points")?;
         x.extract()
     }
+    /// The index of this curve's first control point.
     pub fn get_first_point_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("first_point_index")?;
         x.extract()
     }
+    /// Number of control points in the curve.
     pub fn get_points_length(&self) -> PyResult<i64> {
         let x = self.bound().getattr("points_length")?;
         x.extract()
     }
+    /// Index of this curve.
     pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()

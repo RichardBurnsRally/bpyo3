@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Produce a blending factor depending on the angle between the surface normal and the view direction using Fresnel equations. Typically used for mixing reflections at grazing angles.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeFresnel<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

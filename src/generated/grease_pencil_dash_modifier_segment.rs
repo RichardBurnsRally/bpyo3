@@ -170,6 +170,7 @@ impl BpyPropCollectionTarget for SetGreasePencilDashModifierSegmentTarget {
     }
 }
 
+/// Configuration for a single dash segment.
 #[derive(Clone, Debug)]
 pub struct GreasePencilDashModifierSegment<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -219,52 +220,66 @@ impl<'py> GreasePencilDashModifierSegment<'py> {
   pub fn unbind(self) -> GreasePencilDashModifierSegmentPy {
      GreasePencilDashModifierSegmentPy(self.0.unbind())
   }
+    /// Name of the dash segment.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Name of the dash segment.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// The number of consecutive points from the original stroke to include in this segment.
     pub fn get_dash(&self) -> PyResult<i64> {
         let x = self.bound().getattr("dash")?;
         x.extract()
     }
+    /// The number of consecutive points from the original stroke to include in this segment.
     pub fn set_dash(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("dash", v)
     }
+    /// The number of points skipped after this segment.
     pub fn get_gap(&self) -> PyResult<i64> {
         let x = self.bound().getattr("gap")?;
         x.extract()
     }
+    /// The number of points skipped after this segment.
     pub fn set_gap(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("gap", v)
     }
+    /// The factor to apply to the original point's radius for the new points.
     pub fn get_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("radius")?;
         x.extract()
     }
+    /// The factor to apply to the original point's radius for the new points.
     pub fn set_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("radius", v)
     }
+    /// The factor to apply to the original point's opacity for the new points.
     pub fn get_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("opacity")?;
         x.extract()
     }
+    /// The factor to apply to the original point's opacity for the new points.
     pub fn set_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("opacity", v)
     }
+    /// Use this index on generated segment. -1 means using the existing material..
     pub fn get_material_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_index")?;
         x.extract()
     }
+    /// Use this index on generated segment. -1 means using the existing material..
     pub fn set_material_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("material_index", v)
     }
+    /// Enable cyclic on individual stroke dashes.
     pub fn get_use_cyclic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cyclic")?;
         x.extract()
     }
+    /// Enable cyclic on individual stroke dashes.
     pub fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cyclic", v)
     }

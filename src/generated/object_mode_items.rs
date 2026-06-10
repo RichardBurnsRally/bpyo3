@@ -23,10 +23,15 @@ pub enum ObjectModeItems {
     WeightPaint,
     TexturePaint,
     ParticleEdit,
+    /// Edit Grease Pencil Strokes.
     EditGpencil,
+    /// Sculpt Grease Pencil Strokes.
     SculptGreasePencil,
+    /// Paint Grease Pencil Strokes.
     PaintGreasePencil,
+    /// Grease Pencil Weight Paint Strokes.
     WeightGreasePencil,
+    /// Grease Pencil Vertex Paint Strokes.
     VertexGreasePencil,
     SculptCurves,
 }

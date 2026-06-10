@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Cut, subtract, or join multiple SDF volume grid inputs.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSDFGridBoolean<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

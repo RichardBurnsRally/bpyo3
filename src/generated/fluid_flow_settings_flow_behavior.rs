@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FluidFlowSettingsFlowBehavior {
+    /// Add fluid to simulation.
     Inflow,
+    /// Delete fluid from simulation.
     Outflow,
+    /// Only use given geometry for fluid.
     Geometry,
 }
 impl FluidFlowSettingsFlowBehavior {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// White balance modifier for sequence strip.
 #[derive(Clone, Debug)]
 pub struct WhiteBalanceModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,10 +64,12 @@ impl<'py> WhiteBalanceModifier<'py> {
   pub fn unbind(self) -> WhiteBalanceModifierPy {
      WhiteBalanceModifierPy(self.0.unbind())
   }
+    /// This color defines white in the strip.
     pub fn get_white_value(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("white_value")?;
         x.extract()
     }
+    /// This color defines white in the strip.
     pub fn set_white_value(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("white_value", v)
     }

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CorrectiveSmoothModifierSmoothType {
+    /// Use the average of adjacent edge-vertices.
     Simple,
+    /// Use the average of adjacent edge-vertices weighted by their length.
     LengthWeighted,
 }
 impl CorrectiveSmoothModifierSmoothType {

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum IDRenameMode {
+    /// Never rename an existing ID whose name would conflict, the currently renamed ID will get a numeric suffix appended to its new name.
     Never,
+    /// Always rename an existing ID whose name would conflict, ensuring that the currently renamed ID will get requested name.
     Always,
+    /// Only rename an existing ID whose name would conflict if its name root (everything besides the numerical suffix) is the same as the existing name of the currently renamed ID.
     SameRoot,
 }
 impl IDRenameMode {

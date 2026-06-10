@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NodeFloatToIntItems {
+    /// Round the float up or down to the nearest integer.
     Round,
+    /// Round the float down to the next smallest integer.
     Floor,
+    /// Round the float up to the next largest integer.
     Ceiling,
+    /// Round the float to the closest integer in the direction of zero (floor if positive; ceiling if negative).
     Truncate,
 }
 impl NodeFloatToIntItems {

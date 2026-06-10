@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MeshSelectModeUvItems {
+    /// Vertex selection mode.
     Vertex,
+    /// Edge selection mode.
     Edge,
+    /// Face selection mode.
     Face,
 }
 impl MeshSelectModeUvItems {

@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushGpencilWeightTypesItems {
+    /// Paint weight in active vertex group.
     Weight,
+    /// Blur weight in active vertex group.
     Blur,
+    /// Average weight in active vertex group.
     Average,
+    /// Smear weight in active vertex group.
     Smear,
 }
 impl BrushGpencilWeightTypesItems {

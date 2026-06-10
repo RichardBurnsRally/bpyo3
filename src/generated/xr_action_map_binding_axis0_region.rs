@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum XrActionMapBindingAxis0Region {
+    /// Use any axis region for operator execution.
     Any,
+    /// Use positive axis region only for operator execution.
     Positive,
+    /// Use negative axis region only for operator execution.
     Negative,
 }
 impl XrActionMapBindingAxis0Region {

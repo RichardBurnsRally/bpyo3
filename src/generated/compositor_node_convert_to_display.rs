@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Convert from scene linear to display color space, with a view transform and look for tone mapping.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeConvertToDisplay<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,6 +66,7 @@ impl<'py> CompositorNodeConvertToDisplay<'py> {
   pub fn unbind(self) -> CompositorNodeConvertToDisplayPy {
      CompositorNodeConvertToDisplayPy(self.0.unbind())
   }
+    /// Color management view transform settings.
     pub fn get_view_settings(&self) -> PyResult<ColorManagedViewSettings<'py>> {
         let x = self.bound().getattr("view_settings")?;
         if x.is_none() {
@@ -72,6 +74,7 @@ impl<'py> CompositorNodeConvertToDisplay<'py> {
         }
         x.extract()
     }
+    /// Color management display device settings.
     pub fn get_display_settings(&self) -> PyResult<ColorManagedDisplaySettings<'py>> {
         let x = self.bound().getattr("display_settings")?;
         if x.is_none() {

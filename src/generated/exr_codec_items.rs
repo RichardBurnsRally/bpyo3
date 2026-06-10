@@ -15,15 +15,25 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ExrCodecItems {
+    /// No compression.
     None,
+    /// Lossless zip compression of 16 row image blocks.
     Zip,
+    /// Lossless wavelet compression, effective for noisy/grainy images.
     Piz,
+    /// JPEG-like lossy compression on 32 row image blocks.
     Dwaa,
+    /// JPEG-like lossy compression on 256 row image blocks.
     Dwab,
+    /// Lossless zip compression, each image row compressed separately.
     Zips,
+    /// Lossless run length encoding compression.
     Rle,
+    /// Lossy compression for 32 bit float images (stores 24 bits of each float).
     Pxr24,
+    /// Lossy compression for 16 bit float images, at fixed 2.3:1 ratio.
     B44,
+    /// Lossy compression for 16 bit float images, at fixed 2.3:1 ratio.
     B44A,
 }
 impl ExrCodecItems {

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeCurvePrimitiveLineMode {
+    /// Define the start and end points of the line.
     Points,
+    /// Define a line with a start point, direction and length.
     Direction,
 }
 impl GeometryNodeCurvePrimitiveLineMode {

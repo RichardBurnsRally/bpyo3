@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Change line color based on the direction of a stroke.
 #[derive(Clone, Debug)]
 pub struct LineStyleColorModifier_Tangent<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,38 +65,48 @@ impl<'py> LineStyleColorModifier_Tangent<'py> {
   pub fn unbind(self) -> LineStyleColorModifier_TangentPy {
      LineStyleColorModifier_TangentPy(self.0.unbind())
   }
+    /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleColorModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Specify how the modifier value is blended into the base value.
     pub fn get_blend(&self) -> PyResult<RampBlendItems> {
         let x = self.bound().getattr("blend")?;
         x.extract()
     }
+    /// Specify how the modifier value is blended into the base value.
     pub fn set_blend(&self, v: RampBlendItems) -> PyResult<()> {
         self.bound().setattr("blend", v)
     }
+    /// Influence factor by which the modifier changes the property.
     pub fn get_influence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("influence")?;
         x.extract()
     }
+    /// Influence factor by which the modifier changes the property.
     pub fn set_influence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("influence", v)
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
+    /// True if the modifier tab is expanded.
     pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
+    /// True if the modifier tab is expanded.
     pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
+    /// Color ramp used to change line color.
     pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("color_ramp")?;
         if x.is_none() {

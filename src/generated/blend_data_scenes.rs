@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of scenes.
 #[derive(Clone, Debug)]
 pub struct BlendDataScenes<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataScenes<'py> {
   pub fn unbind(self) -> BlendDataScenesPy {
      BlendDataScenesPy(self.0.unbind())
   }
+    /// Add a new scene to the main database.
     pub fn new(
         &self,
         name: &str,
@@ -74,6 +76,7 @@ impl<'py> BlendDataScenes<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a scene from the current blendfile.
     pub fn remove(
         &self,
         scene: &Scene<'py>,
@@ -91,6 +94,7 @@ impl<'py> BlendDataScenes<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

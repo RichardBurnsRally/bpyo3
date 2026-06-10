@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum VolumeDisplayWireframeDetail {
+    /// Display one box or point for each intermediate tree node.
     Coarse,
+    /// Display box for each leaf node containing 8×8 voxels.
     Fine,
 }
 impl VolumeDisplayWireframeDetail {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Perform a matrix multiplication on two input matrices.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeMatrixMultiply<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeProximityTargetElement {
+    /// Calculate the proximity to the target's points (faster than the other modes).
     Points,
+    /// Calculate the proximity to the target's edges.
     Edges,
+    /// Calculate the proximity to the target's faces.
     Faces,
 }
 impl GeometryNodeProximityTargetElement {

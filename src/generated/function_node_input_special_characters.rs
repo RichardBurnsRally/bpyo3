@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Output string characters that cannot be typed directly with the keyboard.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeInputSpecialCharacters<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

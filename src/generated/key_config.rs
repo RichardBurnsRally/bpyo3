@@ -57,6 +57,7 @@ impl BpyPropCollectionTarget for SetKeyConfigTarget {
     }
 }
 
+/// Input configuration, including keymaps.
 #[derive(Clone, Debug)]
 pub struct KeyConfig<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -106,17 +107,21 @@ impl<'py> KeyConfig<'py> {
   pub fn unbind(self) -> KeyConfigPy {
      KeyConfigPy(self.0.unbind())
   }
+    /// Name of the key configuration.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Name of the key configuration.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Key maps configured as part of this configuration.
     pub fn get_keymaps(&self) -> PyResult<KeyMaps<'py>> {
         let x = self.bound().getattr("keymaps")?;
         x.extract()
     }
+    /// Indicates that a keyconfig was defined by the user.
     pub fn get_is_user_defined(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_user_defined")?;
         x.extract()

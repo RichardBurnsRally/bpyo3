@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of data-blocks that can be referenced by baked data.
 #[derive(Clone, Debug)]
 pub struct NodesModifierBakeDataBlocks<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

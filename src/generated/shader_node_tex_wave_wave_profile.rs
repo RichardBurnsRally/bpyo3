@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeTexWaveWaveProfile {
+    /// Use a standard sine profile.
     Sin,
+    /// Use a sawtooth profile.
     Saw,
+    /// Use a triangle profile.
     Tri,
 }
 impl ShaderNodeTexWaveWaveProfile {

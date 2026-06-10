@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve whether each face is marked for smooth or sharp normals.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputShadeSmooth<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

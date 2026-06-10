@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create a rotation from a primary and (ideally orthogonal) secondary axis.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeAxesToRotation<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -66,17 +67,21 @@ impl<'py> FunctionNodeAxesToRotation<'py> {
   pub fn unbind(self) -> FunctionNodeAxesToRotationPy {
      FunctionNodeAxesToRotationPy(self.0.unbind())
   }
+    /// Axis that is aligned exactly to the provided primary direction.
     pub fn get_primary_axis(&self) -> PyResult<FunctionNodeAxesToRotationPrimaryAxis> {
         let x = self.bound().getattr("primary_axis")?;
         x.extract()
     }
+    /// Axis that is aligned exactly to the provided primary direction.
     pub fn set_primary_axis(&self, v: FunctionNodeAxesToRotationPrimaryAxis) -> PyResult<()> {
         self.bound().setattr("primary_axis", v)
     }
+    /// Axis that is aligned as well as possible given the alignment of the primary axis.
     pub fn get_secondary_axis(&self) -> PyResult<FunctionNodeAxesToRotationPrimaryAxis> {
         let x = self.bound().getattr("secondary_axis")?;
         x.extract()
     }
+    /// Axis that is aligned as well as possible given the alignment of the primary axis.
     pub fn set_secondary_axis(&self, v: FunctionNodeAxesToRotationPrimaryAxis) -> PyResult<()> {
         self.bound().setattr("secondary_axis", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Theme settings for the Properties.
 #[derive(Clone, Debug)]
 pub struct ThemeProperties<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -69,6 +70,7 @@ impl<'py> ThemeProperties<'py> {
     pub fn set_match(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("match", v)
     }
+    /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         if x.is_none() {

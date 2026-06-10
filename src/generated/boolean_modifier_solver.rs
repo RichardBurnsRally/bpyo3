@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BooleanModifierSolver {
+    /// Simple solver with good performance, without support for overlapping geometry.
     Float,
+    /// Slower solver with the best results for coplanar faces.
     Exact,
+    /// Fastest solver that works only on manifold meshes but gives better results.
     Manifold,
 }
 impl BooleanModifierSolver {

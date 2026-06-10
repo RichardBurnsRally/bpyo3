@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Shadow effect.
 #[derive(Clone, Debug)]
 pub struct ShaderFxShadow<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,94 +64,120 @@ impl<'py> ShaderFxShadow<'py> {
   pub fn unbind(self) -> ShaderFxShadowPy {
      ShaderFxShadowPy(self.0.unbind())
   }
+    /// Object to determine center of rotation.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
+    /// Object to determine center of rotation.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
+    /// Offset of the shadow.
     pub fn get_offset(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
+    /// Offset of the shadow.
     pub fn set_offset(&self, v: [i64; 2]) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
+    /// Scale of the shadow.
     pub fn get_scale(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
+    /// Scale of the shadow.
     pub fn set_scale(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
+    /// Color used for Shadow.
     pub fn get_shadow_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("shadow_color")?;
         x.extract()
     }
+    /// Color used for Shadow.
     pub fn set_shadow_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("shadow_color", v)
     }
+    /// Direction of the wave.
     pub fn get_orientation(&self) -> PyResult<ShaderFxShadowOrientation> {
         let x = self.bound().getattr("orientation")?;
         x.extract()
     }
+    /// Direction of the wave.
     pub fn set_orientation(&self, v: ShaderFxShadowOrientation) -> PyResult<()> {
         self.bound().setattr("orientation", v)
     }
+    /// Amplitude of Wave.
     pub fn get_amplitude(&self) -> PyResult<f32> {
         let x = self.bound().getattr("amplitude")?;
         x.extract()
     }
+    /// Amplitude of Wave.
     pub fn set_amplitude(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("amplitude", v)
     }
+    /// Period of Wave.
     pub fn get_period(&self) -> PyResult<f32> {
         let x = self.bound().getattr("period")?;
         x.extract()
     }
+    /// Period of Wave.
     pub fn set_period(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("period", v)
     }
+    /// Phase Shift of Wave.
     pub fn get_phase(&self) -> PyResult<f32> {
         let x = self.bound().getattr("phase")?;
         x.extract()
     }
+    /// Phase Shift of Wave.
     pub fn set_phase(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("phase", v)
     }
+    /// Rotation around center or object.
     pub fn get_rotation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
+    /// Rotation around center or object.
     pub fn set_rotation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("rotation", v)
     }
+    /// Number of pixels for blurring shadow (set to 0 to disable).
     pub fn get_blur(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("blur")?;
         x.extract()
     }
+    /// Number of pixels for blurring shadow (set to 0 to disable).
     pub fn set_blur(&self, v: [i64; 2]) -> PyResult<()> {
         self.bound().setattr("blur", v)
     }
+    /// Number of Blur Samples (zero, disable blur).
     pub fn get_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("samples")?;
         x.extract()
     }
+    /// Number of Blur Samples (zero, disable blur).
     pub fn set_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("samples", v)
     }
+    /// Use object as center of rotation.
     pub fn get_use_object(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_object")?;
         x.extract()
     }
+    /// Use object as center of rotation.
     pub fn set_use_object(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_object", v)
     }
+    /// Use wave effect.
     pub fn get_use_wave(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_wave")?;
         x.extract()
     }
+    /// Use wave effect.
     pub fn set_use_wave(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_wave", v)
     }

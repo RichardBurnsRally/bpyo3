@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushJitterUnit {
+    /// Jittering happens in screen space, in pixels.
     View,
+    /// Jittering happens relative to the brush size.
     Brush,
 }
 impl BrushJitterUnit {

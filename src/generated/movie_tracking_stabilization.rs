@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// 2D stabilization based on tracking markers.
 #[derive(Clone, Debug)]
 pub struct MovieTrackingStabilization<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,123 +63,157 @@ impl<'py> MovieTrackingStabilization<'py> {
   pub fn unbind(self) -> MovieTrackingStabilizationPy {
      MovieTrackingStabilizationPy(self.0.unbind())
   }
+    /// Use 2D stabilization for footage.
     pub fn get_use_2d_stabilization(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_2d_stabilization")?;
         x.extract()
     }
+    /// Use 2D stabilization for footage.
     pub fn set_use_2d_stabilization(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_2d_stabilization", v)
     }
+    /// Stabilize detected rotation around center of frame.
     pub fn get_use_stabilize_rotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stabilize_rotation")?;
         x.extract()
     }
+    /// Stabilize detected rotation around center of frame.
     pub fn set_use_stabilize_rotation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stabilize_rotation", v)
     }
+    /// Compensate any scale changes relative to center of rotation.
     pub fn get_use_stabilize_scale(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stabilize_scale")?;
         x.extract()
     }
+    /// Compensate any scale changes relative to center of rotation.
     pub fn set_use_stabilize_scale(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stabilize_scale", v)
     }
+    /// Collection of tracks used for 2D stabilization (translation).
     pub fn get_tracks(&self) -> PyResult<BpyPropCollection<'py, MovieTrackingTrack<'py>>> {
         let x = self.bound().getattr("tracks")?;
         x.extract()
     }
+    /// Index of active track in translation stabilization tracks list.
     pub fn get_active_track_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_track_index")?;
         x.extract()
     }
+    /// Index of active track in translation stabilization tracks list.
     pub fn set_active_track_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_track_index", v)
     }
+    /// Collection of tracks used for 2D stabilization (translation).
     pub fn get_rotation_tracks(&self) -> PyResult<BpyPropCollection<'py, MovieTrackingTrack<'py>>> {
         let x = self.bound().getattr("rotation_tracks")?;
         x.extract()
     }
+    /// Index of active track in rotation stabilization tracks list.
     pub fn get_active_rotation_track_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_rotation_track_index")?;
         x.extract()
     }
+    /// Index of active track in rotation stabilization tracks list.
     pub fn set_active_rotation_track_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_rotation_track_index", v)
     }
+    /// Reference point to anchor stabilization (other frames will be adjusted relative to this frame's position).
     pub fn get_anchor_frame(&self) -> PyResult<i64> {
         let x = self.bound().getattr("anchor_frame")?;
         x.extract()
     }
+    /// Reference point to anchor stabilization (other frames will be adjusted relative to this frame's position).
     pub fn set_anchor_frame(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("anchor_frame", v)
     }
+    /// Known relative offset of original shot, will be subtracted (e.g. for panning shot, can be animated).
     pub fn get_target_position(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("target_position")?;
         x.extract()
     }
+    /// Known relative offset of original shot, will be subtracted (e.g. for panning shot, can be animated).
     pub fn set_target_position(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("target_position", v)
     }
+    /// Rotation present on original shot, will be compensated (e.g. for deliberate tilting).
     pub fn get_target_rotation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("target_rotation")?;
         x.extract()
     }
+    /// Rotation present on original shot, will be compensated (e.g. for deliberate tilting).
     pub fn set_target_rotation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("target_rotation", v)
     }
+    /// Explicitly scale resulting frame to compensate zoom of original shot.
     pub fn get_target_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("target_scale")?;
         x.extract()
     }
+    /// Explicitly scale resulting frame to compensate zoom of original shot.
     pub fn set_target_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("target_scale", v)
     }
+    /// Automatically scale footage to cover unfilled areas when stabilizing.
     pub fn get_use_autoscale(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_autoscale")?;
         x.extract()
     }
+    /// Automatically scale footage to cover unfilled areas when stabilizing.
     pub fn set_use_autoscale(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_autoscale", v)
     }
+    /// Limit the amount of automatic scaling.
     pub fn get_scale_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale_max")?;
         x.extract()
     }
+    /// Limit the amount of automatic scaling.
     pub fn set_scale_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale_max", v)
     }
+    /// Influence of stabilization algorithm on footage location.
     pub fn get_influence_location(&self) -> PyResult<f32> {
         let x = self.bound().getattr("influence_location")?;
         x.extract()
     }
+    /// Influence of stabilization algorithm on footage location.
     pub fn set_influence_location(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("influence_location", v)
     }
+    /// Influence of stabilization algorithm on footage scale.
     pub fn get_influence_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("influence_scale")?;
         x.extract()
     }
+    /// Influence of stabilization algorithm on footage scale.
     pub fn set_influence_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("influence_scale", v)
     }
+    /// Influence of stabilization algorithm on footage rotation.
     pub fn get_influence_rotation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("influence_rotation")?;
         x.extract()
     }
+    /// Influence of stabilization algorithm on footage rotation.
     pub fn set_influence_rotation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("influence_rotation", v)
     }
+    /// Interpolation to use for sub-pixel shifts and rotations due to stabilization.
     pub fn get_filter_type(&self) -> PyResult<MovieTrackingStabilizationFilterType> {
         let x = self.bound().getattr("filter_type")?;
         x.extract()
     }
+    /// Interpolation to use for sub-pixel shifts and rotations due to stabilization.
     pub fn set_filter_type(&self, v: MovieTrackingStabilizationFilterType) -> PyResult<()> {
         self.bound().setattr("filter_type", v)
     }
+    /// Show UI list of tracks participating in stabilization.
     pub fn get_show_tracks_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_tracks_expanded")?;
         x.extract()
     }
+    /// Show UI list of tracks participating in stabilization.
     pub fn set_show_tracks_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_tracks_expanded", v)
     }

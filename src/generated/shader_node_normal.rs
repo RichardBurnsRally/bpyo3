@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a normal vector and a dot product.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeNormal<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

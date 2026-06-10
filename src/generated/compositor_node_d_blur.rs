@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Blur an image along a direction.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeDBlur<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ToolSettingsUvStickySelectMode {
+    /// Sticky vertex selection disabled.
     Disabled,
+    /// Select UVs that are at the same location and share a mesh vertex.
     SharedLocation,
+    /// Select UVs that share a mesh vertex, whether or not they are at the same location.
     SharedVertex,
 }
 impl ToolSettingsUvStickySelectMode {

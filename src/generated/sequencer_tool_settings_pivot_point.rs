@@ -17,7 +17,9 @@ use super::*;
 pub enum SequencerToolSettingsPivotPoint {
     Center,
     Median,
+    /// Pivot around the 2D cursor.
     Cursor,
+    /// Pivot around each selected island's own median point.
     IndividualOrigins,
 }
 impl SequencerToolSettingsPivotPoint {

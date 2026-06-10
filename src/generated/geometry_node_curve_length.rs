@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the length of all splines added together.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCurveLength<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

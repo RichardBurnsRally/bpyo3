@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Node editor space data.
 #[derive(Clone, Debug)]
 pub struct SpaceNodeEditor<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -77,31 +78,39 @@ impl<'py> SpaceNodeEditor<'py> {
     pub fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_ui", v)
     }
+    /// Display a region with assets that may currently be relevant (such as brushes in paint modes, or poses in Pose Mode).
     pub fn get_show_region_asset_shelf(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_asset_shelf")?;
         x.extract()
     }
+    /// Display a region with assets that may currently be relevant (such as brushes in paint modes, or poses in Pose Mode).
     pub fn set_show_region_asset_shelf(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_asset_shelf", v)
     }
+    /// Node tree type to display and edit.
     pub fn get_tree_type(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("tree_type")?;
         x.extract()
     }
+    /// Node tree type to display and edit.
     pub fn set_tree_type(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
         self.bound().setattr("tree_type", v)
     }
+    /// Type of data to take texture from.
     pub fn get_texture_type(&self) -> PyResult<SpaceNodeEditorTextureType> {
         let x = self.bound().getattr("texture_type")?;
         x.extract()
     }
+    /// Type of data to take texture from.
     pub fn set_texture_type(&self, v: SpaceNodeEditorTextureType) -> PyResult<()> {
         self.bound().setattr("texture_type", v)
     }
+    /// Type of data to take shader from.
     pub fn get_shader_type(&self) -> PyResult<SpaceNodeEditorShaderType> {
         let x = self.bound().getattr("shader_type")?;
         x.extract()
     }
+    /// Type of data to take shader from.
     pub fn set_shader_type(&self, v: SpaceNodeEditorShaderType) -> PyResult<()> {
         self.bound().setattr("shader_type", v)
     }
@@ -112,6 +121,7 @@ impl<'py> SpaceNodeEditor<'py> {
     pub fn set_node_tree_sub_type(&self, v: DummyNullItems) -> PyResult<()> {
         self.bound().setattr("node_tree_sub_type", v)
     }
+    /// Data-block whose nodes are being edited.
     pub fn get_id(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("id")?;
         if x.is_none() {
@@ -119,6 +129,7 @@ impl<'py> SpaceNodeEditor<'py> {
         }
         x.extract()
     }
+    /// Data-block from which the edited data-block is linked.
     pub fn get_id_from(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("id_from")?;
         if x.is_none() {
@@ -126,20 +137,24 @@ impl<'py> SpaceNodeEditor<'py> {
         }
         x.extract()
     }
+    /// Path from the data-block to the currently edited node tree.
     pub fn get_path(&self) -> PyResult<SpaceNodeEditorPath<'py>> {
         let x = self.bound().getattr("path")?;
         x.extract()
     }
+    /// Base node tree from context.
     pub fn get_node_tree(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()
     }
+    /// Base node tree from context.
     pub fn set_node_tree<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNodeTree<'py>,
     {
         self.bound().setattr("node_tree", v.map(|x| x.bound()))
     }
+    /// Node tree being displayed and edited.
     pub fn get_edit_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("edit_tree")?;
         if x.is_none() {
@@ -147,86 +162,109 @@ impl<'py> SpaceNodeEditor<'py> {
         }
         x.extract()
     }
+    /// Use the pinned node tree.
     pub fn get_pin(&self) -> PyResult<bool> {
         let x = self.bound().getattr("pin")?;
         x.extract()
     }
+    /// Use the pinned node tree.
     pub fn set_pin(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("pin", v)
     }
+    /// Use active Viewer Node output as backdrop for compositing nodes.
     pub fn get_show_backdrop(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_backdrop")?;
         x.extract()
     }
+    /// Use active Viewer Node output as backdrop for compositing nodes.
     pub fn set_show_backdrop(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_backdrop", v)
     }
+    /// Node group to edit.
     pub fn get_selected_node_group(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr("selected_node_group")?;
         x.extract()
     }
+    /// Node group to edit.
     pub fn set_selected_node_group<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNodeTree<'py>,
     {
         self.bound().setattr("selected_node_group", v.map(|x| x.bound()))
     }
+    /// Show annotations for this view.
     pub fn get_show_annotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_annotation")?;
         x.extract()
     }
+    /// Show annotations for this view.
     pub fn set_show_annotation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_annotation", v)
     }
+    /// Backdrop zoom factor.
     pub fn get_backdrop_zoom(&self) -> PyResult<f32> {
         let x = self.bound().getattr("backdrop_zoom")?;
         x.extract()
     }
+    /// Backdrop zoom factor.
     pub fn set_backdrop_zoom(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("backdrop_zoom", v)
     }
+    /// Backdrop offset.
     pub fn get_backdrop_offset(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("backdrop_offset")?;
         x.extract()
     }
+    /// Backdrop offset.
     pub fn set_backdrop_offset(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("backdrop_offset", v)
     }
+    /// Channels of the image to draw.
     pub fn get_backdrop_channels(&self) -> PyResult<SpaceNodeEditorBackdropChannels> {
         let x = self.bound().getattr("backdrop_channels")?;
         x.extract()
     }
+    /// Channels of the image to draw.
     pub fn set_backdrop_channels(&self, v: SpaceNodeEditorBackdropChannels) -> PyResult<()> {
         self.bound().setattr("backdrop_channels", v)
     }
+    /// Location for adding new nodes.
     pub fn get_cursor_location(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("cursor_location")?;
         x.extract()
     }
+    /// Location for adding new nodes.
     pub fn set_cursor_location(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("cursor_location", v)
     }
+    /// Direction to offset nodes on insertion.
     pub fn get_insert_offset_direction(&self) -> PyResult<SpaceNodeEditorInsertOffsetDirection> {
         let x = self.bound().getattr("insert_offset_direction")?;
         x.extract()
     }
+    /// Direction to offset nodes on insertion.
     pub fn set_insert_offset_direction(&self, v: SpaceNodeEditorInsertOffsetDirection) -> PyResult<()> {
         self.bound().setattr("insert_offset_direction", v)
     }
+    /// Show gizmos of all types.
     pub fn get_show_gizmo(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_gizmo")?;
         x.extract()
     }
+    /// Show gizmos of all types.
     pub fn set_show_gizmo(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_gizmo", v)
     }
+    /// Context sensitive gizmo for the active node.
     pub fn get_show_gizmo_active_node(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_gizmo_active_node")?;
         x.extract()
     }
+    /// Context sensitive gizmo for the active node.
     pub fn set_show_gizmo_active_node(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_gizmo_active_node", v)
     }
+    /// Settings for display of overlays in the Node Editor.
     pub fn get_overlay(&self) -> PyResult<SpaceNodeOverlay<'py>> {
         let x = self.bound().getattr("overlay")?;
         if x.is_none() {
@@ -234,10 +272,12 @@ impl<'py> SpaceNodeEditor<'py> {
         }
         x.extract()
     }
+    /// Whether the node editor's type supports displaying node previews.
     pub fn get_supports_previews(&self) -> PyResult<bool> {
         let x = self.bound().getattr("supports_previews")?;
         x.extract()
     }
+    /// Set the cursor location using region coordinates.
     pub fn cursor_location_from_region(
         &self,
         x: i64,

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of NLA strip F-Curves.
 #[derive(Clone, Debug)]
 pub struct NlaStripFCurves<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> NlaStripFCurves<'py> {
   pub fn unbind(self) -> NlaStripFCurvesPy {
      NlaStripFCurvesPy(self.0.unbind())
   }
+    /// Find an F-Curve. Note that this function performs a linear scan of all F-Curves in the NLA strip..
     pub fn find(
         &self,
         data_path: &str,

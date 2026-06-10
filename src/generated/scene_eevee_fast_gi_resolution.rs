@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SceneEEVEEFastGiResolution {
+    /// Full resolution.
     N1,
+    /// Render this effect at 50% render resolution.
     N2,
+    /// Render this effect at 25% render resolution.
     N4,
+    /// Render this effect at 12.5% render resolution.
     N8,
+    /// Render this effect at 6.25% render resolution.
     N16,
 }
 impl SceneEEVEEFastGiResolution {

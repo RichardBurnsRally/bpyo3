@@ -130,6 +130,7 @@ impl BpyPropCollectionTarget for SetParticleTargetTarget {
     }
 }
 
+/// Target particle system.
 #[derive(Clone, Debug)]
 pub struct ParticleTarget<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -179,21 +180,26 @@ impl<'py> ParticleTarget<'py> {
   pub fn unbind(self) -> ParticleTargetPy {
      ParticleTargetPy(self.0.unbind())
   }
+    /// Particle target name.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// The object that has the target particle system (empty if same object).
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
+    /// The object that has the target particle system (empty if same object).
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
+    /// The index of particle system on the target object.
     pub fn get_system(&self) -> PyResult<i64> {
         let x = self.bound().getattr("system")?;
         x.extract()
     }
+    /// The index of particle system on the target object.
     pub fn set_system(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("system", v)
     }
@@ -211,10 +217,12 @@ impl<'py> ParticleTarget<'py> {
     pub fn set_duration(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("duration", v)
     }
+    /// Keyed particles target is valid.
     pub fn get_is_valid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_valid")?;
         x.extract()
     }
+    /// Keyed particles target is valid.
     pub fn set_is_valid(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_valid", v)
     }

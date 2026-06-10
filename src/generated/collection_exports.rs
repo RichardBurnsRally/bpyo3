@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of export handlers.
 #[derive(Clone, Debug)]
 pub struct CollectionExports<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> CollectionExports<'py> {
   pub fn unbind(self) -> CollectionExportsPy {
      CollectionExportsPy(self.0.unbind())
   }
+    /// Add an export handler to the collection.
     pub fn new(
         &self,
         type_: AnnotationLayersActiveNote,
@@ -79,6 +81,7 @@ impl<'py> CollectionExports<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove an export handler from the collection.
     pub fn remove(
         &self,
         exporter: &CollectionExport<'py>,
@@ -91,6 +94,7 @@ impl<'py> CollectionExports<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Move an export handler.
     pub fn move_(
         &self,
         from_index: i64,

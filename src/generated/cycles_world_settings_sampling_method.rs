@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesWorldSettingsSamplingMethod {
+    /// Don't sample the background, faster but might cause noise for non-solid backgrounds.
     None,
+    /// Automatically try to determine the best setting.
     Automatic,
+    /// Manually set the resolution of the sampling map, higher values are slower and require more memory but reduce noise.
     Manual,
 }
 impl CyclesWorldSettingsSamplingMethod {

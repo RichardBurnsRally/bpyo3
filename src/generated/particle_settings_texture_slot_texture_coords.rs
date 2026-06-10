@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ParticleSettingsTextureSlotTextureCoords {
+    /// Use global coordinates for the texture coordinates.
     Global,
+    /// Use linked object's coordinates for texture coordinates.
     Object,
+    /// Use UV coordinates for texture coordinates.
     Uv,
+    /// Use the original undeformed coordinates of the object.
     Orco,
+    /// Use normalized strand texture coordinate (1D) or particle age (X) and trail position (Y).
     Strand,
 }
 impl ParticleSettingsTextureSlotTextureCoords {

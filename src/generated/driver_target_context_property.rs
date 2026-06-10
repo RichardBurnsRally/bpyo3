@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum DriverTargetContextProperty {
+    /// Currently evaluating scene.
     ActiveScene,
+    /// Currently evaluating view layer.
     ActiveViewLayer,
 }
 impl DriverTargetContextProperty {

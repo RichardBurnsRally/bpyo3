@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RBRMeshSettingsScmPhysicsBushDensity {
+    /// Very Sparse.
     VerySparse,
+    /// Sparse.
     Sparse,
+    /// Leafy.
     Leafy,
+    /// Straggly.
     Straggly,
+    /// Dense.
     Dense,
+    /// Very Dense.
     VeryDense,
 }
 impl RBRMeshSettingsScmPhysicsBushDensity {

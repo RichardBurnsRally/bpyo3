@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Procedural color blending texture.
 #[derive(Clone, Debug)]
 pub struct BlendTexture<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,17 +65,21 @@ impl<'py> BlendTexture<'py> {
   pub fn unbind(self) -> BlendTexturePy {
      BlendTexturePy(self.0.unbind())
   }
+    /// Style of the color blending.
     pub fn get_progression(&self) -> PyResult<BlendTextureProgression> {
         let x = self.bound().getattr("progression")?;
         x.extract()
     }
+    /// Style of the color blending.
     pub fn set_progression(&self, v: BlendTextureProgression) -> PyResult<()> {
         self.bound().setattr("progression", v)
     }
+    /// Flip the texture's X and Y axis.
     pub fn get_use_flip_axis(&self) -> PyResult<BlendTextureUseFlipAxis> {
         let x = self.bound().getattr("use_flip_axis")?;
         x.extract()
     }
+    /// Flip the texture's X and Y axis.
     pub fn set_use_flip_axis(&self, v: BlendTextureUseFlipAxis) -> PyResult<()> {
         self.bound().setattr("use_flip_axis", v)
     }

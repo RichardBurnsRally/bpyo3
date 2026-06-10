@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Tessellation of mesh polygons into triangles.
 #[derive(Clone, Debug)]
 pub struct MeshLoopTriangles<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

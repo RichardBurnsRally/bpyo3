@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a bokeh type blur similar to Defocus. Unlike defocus an in-focus region is defined in the compositor.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeBokehBlur<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

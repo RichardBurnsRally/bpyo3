@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Denoise renders from Cycles and other ray tracing renderers.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeDenoise<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

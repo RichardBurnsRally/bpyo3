@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a mesh on the "surface" of a volume.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeVolumeToMesh<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

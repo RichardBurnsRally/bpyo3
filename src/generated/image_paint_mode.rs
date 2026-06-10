@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ImagePaintMode {
+    /// Detect image slots from the material.
     Material,
+    /// Set image for texture painting directly.
     Image,
 }
 impl ImagePaintMode {

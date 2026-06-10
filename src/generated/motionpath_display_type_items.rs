@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MotionpathDisplayTypeItems {
+    /// Display Paths of poses within a fixed number of frames around the current frame.
     CurrentFrame,
+    /// Display Paths of poses within specified range.
     Range,
 }
 impl MotionpathDisplayTypeItems {

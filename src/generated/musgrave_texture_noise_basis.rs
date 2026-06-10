@@ -15,15 +15,25 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MusgraveTextureNoiseBasis {
+    /// Noise algorithm - Blender original: Smooth interpolated noise.
     BlenderOriginal,
+    /// Noise algorithm - Original Perlin: Smooth interpolated noise.
     OriginalPerlin,
+    /// Noise algorithm - Improved Perlin: Smooth interpolated noise.
     ImprovedPerlin,
+    /// Noise algorithm - Voronoi F1: Returns distance to the closest feature point.
     VoronoiF1,
+    /// Noise algorithm - Voronoi F2: Returns distance to the 2nd closest feature point.
     VoronoiF2,
+    /// Noise algorithm - Voronoi F3: Returns distance to the 3rd closest feature point.
     VoronoiF3,
+    /// Noise algorithm - Voronoi F4: Returns distance to the 4th closest feature point.
     VoronoiF4,
+    /// Noise algorithm - Voronoi F1-F2.
     VoronoiF2F1,
+    /// Noise algorithm - Voronoi Crackle: Voronoi tessellation with sharp edges.
     VoronoiCrackle,
+    /// Noise algorithm - Cell Noise: Square cell tessellation.
     CellNoise,
 }
 impl MusgraveTextureNoiseBasis {

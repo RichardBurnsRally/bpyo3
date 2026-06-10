@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of target bones and weights.
 #[derive(Clone, Debug)]
 pub struct ArmatureConstraintTargets<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> ArmatureConstraintTargets<'py> {
   pub fn unbind(self) -> ArmatureConstraintTargetsPy {
      ArmatureConstraintTargetsPy(self.0.unbind())
   }
+    /// Add a new target to the constraint.
     pub fn new(
         &self,
     ) -> PyResult<(ConstraintTargetBone<'py>)>
@@ -72,6 +74,7 @@ impl<'py> ArmatureConstraintTargets<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Delete target from the constraint.
     pub fn remove(
         &self,
         target: &ConstraintTargetBone<'py>,
@@ -84,6 +87,7 @@ impl<'py> ArmatureConstraintTargets<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Delete all targets from object.
     pub fn clear(
         &self,
     ) -> PyResult<()>

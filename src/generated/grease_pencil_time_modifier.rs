@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Offset keyframes.
 #[derive(Clone, Debug)]
 pub struct GreasePencilTimeModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,45 +64,57 @@ impl<'py> GreasePencilTimeModifier<'py> {
   pub fn unbind(self) -> GreasePencilTimeModifierPy {
      GreasePencilTimeModifierPy(self.0.unbind())
   }
+    /// Layer name.
     pub fn get_tree_node_filter(&self) -> PyResult<String> {
         let x = self.bound().getattr("tree_node_filter")?;
         x.extract()
     }
+    /// Layer name.
     pub fn set_tree_node_filter(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("tree_node_filter", v)
     }
+    /// Use layer pass filter.
     pub fn get_use_layer_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_layer_pass_filter")?;
         x.extract()
     }
+    /// Use layer pass filter.
     pub fn set_use_layer_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_layer_pass_filter", v)
     }
+    /// Layer pass filter.
     pub fn get_layer_pass_filter(&self) -> PyResult<i64> {
         let x = self.bound().getattr("layer_pass_filter")?;
         x.extract()
     }
+    /// Layer pass filter.
     pub fn set_layer_pass_filter(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("layer_pass_filter", v)
     }
+    /// Invert layer filter.
     pub fn get_invert_layer_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_layer_filter")?;
         x.extract()
     }
+    /// Invert layer filter.
     pub fn set_invert_layer_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_layer_filter", v)
     }
+    /// Invert layer pass filter.
     pub fn get_invert_layer_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_layer_pass_filter")?;
         x.extract()
     }
+    /// Invert layer pass filter.
     pub fn set_invert_layer_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_layer_pass_filter", v)
     }
+    /// Filter by layer group name.
     pub fn get_use_layer_group_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_layer_group_filter")?;
         x.extract()
     }
+    /// Filter by layer group name.
     pub fn set_use_layer_group_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_layer_group_filter", v)
     }
@@ -123,10 +136,12 @@ impl<'py> GreasePencilTimeModifier<'py> {
         let x = self.bound().getattr("segments")?;
         x.extract()
     }
+    /// Active index in the segment list.
     pub fn get_segment_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("segment_active_index")?;
         x.extract()
     }
+    /// Active index in the segment list.
     pub fn set_segment_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("segment_active_index", v)
     }
@@ -137,45 +152,57 @@ impl<'py> GreasePencilTimeModifier<'py> {
     pub fn set_mode(&self, v: GreasePencilTimeModifierMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
+    /// Number of frames to offset original keyframe number or frame to fix.
     pub fn get_offset(&self) -> PyResult<i64> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
+    /// Number of frames to offset original keyframe number or frame to fix.
     pub fn set_offset(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
+    /// Evaluation time in seconds.
     pub fn get_frame_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_scale")?;
         x.extract()
     }
+    /// Evaluation time in seconds.
     pub fn set_frame_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_scale", v)
     }
+    /// First frame of the range.
     pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
+    /// First frame of the range.
     pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
+    /// Final frame of the range.
     pub fn get_frame_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
+    /// Final frame of the range.
     pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
+    /// Retiming end frames and move to start of animation to keep loop.
     pub fn get_use_keep_loop(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_keep_loop")?;
         x.extract()
     }
+    /// Retiming end frames and move to start of animation to keep loop.
     pub fn set_use_keep_loop(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_keep_loop", v)
     }
+    /// Define a custom range of frames to use in modifier.
     pub fn get_use_custom_frame_range(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_custom_frame_range")?;
         x.extract()
     }
+    /// Define a custom range of frames to use in modifier.
     pub fn set_use_custom_frame_range(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_custom_frame_range", v)
     }

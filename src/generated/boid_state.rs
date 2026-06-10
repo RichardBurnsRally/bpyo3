@@ -130,6 +130,7 @@ impl BpyPropCollectionTarget for SetBoidStateTarget {
     }
 }
 
+/// Boid state for boid physics.
 #[derive(Clone, Debug)]
 pub struct BoidState<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -179,17 +180,21 @@ impl<'py> BoidState<'py> {
   pub fn unbind(self) -> BoidStatePy {
      BoidStatePy(self.0.unbind())
   }
+    /// Boid state name.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Boid state name.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// How the rules in the list are evaluated.
     pub fn get_ruleset_type(&self) -> PyResult<BoidStateRulesetType> {
         let x = self.bound().getattr("ruleset_type")?;
         x.extract()
     }
+    /// How the rules in the list are evaluated.
     pub fn set_ruleset_type(&self, v: BoidStateRulesetType) -> PyResult<()> {
         self.bound().setattr("ruleset_type", v)
     }

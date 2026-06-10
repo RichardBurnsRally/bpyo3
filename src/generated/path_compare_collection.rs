@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of paths.
 #[derive(Clone, Debug)]
 pub struct PathCompareCollection<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

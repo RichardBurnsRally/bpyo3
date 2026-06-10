@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Split an image into its composite color channels.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeSeparateColor<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,17 +66,21 @@ impl<'py> CompositorNodeSeparateColor<'py> {
   pub fn unbind(self) -> CompositorNodeSeparateColorPy {
      CompositorNodeSeparateColorPy(self.0.unbind())
   }
+    /// Mode of color processing.
     pub fn get_mode(&self) -> PyResult<CompositorNodeSeparateColorMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Mode of color processing.
     pub fn set_mode(&self, v: CompositorNodeSeparateColorMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
+    /// Color space used for YCbCrA processing.
     pub fn get_ycc_mode(&self) -> PyResult<CompositorNodeSeparateColorYccMode> {
         let x = self.bound().getattr("ycc_mode")?;
         x.extract()
     }
+    /// Color space used for YCbCrA processing.
     pub fn set_ycc_mode(&self, v: CompositorNodeSeparateColorYccMode) -> PyResult<()> {
         self.bound().setattr("ycc_mode", v)
     }

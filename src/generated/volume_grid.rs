@@ -78,6 +78,7 @@ impl BpyPropCollectionTarget for SetVolumeGridTarget {
     }
 }
 
+/// 3D volume grid.
 #[derive(Clone, Debug)]
 pub struct VolumeGrid<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -127,26 +128,32 @@ impl<'py> VolumeGrid<'py> {
   pub fn unbind(self) -> VolumeGridPy {
      VolumeGridPy(self.0.unbind())
   }
+    /// Volume grid name.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Data type of voxel values.
     pub fn get_data_type(&self) -> PyResult<VolumeGridDataTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
+    /// Number of dimensions of the grid data type.
     pub fn get_channels(&self) -> PyResult<i64> {
         let x = self.bound().getattr("channels")?;
         x.extract()
     }
+    /// Transformation matrix from voxel index to object space.
     pub fn get_matrix_object(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("matrix_object")?;
         x.extract()
     }
+    /// Grid tree is loaded in memory.
     pub fn get_is_loaded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_loaded")?;
         x.extract()
     }
+    /// Load grid tree from file.
     pub fn load(
         &self,
     ) -> PyResult<(bool)>
@@ -157,6 +164,7 @@ impl<'py> VolumeGrid<'py> {
         let result = self.bound().call_method("load", args, None)?;
         Ok(result.extract()?)
     }
+    /// Unload grid tree and voxel data from memory, leaving only metadata.
     pub fn unload(
         &self,
     ) -> PyResult<()>

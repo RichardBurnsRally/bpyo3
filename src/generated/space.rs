@@ -90,6 +90,7 @@ impl BpyPropCollectionTarget for SetSpaceTarget {
     }
 }
 
+/// Space data for a screen area.
 #[derive(Clone, Debug)]
 pub struct Space<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -141,15 +142,19 @@ impl<'py> Space<'py> {
      SpacePy(self.0.unbind())
   }
 }
+/// Space data for a screen area.
 pub trait IsSpace<'py>: BpyStruct<'py> {
+    /// Space data type.
     fn get_type(&self) -> PyResult<SpaceTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Synchronize the visible timeline range with other time-based editors.
     fn get_show_locked_time(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_locked_time")?;
         x.extract()
     }
+    /// Synchronize the visible timeline range with other time-based editors.
     fn set_show_locked_time(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_locked_time", v)
     }

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesRenderSettingsDenoisingInputPasses {
+    /// Don't use utility passes for denoising.
     Rgb,
+    /// Use albedo pass for denoising.
     RgbAlbedo,
+    /// Use albedo and normal passes for denoising.
     RgbAlbedoNormal,
 }
 impl CyclesRenderSettingsDenoisingInputPasses {

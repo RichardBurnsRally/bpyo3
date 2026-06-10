@@ -15,6 +15,7 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CollectionColorItems {
+    /// Assign no color tag to the collection.
     None,
     Color01,
     Color02,

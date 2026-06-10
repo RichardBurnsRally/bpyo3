@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Weak reference to some asset.
 #[derive(Clone, Debug)]
 pub struct AssetWeakReference<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpacePropertiesOutlinerSync {
+    /// Always change tabs when clicking an icon in an outliner.
     Always,
+    /// Never change tabs when clicking an icon in an outliner.
     Never,
+    /// Change tabs only when this editor shares a border with an outliner.
     Auto,
 }
 impl SpacePropertiesOutlinerSync {

@@ -62,10 +62,12 @@ impl<'py> Depsgraph<'py> {
   pub fn unbind(self) -> DepsgraphPy {
      DepsgraphPy(self.0.unbind())
   }
+    /// Evaluation mode.
     pub fn get_mode(&self) -> PyResult<DepsgraphMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Original scene dependency graph is built for.
     pub fn get_scene(&self) -> PyResult<Scene<'py>> {
         let x = self.bound().getattr("scene")?;
         if x.is_none() {
@@ -73,6 +75,7 @@ impl<'py> Depsgraph<'py> {
         }
         x.extract()
     }
+    /// Original view layer dependency graph is built for.
     pub fn get_view_layer(&self) -> PyResult<ViewLayer<'py>> {
         let x = self.bound().getattr("view_layer")?;
         if x.is_none() {
@@ -80,6 +83,7 @@ impl<'py> Depsgraph<'py> {
         }
         x.extract()
     }
+    /// Scene at its evaluated state.
     pub fn get_scene_eval(&self) -> PyResult<Scene<'py>> {
         let x = self.bound().getattr("scene_eval")?;
         if x.is_none() {
@@ -87,6 +91,7 @@ impl<'py> Depsgraph<'py> {
         }
         x.extract()
     }
+    /// View layer at its evaluated state.
     pub fn get_view_layer_eval(&self) -> PyResult<ViewLayer<'py>> {
         let x = self.bound().getattr("view_layer_eval")?;
         if x.is_none() {
@@ -94,22 +99,27 @@ impl<'py> Depsgraph<'py> {
         }
         x.extract()
     }
+    /// All evaluated data-blocks.
     pub fn get_ids(&self) -> PyResult<BpyPropCollection<'py, SomeID<'py>>> {
         let x = self.bound().getattr("ids")?;
         x.extract()
     }
+    /// Evaluated objects in the dependency graph.
     pub fn get_objects(&self) -> PyResult<BpyPropCollection<'py, Object<'py>>> {
         let x = self.bound().getattr("objects")?;
         x.extract()
     }
+    /// All object instances to display or render (Warning: Only use this as an iterator, never as a sequence, and do not keep any references to its items).
     pub fn get_object_instances(&self) -> PyResult<BpyPropCollection<'py, DepsgraphObjectInstance<'py>>> {
         let x = self.bound().getattr("object_instances")?;
         x.extract()
     }
+    /// Updates to data-blocks.
     pub fn get_updates(&self) -> PyResult<BpyPropCollection<'py, DepsgraphUpdate<'py>>> {
         let x = self.bound().getattr("updates")?;
         x.extract()
     }
+    /// debug_relations_graphviz.
     pub fn debug_relations_graphviz(
         &self,
         filepath: Option<&str>,
@@ -125,6 +135,7 @@ impl<'py> Depsgraph<'py> {
         let result = self.bound().call_method("debug_relations_graphviz", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// debug_stats_gnuplot.
     pub fn debug_stats_gnuplot(
         &self,
         filepath: &str,
@@ -139,6 +150,7 @@ impl<'py> Depsgraph<'py> {
         let result = self.bound().call_method("debug_stats_gnuplot", args, None)?;
         Ok(())
     }
+    /// debug_tag_update.
     pub fn debug_tag_update(
         &self,
     ) -> PyResult<()>
@@ -149,6 +161,7 @@ impl<'py> Depsgraph<'py> {
         let result = self.bound().call_method("debug_tag_update", args, None)?;
         Ok(())
     }
+    /// Report the number of elements in the Dependency Graph.
     pub fn debug_stats(
         &self,
     ) -> PyResult<(String)>
@@ -159,6 +172,7 @@ impl<'py> Depsgraph<'py> {
         let result = self.bound().call_method("debug_stats", args, None)?;
         Ok(result.extract()?)
     }
+    /// Re-evaluate any modified data-blocks, for example for animation or modifiers. This invalidates all references to evaluated data-blocks from this dependency graph..
     pub fn update(
         &self,
     ) -> PyResult<()>
@@ -169,6 +183,7 @@ impl<'py> Depsgraph<'py> {
         let result = self.bound().call_method("update", args, None)?;
         Ok(())
     }
+    /// id_eval_get.
     pub fn id_eval_get<T0>(
         &self,
         id: &T0,
@@ -183,6 +198,7 @@ impl<'py> Depsgraph<'py> {
         let result = self.bound().call_method("id_eval_get", args, None)?;
         Ok(result.extract()?)
     }
+    /// id_type_updated.
     pub fn id_type_updated(
         &self,
         id_type: IdTypeItems,

@@ -98,6 +98,15 @@ def sanitise_rs_arg(s: str) -> str:
         return s + "_"
     return s
 
+def write_doc(writer: RustWriter, text: Optional[str], indent: str = "") -> None:
+    """Write a /// doc comment from an RNA description, if there is one."""
+    if not text:
+        return
+    # Descriptions are single sentences; collapse any stray whitespace.
+    text = " ".join(str(text).split())
+    if text:
+        writer.write(f"{indent}/// {text}.")
+
 class RustWriter:
     """Encapsulates file writing logic for Rust code generation."""
 
@@ -295,6 +304,8 @@ def substitute_item_type_directed_pair(item_name: str) -> str:
 class EnumItem:
     pyid: str
     is_already_camel_case: bool = False
+    # compare=False keeps deduplication keyed on the identifier alone
+    description: str = dataclasses.field(default="", compare=False)
 
     def rs_name(self) -> str:
         if self.is_already_camel_case:
@@ -322,6 +333,7 @@ class Enum:
         writer.write(f"#[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]")
         writer.write(f"pub enum {self.rs_name} {{")
         for item in self.items:
+            write_doc(writer, item.description, indent="    ")
             writer.write(f"    {item.rs_name()},")
         writer.write(f"}}")
 
@@ -382,6 +394,7 @@ class Prop:
     read_only: bool
     nullable: bool
     prop_type: SomeType
+    description: str = ""
 
     def arg_type(self) -> str:
         ty = self.prop_type.arg_type()
@@ -394,6 +407,7 @@ class Prop:
     def write_getter_setter(self, writer: RustWriter, visibility: bool = True) -> None:
         """Generate getter and setter functions for a property."""
         pub = "pub " if visibility else ""
+        write_doc(writer, self.description, indent="    ")
         writer.write(f"    {pub}fn get_{self.pyid}(&self) -> PyResult<{self.result_type()}> {{")
         writer.write(f"        let x = self.bound().getattr(\"{self.pyid}\")?;")
         if not self.nullable and isinstance(self.prop_type, Trait):
@@ -405,6 +419,7 @@ class Prop:
         writer.write(f"        x.extract()")
         writer.write(f"    }}")
         if not self.read_only:
+            write_doc(writer, self.description, indent="    ")
             # Check if property type is a Trait with multiple concrete implementations
             if isinstance(self.prop_type, Trait) and len(self.prop_type.concrete_impl_pyids) > 1:
                 # Use a generic parameter for trait types (passed by reference to
@@ -460,6 +475,7 @@ class Function:
     args: List[Arg]
     return_types: List[ReturnType]
     type_directed_override: Optional[TypeDirectedOverride]
+    description: str = ""
 
     def rs_name(self) -> str:
         return sanitise_rs_arg(self.pyid)
@@ -478,6 +494,7 @@ class Function:
     def write_function(self, writer: RustWriter, visibility: bool = True) -> None:
         """Generate a function implementation."""
         pub = "pub " if visibility else ""
+        write_doc(writer, self.description, indent="    ")
         tdo = self.type_directed_override
 
         # Collect trait arguments and assign generic parameter names
@@ -598,6 +615,7 @@ class Trait:
     trait_pyids: List[str] # traits which the struct must implement
     props: List[Prop]
     functions: List[Function]
+    description: str = ""
     node_socket_inputs: Dict[str, List[SocketInfo]] = dataclasses.field(default_factory=dict)
     node_socket_outputs: Dict[str, List[SocketInfo]] = dataclasses.field(default_factory=dict)
 
@@ -654,6 +672,7 @@ class Trait:
 
     def write_struct_definition(self, writer: RustWriter, reachable_types: Dict[Union[int, str], SomeType]) -> None:
         """Generate struct definition and basic trait implementations."""
+        write_doc(writer, self.description)
         writer.write(f"#[derive(Clone, Debug)]")
         writer.write(f"pub struct {self.pyid}<'py>(pub Bound<'py, PyAny>);")
         writer.write(f"#[derive(Debug)]")
@@ -950,7 +969,7 @@ for key, enum_items in rna_enum_dict.items():
     item_props = [p for p in enum_items if p.identifier != ""]
     first_prop = item_props[0]
     # there can be duplicate items
-    items = list(OrderedDict.fromkeys([EnumItem(p.identifier) for p in item_props]))
+    items = list(OrderedDict.fromkeys([EnumItem(p.identifier, description=p.description) for p in item_props]))
     ptr = first_prop.as_pointer()
     enum_by_ptr[ptr] = Enum(ptr, rs_name, items)
 
@@ -1003,7 +1022,7 @@ for ptr in extra_enums:
     # assert len(props) == 1, [(s, p.identifier) for (s, p) in props]
     (struct_name, prop) = props[0]
     rs_name = struct_name + snake_case_to_camel_case(prop.identifier)
-    items = [EnumItem(n) for (n, _, _) in prop.enum_items if n != ""]
+    items = [EnumItem(n, description=d) for (n, _, d) in prop.enum_items if n != ""]
     items = list(OrderedDict.fromkeys(items))
     enum_by_ptr[ptr] = Enum(ptr, rs_name, items)
 
@@ -1080,6 +1099,7 @@ for pyid in subclasses_by_pyid:
         trait_pyids=traits,
         props=[], # Filled in later
         functions=[], # Filled in later
+        description=py_struct_by_identifier[pyid].description or "",
     )
 
 collection_target_pyids: Set[str] = set()
@@ -1135,6 +1155,7 @@ def fill_props(trait: Trait) -> None:
             read_only=prop.is_readonly,
             nullable=optional,
             prop_type=prop_type,
+            description=prop.description or "",
         ))
 
 for trait in class_by_pyid.values():
@@ -1218,6 +1239,7 @@ def fill_functions(trait: Trait) -> None:
             args=args,
             return_types=return_types,
             type_directed_override=None,
+            description=func.description or "",
         )
         func.type_directed_override = make_func_type_directed(func)
         trait.functions.append(func)
@@ -1652,6 +1674,7 @@ def generate(output_dir: str) -> None:
                 trait.write_struct_definition(writer, reachable_types)
                 # Only generate IsX trait if there are multiple concrete implementations
                 if len(trait.concrete_impl_pyids) > 1:
+                    write_doc(writer, trait.description)
                     writer.write(f"pub trait Is{trait.pyid}<'py>: {supertrait} {{")
                     for prop in trait.props:
                         prop.write_getter_setter(writer, visibility=False)

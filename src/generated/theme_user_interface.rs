@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Theme settings for user interface elements.
 #[derive(Clone, Debug)]
 pub struct ThemeUserInterface<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -216,73 +217,93 @@ impl<'py> ThemeUserInterface<'py> {
         }
         x.extract()
     }
+    /// Blending factor for panel and menu shadows.
     pub fn get_menu_shadow_fac(&self) -> PyResult<f32> {
         let x = self.bound().getattr("menu_shadow_fac")?;
         x.extract()
     }
+    /// Blending factor for panel and menu shadows.
     pub fn set_menu_shadow_fac(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("menu_shadow_fac", v)
     }
+    /// Width of panel and menu shadows, set to zero to disable.
     pub fn get_menu_shadow_width(&self) -> PyResult<i64> {
         let x = self.bound().getattr("menu_shadow_width")?;
         x.extract()
     }
+    /// Width of panel and menu shadows, set to zero to disable.
     pub fn set_menu_shadow_width(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("menu_shadow_width", v)
     }
+    /// Transparency of icons in the interface, to reduce contrast.
     pub fn get_icon_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("icon_alpha")?;
         x.extract()
     }
+    /// Transparency of icons in the interface, to reduce contrast.
     pub fn set_icon_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("icon_alpha", v)
     }
+    /// Saturation of icons in the interface.
     pub fn get_icon_saturation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("icon_saturation")?;
         x.extract()
     }
+    /// Saturation of icons in the interface.
     pub fn set_icon_saturation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("icon_saturation", v)
     }
+    /// Color of the 1px shadow line underlying widgets.
     pub fn get_widget_emboss(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("widget_emboss")?;
         x.extract()
     }
+    /// Color of the 1px shadow line underlying widgets.
     pub fn set_widget_emboss(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("widget_emboss", v)
     }
+    /// Color of the border between editors.
     pub fn get_editor_border(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("editor_border")?;
         x.extract()
     }
+    /// Color of the border between editors.
     pub fn set_editor_border(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("editor_border", v)
     }
+    /// Color of the outline of each editor, except the active one.
     pub fn get_editor_outline(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("editor_outline")?;
         x.extract()
     }
+    /// Color of the outline of each editor, except the active one.
     pub fn set_editor_outline(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("editor_outline", v)
     }
+    /// Color of the outline of the active editor.
     pub fn get_editor_outline_active(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("editor_outline_active")?;
         x.extract()
     }
+    /// Color of the outline of the active editor.
     pub fn set_editor_outline_active(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("editor_outline_active", v)
     }
+    /// Color of the text insertion cursor (caret).
     pub fn get_widget_text_cursor(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("widget_text_cursor")?;
         x.extract()
     }
+    /// Color of the text insertion cursor (caret).
     pub fn set_widget_text_cursor(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("widget_text_cursor", v)
     }
+    /// Roundness of the corners of panels and sub-panels.
     pub fn get_panel_roundness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("panel_roundness")?;
         x.extract()
     }
+    /// Roundness of the corners of panels and sub-panels.
     pub fn set_panel_roundness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("panel_roundness", v)
     }
@@ -321,38 +342,48 @@ impl<'py> ThemeUserInterface<'py> {
     pub fn set_panel_sub_back(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("panel_sub_back", v)
     }
+    /// Color of the outline of top-level panels.
     pub fn get_panel_outline(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("panel_outline")?;
         x.extract()
     }
+    /// Color of the outline of top-level panels.
     pub fn set_panel_outline(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("panel_outline", v)
     }
+    /// Color of the outline of top-level panels that are active.
     pub fn get_panel_active(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("panel_active")?;
         x.extract()
     }
+    /// Color of the outline of top-level panels that are active.
     pub fn set_panel_active(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("panel_active", v)
     }
+    /// Primary color of checkerboard pattern indicating transparent areas.
     pub fn get_transparent_checker_primary(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("transparent_checker_primary")?;
         x.extract()
     }
+    /// Primary color of checkerboard pattern indicating transparent areas.
     pub fn set_transparent_checker_primary(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("transparent_checker_primary", v)
     }
+    /// Secondary color of checkerboard pattern indicating transparent areas.
     pub fn get_transparent_checker_secondary(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("transparent_checker_secondary")?;
         x.extract()
     }
+    /// Secondary color of checkerboard pattern indicating transparent areas.
     pub fn set_transparent_checker_secondary(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("transparent_checker_secondary", v)
     }
+    /// Size of checkerboard pattern indicating transparent areas.
     pub fn get_transparent_checker_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("transparent_checker_size")?;
         x.extract()
     }
+    /// Size of checkerboard pattern indicating transparent areas.
     pub fn set_transparent_checker_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("transparent_checker_size", v)
     }
@@ -377,10 +408,12 @@ impl<'py> ThemeUserInterface<'py> {
     pub fn set_axis_z(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("axis_z", v)
     }
+    /// W-axis for quaternion and axis-angle rotations.
     pub fn get_axis_w(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("axis_w")?;
         x.extract()
     }
+    /// W-axis for quaternion and axis-angle rotations.
     pub fn set_axis_w(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("axis_w", v)
     }
@@ -468,24 +501,30 @@ impl<'py> ThemeUserInterface<'py> {
     pub fn set_icon_shading(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("icon_shading", v)
     }
+    /// Color of folders in the file browser.
     pub fn get_icon_folder(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("icon_folder")?;
         x.extract()
     }
+    /// Color of folders in the file browser.
     pub fn set_icon_folder(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("icon_folder", v)
     }
+    /// Color of Auto Keying indicator when enabled.
     pub fn get_icon_autokey(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("icon_autokey")?;
         x.extract()
     }
+    /// Color of Auto Keying indicator when enabled.
     pub fn set_icon_autokey(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("icon_autokey", v)
     }
+    /// Control the intensity of the border around themes icons.
     pub fn get_icon_border_intensity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("icon_border_intensity")?;
         x.extract()
     }
+    /// Control the intensity of the border around themes icons.
     pub fn set_icon_border_intensity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("icon_border_intensity", v)
     }

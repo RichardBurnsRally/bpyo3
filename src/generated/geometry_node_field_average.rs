@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Calculate the mean and median of a given field.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeFieldAverage<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeFieldAverage<'py> {
   pub fn unbind(self) -> GeometryNodeFieldAveragePy {
      GeometryNodeFieldAveragePy(self.0.unbind())
   }
+    /// Type of data the outputs are calculated from.
     pub fn get_data_type(&self) -> PyResult<GeometryNodeFieldAverageDataType> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
+    /// Type of data the outputs are calculated from.
     pub fn set_data_type(&self, v: GeometryNodeFieldAverageDataType) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }

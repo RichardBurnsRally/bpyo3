@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Properties of paint mode.
 #[derive(Clone, Debug)]
 pub struct PaintModeSettings<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,17 +63,21 @@ impl<'py> PaintModeSettings<'py> {
   pub fn unbind(self) -> PaintModeSettingsPy {
      PaintModeSettingsPy(self.0.unbind())
   }
+    /// Source to select canvas from.
     pub fn get_canvas_source(&self) -> PyResult<PaintModeSettingsCanvasSource> {
         let x = self.bound().getattr("canvas_source")?;
         x.extract()
     }
+    /// Source to select canvas from.
     pub fn set_canvas_source(&self, v: PaintModeSettingsCanvasSource) -> PyResult<()> {
         self.bound().setattr("canvas_source", v)
     }
+    /// Image used as painting target.
     pub fn get_canvas_image(&self) -> PyResult<Option<Image<'py>>> {
         let x = self.bound().getattr("canvas_image")?;
         x.extract()
     }
+    /// Image used as painting target.
     pub fn set_canvas_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
         self.bound().setattr("canvas_image", v)
     }

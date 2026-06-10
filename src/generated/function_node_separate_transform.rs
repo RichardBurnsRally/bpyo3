@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Split a transformation matrix into a translation vector, a rotation, and a scale vector.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeSeparateTransform<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

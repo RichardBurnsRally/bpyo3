@@ -100,6 +100,7 @@ impl BpyPropCollectionTarget for SetSoundTarget {
     }
 }
 
+/// Sound data-block referencing an external or packed sound file.
 #[derive(Clone, Debug)]
 pub struct Sound<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -150,10 +151,12 @@ impl<'py> Sound<'py> {
   pub fn unbind(self) -> SoundPy {
      SoundPy(self.0.unbind())
   }
+    /// Sound sample file used by this Sound data-block.
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
+    /// Sound sample file used by this Sound data-block.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
@@ -164,28 +167,35 @@ impl<'py> Sound<'py> {
         }
         x.extract()
     }
+    /// The sound file is decoded and loaded into RAM.
     pub fn get_use_memory_cache(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_memory_cache")?;
         x.extract()
     }
+    /// The sound file is decoded and loaded into RAM.
     pub fn set_use_memory_cache(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_memory_cache", v)
     }
+    /// If the file contains multiple audio channels they are rendered to a single one.
     pub fn get_use_mono(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mono")?;
         x.extract()
     }
+    /// If the file contains multiple audio channels they are rendered to a single one.
     pub fn set_use_mono(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mono", v)
     }
+    /// Sample rate of the audio in Hz.
     pub fn get_samplerate(&self) -> PyResult<i64> {
         let x = self.bound().getattr("samplerate")?;
         x.extract()
     }
+    /// Definition of audio channels.
     pub fn get_channels(&self) -> PyResult<SoundChannels> {
         let x = self.bound().getattr("channels")?;
         x.extract()
     }
+    /// Pack the sound into the current blend file.
     pub fn pack(
         &self,
     ) -> PyResult<()>
@@ -196,6 +206,7 @@ impl<'py> Sound<'py> {
         let result = self.bound().call_method("pack", args, None)?;
         Ok(())
     }
+    /// Unpack the sound to the samples filename.
     pub fn unpack(
         &self,
         method: Option<UnpackMethodItems>,

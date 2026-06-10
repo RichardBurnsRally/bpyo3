@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShrinkwrapConstraintShrinkwrapType {
+    /// Shrink the location to the nearest target surface.
     NearestSurface,
+    /// Shrink the location to the nearest target surface along a given axis.
     Project,
+    /// Shrink the location to the nearest target vertex.
     NearestVertex,
+    /// Shrink the location to the nearest target surface along the interpolated vertex normals of the target.
     TargetProject,
 }
 impl ShrinkwrapConstraintShrinkwrapType {

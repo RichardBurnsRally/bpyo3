@@ -119,10 +119,12 @@ impl<'py> NodesModifierPanel<'py> {
   pub fn unbind(self) -> NodesModifierPanelPy {
      NodesModifierPanelPy(self.0.unbind())
   }
+    /// Whether the panel is expanded or closed.
     pub fn get_is_open(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_open")?;
         x.extract()
     }
+    /// Whether the panel is expanded or closed.
     pub fn set_is_open(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_open", v)
     }

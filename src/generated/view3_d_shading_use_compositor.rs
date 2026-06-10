@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum View3DShadingUseCompositor {
+    /// The compositor is disabled.
     Disabled,
+    /// The compositor is enabled only in camera view.
     Camera,
+    /// The compositor is always enabled regardless of the view.
     Always,
 }
 impl View3DShadingUseCompositor {

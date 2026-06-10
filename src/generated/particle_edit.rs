@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Properties of particle editing mode.
 #[derive(Clone, Debug)]
 pub struct ParticleEdit<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -69,73 +70,93 @@ impl<'py> ParticleEdit<'py> {
     pub fn set_tool(&self, v: ParticleEditTool) -> PyResult<()> {
         self.bound().setattr("tool", v)
     }
+    /// Particle select and display mode.
     pub fn get_select_mode(&self) -> PyResult<ParticleEditSelectMode> {
         let x = self.bound().getattr("select_mode")?;
         x.extract()
     }
+    /// Particle select and display mode.
     pub fn set_select_mode(&self, v: ParticleEditSelectMode) -> PyResult<()> {
         self.bound().setattr("select_mode", v)
     }
+    /// Keep path lengths constant.
     pub fn get_use_preserve_length(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_preserve_length")?;
         x.extract()
     }
+    /// Keep path lengths constant.
     pub fn set_use_preserve_length(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_preserve_length", v)
     }
+    /// Keep root keys unmodified.
     pub fn get_use_preserve_root(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_preserve_root")?;
         x.extract()
     }
+    /// Keep root keys unmodified.
     pub fn set_use_preserve_root(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_preserve_root", v)
     }
+    /// Keep paths from intersecting the emitter.
     pub fn get_use_emitter_deflect(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_emitter_deflect")?;
         x.extract()
     }
+    /// Keep paths from intersecting the emitter.
     pub fn set_use_emitter_deflect(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_emitter_deflect", v)
     }
+    /// Distance to keep particles away from the emitter.
     pub fn get_emitter_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("emitter_distance")?;
         x.extract()
     }
+    /// Distance to keep particles away from the emitter.
     pub fn set_emitter_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("emitter_distance", v)
     }
+    /// Fade paths and keys further away from current frame.
     pub fn get_use_fade_time(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_fade_time")?;
         x.extract()
     }
+    /// Fade paths and keys further away from current frame.
     pub fn set_use_fade_time(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_fade_time", v)
     }
+    /// Calculate point velocities automatically.
     pub fn get_use_auto_velocity(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_velocity")?;
         x.extract()
     }
+    /// Calculate point velocities automatically.
     pub fn set_use_auto_velocity(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_velocity", v)
     }
+    /// Display actual particles.
     pub fn get_show_particles(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_particles")?;
         x.extract()
     }
+    /// Display actual particles.
     pub fn set_show_particles(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_particles", v)
     }
+    /// Interpolate new particles from the existing ones.
     pub fn get_use_default_interpolate(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_default_interpolate")?;
         x.extract()
     }
+    /// Interpolate new particles from the existing ones.
     pub fn set_use_default_interpolate(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_default_interpolate", v)
     }
+    /// How many keys to make new particles with.
     pub fn get_default_key_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("default_key_count")?;
         x.extract()
     }
+    /// How many keys to make new particles with.
     pub fn set_default_key_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("default_key_count", v)
     }
@@ -146,17 +167,21 @@ impl<'py> ParticleEdit<'py> {
         }
         x.extract()
     }
+    /// How many steps to display the path with.
     pub fn get_display_step(&self) -> PyResult<i64> {
         let x = self.bound().getattr("display_step")?;
         x.extract()
     }
+    /// How many steps to display the path with.
     pub fn set_display_step(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("display_step", v)
     }
+    /// How many frames to fade.
     pub fn get_fade_frames(&self) -> PyResult<i64> {
         let x = self.bound().getattr("fade_frames")?;
         x.extract()
     }
+    /// How many frames to fade.
     pub fn set_fade_frames(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("fade_frames", v)
     }
@@ -167,14 +192,17 @@ impl<'py> ParticleEdit<'py> {
     pub fn set_type(&self, v: ParticleEditType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
+    /// A valid edit mode exists.
     pub fn get_is_editable(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_editable")?;
         x.extract()
     }
+    /// Editing hair.
     pub fn get_is_hair(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_hair")?;
         x.extract()
     }
+    /// The edited object.
     pub fn get_object(&self) -> PyResult<Object<'py>> {
         let x = self.bound().getattr("object")?;
         if x.is_none() {
@@ -182,10 +210,12 @@ impl<'py> ParticleEdit<'py> {
         }
         x.extract()
     }
+    /// Outer shape to use for tools.
     pub fn get_shape_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("shape_object")?;
         x.extract()
     }
+    /// Outer shape to use for tools.
     pub fn set_shape_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("shape_object", v)
     }

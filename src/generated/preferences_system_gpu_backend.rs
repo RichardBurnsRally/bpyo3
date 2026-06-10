@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesSystemGpuBackend {
+    /// Use OpenGL backend.
     Opengl,
+    /// Use Metal backend.
     Metal,
+    /// Use Vulkan backend.
     Vulkan,
 }
 impl PreferencesSystemGpuBackend {

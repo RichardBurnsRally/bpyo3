@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeMeshLineMode {
+    /// Specify the offset from one vertex to the next.
     Offset,
+    /// Specify the line's start and end points.
     EndPoints,
 }
 impl GeometryNodeMeshLineMode {

@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesViewTimecodeStyle {
+    /// Most compact representation, uses '+' as separator for sub-second frame numbers, with left and right truncation of the timecode as necessary.
     Minimal,
+    /// Full SMPTE timecode (format is HH:MM:SS:FF).
     Smpte,
+    /// SMPTE timecode showing minutes, seconds, and frames only - hours are also shown if necessary, but not by default.
     SmpteCompact,
+    /// Similar to SMPTE (Compact), except that the decimal part of the second is shown instead of frames.
     Milliseconds,
+    /// Direct conversion of frame numbers to seconds.
     SecondsOnly,
 }
 impl PreferencesViewTimecodeStyle {

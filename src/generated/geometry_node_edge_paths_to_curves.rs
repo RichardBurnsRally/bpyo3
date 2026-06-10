@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Output curves following paths across mesh edges.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeEdgePathsToCurves<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,6 +15,7 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesViewLanguage {
+    /// Automatically choose the system-defined language if available, or fall-back to English (US).
     Default,
 }
 impl PreferencesViewLanguage {

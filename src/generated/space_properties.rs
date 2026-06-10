@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Properties space data.
 #[derive(Clone, Debug)]
 pub struct SpaceProperties<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -220,28 +221,35 @@ impl<'py> SpaceProperties<'py> {
     {
         self.bound().setattr("pin_id", v.map(|x| x.bound()))
     }
+    /// Use the pinned context.
     pub fn get_use_pin_id(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pin_id")?;
         x.extract()
     }
+    /// Use the pinned context.
     pub fn set_use_pin_id(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pin_id", v)
     }
+    /// Whether or not each visible tab has a search result.
     pub fn get_tab_search_results(&self) -> PyResult<bool> {
         let x = self.bound().getattr("tab_search_results")?;
         x.extract()
     }
+    /// Live search filtering string.
     pub fn get_search_filter(&self) -> PyResult<String> {
         let x = self.bound().getattr("search_filter")?;
         x.extract()
     }
+    /// Live search filtering string.
     pub fn set_search_filter(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("search_filter", v)
     }
+    /// Change to the corresponding tab when outliner data icons are clicked.
     pub fn get_outliner_sync(&self) -> PyResult<SpacePropertiesOutlinerSync> {
         let x = self.bound().getattr("outliner_sync")?;
         x.extract()
     }
+    /// Change to the corresponding tab when outliner data icons are clicked.
     pub fn set_outliner_sync(&self, v: SpacePropertiesOutlinerSync) -> PyResult<()> {
         self.bound().setattr("outliner_sync", v)
     }

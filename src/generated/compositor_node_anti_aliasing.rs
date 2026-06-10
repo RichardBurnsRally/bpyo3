@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Smooth away jagged edges.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeAntiAliasing<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

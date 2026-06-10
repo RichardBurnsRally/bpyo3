@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Reverse the order of the vertices and edges of selected faces, flipping their normal direction.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeFlipFaces<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

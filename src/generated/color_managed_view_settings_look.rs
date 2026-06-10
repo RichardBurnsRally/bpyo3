@@ -15,6 +15,7 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ColorManagedViewSettingsLook {
+    /// Do not modify image in an artistic manner.
     None,
 }
 impl ColorManagedViewSettingsLook {

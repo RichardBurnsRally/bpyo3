@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Sequence strip to control the speed of other strips.
 #[derive(Clone, Debug)]
 pub struct SpeedControlStrip<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -68,6 +69,7 @@ impl<'py> SpeedControlStrip<'py> {
         let x = self.bound().getattr("input_count")?;
         x.extract()
     }
+    /// First input for the effect strip.
     pub fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
         let x = self.bound().getattr("input_1")?;
         if x.is_none() {
@@ -75,44 +77,55 @@ impl<'py> SpeedControlStrip<'py> {
         }
         x.extract()
     }
+    /// First input for the effect strip.
     pub fn set_input_1<T>(&self, v: &T) -> PyResult<()>
     where
         T: IsStrip<'py>,
     {
         self.bound().setattr("input_1", v.bound())
     }
+    /// Speed control method.
     pub fn get_speed_control(&self) -> PyResult<SpeedControlStripSpeedControl> {
         let x = self.bound().getattr("speed_control")?;
         x.extract()
     }
+    /// Speed control method.
     pub fn set_speed_control(&self, v: SpeedControlStripSpeedControl) -> PyResult<()> {
         self.bound().setattr("speed_control", v)
     }
+    /// Multiply the current speed of the strip with this number or remap current frame to this frame.
     pub fn get_speed_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("speed_factor")?;
         x.extract()
     }
+    /// Multiply the current speed of the strip with this number or remap current frame to this frame.
     pub fn set_speed_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("speed_factor", v)
     }
+    /// Frame number of input strip.
     pub fn get_speed_frame_number(&self) -> PyResult<f32> {
         let x = self.bound().getattr("speed_frame_number")?;
         x.extract()
     }
+    /// Frame number of input strip.
     pub fn set_speed_frame_number(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("speed_frame_number", v)
     }
+    /// Percentage of input strip length.
     pub fn get_speed_length(&self) -> PyResult<f32> {
         let x = self.bound().getattr("speed_length")?;
         x.extract()
     }
+    /// Percentage of input strip length.
     pub fn set_speed_length(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("speed_length", v)
     }
+    /// Do crossfade blending between current and next frame.
     pub fn get_use_frame_interpolate(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_frame_interpolate")?;
         x.extract()
     }
+    /// Do crossfade blending between current and next frame.
     pub fn set_use_frame_interpolate(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_frame_interpolate", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Orient an Euler rotation along the given direction.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeAlignEulerToVector<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -66,17 +67,21 @@ impl<'py> FunctionNodeAlignEulerToVector<'py> {
   pub fn unbind(self) -> FunctionNodeAlignEulerToVectorPy {
      FunctionNodeAlignEulerToVectorPy(self.0.unbind())
   }
+    /// Axis to align to the vector.
     pub fn get_axis(&self) -> PyResult<FunctionNodeAlignEulerToVectorAxis> {
         let x = self.bound().getattr("axis")?;
         x.extract()
     }
+    /// Axis to align to the vector.
     pub fn set_axis(&self, v: FunctionNodeAlignEulerToVectorAxis) -> PyResult<()> {
         self.bound().setattr("axis", v)
     }
+    /// Axis to rotate around.
     pub fn get_pivot_axis(&self) -> PyResult<FunctionNodeAlignEulerToVectorPivotAxis> {
         let x = self.bound().getattr("pivot_axis")?;
         x.extract()
     }
+    /// Axis to rotate around.
     pub fn set_pivot_axis(&self, v: FunctionNodeAlignEulerToVectorPivotAxis) -> PyResult<()> {
         self.bound().setattr("pivot_axis", v)
     }

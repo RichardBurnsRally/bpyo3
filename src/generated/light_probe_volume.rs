@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Light probe that captures low frequency lighting inside a volume.
 #[derive(Clone, Debug)]
 pub struct LightProbeVolume<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,143 +65,183 @@ impl<'py> LightProbeVolume<'py> {
   pub fn unbind(self) -> LightProbeVolumePy {
      LightProbeVolumePy(self.0.unbind())
   }
+    /// Modify the intensity of the lighting captured by this probe.
     pub fn get_intensity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("intensity")?;
         x.extract()
     }
+    /// Modify the intensity of the lighting captured by this probe.
     pub fn set_intensity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("intensity", v)
     }
+    /// Number of samples along the x axis of the volume.
     pub fn get_resolution_x(&self) -> PyResult<i64> {
         let x = self.bound().getattr("resolution_x")?;
         x.extract()
     }
+    /// Number of samples along the x axis of the volume.
     pub fn set_resolution_x(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("resolution_x", v)
     }
+    /// Number of samples along the y axis of the volume.
     pub fn get_resolution_y(&self) -> PyResult<i64> {
         let x = self.bound().getattr("resolution_y")?;
         x.extract()
     }
+    /// Number of samples along the y axis of the volume.
     pub fn set_resolution_y(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("resolution_y", v)
     }
+    /// Number of samples along the z axis of the volume.
     pub fn get_resolution_z(&self) -> PyResult<i64> {
         let x = self.bound().getattr("resolution_z")?;
         x.extract()
     }
+    /// Number of samples along the z axis of the volume.
     pub fn set_resolution_z(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("resolution_z", v)
     }
+    /// Distance around the probe volume that will be considered during the bake.
     pub fn get_capture_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("capture_distance")?;
         x.extract()
     }
+    /// Distance around the probe volume that will be considered during the bake.
     pub fn set_capture_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("capture_distance", v)
     }
+    /// Offset sampling of the irradiance grid in the surface normal direction to reduce light bleeding.
     pub fn get_normal_bias(&self) -> PyResult<f32> {
         let x = self.bound().getattr("normal_bias")?;
         x.extract()
     }
+    /// Offset sampling of the irradiance grid in the surface normal direction to reduce light bleeding.
     pub fn set_normal_bias(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("normal_bias", v)
     }
+    /// Offset sampling of the irradiance grid in the viewing direction to reduce light bleeding.
     pub fn get_view_bias(&self) -> PyResult<f32> {
         let x = self.bound().getattr("view_bias")?;
         x.extract()
     }
+    /// Offset sampling of the irradiance grid in the viewing direction to reduce light bleeding.
     pub fn set_view_bias(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("view_bias", v)
     }
+    /// Smoother irradiance interpolation but introduce light bleeding.
     pub fn get_facing_bias(&self) -> PyResult<f32> {
         let x = self.bound().getattr("facing_bias")?;
         x.extract()
     }
+    /// Smoother irradiance interpolation but introduce light bleeding.
     pub fn set_facing_bias(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("facing_bias", v)
     }
+    /// Number of ray directions to evaluate when baking.
     pub fn get_bake_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("bake_samples")?;
         x.extract()
     }
+    /// Number of ray directions to evaluate when baking.
     pub fn set_bake_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("bake_samples", v)
     }
+    /// Moves capture points away from surfaces to prevent artifacts.
     pub fn get_surface_bias(&self) -> PyResult<f32> {
         let x = self.bound().getattr("surface_bias")?;
         x.extract()
     }
+    /// Moves capture points away from surfaces to prevent artifacts.
     pub fn set_surface_bias(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("surface_bias", v)
     }
+    /// Distance to search for valid capture positions to prevent lighting artifacts.
     pub fn get_escape_bias(&self) -> PyResult<f32> {
         let x = self.bound().getattr("escape_bias")?;
         x.extract()
     }
+    /// Distance to search for valid capture positions to prevent lighting artifacts.
     pub fn set_escape_bias(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("escape_bias", v)
     }
+    /// Number of surfels to spawn in one local unit distance (higher values improve quality).
     pub fn get_surfel_density(&self) -> PyResult<i64> {
         let x = self.bound().getattr("surfel_density")?;
         x.extract()
     }
+    /// Number of surfels to spawn in one local unit distance (higher values improve quality).
     pub fn set_surfel_density(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("surfel_density", v)
     }
+    /// Ratio of front-facing surface hits under which a grid sample will not be considered for lighting.
     pub fn get_validity_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("validity_threshold")?;
         x.extract()
     }
+    /// Ratio of front-facing surface hits under which a grid sample will not be considered for lighting.
     pub fn set_validity_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("validity_threshold", v)
     }
+    /// Ratio of front-facing surface hits under which a grid sample will reuse neighbors grid sample lighting.
     pub fn get_dilation_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("dilation_threshold")?;
         x.extract()
     }
+    /// Ratio of front-facing surface hits under which a grid sample will reuse neighbors grid sample lighting.
     pub fn set_dilation_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("dilation_threshold", v)
     }
+    /// Radius in grid sample to search valid grid samples to copy into invalid grid samples.
     pub fn get_dilation_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("dilation_radius")?;
         x.extract()
     }
+    /// Radius in grid sample to search valid grid samples to copy into invalid grid samples.
     pub fn set_dilation_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("dilation_radius", v)
     }
+    /// Bake incoming light from the world instead of just the visibility for more accurate lighting, but lose correct blending to surrounding irradiance volumes.
     pub fn get_capture_world(&self) -> PyResult<bool> {
         let x = self.bound().getattr("capture_world")?;
         x.extract()
     }
+    /// Bake incoming light from the world instead of just the visibility for more accurate lighting, but lose correct blending to surrounding irradiance volumes.
     pub fn set_capture_world(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("capture_world", v)
     }
+    /// Bake light bounces from light sources for more accurate lighting.
     pub fn get_capture_indirect(&self) -> PyResult<bool> {
         let x = self.bound().getattr("capture_indirect")?;
         x.extract()
     }
+    /// Bake light bounces from light sources for more accurate lighting.
     pub fn set_capture_indirect(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("capture_indirect", v)
     }
+    /// Bake emissive surfaces for more accurate lighting.
     pub fn get_capture_emission(&self) -> PyResult<bool> {
         let x = self.bound().getattr("capture_emission")?;
         x.extract()
     }
+    /// Bake emissive surfaces for more accurate lighting.
     pub fn set_capture_emission(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("capture_emission", v)
     }
+    /// Clamp the direct lighting intensity to reduce noise (0 to disable).
     pub fn get_clamp_direct(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clamp_direct")?;
         x.extract()
     }
+    /// Clamp the direct lighting intensity to reduce noise (0 to disable).
     pub fn set_clamp_direct(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clamp_direct", v)
     }
+    /// Clamp the indirect lighting intensity to reduce noise (0 to disable).
     pub fn get_clamp_indirect(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clamp_indirect")?;
         x.extract()
     }
+    /// Clamp the indirect lighting intensity to reduce noise (0 to disable).
     pub fn set_clamp_indirect(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clamp_indirect", v)
     }

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ArrayModifierFitType {
+    /// Duplicate the object a certain number of times.
     FixedCount,
+    /// Duplicate the object as many times as fits in a certain length.
     FitLength,
+    /// Fit the duplicated objects to a curve.
     FitCurve,
 }
 impl ArrayModifierFitType {

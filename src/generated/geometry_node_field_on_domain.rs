@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve values from a field on a different domain besides the domain from the context.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeFieldOnDomain<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeFieldOnDomain<'py> {
   pub fn unbind(self) -> GeometryNodeFieldOnDomainPy {
      GeometryNodeFieldOnDomainPy(self.0.unbind())
   }
+    /// Domain the field is evaluated in.
     pub fn get_domain(&self) -> PyResult<AttributeDomainItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
+    /// Domain the field is evaluated in.
     pub fn set_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }

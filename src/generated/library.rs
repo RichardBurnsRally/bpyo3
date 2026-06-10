@@ -100,6 +100,7 @@ impl BpyPropCollectionTarget for SetLibraryTarget {
     }
 }
 
+/// External .blend file from which data is linked.
 #[derive(Clone, Debug)]
 pub struct Library<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -150,10 +151,12 @@ impl<'py> Library<'py> {
   pub fn unbind(self) -> LibraryPy {
      LibraryPy(self.0.unbind())
   }
+    /// Path to the library .blend file.
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
+    /// Path to the library .blend file.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
@@ -171,25 +174,31 @@ impl<'py> Library<'py> {
         }
         x.extract()
     }
+    /// Version of Blender the library .blend was saved with.
     pub fn get_version(&self) -> PyResult<[i64; 3]> {
         let x = self.bound().getattr("version")?;
         x.extract()
     }
+    /// True if this library contains library overrides that are linked in current blendfile, and that had to be recursively resynced on load (it is recommended to open and re-save that library blendfile then).
     pub fn get_needs_liboverride_resync(&self) -> PyResult<bool> {
         let x = self.bound().getattr("needs_liboverride_resync")?;
         x.extract()
     }
+    /// True if this library contains library overrides that are linked in current blendfile, and that had to be recursively resynced on load (it is recommended to open and re-save that library blendfile then).
     pub fn set_needs_liboverride_resync(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("needs_liboverride_resync", v)
     }
+    /// Data-blocks in this library are editable despite being linked. Used by brush assets and their dependencies..
     pub fn get_is_editable(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_editable")?;
         x.extract()
     }
+    /// This library is an 'archive' storage for packed linked IDs originally linked from its 'archive parent' library..
     pub fn get_is_archive(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_archive")?;
         x.extract()
     }
+    /// Source library from which this archive of packed IDs was generated.
     pub fn get_archive_parent_library(&self) -> PyResult<Library<'py>> {
         let x = self.bound().getattr("archive_parent_library")?;
         if x.is_none() {
@@ -197,10 +206,12 @@ impl<'py> Library<'py> {
         }
         x.extract()
     }
+    /// Archive libraries of packed IDs, generated (and owned) by this source library.
     pub fn get_archive_libraries(&self) -> PyResult<BpyPropCollection<'py, Library<'py>>> {
         let x = self.bound().getattr("archive_libraries")?;
         x.extract()
     }
+    /// Reload this library and all its linked data-blocks.
     pub fn reload(
         &self,
     ) -> PyResult<()>

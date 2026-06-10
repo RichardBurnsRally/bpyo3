@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of masking splines.
 #[derive(Clone, Debug)]
 pub struct MaskSplines<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,20 +63,25 @@ impl<'py> MaskSplines<'py> {
   pub fn unbind(self) -> MaskSplinesPy {
      MaskSplinesPy(self.0.unbind())
   }
+    /// Active spline of masking layer.
     pub fn get_active(&self) -> PyResult<Option<MaskSpline<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active spline of masking layer.
     pub fn set_active(&self, v: Option<&MaskSpline<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Active point of masking layer.
     pub fn get_active_point(&self) -> PyResult<Option<MaskSplinePoint<'py>>> {
         let x = self.bound().getattr("active_point")?;
         x.extract()
     }
+    /// Active point of masking layer.
     pub fn set_active_point(&self, v: Option<&MaskSplinePoint<'py>>) -> PyResult<()> {
         self.bound().setattr("active_point", v)
     }
+    /// Add a new spline to the layer.
     pub fn new(
         &self,
     ) -> PyResult<(MaskSpline<'py>)>
@@ -86,6 +92,7 @@ impl<'py> MaskSplines<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a spline from a layer.
     pub fn remove(
         &self,
         spline: &MaskSpline<'py>,

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum KinematicConstraintLimitMode {
+    /// The object is constrained inside a virtual sphere around the target object, with a radius defined by the limit distance.
     LimitdistInside,
+    /// The object is constrained outside a virtual sphere around the target object, with a radius defined by the limit distance.
     LimitdistOutside,
+    /// The object is constrained on the surface of a virtual sphere around the target object, with a radius defined by the limit distance.
     LimitdistOnsurface,
 }
 impl KinematicConstraintLimitMode {

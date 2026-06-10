@@ -15,6 +15,7 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FFmpegSettingsCodec {
+    /// Disables video output, for audio-only renders.
     None,
     Av1,
     H264,

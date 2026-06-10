@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GpPaintColorMode {
+    /// Paint using the active material base color.
     Material,
+    /// Paint the material with a color attribute.
     Vertexcolor,
 }
 impl GpPaintColorMode {

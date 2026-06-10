@@ -90,6 +90,7 @@ impl BpyPropCollectionTarget for SetKeyTarget {
     }
 }
 
+/// Shape keys data-block containing different shapes of geometric data-blocks.
 #[derive(Clone, Debug)]
 pub struct Key<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -147,10 +148,12 @@ impl<'py> Key<'py> {
         }
         x.extract()
     }
+    /// Shape keys.
     pub fn get_key_blocks(&self) -> PyResult<BpyPropCollection<'py, ShapeKey<'py>>> {
         let x = self.bound().getattr("key_blocks")?;
         x.extract()
     }
+    /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         if x.is_none() {
@@ -158,6 +161,7 @@ impl<'py> Key<'py> {
         }
         x.extract()
     }
+    /// Data-block using these shape keys.
     pub fn get_user(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("user")?;
         if x.is_none() {
@@ -165,17 +169,21 @@ impl<'py> Key<'py> {
         }
         x.extract()
     }
+    /// Make shape keys relative, otherwise play through shapes as a sequence using the evaluation time.
     pub fn get_use_relative(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_relative")?;
         x.extract()
     }
+    /// Make shape keys relative, otherwise play through shapes as a sequence using the evaluation time.
     pub fn set_use_relative(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_relative", v)
     }
+    /// Evaluation time for absolute shape keys.
     pub fn get_eval_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("eval_time")?;
         x.extract()
     }
+    /// Evaluation time for absolute shape keys.
     pub fn set_eval_time(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("eval_time", v)
     }

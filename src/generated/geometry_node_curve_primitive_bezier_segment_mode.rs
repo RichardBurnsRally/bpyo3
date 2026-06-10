@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeCurvePrimitiveBezierSegmentMode {
+    /// The start and end handles are fixed positions.
     Position,
+    /// The start and end handles are offsets from the spline's control points.
     Offset,
 }
 impl GeometryNodeCurvePrimitiveBezierSegmentMode {

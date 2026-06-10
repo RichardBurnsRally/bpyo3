@@ -15,12 +15,19 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum DtMethodVertexItems {
+    /// Copy from identical topology meshes.
     Topology,
+    /// Copy from closest vertex.
     Nearest,
+    /// Copy from closest vertex of closest edge.
     EdgeNearest,
+    /// Copy from interpolated values of vertices from closest point on closest edge.
     EdgeinterpNearest,
+    /// Copy from closest vertex of closest face.
     PolyNearest,
+    /// Copy from interpolated values of vertices from closest point on closest face.
     PolyinterpNearest,
+    /// Copy from interpolated values of vertices from point on closest face hit by normal-projection.
     PolyinterpVnorproj,
 }
 impl DtMethodVertexItems {

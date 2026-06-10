@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Match moving settings.
 #[derive(Clone, Debug)]
 pub struct MovieTrackingSettings<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,185 +63,237 @@ impl<'py> MovieTrackingSettings<'py> {
   pub fn unbind(self) -> MovieTrackingSettingsPy {
      MovieTrackingSettingsPy(self.0.unbind())
   }
+    /// Limit speed of tracking to make visual feedback easier (this does not affect the tracking quality).
     pub fn get_speed(&self) -> PyResult<MovieTrackingSettingsSpeed> {
         let x = self.bound().getattr("speed")?;
         x.extract()
     }
+    /// Limit speed of tracking to make visual feedback easier (this does not affect the tracking quality).
     pub fn set_speed(&self, v: MovieTrackingSettingsSpeed) -> PyResult<()> {
         self.bound().setattr("speed", v)
     }
+    /// Automatically select keyframes when solving camera/object motion.
     pub fn get_use_keyframe_selection(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_keyframe_selection")?;
         x.extract()
     }
+    /// Automatically select keyframes when solving camera/object motion.
     pub fn set_use_keyframe_selection(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_keyframe_selection", v)
     }
+    /// Refine focal length during camera solving.
     pub fn get_refine_intrinsics_focal_length(&self) -> PyResult<bool> {
         let x = self.bound().getattr("refine_intrinsics_focal_length")?;
         x.extract()
     }
+    /// Refine focal length during camera solving.
     pub fn set_refine_intrinsics_focal_length(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("refine_intrinsics_focal_length", v)
     }
+    /// Refine principal point during camera solving.
     pub fn get_refine_intrinsics_principal_point(&self) -> PyResult<bool> {
         let x = self.bound().getattr("refine_intrinsics_principal_point")?;
         x.extract()
     }
+    /// Refine principal point during camera solving.
     pub fn set_refine_intrinsics_principal_point(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("refine_intrinsics_principal_point", v)
     }
+    /// Refine radial coefficients of distortion model during camera solving.
     pub fn get_refine_intrinsics_radial_distortion(&self) -> PyResult<bool> {
         let x = self.bound().getattr("refine_intrinsics_radial_distortion")?;
         x.extract()
     }
+    /// Refine radial coefficients of distortion model during camera solving.
     pub fn set_refine_intrinsics_radial_distortion(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("refine_intrinsics_radial_distortion", v)
     }
+    /// Refine tangential coefficients of distortion model during camera solving.
     pub fn get_refine_intrinsics_tangential_distortion(&self) -> PyResult<bool> {
         let x = self.bound().getattr("refine_intrinsics_tangential_distortion")?;
         x.extract()
     }
+    /// Refine tangential coefficients of distortion model during camera solving.
     pub fn set_refine_intrinsics_tangential_distortion(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("refine_intrinsics_tangential_distortion", v)
     }
+    /// Distance between two bundles used for scene scaling.
     pub fn get_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("distance")?;
         x.extract()
     }
+    /// Distance between two bundles used for scene scaling.
     pub fn set_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("distance", v)
     }
+    /// Effect on tracks which are tracked less than the specified amount of frames.
     pub fn get_clean_frames(&self) -> PyResult<i64> {
         let x = self.bound().getattr("clean_frames")?;
         x.extract()
     }
+    /// Effect on tracks which are tracked less than the specified amount of frames.
     pub fn set_clean_frames(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("clean_frames", v)
     }
+    /// Effect on tracks which have a larger re-projection error.
     pub fn get_clean_error(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clean_error")?;
         x.extract()
     }
+    /// Effect on tracks which have a larger re-projection error.
     pub fn set_clean_error(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clean_error", v)
     }
+    /// Cleanup action to execute.
     pub fn get_clean_action(&self) -> PyResult<MovieTrackingSettingsCleanAction> {
         let x = self.bound().getattr("clean_action")?;
         x.extract()
     }
+    /// Cleanup action to execute.
     pub fn set_clean_action(&self, v: MovieTrackingSettingsCleanAction) -> PyResult<()> {
         self.bound().setattr("clean_action", v)
     }
+    /// Use special solver to track a stable camera position, such as a tripod.
     pub fn get_use_tripod_solver(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_tripod_solver")?;
         x.extract()
     }
+    /// Use special solver to track a stable camera position, such as a tripod.
     pub fn set_use_tripod_solver(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_tripod_solver", v)
     }
+    /// Every tracking cycle, this number of frames are tracked.
     pub fn get_default_frames_limit(&self) -> PyResult<i64> {
         let x = self.bound().getattr("default_frames_limit")?;
         x.extract()
     }
+    /// Every tracking cycle, this number of frames are tracked.
     pub fn set_default_frames_limit(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("default_frames_limit", v)
     }
+    /// Track pattern from given frame when tracking marker to next frame.
     pub fn get_default_pattern_match(&self) -> PyResult<MovieTrackingSettingsDefaultPatternMatch> {
         let x = self.bound().getattr("default_pattern_match")?;
         x.extract()
     }
+    /// Track pattern from given frame when tracking marker to next frame.
     pub fn set_default_pattern_match(&self, v: MovieTrackingSettingsDefaultPatternMatch) -> PyResult<()> {
         self.bound().setattr("default_pattern_match", v)
     }
+    /// Default distance from image boundary at which marker stops tracking.
     pub fn get_default_margin(&self) -> PyResult<i64> {
         let x = self.bound().getattr("default_margin")?;
         x.extract()
     }
+    /// Default distance from image boundary at which marker stops tracking.
     pub fn set_default_margin(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("default_margin", v)
     }
+    /// Default motion model to use for tracking.
     pub fn get_default_motion_model(&self) -> PyResult<MovieTrackingSettingsDefaultMotionModel> {
         let x = self.bound().getattr("default_motion_model")?;
         x.extract()
     }
+    /// Default motion model to use for tracking.
     pub fn set_default_motion_model(&self, v: MovieTrackingSettingsDefaultMotionModel) -> PyResult<()> {
         self.bound().setattr("default_motion_model", v)
     }
+    /// Use a brute-force translation-only initialization when tracking.
     pub fn get_use_default_brute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_default_brute")?;
         x.extract()
     }
+    /// Use a brute-force translation-only initialization when tracking.
     pub fn set_use_default_brute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_default_brute", v)
     }
+    /// Use a Grease Pencil data-block as a mask to use only specified areas of pattern when tracking.
     pub fn get_use_default_mask(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_default_mask")?;
         x.extract()
     }
+    /// Use a Grease Pencil data-block as a mask to use only specified areas of pattern when tracking.
     pub fn set_use_default_mask(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_default_mask", v)
     }
+    /// Normalize light intensities while tracking (slower).
     pub fn get_use_default_normalization(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_default_normalization")?;
         x.extract()
     }
+    /// Normalize light intensities while tracking (slower).
     pub fn set_use_default_normalization(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_default_normalization", v)
     }
+    /// Default minimum value of correlation between matched pattern and reference that is still treated as successful tracking.
     pub fn get_default_correlation_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("default_correlation_min")?;
         x.extract()
     }
+    /// Default minimum value of correlation between matched pattern and reference that is still treated as successful tracking.
     pub fn set_default_correlation_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("default_correlation_min", v)
     }
+    /// Size of pattern area for newly created tracks.
     pub fn get_default_pattern_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("default_pattern_size")?;
         x.extract()
     }
+    /// Size of pattern area for newly created tracks.
     pub fn set_default_pattern_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("default_pattern_size", v)
     }
+    /// Size of search area for newly created tracks.
     pub fn get_default_search_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("default_search_size")?;
         x.extract()
     }
+    /// Size of search area for newly created tracks.
     pub fn set_default_search_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("default_search_size", v)
     }
+    /// Use red channel from footage for tracking.
     pub fn get_use_default_red_channel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_default_red_channel")?;
         x.extract()
     }
+    /// Use red channel from footage for tracking.
     pub fn set_use_default_red_channel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_default_red_channel", v)
     }
+    /// Use green channel from footage for tracking.
     pub fn get_use_default_green_channel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_default_green_channel")?;
         x.extract()
     }
+    /// Use green channel from footage for tracking.
     pub fn set_use_default_green_channel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_default_green_channel", v)
     }
+    /// Use blue channel from footage for tracking.
     pub fn get_use_default_blue_channel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_default_blue_channel")?;
         x.extract()
     }
+    /// Use blue channel from footage for tracking.
     pub fn set_use_default_blue_channel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_default_blue_channel", v)
     }
+    /// Influence of newly created track on a final solution.
     pub fn get_default_weight(&self) -> PyResult<f32> {
         let x = self.bound().getattr("default_weight")?;
         x.extract()
     }
+    /// Influence of newly created track on a final solution.
     pub fn set_default_weight(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("default_weight", v)
     }
+    /// Distance between two bundles used for object scaling.
     pub fn get_object_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("object_distance")?;
         x.extract()
     }
+    /// Distance between two bundles used for object scaling.
     pub fn set_object_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("object_distance", v)
     }

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeBsdfHairPrincipledParametrization {
+    /// Directly set the absorption coefficient "sigma_a" (this is not the most intuitive way to color hair).
     Absorption,
+    /// Define the melanin concentrations below to get the most realistic-looking hair (you can get the concentrations for different types of hair online).
     Melanin,
+    /// Choose the color of your preference, and the shader will approximate the absorption coefficient to render lookalike hair.
     Color,
 }
 impl ShaderNodeBsdfHairPrincipledParametrization {

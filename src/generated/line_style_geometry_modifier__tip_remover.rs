@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Remove a piece of stroke at the beginning and the end of stroke backbone.
 #[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_TipRemover<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,28 +65,35 @@ impl<'py> LineStyleGeometryModifier_TipRemover<'py> {
   pub fn unbind(self) -> LineStyleGeometryModifier_TipRemoverPy {
      LineStyleGeometryModifier_TipRemoverPy(self.0.unbind())
   }
+    /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
+    /// True if the modifier tab is expanded.
     pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
+    /// True if the modifier tab is expanded.
     pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
+    /// Length of tips to be removed.
     pub fn get_tip_length(&self) -> PyResult<f32> {
         let x = self.bound().getattr("tip_length")?;
         x.extract()
     }
+    /// Length of tips to be removed.
     pub fn set_tip_length(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("tip_length", v)
     }

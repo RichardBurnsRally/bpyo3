@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve geometry instances from a collection.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCollectionInfo<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeCollectionInfo<'py> {
   pub fn unbind(self) -> GeometryNodeCollectionInfoPy {
      GeometryNodeCollectionInfoPy(self.0.unbind())
   }
+    /// The transformation of the instances output. Does not affect the internal geometry.
     pub fn get_transform_space(&self) -> PyResult<GeometryNodeCollectionInfoTransformSpace> {
         let x = self.bound().getattr("transform_space")?;
         x.extract()
     }
+    /// The transformation of the instances output. Does not affect the internal geometry.
     pub fn set_transform_space(&self, v: GeometryNodeCollectionInfoTransformSpace) -> PyResult<()> {
         self.bound().setattr("transform_space", v)
     }

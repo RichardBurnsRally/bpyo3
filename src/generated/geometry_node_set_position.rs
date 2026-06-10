@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Set the location of each point.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetPosition<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of spaces.
 #[derive(Clone, Debug)]
 pub struct AreaSpaces<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> AreaSpaces<'py> {
   pub fn unbind(self) -> AreaSpacesPy {
      AreaSpacesPy(self.0.unbind())
   }
+    /// Space currently being displayed in this area.
     pub fn get_active(&self) -> PyResult<SomeSpace<'py>> {
         let x = self.bound().getattr("active")?;
         if x.is_none() {

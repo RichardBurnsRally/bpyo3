@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum LineStyleAlphaModifier_MaterialMapping {
+    /// Use linear mapping.
     Linear,
+    /// Use curve mapping.
     Curve,
 }
 impl LineStyleAlphaModifier_MaterialMapping {

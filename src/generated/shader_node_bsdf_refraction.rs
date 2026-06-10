@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Glossy refraction with sharp or microfacet distribution, typically used for materials that transmit light.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfRefraction<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeBsdfRefraction<'py> {
   pub fn unbind(self) -> ShaderNodeBsdfRefractionPy {
      ShaderNodeBsdfRefractionPy(self.0.unbind())
   }
+    /// Light scattering distribution on rough surface.
     pub fn get_distribution(&self) -> PyResult<ShaderNodeBsdfRefractionDistribution> {
         let x = self.bound().getattr("distribution")?;
         x.extract()
     }
+    /// Light scattering distribution on rough surface.
     pub fn set_distribution(&self, v: ShaderNodeBsdfRefractionDistribution) -> PyResult<()> {
         self.bound().setattr("distribution", v)
     }

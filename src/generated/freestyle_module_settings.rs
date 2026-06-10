@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetFreestyleModuleSettingsTarget {
     }
 }
 
+/// Style module configuration for specifying a style module.
 #[derive(Clone, Debug)]
 pub struct FreestyleModuleSettings<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -119,17 +120,21 @@ impl<'py> FreestyleModuleSettings<'py> {
   pub fn unbind(self) -> FreestyleModuleSettingsPy {
      FreestyleModuleSettingsPy(self.0.unbind())
   }
+    /// Python script to define a style module.
     pub fn get_script(&self) -> PyResult<Option<Text<'py>>> {
         let x = self.bound().getattr("script")?;
         x.extract()
     }
+    /// Python script to define a style module.
     pub fn set_script(&self, v: Option<&Text<'py>>) -> PyResult<()> {
         self.bound().setattr("script", v)
     }
+    /// Enable or disable this style module during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
+    /// Enable or disable this style module during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }

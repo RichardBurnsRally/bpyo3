@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Menu socket of a node.
 #[derive(Clone, Debug)]
 pub struct NodeSocketMenu<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,10 +65,12 @@ impl<'py> NodeSocketMenu<'py> {
   pub fn unbind(self) -> NodeSocketMenuPy {
      NodeSocketMenuPy(self.0.unbind())
   }
+    /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<DummyNullItems> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
+    /// Input value used for unconnected socket.
     pub fn set_default_value(&self, v: DummyNullItems) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }

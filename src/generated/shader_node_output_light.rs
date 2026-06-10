@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Output light information to a light object.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeOutputLight<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,17 +66,21 @@ impl<'py> ShaderNodeOutputLight<'py> {
   pub fn unbind(self) -> ShaderNodeOutputLightPy {
      ShaderNodeOutputLightPy(self.0.unbind())
   }
+    /// True if this node is used as the active output.
     pub fn get_is_active_output(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_active_output")?;
         x.extract()
     }
+    /// True if this node is used as the active output.
     pub fn set_is_active_output(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_active_output", v)
     }
+    /// Which renderer and viewport shading types to use the shaders for.
     pub fn get_target(&self) -> PyResult<ShaderNodeOutputLightTarget> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
+    /// Which renderer and viewport shading types to use the shaders for.
     pub fn set_target(&self, v: ShaderNodeOutputLightTarget) -> PyResult<()> {
         self.bound().setattr("target", v)
     }

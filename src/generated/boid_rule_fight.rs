@@ -63,17 +63,21 @@ impl<'py> BoidRuleFight<'py> {
   pub fn unbind(self) -> BoidRuleFightPy {
      BoidRuleFightPy(self.0.unbind())
   }
+    /// Attack boids at max this distance.
     pub fn get_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("distance")?;
         x.extract()
     }
+    /// Attack boids at max this distance.
     pub fn set_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("distance", v)
     }
+    /// Flee to this distance.
     pub fn get_flee_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("flee_distance")?;
         x.extract()
     }
+    /// Flee to this distance.
     pub fn set_flee_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("flee_distance", v)
     }

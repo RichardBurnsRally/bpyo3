@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CameraSensorFit {
+    /// Fit to the sensor width or height depending on image resolution.
     Auto,
+    /// Fit to the sensor width.
     Horizontal,
+    /// Fit to the sensor height.
     Vertical,
 }
 impl CameraSensorFit {

@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum EditBoneBboneHandleTypeStart {
+    /// Use connected parent and children to compute the handle.
     Auto,
+    /// Use the position of the specified bone to compute the handle.
     Absolute,
+    /// Use the offset of the specified bone from rest pose to compute the handle.
     Relative,
+    /// Use the orientation of the specified bone to compute the handle, ignoring the location.
     Tangent,
 }
 impl EditBoneBboneHandleTypeStart {

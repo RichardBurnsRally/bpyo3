@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Info space data.
 #[derive(Clone, Debug)]
 pub struct SpaceInfo<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,38 +64,48 @@ impl<'py> SpaceInfo<'py> {
   pub fn unbind(self) -> SpaceInfoPy {
      SpaceInfoPy(self.0.unbind())
   }
+    /// Display debug reporting info.
     pub fn get_show_report_debug(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_report_debug")?;
         x.extract()
     }
+    /// Display debug reporting info.
     pub fn set_show_report_debug(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_report_debug", v)
     }
+    /// Display general information.
     pub fn get_show_report_info(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_report_info")?;
         x.extract()
     }
+    /// Display general information.
     pub fn set_show_report_info(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_report_info", v)
     }
+    /// Display the operator log.
     pub fn get_show_report_operator(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_report_operator")?;
         x.extract()
     }
+    /// Display the operator log.
     pub fn set_show_report_operator(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_report_operator", v)
     }
+    /// Display warnings.
     pub fn get_show_report_warning(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_report_warning")?;
         x.extract()
     }
+    /// Display warnings.
     pub fn set_show_report_warning(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_report_warning", v)
     }
+    /// Display error text.
     pub fn get_show_report_error(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_report_error")?;
         x.extract()
     }
+    /// Display error text.
     pub fn set_show_report_error(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_report_error", v)
     }

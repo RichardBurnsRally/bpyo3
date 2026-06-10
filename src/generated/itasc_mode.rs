@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ItascMode {
+    /// Stateless solver computing pose starting from current action and non-IK constraints.
     Animation,
+    /// State-full solver running in real-time context and ignoring actions and non-IK constraints.
     Simulation,
 }
 impl ItascMode {

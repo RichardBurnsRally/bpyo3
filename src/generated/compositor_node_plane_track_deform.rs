@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Replace flat planes in footage by another image, detected by plane tracks from motion tracking.
 #[derive(Clone, Debug)]
 pub struct CompositorNodePlaneTrackDeform<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

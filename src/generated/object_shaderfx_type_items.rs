@@ -15,14 +15,23 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ObjectShaderfxTypeItems {
+    /// Apply Gaussian Blur to object.
     FxBlur,
+    /// Apply different tint effects.
     FxColorize,
+    /// Flip image.
     FxFlip,
+    /// Create a glow effect.
     FxGlow,
+    /// Pixelate image.
     FxPixel,
+    /// Add a rim to the image.
     FxRim,
+    /// Create a shadow effect.
     FxShadow,
+    /// Create a rotation distortion.
     FxSwirl,
+    /// Apply sinusoidal deformation.
     FxWave,
 }
 impl ObjectShaderfxTypeItems {

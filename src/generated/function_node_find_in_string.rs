@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Find the number of times a given string occurs in another string and the position of the first match.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeFindInString<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

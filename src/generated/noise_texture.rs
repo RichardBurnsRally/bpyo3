@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Procedural noise texture.
 #[derive(Clone, Debug)]
 pub struct NoiseTexture<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

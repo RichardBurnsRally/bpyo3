@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Apply median filter to a signed distance field. Reduces noise while preserving sharp features and edges in the distance field.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSDFGridMedian<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

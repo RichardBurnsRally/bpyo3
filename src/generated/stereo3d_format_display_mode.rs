@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum Stereo3dFormatDisplayMode {
+    /// Render views for left and right eyes as two differently filtered colors in a single image (anaglyph glasses are required).
     Anaglyph,
+    /// Render views for left and right eyes interlaced in a single image (3D-ready monitor is required).
     Interlace,
+    /// Render views for left and right eyes side-by-side.
     Sidebyside,
+    /// Render views for left and right eyes one above another.
     Topbottom,
 }
 impl Stereo3dFormatDisplayMode {

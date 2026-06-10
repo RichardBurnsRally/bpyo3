@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetViewerPathElemTarget {
     }
 }
 
+/// Element of a viewer path.
 #[derive(Clone, Debug)]
 pub struct ViewerPathElem<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -95,11 +96,14 @@ impl<'py> ViewerPathElem<'py> {
      ViewerPathElemPy(self.0.unbind())
   }
 }
+/// Element of a viewer path.
 pub trait IsViewerPathElem<'py>: BpyStruct<'py> {
+    /// Type of the path element.
     fn get_type(&self) -> PyResult<ViewerPathElemType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Name that can be displayed in the UI for this element.
     fn get_ui_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("ui_name")?;
         x.extract()

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MarbleTextureMarbleType {
+    /// Use soft marble.
     Soft,
+    /// Use more clearly defined marble.
     Sharp,
+    /// Use very clearly defined marble.
     Sharper,
 }
 impl MarbleTextureMarbleType {

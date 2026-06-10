@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesCurveRenderSettingsShape {
+    /// Render curves as flat ribbons with rounded normals, for fast rendering.
     Ribbons,
+    /// Render curves as circular 3D geometry, for accurate results when viewing closely.
     Thick,
+    /// Render curves as circular 3D geometry, with linear interpolation between control points, for fast rendering.
     ThickLinear,
 }
 impl CyclesCurveRenderSettingsShape {

@@ -110,6 +110,7 @@ impl BpyPropCollectionTarget for SetMaskSplinePointUWTarget {
     }
 }
 
+/// Single point in spline segment defining feather.
 #[derive(Clone, Debug)]
 pub struct MaskSplinePointUW<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -159,24 +160,30 @@ impl<'py> MaskSplinePointUW<'py> {
   pub fn unbind(self) -> MaskSplinePointUWPy {
      MaskSplinePointUWPy(self.0.unbind())
   }
+    /// U coordinate of point along spline segment.
     pub fn get_u(&self) -> PyResult<f32> {
         let x = self.bound().getattr("u")?;
         x.extract()
     }
+    /// U coordinate of point along spline segment.
     pub fn set_u(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("u", v)
     }
+    /// Weight of feather point.
     pub fn get_weight(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight")?;
         x.extract()
     }
+    /// Weight of feather point.
     pub fn set_weight(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight", v)
     }
+    /// Selection status.
     pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
+    /// Selection status.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }

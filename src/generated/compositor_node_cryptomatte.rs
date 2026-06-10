@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Deprecated. Use Cryptomatte Node instead.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeCryptomatte<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,24 +66,30 @@ impl<'py> CompositorNodeCryptomatte<'py> {
   pub fn unbind(self) -> CompositorNodeCryptomattePy {
      CompositorNodeCryptomattePy(self.0.unbind())
   }
+    /// List of object and material crypto IDs to include in matte.
     pub fn get_matte_id(&self) -> PyResult<String> {
         let x = self.bound().getattr("matte_id")?;
         x.extract()
     }
+    /// List of object and material crypto IDs to include in matte.
     pub fn set_matte_id(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("matte_id", v)
     }
+    /// Add object or material to matte, by picking a color from the Pick output.
     pub fn get_add(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("add")?;
         x.extract()
     }
+    /// Add object or material to matte, by picking a color from the Pick output.
     pub fn set_add(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("add", v)
     }
+    /// Remove object or material from matte, by picking a color from the Pick output.
     pub fn get_remove(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("remove")?;
         x.extract()
     }
+    /// Remove object or material from matte, by picking a color from the Pick output.
     pub fn set_remove(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("remove", v)
     }

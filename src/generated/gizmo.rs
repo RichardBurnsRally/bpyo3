@@ -567,6 +567,7 @@ impl BpyPropCollectionTarget for SetGizmoTarget {
     }
 }
 
+/// Collection of gizmos.
 #[derive(Clone, Debug)]
 pub struct Gizmo<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -630,6 +631,7 @@ impl<'py> Gizmo<'py> {
     pub fn set_bl_idname(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_idname", v)
     }
+    /// Gizmo group this gizmo is a member of.
     pub fn get_group(&self) -> PyResult<GizmoGroup<'py>> {
         let x = self.bound().getattr("group")?;
         if x.is_none() {
@@ -704,10 +706,12 @@ impl<'py> Gizmo<'py> {
     pub fn set_line_width(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("line_width", v)
     }
+    /// Depth bias used for selection.
     pub fn get_select_bias(&self) -> PyResult<f32> {
         let x = self.bound().getattr("select_bias")?;
         x.extract()
     }
+    /// Depth bias used for selection.
     pub fn set_select_bias(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("select_bias", v)
     }
@@ -725,10 +729,12 @@ impl<'py> Gizmo<'py> {
     pub fn set_hide_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide_select", v)
     }
+    /// Ignore the key-map for this gizmo.
     pub fn get_hide_keymap(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide_keymap")?;
         x.extract()
     }
+    /// Ignore the key-map for this gizmo.
     pub fn set_hide_keymap(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide_keymap", v)
     }
@@ -746,59 +752,75 @@ impl<'py> Gizmo<'py> {
     pub fn set_use_draw_hover(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_draw_hover", v)
     }
+    /// Show while dragging.
     pub fn get_use_draw_modal(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_draw_modal")?;
         x.extract()
     }
+    /// Show while dragging.
     pub fn set_use_draw_modal(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_draw_modal", v)
     }
+    /// Show an indicator for the current value while dragging.
     pub fn get_use_draw_value(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_draw_value")?;
         x.extract()
     }
+    /// Show an indicator for the current value while dragging.
     pub fn set_use_draw_value(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_draw_value", v)
     }
+    /// Scale the offset matrix (use to apply screen-space offset).
     pub fn get_use_draw_offset_scale(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_draw_offset_scale")?;
         x.extract()
     }
+    /// Scale the offset matrix (use to apply screen-space offset).
     pub fn set_use_draw_offset_scale(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_draw_offset_scale", v)
     }
+    /// Use scale when calculating the matrix.
     pub fn get_use_draw_scale(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_draw_scale")?;
         x.extract()
     }
+    /// Use scale when calculating the matrix.
     pub fn set_use_draw_scale(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_draw_scale", v)
     }
+    /// Don't write into the depth buffer.
     pub fn get_use_select_background(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_select_background")?;
         x.extract()
     }
+    /// Don't write into the depth buffer.
     pub fn set_use_select_background(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_select_background", v)
     }
+    /// Merge active tool properties on activation (does not overwrite existing).
     pub fn get_use_operator_tool_properties(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_operator_tool_properties")?;
         x.extract()
     }
+    /// Merge active tool properties on activation (does not overwrite existing).
     pub fn set_use_operator_tool_properties(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_operator_tool_properties", v)
     }
+    /// When highlighted, do not pass events through to be handled by other keymaps.
     pub fn get_use_event_handle_all(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_event_handle_all")?;
         x.extract()
     }
+    /// When highlighted, do not pass events through to be handled by other keymaps.
     pub fn set_use_event_handle_all(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_event_handle_all", v)
     }
+    /// Use tooltips when hovering over this gizmo.
     pub fn get_use_tooltip(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_tooltip")?;
         x.extract()
     }
+    /// Use tooltips when hovering over this gizmo.
     pub fn set_use_tooltip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_tooltip", v)
     }
@@ -924,6 +946,7 @@ impl<'py> Gizmo<'py> {
         let result = self.bound().call_method("select_refresh", args, None)?;
         Ok(())
     }
+    /// Draw a box.
     pub fn draw_preset_box(
         &self,
         matrix: [[f32; 4]; 4],
@@ -941,6 +964,7 @@ impl<'py> Gizmo<'py> {
         let result = self.bound().call_method("draw_preset_box", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Draw a box.
     pub fn draw_preset_arrow(
         &self,
         matrix: [[f32; 4]; 4],
@@ -962,6 +986,7 @@ impl<'py> Gizmo<'py> {
         let result = self.bound().call_method("draw_preset_arrow", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Draw a box.
     pub fn draw_preset_circle(
         &self,
         matrix: [[f32; 4]; 4],
@@ -1004,6 +1029,7 @@ impl<'py> Gizmo<'py> {
         let result = self.bound().call_method("target_set_prop", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Operator to run when activating the gizmo (overrides property targets).
     pub fn target_set_operator(
         &self,
         operator: &str,

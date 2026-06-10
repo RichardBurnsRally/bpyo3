@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum DtMethodEdgeItems {
+    /// Copy from identical topology meshes.
     Topology,
+    /// Copy from most similar edge (edge which vertices are the closest of destination edge's ones).
     VertNearest,
+    /// Copy from closest edge (using midpoints).
     Nearest,
+    /// Copy from closest edge of closest face (using midpoints).
     PolyNearest,
+    /// Interpolate all source edges hit by the projection of destination one along its own normal (from vertices).
     EdgeinterpVnorproj,
 }
 impl DtMethodEdgeItems {

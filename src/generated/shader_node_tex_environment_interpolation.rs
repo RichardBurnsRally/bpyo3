@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeTexEnvironmentInterpolation {
+    /// Linear interpolation.
     Linear,
+    /// No interpolation (sample closest texel).
     Closest,
+    /// Cubic interpolation.
     Cubic,
+    /// Bicubic when magnifying, else bilinear (OSL only).
     Smart,
 }
 impl ShaderNodeTexEnvironmentInterpolation {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Input properties of a Gizmo Group.
 #[derive(Clone, Debug)]
 pub struct GizmoGroupProperties<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> GizmoGroupProperties<'py> {
   pub fn unbind(self) -> GizmoGroupPropertiesPy {
      GizmoGroupPropertiesPy(self.0.unbind())
   }
+    /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.
     pub fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,

@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesDeviceSettingsType {
+    /// CPU.
     Cpu,
+    /// CUDA.
     Cuda,
+    /// OptiX.
     Optix,
+    /// HIP.
     Hip,
+    /// Metal.
     Metal,
+    /// oneAPI.
     Oneapi,
 }
 impl CyclesDeviceSettingsType {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Bright/contrast modifier data for sequence strip.
 #[derive(Clone, Debug)]
 pub struct BrightContrastModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,17 +64,21 @@ impl<'py> BrightContrastModifier<'py> {
   pub fn unbind(self) -> BrightContrastModifierPy {
      BrightContrastModifierPy(self.0.unbind())
   }
+    /// Adjust the luminosity of the colors.
     pub fn get_bright(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bright")?;
         x.extract()
     }
+    /// Adjust the luminosity of the colors.
     pub fn set_bright(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bright", v)
     }
+    /// Adjust the difference in luminosity between pixels.
     pub fn get_contrast(&self) -> PyResult<f32> {
         let x = self.bound().getattr("contrast")?;
         x.extract()
     }
+    /// Adjust the difference in luminosity between pixels.
     pub fn set_contrast(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("contrast", v)
     }

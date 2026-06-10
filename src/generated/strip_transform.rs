@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Transform parameters for a sequence strip.
 #[derive(Clone, Debug)]
 pub struct StripTransform<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,52 +63,66 @@ impl<'py> StripTransform<'py> {
   pub fn unbind(self) -> StripTransformPy {
      StripTransformPy(self.0.unbind())
   }
+    /// Scale along X axis.
     pub fn get_scale_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale_x")?;
         x.extract()
     }
+    /// Scale along X axis.
     pub fn set_scale_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale_x", v)
     }
+    /// Scale along Y axis.
     pub fn get_scale_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale_y")?;
         x.extract()
     }
+    /// Scale along Y axis.
     pub fn set_scale_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale_y", v)
     }
+    /// Move along X axis.
     pub fn get_offset_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset_x")?;
         x.extract()
     }
+    /// Move along X axis.
     pub fn set_offset_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset_x", v)
     }
+    /// Move along Y axis.
     pub fn get_offset_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset_y")?;
         x.extract()
     }
+    /// Move along Y axis.
     pub fn set_offset_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset_y", v)
     }
+    /// Rotate around image center.
     pub fn get_rotation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
+    /// Rotate around image center.
     pub fn set_rotation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("rotation", v)
     }
+    /// Origin of image for transformation.
     pub fn get_origin(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("origin")?;
         x.extract()
     }
+    /// Origin of image for transformation.
     pub fn set_origin(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("origin", v)
     }
+    /// Type of filter to use for image transformation.
     pub fn get_filter(&self) -> PyResult<StripTransformFilter> {
         let x = self.bound().getattr("filter")?;
         x.extract()
     }
+    /// Type of filter to use for image transformation.
     pub fn set_filter(&self, v: StripTransformFilter) -> PyResult<()> {
         self.bound().setattr("filter", v)
     }

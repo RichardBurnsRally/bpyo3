@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeBsdfSheenDistribution {
+    /// Classic Ashikhmin velvet (legacy model).
     Ashikhmin,
+    /// Microflake-based model of multiple scattering between normal-oriented fibers.
     Microfiber,
 }
 impl ShaderNodeBsdfSheenDistribution {

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SubsurfModifierAdaptiveSpace {
+    /// Subdivide polygons to reach a specified pixel size on screen.
     Pixel,
+    /// Subdivide to reach a specified edge length in object space. This is required to use adaptive subdivision for instanced meshes.
     Object,
 }
 impl SubsurfModifierAdaptiveSpace {

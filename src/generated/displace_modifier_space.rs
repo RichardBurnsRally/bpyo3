@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum DisplaceModifierSpace {
+    /// Direction is defined in local coordinates.
     Local,
+    /// Direction is defined in global coordinates.
     Global,
 }
 impl DisplaceModifierSpace {

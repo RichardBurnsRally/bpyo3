@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Storage of an operator being executed, or registered after execution.
 #[derive(Clone, Debug)]
 pub struct GizmoGroup<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -76,17 +77,21 @@ impl<'py> GizmoGroup<'py> {
     pub fn set_bl_label(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_label", v)
     }
+    /// The space where the panel is going to be used in.
     pub fn get_bl_space_type(&self) -> PyResult<SpaceTypeItems> {
         let x = self.bound().getattr("bl_space_type")?;
         x.extract()
     }
+    /// The space where the panel is going to be used in.
     pub fn set_bl_space_type(&self, v: SpaceTypeItems) -> PyResult<()> {
         self.bound().setattr("bl_space_type", v)
     }
+    /// The region where the panel is going to be used in.
     pub fn get_bl_region_type(&self) -> PyResult<RegionTypeItems> {
         let x = self.bound().getattr("bl_region_type")?;
         x.extract()
     }
+    /// The region where the panel is going to be used in.
     pub fn set_bl_region_type(&self, v: RegionTypeItems) -> PyResult<()> {
         self.bound().setattr("bl_region_type", v)
     }
@@ -97,10 +102,12 @@ impl<'py> GizmoGroup<'py> {
     pub fn set_bl_owner_id(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_owner_id", v)
     }
+    /// Options for this operator type.
     pub fn get_bl_options(&self) -> PyResult<HashSet<GizmoGroupBlOptions>> {
         let x = self.bound().getattr("bl_options")?;
         x.extract()
     }
+    /// Options for this operator type.
     pub fn set_bl_options(&self, v: HashSet<GizmoGroupBlOptions>) -> PyResult<()> {
         self.bound().setattr("bl_options", v)
     }
@@ -108,10 +115,12 @@ impl<'py> GizmoGroup<'py> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// List of gizmos in the Gizmo Map.
     pub fn get_gizmos(&self) -> PyResult<Gizmos<'py>> {
         let x = self.bound().getattr("gizmos")?;
         x.extract()
     }
+    /// Create gizmos function for the gizmo group.
     pub fn setup(
         &self,
         context: &Context<'py>,
@@ -124,6 +133,7 @@ impl<'py> GizmoGroup<'py> {
         let result = self.bound().call_method("setup", args, None)?;
         Ok(())
     }
+    /// Refresh data (called on common state changes such as selection).
     pub fn refresh(
         &self,
         context: &Context<'py>,
@@ -136,6 +146,7 @@ impl<'py> GizmoGroup<'py> {
         let result = self.bound().call_method("refresh", args, None)?;
         Ok(())
     }
+    /// Run before each redraw.
     pub fn draw_prepare(
         &self,
         context: &Context<'py>,
@@ -148,6 +159,7 @@ impl<'py> GizmoGroup<'py> {
         let result = self.bound().call_method("draw_prepare", args, None)?;
         Ok(())
     }
+    /// Run before invoke.
     pub fn invoke_prepare(
         &self,
         context: &Context<'py>,

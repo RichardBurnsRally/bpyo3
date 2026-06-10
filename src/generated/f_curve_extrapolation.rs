@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FCurveExtrapolation {
+    /// Hold values of endpoint keyframes.
     Constant,
+    /// Use slope of curve leading in/out of endpoint keyframes.
     Linear,
 }
 impl FCurveExtrapolation {

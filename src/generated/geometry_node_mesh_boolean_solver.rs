@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeMeshBooleanSolver {
+    /// Slower solver with the best results for coplanar faces.
     Exact,
+    /// Simple solver with good performance, without support for overlapping geometry.
     Float,
+    /// Fastest solver that works only on manifold meshes but gives better results.
     Manifold,
 }
 impl GeometryNodeMeshBooleanSolver {

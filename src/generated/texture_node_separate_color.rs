@@ -65,10 +65,12 @@ impl<'py> TextureNodeSeparateColor<'py> {
   pub fn unbind(self) -> TextureNodeSeparateColorPy {
      TextureNodeSeparateColorPy(self.0.unbind())
   }
+    /// Mode of color processing.
     pub fn get_mode(&self) -> PyResult<NodeCombsepColorItems> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Mode of color processing.
     pub fn set_mode(&self, v: NodeCombsepColorItems) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }

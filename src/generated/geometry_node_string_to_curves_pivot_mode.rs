@@ -15,12 +15,19 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeStringToCurvesPivotMode {
+    /// Midpoint.
     Midpoint,
+    /// Top Left.
     TopLeft,
+    /// Top Center.
     TopCenter,
+    /// Top Right.
     TopRight,
+    /// Bottom Left.
     BottomLeft,
+    /// Bottom Center.
     BottomCenter,
+    /// Bottom Right.
     BottomRight,
 }
 impl GeometryNodeStringToCurvesPivotMode {

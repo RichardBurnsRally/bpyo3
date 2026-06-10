@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of RetimingKey.
 #[derive(Clone, Debug)]
 pub struct RetimingKeys<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> RetimingKeys<'py> {
   pub fn unbind(self) -> RetimingKeysPy {
      RetimingKeysPy(self.0.unbind())
   }
+    /// Add retiming key.
     pub fn add(
         &self,
         timeline_frame: Option<i64>,
@@ -77,6 +79,7 @@ impl<'py> RetimingKeys<'py> {
         let result = self.bound().call_method("add", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove all retiming keys.
     pub fn reset(
         &self,
     ) -> PyResult<()>

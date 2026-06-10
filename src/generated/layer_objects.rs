@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collections of objects.
 #[derive(Clone, Debug)]
 pub struct LayerObjects<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,13 +63,16 @@ impl<'py> LayerObjects<'py> {
   pub fn unbind(self) -> LayerObjectsPy {
      LayerObjectsPy(self.0.unbind())
   }
+    /// Active object for this layer.
     pub fn get_active(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active object for this layer.
     pub fn set_active(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// All the selected objects of this layer.
     pub fn get_selected(&self) -> PyResult<BpyPropCollection<'py, Object<'py>>> {
         let x = self.bound().getattr("selected")?;
         x.extract()

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the view direction and location of the 3D viewport.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeViewportTransform<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

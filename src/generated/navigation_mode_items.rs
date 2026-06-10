@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NavigationModeItems {
+    /// Interactively walk or free navigate around the scene.
     Walk,
+    /// Use fly dynamics to navigate the scene.
     Fly,
 }
 impl NavigationModeItems {

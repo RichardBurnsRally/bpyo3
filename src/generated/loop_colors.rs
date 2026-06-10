@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of vertex colors.
 #[derive(Clone, Debug)]
 pub struct LoopColors<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,20 +63,25 @@ impl<'py> LoopColors<'py> {
   pub fn unbind(self) -> LoopColorsPy {
      LoopColorsPy(self.0.unbind())
   }
+    /// Active vertex color layer.
     pub fn get_active(&self) -> PyResult<Option<MeshLoopColorLayer<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active vertex color layer.
     pub fn set_active(&self, v: Option<&MeshLoopColorLayer<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Active vertex color index.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Active vertex color index.
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
+    /// Add a vertex color layer to Mesh.
     pub fn new(
         &self,
         name: Option<&str>,
@@ -95,6 +101,7 @@ impl<'py> LoopColors<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove a vertex color layer.
     pub fn remove(
         &self,
         layer: &MeshLoopColorLayer<'py>,

@@ -15,14 +15,23 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NodeBooleanMathItems {
+    /// True when both inputs are true.
     And,
+    /// True when at least one input is true.
     Or,
+    /// Opposite of the input.
     Not,
+    /// True when at least one input is false.
     Nand,
+    /// True when both inputs are false.
     Nor,
+    /// True when both inputs are equal (exclusive nor).
     Xnor,
+    /// True when both inputs are different (exclusive or).
     Xor,
+    /// True unless the first input is true and the second is false.
     Imply,
+    /// True when the first input is true and the second is false (not imply).
     Nimply,
 }
 impl NodeBooleanMathItems {

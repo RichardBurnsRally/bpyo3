@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// RGBA color socket of a node.
 #[derive(Clone, Debug)]
 pub struct NodeSocketColor<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,10 +65,12 @@ impl<'py> NodeSocketColor<'py> {
   pub fn unbind(self) -> NodeSocketColorPy {
      NodeSocketColorPy(self.0.unbind())
   }
+    /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
+    /// Input value used for unconnected socket.
     pub fn set_default_value(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }

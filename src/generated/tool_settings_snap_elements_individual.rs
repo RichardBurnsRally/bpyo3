@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ToolSettingsSnapElementsIndividual {
+    /// Snap by projecting onto faces.
     FaceProject,
+    /// Snap to nearest point on faces.
     FaceNearest,
 }
 impl ToolSettingsSnapElementsIndividual {

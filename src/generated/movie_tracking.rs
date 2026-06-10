@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Match-moving data for tracking.
 #[derive(Clone, Debug)]
 pub struct MovieTracking<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -76,10 +77,12 @@ impl<'py> MovieTracking<'py> {
         }
         x.extract()
     }
+    /// Collection of tracks in this tracking data object. Deprecated, use objects[name].tracks.
     pub fn get_tracks(&self) -> PyResult<MovieTrackingTracks<'py>> {
         let x = self.bound().getattr("tracks")?;
         x.extract()
     }
+    /// Collection of plane tracks in this tracking data object. Deprecated, use objects[name].plane_tracks.
     pub fn get_plane_tracks(&self) -> PyResult<MovieTrackingPlaneTracks<'py>> {
         let x = self.bound().getattr("plane_tracks")?;
         x.extract()
@@ -98,14 +101,17 @@ impl<'py> MovieTracking<'py> {
         }
         x.extract()
     }
+    /// Collection of objects in this tracking data object.
     pub fn get_objects(&self) -> PyResult<MovieTrackingObjects<'py>> {
         let x = self.bound().getattr("objects")?;
         x.extract()
     }
+    /// Index of active object.
     pub fn get_active_object_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_object_index")?;
         x.extract()
     }
+    /// Index of active object.
     pub fn set_active_object_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_object_index", v)
     }

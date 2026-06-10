@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// A single-socket organization tool that supports one input and multiple outputs.
 #[derive(Clone, Debug)]
 pub struct NodeReroute<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

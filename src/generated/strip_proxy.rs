@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Proxy parameters for a sequence strip.
 #[derive(Clone, Debug)]
 pub struct StripProxy<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,87 +63,111 @@ impl<'py> StripProxy<'py> {
   pub fn unbind(self) -> StripProxyPy {
      StripProxyPy(self.0.unbind())
   }
+    /// Location to store the proxy files.
     pub fn get_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("directory")?;
         x.extract()
     }
+    /// Location to store the proxy files.
     pub fn set_directory(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("directory", v)
     }
+    /// Location of custom proxy file.
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
+    /// Location of custom proxy file.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
+    /// Overwrite existing proxy files when building.
     pub fn get_use_overwrite(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_overwrite")?;
         x.extract()
     }
+    /// Overwrite existing proxy files when building.
     pub fn set_use_overwrite(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_overwrite", v)
     }
+    /// Build 25% proxy resolution.
     pub fn get_build_25(&self) -> PyResult<bool> {
         let x = self.bound().getattr("build_25")?;
         x.extract()
     }
+    /// Build 25% proxy resolution.
     pub fn set_build_25(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("build_25", v)
     }
+    /// Build 50% proxy resolution.
     pub fn get_build_50(&self) -> PyResult<bool> {
         let x = self.bound().getattr("build_50")?;
         x.extract()
     }
+    /// Build 50% proxy resolution.
     pub fn set_build_50(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("build_50", v)
     }
+    /// Build 75% proxy resolution.
     pub fn get_build_75(&self) -> PyResult<bool> {
         let x = self.bound().getattr("build_75")?;
         x.extract()
     }
+    /// Build 75% proxy resolution.
     pub fn set_build_75(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("build_75", v)
     }
+    /// Build 100% proxy resolution.
     pub fn get_build_100(&self) -> PyResult<bool> {
         let x = self.bound().getattr("build_100")?;
         x.extract()
     }
+    /// Build 100% proxy resolution.
     pub fn set_build_100(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("build_100", v)
     }
+    /// Build record run time code index.
     pub fn get_build_record_run(&self) -> PyResult<bool> {
         let x = self.bound().getattr("build_record_run")?;
         x.extract()
     }
+    /// Build record run time code index.
     pub fn set_build_record_run(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("build_record_run", v)
     }
+    /// Quality of proxies to build.
     pub fn get_quality(&self) -> PyResult<i64> {
         let x = self.bound().getattr("quality")?;
         x.extract()
     }
+    /// Quality of proxies to build.
     pub fn set_quality(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("quality", v)
     }
+    /// Method for reading the inputs timecode.
     pub fn get_timecode(&self) -> PyResult<StripProxyTimecode> {
         let x = self.bound().getattr("timecode")?;
         x.extract()
     }
+    /// Method for reading the inputs timecode.
     pub fn set_timecode(&self, v: StripProxyTimecode) -> PyResult<()> {
         self.bound().setattr("timecode", v)
     }
+    /// Use a custom directory to store data.
     pub fn get_use_proxy_custom_directory(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_proxy_custom_directory")?;
         x.extract()
     }
+    /// Use a custom directory to store data.
     pub fn set_use_proxy_custom_directory(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_proxy_custom_directory", v)
     }
+    /// Use a custom file to read proxy data from.
     pub fn get_use_proxy_custom_file(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_proxy_custom_file")?;
         x.extract()
     }
+    /// Use a custom file to read proxy data from.
     pub fn set_use_proxy_custom_file(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_proxy_custom_file", v)
     }

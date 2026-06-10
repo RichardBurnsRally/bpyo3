@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of UV map layers.
 #[derive(Clone, Debug)]
 pub struct UVLoopLayers<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,20 +63,25 @@ impl<'py> UVLoopLayers<'py> {
   pub fn unbind(self) -> UVLoopLayersPy {
      UVLoopLayersPy(self.0.unbind())
   }
+    /// Active UV Map layer.
     pub fn get_active(&self) -> PyResult<Option<MeshUVLoopLayer<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active UV Map layer.
     pub fn set_active(&self, v: Option<&MeshUVLoopLayer<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Active UV map index.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Active UV map index.
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
+    /// Add a UV map layer to Mesh.
     pub fn new(
         &self,
         name: Option<&str>,
@@ -95,6 +101,7 @@ impl<'py> UVLoopLayers<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove a UV map layer.
     pub fn remove(
         &self,
         layer: &MeshUVLoopLayer<'py>,

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Settings for object participating in Rigid Body Simulation.
 #[derive(Clone, Debug)]
 pub struct RigidBodyObject<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,129 +63,165 @@ impl<'py> RigidBodyObject<'py> {
   pub fn unbind(self) -> RigidBodyObjectPy {
      RigidBodyObjectPy(self.0.unbind())
   }
+    /// Role of object in Rigid Body Simulations.
     pub fn get_type(&self) -> PyResult<RigidbodyObjectTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Role of object in Rigid Body Simulations.
     pub fn set_type(&self, v: RigidbodyObjectTypeItems) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
+    /// Source of the mesh used to create collision shape.
     pub fn get_mesh_source(&self) -> PyResult<RigidBodyObjectMeshSource> {
         let x = self.bound().getattr("mesh_source")?;
         x.extract()
     }
+    /// Source of the mesh used to create collision shape.
     pub fn set_mesh_source(&self, v: RigidBodyObjectMeshSource) -> PyResult<()> {
         self.bound().setattr("mesh_source", v)
     }
+    /// Rigid Body actively participates to the simulation.
     pub fn get_enabled(&self) -> PyResult<bool> {
         let x = self.bound().getattr("enabled")?;
         x.extract()
     }
+    /// Rigid Body actively participates to the simulation.
     pub fn set_enabled(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("enabled", v)
     }
+    /// Collision Shape of object in Rigid Body Simulations.
     pub fn get_collision_shape(&self) -> PyResult<RigidbodyObjectShapeItems> {
         let x = self.bound().getattr("collision_shape")?;
         x.extract()
     }
+    /// Collision Shape of object in Rigid Body Simulations.
     pub fn set_collision_shape(&self, v: RigidbodyObjectShapeItems) -> PyResult<()> {
         self.bound().setattr("collision_shape", v)
     }
+    /// Allow rigid body to be controlled by the animation system.
     pub fn get_kinematic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("kinematic")?;
         x.extract()
     }
+    /// Allow rigid body to be controlled by the animation system.
     pub fn set_kinematic(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("kinematic", v)
     }
+    /// Rigid body deforms during simulation.
     pub fn get_use_deform(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_deform")?;
         x.extract()
     }
+    /// Rigid body deforms during simulation.
     pub fn set_use_deform(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_deform", v)
     }
+    /// How much the object 'weighs' irrespective of gravity.
     pub fn get_mass(&self) -> PyResult<f32> {
         let x = self.bound().getattr("mass")?;
         x.extract()
     }
+    /// How much the object 'weighs' irrespective of gravity.
     pub fn set_mass(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("mass", v)
     }
+    /// Enable deactivation of resting rigid bodies (increases performance and stability but can cause glitches).
     pub fn get_use_deactivation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_deactivation")?;
         x.extract()
     }
+    /// Enable deactivation of resting rigid bodies (increases performance and stability but can cause glitches).
     pub fn set_use_deactivation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_deactivation", v)
     }
+    /// Deactivate rigid body at the start of the simulation.
     pub fn get_use_start_deactivated(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_start_deactivated")?;
         x.extract()
     }
+    /// Deactivate rigid body at the start of the simulation.
     pub fn set_use_start_deactivated(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_start_deactivated", v)
     }
+    /// Linear Velocity below which simulation stops simulating object.
     pub fn get_deactivate_linear_velocity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("deactivate_linear_velocity")?;
         x.extract()
     }
+    /// Linear Velocity below which simulation stops simulating object.
     pub fn set_deactivate_linear_velocity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("deactivate_linear_velocity", v)
     }
+    /// Angular Velocity below which simulation stops simulating object.
     pub fn get_deactivate_angular_velocity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("deactivate_angular_velocity")?;
         x.extract()
     }
+    /// Angular Velocity below which simulation stops simulating object.
     pub fn set_deactivate_angular_velocity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("deactivate_angular_velocity", v)
     }
+    /// Amount of linear velocity that is lost over time.
     pub fn get_linear_damping(&self) -> PyResult<f32> {
         let x = self.bound().getattr("linear_damping")?;
         x.extract()
     }
+    /// Amount of linear velocity that is lost over time.
     pub fn set_linear_damping(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("linear_damping", v)
     }
+    /// Amount of angular velocity that is lost over time.
     pub fn get_angular_damping(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angular_damping")?;
         x.extract()
     }
+    /// Amount of angular velocity that is lost over time.
     pub fn set_angular_damping(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angular_damping", v)
     }
+    /// Resistance of object to movement.
     pub fn get_friction(&self) -> PyResult<f32> {
         let x = self.bound().getattr("friction")?;
         x.extract()
     }
+    /// Resistance of object to movement.
     pub fn set_friction(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("friction", v)
     }
+    /// Tendency of object to bounce after colliding with another (0 = stays still, 1 = perfectly elastic).
     pub fn get_restitution(&self) -> PyResult<f32> {
         let x = self.bound().getattr("restitution")?;
         x.extract()
     }
+    /// Tendency of object to bounce after colliding with another (0 = stays still, 1 = perfectly elastic).
     pub fn set_restitution(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("restitution", v)
     }
+    /// Use custom collision margin (some shapes will have a visible gap around them).
     pub fn get_use_margin(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_margin")?;
         x.extract()
     }
+    /// Use custom collision margin (some shapes will have a visible gap around them).
     pub fn set_use_margin(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_margin", v)
     }
+    /// Threshold of distance near surface where collisions are still considered (best results when non-zero).
     pub fn get_collision_margin(&self) -> PyResult<f32> {
         let x = self.bound().getattr("collision_margin")?;
         x.extract()
     }
+    /// Threshold of distance near surface where collisions are still considered (best results when non-zero).
     pub fn set_collision_margin(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("collision_margin", v)
     }
+    /// Collision collections rigid body belongs to.
     pub fn get_collision_collections(&self) -> PyResult<[bool; 20]> {
         let x = self.bound().getattr("collision_collections")?;
         x.extract()
     }
+    /// Collision collections rigid body belongs to.
     pub fn set_collision_collections(&self, v: [bool; 20]) -> PyResult<()> {
         self.bound().setattr("collision_collections", v)
     }

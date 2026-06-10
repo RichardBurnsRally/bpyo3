@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Map values to 0 to 1 range, based on the minimum and maximum pixel values.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeNormalize<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

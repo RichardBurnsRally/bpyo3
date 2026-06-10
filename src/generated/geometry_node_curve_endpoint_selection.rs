@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Provide a selection for an arbitrary number of endpoints in each spline.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCurveEndpointSelection<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

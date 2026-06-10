@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Gaussian Blur effect.
 #[derive(Clone, Debug)]
 pub struct ShaderFxBlur<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,31 +64,39 @@ impl<'py> ShaderFxBlur<'py> {
   pub fn unbind(self) -> ShaderFxBlurPy {
      ShaderFxBlurPy(self.0.unbind())
   }
+    /// Factor of Blur.
     pub fn get_size(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
+    /// Factor of Blur.
     pub fn set_size(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
+    /// Number of Blur Samples (zero, disable blur).
     pub fn get_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("samples")?;
         x.extract()
     }
+    /// Number of Blur Samples (zero, disable blur).
     pub fn set_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("samples", v)
     }
+    /// Rotation of the effect.
     pub fn get_rotation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
+    /// Rotation of the effect.
     pub fn set_rotation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("rotation", v)
     }
+    /// Blur using camera depth of field.
     pub fn get_use_dof_mode(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_dof_mode")?;
         x.extract()
     }
+    /// Blur using camera depth of field.
     pub fn set_use_dof_mode(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_dof_mode", v)
     }

@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetLineStyleAlphaModifierTarget {
     }
 }
 
+/// Base type to define alpha transparency modifiers.
 #[derive(Clone, Debug)]
 pub struct LineStyleAlphaModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -96,11 +97,14 @@ impl<'py> LineStyleAlphaModifier<'py> {
      LineStyleAlphaModifierPy(self.0.unbind())
   }
 }
+/// Base type to define alpha transparency modifiers.
 pub trait IsLineStyleAlphaModifier<'py>: IsLineStyleModifier<'py> {
+    /// Name of the modifier.
     fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Name of the modifier.
     fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }

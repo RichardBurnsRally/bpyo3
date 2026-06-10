@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// VR navigation settings.
 #[derive(Clone, Debug)]
 pub struct XrNavigation<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,38 +63,48 @@ impl<'py> XrNavigation<'py> {
   pub fn unbind(self) -> XrNavigationPy {
      XrNavigationPy(self.0.unbind())
   }
+    /// Intensity of vignette that appears when moving.
     pub fn get_vignette_intensity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("vignette_intensity")?;
         x.extract()
     }
+    /// Intensity of vignette that appears when moving.
     pub fn set_vignette_intensity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("vignette_intensity", v)
     }
+    /// Turn speed in degrees per second.
     pub fn get_turn_speed(&self) -> PyResult<f32> {
         let x = self.bound().getattr("turn_speed")?;
         x.extract()
     }
+    /// Turn speed in degrees per second.
     pub fn set_turn_speed(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("turn_speed", v)
     }
+    /// Amount in degrees per turn when using snap turn.
     pub fn get_turn_amount(&self) -> PyResult<f32> {
         let x = self.bound().getattr("turn_amount")?;
         x.extract()
     }
+    /// Amount in degrees per turn when using snap turn.
     pub fn set_turn_amount(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("turn_amount", v)
     }
+    /// Instantly rotates the camera by a fixed angle instead of smoothly turning.
     pub fn get_snap_turn(&self) -> PyResult<bool> {
         let x = self.bound().getattr("snap_turn")?;
         x.extract()
     }
+    /// Instantly rotates the camera by a fixed angle instead of smoothly turning.
     pub fn set_snap_turn(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("snap_turn", v)
     }
+    /// Reverses the direction of rotation input.
     pub fn get_invert_rotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_rotation")?;
         x.extract()
     }
+    /// Reverses the direction of rotation input.
     pub fn set_invert_rotation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_rotation", v)
     }

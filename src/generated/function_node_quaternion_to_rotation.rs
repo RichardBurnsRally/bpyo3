@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Build a rotation from quaternion components.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeQuaternionToRotation<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a mesh on the XY plane with faces on the inside of input curves.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeFillCurve<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

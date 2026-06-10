@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a poly spline arc.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCurveArc<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeCurveArc<'py> {
   pub fn unbind(self) -> GeometryNodeCurveArcPy {
      GeometryNodeCurveArcPy(self.0.unbind())
   }
+    /// Method used to determine radius and placement.
     pub fn get_mode(&self) -> PyResult<GeometryNodeCurveArcMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Method used to determine radius and placement.
     pub fn set_mode(&self, v: GeometryNodeCurveArcMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }

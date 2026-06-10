@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Mist settings for a World data-block.
 #[derive(Clone, Debug)]
 pub struct WorldMistSettings<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,45 +63,57 @@ impl<'py> WorldMistSettings<'py> {
   pub fn unbind(self) -> WorldMistSettingsPy {
      WorldMistSettingsPy(self.0.unbind())
   }
+    /// Occlude objects with the environment color as they are further away.
     pub fn get_use_mist(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mist")?;
         x.extract()
     }
+    /// Occlude objects with the environment color as they are further away.
     pub fn set_use_mist(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mist", v)
     }
+    /// Overall minimum intensity of the mist effect.
     pub fn get_intensity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("intensity")?;
         x.extract()
     }
+    /// Overall minimum intensity of the mist effect.
     pub fn set_intensity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("intensity", v)
     }
+    /// Starting distance of the mist, measured from the camera.
     pub fn get_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("start")?;
         x.extract()
     }
+    /// Starting distance of the mist, measured from the camera.
     pub fn set_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("start", v)
     }
+    /// Distance over which the mist effect fades in.
     pub fn get_depth(&self) -> PyResult<f32> {
         let x = self.bound().getattr("depth")?;
         x.extract()
     }
+    /// Distance over which the mist effect fades in.
     pub fn set_depth(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("depth", v)
     }
+    /// Control how much mist density decreases with height.
     pub fn get_height(&self) -> PyResult<f32> {
         let x = self.bound().getattr("height")?;
         x.extract()
     }
+    /// Control how much mist density decreases with height.
     pub fn set_height(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("height", v)
     }
+    /// Type of transition used to fade mist.
     pub fn get_falloff(&self) -> PyResult<WorldMistSettingsFalloff> {
         let x = self.bound().getattr("falloff")?;
         x.extract()
     }
+    /// Type of transition used to fade mist.
     pub fn set_falloff(&self, v: WorldMistSettingsFalloff) -> PyResult<()> {
         self.bound().setattr("falloff", v)
     }

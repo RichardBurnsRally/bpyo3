@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of lattices.
 #[derive(Clone, Debug)]
 pub struct BlendDataLattices<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataLattices<'py> {
   pub fn unbind(self) -> BlendDataLatticesPy {
      BlendDataLatticesPy(self.0.unbind())
   }
+    /// Add a new lattice to the main database.
     pub fn new(
         &self,
         name: &str,
@@ -74,6 +76,7 @@ impl<'py> BlendDataLattices<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a lattice from the current blendfile.
     pub fn remove(
         &self,
         lattice: &Lattice<'py>,
@@ -99,6 +102,7 @@ impl<'py> BlendDataLattices<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

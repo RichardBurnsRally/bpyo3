@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum AttributeDomainOnlyMeshNoEdgeItems {
+    /// Attribute on point.
     Point,
+    /// Attribute on mesh faces.
     Face,
+    /// Attribute on mesh face corner.
     Corner,
 }
 impl AttributeDomainOnlyMeshNoEdgeItems {

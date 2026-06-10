@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FcurveAutoSmoothingItems {
+    /// Automatic handles only take immediately adjacent keys into account.
     None,
+    /// Automatic handles are adjusted to avoid jumps in acceleration, resulting in smoother curves. However, key changes may affect interpolation over a larger stretch of the curve..
     ContAccel,
 }
 impl FcurveAutoSmoothingItems {

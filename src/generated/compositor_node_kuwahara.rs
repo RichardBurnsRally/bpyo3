@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Apply smoothing filter that preserves edges, for stylized and painterly effects.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeKuwahara<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

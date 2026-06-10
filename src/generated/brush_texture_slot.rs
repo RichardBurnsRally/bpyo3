@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Texture slot for textures in a Brush data-block.
 #[derive(Clone, Debug)]
 pub struct BrushTextureSlot<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,10 +64,12 @@ impl<'py> BrushTextureSlot<'py> {
   pub fn unbind(self) -> BrushTextureSlotPy {
      BrushTextureSlotPy(self.0.unbind())
   }
+    /// Brush texture rotation.
     pub fn get_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle")?;
         x.extract()
     }
+    /// Brush texture rotation.
     pub fn set_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle", v)
     }
@@ -98,10 +101,12 @@ impl<'py> BrushTextureSlot<'py> {
     pub fn set_use_random(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_random", v)
     }
+    /// Brush texture random angle.
     pub fn get_random_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("random_angle")?;
         x.extract()
     }
+    /// Brush texture random angle.
     pub fn set_random_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("random_angle", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of Profile Points.
 #[derive(Clone, Debug)]
 pub struct CurveProfilePoints<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> CurveProfilePoints<'py> {
   pub fn unbind(self) -> CurveProfilePointsPy {
      CurveProfilePointsPy(self.0.unbind())
   }
+    /// Add point to the profile.
     pub fn add(
         &self,
         x: f32,
@@ -76,6 +78,7 @@ impl<'py> CurveProfilePoints<'py> {
         let result = self.bound().call_method("add", args, None)?;
         Ok(result.extract()?)
     }
+    /// Delete point from the profile.
     pub fn remove(
         &self,
         point: &CurveProfilePoint<'py>,

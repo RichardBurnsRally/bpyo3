@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Add lens flares, fog and glows around bright parts of the image.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeGlare<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

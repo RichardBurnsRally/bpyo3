@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeScriptMode {
+    /// Use internal text data-block.
     Internal,
+    /// Use external .osl or .oso file.
     External,
 }
 impl ShaderNodeScriptMode {

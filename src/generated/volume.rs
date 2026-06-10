@@ -150,6 +150,7 @@ impl BpyPropCollectionTarget for SetVolumeTarget {
     }
 }
 
+/// Volume data-block for 3D volume grids.
 #[derive(Clone, Debug)]
 pub struct Volume<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -200,10 +201,12 @@ impl<'py> Volume<'py> {
   pub fn unbind(self) -> VolumePy {
      VolumePy(self.0.unbind())
   }
+    /// Volume file used by this Volume data-block.
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
+    /// Volume file used by this Volume data-block.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
@@ -214,41 +217,52 @@ impl<'py> Volume<'py> {
         }
         x.extract()
     }
+    /// Whether the cache is separated in a series of files.
     pub fn get_is_sequence(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_sequence")?;
         x.extract()
     }
+    /// Whether the cache is separated in a series of files.
     pub fn set_is_sequence(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_sequence", v)
     }
+    /// Global starting frame of the sequence, assuming first has a #1.
     pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
+    /// Global starting frame of the sequence, assuming first has a #1.
     pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
+    /// Number of frames of the sequence to use.
     pub fn get_frame_duration(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_duration")?;
         x.extract()
     }
+    /// Number of frames of the sequence to use.
     pub fn set_frame_duration(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_duration", v)
     }
+    /// Offset the number of the frame to use in the animation.
     pub fn get_frame_offset(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_offset")?;
         x.extract()
     }
+    /// Offset the number of the frame to use in the animation.
     pub fn set_frame_offset(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_offset", v)
     }
+    /// Sequence playback mode.
     pub fn get_sequence_mode(&self) -> PyResult<VolumeSequenceMode> {
         let x = self.bound().getattr("sequence_mode")?;
         x.extract()
     }
+    /// Sequence playback mode.
     pub fn set_sequence_mode(&self, v: VolumeSequenceMode) -> PyResult<()> {
         self.bound().setattr("sequence_mode", v)
     }
+    /// 3D volume grids.
     pub fn get_grids(&self) -> PyResult<VolumeGrids<'py>> {
         let x = self.bound().getattr("grids")?;
         x.extract()
@@ -257,6 +271,7 @@ impl<'py> Volume<'py> {
         let x = self.bound().getattr("materials")?;
         x.extract()
     }
+    /// Volume display settings for 3D viewport.
     pub fn get_display(&self) -> PyResult<VolumeDisplay<'py>> {
         let x = self.bound().getattr("display")?;
         if x.is_none() {
@@ -264,6 +279,7 @@ impl<'py> Volume<'py> {
         }
         x.extract()
     }
+    /// Volume render settings for 3D viewport.
     pub fn get_render(&self) -> PyResult<VolumeRender<'py>> {
         let x = self.bound().getattr("render")?;
         if x.is_none() {
@@ -271,39 +287,49 @@ impl<'py> Volume<'py> {
         }
         x.extract()
     }
+    /// Name of the velocity field, or the base name if the velocity is split into multiple grids.
     pub fn get_velocity_grid(&self) -> PyResult<String> {
         let x = self.bound().getattr("velocity_grid")?;
         x.extract()
     }
+    /// Name of the velocity field, or the base name if the velocity is split into multiple grids.
     pub fn set_velocity_grid(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("velocity_grid", v)
     }
+    /// Define how the velocity vectors are interpreted with regard to time, 'frame' means the delta time is 1 frame, 'second' means the delta time is 1 / FPS.
     pub fn get_velocity_unit(&self) -> PyResult<VelocityUnitItems> {
         let x = self.bound().getattr("velocity_unit")?;
         x.extract()
     }
+    /// Define how the velocity vectors are interpreted with regard to time, 'frame' means the delta time is 1 frame, 'second' means the delta time is 1 / FPS.
     pub fn set_velocity_unit(&self, v: VelocityUnitItems) -> PyResult<()> {
         self.bound().setattr("velocity_unit", v)
     }
+    /// Factor to control the amount of motion blur.
     pub fn get_velocity_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("velocity_scale")?;
         x.extract()
     }
+    /// Factor to control the amount of motion blur.
     pub fn set_velocity_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("velocity_scale", v)
     }
+    /// Name of the grid for the X axis component of the velocity field if it was split into multiple grids.
     pub fn get_velocity_x_grid(&self) -> PyResult<String> {
         let x = self.bound().getattr("velocity_x_grid")?;
         x.extract()
     }
+    /// Name of the grid for the Y axis component of the velocity field if it was split into multiple grids.
     pub fn get_velocity_y_grid(&self) -> PyResult<String> {
         let x = self.bound().getattr("velocity_y_grid")?;
         x.extract()
     }
+    /// Name of the grid for the Z axis component of the velocity field if it was split into multiple grids.
     pub fn get_velocity_z_grid(&self) -> PyResult<String> {
         let x = self.bound().getattr("velocity_z_grid")?;
         x.extract()
     }
+    /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         if x.is_none() {

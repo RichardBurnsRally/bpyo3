@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum VertexWeightProximityModifierProximityMode {
+    /// Use distance between affected and target objects.
     Object,
+    /// Use distance between affected object's vertices and target object, or target object's geometry.
     Geometry,
 }
 impl VertexWeightProximityModifierProximityMode {

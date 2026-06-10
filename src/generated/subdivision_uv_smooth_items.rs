@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SubdivisionUvSmoothItems {
+    /// UVs are not smoothed, boundaries are kept sharp.
     None,
+    /// UVs are smoothed, corners on discontinuous boundary are kept sharp.
     PreserveCorners,
+    /// UVs are smoothed, corners on discontinuous boundary and junctions of 3 or more regions are kept sharp.
     PreserveCornersAndJunctions,
+    /// UVs are smoothed, corners on discontinuous boundary, junctions of 3 or more regions and darts and concave corners are kept sharp.
     PreserveCornersJunctionsAndConcave,
+    /// UVs are smoothed, boundaries are kept sharp.
     PreserveBoundaries,
+    /// UVs and boundaries are smoothed.
     SmoothAll,
 }
 impl SubdivisionUvSmoothItems {

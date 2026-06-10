@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the direction of curves at each control point.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputTangent<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

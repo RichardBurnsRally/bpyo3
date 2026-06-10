@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GreasePencilTextureModifierFitMethod {
+    /// Keep the texture at a constant length regardless of the length of each stroke.
     ConstantLength,
+    /// Scale the texture to fit the length of each stroke.
     FitStroke,
 }
 impl GreasePencilTextureModifierFitMethod {

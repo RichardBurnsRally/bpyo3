@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesRenderSettingsRollingShutterType {
+    /// No rolling shutter effect used.
     None,
+    /// Sensor is being scanned from top to bottom.
     Top,
 }
 impl CyclesRenderSettingsRollingShutterType {

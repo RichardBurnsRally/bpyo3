@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a dense volume with a field that controls the density at each grid voxel based on its position.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeVolumeCube<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

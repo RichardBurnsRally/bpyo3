@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Information about the color space used for data-blocks in a blend file.
 #[derive(Clone, Debug)]
 pub struct BlendFileColorspace<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,14 +63,17 @@ impl<'py> BlendFileColorspace<'py> {
   pub fn unbind(self) -> BlendFileColorspacePy {
      BlendFileColorspacePy(self.0.unbind())
   }
+    /// Color space used for all scene linear colors in this file, and for compositing, shader and geometry nodes processing.
     pub fn get_working_space(&self) -> PyResult<BlendFileColorspaceWorkingSpace> {
         let x = self.bound().getattr("working_space")?;
         x.extract()
     }
+    /// Unique identifier for common color spaces, as defined by the Color Interop Forum. May be empty if there is no interop ID for the working space. Common values are lin_rec709_scene, lin_rec2020_scene and lin_ap1_scene (for ACEScg).
     pub fn get_working_space_interop_id(&self) -> PyResult<String> {
         let x = self.bound().getattr("working_space_interop_id")?;
         x.extract()
     }
+    /// A color space, view or display was not found, which likely means the OpenColorIO config used to create this blend file is missing.
     pub fn get_is_missing_opencolorio_config(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_missing_opencolorio_config")?;
         x.extract()

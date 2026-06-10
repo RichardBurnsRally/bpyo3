@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of light probes.
 #[derive(Clone, Debug)]
 pub struct BlendDataProbes<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataProbes<'py> {
   pub fn unbind(self) -> BlendDataProbesPy {
      BlendDataProbesPy(self.0.unbind())
   }
+    /// Add a new light probe to the main database.
     pub fn new(
         &self,
         name: &str,
@@ -76,6 +78,7 @@ impl<'py> BlendDataProbes<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a light probe from the current blendfile.
     pub fn remove<T0>(
         &self,
         lightprobe: &T0,
@@ -103,6 +106,7 @@ impl<'py> BlendDataProbes<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

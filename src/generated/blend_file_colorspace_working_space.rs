@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BlendFileColorspaceWorkingSpace {
+    /// Linear BT.709 with illuminant D65 white point.
     LinearRec709,
+    /// Linear BT.2020 with illuminant D65 white point.
     LinearRec2020,
+    /// Linear AP1 with ACES white point.
     Acescg,
 }
 impl BlendFileColorspaceWorkingSpace {

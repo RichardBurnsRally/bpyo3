@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Runtime state information about the VR session.
 #[derive(Clone, Debug)]
 pub struct XrSessionState<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,32 +63,40 @@ impl<'py> XrSessionState<'py> {
   pub fn unbind(self) -> XrSessionStatePy {
      XrSessionStatePy(self.0.unbind())
   }
+    /// Last known location of the viewer pose (center between the eyes) in world space.
     pub fn get_viewer_pose_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("viewer_pose_location")?;
         x.extract()
     }
+    /// Last known rotation of the viewer pose (center between the eyes) in world space.
     pub fn get_viewer_pose_rotation(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("viewer_pose_rotation")?;
         x.extract()
     }
+    /// Location offset to apply to base pose when determining viewer location.
     pub fn get_navigation_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("navigation_location")?;
         x.extract()
     }
+    /// Location offset to apply to base pose when determining viewer location.
     pub fn set_navigation_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("navigation_location", v)
     }
+    /// Rotation offset to apply to base pose when determining viewer rotation.
     pub fn get_navigation_rotation(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("navigation_rotation")?;
         x.extract()
     }
+    /// Rotation offset to apply to base pose when determining viewer rotation.
     pub fn set_navigation_rotation(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("navigation_rotation", v)
     }
+    /// Additional scale multiplier to apply to base scale when determining viewer scale.
     pub fn get_navigation_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("navigation_scale")?;
         x.extract()
     }
+    /// Additional scale multiplier to apply to base scale when determining viewer scale.
     pub fn set_navigation_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("navigation_scale", v)
     }

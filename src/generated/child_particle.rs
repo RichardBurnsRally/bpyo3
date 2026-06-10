@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetChildParticleTarget {
     }
 }
 
+/// Child particle interpolated from simulated or edited particles.
 #[derive(Clone, Debug)]
 pub struct ChildParticle<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

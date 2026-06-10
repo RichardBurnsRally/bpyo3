@@ -63,24 +63,30 @@ impl<'py> BoidRuleAvoidCollision<'py> {
   pub fn unbind(self) -> BoidRuleAvoidCollisionPy {
      BoidRuleAvoidCollisionPy(self.0.unbind())
   }
+    /// Avoid collision with other boids.
     pub fn get_use_avoid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_avoid")?;
         x.extract()
     }
+    /// Avoid collision with other boids.
     pub fn set_use_avoid(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_avoid", v)
     }
+    /// Avoid collision with deflector objects.
     pub fn get_use_avoid_collision(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_avoid_collision")?;
         x.extract()
     }
+    /// Avoid collision with deflector objects.
     pub fn set_use_avoid_collision(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_avoid_collision", v)
     }
+    /// Time to look ahead in seconds.
     pub fn get_look_ahead(&self) -> PyResult<f32> {
         let x = self.bound().getattr("look_ahead")?;
         x.extract()
     }
+    /// Time to look ahead in seconds.
     pub fn set_look_ahead(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("look_ahead", v)
     }

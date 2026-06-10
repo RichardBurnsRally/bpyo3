@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Output a selection of a Grease Pencil layer.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputNamedLayerSelection<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

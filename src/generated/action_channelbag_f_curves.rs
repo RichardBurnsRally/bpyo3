@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of F-Curves for a specific action slot, on a specific strip.
 #[derive(Clone, Debug)]
 pub struct ActionChannelbagFCurves<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> ActionChannelbagFCurves<'py> {
   pub fn unbind(self) -> ActionChannelbagFCurvesPy {
      ActionChannelbagFCurvesPy(self.0.unbind())
   }
+    /// Add an F-Curve to the channelbag.
     pub fn new(
         &self,
         data_path: &str,
@@ -83,6 +85,7 @@ impl<'py> ActionChannelbagFCurves<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Copy an F-Curve into the channelbag. The original F-Curve is unchanged.
     pub fn new_from_fcurve(
         &self,
         source: &FCurve<'py>,
@@ -100,6 +103,7 @@ impl<'py> ActionChannelbagFCurves<'py> {
         let result = self.bound().call_method("new_from_fcurve", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Returns the F-Curve if it already exists, and creates it if necessary.
     pub fn ensure(
         &self,
         data_path: &str,
@@ -121,6 +125,7 @@ impl<'py> ActionChannelbagFCurves<'py> {
         let result = self.bound().call_method("ensure", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Find an F-Curve. Note that this function performs a linear scan of all F-Curves in the channelbag..
     pub fn find(
         &self,
         data_path: &str,
@@ -138,6 +143,7 @@ impl<'py> ActionChannelbagFCurves<'py> {
         let result = self.bound().call_method("find", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove F-Curve.
     pub fn remove(
         &self,
         fcurve: &FCurve<'py>,
@@ -150,6 +156,7 @@ impl<'py> ActionChannelbagFCurves<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Remove all F-Curves from this channelbag.
     pub fn clear(
         &self,
     ) -> PyResult<()>

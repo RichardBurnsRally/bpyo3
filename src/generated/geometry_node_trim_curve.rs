@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Shorten curves by removing portions at the start or end.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeTrimCurve<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeTrimCurve<'py> {
   pub fn unbind(self) -> GeometryNodeTrimCurvePy {
      GeometryNodeTrimCurvePy(self.0.unbind())
   }
+    /// How to find endpoint positions for the trimmed spline.
     pub fn get_mode(&self) -> PyResult<GeometryNodeTrimCurveMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// How to find endpoint positions for the trimmed spline.
     pub fn set_mode(&self, v: GeometryNodeTrimCurveMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }

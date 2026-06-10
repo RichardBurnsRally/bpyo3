@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Theme properties shared by different editors.
 #[derive(Clone, Debug)]
 pub struct ThemeCommon<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

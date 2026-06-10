@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Calculate a random value or color based on an input seed.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTexWhiteNoise<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeTexWhiteNoise<'py> {
   pub fn unbind(self) -> ShaderNodeTexWhiteNoisePy {
      ShaderNodeTexWhiteNoisePy(self.0.unbind())
   }
+    /// Number of dimensions to output noise for.
     pub fn get_noise_dimensions(&self) -> PyResult<ShaderNodeTexWhiteNoiseNoiseDimensions> {
         let x = self.bound().getattr("noise_dimensions")?;
         x.extract()
     }
+    /// Number of dimensions to output noise for.
     pub fn set_noise_dimensions(&self, v: ShaderNodeTexWhiteNoiseNoiseDimensions) -> PyResult<()> {
         self.bound().setattr("noise_dimensions", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of channel driver Variables.
 #[derive(Clone, Debug)]
 pub struct ChannelDriverVariables<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> ChannelDriverVariables<'py> {
   pub fn unbind(self) -> ChannelDriverVariablesPy {
      ChannelDriverVariablesPy(self.0.unbind())
   }
+    /// Add a new variable for the driver.
     pub fn new(
         &self,
     ) -> PyResult<(DriverVariable<'py>)>
@@ -72,6 +74,7 @@ impl<'py> ChannelDriverVariables<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove an existing variable from the driver.
     pub fn remove(
         &self,
         variable: &DriverVariable<'py>,

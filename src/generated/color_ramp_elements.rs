@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of Color Ramp Elements.
 #[derive(Clone, Debug)]
 pub struct ColorRampElements<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> ColorRampElements<'py> {
   pub fn unbind(self) -> ColorRampElementsPy {
      ColorRampElementsPy(self.0.unbind())
   }
+    /// Add element to Color Ramp.
     pub fn new(
         &self,
         position: f32,
@@ -74,6 +76,7 @@ impl<'py> ColorRampElements<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Delete element from Color Ramp.
     pub fn remove(
         &self,
         element: &ColorRampElement<'py>,

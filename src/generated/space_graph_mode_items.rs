@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceGraphModeItems {
+    /// Edit animation/keyframes displayed as 2D curves.
     Fcurves,
+    /// Define and edit drivers that link properties to custom functions or other data.
     Drivers,
 }
 impl SpaceGraphModeItems {

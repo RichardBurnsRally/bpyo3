@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum DtLayersSelectSrcItems {
+    /// Only transfer active data layer.
     Active,
+    /// Transfer all data layers.
     All,
+    /// Transfer all vertex groups used by selected pose bones.
     BoneSelect,
+    /// Transfer all vertex groups used by deform bones.
     BoneDeform,
 }
 impl DtLayersSelectSrcItems {

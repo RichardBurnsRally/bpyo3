@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve hair curve information.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeHairInfo<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

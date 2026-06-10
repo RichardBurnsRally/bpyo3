@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesPreferencesKernelOptimizationLevel {
+    /// Disable kernel optimization. Slowest rendering, no extra background CPU usage.
     Off,
+    /// Optimize only intersection kernels. Faster rendering, negligible extra background CPU usage.
     Intersect,
+    /// Optimize all kernels. Fastest rendering, may result in extra background CPU usage.
     Full,
 }
 impl CyclesPreferencesKernelOptimizationLevel {

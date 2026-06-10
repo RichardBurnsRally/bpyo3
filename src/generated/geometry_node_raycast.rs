@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Cast rays from the context geometry onto a target geometry, and retrieve information from each hit point.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeRaycast<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeRaycast<'py> {
   pub fn unbind(self) -> GeometryNodeRaycastPy {
      GeometryNodeRaycastPy(self.0.unbind())
   }
+    /// Type of data stored in attribute.
     pub fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
+    /// Type of data stored in attribute.
     pub fn set_data_type(&self, v: AttributeTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }

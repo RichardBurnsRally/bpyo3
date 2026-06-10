@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Compute the inverse of the given matrix, if one exists.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeInvertMatrix<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

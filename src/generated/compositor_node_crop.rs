@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Crops image to a smaller region, either making the cropped area transparent or resizing the image.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeCrop<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

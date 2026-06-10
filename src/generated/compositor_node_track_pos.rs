@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Provide information about motion tracking points, such as x and y values.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeTrackPos<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

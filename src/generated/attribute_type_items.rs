@@ -15,18 +15,31 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum AttributeTypeItems {
+    /// Floating-point value.
     Float,
+    /// 32-bit integer.
     Int,
+    /// True or false.
     Boolean,
+    /// 3D vector with floating-point values.
     FloatVector,
+    /// RGBA color with 32-bit floating-point values.
     FloatColor,
+    /// Floating point quaternion rotation.
     Quaternion,
+    /// Floating point matrix.
     Float4X4,
+    /// Text string.
     String,
+    /// Smaller integer with a range from -128 to 127.
     Int8,
+    /// 16-bit signed integer vector.
     Int162D,
+    /// 32-bit signed integer vector.
     Int322D,
+    /// 2D vector with floating-point values.
     Float2,
+    /// RGBA color with 8-bit positive integer values.
     ByteColor,
 }
 impl AttributeTypeItems {

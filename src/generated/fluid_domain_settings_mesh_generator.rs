@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FluidDomainSettingsMeshGenerator {
+    /// Use improved particle level set (slower but more precise and with mesh smoothening options).
     Improved,
+    /// Use union particle level set (faster but lower quality).
     Union,
 }
 impl FluidDomainSettingsMeshGenerator {

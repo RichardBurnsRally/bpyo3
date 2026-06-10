@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetAnnotationStrokePointTarget {
     }
 }
 
+/// Data point for freehand stroke curve.
 #[derive(Clone, Debug)]
 pub struct AnnotationStrokePoint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

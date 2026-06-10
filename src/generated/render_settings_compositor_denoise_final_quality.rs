@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RenderSettingsCompositorDenoiseFinalQuality {
+    /// High quality.
     High,
+    /// Balanced between performance and quality.
     Balanced,
+    /// High performance.
     Fast,
 }
 impl RenderSettingsCompositorDenoiseFinalQuality {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Build a rotation from separate angles around each axis.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeEulerToRotation<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

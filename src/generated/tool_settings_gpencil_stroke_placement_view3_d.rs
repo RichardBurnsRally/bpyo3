@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ToolSettingsGpencilStrokePlacementView3D {
+    /// Draw stroke at Object origin.
     Origin,
+    /// Draw stroke at 3D cursor location.
     Cursor,
+    /// Stick stroke to surfaces.
     Surface,
+    /// Stick stroke to other strokes.
     Stroke,
 }
 impl ToolSettingsGpencilStrokePlacementView3D {

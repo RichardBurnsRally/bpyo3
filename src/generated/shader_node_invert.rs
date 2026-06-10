@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Invert a color, producing a negative.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeInvert<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

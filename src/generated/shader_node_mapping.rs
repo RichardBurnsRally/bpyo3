@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Transform the input vector by applying translation, rotation, and scale.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeMapping<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeMapping<'py> {
   pub fn unbind(self) -> ShaderNodeMappingPy {
      ShaderNodeMappingPy(self.0.unbind())
   }
+    /// Type of vector that the mapping transforms.
     pub fn get_vector_type(&self) -> PyResult<MappingTypeItems> {
         let x = self.bound().getattr("vector_type")?;
         x.extract()
     }
+    /// Type of vector that the mapping transforms.
     pub fn set_vector_type(&self, v: MappingTypeItems) -> PyResult<()> {
         self.bound().setattr("vector_type", v)
     }

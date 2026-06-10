@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve information about separate connected regions in a mesh.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputMeshIsland<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

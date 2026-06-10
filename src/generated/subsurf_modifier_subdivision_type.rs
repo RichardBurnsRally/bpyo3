@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SubsurfModifierSubdivisionType {
+    /// Create a smooth curved surface using the Catmull-Clark subdivision scheme.
     CatmullClark,
+    /// Subdivide faces without changing shape.
     Simple,
 }
 impl SubsurfModifierSubdivisionType {

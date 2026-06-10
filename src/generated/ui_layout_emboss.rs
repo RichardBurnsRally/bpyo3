@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum UILayoutEmboss {
+    /// Draw standard button emboss style.
     Normal,
+    /// Draw only text and icons.
     None,
+    /// Draw pull-down menu style.
     PulldownMenu,
+    /// Draw radial menu style.
     PieMenu,
+    /// Draw with no emboss unless the button has a coloring status like an animation state.
     NoneOrStatus,
 }
 impl UILayoutEmboss {

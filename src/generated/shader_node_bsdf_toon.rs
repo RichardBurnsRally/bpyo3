@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Diffuse and Glossy shaders with cartoon light effects.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfToon<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeBsdfToon<'py> {
   pub fn unbind(self) -> ShaderNodeBsdfToonPy {
      ShaderNodeBsdfToonPy(self.0.unbind())
   }
+    /// Toon BSDF component to use.
     pub fn get_component(&self) -> PyResult<ShaderNodeBsdfToonComponent> {
         let x = self.bound().getattr("component")?;
         x.extract()
     }
+    /// Toon BSDF component to use.
     pub fn set_component(&self, v: ShaderNodeBsdfToonComponent) -> PyResult<()> {
         self.bound().setattr("component", v)
     }

@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SnapSourceItems {
+    /// Snap closest point onto target.
     Closest,
+    /// Snap transformation center onto target.
     Center,
+    /// Snap median onto target.
     Median,
+    /// Snap active onto target.
     Active,
 }
 impl SnapSourceItems {

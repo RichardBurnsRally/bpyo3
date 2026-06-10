@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceImageModeAllItems {
+    /// Inspect images or render results.
     View,
+    /// View and edit UVs.
     Uv,
+    /// Paint images in 2D.
     Paint,
+    /// View and edit masks.
     Mask,
 }
 impl SpaceImageModeAllItems {

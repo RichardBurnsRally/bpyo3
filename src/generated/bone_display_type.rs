@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BoneDisplayType {
+    /// Use display mode from armature (default).
     ArmatureDefined,
+    /// Display bones as octahedral shape.
     Octahedral,
+    /// Display bones as simple 2D lines with dots.
     Stick,
+    /// Display bones as boxes, showing subdivision and B-Splines.
     Bbone,
+    /// Display bones as extruded spheres, showing deformation influence volume.
     Envelope,
+    /// Display bones as thin wires, showing subdivision and B-Splines.
     Wire,
 }
 impl BoneDisplayType {

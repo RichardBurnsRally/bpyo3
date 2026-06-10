@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetAnnotationTarget {
     }
 }
 
+/// Freehand annotation sketchbook.
 #[derive(Clone, Debug)]
 pub struct Annotation<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -98,6 +99,7 @@ impl<'py> Annotation<'py> {
         let x = self.bound().getattr("layers")?;
         x.extract()
     }
+    /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         if x.is_none() {

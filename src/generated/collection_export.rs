@@ -126,13 +126,16 @@ impl<'py> CollectionExport<'py> {
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Whether the panel is expanded or closed.
     pub fn get_is_open(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_open")?;
         x.extract()
     }
+    /// Whether the panel is expanded or closed.
     pub fn set_is_open(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_open", v)
     }
+    /// Properties associated with the configured exporter.
     pub fn get_export_properties(&self) -> PyResult<SomePropertyGroup<'py>> {
         let x = self.bound().getattr("export_properties")?;
         if x.is_none() {
@@ -140,10 +143,12 @@ impl<'py> CollectionExport<'py> {
         }
         x.extract()
     }
+    /// The file path used for exporting.
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
+    /// The file path used for exporting.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }

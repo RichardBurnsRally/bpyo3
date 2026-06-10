@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Uses the vector speed render pass to blur the image pixels in 2D.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeVecBlur<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

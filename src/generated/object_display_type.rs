@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ObjectDisplayType {
+    /// Display the bounds of the object.
     Bounds,
+    /// Display the object as a wireframe.
     Wire,
+    /// Display the object as a solid (if solid drawing is enabled in the viewport).
     Solid,
+    /// Display the object with textures (if textures are enabled in the viewport).
     Textured,
 }
 impl ObjectDisplayType {

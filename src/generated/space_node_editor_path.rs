@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Get the node tree path as a string.
 #[derive(Clone, Debug)]
 pub struct SpaceNodeEditorPath<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -66,6 +67,7 @@ impl<'py> SpaceNodeEditorPath<'py> {
         let x = self.bound().getattr("to_string")?;
         x.extract()
     }
+    /// Reset the node tree path.
     pub fn clear(
         &self,
     ) -> PyResult<()>
@@ -76,6 +78,7 @@ impl<'py> SpaceNodeEditorPath<'py> {
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
+    /// Set the root node tree.
     pub fn start<T0>(
         &self,
         node_tree: &T0,
@@ -90,6 +93,7 @@ impl<'py> SpaceNodeEditorPath<'py> {
         let result = self.bound().call_method("start", args, None)?;
         Ok(())
     }
+    /// Append a node group tree to the path.
     pub fn append<T0, T1>(
         &self,
         node_tree: &T0,
@@ -110,6 +114,7 @@ impl<'py> SpaceNodeEditorPath<'py> {
         let result = self.bound().call_method("append", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Remove the last node tree from the path.
     pub fn pop(
         &self,
     ) -> PyResult<()>

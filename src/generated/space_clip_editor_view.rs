@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceClipEditorView {
+    /// Show editing clip preview.
     Clip,
+    /// Show graph view for active element.
     Graph,
+    /// Dope Sheet view for tracking data.
     Dopesheet,
 }
 impl SpaceClipEditorView {

@@ -64,6 +64,7 @@ impl<'py> NodeClosureInput<'py> {
   pub fn unbind(self) -> NodeClosureInputPy {
      NodeClosureInputPy(self.0.unbind())
   }
+    /// Zone output node that this input node is paired with.
     pub fn get_paired_output(&self) -> PyResult<SomeNode<'py>> {
         let x = self.bound().getattr("paired_output")?;
         if x.is_none() {
@@ -71,6 +72,7 @@ impl<'py> NodeClosureInput<'py> {
         }
         x.extract()
     }
+    /// Pair a zone input node with an output node..
     pub fn pair_with_output<T0>(
         &self,
         output_node: &T0,

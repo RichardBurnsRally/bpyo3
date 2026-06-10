@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushFalloffShape {
+    /// Apply brush influence in a Sphere, outwards from the center.
     Sphere,
+    /// Apply brush influence in a 2D circle, projected from the view.
     Projected,
 }
 impl BrushFalloffShape {

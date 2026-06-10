@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ToolSettingsPlaneOrientation {
+    /// Use the surface normal (using the transform orientation as a fallback).
     Surface,
+    /// Use the current transform orientation.
     Default,
 }
 impl ToolSettingsPlaneOrientation {

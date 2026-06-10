@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Convert rendering effect (such as light and shadow) to color. Typically used for non-photorealistic rendering, to apply additional effects on the output of BSDFs. Note: only supported in EEVEE.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeShaderToRGB<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

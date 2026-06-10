@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Theme settings for asset shelves.
 #[derive(Clone, Debug)]
 pub struct ThemeRegionsAssetShelf<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

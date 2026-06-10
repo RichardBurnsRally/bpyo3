@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ProportionalFalloffCurveOnlyItems {
+    /// Smooth falloff.
     Smooth,
+    /// Spherical falloff.
     Sphere,
+    /// Root falloff.
     Root,
+    /// Inverse Square falloff.
     InverseSquare,
+    /// Sharp falloff.
     Sharp,
+    /// Linear falloff.
     Linear,
 }
 impl ProportionalFalloffCurveOnlyItems {

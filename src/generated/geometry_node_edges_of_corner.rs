@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the edges on both sides of a face corner.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeEdgesOfCorner<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

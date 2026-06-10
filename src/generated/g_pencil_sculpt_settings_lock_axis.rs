@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GPencilSculptSettingsLockAxis {
+    /// Align strokes to current view plane.
     View,
+    /// Project strokes to plane locked to Y.
     AxisY,
+    /// Project strokes to plane locked to X.
     AxisX,
+    /// Project strokes to plane locked to Z.
     AxisZ,
+    /// Align strokes to current 3D cursor orientation.
     Cursor,
 }
 impl GPencilSculptSettingsLockAxis {

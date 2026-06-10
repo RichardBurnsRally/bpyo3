@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Cropping parameters for a sequence strip.
 #[derive(Clone, Debug)]
 pub struct StripCrop<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,31 +63,39 @@ impl<'py> StripCrop<'py> {
   pub fn unbind(self) -> StripCropPy {
      StripCropPy(self.0.unbind())
   }
+    /// Number of pixels to crop from the top.
     pub fn get_max_y(&self) -> PyResult<i64> {
         let x = self.bound().getattr("max_y")?;
         x.extract()
     }
+    /// Number of pixels to crop from the top.
     pub fn set_max_y(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("max_y", v)
     }
+    /// Number of pixels to crop from the bottom.
     pub fn get_min_y(&self) -> PyResult<i64> {
         let x = self.bound().getattr("min_y")?;
         x.extract()
     }
+    /// Number of pixels to crop from the bottom.
     pub fn set_min_y(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("min_y", v)
     }
+    /// Number of pixels to crop from the left side.
     pub fn get_min_x(&self) -> PyResult<i64> {
         let x = self.bound().getattr("min_x")?;
         x.extract()
     }
+    /// Number of pixels to crop from the left side.
     pub fn set_min_x(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("min_x", v)
     }
+    /// Number of pixels to crop from the right side.
     pub fn get_max_x(&self) -> PyResult<i64> {
         let x = self.bound().getattr("max_x")?;
         x.extract()
     }
+    /// Number of pixels to crop from the right side.
     pub fn set_max_x(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("max_x", v)
     }

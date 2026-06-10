@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Theme settings for the Movie Clip Editor.
 #[derive(Clone, Debug)]
 pub struct ThemeClipEditor<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> ThemeClipEditor<'py> {
   pub fn unbind(self) -> ThemeClipEditorPy {
      ThemeClipEditorPy(self.0.unbind())
   }
+    /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         if x.is_none() {
@@ -76,73 +78,93 @@ impl<'py> ThemeClipEditor<'py> {
     pub fn set_grid(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("grid", v)
     }
+    /// Color of marker's outline.
     pub fn get_marker_outline(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("marker_outline")?;
         x.extract()
     }
+    /// Color of marker's outline.
     pub fn set_marker_outline(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("marker_outline", v)
     }
+    /// Color of marker.
     pub fn get_marker(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("marker")?;
         x.extract()
     }
+    /// Color of marker.
     pub fn set_marker(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("marker", v)
     }
+    /// Color of active marker.
     pub fn get_active_marker(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("active_marker")?;
         x.extract()
     }
+    /// Color of active marker.
     pub fn set_active_marker(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("active_marker", v)
     }
+    /// Color of selected marker.
     pub fn get_selected_marker(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("selected_marker")?;
         x.extract()
     }
+    /// Color of selected marker.
     pub fn set_selected_marker(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("selected_marker", v)
     }
+    /// Color of disabled marker.
     pub fn get_disabled_marker(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("disabled_marker")?;
         x.extract()
     }
+    /// Color of disabled marker.
     pub fn set_disabled_marker(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("disabled_marker", v)
     }
+    /// Color of locked marker.
     pub fn get_locked_marker(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("locked_marker")?;
         x.extract()
     }
+    /// Color of locked marker.
     pub fn set_locked_marker(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("locked_marker", v)
     }
+    /// Color of path before current frame.
     pub fn get_path_before(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("path_before")?;
         x.extract()
     }
+    /// Color of path before current frame.
     pub fn set_path_before(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("path_before", v)
     }
+    /// Color of path after current frame.
     pub fn get_path_after(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("path_after")?;
         x.extract()
     }
+    /// Color of path after current frame.
     pub fn set_path_after(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("path_after", v)
     }
+    /// Color of keyframes on a path before current frame.
     pub fn get_path_keyframe_before(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("path_keyframe_before")?;
         x.extract()
     }
+    /// Color of keyframes on a path before current frame.
     pub fn set_path_keyframe_before(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("path_keyframe_before", v)
     }
+    /// Color of keyframes on a path after current frame.
     pub fn get_path_keyframe_after(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("path_keyframe_after")?;
         x.extract()
     }
+    /// Color of keyframes on a path after current frame.
     pub fn set_path_keyframe_after(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("path_keyframe_after", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Bake data for every bake node.
 #[derive(Clone, Debug)]
 pub struct NodesModifierBakes<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

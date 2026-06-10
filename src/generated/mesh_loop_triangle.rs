@@ -138,6 +138,7 @@ impl BpyPropCollectionTarget for SetMeshLoopTriangleTarget {
     }
 }
 
+/// Tessellated triangle in a Mesh data-block.
 #[derive(Clone, Debug)]
 pub struct MeshLoopTriangle<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -187,34 +188,42 @@ impl<'py> MeshLoopTriangle<'py> {
   pub fn unbind(self) -> MeshLoopTrianglePy {
      MeshLoopTrianglePy(self.0.unbind())
   }
+    /// Indices of triangle vertices.
     pub fn get_vertices(&self) -> PyResult<[i64; 3]> {
         let x = self.bound().getattr("vertices")?;
         x.extract()
     }
+    /// Indices of mesh loops that make up the triangle.
     pub fn get_loops(&self) -> PyResult<[i64; 3]> {
         let x = self.bound().getattr("loops")?;
         x.extract()
     }
+    /// Index of mesh face that the triangle is a part of.
     pub fn get_polygon_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("polygon_index")?;
         x.extract()
     }
+    /// Local space unit length normal vector for this triangle.
     pub fn get_normal(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("normal")?;
         x.extract()
     }
+    /// Local space unit length custom normal vectors of the face corners of this triangle.
     pub fn get_split_normals(&self) -> PyResult<[[f32; 3]; 3]> {
         let x = self.bound().getattr("split_normals")?;
         x.extract()
     }
+    /// Area of this triangle.
     pub fn get_area(&self) -> PyResult<f32> {
         let x = self.bound().getattr("area")?;
         x.extract()
     }
+    /// Index of this loop triangle.
     pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }
+    /// Material slot index of this triangle.
     pub fn get_material_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_index")?;
         x.extract()

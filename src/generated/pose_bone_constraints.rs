@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of pose bone constraints.
 #[derive(Clone, Debug)]
 pub struct PoseBoneConstraints<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,16 +63,19 @@ impl<'py> PoseBoneConstraints<'py> {
   pub fn unbind(self) -> PoseBoneConstraintsPy {
      PoseBoneConstraintsPy(self.0.unbind())
   }
+    /// Active PoseChannel constraint.
     pub fn get_active(&self) -> PyResult<Option<SomeConstraint<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active PoseChannel constraint.
     pub fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsConstraint<'py>,
     {
         self.bound().setattr("active", v.map(|x| x.bound()))
     }
+    /// Add a constraint to this object.
     pub fn new<A>(
         &self,
     ) -> PyResult<(A)>
@@ -85,6 +89,7 @@ impl<'py> PoseBoneConstraints<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(A::unchecked_from_bound(result))
     }
+    /// Remove a constraint from this object.
     pub fn remove<T0>(
         &self,
         constraint: &T0,
@@ -99,6 +104,7 @@ impl<'py> PoseBoneConstraints<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Move a constraint to a different position.
     pub fn move_(
         &self,
         from_index: i64,
@@ -113,6 +119,7 @@ impl<'py> PoseBoneConstraints<'py> {
         let result = self.bound().call_method("move", args, None)?;
         Ok(())
     }
+    /// Add a new constraint that is a copy of the given one.
     pub fn copy<T0>(
         &self,
         constraint: &T0,

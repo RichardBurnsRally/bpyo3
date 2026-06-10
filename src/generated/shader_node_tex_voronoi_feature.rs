@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeTexVoronoiFeature {
+    /// Computes the distance to the closest point as well as its position and color.
     F1,
+    /// Computes the distance to the second closest point as well as its position and color.
     F2,
+    /// Smoothed version of F1. Weighted sum of neighbor voronoi cells..
     SmoothF1,
+    /// Computes the distance to the edge of the voronoi cell.
     DistanceToEdge,
+    /// Computes the radius of the n-sphere inscribed in the voronoi cell.
     NSphereRadius,
 }
 impl ShaderNodeTexVoronoiFeature {

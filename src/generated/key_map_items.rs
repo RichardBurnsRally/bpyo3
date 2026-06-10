@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of keymap items.
 #[derive(Clone, Debug)]
 pub struct KeyMapItems<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> KeyMapItems<'py> {
   pub fn unbind(self) -> KeyMapItemsPy {
      KeyMapItemsPy(self.0.unbind())
   }
+    /// new.
     pub fn new(
         &self,
         idname: &str,
@@ -119,6 +121,7 @@ impl<'py> KeyMapItems<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// new_modal.
     pub fn new_modal(
         &self,
         propvalue: &str,
@@ -172,6 +175,7 @@ impl<'py> KeyMapItems<'py> {
         let result = self.bound().call_method("new_modal", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// new_from_item.
     pub fn new_from_item(
         &self,
         item: &KeyMapItem<'py>,
@@ -189,6 +193,7 @@ impl<'py> KeyMapItems<'py> {
         let result = self.bound().call_method("new_from_item", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// remove.
     pub fn remove(
         &self,
         item: &KeyMapItem<'py>,
@@ -201,6 +206,7 @@ impl<'py> KeyMapItems<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// from_id.
     pub fn from_id(
         &self,
         id: i64,
@@ -213,6 +219,7 @@ impl<'py> KeyMapItems<'py> {
         let result = self.bound().call_method("from_id", args, None)?;
         Ok(result.extract()?)
     }
+    /// find_from_operator.
     pub fn find_from_operator(
         &self,
         idname: &str,
@@ -238,6 +245,7 @@ impl<'py> KeyMapItems<'py> {
         let result = self.bound().call_method("find_from_operator", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// find_match.
     pub fn find_match(
         &self,
         keymap: &KeyMap<'py>,
@@ -252,6 +260,7 @@ impl<'py> KeyMapItems<'py> {
         let result = self.bound().call_method("find_match", args, None)?;
         Ok(result.extract()?)
     }
+    /// match_event.
     pub fn match_event(
         &self,
         event: &Event<'py>,

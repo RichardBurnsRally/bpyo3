@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SceneStripSceneInput {
+    /// Use the Scene's 3D camera as input.
     Camera,
+    /// Use the Scene's Sequencer timeline as input.
     Sequencer,
 }
 impl SceneStripSceneInput {

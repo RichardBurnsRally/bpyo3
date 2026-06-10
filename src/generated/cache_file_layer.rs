@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetCacheFileLayerTarget {
     }
 }
 
+/// Layer of the cache, used to load or override data from the first the first layer.
 #[derive(Clone, Debug)]
 pub struct CacheFileLayer<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -119,17 +120,21 @@ impl<'py> CacheFileLayer<'py> {
   pub fn unbind(self) -> CacheFileLayerPy {
      CacheFileLayerPy(self.0.unbind())
   }
+    /// Path to the archive.
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
+    /// Path to the archive.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
+    /// Do not load data from this layer.
     pub fn get_hide_layer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide_layer")?;
         x.extract()
     }
+    /// Do not load data from this layer.
     pub fn set_hide_layer(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide_layer", v)
     }

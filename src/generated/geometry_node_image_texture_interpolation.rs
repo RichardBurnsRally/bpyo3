@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeImageTextureInterpolation {
+    /// Linear interpolation.
     Linear,
+    /// No interpolation (sample closest texel).
     Closest,
+    /// Cubic interpolation.
     Cubic,
 }
 impl GeometryNodeImageTextureInterpolation {

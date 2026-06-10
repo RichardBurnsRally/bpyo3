@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Set the positions for the handles of Bézier curves.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetCurveHandlePositions<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeSetCurveHandlePositions<'py> {
   pub fn unbind(self) -> GeometryNodeSetCurveHandlePositionsPy {
      GeometryNodeSetCurveHandlePositionsPy(self.0.unbind())
   }
+    /// Whether to update left and right handles.
     pub fn get_mode(&self) -> PyResult<NodeGeometryCurveHandleSideItems> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Whether to update left and right handles.
     pub fn set_mode(&self, v: NodeGeometryCurveHandleSideItems) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }

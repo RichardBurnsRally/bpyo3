@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushPlaneInversionMode {
+    /// Displace the vertices away from the plane..
     InvertDisplacement,
+    /// Swap the roles of Height and Depth..
     SwapDepthAndHeight,
 }
 impl BrushPlaneInversionMode {

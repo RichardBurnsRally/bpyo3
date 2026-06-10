@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create matte based on 3D distance between colors.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeDistanceMatte<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

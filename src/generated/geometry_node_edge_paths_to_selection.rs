@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Output a selection of edges by following paths across mesh edges.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeEdgePathsToSelection<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetIDOverrideLibraryPropertyTarget {
     }
 }
 
+/// Description of an overridden property.
 #[derive(Clone, Debug)]
 pub struct IDOverrideLibraryProperty<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -93,10 +94,12 @@ impl<'py> IDOverrideLibraryProperty<'py> {
   pub fn unbind(self) -> IDOverrideLibraryPropertyPy {
      IDOverrideLibraryPropertyPy(self.0.unbind())
   }
+    /// RNA path leading to that property, from owning ID.
     pub fn get_rna_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("rna_path")?;
         x.extract()
     }
+    /// List of overriding operations for a property.
     pub fn get_operations(&self) -> PyResult<IDOverrideLibraryPropertyOperations<'py>> {
         let x = self.bound().getattr("operations")?;
         x.extract()

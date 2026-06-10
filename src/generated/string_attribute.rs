@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Geometry attribute that stores strings.
 #[derive(Clone, Debug)]
 pub struct StringAttribute<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

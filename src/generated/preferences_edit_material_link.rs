@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesEditMaterialLink {
+    /// Toggle whether the material is linked to object data or the object block.
     Obdata,
+    /// Toggle whether the material is linked to object data or the object block.
     Object,
 }
 impl PreferencesEditMaterialLink {

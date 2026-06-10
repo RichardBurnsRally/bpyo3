@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Continue tracing from an arbitrary new position and in a new direction.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfRayPortal<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

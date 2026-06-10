@@ -120,14 +120,17 @@ impl<'py> SimulationStateItem<'py> {
     pub fn set_socket_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("socket_type", v)
     }
+    /// Color of the corresponding socket type in the node editor.
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
+    /// Attribute domain where the attribute is stored in the simulation state.
     pub fn get_attribute_domain(&self) -> PyResult<AttributeDomainItems> {
         let x = self.bound().getattr("attribute_domain")?;
         x.extract()
     }
+    /// Attribute domain where the attribute is stored in the simulation state.
     pub fn set_attribute_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
         self.bound().setattr("attribute_domain", v)
     }

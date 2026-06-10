@@ -15,12 +15,19 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PivotConstraintRotationRange {
+    /// Use the pivot point in every rotation.
     AlwaysActive,
+    /// Use the pivot point in the negative rotation range around the X-axis.
     Nx,
+    /// Use the pivot point in the negative rotation range around the Y-axis.
     Ny,
+    /// Use the pivot point in the negative rotation range around the Z-axis.
     Nz,
+    /// Use the pivot point in the positive rotation range around the X-axis.
     X,
+    /// Use the pivot point in the positive rotation range around the Y-axis.
     Y,
+    /// Use the pivot point in the positive rotation range around the Z-axis.
     Z,
 }
 impl PivotConstraintRotationRange {

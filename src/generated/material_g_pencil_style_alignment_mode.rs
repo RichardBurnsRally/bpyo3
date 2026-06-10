@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MaterialGPencilStyleAlignmentMode {
+    /// Follow stroke drawing path and object rotation.
     Path,
+    /// Follow object rotation only.
     Object,
+    /// Do not follow drawing path or object rotation and keeps aligned with viewport.
     Fixed,
 }
 impl MaterialGPencilStyleAlignmentMode {

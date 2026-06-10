@@ -17,6 +17,7 @@ use super::*;
 pub enum ShaderNodeBsdfMetallicDistribution {
     Beckmann,
     Ggx,
+    /// GGX with additional correction to account for multiple scattering, preserve energy and prevent unexpected darkening at high roughness.
     MultiGgx,
 }
 impl ShaderNodeBsdfMetallicDistribution {

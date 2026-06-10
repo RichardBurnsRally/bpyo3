@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Strip with a set of F-Curves for each action slot.
 #[derive(Clone, Debug)]
 pub struct ActionKeyframeStrip<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -66,6 +67,7 @@ impl<'py> ActionKeyframeStrip<'py> {
         let x = self.bound().getattr("channelbags")?;
         x.extract()
     }
+    /// Find the ActionChannelbag for a specific Slot.
     pub fn channelbag(
         &self,
         slot: &ActionSlot<'py>,
@@ -83,6 +85,7 @@ impl<'py> ActionKeyframeStrip<'py> {
         let result = self.bound().call_method("channelbag", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// key_insert.
     pub fn key_insert(
         &self,
         slot: &ActionSlot<'py>,

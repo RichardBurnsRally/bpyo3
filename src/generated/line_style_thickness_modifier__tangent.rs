@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Thickness based on the direction of the stroke.
 #[derive(Clone, Debug)]
 pub struct LineStyleThicknessModifier_Tangent<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,52 +65,66 @@ impl<'py> LineStyleThicknessModifier_Tangent<'py> {
   pub fn unbind(self) -> LineStyleThicknessModifier_TangentPy {
      LineStyleThicknessModifier_TangentPy(self.0.unbind())
   }
+    /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleThicknessModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Specify how the modifier value is blended into the base value.
     pub fn get_blend(&self) -> PyResult<LineStyleThicknessModifier_TangentBlend> {
         let x = self.bound().getattr("blend")?;
         x.extract()
     }
+    /// Specify how the modifier value is blended into the base value.
     pub fn set_blend(&self, v: LineStyleThicknessModifier_TangentBlend) -> PyResult<()> {
         self.bound().setattr("blend", v)
     }
+    /// Influence factor by which the modifier changes the property.
     pub fn get_influence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("influence")?;
         x.extract()
     }
+    /// Influence factor by which the modifier changes the property.
     pub fn set_influence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("influence", v)
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
+    /// True if the modifier tab is expanded.
     pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
+    /// True if the modifier tab is expanded.
     pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
+    /// Select the mapping type.
     pub fn get_mapping(&self) -> PyResult<LineStyleThicknessModifier_TangentMapping> {
         let x = self.bound().getattr("mapping")?;
         x.extract()
     }
+    /// Select the mapping type.
     pub fn set_mapping(&self, v: LineStyleThicknessModifier_TangentMapping) -> PyResult<()> {
         self.bound().setattr("mapping", v)
     }
+    /// Invert the fade-out direction of the linear mapping.
     pub fn get_invert(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert")?;
         x.extract()
     }
+    /// Invert the fade-out direction of the linear mapping.
     pub fn set_invert(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert", v)
     }
+    /// Curve used for the curve mapping.
     pub fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve")?;
         if x.is_none() {
@@ -117,17 +132,21 @@ impl<'py> LineStyleThicknessModifier_Tangent<'py> {
         }
         x.extract()
     }
+    /// Minimum thickness.
     pub fn get_thickness_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thickness_min")?;
         x.extract()
     }
+    /// Minimum thickness.
     pub fn set_thickness_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("thickness_min", v)
     }
+    /// Maximum thickness.
     pub fn get_thickness_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thickness_max")?;
         x.extract()
     }
+    /// Maximum thickness.
     pub fn set_thickness_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("thickness_max", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Scale, translate and rotate an image.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeTransform<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

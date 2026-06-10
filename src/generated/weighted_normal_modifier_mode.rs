@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum WeightedNormalModifierMode {
+    /// Generate face area weighted normals.
     FaceArea,
+    /// Generate corner angle weighted normals.
     CornerAngle,
+    /// Generated normals weighted by both face area and angle.
     FaceAreaWithAngle,
 }
 impl WeightedNormalModifierMode {

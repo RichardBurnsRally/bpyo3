@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeBsdfHairComponent {
+    /// The light that bounces off the surface of the hair.
     Reflection,
+    /// The light that passes through the hair and exits on the other side.
     Transmission,
 }
 impl ShaderNodeBsdfHairComponent {

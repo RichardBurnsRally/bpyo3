@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Scene Hydra render engine settings.
 #[derive(Clone, Debug)]
 pub struct SceneHydra<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,10 +63,12 @@ impl<'py> SceneHydra<'py> {
   pub fn unbind(self) -> SceneHydraPy {
      SceneHydraPy(self.0.unbind())
   }
+    /// How to export the Blender scene to the Hydra render engine.
     pub fn get_export_method(&self) -> PyResult<SceneHydraExportMethod> {
         let x = self.bound().getattr("export_method")?;
         x.extract()
     }
+    /// How to export the Blender scene to the Hydra render engine.
     pub fn set_export_method(&self, v: SceneHydraExportMethod) -> PyResult<()> {
         self.bound().setattr("export_method", v)
     }

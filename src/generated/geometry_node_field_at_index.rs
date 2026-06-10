@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve data of other elements in the context's geometry.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeFieldAtIndex<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeFieldAtIndex<'py> {
   pub fn unbind(self) -> GeometryNodeFieldAtIndexPy {
      GeometryNodeFieldAtIndexPy(self.0.unbind())
   }
+    /// Domain the field is evaluated in.
     pub fn get_domain(&self) -> PyResult<AttributeDomainItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
+    /// Domain the field is evaluated in.
     pub fn set_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }

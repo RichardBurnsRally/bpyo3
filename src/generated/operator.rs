@@ -57,6 +57,7 @@ impl BpyPropCollectionTarget for SetOperatorTarget {
     }
 }
 
+/// Storage of an operator being executed, or registered after execution.
 #[derive(Clone, Debug)]
 pub struct Operator<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -117,6 +118,7 @@ impl<'py> Operator<'py> {
         }
         x.extract()
     }
+    /// Operator has a set of reports (warnings and errors) from last execution.
     pub fn get_has_reports(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_reports")?;
         x.extract()
@@ -156,17 +158,21 @@ impl<'py> Operator<'py> {
     pub fn set_bl_undo_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_undo_group", v)
     }
+    /// Options for this operator type.
     pub fn get_bl_options(&self) -> PyResult<HashSet<OperatorTypeFlagItems>> {
         let x = self.bound().getattr("bl_options")?;
         x.extract()
     }
+    /// Options for this operator type.
     pub fn set_bl_options(&self, v: HashSet<OperatorTypeFlagItems>) -> PyResult<()> {
         self.bound().setattr("bl_options", v)
     }
+    /// Cursor to use when waiting for the user to select a location to activate the operator (when ``bl_options`` has ``DEPENDS_ON_CURSOR`` set).
     pub fn get_bl_cursor_pending(&self) -> PyResult<WindowCursorItems> {
         let x = self.bound().getattr("bl_cursor_pending")?;
         x.extract()
     }
+    /// Cursor to use when waiting for the user to select a location to activate the operator (when ``bl_options`` has ``DEPENDS_ON_CURSOR`` set).
     pub fn set_bl_cursor_pending(&self, v: WindowCursorItems) -> PyResult<()> {
         self.bound().setattr("bl_cursor_pending", v)
     }
@@ -177,6 +183,7 @@ impl<'py> Operator<'py> {
         }
         x.extract()
     }
+    /// Runtime options.
     pub fn get_options(&self) -> PyResult<OperatorOptions<'py>> {
         let x = self.bound().getattr("options")?;
         if x.is_none() {
@@ -188,6 +195,7 @@ impl<'py> Operator<'py> {
         let x = self.bound().getattr("macros")?;
         x.extract()
     }
+    /// report.
     pub fn report(
         &self,
         type_: HashSet<WmReportItems>,
@@ -202,6 +210,7 @@ impl<'py> Operator<'py> {
         let result = self.bound().call_method("report", args, None)?;
         Ok(())
     }
+    /// is_repeat.
     pub fn is_repeat(
         &self,
     ) -> PyResult<(bool)>
@@ -212,6 +221,7 @@ impl<'py> Operator<'py> {
         let result = self.bound().call_method("is_repeat", args, None)?;
         Ok(result.extract()?)
     }
+    /// Execute the operator.
     pub fn execute(
         &self,
         context: &Context<'py>,
@@ -224,6 +234,7 @@ impl<'py> Operator<'py> {
         let result = self.bound().call_method("execute", args, None)?;
         Ok(result.extract()?)
     }
+    /// Check the operator settings, return True to signal a change to redraw.
     pub fn check(
         &self,
         context: &Context<'py>,
@@ -236,6 +247,7 @@ impl<'py> Operator<'py> {
         let result = self.bound().call_method("check", args, None)?;
         Ok(result.extract()?)
     }
+    /// Invoke the operator.
     pub fn invoke(
         &self,
         context: &Context<'py>,
@@ -250,6 +262,7 @@ impl<'py> Operator<'py> {
         let result = self.bound().call_method("invoke", args, None)?;
         Ok(result.extract()?)
     }
+    /// Modal operator function.
     pub fn modal(
         &self,
         context: &Context<'py>,
@@ -264,6 +277,7 @@ impl<'py> Operator<'py> {
         let result = self.bound().call_method("modal", args, None)?;
         Ok(result.extract()?)
     }
+    /// Draw function for the operator.
     pub fn draw(
         &self,
         context: &Context<'py>,
@@ -276,6 +290,7 @@ impl<'py> Operator<'py> {
         let result = self.bound().call_method("draw", args, None)?;
         Ok(())
     }
+    /// Called when the operator is canceled.
     pub fn cancel(
         &self,
         context: &Context<'py>,

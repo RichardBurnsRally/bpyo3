@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Read-only external reference to a linked data-block and its library file.
 #[derive(Clone, Debug)]
 pub struct LibraryWeakReference<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,17 +63,21 @@ impl<'py> LibraryWeakReference<'py> {
   pub fn unbind(self) -> LibraryWeakReferencePy {
      LibraryWeakReferencePy(self.0.unbind())
   }
+    /// Path to the library .blend file.
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
+    /// Path to the library .blend file.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
+    /// Full ID name in the library .blend file (including the two leading 'id type' chars).
     pub fn get_id_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("id_name")?;
         x.extract()
     }
+    /// Full ID name in the library .blend file (including the two leading 'id type' chars).
     pub fn set_id_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("id_name", v)
     }

@@ -62,6 +62,7 @@ impl<'py> wmOwnerIDs<'py> {
   pub fn unbind(self) -> wmOwnerIDsPy {
      wmOwnerIDsPy(self.0.unbind())
   }
+    /// Add ui tag.
     pub fn new(
         &self,
         name: &str,
@@ -74,6 +75,7 @@ impl<'py> wmOwnerIDs<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove ui tag.
     pub fn remove(
         &self,
         owner_id: &wmOwnerID<'py>,
@@ -86,6 +88,7 @@ impl<'py> wmOwnerIDs<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Remove all tags.
     pub fn clear(
         &self,
     ) -> PyResult<()>

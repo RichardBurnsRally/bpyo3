@@ -402,10 +402,12 @@ impl<'py> SpreadsheetRowFilter<'py> {
     pub fn set_value_string(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("value_string", v)
     }
+    /// How close float values need to be to be equal.
     pub fn get_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("threshold")?;
         x.extract()
     }
+    /// How close float values need to be to be equal.
     pub fn set_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("threshold", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a factor value (from 0.0 to 1.0) between scene start and end time, using a curve mapping.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeTime<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

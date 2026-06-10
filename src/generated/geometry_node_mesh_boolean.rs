@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Cut, subtract, or join multiple mesh inputs.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeMeshBoolean<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

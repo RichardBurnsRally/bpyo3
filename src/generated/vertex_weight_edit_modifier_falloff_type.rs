@@ -15,6 +15,7 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum VertexWeightEditModifierFalloffType {
+    /// Null action.
     Linear,
     Curve,
     Sharp,
@@ -22,6 +23,7 @@ pub enum VertexWeightEditModifierFalloffType {
     Root,
     IconSpherecurve,
     Random,
+    /// Map all values below 0.5 to 0.0, and all others to 1.0.
     Step,
 }
 impl VertexWeightEditModifierFalloffType {

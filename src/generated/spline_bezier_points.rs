@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of spline Bézier points.
 #[derive(Clone, Debug)]
 pub struct SplineBezierPoints<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> SplineBezierPoints<'py> {
   pub fn unbind(self) -> SplineBezierPointsPy {
      SplineBezierPointsPy(self.0.unbind())
   }
+    /// Add a number of points to this spline.
     pub fn add(
         &self,
         count: i64,

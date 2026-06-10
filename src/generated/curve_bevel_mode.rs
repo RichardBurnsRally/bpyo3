@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CurveBevelMode {
+    /// Use circle for the section of the curve's bevel geometry.
     Round,
+    /// Use an object for the section of the curve's bevel geometry segment.
     Object,
+    /// Use a custom profile for each quarter of curve's bevel geometry.
     Profile,
 }
 impl CurveBevelMode {

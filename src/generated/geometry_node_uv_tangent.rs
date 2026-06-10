@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate tangent directions based on a UV map.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeUVTangent<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

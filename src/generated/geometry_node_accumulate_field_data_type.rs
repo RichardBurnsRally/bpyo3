@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeAccumulateFieldDataType {
+    /// Add floating point values.
     Float,
+    /// Add integer values.
     Int,
+    /// Add 3D vector values.
     FloatVector,
+    /// Multiply transformation matrices.
     Transform,
 }
 impl GeometryNodeAccumulateFieldDataType {

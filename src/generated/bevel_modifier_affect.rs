@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BevelModifierAffect {
+    /// Affect only vertices.
     Vertices,
+    /// Affect only edges.
     Edges,
 }
 impl BevelModifierAffect {

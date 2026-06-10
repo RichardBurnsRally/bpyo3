@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum DisplaceModifierDirection {
+    /// Use the texture's intensity value to displace in the X direction.
     X,
+    /// Use the texture's intensity value to displace in the Y direction.
     Y,
+    /// Use the texture's intensity value to displace in the Z direction.
     Z,
+    /// Use the texture's intensity value to displace along the vertex normal.
     Normal,
+    /// Use the texture's intensity value to displace along the (averaged) custom normal (falls back to vertex).
     CustomNormal,
+    /// Use the texture's RGB values to displace the mesh in the XYZ direction.
     RgbToXyz,
 }
 impl DisplaceModifierDirection {

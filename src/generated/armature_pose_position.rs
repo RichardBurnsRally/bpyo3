@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ArmaturePosePosition {
+    /// Show armature in posed state.
     Pose,
+    /// Show Armature in binding pose state (no posing possible).
     Rest,
 }
 impl ArmaturePosePosition {

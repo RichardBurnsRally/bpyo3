@@ -15,13 +15,21 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesSystemAudioMixingBuffer {
+    /// Set audio mixing buffer size to 256 samples.
     Samples256,
+    /// Set audio mixing buffer size to 512 samples.
     Samples512,
+    /// Set audio mixing buffer size to 1024 samples.
     Samples1024,
+    /// Set audio mixing buffer size to 2048 samples.
     Samples2048,
+    /// Set audio mixing buffer size to 4096 samples.
     Samples4096,
+    /// Set audio mixing buffer size to 8192 samples.
     Samples8192,
+    /// Set audio mixing buffer size to 16384 samples.
     Samples16384,
+    /// Set audio mixing buffer size to 32768 samples.
     Samples32768,
 }
 impl PreferencesSystemAudioMixingBuffer {

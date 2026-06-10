@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Set softness attribute on Grease Pencil geometry.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetGreasePencilSoftness<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

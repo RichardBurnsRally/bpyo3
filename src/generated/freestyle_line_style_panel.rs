@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FreestyleLineStylePanel {
+    /// Show the panel for stroke construction.
     Strokes,
+    /// Show the panel for line color options.
     Color,
+    /// Show the panel for alpha transparency options.
     Alpha,
+    /// Show the panel for line thickness options.
     Thickness,
+    /// Show the panel for stroke geometry options.
     Geometry,
+    /// Show the panel for stroke texture options.
     Texture,
 }
 impl FreestyleLineStylePanel {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Convert each input geometry into an instance, which can be much faster than the Join Geometry node when the inputs are large.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeGeometryToInstance<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

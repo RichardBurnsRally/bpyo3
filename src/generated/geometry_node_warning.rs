@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create custom warnings in node groups.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeWarning<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Flip effect.
 #[derive(Clone, Debug)]
 pub struct ShaderFxFlip<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,17 +64,21 @@ impl<'py> ShaderFxFlip<'py> {
   pub fn unbind(self) -> ShaderFxFlipPy {
      ShaderFxFlipPy(self.0.unbind())
   }
+    /// Flip image horizontally.
     pub fn get_use_flip_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_flip_x")?;
         x.extract()
     }
+    /// Flip image horizontally.
     pub fn set_use_flip_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_flip_x", v)
     }
+    /// Flip image vertically.
     pub fn get_use_flip_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_flip_y")?;
         x.extract()
     }
+    /// Flip image vertically.
     pub fn set_use_flip_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_flip_y", v)
     }

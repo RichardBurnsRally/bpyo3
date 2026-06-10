@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushGpencilSettingsFillDrawMode {
+    /// Use both visible strokes and edit lines as fill boundary limits.
     Both,
+    /// Use visible strokes as fill boundary limits.
     Stroke,
+    /// Use edit lines as fill boundary limits.
     Control,
 }
 impl BrushGpencilSettingsFillDrawMode {

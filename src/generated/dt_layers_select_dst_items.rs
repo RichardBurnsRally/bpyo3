@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum DtLayersSelectDstItems {
+    /// Affect active data layer of all targets.
     Active,
+    /// Match target data layers to affect by name.
     Name,
+    /// Match target data layers to affect by order (indices).
     Index,
 }
 impl DtLayersSelectDstItems {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate Worley noise based on the distance to random points. Typically used to generate textures such as stones, water, or biological cells.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTexVoronoi<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,6 +66,7 @@ impl<'py> ShaderNodeTexVoronoi<'py> {
   pub fn unbind(self) -> ShaderNodeTexVoronoiPy {
      ShaderNodeTexVoronoiPy(self.0.unbind())
   }
+    /// Texture coordinate mapping settings.
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         if x.is_none() {
@@ -72,6 +74,7 @@ impl<'py> ShaderNodeTexVoronoi<'py> {
         }
         x.extract()
     }
+    /// Color mapping settings.
     pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
         if x.is_none() {
@@ -79,31 +82,39 @@ impl<'py> ShaderNodeTexVoronoi<'py> {
         }
         x.extract()
     }
+    /// Number of dimensions to output noise for.
     pub fn get_voronoi_dimensions(&self) -> PyResult<ShaderNodeTexVoronoiVoronoiDimensions> {
         let x = self.bound().getattr("voronoi_dimensions")?;
         x.extract()
     }
+    /// Number of dimensions to output noise for.
     pub fn set_voronoi_dimensions(&self, v: ShaderNodeTexVoronoiVoronoiDimensions) -> PyResult<()> {
         self.bound().setattr("voronoi_dimensions", v)
     }
+    /// The distance metric used to compute the texture.
     pub fn get_distance(&self) -> PyResult<ShaderNodeTexVoronoiDistance> {
         let x = self.bound().getattr("distance")?;
         x.extract()
     }
+    /// The distance metric used to compute the texture.
     pub fn set_distance(&self, v: ShaderNodeTexVoronoiDistance) -> PyResult<()> {
         self.bound().setattr("distance", v)
     }
+    /// The Voronoi feature that the node will compute.
     pub fn get_feature(&self) -> PyResult<ShaderNodeTexVoronoiFeature> {
         let x = self.bound().getattr("feature")?;
         x.extract()
     }
+    /// The Voronoi feature that the node will compute.
     pub fn set_feature(&self, v: ShaderNodeTexVoronoiFeature) -> PyResult<()> {
         self.bound().setattr("feature", v)
     }
+    /// Normalize output Distance to 0.0 to 1.0 range.
     pub fn get_normalize(&self) -> PyResult<bool> {
         let x = self.bound().getattr("normalize")?;
         x.extract()
     }
+    /// Normalize output Distance to 0.0 to 1.0 range.
     pub fn set_normalize(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("normalize", v)
     }

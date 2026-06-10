@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FreestyleSettingsMode {
+    /// Advanced mode for using style modules written in Python.
     Script,
+    /// Basic mode for interactive style parameter editing.
     Editor,
 }
 impl FreestyleSettingsMode {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Settings for extensions.
 #[derive(Clone, Debug)]
 pub struct PreferencesExtensions<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,10 +63,12 @@ impl<'py> PreferencesExtensions<'py> {
   pub fn unbind(self) -> PreferencesExtensionsPy {
      PreferencesExtensionsPy(self.0.unbind())
   }
+    /// The user has been shown the "Online Access" prompt and made a choice.
     pub fn get_use_online_access_handled(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_online_access_handled")?;
         x.extract()
     }
+    /// The user has been shown the "Online Access" prompt and made a choice.
     pub fn set_use_online_access_handled(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_online_access_handled", v)
     }
@@ -73,10 +76,12 @@ impl<'py> PreferencesExtensions<'py> {
         let x = self.bound().getattr("repos")?;
         x.extract()
     }
+    /// Index of the extensions repository being edited in the Preferences UI.
     pub fn get_active_repo(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_repo")?;
         x.extract()
     }
+    /// Index of the extensions repository being edited in the Preferences UI.
     pub fn set_active_repo(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_repo", v)
     }

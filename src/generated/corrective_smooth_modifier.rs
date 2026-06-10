@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Correct distortion caused by deformation.
 #[derive(Clone, Debug)]
 pub struct CorrectiveSmoothModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,10 +64,12 @@ impl<'py> CorrectiveSmoothModifier<'py> {
   pub fn unbind(self) -> CorrectiveSmoothModifierPy {
      CorrectiveSmoothModifierPy(self.0.unbind())
   }
+    /// Smooth effect factor.
     pub fn get_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("factor")?;
         x.extract()
     }
+    /// Smooth effect factor.
     pub fn set_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("factor", v)
     }
@@ -77,38 +80,48 @@ impl<'py> CorrectiveSmoothModifier<'py> {
     pub fn set_iterations(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("iterations", v)
     }
+    /// Compensate for scale applied by other modifiers.
     pub fn get_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
+    /// Compensate for scale applied by other modifiers.
     pub fn set_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
+    /// Select the source of rest positions.
     pub fn get_rest_source(&self) -> PyResult<CorrectiveSmoothModifierRestSource> {
         let x = self.bound().getattr("rest_source")?;
         x.extract()
     }
+    /// Select the source of rest positions.
     pub fn set_rest_source(&self, v: CorrectiveSmoothModifierRestSource) -> PyResult<()> {
         self.bound().setattr("rest_source", v)
     }
+    /// Method used for smoothing.
     pub fn get_smooth_type(&self) -> PyResult<CorrectiveSmoothModifierSmoothType> {
         let x = self.bound().getattr("smooth_type")?;
         x.extract()
     }
+    /// Method used for smoothing.
     pub fn set_smooth_type(&self, v: CorrectiveSmoothModifierSmoothType) -> PyResult<()> {
         self.bound().setattr("smooth_type", v)
     }
+    /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
+    /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
+    /// Name of Vertex Group which determines influence of modifier per point.
     pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
+    /// Name of Vertex Group which determines influence of modifier per point.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
@@ -116,17 +129,21 @@ impl<'py> CorrectiveSmoothModifier<'py> {
         let x = self.bound().getattr("is_bind")?;
         x.extract()
     }
+    /// Apply smoothing without reconstructing the surface.
     pub fn get_use_only_smooth(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_only_smooth")?;
         x.extract()
     }
+    /// Apply smoothing without reconstructing the surface.
     pub fn set_use_only_smooth(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_only_smooth", v)
     }
+    /// Excludes boundary vertices from being smoothed.
     pub fn get_use_pin_boundary(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pin_boundary")?;
         x.extract()
     }
+    /// Excludes boundary vertices from being smoothed.
     pub fn set_use_pin_boundary(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pin_boundary", v)
     }

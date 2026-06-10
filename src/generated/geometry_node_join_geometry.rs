@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Merge separately generated geometries into a single one.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeJoinGeometry<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

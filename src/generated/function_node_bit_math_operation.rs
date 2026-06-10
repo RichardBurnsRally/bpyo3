@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FunctionNodeBitMathOperation {
+    /// Returns a value where the bits of A and B are both set.
     And,
+    /// Returns a value where the bits of either A or B are set.
     Or,
+    /// Returns a value where only one bit from A and B is set.
     Xor,
+    /// Returns the opposite bit value of A, in decimal it is equivalent of A = -A - 1.
     Not,
+    /// Shifts the bit values of A by the specified Shift amount. Positive values shift left, negative values shift right..
     Shift,
+    /// Rotates the bit values of A by the specified Shift amount. Positive values rotate left, negative values rotate right..
     Rotate,
 }
 impl FunctionNodeBitMathOperation {

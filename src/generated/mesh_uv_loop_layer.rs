@@ -159,46 +159,58 @@ impl<'py> MeshUVLoopLayer<'py> {
   pub fn unbind(self) -> MeshUVLoopLayerPy {
      MeshUVLoopLayerPy(self.0.unbind())
   }
+    /// Deprecated, use 'uv', 'vertex_select', 'edge_select' or 'pin' properties instead.
     pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, MeshUVLoop<'py>>> {
         let x = self.bound().getattr("data")?;
         x.extract()
     }
+    /// Name of UV map.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Name of UV map.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Set the map as active for display and editing.
     pub fn get_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Set the map as active for display and editing.
     pub fn set_active(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Set the UV map as active for rendering.
     pub fn get_active_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr("active_render")?;
         x.extract()
     }
+    /// Set the UV map as active for rendering.
     pub fn set_active_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("active_render", v)
     }
+    /// Set the map as active for cloning.
     pub fn get_active_clone(&self) -> PyResult<bool> {
         let x = self.bound().getattr("active_clone")?;
         x.extract()
     }
+    /// Set the map as active for cloning.
     pub fn set_active_clone(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("active_clone", v)
     }
+    /// UV coordinates on face corners.
     pub fn get_uv(&self) -> PyResult<BpyPropCollection<'py, Float2AttributeValue<'py>>> {
         let x = self.bound().getattr("uv")?;
         x.extract()
     }
+    /// UV pinned state in the UV editor.
     pub fn get_pin(&self) -> PyResult<BpyPropCollection<'py, BoolAttributeValue<'py>>> {
         let x = self.bound().getattr("pin")?;
         x.extract()
     }
+    /// pin_ensure.
     pub fn pin_ensure(
         &self,
     ) -> PyResult<(BoolAttribute<'py>)>

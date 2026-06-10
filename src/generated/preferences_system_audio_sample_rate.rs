@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesSystemAudioSampleRate {
+    /// Set audio sampling rate to 44100 samples per second.
     Rate44100,
+    /// Set audio sampling rate to 48000 samples per second.
     Rate48000,
+    /// Set audio sampling rate to 96000 samples per second.
     Rate96000,
+    /// Set audio sampling rate to 192000 samples per second.
     Rate192000,
 }
 impl PreferencesSystemAudioSampleRate {

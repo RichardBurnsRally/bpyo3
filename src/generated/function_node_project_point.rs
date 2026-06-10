@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Project a point using a matrix, using location, rotation, scale, and perspective divide.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeProjectPoint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

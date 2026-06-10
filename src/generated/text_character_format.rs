@@ -170,6 +170,7 @@ impl BpyPropCollectionTarget for SetTextCharacterFormatTarget {
     }
 }
 
+/// Text character formatting settings.
 #[derive(Clone, Debug)]
 pub struct TextCharacterFormat<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -247,17 +248,21 @@ impl<'py> TextCharacterFormat<'py> {
     pub fn set_use_small_caps(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_small_caps", v)
     }
+    /// Material slot index of this character.
     pub fn get_material_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_index")?;
         x.extract()
     }
+    /// Material slot index of this character.
     pub fn set_material_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("material_index", v)
     }
+    /// Spacing between characters.
     pub fn get_kerning(&self) -> PyResult<f32> {
         let x = self.bound().getattr("kerning")?;
         x.extract()
     }
+    /// Spacing between characters.
     pub fn set_kerning(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("kerning", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve multiple types of texture coordinates. Typically used as inputs for texture nodes.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTexCoord<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,17 +66,21 @@ impl<'py> ShaderNodeTexCoord<'py> {
   pub fn unbind(self) -> ShaderNodeTexCoordPy {
      ShaderNodeTexCoordPy(self.0.unbind())
   }
+    /// Use coordinates from this object (for object texture coordinates output).
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
+    /// Use coordinates from this object (for object texture coordinates output).
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
+    /// Use the parent of the instance object if possible.
     pub fn get_from_instancer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("from_instancer")?;
         x.extract()
     }
+    /// Use the parent of the instance object if possible.
     pub fn set_from_instancer(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("from_instancer", v)
     }

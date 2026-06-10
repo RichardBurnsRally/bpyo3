@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Bake data for a Scene data-block.
 #[derive(Clone, Debug)]
 pub struct BakeSettings<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,94 +63,120 @@ impl<'py> BakeSettings<'py> {
   pub fn unbind(self) -> BakeSettingsPy {
      BakeSettingsPy(self.0.unbind())
   }
+    /// Choose shading information to bake into the image.
     pub fn get_type(&self) -> PyResult<BakeSettingsType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Choose shading information to bake into the image.
     pub fn set_type(&self, v: BakeSettingsType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
+    /// Object to use as cage instead of calculating the cage from the active object with cage extrusion.
     pub fn get_cage_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("cage_object")?;
         x.extract()
     }
+    /// Object to use as cage instead of calculating the cage from the active object with cage extrusion.
     pub fn set_cage_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("cage_object", v)
     }
+    /// Image filepath to use when saving externally.
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
+    /// Image filepath to use when saving externally.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
+    /// Horizontal dimension of the baking map.
     pub fn get_width(&self) -> PyResult<i64> {
         let x = self.bound().getattr("width")?;
         x.extract()
     }
+    /// Horizontal dimension of the baking map.
     pub fn set_width(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("width", v)
     }
+    /// Vertical dimension of the baking map.
     pub fn get_height(&self) -> PyResult<i64> {
         let x = self.bound().getattr("height")?;
         x.extract()
     }
+    /// Vertical dimension of the baking map.
     pub fn set_height(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("height", v)
     }
+    /// Extends the baked result as a post process filter.
     pub fn get_margin(&self) -> PyResult<i64> {
         let x = self.bound().getattr("margin")?;
         x.extract()
     }
+    /// Extends the baked result as a post process filter.
     pub fn set_margin(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("margin", v)
     }
+    /// Algorithm to extend the baked result.
     pub fn get_margin_type(&self) -> PyResult<BakeMarginTypeItems> {
         let x = self.bound().getattr("margin_type")?;
         x.extract()
     }
+    /// Algorithm to extend the baked result.
     pub fn set_margin_type(&self, v: BakeMarginTypeItems) -> PyResult<()> {
         self.bound().setattr("margin_type", v)
     }
+    /// The maximum ray distance for matching points between the active and selected objects. If zero, there is no limit..
     pub fn get_max_ray_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("max_ray_distance")?;
         x.extract()
     }
+    /// The maximum ray distance for matching points between the active and selected objects. If zero, there is no limit..
     pub fn set_max_ray_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("max_ray_distance", v)
     }
+    /// Inflate the active object by the specified distance for baking. This helps matching to points nearer to the outside of the selected object meshes..
     pub fn get_cage_extrusion(&self) -> PyResult<f32> {
         let x = self.bound().getattr("cage_extrusion")?;
         x.extract()
     }
+    /// Inflate the active object by the specified distance for baking. This helps matching to points nearer to the outside of the selected object meshes..
     pub fn set_cage_extrusion(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("cage_extrusion", v)
     }
+    /// Choose normal space for baking.
     pub fn get_normal_space(&self) -> PyResult<NormalSpaceItems> {
         let x = self.bound().getattr("normal_space")?;
         x.extract()
     }
+    /// Choose normal space for baking.
     pub fn set_normal_space(&self, v: NormalSpaceItems) -> PyResult<()> {
         self.bound().setattr("normal_space", v)
     }
+    /// Axis to bake in red channel.
     pub fn get_normal_r(&self) -> PyResult<NormalSwizzleItems> {
         let x = self.bound().getattr("normal_r")?;
         x.extract()
     }
+    /// Axis to bake in red channel.
     pub fn set_normal_r(&self, v: NormalSwizzleItems) -> PyResult<()> {
         self.bound().setattr("normal_r", v)
     }
+    /// Axis to bake in green channel.
     pub fn get_normal_g(&self) -> PyResult<NormalSwizzleItems> {
         let x = self.bound().getattr("normal_g")?;
         x.extract()
     }
+    /// Axis to bake in green channel.
     pub fn set_normal_g(&self, v: NormalSwizzleItems) -> PyResult<()> {
         self.bound().setattr("normal_g", v)
     }
+    /// Axis to bake in blue channel.
     pub fn get_normal_b(&self) -> PyResult<NormalSwizzleItems> {
         let x = self.bound().getattr("normal_b")?;
         x.extract()
     }
+    /// Axis to bake in blue channel.
     pub fn set_normal_b(&self, v: NormalSwizzleItems) -> PyResult<()> {
         self.bound().setattr("normal_b", v)
     }
@@ -160,133 +187,170 @@ impl<'py> BakeSettings<'py> {
         }
         x.extract()
     }
+    /// Where to output the baked map.
     pub fn get_target(&self) -> PyResult<BakeTargetItems> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
+    /// Where to output the baked map.
     pub fn set_target(&self, v: BakeTargetItems) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
+    /// Where to save baked image textures.
     pub fn get_save_mode(&self) -> PyResult<BakeSaveModeItems> {
         let x = self.bound().getattr("save_mode")?;
         x.extract()
     }
+    /// Where to save baked image textures.
     pub fn set_save_mode(&self, v: BakeSaveModeItems) -> PyResult<()> {
         self.bound().setattr("save_mode", v)
     }
+    /// Source of reflection ray directions.
     pub fn get_view_from(&self) -> PyResult<BakeSettingsViewFrom> {
         let x = self.bound().getattr("view_from")?;
         x.extract()
     }
+    /// Source of reflection ray directions.
     pub fn set_view_from(&self, v: BakeSettingsViewFrom) -> PyResult<()> {
         self.bound().setattr("view_from", v)
     }
+    /// Bake shading on the surface of selected objects to the active object.
     pub fn get_use_selected_to_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_selected_to_active")?;
         x.extract()
     }
+    /// Bake shading on the surface of selected objects to the active object.
     pub fn set_use_selected_to_active(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_selected_to_active", v)
     }
+    /// Clear Images before baking (internal only).
     pub fn get_use_clear(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_clear")?;
         x.extract()
     }
+    /// Clear Images before baking (internal only).
     pub fn set_use_clear(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_clear", v)
     }
+    /// Split external images per material (external only).
     pub fn get_use_split_materials(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_split_materials")?;
         x.extract()
     }
+    /// Split external images per material (external only).
     pub fn set_use_split_materials(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_split_materials", v)
     }
+    /// Automatically name the output file with the pass type (external only).
     pub fn get_use_automatic_name(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_automatic_name")?;
         x.extract()
     }
+    /// Automatically name the output file with the pass type (external only).
     pub fn set_use_automatic_name(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_automatic_name", v)
     }
+    /// Cast rays to active object from a cage.
     pub fn get_use_cage(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cage")?;
         x.extract()
     }
+    /// Cast rays to active object from a cage.
     pub fn set_use_cage(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cage", v)
     }
+    /// Add emission contribution.
     pub fn get_use_pass_emit(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_emit")?;
         x.extract()
     }
+    /// Add emission contribution.
     pub fn set_use_pass_emit(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_emit", v)
     }
+    /// Add direct lighting contribution.
     pub fn get_use_pass_direct(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_direct")?;
         x.extract()
     }
+    /// Add direct lighting contribution.
     pub fn set_use_pass_direct(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_direct", v)
     }
+    /// Add indirect lighting contribution.
     pub fn get_use_pass_indirect(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_indirect")?;
         x.extract()
     }
+    /// Add indirect lighting contribution.
     pub fn set_use_pass_indirect(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_indirect", v)
     }
+    /// Color the pass.
     pub fn get_use_pass_color(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_color")?;
         x.extract()
     }
+    /// Color the pass.
     pub fn set_use_pass_color(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_color", v)
     }
+    /// Add diffuse contribution.
     pub fn get_use_pass_diffuse(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_diffuse")?;
         x.extract()
     }
+    /// Add diffuse contribution.
     pub fn set_use_pass_diffuse(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_diffuse", v)
     }
+    /// Add glossy contribution.
     pub fn get_use_pass_glossy(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_glossy")?;
         x.extract()
     }
+    /// Add glossy contribution.
     pub fn set_use_pass_glossy(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_glossy", v)
     }
+    /// Add transmission contribution.
     pub fn get_use_pass_transmission(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_transmission")?;
         x.extract()
     }
+    /// Add transmission contribution.
     pub fn set_use_pass_transmission(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_transmission", v)
     }
+    /// Passes to include in the active baking pass.
     pub fn get_pass_filter(&self) -> PyResult<HashSet<BakePassFilterTypeItems>> {
         let x = self.bound().getattr("pass_filter")?;
         x.extract()
     }
+    /// Bake directly from multires object.
     pub fn get_use_multires(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_multires")?;
         x.extract()
     }
+    /// Bake directly from multires object.
     pub fn set_use_multires(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_multires", v)
     }
+    /// Calculate heights against unsubdivided low resolution mesh.
     pub fn get_use_lores_mesh(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_lores_mesh")?;
         x.extract()
     }
+    /// Calculate heights against unsubdivided low resolution mesh.
     pub fn set_use_lores_mesh(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_lores_mesh", v)
     }
+    /// Choose displacement space for baking.
     pub fn get_displacement_space(&self) -> PyResult<BakeSettingsDisplacementSpace> {
         let x = self.bound().getattr("displacement_space")?;
         x.extract()
     }
+    /// Choose displacement space for baking.
     pub fn set_displacement_space(&self, v: BakeSettingsDisplacementSpace) -> PyResult<()> {
         self.bound().setattr("displacement_space", v)
     }

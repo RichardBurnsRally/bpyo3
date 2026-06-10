@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Set the material index for each selected geometry element.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetMaterialIndex<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

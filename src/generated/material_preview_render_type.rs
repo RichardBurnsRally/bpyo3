@@ -15,12 +15,19 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MaterialPreviewRenderType {
+    /// Flat XY plane.
     Flat,
+    /// Sphere.
     Sphere,
+    /// Cube.
     Cube,
+    /// Hair strands.
     Hair,
+    /// Shader ball.
     Shaderball,
+    /// Cloth.
     Cloth,
+    /// Fluid.
     Fluid,
 }
 impl MaterialPreviewRenderType {

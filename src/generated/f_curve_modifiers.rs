@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of F-Curve Modifiers.
 #[derive(Clone, Debug)]
 pub struct FCurveModifiers<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,16 +63,19 @@ impl<'py> FCurveModifiers<'py> {
   pub fn unbind(self) -> FCurveModifiersPy {
      FCurveModifiersPy(self.0.unbind())
   }
+    /// Active F-Curve Modifier.
     pub fn get_active(&self) -> PyResult<Option<SomeFModifier<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active F-Curve Modifier.
     pub fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsFModifier<'py>,
     {
         self.bound().setattr("active", v.map(|x| x.bound()))
     }
+    /// Add a constraint to this object.
     pub fn new(
         &self,
         type_: FmodifierTypeItems,
@@ -84,6 +88,7 @@ impl<'py> FCurveModifiers<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a modifier from this F-Curve.
     pub fn remove<T0>(
         &self,
         modifier: &T0,

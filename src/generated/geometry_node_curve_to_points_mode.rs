@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeCurveToPointsMode {
+    /// Create points from the curve's evaluated points, based on the resolution attribute for NURBS and Bézier splines.
     Evaluated,
+    /// Sample each spline by evenly distributing the specified number of points.
     Count,
+    /// Sample each spline by splitting it into segments with the specified length.
     Length,
 }
 impl GeometryNodeCurveToPointsMode {

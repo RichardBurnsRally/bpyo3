@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Translate, rotate or scale the geometry.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeTransform<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

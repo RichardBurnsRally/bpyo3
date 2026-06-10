@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Split a geometry into two geometry outputs based on a selection.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSeparateGeometry<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeSeparateGeometry<'py> {
   pub fn unbind(self) -> GeometryNodeSeparateGeometryPy {
      GeometryNodeSeparateGeometryPy(self.0.unbind())
   }
+    /// Which domain to separate on.
     pub fn get_domain(&self) -> PyResult<AttributeDomainWithoutCornerItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
+    /// Which domain to separate on.
     pub fn set_domain(&self, v: AttributeDomainWithoutCornerItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Set the id attribute on the input geometry, mainly used internally for randomizing.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetID<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

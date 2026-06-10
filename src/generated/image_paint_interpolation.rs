@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ImagePaintInterpolation {
+    /// Linear interpolation.
     Linear,
+    /// No interpolation (sample closest texel).
     Closest,
 }
 impl ImagePaintInterpolation {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate an OSL shader from a file or text data-block. Note: OSL shaders are not supported on all GPU backends.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeScript<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,17 +66,21 @@ impl<'py> ShaderNodeScript<'py> {
   pub fn unbind(self) -> ShaderNodeScriptPy {
      ShaderNodeScriptPy(self.0.unbind())
   }
+    /// Internal shader script to define the shader.
     pub fn get_script(&self) -> PyResult<Option<Text<'py>>> {
         let x = self.bound().getattr("script")?;
         x.extract()
     }
+    /// Internal shader script to define the shader.
     pub fn set_script(&self, v: Option<&Text<'py>>) -> PyResult<()> {
         self.bound().setattr("script", v)
     }
+    /// Shader script path.
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
+    /// Shader script path.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
@@ -86,24 +91,30 @@ impl<'py> ShaderNodeScript<'py> {
     pub fn set_mode(&self, v: ShaderNodeScriptMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
+    /// Automatically update the shader when the .osl file changes (external scripts only).
     pub fn get_use_auto_update(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_update")?;
         x.extract()
     }
+    /// Automatically update the shader when the .osl file changes (external scripts only).
     pub fn set_use_auto_update(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_update", v)
     }
+    /// Compile bytecode for shader script node.
     pub fn get_bytecode(&self) -> PyResult<String> {
         let x = self.bound().getattr("bytecode")?;
         x.extract()
     }
+    /// Compile bytecode for shader script node.
     pub fn set_bytecode(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bytecode", v)
     }
+    /// Hash of compile bytecode, for quick equality checking.
     pub fn get_bytecode_hash(&self) -> PyResult<String> {
         let x = self.bound().getattr("bytecode_hash")?;
         x.extract()
     }
+    /// Hash of compile bytecode, for quick equality checking.
     pub fn set_bytecode_hash(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bytecode_hash", v)
     }

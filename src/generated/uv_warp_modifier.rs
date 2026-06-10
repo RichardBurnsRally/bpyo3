@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Add target position to UV coordinates.
 #[derive(Clone, Debug)]
 pub struct UVWarpModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,94 +64,120 @@ impl<'py> UVWarpModifier<'py> {
   pub fn unbind(self) -> UVWarpModifierPy {
      UVWarpModifierPy(self.0.unbind())
   }
+    /// Pole axis for rotation.
     pub fn get_axis_u(&self) -> PyResult<AxisXyzItems> {
         let x = self.bound().getattr("axis_u")?;
         x.extract()
     }
+    /// Pole axis for rotation.
     pub fn set_axis_u(&self, v: AxisXyzItems) -> PyResult<()> {
         self.bound().setattr("axis_u", v)
     }
+    /// Pole axis for rotation.
     pub fn get_axis_v(&self) -> PyResult<AxisXyzItems> {
         let x = self.bound().getattr("axis_v")?;
         x.extract()
     }
+    /// Pole axis for rotation.
     pub fn set_axis_v(&self, v: AxisXyzItems) -> PyResult<()> {
         self.bound().setattr("axis_v", v)
     }
+    /// Center point for rotate/scale.
     pub fn get_center(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("center")?;
         x.extract()
     }
+    /// Center point for rotate/scale.
     pub fn set_center(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("center", v)
     }
+    /// 2D Offset for the warp.
     pub fn get_offset(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
+    /// 2D Offset for the warp.
     pub fn set_offset(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
+    /// 2D Scale for the warp.
     pub fn get_scale(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
+    /// 2D Scale for the warp.
     pub fn set_scale(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
+    /// 2D Rotation for the warp.
     pub fn get_rotation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
+    /// 2D Rotation for the warp.
     pub fn set_rotation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("rotation", v)
     }
+    /// Object defining offset.
     pub fn get_object_from(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object_from")?;
         x.extract()
     }
+    /// Object defining offset.
     pub fn set_object_from(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object_from", v)
     }
+    /// Bone defining offset.
     pub fn get_bone_from(&self) -> PyResult<String> {
         let x = self.bound().getattr("bone_from")?;
         x.extract()
     }
+    /// Bone defining offset.
     pub fn set_bone_from(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bone_from", v)
     }
+    /// Object defining offset.
     pub fn get_object_to(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object_to")?;
         x.extract()
     }
+    /// Object defining offset.
     pub fn set_object_to(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object_to", v)
     }
+    /// Bone defining offset.
     pub fn get_bone_to(&self) -> PyResult<String> {
         let x = self.bound().getattr("bone_to")?;
         x.extract()
     }
+    /// Bone defining offset.
     pub fn set_bone_to(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bone_to", v)
     }
+    /// Vertex group name.
     pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
+    /// Vertex group name.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
+    /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
+    /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
+    /// UV map name.
     pub fn get_uv_layer(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_layer")?;
         x.extract()
     }
+    /// UV map name.
     pub fn set_uv_layer(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("uv_layer", v)
     }

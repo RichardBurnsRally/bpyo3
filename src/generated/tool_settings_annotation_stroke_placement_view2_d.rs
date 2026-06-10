@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ToolSettingsAnnotationStrokePlacementView2D {
+    /// Stick stroke to the image.
     Image,
+    /// Stick stroke to the view.
     View,
 }
 impl ToolSettingsAnnotationStrokePlacementView2D {

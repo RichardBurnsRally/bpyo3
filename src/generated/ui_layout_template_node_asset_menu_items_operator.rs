@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum UILayoutTemplateNodeAssetMenuItemsOperator {
+    /// Add a node to the active tree..
     Add,
+    /// Replace the selected nodes with the specified type..
     Swap,
 }
 impl UILayoutTemplateNodeAssetMenuItemsOperator {

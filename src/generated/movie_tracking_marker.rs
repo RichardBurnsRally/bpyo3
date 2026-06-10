@@ -203,6 +203,7 @@ impl BpyPropCollectionTarget for SetMovieTrackingMarkerTarget {
     }
 }
 
+/// Match-moving marker data for tracking.
 #[derive(Clone, Debug)]
 pub struct MovieTrackingMarker<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -252,56 +253,71 @@ impl<'py> MovieTrackingMarker<'py> {
   pub fn unbind(self) -> MovieTrackingMarkerPy {
      MovieTrackingMarkerPy(self.0.unbind())
   }
+    /// Marker position at frame in normalized coordinates.
     pub fn get_co(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("co")?;
         x.extract()
     }
+    /// Marker position at frame in normalized coordinates.
     pub fn set_co(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("co", v)
     }
+    /// Frame number marker is keyframed on.
     pub fn get_frame(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame")?;
         x.extract()
     }
+    /// Frame number marker is keyframed on.
     pub fn set_frame(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame", v)
     }
+    /// Is marker muted for current frame.
     pub fn get_mute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mute")?;
         x.extract()
     }
+    /// Is marker muted for current frame.
     pub fn set_mute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mute", v)
     }
+    /// Array of coordinates which represents pattern's corners in normalized coordinates relative to marker position.
     pub fn get_pattern_corners(&self) -> PyResult<[[f32; 2]; 4]> {
         let x = self.bound().getattr("pattern_corners")?;
         x.extract()
     }
+    /// Array of coordinates which represents pattern's corners in normalized coordinates relative to marker position.
     pub fn set_pattern_corners(&self, v: [[f32; 2]; 4]) -> PyResult<()> {
         self.bound().setattr("pattern_corners", v)
     }
+    /// Pattern area bounding box in normalized coordinates.
     pub fn get_pattern_bound_box(&self) -> PyResult<[[f32; 2]; 2]> {
         let x = self.bound().getattr("pattern_bound_box")?;
         x.extract()
     }
+    /// Left-bottom corner of search area in normalized coordinates relative to marker position.
     pub fn get_search_min(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("search_min")?;
         x.extract()
     }
+    /// Left-bottom corner of search area in normalized coordinates relative to marker position.
     pub fn set_search_min(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("search_min", v)
     }
+    /// Right-bottom corner of search area in normalized coordinates relative to marker position.
     pub fn get_search_max(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("search_max")?;
         x.extract()
     }
+    /// Right-bottom corner of search area in normalized coordinates relative to marker position.
     pub fn set_search_max(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("search_max", v)
     }
+    /// Whether the position of the marker is keyframed or tracked.
     pub fn get_is_keyed(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_keyed")?;
         x.extract()
     }
+    /// Whether the position of the marker is keyframed or tracked.
     pub fn set_is_keyed(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_keyed", v)
     }

@@ -57,6 +57,7 @@ impl BpyPropCollectionTarget for SetMaterialSlotTarget {
     }
 }
 
+/// Material slot in an object.
 #[derive(Clone, Debug)]
 pub struct MaterialSlot<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -106,17 +107,21 @@ impl<'py> MaterialSlot<'py> {
   pub fn unbind(self) -> MaterialSlotPy {
      MaterialSlotPy(self.0.unbind())
   }
+    /// Link material to object or the object's data.
     pub fn get_link(&self) -> PyResult<MaterialSlotLink> {
         let x = self.bound().getattr("link")?;
         x.extract()
     }
+    /// Link material to object or the object's data.
     pub fn set_link(&self, v: MaterialSlotLink) -> PyResult<()> {
         self.bound().setattr("link", v)
     }
+    /// Material data-block used by this material slot.
     pub fn get_material(&self) -> PyResult<Option<Material<'py>>> {
         let x = self.bound().getattr("material")?;
         x.extract()
     }
+    /// Material data-block used by this material slot.
     pub fn set_material(&self, v: Option<&Material<'py>>) -> PyResult<()> {
         self.bound().setattr("material", v)
     }
@@ -124,6 +129,7 @@ impl<'py> MaterialSlot<'py> {
         let x = self.bound().getattr("slot_index")?;
         x.extract()
     }
+    /// Material slot name.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()

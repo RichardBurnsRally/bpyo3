@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CurveTaperRadiusMode {
+    /// Override the radius of the spline point with the taper radius.
     Override,
+    /// Multiply the radius of the spline point by the taper radius.
     Multiply,
+    /// Add the radius of the bevel point to the taper radius.
     Add,
 }
 impl CurveTaperRadiusMode {

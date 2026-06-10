@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum VertexWeightProximityModifierMaskTexMapping {
+    /// Use local generated coordinates.
     Local,
+    /// Use global coordinates.
     Global,
+    /// Use local generated coordinates of another object.
     Object,
+    /// Use coordinates from a UV layer.
     Uv,
 }
 impl VertexWeightProximityModifierMaskTexMapping {

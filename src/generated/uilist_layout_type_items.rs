@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum UilistLayoutTypeItems {
+    /// Use the default, multi-rows layout.
     Default,
+    /// Use the compact, single-row layout.
     Compact,
 }
 impl UilistLayoutTypeItems {

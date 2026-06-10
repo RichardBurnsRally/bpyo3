@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Input numerical values to other nodes in the tree.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeValue<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

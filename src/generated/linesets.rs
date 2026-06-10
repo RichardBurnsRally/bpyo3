@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Line sets for associating lines and style parameters.
 #[derive(Clone, Debug)]
 pub struct Linesets<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> Linesets<'py> {
   pub fn unbind(self) -> LinesetsPy {
      LinesetsPy(self.0.unbind())
   }
+    /// Active line set being displayed.
     pub fn get_active(&self) -> PyResult<FreestyleLineSet<'py>> {
         let x = self.bound().getattr("active")?;
         if x.is_none() {
@@ -69,13 +71,16 @@ impl<'py> Linesets<'py> {
         }
         x.extract()
     }
+    /// Index of active line set slot.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Index of active line set slot.
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
+    /// Add a line set to scene render layer Freestyle settings.
     pub fn new(
         &self,
         name: &str,
@@ -88,6 +93,7 @@ impl<'py> Linesets<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a line set from scene render layer Freestyle settings.
     pub fn remove(
         &self,
         lineset: &FreestyleLineSet<'py>,

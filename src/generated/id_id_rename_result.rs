@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum IDIdRenameResult {
+    /// The ID was not renamed, e.g. because it is already named as requested.
     Unchanged,
+    /// The ID was not renamed, because requested name would have collided with another existing ID's name, and the automatically adjusted name was the same as the current ID's name.
     UnchangedCollision,
+    /// The ID was renamed as requested, without creating any name collision.
     RenamedNoCollision,
+    /// The ID was renamed with adjustment of the requested name, to avoid a name collision.
     RenamedCollisionAdjusted,
+    /// The ID was renamed as requested, also renaming another ID to avoid a name collision.
     RenamedCollisionForced,
 }
 impl IDIdRenameResult {

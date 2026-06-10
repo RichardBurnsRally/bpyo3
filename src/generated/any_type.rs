@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// RNA type used for pointers to any possible data.
 #[derive(Clone, Debug)]
 pub struct AnyType<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

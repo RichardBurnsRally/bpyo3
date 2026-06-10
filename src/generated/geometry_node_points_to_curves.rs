@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Split all points to curve by its group ID and reorder by weight.
 #[derive(Clone, Debug)]
 pub struct GeometryNodePointsToCurves<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

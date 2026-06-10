@@ -143,21 +143,26 @@ impl<'py> NodeGeometryBakeItem<'py> {
     pub fn set_socket_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("socket_type", v)
     }
+    /// Color of the corresponding socket type in the node editor.
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
+    /// Attribute domain where the attribute is stored in the baked data.
     pub fn get_attribute_domain(&self) -> PyResult<AttributeDomainItems> {
         let x = self.bound().getattr("attribute_domain")?;
         x.extract()
     }
+    /// Attribute domain where the attribute is stored in the baked data.
     pub fn set_attribute_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
         self.bound().setattr("attribute_domain", v)
     }
+    /// Bake item is an attribute stored on a geometry.
     pub fn get_is_attribute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_attribute")?;
         x.extract()
     }
+    /// Bake item is an attribute stored on a geometry.
     pub fn set_is_attribute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_attribute", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Compute how much the hemisphere above the shading point is occluded, for example to add weathering effects to corners. Note: For Cycles, this may slow down renders significantly.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeAmbientOcclusion<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,24 +66,30 @@ impl<'py> ShaderNodeAmbientOcclusion<'py> {
   pub fn unbind(self) -> ShaderNodeAmbientOcclusionPy {
      ShaderNodeAmbientOcclusionPy(self.0.unbind())
   }
+    /// Number of rays to trace per shader evaluation.
     pub fn get_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("samples")?;
         x.extract()
     }
+    /// Number of rays to trace per shader evaluation.
     pub fn set_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("samples", v)
     }
+    /// Trace rays towards the inside of the object.
     pub fn get_inside(&self) -> PyResult<bool> {
         let x = self.bound().getattr("inside")?;
         x.extract()
     }
+    /// Trace rays towards the inside of the object.
     pub fn set_inside(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("inside", v)
     }
+    /// Only consider the object itself when computing AO.
     pub fn get_only_local(&self) -> PyResult<bool> {
         let x = self.bound().getattr("only_local")?;
         x.extract()
     }
+    /// Only consider the object itself when computing AO.
     pub fn set_only_local(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("only_local", v)
     }

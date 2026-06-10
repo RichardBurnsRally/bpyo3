@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of particle settings.
 #[derive(Clone, Debug)]
 pub struct BlendDataParticles<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataParticles<'py> {
   pub fn unbind(self) -> BlendDataParticlesPy {
      BlendDataParticlesPy(self.0.unbind())
   }
+    /// Add a new particle settings instance to the main database.
     pub fn new(
         &self,
         name: &str,
@@ -74,6 +76,7 @@ impl<'py> BlendDataParticles<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a particle settings instance from the current blendfile.
     pub fn remove(
         &self,
         particle: &ParticleSettings<'py>,
@@ -99,6 +102,7 @@ impl<'py> BlendDataParticles<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

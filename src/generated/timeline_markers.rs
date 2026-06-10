@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of timeline markers.
 #[derive(Clone, Debug)]
 pub struct TimelineMarkers<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> TimelineMarkers<'py> {
   pub fn unbind(self) -> TimelineMarkersPy {
      TimelineMarkersPy(self.0.unbind())
   }
+    /// Add a timeline marker.
     pub fn new(
         &self,
         name: &str,
@@ -79,6 +81,7 @@ impl<'py> TimelineMarkers<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove a timeline marker.
     pub fn remove(
         &self,
         marker: &TimelineMarker<'py>,
@@ -91,6 +94,7 @@ impl<'py> TimelineMarkers<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Remove all timeline markers.
     pub fn clear(
         &self,
     ) -> PyResult<()>

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Import a string from a text file.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeImportText<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

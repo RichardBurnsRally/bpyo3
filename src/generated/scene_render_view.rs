@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetSceneRenderViewTarget {
     }
 }
 
+/// Render viewpoint for 3D stereo and multiview rendering.
 #[derive(Clone, Debug)]
 pub struct SceneRenderView<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -119,31 +120,39 @@ impl<'py> SceneRenderView<'py> {
   pub fn unbind(self) -> SceneRenderViewPy {
      SceneRenderViewPy(self.0.unbind())
   }
+    /// Render view name.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Render view name.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Suffix added to the render images for this view.
     pub fn get_file_suffix(&self) -> PyResult<String> {
         let x = self.bound().getattr("file_suffix")?;
         x.extract()
     }
+    /// Suffix added to the render images for this view.
     pub fn set_file_suffix(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("file_suffix", v)
     }
+    /// Suffix to identify the cameras to use, and added to the render images for this view.
     pub fn get_camera_suffix(&self) -> PyResult<String> {
         let x = self.bound().getattr("camera_suffix")?;
         x.extract()
     }
+    /// Suffix to identify the cameras to use, and added to the render images for this view.
     pub fn set_camera_suffix(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("camera_suffix", v)
     }
+    /// Disable or enable the render view.
     pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
+    /// Disable or enable the render view.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }

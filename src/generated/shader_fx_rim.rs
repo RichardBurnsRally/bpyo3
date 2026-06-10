@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Rim effect.
 #[derive(Clone, Debug)]
 pub struct ShaderFxRim<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,45 +64,57 @@ impl<'py> ShaderFxRim<'py> {
   pub fn unbind(self) -> ShaderFxRimPy {
      ShaderFxRimPy(self.0.unbind())
   }
+    /// Offset of the rim.
     pub fn get_offset(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
+    /// Offset of the rim.
     pub fn set_offset(&self, v: [i64; 2]) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
+    /// Color used for Rim.
     pub fn get_rim_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("rim_color")?;
         x.extract()
     }
+    /// Color used for Rim.
     pub fn set_rim_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("rim_color", v)
     }
+    /// Color that must be kept.
     pub fn get_mask_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("mask_color")?;
         x.extract()
     }
+    /// Color that must be kept.
     pub fn set_mask_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("mask_color", v)
     }
+    /// Blend mode.
     pub fn get_mode(&self) -> PyResult<ShaderFxRimMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Blend mode.
     pub fn set_mode(&self, v: ShaderFxRimMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
+    /// Number of pixels for blurring rim (set to 0 to disable).
     pub fn get_blur(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("blur")?;
         x.extract()
     }
+    /// Number of pixels for blurring rim (set to 0 to disable).
     pub fn set_blur(&self, v: [i64; 2]) -> PyResult<()> {
         self.bound().setattr("blur", v)
     }
+    /// Number of Blur Samples (zero, disable blur).
     pub fn get_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("samples")?;
         x.extract()
     }
+    /// Number of Blur Samples (zero, disable blur).
     pub fn set_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("samples", v)
     }

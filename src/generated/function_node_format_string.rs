@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Insert values into a string using a Python and path template compatible formatting syntax.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeFormatString<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -70,10 +71,12 @@ impl<'py> FunctionNodeFormatString<'py> {
         let x = self.bound().getattr("format_items")?;
         x.extract()
     }
+    /// Index of the active item.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Index of the active item.
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }

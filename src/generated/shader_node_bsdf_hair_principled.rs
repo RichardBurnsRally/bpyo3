@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Physically-based, easy-to-use shader for rendering hair and fur.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfHairPrincipled<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,17 +66,21 @@ impl<'py> ShaderNodeBsdfHairPrincipled<'py> {
   pub fn unbind(self) -> ShaderNodeBsdfHairPrincipledPy {
      ShaderNodeBsdfHairPrincipledPy(self.0.unbind())
   }
+    /// Select from Chiang or Huang model.
     pub fn get_model(&self) -> PyResult<ShaderNodeBsdfHairPrincipledModel> {
         let x = self.bound().getattr("model")?;
         x.extract()
     }
+    /// Select from Chiang or Huang model.
     pub fn set_model(&self, v: ShaderNodeBsdfHairPrincipledModel) -> PyResult<()> {
         self.bound().setattr("model", v)
     }
+    /// Select the shader's color parametrization.
     pub fn get_parametrization(&self) -> PyResult<ShaderNodeBsdfHairPrincipledParametrization> {
         let x = self.bound().getattr("parametrization")?;
         x.extract()
     }
+    /// Select the shader's color parametrization.
     pub fn set_parametrization(&self, v: ShaderNodeBsdfHairPrincipledParametrization) -> PyResult<()> {
         self.bound().setattr("parametrization", v)
     }

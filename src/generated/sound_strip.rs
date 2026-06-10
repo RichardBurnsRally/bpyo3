@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Sequence strip defining a sound to be played over a period of time.
 #[derive(Clone, Debug)]
 pub struct SoundStrip<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,45 +64,57 @@ impl<'py> SoundStrip<'py> {
   pub fn unbind(self) -> SoundStripPy {
      SoundStripPy(self.0.unbind())
   }
+    /// Sound data-block used by this strip.
     pub fn get_sound(&self) -> PyResult<Option<Sound<'py>>> {
         let x = self.bound().getattr("sound")?;
         x.extract()
     }
+    /// Sound data-block used by this strip.
     pub fn set_sound(&self, v: Option<&Sound<'py>>) -> PyResult<()> {
         self.bound().setattr("sound", v)
     }
+    /// Playback volume of the sound.
     pub fn get_volume(&self) -> PyResult<f32> {
         let x = self.bound().getattr("volume")?;
         x.extract()
     }
+    /// Playback volume of the sound.
     pub fn set_volume(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("volume", v)
     }
+    /// Playback panning of the sound (only for Mono sources).
     pub fn get_pan(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pan")?;
         x.extract()
     }
+    /// Playback panning of the sound (only for Mono sources).
     pub fn set_pan(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pan", v)
     }
+    /// Offset of the sound from the beginning of the strip, expressed in seconds.
     pub fn get_sound_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sound_offset")?;
         x.extract()
     }
+    /// Offset of the sound from the beginning of the strip, expressed in seconds.
     pub fn set_sound_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sound_offset", v)
     }
+    /// Display the audio waveform inside the strip.
     pub fn get_show_waveform(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_waveform")?;
         x.extract()
     }
+    /// Display the audio waveform inside the strip.
     pub fn set_show_waveform(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_waveform", v)
     }
+    /// Maintain the original pitch of the audio when changing playback speed.
     pub fn get_pitch_correction(&self) -> PyResult<bool> {
         let x = self.bound().getattr("pitch_correction")?;
         x.extract()
     }
+    /// Maintain the original pitch of the audio when changing playback speed.
     pub fn set_pitch_correction(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("pitch_correction", v)
     }
@@ -109,17 +122,21 @@ impl<'py> SoundStrip<'py> {
         let x = self.bound().getattr("retiming_keys")?;
         x.extract()
     }
+    /// Animation start offset (trim start).
     pub fn get_animation_offset_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("animation_offset_start")?;
         x.extract()
     }
+    /// Animation start offset (trim start).
     pub fn set_animation_offset_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("animation_offset_start", v)
     }
+    /// Animation end offset (trim end).
     pub fn get_animation_offset_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("animation_offset_end")?;
         x.extract()
     }
+    /// Animation end offset (trim end).
     pub fn set_animation_offset_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("animation_offset_end", v)
     }

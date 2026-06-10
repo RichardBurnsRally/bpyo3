@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of masks.
 #[derive(Clone, Debug)]
 pub struct BlendDataMasks<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataMasks<'py> {
   pub fn unbind(self) -> BlendDataMasksPy {
      BlendDataMasksPy(self.0.unbind())
   }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,
@@ -74,6 +76,7 @@ impl<'py> BlendDataMasks<'py> {
         let result = self.bound().call_method("tag", args, None)?;
         Ok(())
     }
+    /// Add a new mask with a given name to the main database.
     pub fn new(
         &self,
         name: &str,
@@ -86,6 +89,7 @@ impl<'py> BlendDataMasks<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a mask from the current blendfile.
     pub fn remove(
         &self,
         mask: &Mask<'py>,

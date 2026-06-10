@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ParticleInstanceModifierSpace {
+    /// Use offset from the particle object in the instance object.
     Local,
+    /// Use world space offset in the instance object.
     World,
 }
 impl ParticleInstanceModifierSpace {

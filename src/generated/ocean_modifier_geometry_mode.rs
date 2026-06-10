@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum OceanModifierGeometryMode {
+    /// Generate ocean surface geometry at the specified resolution.
     Generate,
+    /// Displace existing geometry according to simulation.
     Displace,
 }
 impl OceanModifierGeometryMode {

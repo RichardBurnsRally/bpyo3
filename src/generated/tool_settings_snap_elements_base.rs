@@ -15,13 +15,21 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ToolSettingsSnapElementsBase {
+    /// Snap to increments.
     Increment,
+    /// Snap to grid.
     Grid,
+    /// Snap to vertices.
     Vertex,
+    /// Snap to edges.
     Edge,
+    /// Snap by projecting onto faces.
     Face,
+    /// Snap to volume.
     Volume,
+    /// Snap to the middle of edges.
     EdgeMidpoint,
+    /// Snap to the nearest point on an edge.
     EdgePerpendicular,
 }
 impl ToolSettingsSnapElementsBase {

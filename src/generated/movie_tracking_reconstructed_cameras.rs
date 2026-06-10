@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of solved cameras.
 #[derive(Clone, Debug)]
 pub struct MovieTrackingReconstructedCameras<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> MovieTrackingReconstructedCameras<'py> {
   pub fn unbind(self) -> MovieTrackingReconstructedCamerasPy {
      MovieTrackingReconstructedCamerasPy(self.0.unbind())
   }
+    /// Find a reconstructed camera for a give frame number.
     pub fn find_frame(
         &self,
         frame: Option<i64>,
@@ -77,6 +79,7 @@ impl<'py> MovieTrackingReconstructedCameras<'py> {
         let result = self.bound().call_method("find_frame", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Return interpolated camera matrix for a given frame.
     pub fn matrix_from_frame(
         &self,
         frame: Option<i64>,

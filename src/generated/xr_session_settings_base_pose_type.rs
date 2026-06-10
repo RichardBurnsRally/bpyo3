@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum XrSessionSettingsBasePoseType {
+    /// Follow the active scene camera to define the VR view's base pose.
     SceneCamera,
+    /// Follow the transformation of an object to define the VR view's base pose.
     Object,
+    /// Follow a custom transformation to define the VR view's base pose.
     Custom,
 }
 impl XrSessionSettingsBasePoseType {

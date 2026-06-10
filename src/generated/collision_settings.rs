@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collision settings for object in physics simulation.
 #[derive(Clone, Debug)]
 pub struct CollisionSettings<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,108 +63,138 @@ impl<'py> CollisionSettings<'py> {
   pub fn unbind(self) -> CollisionSettingsPy {
      CollisionSettingsPy(self.0.unbind())
   }
+    /// Enable this object as a collider for physics systems.
     pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
+    /// Enable this object as a collider for physics systems.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
+    /// Amount of damping during particle collision.
     pub fn get_damping_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("damping_factor")?;
         x.extract()
     }
+    /// Amount of damping during particle collision.
     pub fn set_damping_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("damping_factor", v)
     }
+    /// Random variation of damping.
     pub fn get_damping_random(&self) -> PyResult<f32> {
         let x = self.bound().getattr("damping_random")?;
         x.extract()
     }
+    /// Random variation of damping.
     pub fn set_damping_random(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("damping_random", v)
     }
+    /// Amount of friction during particle collision.
     pub fn get_friction_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("friction_factor")?;
         x.extract()
     }
+    /// Amount of friction during particle collision.
     pub fn set_friction_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("friction_factor", v)
     }
+    /// Random variation of friction.
     pub fn get_friction_random(&self) -> PyResult<f32> {
         let x = self.bound().getattr("friction_random")?;
         x.extract()
     }
+    /// Random variation of friction.
     pub fn set_friction_random(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("friction_random", v)
     }
+    /// Chance that the particle will pass through the mesh.
     pub fn get_permeability(&self) -> PyResult<f32> {
         let x = self.bound().getattr("permeability")?;
         x.extract()
     }
+    /// Chance that the particle will pass through the mesh.
     pub fn set_permeability(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("permeability", v)
     }
+    /// Kill collided particles.
     pub fn get_use_particle_kill(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_particle_kill")?;
         x.extract()
     }
+    /// Kill collided particles.
     pub fn set_use_particle_kill(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_particle_kill", v)
     }
+    /// Amount of stickiness to surface collision.
     pub fn get_stickiness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("stickiness")?;
         x.extract()
     }
+    /// Amount of stickiness to surface collision.
     pub fn set_stickiness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("stickiness", v)
     }
+    /// Inner face thickness (only used by softbodies).
     pub fn get_thickness_inner(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thickness_inner")?;
         x.extract()
     }
+    /// Inner face thickness (only used by softbodies).
     pub fn set_thickness_inner(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("thickness_inner", v)
     }
+    /// Outer face thickness.
     pub fn get_thickness_outer(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thickness_outer")?;
         x.extract()
     }
+    /// Outer face thickness.
     pub fn set_thickness_outer(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("thickness_outer", v)
     }
+    /// Amount of damping during collision.
     pub fn get_damping(&self) -> PyResult<f32> {
         let x = self.bound().getattr("damping")?;
         x.extract()
     }
+    /// Amount of damping during collision.
     pub fn set_damping(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("damping", v)
     }
+    /// How much of effector force gets lost during collision with this object (in percent).
     pub fn get_absorption(&self) -> PyResult<f32> {
         let x = self.bound().getattr("absorption")?;
         x.extract()
     }
+    /// How much of effector force gets lost during collision with this object (in percent).
     pub fn set_absorption(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("absorption", v)
     }
+    /// Friction for cloth collisions.
     pub fn get_cloth_friction(&self) -> PyResult<f32> {
         let x = self.bound().getattr("cloth_friction")?;
         x.extract()
     }
+    /// Friction for cloth collisions.
     pub fn set_cloth_friction(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("cloth_friction", v)
     }
+    /// Cloth collision acts with respect to the collider normals (improves penetration recovery).
     pub fn get_use_culling(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_culling")?;
         x.extract()
     }
+    /// Cloth collision acts with respect to the collider normals (improves penetration recovery).
     pub fn set_use_culling(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_culling", v)
     }
+    /// Cloth collision impulses act in the direction of the collider normals (more reliable in some cases).
     pub fn get_use_normal(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_normal")?;
         x.extract()
     }
+    /// Cloth collision impulses act in the direction of the collider normals (more reliable in some cases).
     pub fn set_use_normal(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_normal", v)
     }

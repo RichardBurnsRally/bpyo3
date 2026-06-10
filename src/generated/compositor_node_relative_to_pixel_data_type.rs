@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CompositorNodeRelativeToPixelDataType {
+    /// Float value.
     Float,
+    /// Vector value.
     Vector,
 }
 impl CompositorNodeRelativeToPixelDataType {

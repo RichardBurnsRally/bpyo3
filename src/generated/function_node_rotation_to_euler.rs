@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Convert a standard rotation value to an Euler rotation.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeRotationToEuler<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Callback function defines for builtin Keying Sets.
 #[derive(Clone, Debug)]
 pub struct KeyingSetInfo<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,11 +65,14 @@ impl<'py> KeyingSetInfo<'py> {
      KeyingSetInfoPy(self.0.unbind())
   }
 }
+/// Callback function defines for builtin Keying Sets.
 pub trait IsKeyingSetInfo<'py>: BpyStruct<'py> {
+    /// If this is set, the Keying Set gets a custom ID, otherwise it takes the name of the class used to define the Keying Set (for example, if the class name is "BUILTIN_KSI_location", and bl_idname is not set by the script, then bl_idname = "BUILTIN_KSI_location").
     fn get_bl_idname(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_idname")?;
         x.extract()
     }
+    /// If this is set, the Keying Set gets a custom ID, otherwise it takes the name of the class used to define the Keying Set (for example, if the class name is "BUILTIN_KSI_location", and bl_idname is not set by the script, then bl_idname = "BUILTIN_KSI_location").
     fn set_bl_idname(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_idname", v)
     }
@@ -79,20 +83,25 @@ pub trait IsKeyingSetInfo<'py>: BpyStruct<'py> {
     fn set_bl_label(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_label", v)
     }
+    /// A short description of the keying set.
     fn get_bl_description(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_description")?;
         x.extract()
     }
+    /// A short description of the keying set.
     fn set_bl_description(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_description", v)
     }
+    /// Keying Set options to use when inserting keyframes.
     fn get_bl_options(&self) -> PyResult<HashSet<KeyingFlagItems>> {
         let x = self.bound().getattr("bl_options")?;
         x.extract()
     }
+    /// Keying Set options to use when inserting keyframes.
     fn set_bl_options(&self, v: HashSet<KeyingFlagItems>) -> PyResult<()> {
         self.bound().setattr("bl_options", v)
     }
+    /// Test if Keying Set can be used or not.
     fn poll(
         &self,
         context: &Context<'py>,
@@ -105,6 +114,7 @@ pub trait IsKeyingSetInfo<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("poll", args, None)?;
         Ok(result.extract()?)
     }
+    /// Call generate() on the structs which have properties to be keyframed.
     fn iterator(
         &self,
         context: &Context<'py>,
@@ -119,6 +129,7 @@ pub trait IsKeyingSetInfo<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("iterator", args, None)?;
         Ok(())
     }
+    /// Add Paths to the Keying Set to keyframe the properties of the given data.
     fn generate(
         &self,
         context: &Context<'py>,

@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum DisplaceModifierTextureCoords {
+    /// Use the local coordinate system for the texture coordinates.
     Local,
+    /// Use the global coordinate system for the texture coordinates.
     Global,
+    /// Use the linked object's local coordinate system for the texture coordinates.
     Object,
+    /// Use UV coordinates for the texture coordinates.
     Uv,
 }
 impl DisplaceModifierTextureCoords {

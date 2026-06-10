@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve topology information relating to each edge of a mesh.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputMeshEdgeVertices<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

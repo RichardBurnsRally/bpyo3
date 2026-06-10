@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum StripModifierInputMaskType {
+    /// Use sequencer strip as mask input.
     Strip,
+    /// Use mask ID as mask input.
     Id,
 }
 impl StripModifierInputMaskType {

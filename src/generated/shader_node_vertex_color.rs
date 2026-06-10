@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve a color attribute, or the default fallback if none is specified.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeVertexColor<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeVertexColor<'py> {
   pub fn unbind(self) -> ShaderNodeVertexColorPy {
      ShaderNodeVertexColorPy(self.0.unbind())
   }
+    /// Color Attribute.
     pub fn get_layer_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("layer_name")?;
         x.extract()
     }
+    /// Color Attribute.
     pub fn set_layer_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("layer_name", v)
     }

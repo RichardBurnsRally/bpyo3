@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Transparency without refraction, passing straight through the surface as if there were no geometry.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfTransparent<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -150,6 +150,7 @@ impl BpyPropCollectionTarget for SetParticleKeyTarget {
     }
 }
 
+/// Key location for a particle over time.
 #[derive(Clone, Debug)]
 pub struct ParticleKey<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -199,38 +200,48 @@ impl<'py> ParticleKey<'py> {
   pub fn unbind(self) -> ParticleKeyPy {
      ParticleKeyPy(self.0.unbind())
   }
+    /// Key location.
     pub fn get_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("location")?;
         x.extract()
     }
+    /// Key location.
     pub fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("location", v)
     }
+    /// Key velocity.
     pub fn get_velocity(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("velocity")?;
         x.extract()
     }
+    /// Key velocity.
     pub fn set_velocity(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("velocity", v)
     }
+    /// Key rotation quaternion.
     pub fn get_rotation(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
+    /// Key rotation quaternion.
     pub fn set_rotation(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("rotation", v)
     }
+    /// Key angular velocity.
     pub fn get_angular_velocity(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("angular_velocity")?;
         x.extract()
     }
+    /// Key angular velocity.
     pub fn set_angular_velocity(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("angular_velocity", v)
     }
+    /// Time of key over the simulation.
     pub fn get_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time")?;
         x.extract()
     }
+    /// Time of key over the simulation.
     pub fn set_time(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("time", v)
     }

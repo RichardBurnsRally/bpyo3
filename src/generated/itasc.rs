@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Parameters for the iTaSC IK solver.
 #[derive(Clone, Debug)]
 pub struct Itasc<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,31 +63,39 @@ impl<'py> Itasc<'py> {
   pub fn unbind(self) -> ItascPy {
      ItascPy(self.0.unbind())
   }
+    /// Precision of convergence in case of reiteration.
     pub fn get_precision(&self) -> PyResult<f32> {
         let x = self.bound().getattr("precision")?;
         x.extract()
     }
+    /// Precision of convergence in case of reiteration.
     pub fn set_precision(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("precision", v)
     }
+    /// Maximum number of iterations for convergence in case of reiteration.
     pub fn get_iterations(&self) -> PyResult<i64> {
         let x = self.bound().getattr("iterations")?;
         x.extract()
     }
+    /// Maximum number of iterations for convergence in case of reiteration.
     pub fn set_iterations(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("iterations", v)
     }
+    /// Divide the frame interval into this many steps.
     pub fn get_step_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("step_count")?;
         x.extract()
     }
+    /// Divide the frame interval into this many steps.
     pub fn set_step_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("step_count", v)
     }
+    /// Translate root (i.e. parentless) bones to the armature origin.
     pub fn get_translate_root_bones(&self) -> PyResult<bool> {
         let x = self.bound().getattr("translate_root_bones")?;
         x.extract()
     }
+    /// Translate root (i.e. parentless) bones to the armature origin.
     pub fn set_translate_root_bones(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("translate_root_bones", v)
     }
@@ -97,66 +106,84 @@ impl<'py> Itasc<'py> {
     pub fn set_mode(&self, v: ItascMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
+    /// Defines if the solver is allowed to reiterate (converge until precision is met) on none, first or all frames.
     pub fn get_reiteration_method(&self) -> PyResult<ItascReiterationMethod> {
         let x = self.bound().getattr("reiteration_method")?;
         x.extract()
     }
+    /// Defines if the solver is allowed to reiterate (converge until precision is met) on none, first or all frames.
     pub fn set_reiteration_method(&self, v: ItascReiterationMethod) -> PyResult<()> {
         self.bound().setattr("reiteration_method", v)
     }
+    /// Automatically determine the optimal number of steps for best performance/accuracy trade off.
     pub fn get_use_auto_step(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_step")?;
         x.extract()
     }
+    /// Automatically determine the optimal number of steps for best performance/accuracy trade off.
     pub fn set_use_auto_step(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_step", v)
     }
+    /// Lower bound for timestep in second in case of automatic substeps.
     pub fn get_step_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("step_min")?;
         x.extract()
     }
+    /// Lower bound for timestep in second in case of automatic substeps.
     pub fn set_step_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("step_min", v)
     }
+    /// Higher bound for timestep in second in case of automatic substeps.
     pub fn get_step_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("step_max")?;
         x.extract()
     }
+    /// Higher bound for timestep in second in case of automatic substeps.
     pub fn set_step_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("step_max", v)
     }
+    /// Feedback coefficient for error correction, average response time is 1/feedback.
     pub fn get_feedback(&self) -> PyResult<f32> {
         let x = self.bound().getattr("feedback")?;
         x.extract()
     }
+    /// Feedback coefficient for error correction, average response time is 1/feedback.
     pub fn set_feedback(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("feedback", v)
     }
+    /// Maximum joint velocity in radians/second.
     pub fn get_velocity_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("velocity_max")?;
         x.extract()
     }
+    /// Maximum joint velocity in radians/second.
     pub fn set_velocity_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("velocity_max", v)
     }
+    /// Solving method selection: automatic damping or manual damping.
     pub fn get_solver(&self) -> PyResult<ItascSolver> {
         let x = self.bound().getattr("solver")?;
         x.extract()
     }
+    /// Solving method selection: automatic damping or manual damping.
     pub fn set_solver(&self, v: ItascSolver) -> PyResult<()> {
         self.bound().setattr("solver", v)
     }
+    /// Maximum damping coefficient when singular value is nearly 0 (higher values produce results with more stability, less reactivity).
     pub fn get_damping_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("damping_max")?;
         x.extract()
     }
+    /// Maximum damping coefficient when singular value is nearly 0 (higher values produce results with more stability, less reactivity).
     pub fn set_damping_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("damping_max", v)
     }
+    /// Singular value under which damping is progressively applied (higher values produce results with more stability, less reactivity).
     pub fn get_damping_epsilon(&self) -> PyResult<f32> {
         let x = self.bound().getattr("damping_epsilon")?;
         x.extract()
     }
+    /// Singular value under which damping is progressively applied (higher values produce results with more stability, less reactivity).
     pub fn set_damping_epsilon(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("damping_epsilon", v)
     }

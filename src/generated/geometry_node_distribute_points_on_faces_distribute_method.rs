@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeDistributePointsOnFacesDistributeMethod {
+    /// Distribute points randomly on the surface.
     Random,
+    /// Distribute the points randomly on the surface while taking a minimum distance between points into account.
     Poisson,
 }
 impl GeometryNodeDistributePointsOnFacesDistributeMethod {

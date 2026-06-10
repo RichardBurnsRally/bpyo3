@@ -15,34 +15,63 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NodeVecMathItems {
+    /// A + B.
     Add,
+    /// A - B.
     Subtract,
+    /// Entry-wise multiply.
     Multiply,
+    /// Entry-wise divide.
     Divide,
+    /// A * B + C.
     MultiplyAdd,
+    /// A cross B.
     CrossProduct,
+    /// Project A onto B.
     Project,
+    /// Reflect A around the normal B. B does not need to be normalized..
     Reflect,
+    /// For a given incident vector A, surface normal B and ratio of indices of refraction, Ior, refract returns the refraction vector, R.
     Refract,
+    /// Orients a vector A to point away from a surface B as defined by its normal C. Returns (dot(B, C) < 0) ? A : -A.
     Faceforward,
+    /// A dot B.
     DotProduct,
+    /// Distance between A and B.
     Distance,
+    /// Length of A.
     Length,
+    /// A multiplied by Scale.
     Scale,
+    /// Normalize A.
     Normalize,
+    /// Entry-wise absolute.
     Absolute,
+    /// Entry-wise power.
     Power,
+    /// Entry-wise sign.
     Sign,
+    /// Entry-wise minimum.
     Minimum,
+    /// Entry-wise maximum.
     Maximum,
+    /// Entry-wise floor.
     Floor,
+    /// Entry-wise ceil.
     Ceil,
+    /// The fraction part of A entry-wise.
     Fraction,
+    /// Entry-wise modulo using fmod(A,B).
     Modulo,
+    /// Entry-wise wrap(A,B).
     Wrap,
+    /// Round A to the largest integer multiple of B less than or equal A.
     Snap,
+    /// Entry-wise sin(A).
     Sine,
+    /// Entry-wise cos(A).
     Cosine,
+    /// Entry-wise tan(A).
     Tangent,
 }
 impl NodeVecMathItems {

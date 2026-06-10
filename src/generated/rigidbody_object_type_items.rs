@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RigidbodyObjectTypeItems {
+    /// Object is directly controlled by simulation results.
     Active,
+    /// Object is directly controlled by animation system.
     Passive,
 }
 impl RigidbodyObjectTypeItems {

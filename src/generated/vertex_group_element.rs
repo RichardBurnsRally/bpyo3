@@ -80,6 +80,7 @@ impl BpyPropCollectionTarget for SetVertexGroupElementTarget {
     }
 }
 
+/// Weight value of a vertex in a vertex group.
 #[derive(Clone, Debug)]
 pub struct VertexGroupElement<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -133,10 +134,12 @@ impl<'py> VertexGroupElement<'py> {
         let x = self.bound().getattr("group")?;
         x.extract()
     }
+    /// Vertex Weight.
     pub fn get_weight(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight")?;
         x.extract()
     }
+    /// Vertex Weight.
     pub fn set_weight(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight", v)
     }

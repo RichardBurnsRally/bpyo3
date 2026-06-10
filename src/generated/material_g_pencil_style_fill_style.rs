@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MaterialGPencilStyleFillStyle {
+    /// Fill area with solid color.
     Solid,
+    /// Fill area with gradient color.
     Gradient,
+    /// Fill area with image texture.
     Texture,
 }
 impl MaterialGPencilStyleFillStyle {

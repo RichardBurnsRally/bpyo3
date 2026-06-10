@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceClipEditorAnnotationSource {
+    /// Show annotation data-block which belongs to movie clip.
     Clip,
+    /// Show annotation data-block which belongs to active track.
     Track,
 }
 impl SpaceClipEditorAnnotationSource {

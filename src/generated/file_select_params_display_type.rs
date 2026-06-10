@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FileSelectParamsDisplayType {
+    /// Display files as a vertical list.
     ListVertical,
+    /// Display files as a horizontal list.
     ListHorizontal,
+    /// Display files as thumbnails.
     Thumbnail,
 }
 impl FileSelectParamsDisplayType {

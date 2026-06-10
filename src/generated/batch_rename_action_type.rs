@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BatchRenameActionType {
+    /// Replace text in the name.
     Replace,
+    /// Set a new name or prefix/suffix the existing one.
     Set,
+    /// Strip leading/trailing text from the name.
     Strip,
+    /// Change case of each name.
     Case,
 }
 impl BatchRenameActionType {

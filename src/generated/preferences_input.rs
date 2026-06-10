@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Settings for input devices.
 #[derive(Clone, Debug)]
 pub struct PreferencesInput<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,97 +63,124 @@ impl<'py> PreferencesInput<'py> {
   pub fn unbind(self) -> PreferencesInputPy {
      PreferencesInputPy(self.0.unbind())
   }
+    /// Which style to use for viewport scaling.
     pub fn get_view_zoom_method(&self) -> PyResult<PreferencesInputViewZoomMethod> {
         let x = self.bound().getattr("view_zoom_method")?;
         x.extract()
     }
+    /// Which style to use for viewport scaling.
     pub fn set_view_zoom_method(&self, v: PreferencesInputViewZoomMethod) -> PyResult<()> {
         self.bound().setattr("view_zoom_method", v)
     }
+    /// Axis of mouse movement to zoom in or out on.
     pub fn get_view_zoom_axis(&self) -> PyResult<PreferencesInputViewZoomAxis> {
         let x = self.bound().getattr("view_zoom_axis")?;
         x.extract()
     }
+    /// Axis of mouse movement to zoom in or out on.
     pub fn set_view_zoom_axis(&self, v: PreferencesInputViewZoomAxis) -> PyResult<()> {
         self.bound().setattr("view_zoom_axis", v)
     }
+    /// Use multi-touch gestures for navigation with touchpad, instead of scroll wheel emulation.
     pub fn get_use_multitouch_gestures(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_multitouch_gestures")?;
         x.extract()
     }
+    /// Use multi-touch gestures for navigation with touchpad, instead of scroll wheel emulation.
     pub fn set_use_multitouch_gestures(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_multitouch_gestures", v)
     }
+    /// Invert the axis of mouse movement for zooming.
     pub fn get_invert_mouse_zoom(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_mouse_zoom")?;
         x.extract()
     }
+    /// Invert the axis of mouse movement for zooming.
     pub fn set_invert_mouse_zoom(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_mouse_zoom", v)
     }
+    /// Use the depth under the mouse to improve view pan/rotate/zoom functionality.
     pub fn get_use_mouse_depth_navigate(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mouse_depth_navigate")?;
         x.extract()
     }
+    /// Use the depth under the mouse to improve view pan/rotate/zoom functionality.
     pub fn set_use_mouse_depth_navigate(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mouse_depth_navigate", v)
     }
+    /// Zoom in towards the mouse pointer's position in the 3D view, rather than the 2D window center.
     pub fn get_use_zoom_to_mouse(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_zoom_to_mouse")?;
         x.extract()
     }
+    /// Zoom in towards the mouse pointer's position in the 3D view, rather than the 2D window center.
     pub fn set_use_zoom_to_mouse(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_zoom_to_mouse", v)
     }
+    /// Automatically switch between orthographic and perspective when changing from top/front/side views.
     pub fn get_use_auto_perspective(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_perspective")?;
         x.extract()
     }
+    /// Automatically switch between orthographic and perspective when changing from top/front/side views.
     pub fn set_use_auto_perspective(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_perspective", v)
     }
+    /// Use selection as the pivot point.
     pub fn get_use_rotate_around_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_rotate_around_active")?;
         x.extract()
     }
+    /// Use selection as the pivot point.
     pub fn set_use_rotate_around_active(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_rotate_around_active", v)
     }
+    /// Orbit method in the viewport.
     pub fn get_view_rotate_method(&self) -> PyResult<PreferencesInputViewRotateMethod> {
         let x = self.bound().getattr("view_rotate_method")?;
         x.extract()
     }
+    /// Orbit method in the viewport.
     pub fn set_view_rotate_method(&self, v: PreferencesInputViewRotateMethod) -> PyResult<()> {
         self.bound().setattr("view_rotate_method", v)
     }
+    /// Let the mouse wrap around the view boundaries so mouse movements are not limited by the screen size (used by transform, dragging of UI controls, etc.).
     pub fn get_use_mouse_continuous(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mouse_continuous")?;
         x.extract()
     }
+    /// Let the mouse wrap around the view boundaries so mouse movements are not limited by the screen size (used by transform, dragging of UI controls, etc.).
     pub fn set_use_mouse_continuous(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mouse_continuous", v)
     }
+    /// Moving things with a mouse drag confirms when releasing the button.
     pub fn get_use_drag_immediately(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_drag_immediately")?;
         x.extract()
     }
+    /// Moving things with a mouse drag confirms when releasing the button.
     pub fn set_use_drag_immediately(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_drag_immediately", v)
     }
+    /// When entering numbers while transforming, default to advanced mode for full math expression evaluation.
     pub fn get_use_numeric_input_advanced(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_numeric_input_advanced")?;
         x.extract()
     }
+    /// When entering numbers while transforming, default to advanced mode for full math expression evaluation.
     pub fn set_use_numeric_input_advanced(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_numeric_input_advanced", v)
     }
+    /// Which method to use for viewport navigation.
     pub fn get_navigation_mode(&self) -> PyResult<NavigationModeItems> {
         let x = self.bound().getattr("navigation_mode")?;
         x.extract()
     }
+    /// Which method to use for viewport navigation.
     pub fn set_navigation_mode(&self, v: NavigationModeItems) -> PyResult<()> {
         self.bound().setattr("navigation_mode", v)
     }
+    /// Settings for walk navigation mode.
     pub fn get_walk_navigation(&self) -> PyResult<WalkNavigation<'py>> {
         let x = self.bound().getattr("walk_navigation")?;
         if x.is_none() {
@@ -160,69 +188,88 @@ impl<'py> PreferencesInput<'py> {
         }
         x.extract()
     }
+    /// Rotation amount per pixel to control how fast the viewport orbits.
     pub fn get_view_rotate_sensitivity_turntable(&self) -> PyResult<f32> {
         let x = self.bound().getattr("view_rotate_sensitivity_turntable")?;
         x.extract()
     }
+    /// Rotation amount per pixel to control how fast the viewport orbits.
     pub fn set_view_rotate_sensitivity_turntable(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("view_rotate_sensitivity_turntable", v)
     }
+    /// Scale trackball orbit sensitivity.
     pub fn get_view_rotate_sensitivity_trackball(&self) -> PyResult<f32> {
         let x = self.bound().getattr("view_rotate_sensitivity_trackball")?;
         x.extract()
     }
+    /// Scale trackball orbit sensitivity.
     pub fn set_view_rotate_sensitivity_trackball(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("view_rotate_sensitivity_trackball", v)
     }
+    /// Number of pixels to drag before a drag event is triggered for mouse/trackpad input (otherwise click events are detected).
     pub fn get_drag_threshold_mouse(&self) -> PyResult<i64> {
         let x = self.bound().getattr("drag_threshold_mouse")?;
         x.extract()
     }
+    /// Number of pixels to drag before a drag event is triggered for mouse/trackpad input (otherwise click events are detected).
     pub fn set_drag_threshold_mouse(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("drag_threshold_mouse", v)
     }
+    /// Number of pixels to drag before a drag event is triggered for tablet input (otherwise click events are detected).
     pub fn get_drag_threshold_tablet(&self) -> PyResult<i64> {
         let x = self.bound().getattr("drag_threshold_tablet")?;
         x.extract()
     }
+    /// Number of pixels to drag before a drag event is triggered for tablet input (otherwise click events are detected).
     pub fn set_drag_threshold_tablet(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("drag_threshold_tablet", v)
     }
+    /// Number of pixels to drag before a drag event is triggered for keyboard and other non mouse/tablet input (otherwise click events are detected).
     pub fn get_drag_threshold(&self) -> PyResult<i64> {
         let x = self.bound().getattr("drag_threshold")?;
         x.extract()
     }
+    /// Number of pixels to drag before a drag event is triggered for keyboard and other non mouse/tablet input (otherwise click events are detected).
     pub fn set_drag_threshold(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("drag_threshold", v)
     }
+    /// Number of pixels to before the cursor is considered to have moved (used for cycling selected items on successive clicks).
     pub fn get_move_threshold(&self) -> PyResult<i64> {
         let x = self.bound().getattr("move_threshold")?;
         x.extract()
     }
+    /// Number of pixels to before the cursor is considered to have moved (used for cycling selected items on successive clicks).
     pub fn set_move_threshold(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("move_threshold", v)
     }
+    /// Raw input pressure value that is interpreted as 100% by Blender.
     pub fn get_pressure_threshold_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pressure_threshold_max")?;
         x.extract()
     }
+    /// Raw input pressure value that is interpreted as 100% by Blender.
     pub fn set_pressure_threshold_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pressure_threshold_max", v)
     }
+    /// Adjusts softness of the low pressure response onset using a gamma curve.
     pub fn get_pressure_softness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pressure_softness")?;
         x.extract()
     }
+    /// Adjusts softness of the low pressure response onset using a gamma curve.
     pub fn set_pressure_softness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pressure_softness", v)
     }
+    /// Select the tablet API to use for pressure sensitivity (may require restarting Blender for changes to take effect).
     pub fn get_tablet_api(&self) -> PyResult<PreferencesInputTabletApi> {
         let x = self.bound().getattr("tablet_api")?;
         x.extract()
     }
+    /// Select the tablet API to use for pressure sensitivity (may require restarting Blender for changes to take effect).
     pub fn set_tablet_api(&self, v: PreferencesInputTabletApi) -> PyResult<()> {
         self.bound().setattr("tablet_api", v)
     }
+    /// Settings for navigation in XR.
     pub fn get_xr_navigation(&self) -> PyResult<XrNavigation<'py>> {
         let x = self.bound().getattr("xr_navigation")?;
         if x.is_none() {
@@ -230,45 +277,57 @@ impl<'py> PreferencesInput<'py> {
         }
         x.extract()
     }
+    /// Time/delay (in ms) for a double click.
     pub fn get_mouse_double_click_time(&self) -> PyResult<i64> {
         let x = self.bound().getattr("mouse_double_click_time")?;
         x.extract()
     }
+    /// Time/delay (in ms) for a double click.
     pub fn set_mouse_double_click_time(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("mouse_double_click_time", v)
     }
+    /// Emulate Middle Mouse with Alt+Left Mouse.
     pub fn get_use_mouse_emulate_3_button(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mouse_emulate_3_button")?;
         x.extract()
     }
+    /// Emulate Middle Mouse with Alt+Left Mouse.
     pub fn set_use_mouse_emulate_3_button(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mouse_emulate_3_button", v)
     }
+    /// Hold this modifier to emulate the middle mouse button.
     pub fn get_mouse_emulate_3_button_modifier(&self) -> PyResult<PreferencesInputMouseEmulate3ButtonModifier> {
         let x = self.bound().getattr("mouse_emulate_3_button_modifier")?;
         x.extract()
     }
+    /// Hold this modifier to emulate the middle mouse button.
     pub fn set_mouse_emulate_3_button_modifier(&self, v: PreferencesInputMouseEmulate3ButtonModifier) -> PyResult<()> {
         self.bound().setattr("mouse_emulate_3_button_modifier", v)
     }
+    /// Main 1 to 0 keys act as the numpad ones (useful for laptops).
     pub fn get_use_emulate_numpad(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_emulate_numpad")?;
         x.extract()
     }
+    /// Main 1 to 0 keys act as the numpad ones (useful for laptops).
     pub fn set_use_emulate_numpad(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_emulate_numpad", v)
     }
+    /// Swap the Mouse Wheel zoom direction.
     pub fn get_invert_zoom_wheel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_zoom_wheel")?;
         x.extract()
     }
+    /// Swap the Mouse Wheel zoom direction.
     pub fn set_invert_zoom_wheel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_zoom_wheel", v)
     }
+    /// Scroll direction (Wayland only).
     pub fn get_touchpad_scroll_direction(&self) -> PyResult<PreferencesInputTouchpadScrollDirection> {
         let x = self.bound().getattr("touchpad_scroll_direction")?;
         x.extract()
     }
+    /// Scroll direction (Wayland only).
     pub fn set_touchpad_scroll_direction(&self, v: PreferencesInputTouchpadScrollDirection) -> PyResult<()> {
         self.bound().setattr("touchpad_scroll_direction", v)
     }

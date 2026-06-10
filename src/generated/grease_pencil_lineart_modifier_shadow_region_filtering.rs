@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GreasePencilLineartModifierShadowRegionFiltering {
+    /// Not filtering any lines based on illumination region.
     None,
+    /// Only selecting lines from illuminated regions.
     Illuminated,
+    /// Only selecting lines from shaded regions.
     Shaded,
+    /// Selecting lines from lit regions, and make the combination of contour, light contour and shadow lines into enclosed shapes.
     IlluminatedEnclosed,
 }
 impl GreasePencilLineartModifierShadowRegionFiltering {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Closure socket of a node.
 #[derive(Clone, Debug)]
 pub struct NodeSocketClosure<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

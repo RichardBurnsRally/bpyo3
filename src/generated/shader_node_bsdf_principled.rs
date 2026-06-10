@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Physically-based, easy-to-use shader for rendering surface materials, based on the OpenPBR model.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfPrincipled<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,17 +66,21 @@ impl<'py> ShaderNodeBsdfPrincipled<'py> {
   pub fn unbind(self) -> ShaderNodeBsdfPrincipledPy {
      ShaderNodeBsdfPrincipledPy(self.0.unbind())
   }
+    /// Light scattering distribution on rough surface.
     pub fn get_distribution(&self) -> PyResult<ShaderNodeBsdfPrincipledDistribution> {
         let x = self.bound().getattr("distribution")?;
         x.extract()
     }
+    /// Light scattering distribution on rough surface.
     pub fn set_distribution(&self, v: ShaderNodeBsdfPrincipledDistribution) -> PyResult<()> {
         self.bound().setattr("distribution", v)
     }
+    /// Method for rendering subsurface scattering.
     pub fn get_subsurface_method(&self) -> PyResult<ShaderNodeBsdfPrincipledSubsurfaceMethod> {
         let x = self.bound().getattr("subsurface_method")?;
         x.extract()
     }
+    /// Method for rendering subsurface scattering.
     pub fn set_subsurface_method(&self, v: ShaderNodeBsdfPrincipledSubsurfaceMethod) -> PyResult<()> {
         self.bound().setattr("subsurface_method", v)
     }

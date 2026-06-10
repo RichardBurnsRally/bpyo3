@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Matrix value socket of a node.
 #[derive(Clone, Debug)]
 pub struct NodeSocketMatrix<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

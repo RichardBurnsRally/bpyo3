@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create a matte based on luminance (brightness) difference.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeLumaMatte<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

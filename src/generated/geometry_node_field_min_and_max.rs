@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Calculate the minimum and maximum of a given field.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeFieldMinAndMax<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeFieldMinAndMax<'py> {
   pub fn unbind(self) -> GeometryNodeFieldMinAndMaxPy {
      GeometryNodeFieldMinAndMaxPy(self.0.unbind())
   }
+    /// Type of data the outputs are calculated from.
     pub fn get_data_type(&self) -> PyResult<GeometryNodeFieldMinAndMaxDataType> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
+    /// Type of data the outputs are calculated from.
     pub fn set_data_type(&self, v: GeometryNodeFieldMinAndMaxDataType) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }

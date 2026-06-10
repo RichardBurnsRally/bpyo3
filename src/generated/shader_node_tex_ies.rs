@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Match real world lights with IES files, which store the directional intensity distribution of light sources.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTexIES<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,24 +66,30 @@ impl<'py> ShaderNodeTexIES<'py> {
   pub fn unbind(self) -> ShaderNodeTexIESPy {
      ShaderNodeTexIESPy(self.0.unbind())
   }
+    /// Internal IES file.
     pub fn get_ies(&self) -> PyResult<Option<Text<'py>>> {
         let x = self.bound().getattr("ies")?;
         x.extract()
     }
+    /// Internal IES file.
     pub fn set_ies(&self, v: Option<&Text<'py>>) -> PyResult<()> {
         self.bound().setattr("ies", v)
     }
+    /// IES light path.
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
+    /// IES light path.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
+    /// Whether the IES file is loaded from disk or from a text data-block.
     pub fn get_mode(&self) -> PyResult<ShaderNodeTexIESMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Whether the IES file is loaded from disk or from a text data-block.
     pub fn set_mode(&self, v: ShaderNodeTexIESMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }

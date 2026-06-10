@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a new surface with regular topology that follows the shape of the input mesh.
 #[derive(Clone, Debug)]
 pub struct RemeshModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -70,45 +71,57 @@ impl<'py> RemeshModifier<'py> {
     pub fn set_mode(&self, v: RemeshModifierMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
+    /// The ratio of the largest dimension of the model over the size of the grid.
     pub fn get_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
+    /// The ratio of the largest dimension of the model over the size of the grid.
     pub fn set_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
+    /// If removing disconnected pieces, minimum size of components to preserve as a ratio of the number of polygons in the largest component.
     pub fn get_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("threshold")?;
         x.extract()
     }
+    /// If removing disconnected pieces, minimum size of components to preserve as a ratio of the number of polygons in the largest component.
     pub fn set_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("threshold", v)
     }
+    /// Resolution of the octree; higher values give finer details.
     pub fn get_octree_depth(&self) -> PyResult<i64> {
         let x = self.bound().getattr("octree_depth")?;
         x.extract()
     }
+    /// Resolution of the octree; higher values give finer details.
     pub fn set_octree_depth(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("octree_depth", v)
     }
+    /// Tolerance for outliers; lower values filter noise while higher values will reproduce edges closer to the input.
     pub fn get_sharpness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sharpness")?;
         x.extract()
     }
+    /// Tolerance for outliers; lower values filter noise while higher values will reproduce edges closer to the input.
     pub fn set_sharpness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sharpness", v)
     }
+    /// Size of the voxel in object space used for volume evaluation. Lower values preserve finer details..
     pub fn get_voxel_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("voxel_size")?;
         x.extract()
     }
+    /// Size of the voxel in object space used for volume evaluation. Lower values preserve finer details..
     pub fn set_voxel_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("voxel_size", v)
     }
+    /// Reduces the final face count by simplifying geometry where detail is not needed, generating triangles. A value greater than 0 disables Fix Poles..
     pub fn get_adaptivity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("adaptivity")?;
         x.extract()
     }
+    /// Reduces the final face count by simplifying geometry where detail is not needed, generating triangles. A value greater than 0 disables Fix Poles..
     pub fn set_adaptivity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("adaptivity", v)
     }
@@ -119,10 +132,12 @@ impl<'py> RemeshModifier<'py> {
     pub fn set_use_remove_disconnected(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_remove_disconnected", v)
     }
+    /// Output faces with smooth shading rather than flat shaded.
     pub fn get_use_smooth_shade(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_smooth_shade")?;
         x.extract()
     }
+    /// Output faces with smooth shading rather than flat shaded.
     pub fn set_use_smooth_shade(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_smooth_shade", v)
     }

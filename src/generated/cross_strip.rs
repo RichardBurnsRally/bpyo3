@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Crossfade Strip.
 #[derive(Clone, Debug)]
 pub struct CrossStrip<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -68,6 +69,7 @@ impl<'py> CrossStrip<'py> {
         let x = self.bound().getattr("input_count")?;
         x.extract()
     }
+    /// First input for the effect strip.
     pub fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
         let x = self.bound().getattr("input_1")?;
         if x.is_none() {
@@ -75,12 +77,14 @@ impl<'py> CrossStrip<'py> {
         }
         x.extract()
     }
+    /// First input for the effect strip.
     pub fn set_input_1<T>(&self, v: &T) -> PyResult<()>
     where
         T: IsStrip<'py>,
     {
         self.bound().setattr("input_1", v.bound())
     }
+    /// Second input for the effect strip.
     pub fn get_input_2(&self) -> PyResult<SomeStrip<'py>> {
         let x = self.bound().getattr("input_2")?;
         if x.is_none() {
@@ -88,6 +92,7 @@ impl<'py> CrossStrip<'py> {
         }
         x.extract()
     }
+    /// Second input for the effect strip.
     pub fn set_input_2<T>(&self, v: &T) -> PyResult<()>
     where
         T: IsStrip<'py>,

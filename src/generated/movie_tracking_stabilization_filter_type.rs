@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MovieTrackingStabilizationFilterType {
+    /// No interpolation, use nearest neighbor pixel.
     Nearest,
+    /// Simple interpolation between adjacent pixels.
     Bilinear,
+    /// High quality pixel interpolation.
     Bicubic,
 }
 impl MovieTrackingStabilizationFilterType {

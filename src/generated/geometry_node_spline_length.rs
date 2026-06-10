@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the total length of each spline, as a distance or as a number of points.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSplineLength<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

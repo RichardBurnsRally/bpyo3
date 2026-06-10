@@ -16,12 +16,19 @@ use super::*;
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FmodifierTypeItems {
     Null,
+    /// Generate a curve using a factorized or expanded polynomial.
     Generator,
+    /// Generate a curve using standard math functions such as sin and cos.
     Fngenerator,
+    /// Reshape F-Curve values, e.g. change amplitude of movements.
     Envelope,
+    /// Cyclic extend/repeat keyframe sequence.
     Cycles,
+    /// Add pseudo-random noise on top of F-Curves.
     Noise,
+    /// Restrict maximum and minimum values of F-Curve.
     Limits,
+    /// Snap values to nearest grid step, e.g. for a stop-motion look.
     Stepped,
 }
 impl FmodifierTypeItems {

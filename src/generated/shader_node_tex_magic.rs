@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a psychedelic color texture.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTexMagic<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,6 +66,7 @@ impl<'py> ShaderNodeTexMagic<'py> {
   pub fn unbind(self) -> ShaderNodeTexMagicPy {
      ShaderNodeTexMagicPy(self.0.unbind())
   }
+    /// Texture coordinate mapping settings.
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         if x.is_none() {
@@ -72,6 +74,7 @@ impl<'py> ShaderNodeTexMagic<'py> {
         }
         x.extract()
     }
+    /// Color mapping settings.
     pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
         if x.is_none() {
@@ -79,10 +82,12 @@ impl<'py> ShaderNodeTexMagic<'py> {
         }
         x.extract()
     }
+    /// Level of detail in the added turbulent noise.
     pub fn get_turbulence_depth(&self) -> PyResult<i64> {
         let x = self.bound().getattr("turbulence_depth")?;
         x.extract()
     }
+    /// Level of detail in the added turbulent noise.
     pub fn set_turbulence_depth(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("turbulence_depth", v)
     }

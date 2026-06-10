@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of object effects.
 #[derive(Clone, Debug)]
 pub struct ObjectShaderFx<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> ObjectShaderFx<'py> {
   pub fn unbind(self) -> ObjectShaderFxPy {
      ObjectShaderFxPy(self.0.unbind())
   }
+    /// Add a new shader fx.
     pub fn new(
         &self,
         name: &str,
@@ -76,6 +78,7 @@ impl<'py> ObjectShaderFx<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove an existing effect from the object.
     pub fn remove<T0>(
         &self,
         shader_fx: &T0,
@@ -90,6 +93,7 @@ impl<'py> ObjectShaderFx<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Remove all effects from the object.
     pub fn clear(
         &self,
     ) -> PyResult<()>

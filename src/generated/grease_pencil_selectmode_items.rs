@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GreasePencilSelectmodeItems {
+    /// Select only points.
     Point,
+    /// Select all stroke points.
     Stroke,
+    /// Select all stroke points between other strokes.
     Segment,
 }
 impl GreasePencilSelectmodeItems {

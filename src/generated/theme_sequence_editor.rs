@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Theme settings for the Sequence Editor.
 #[derive(Clone, Debug)]
 pub struct ThemeSequenceEditor<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> ThemeSequenceEditor<'py> {
   pub fn unbind(self) -> ThemeSequenceEditorPy {
      ThemeSequenceEditorPy(self.0.unbind())
   }
+    /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         if x.is_none() {
@@ -167,17 +169,21 @@ impl<'py> ThemeSequenceEditor<'py> {
     pub fn set_selected_strip(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("selected_strip", v)
     }
+    /// Color of keyframe border.
     pub fn get_keyframe_border(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("keyframe_border")?;
         x.extract()
     }
+    /// Color of keyframe border.
     pub fn set_keyframe_border(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("keyframe_border", v)
     }
+    /// Color of selected keyframe border.
     pub fn get_keyframe_border_selected(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("keyframe_border_selected")?;
         x.extract()
     }
+    /// Color of selected keyframe border.
     pub fn set_keyframe_border_selected(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("keyframe_border_selected", v)
     }
@@ -202,24 +208,30 @@ impl<'py> ThemeSequenceEditor<'py> {
     pub fn set_metadatatext(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("metadatatext", v)
     }
+    /// Overlay color on every other row.
     pub fn get_row_alternate(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("row_alternate")?;
         x.extract()
     }
+    /// Overlay color on every other row.
     pub fn set_row_alternate(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("row_alternate", v)
     }
+    /// Text strip editing cursor.
     pub fn get_text_strip_cursor(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("text_strip_cursor")?;
         x.extract()
     }
+    /// Text strip editing cursor.
     pub fn set_text_strip_cursor(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("text_strip_cursor", v)
     }
+    /// Text strip editing selection.
     pub fn get_selected_text(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("selected_text")?;
         x.extract()
     }
+    /// Text strip editing selection.
     pub fn set_selected_text(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("selected_text", v)
     }

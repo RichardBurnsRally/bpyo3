@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MovieTrackingSettingsDefaultMotionModel {
+    /// Search for markers that are perspectively deformed (homography) between frames.
     Perspective,
+    /// Search for markers that are affine-deformed (t, r, k, and skew) between frames.
     Affine,
+    /// Search for markers that are translated, rotated, and scaled between frames.
     Locrotscale,
+    /// Search for markers that are translated and scaled between frames.
     Locscale,
+    /// Search for markers that are translated and rotated between frames.
     Locrot,
+    /// Search for markers that are translated between frames.
     Loc,
 }
 impl MovieTrackingSettingsDefaultMotionModel {

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesRenderSettingsFastGiMethod {
+    /// Replace global illumination with ambient occlusion after a specified number of bounces.
     Replace,
+    /// Add ambient occlusion to diffuse surfaces.
     Add,
 }
 impl CyclesRenderSettingsFastGiMethod {

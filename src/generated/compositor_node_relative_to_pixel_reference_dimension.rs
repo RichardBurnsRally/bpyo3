@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CompositorNodeRelativeToPixelReferenceDimension {
+    /// The value is relative to each of the dimensions of the image independently.
     PerDimension,
+    /// The value is relative to the X dimension of the image.
     X,
+    /// The value is relative to the Y dimension of the image.
     Y,
+    /// The value is relative to the greater dimension of the image.
     Greater,
+    /// The value is relative to the smaller dimension of the image.
     Smaller,
+    /// The value is relative to the diagonal of the image.
     Diagonal,
 }
 impl CompositorNodeRelativeToPixelReferenceDimension {

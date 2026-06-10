@@ -180,6 +180,7 @@ impl BpyPropCollectionTarget for SetTextTarget {
     }
 }
 
+/// Text data-block referencing an external or packed text file.
 #[derive(Clone, Debug)]
 pub struct Text<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -230,43 +231,54 @@ impl<'py> Text<'py> {
   pub fn unbind(self) -> TextPy {
      TextPy(self.0.unbind())
   }
+    /// Filename of the text file.
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
+    /// Filename of the text file.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
+    /// Text file has been edited since last save.
     pub fn get_is_dirty(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_dirty")?;
         x.extract()
     }
+    /// Text file on disk is different than the one in memory.
     pub fn get_is_modified(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_modified")?;
         x.extract()
     }
+    /// Text file is in memory, without a corresponding file on disk.
     pub fn get_is_in_memory(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_in_memory")?;
         x.extract()
     }
+    /// Run this text as a Python script on loading.
     pub fn get_use_module(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_module")?;
         x.extract()
     }
+    /// Run this text as a Python script on loading.
     pub fn set_use_module(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_module", v)
     }
+    /// Use tabs or spaces for indentation.
     pub fn get_indentation(&self) -> PyResult<TextIndentation> {
         let x = self.bound().getattr("indentation")?;
         x.extract()
     }
+    /// Use tabs or spaces for indentation.
     pub fn set_indentation(&self, v: TextIndentation) -> PyResult<()> {
         self.bound().setattr("indentation", v)
     }
+    /// Lines of text.
     pub fn get_lines(&self) -> PyResult<BpyPropCollection<'py, TextLine<'py>>> {
         let x = self.bound().getattr("lines")?;
         x.extract()
     }
+    /// Current line, and start line of selection if one exists.
     pub fn get_current_line(&self) -> PyResult<TextLine<'py>> {
         let x = self.bound().getattr("current_line")?;
         if x.is_none() {
@@ -274,20 +286,25 @@ impl<'py> Text<'py> {
         }
         x.extract()
     }
+    /// Index of current character in current line, and also start index of character in selection if one exists.
     pub fn get_current_character(&self) -> PyResult<i64> {
         let x = self.bound().getattr("current_character")?;
         x.extract()
     }
+    /// Index of current character in current line, and also start index of character in selection if one exists.
     pub fn set_current_character(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("current_character", v)
     }
+    /// Index of current TextLine in TextLine collection.
     pub fn get_current_line_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("current_line_index")?;
         x.extract()
     }
+    /// Index of current TextLine in TextLine collection.
     pub fn set_current_line_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("current_line_index", v)
     }
+    /// End line of selection.
     pub fn get_select_end_line(&self) -> PyResult<TextLine<'py>> {
         let x = self.bound().getattr("select_end_line")?;
         if x.is_none() {
@@ -295,20 +312,25 @@ impl<'py> Text<'py> {
         }
         x.extract()
     }
+    /// Index of last TextLine in selection.
     pub fn get_select_end_line_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("select_end_line_index")?;
         x.extract()
     }
+    /// Index of last TextLine in selection.
     pub fn set_select_end_line_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("select_end_line_index", v)
     }
+    /// Index of character after end of selection in the selection end line.
     pub fn get_select_end_character(&self) -> PyResult<i64> {
         let x = self.bound().getattr("select_end_character")?;
         x.extract()
     }
+    /// Index of character after end of selection in the selection end line.
     pub fn set_select_end_character(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("select_end_character", v)
     }
+    /// clear the text block.
     pub fn clear(
         &self,
     ) -> PyResult<()>
@@ -319,6 +341,7 @@ impl<'py> Text<'py> {
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
+    /// write text at the cursor location and advance to the end of the text block.
     pub fn write(
         &self,
         text: &str,
@@ -331,6 +354,7 @@ impl<'py> Text<'py> {
         let result = self.bound().call_method("write", args, None)?;
         Ok(())
     }
+    /// Replace text with this string..
     pub fn from_string(
         &self,
         text: &str,
@@ -343,6 +367,7 @@ impl<'py> Text<'py> {
         let result = self.bound().call_method("from_string", args, None)?;
         Ok(())
     }
+    /// Return the text as a string.
     pub fn as_string(
         &self,
     ) -> PyResult<(String)>
@@ -353,6 +378,7 @@ impl<'py> Text<'py> {
         let result = self.bound().call_method("as_string", args, None)?;
         Ok(result.extract()?)
     }
+    /// Returns True if the editor supports syntax highlighting for the current text data-block.
     pub fn is_syntax_highlight_supported(
         &self,
     ) -> PyResult<(bool)>
@@ -363,6 +389,7 @@ impl<'py> Text<'py> {
         let result = self.bound().call_method("is_syntax_highlight_supported", args, None)?;
         Ok(result.extract()?)
     }
+    /// Set selection range by line and character index.
     pub fn select_set(
         &self,
         line_start: i64,
@@ -381,6 +408,7 @@ impl<'py> Text<'py> {
         let result = self.bound().call_method("select_set", args, None)?;
         Ok(())
     }
+    /// Set cursor by line and (optionally) character index.
     pub fn cursor_set(
         &self,
         line: i64,

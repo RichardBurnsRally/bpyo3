@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MappingTypeItems {
+    /// Transform a point.
     Point,
+    /// Transform a texture by inverse mapping the texture coordinate.
     Texture,
+    /// Transform a direction vector (Location is ignored).
     Vector,
+    /// Transform a unit normal vector (Location is ignored).
     Normal,
 }
 impl MappingTypeItems {

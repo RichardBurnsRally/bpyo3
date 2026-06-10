@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Map an input float to a curve and outputs a float value.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeFloatCurve<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

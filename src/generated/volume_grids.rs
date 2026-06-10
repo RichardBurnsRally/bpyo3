@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// 3D volume grids.
 #[derive(Clone, Debug)]
 pub struct VolumeGrids<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,29 +63,36 @@ impl<'py> VolumeGrids<'py> {
   pub fn unbind(self) -> VolumeGridsPy {
      VolumeGridsPy(self.0.unbind())
   }
+    /// Index of active volume grid.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Index of active volume grid.
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
+    /// If loading grids failed, error message with details.
     pub fn get_error_message(&self) -> PyResult<String> {
         let x = self.bound().getattr("error_message")?;
         x.extract()
     }
+    /// List of grids and metadata are loaded in memory.
     pub fn get_is_loaded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_loaded")?;
         x.extract()
     }
+    /// Frame number that volume grids will be loaded at, based on scene time and volume parameters.
     pub fn get_frame(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame")?;
         x.extract()
     }
+    /// Volume file used for loading the volume at the current frame. Empty if the volume has not be loaded or the frame only exists in memory..
     pub fn get_frame_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("frame_filepath")?;
         x.extract()
     }
+    /// Load list of grids and metadata from file.
     pub fn load(
         &self,
     ) -> PyResult<(bool)>
@@ -95,6 +103,7 @@ impl<'py> VolumeGrids<'py> {
         let result = self.bound().call_method("load", args, None)?;
         Ok(result.extract()?)
     }
+    /// Unload all grid and voxel data from memory.
     pub fn unload(
         &self,
     ) -> PyResult<()>
@@ -105,6 +114,7 @@ impl<'py> VolumeGrids<'py> {
         let result = self.bound().call_method("unload", args, None)?;
         Ok(())
     }
+    /// Save grids and metadata to file.
     pub fn save(
         &self,
         filepath: &str,

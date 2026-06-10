@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate new curves on points by interpolating between existing curves.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInterpolateCurves<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

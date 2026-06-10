@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Geometry attribute that stores rotation.
 #[derive(Clone, Debug)]
 pub struct QuaternionAttribute<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

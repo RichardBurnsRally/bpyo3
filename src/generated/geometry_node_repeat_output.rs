@@ -69,24 +69,30 @@ impl<'py> GeometryNodeRepeatOutput<'py> {
         let x = self.bound().getattr("repeat_items")?;
         x.extract()
     }
+    /// Index of the active item.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Index of the active item.
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
+    /// Index of the active item.
     pub fn get_active_item(&self) -> PyResult<Option<RepeatItem<'py>>> {
         let x = self.bound().getattr("active_item")?;
         x.extract()
     }
+    /// Index of the active item.
     pub fn set_active_item(&self, v: Option<&RepeatItem<'py>>) -> PyResult<()> {
         self.bound().setattr("active_item", v)
     }
+    /// Iteration index that is used by inspection features like the viewer node or socket inspection.
     pub fn get_inspection_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("inspection_index")?;
         x.extract()
     }
+    /// Iteration index that is used by inspection features like the viewer node or socket inspection.
     pub fn set_inspection_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("inspection_index", v)
     }

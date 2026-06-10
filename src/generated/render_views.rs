@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of render views.
 #[derive(Clone, Debug)]
 pub struct RenderViews<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,13 +63,16 @@ impl<'py> RenderViews<'py> {
   pub fn unbind(self) -> RenderViewsPy {
      RenderViewsPy(self.0.unbind())
   }
+    /// Active index in render view array.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Active index in render view array.
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
+    /// Active Render View.
     pub fn get_active(&self) -> PyResult<SceneRenderView<'py>> {
         let x = self.bound().getattr("active")?;
         if x.is_none() {
@@ -76,9 +80,11 @@ impl<'py> RenderViews<'py> {
         }
         x.extract()
     }
+    /// Active Render View.
     pub fn set_active(&self, v: &SceneRenderView<'py>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Add a render view to scene.
     pub fn new(
         &self,
         name: &str,
@@ -91,6 +97,7 @@ impl<'py> RenderViews<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a render view.
     pub fn remove(
         &self,
         view: &SceneRenderView<'py>,

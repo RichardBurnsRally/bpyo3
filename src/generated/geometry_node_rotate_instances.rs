@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Rotate geometry instances in local or global space.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeRotateInstances<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

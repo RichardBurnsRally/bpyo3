@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Adjust brightness using a camera exposure parameter.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeExposure<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

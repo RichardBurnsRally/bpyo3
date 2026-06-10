@@ -240,6 +240,7 @@ impl BpyPropCollectionTarget for SetSomeModifierTarget {
     }
 }
 
+/// Modifier affecting the geometry data of an object.
 #[derive(Clone, Debug)]
 pub struct Modifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -291,11 +292,14 @@ impl<'py> Modifier<'py> {
      ModifierPy(self.0.unbind())
   }
 }
+/// Modifier affecting the geometry data of an object.
 pub trait IsModifier<'py>: BpyStruct<'py> {
+    /// Modifier name.
     fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Modifier name.
     fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
@@ -303,70 +307,89 @@ pub trait IsModifier<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Display modifier in viewport.
     fn get_show_viewport(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_viewport")?;
         x.extract()
     }
+    /// Display modifier in viewport.
     fn set_show_viewport(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_viewport", v)
     }
+    /// Use modifier during render.
     fn get_show_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_render")?;
         x.extract()
     }
+    /// Use modifier during render.
     fn set_show_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_render", v)
     }
+    /// Display modifier in Edit mode.
     fn get_show_in_editmode(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_in_editmode")?;
         x.extract()
     }
+    /// Display modifier in Edit mode.
     fn set_show_in_editmode(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_in_editmode", v)
     }
+    /// Adjust edit cage to modifier result.
     fn get_show_on_cage(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_on_cage")?;
         x.extract()
     }
+    /// Adjust edit cage to modifier result.
     fn set_show_on_cage(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_on_cage", v)
     }
+    /// Set modifier expanded in the user interface.
     fn get_show_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_expanded")?;
         x.extract()
     }
+    /// Set modifier expanded in the user interface.
     fn set_show_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_expanded", v)
     }
+    /// The active modifier in the list.
     fn get_is_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_active")?;
         x.extract()
     }
+    /// The active modifier in the list.
     fn set_is_active(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_active", v)
     }
+    /// Keep the modifier at the end of the list.
     fn get_use_pin_to_last(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pin_to_last")?;
         x.extract()
     }
+    /// Keep the modifier at the end of the list.
     fn set_use_pin_to_last(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pin_to_last", v)
     }
+    /// In a local override object, whether this modifier comes from the linked reference object, or is local to the override.
     fn get_is_override_data(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_override_data")?;
         x.extract()
     }
+    /// Apply this and all preceding deformation modifiers on splines' points rather than on filled curve/surface.
     fn get_use_apply_on_spline(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_apply_on_spline")?;
         x.extract()
     }
+    /// Apply this and all preceding deformation modifiers on splines' points rather than on filled curve/surface.
     fn set_use_apply_on_spline(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_apply_on_spline", v)
     }
+    /// Time in seconds that the modifier took to evaluate. This is only set on evaluated objects. If multiple modifiers run in parallel, execution time is not a reliable metric..
     fn get_execution_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("execution_time")?;
         x.extract()
     }
+    /// Uniquely identifies the modifier within the modifier stack that it is part of.
     fn get_persistent_uid(&self) -> PyResult<i64> {
         let x = self.bound().getattr("persistent_uid")?;
         x.extract()

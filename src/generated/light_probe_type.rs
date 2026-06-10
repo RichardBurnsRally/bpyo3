@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum LightProbeType {
+    /// Light probe that captures precise lighting from all directions at a single point in space.
     Sphere,
+    /// Light probe that captures incoming light from a single direction on a plane.
     Plane,
+    /// Light probe that captures low frequency lighting inside a volume.
     Volume,
 }
 impl LightProbeType {

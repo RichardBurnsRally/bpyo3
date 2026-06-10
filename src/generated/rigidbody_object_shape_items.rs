@@ -15,13 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RigidbodyObjectShapeItems {
+    /// Box-like shapes (i.e. cubes), including planes (i.e. ground planes).
     Box,
     Sphere,
     Capsule,
     Cylinder,
     Cone,
+    /// A mesh-like surface encompassing (i.e. shrinkwrap over) all vertices (best results with fewer vertices).
     ConvexHull,
+    /// Mesh consisting of triangles only, allowing for more detailed interactions than convex hulls.
     Mesh,
+    /// Combines all of its direct rigid body children into one rigid object.
     Compound,
 }
 impl RigidbodyObjectShapeItems {

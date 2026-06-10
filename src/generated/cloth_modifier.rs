@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Cloth simulation modifier.
 #[derive(Clone, Debug)]
 pub struct ClothModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

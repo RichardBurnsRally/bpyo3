@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Subsurface multiple scattering shader to simulate light entering the surface and bouncing internally. Typically used for materials such as skin, wax, marble or milk.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeSubsurfaceScattering<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeSubsurfaceScattering<'py> {
   pub fn unbind(self) -> ShaderNodeSubsurfaceScatteringPy {
      ShaderNodeSubsurfaceScatteringPy(self.0.unbind())
   }
+    /// Method for rendering subsurface scattering.
     pub fn get_falloff(&self) -> PyResult<ShaderNodeSubsurfaceScatteringFalloff> {
         let x = self.bound().getattr("falloff")?;
         x.extract()
     }
+    /// Method for rendering subsurface scattering.
     pub fn set_falloff(&self, v: ShaderNodeSubsurfaceScatteringFalloff) -> PyResult<()> {
         self.bound().setattr("falloff", v)
     }

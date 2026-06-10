@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Mix values by a factor.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeMix<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -86,17 +87,21 @@ impl<'py> ShaderNodeMix<'py> {
     pub fn set_blend_type(&self, v: RampBlendItems) -> PyResult<()> {
         self.bound().setattr("blend_type", v)
     }
+    /// Clamp the factor to [0,1] range.
     pub fn get_clamp_factor(&self) -> PyResult<bool> {
         let x = self.bound().getattr("clamp_factor")?;
         x.extract()
     }
+    /// Clamp the factor to [0,1] range.
     pub fn set_clamp_factor(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("clamp_factor", v)
     }
+    /// Clamp the result to [0,1] range.
     pub fn get_clamp_result(&self) -> PyResult<bool> {
         let x = self.bound().getattr("clamp_result")?;
         x.extract()
     }
+    /// Clamp the result to [0,1] range.
     pub fn set_clamp_result(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("clamp_result", v)
     }

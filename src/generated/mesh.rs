@@ -500,6 +500,7 @@ impl BpyPropCollectionTarget for SetMeshTarget {
     }
 }
 
+/// Mesh data-block defining geometric surfaces.
 #[derive(Clone, Debug)]
 pub struct Mesh<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -550,133 +551,168 @@ impl<'py> Mesh<'py> {
   pub fn unbind(self) -> MeshPy {
      MeshPy(self.0.unbind())
   }
+    /// Vertices of the mesh.
     pub fn get_vertices(&self) -> PyResult<MeshVertices<'py>> {
         let x = self.bound().getattr("vertices")?;
         x.extract()
     }
+    /// Edges of the mesh.
     pub fn get_edges(&self) -> PyResult<MeshEdges<'py>> {
         let x = self.bound().getattr("edges")?;
         x.extract()
     }
+    /// Loops of the mesh (face corners).
     pub fn get_loops(&self) -> PyResult<MeshLoops<'py>> {
         let x = self.bound().getattr("loops")?;
         x.extract()
     }
+    /// Polygons of the mesh.
     pub fn get_polygons(&self) -> PyResult<MeshPolygons<'py>> {
         let x = self.bound().getattr("polygons")?;
         x.extract()
     }
+    /// The attribute domain that gives enough information to represent the mesh's normals.
     pub fn get_normals_domain(&self) -> PyResult<MeshNormalsDomain> {
         let x = self.bound().getattr("normals_domain")?;
         x.extract()
     }
+    /// The normal direction of each vertex, defined as the average of the surrounding face normals.
     pub fn get_vertex_normals(&self) -> PyResult<BpyPropCollection<'py, MeshNormalValue<'py>>> {
         let x = self.bound().getattr("vertex_normals")?;
         x.extract()
     }
+    /// The normal direction of each face, defined by the winding order and position of its vertices.
     pub fn get_polygon_normals(&self) -> PyResult<BpyPropCollection<'py, MeshNormalValue<'py>>> {
         let x = self.bound().getattr("polygon_normals")?;
         x.extract()
     }
+    /// The "slit" normal direction of each face corner, influenced by vertex normals, sharp faces, sharp edges, and custom normals. May be empty..
     pub fn get_corner_normals(&self) -> PyResult<BpyPropCollection<'py, MeshNormalValue<'py>>> {
         let x = self.bound().getattr("corner_normals")?;
         x.extract()
     }
+    /// Tessellation of mesh polygons into triangles.
     pub fn get_loop_triangles(&self) -> PyResult<MeshLoopTriangles<'py>> {
         let x = self.bound().getattr("loop_triangles")?;
         x.extract()
     }
+    /// The face index for each loop triangle.
     pub fn get_loop_triangle_polygons(&self) -> PyResult<BpyPropCollection<'py, ReadOnlyInteger<'py>>> {
         let x = self.bound().getattr("loop_triangle_polygons")?;
         x.extract()
     }
+    /// Use another mesh for texture indices (vertex indices must be aligned).
     pub fn get_texture_mesh(&self) -> PyResult<Option<Mesh<'py>>> {
         let x = self.bound().getattr("texture_mesh")?;
         x.extract()
     }
+    /// Use another mesh for texture indices (vertex indices must be aligned).
     pub fn set_texture_mesh(&self, v: Option<&Mesh<'py>>) -> PyResult<()> {
         self.bound().setattr("texture_mesh", v)
     }
+    /// All UV loop layers.
     pub fn get_uv_layers(&self) -> PyResult<UVLoopLayers<'py>> {
         let x = self.bound().getattr("uv_layers")?;
         x.extract()
     }
+    /// UV loop layer to be used as cloning source.
     pub fn get_uv_layer_clone(&self) -> PyResult<Option<MeshUVLoopLayer<'py>>> {
         let x = self.bound().getattr("uv_layer_clone")?;
         x.extract()
     }
+    /// UV loop layer to be used as cloning source.
     pub fn set_uv_layer_clone(&self, v: Option<&MeshUVLoopLayer<'py>>) -> PyResult<()> {
         self.bound().setattr("uv_layer_clone", v)
     }
+    /// Clone UV loop layer index.
     pub fn get_uv_layer_clone_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("uv_layer_clone_index")?;
         x.extract()
     }
+    /// Clone UV loop layer index.
     pub fn set_uv_layer_clone_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("uv_layer_clone_index", v)
     }
+    /// UV loop layer to mask the painted area.
     pub fn get_uv_layer_stencil(&self) -> PyResult<Option<MeshUVLoopLayer<'py>>> {
         let x = self.bound().getattr("uv_layer_stencil")?;
         x.extract()
     }
+    /// UV loop layer to mask the painted area.
     pub fn set_uv_layer_stencil(&self, v: Option<&MeshUVLoopLayer<'py>>) -> PyResult<()> {
         self.bound().setattr("uv_layer_stencil", v)
     }
+    /// Mask UV loop layer index.
     pub fn get_uv_layer_stencil_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("uv_layer_stencil_index")?;
         x.extract()
     }
+    /// Mask UV loop layer index.
     pub fn set_uv_layer_stencil_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("uv_layer_stencil_index", v)
     }
+    /// Legacy vertex color layers. Deprecated, use color attributes instead..
     pub fn get_vertex_colors(&self) -> PyResult<LoopColors<'py>> {
         let x = self.bound().getattr("vertex_colors")?;
         x.extract()
     }
+    /// All skin vertices.
     pub fn get_skin_vertices(&self) -> PyResult<BpyPropCollection<'py, MeshSkinVertexLayer<'py>>> {
         let x = self.bound().getattr("skin_vertices")?;
         x.extract()
     }
+    /// Geometry attributes.
     pub fn get_attributes(&self) -> PyResult<AttributeGroupMesh<'py>> {
         let x = self.bound().getattr("attributes")?;
         x.extract()
     }
+    /// Geometry color attributes.
     pub fn get_color_attributes(&self) -> PyResult<AttributeGroupMesh<'py>> {
         let x = self.bound().getattr("color_attributes")?;
         x.extract()
     }
+    /// Size of the voxel in object space used for volume evaluation. Lower values preserve finer details..
     pub fn get_remesh_voxel_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("remesh_voxel_size")?;
         x.extract()
     }
+    /// Size of the voxel in object space used for volume evaluation. Lower values preserve finer details..
     pub fn set_remesh_voxel_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("remesh_voxel_size", v)
     }
+    /// Reduces the final face count by simplifying geometry where detail is not needed, generating triangles. A value greater than 0 disables Fix Poles..
     pub fn get_remesh_voxel_adaptivity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("remesh_voxel_adaptivity")?;
         x.extract()
     }
+    /// Reduces the final face count by simplifying geometry where detail is not needed, generating triangles. A value greater than 0 disables Fix Poles..
     pub fn set_remesh_voxel_adaptivity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("remesh_voxel_adaptivity", v)
     }
+    /// Produces fewer poles and a better topology flow.
     pub fn get_use_remesh_fix_poles(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_remesh_fix_poles")?;
         x.extract()
     }
+    /// Produces fewer poles and a better topology flow.
     pub fn set_use_remesh_fix_poles(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_remesh_fix_poles", v)
     }
+    /// Projects the mesh to preserve the volume and details of the original mesh.
     pub fn get_use_remesh_preserve_volume(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_remesh_preserve_volume")?;
         x.extract()
     }
+    /// Projects the mesh to preserve the volume and details of the original mesh.
     pub fn set_use_remesh_preserve_volume(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_remesh_preserve_volume", v)
     }
+    /// Transfer all attributes to the new mesh.
     pub fn get_use_remesh_preserve_attributes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_remesh_preserve_attributes")?;
         x.extract()
     }
+    /// Transfer all attributes to the new mesh.
     pub fn set_use_remesh_preserve_attributes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_remesh_preserve_attributes", v)
     }
@@ -687,49 +723,62 @@ impl<'py> Mesh<'py> {
     pub fn set_remesh_mode(&self, v: MeshRemeshMode) -> PyResult<()> {
         self.bound().setattr("remesh_mode", v)
     }
+    /// Enable symmetry in the X axis.
     pub fn get_use_mirror_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mirror_x")?;
         x.extract()
     }
+    /// Enable symmetry in the X axis.
     pub fn set_use_mirror_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mirror_x", v)
     }
+    /// Enable symmetry in the Y axis.
     pub fn get_use_mirror_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mirror_y")?;
         x.extract()
     }
+    /// Enable symmetry in the Y axis.
     pub fn set_use_mirror_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mirror_y", v)
     }
+    /// Enable symmetry in the Z axis.
     pub fn get_use_mirror_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mirror_z")?;
         x.extract()
     }
+    /// Enable symmetry in the Z axis.
     pub fn set_use_mirror_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mirror_z", v)
     }
+    /// Mirror the left/right vertex groups when painting. The symmetry axis is determined by the symmetry settings..
     pub fn get_use_mirror_vertex_groups(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mirror_vertex_groups")?;
         x.extract()
     }
+    /// Mirror the left/right vertex groups when painting. The symmetry axis is determined by the symmetry settings..
     pub fn set_use_mirror_vertex_groups(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mirror_vertex_groups", v)
     }
+    /// Number of mirrored regions around a central axis.
     pub fn get_radial_symmetry(&self) -> PyResult<[i64; 3]> {
         let x = self.bound().getattr("radial_symmetry")?;
         x.extract()
     }
+    /// Number of mirrored regions around a central axis.
     pub fn set_radial_symmetry(&self, v: [i64; 3]) -> PyResult<()> {
         self.bound().setattr("radial_symmetry", v)
     }
+    /// True if there is custom normal data for this mesh.
     pub fn get_has_custom_normals(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_custom_normals")?;
         x.extract()
     }
+    /// Derive texture coordinates from another mesh.
     pub fn get_texco_mesh(&self) -> PyResult<Option<Mesh<'py>>> {
         let x = self.bound().getattr("texco_mesh")?;
         x.extract()
     }
+    /// Derive texture coordinates from another mesh.
     pub fn set_texco_mesh(&self, v: Option<&Mesh<'py>>) -> PyResult<()> {
         self.bound().setattr("texco_mesh", v)
     }
@@ -740,57 +789,72 @@ impl<'py> Mesh<'py> {
         }
         x.extract()
     }
+    /// Adjust active object's texture space automatically when transforming object.
     pub fn get_use_auto_texspace(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_texspace")?;
         x.extract()
     }
+    /// Adjust active object's texture space automatically when transforming object.
     pub fn set_use_auto_texspace(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_texspace", v)
     }
+    /// Use topology based mirroring (for when both sides of mesh have matching, unique topology).
     pub fn get_use_mirror_topology(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mirror_topology")?;
         x.extract()
     }
+    /// Use topology based mirroring (for when both sides of mesh have matching, unique topology).
     pub fn set_use_mirror_topology(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mirror_topology", v)
     }
+    /// Bone selection during painting.
     pub fn get_use_paint_bone_selection(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_paint_bone_selection")?;
         x.extract()
     }
+    /// Bone selection during painting.
     pub fn set_use_paint_bone_selection(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_paint_bone_selection", v)
     }
+    /// Face selection masking for painting.
     pub fn get_use_paint_mask(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_paint_mask")?;
         x.extract()
     }
+    /// Face selection masking for painting.
     pub fn set_use_paint_mask(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_paint_mask", v)
     }
+    /// Vertex selection masking for painting.
     pub fn get_use_paint_mask_vertex(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_paint_mask_vertex")?;
         x.extract()
     }
+    /// Vertex selection masking for painting.
     pub fn set_use_paint_mask_vertex(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_paint_mask_vertex", v)
     }
+    /// Selected vertex count in editmode.
     pub fn get_total_vert_sel(&self) -> PyResult<i64> {
         let x = self.bound().getattr("total_vert_sel")?;
         x.extract()
     }
+    /// Selected edge count in editmode.
     pub fn get_total_edge_sel(&self) -> PyResult<i64> {
         let x = self.bound().getattr("total_edge_sel")?;
         x.extract()
     }
+    /// Selected face count in editmode.
     pub fn get_total_face_sel(&self) -> PyResult<i64> {
         let x = self.bound().getattr("total_face_sel")?;
         x.extract()
     }
+    /// True when used in editmode.
     pub fn get_is_editmode(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_editmode")?;
         x.extract()
     }
+    /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         if x.is_none() {
@@ -798,24 +862,30 @@ impl<'py> Mesh<'py> {
         }
         x.extract()
     }
+    /// Adjust active object's texture space automatically when transforming object.
     pub fn get_auto_texspace(&self) -> PyResult<bool> {
         let x = self.bound().getattr("auto_texspace")?;
         x.extract()
     }
+    /// Adjust active object's texture space automatically when transforming object.
     pub fn set_auto_texspace(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("auto_texspace", v)
     }
+    /// Texture space location.
     pub fn get_texspace_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("texspace_location")?;
         x.extract()
     }
+    /// Texture space location.
     pub fn set_texspace_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("texspace_location", v)
     }
+    /// Texture space size.
     pub fn get_texspace_size(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("texspace_size")?;
         x.extract()
     }
+    /// Texture space size.
     pub fn set_texspace_size(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("texspace_size", v)
     }
@@ -823,6 +893,7 @@ impl<'py> Mesh<'py> {
         let x = self.bound().getattr("materials")?;
         x.extract()
     }
+    /// Cycles mesh settings.
     pub fn get_cycles(&self) -> PyResult<CyclesMeshSettings<'py>> {
         let x = self.bound().getattr("cycles")?;
         if x.is_none() {
@@ -837,6 +908,7 @@ impl<'py> Mesh<'py> {
         }
         x.extract()
     }
+    /// Transform mesh vertices by a matrix (Warning: inverts normals if matrix is negative).
     pub fn transform(
         &self,
         matrix: [[f32; 4]; 4],
@@ -854,6 +926,7 @@ impl<'py> Mesh<'py> {
         let result = self.bound().call_method("transform", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Invert winding of all polygons (clears tessellation, does not handle custom normals).
     pub fn flip_normals(
         &self,
     ) -> PyResult<()>
@@ -864,6 +937,7 @@ impl<'py> Mesh<'py> {
         let result = self.bound().call_method("flip_normals", args, None)?;
         Ok(())
     }
+    /// Reset and fill the "sharp_edge" attribute based on the angle of faces neighboring manifold edges.
     pub fn set_sharp_from_angle(
         &self,
         angle: Option<f32>,
@@ -879,6 +953,7 @@ impl<'py> Mesh<'py> {
         let result = self.bound().call_method("set_sharp_from_angle", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Split faces based on the edge angle.
     pub fn split_faces(
         &self,
     ) -> PyResult<()>
@@ -889,6 +964,7 @@ impl<'py> Mesh<'py> {
         let result = self.bound().call_method("split_faces", args, None)?;
         Ok(())
     }
+    /// Compute tangents and bitangent signs, to be used together with the custom normals to get a complete tangent space for normal mapping (custom normals are also computed if not yet present).
     pub fn calc_tangents(
         &self,
         uvmap: Option<&str>,
@@ -904,6 +980,7 @@ impl<'py> Mesh<'py> {
         let result = self.bound().call_method("calc_tangents", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Free tangents.
     pub fn free_tangents(
         &self,
     ) -> PyResult<()>
@@ -914,6 +991,7 @@ impl<'py> Mesh<'py> {
         let result = self.bound().call_method("free_tangents", args, None)?;
         Ok(())
     }
+    /// Calculate loop triangle tessellation (supports editmode too).
     pub fn calc_loop_triangles(
         &self,
     ) -> PyResult<()>
@@ -924,6 +1002,7 @@ impl<'py> Mesh<'py> {
         let result = self.bound().call_method("calc_loop_triangles", args, None)?;
         Ok(())
     }
+    /// Calculate smooth groups from sharp edges.
     pub fn calc_smooth_groups(
         &self,
         use_bitflags: Option<bool>,
@@ -943,6 +1022,7 @@ impl<'py> Mesh<'py> {
         let result = self.bound().call_method("calc_smooth_groups", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Define custom normals of this mesh (use zero-vectors to keep auto ones).
     pub fn normals_split_custom_set(
         &self,
         normals: Vec<[f32; 3]>,
@@ -955,6 +1035,7 @@ impl<'py> Mesh<'py> {
         let result = self.bound().call_method("normals_split_custom_set", args, None)?;
         Ok(())
     }
+    /// Define custom normals of this mesh, from vertices' normals (use zero-vectors to keep auto ones).
     pub fn normals_split_custom_set_from_vertices(
         &self,
         normals: Vec<[f32; 3]>,
@@ -967,6 +1048,7 @@ impl<'py> Mesh<'py> {
         let result = self.bound().call_method("normals_split_custom_set_from_vertices", args, None)?;
         Ok(())
     }
+    /// update.
     pub fn update(
         &self,
         calc_edges: Option<bool>,
@@ -986,6 +1068,7 @@ impl<'py> Mesh<'py> {
         let result = self.bound().call_method("update", args, Some(&kwargs))?;
         Ok(())
     }
+    /// update_gpu_tag.
     pub fn update_gpu_tag(
         &self,
     ) -> PyResult<()>
@@ -996,6 +1079,7 @@ impl<'py> Mesh<'py> {
         let result = self.bound().call_method("update_gpu_tag", args, None)?;
         Ok(())
     }
+    /// unit_test_compare.
     pub fn unit_test_compare(
         &self,
         mesh: Option<&Mesh<'py>>,
@@ -1015,6 +1099,7 @@ impl<'py> Mesh<'py> {
         let result = self.bound().call_method("unit_test_compare", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove all geometry from the mesh. Note that this does not free shape keys or materials..
     pub fn clear_geometry(
         &self,
     ) -> PyResult<()>
@@ -1025,6 +1110,7 @@ impl<'py> Mesh<'py> {
         let result = self.bound().call_method("clear_geometry", args, None)?;
         Ok(())
     }
+    /// Validate geometry, return True when the mesh has had invalid geometry corrected/removed.
     pub fn validate(
         &self,
         verbose: Option<bool>,
@@ -1044,6 +1130,7 @@ impl<'py> Mesh<'py> {
         let result = self.bound().call_method("validate", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Validate material indices of polygons, return True when the mesh has had invalid indices corrected (to default 0).
     pub fn validate_material_indices(
         &self,
     ) -> PyResult<(bool)>
@@ -1054,6 +1141,7 @@ impl<'py> Mesh<'py> {
         let result = self.bound().call_method("validate_material_indices", args, None)?;
         Ok(result.extract()?)
     }
+    /// Return the number of selected items (vert, edge, face).
     pub fn count_selected_items(
         &self,
     ) -> PyResult<([i64; 3])>

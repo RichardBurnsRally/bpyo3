@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FluidDomainSettingsSimulationMethod {
+    /// Use FLIP as the simulation method (more splashy behavior).
     Flip,
+    /// Use APIC as the simulation method (more energetic and stable behavior).
     Apic,
 }
 impl FluidDomainSettingsSimulationMethod {

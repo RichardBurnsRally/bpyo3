@@ -15,12 +15,19 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ParticleEditTool {
+    /// Comb hairs.
     Comb,
+    /// Smooth hairs.
     Smooth,
+    /// Add hairs.
     Add,
+    /// Make hairs longer or shorter.
     Length,
+    /// Make hairs stand up.
     Puff,
+    /// Cut hairs.
     Cut,
+    /// Weight hair particles.
     Weight,
 }
 impl ParticleEditTool {

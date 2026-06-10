@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of images.
 #[derive(Clone, Debug)]
 pub struct BlendDataImages<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataImages<'py> {
   pub fn unbind(self) -> BlendDataImagesPy {
      BlendDataImagesPy(self.0.unbind())
   }
+    /// Add a new image to the main database.
     pub fn new(
         &self,
         name: &str,
@@ -99,6 +101,7 @@ impl<'py> BlendDataImages<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Load a new image into the main database.
     pub fn load(
         &self,
         filepath: &str,
@@ -116,6 +119,7 @@ impl<'py> BlendDataImages<'py> {
         let result = self.bound().call_method("load", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove an image from the current blendfile.
     pub fn remove(
         &self,
         image: &Image<'py>,
@@ -141,6 +145,7 @@ impl<'py> BlendDataImages<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

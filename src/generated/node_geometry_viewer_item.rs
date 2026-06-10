@@ -143,14 +143,17 @@ impl<'py> NodeGeometryViewerItem<'py> {
     pub fn set_socket_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("socket_type", v)
     }
+    /// Color of the corresponding socket type in the node editor.
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
+    /// Remove the item automatically when it is unlinked.
     pub fn get_auto_remove(&self) -> PyResult<bool> {
         let x = self.bound().getattr("auto_remove")?;
         x.extract()
     }
+    /// Remove the item automatically when it is unlinked.
     pub fn set_auto_remove(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("auto_remove", v)
     }

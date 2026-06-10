@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Dynamic Paint canvas settings.
 #[derive(Clone, Debug)]
 pub struct DynamicPaintCanvasSettings<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> DynamicPaintCanvasSettings<'py> {
   pub fn unbind(self) -> DynamicPaintCanvasSettingsPy {
      DynamicPaintCanvasSettingsPy(self.0.unbind())
   }
+    /// Paint surface list.
     pub fn get_canvas_surfaces(&self) -> PyResult<DynamicPaintSurfaces<'py>> {
         let x = self.bound().getattr("canvas_surfaces")?;
         x.extract()

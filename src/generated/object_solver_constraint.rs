@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Lock motion to the reconstructed object movement.
 #[derive(Clone, Debug)]
 pub struct ObjectSolverConstraint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,38 +64,48 @@ impl<'py> ObjectSolverConstraint<'py> {
   pub fn unbind(self) -> ObjectSolverConstraintPy {
      ObjectSolverConstraintPy(self.0.unbind())
   }
+    /// Movie Clip to get tracking data from.
     pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
         let x = self.bound().getattr("clip")?;
         x.extract()
     }
+    /// Movie Clip to get tracking data from.
     pub fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
         self.bound().setattr("clip", v)
     }
+    /// Use active clip defined in scene.
     pub fn get_use_active_clip(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_active_clip")?;
         x.extract()
     }
+    /// Use active clip defined in scene.
     pub fn set_use_active_clip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_active_clip", v)
     }
+    /// Set to true to request recalculation of the inverse matrix.
     pub fn get_set_inverse_pending(&self) -> PyResult<bool> {
         let x = self.bound().getattr("set_inverse_pending")?;
         x.extract()
     }
+    /// Set to true to request recalculation of the inverse matrix.
     pub fn set_set_inverse_pending(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("set_inverse_pending", v)
     }
+    /// Movie tracking object to follow.
     pub fn get_object(&self) -> PyResult<String> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
+    /// Movie tracking object to follow.
     pub fn set_object(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
+    /// Camera to which motion is parented (if empty active scene camera is used).
     pub fn get_camera(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("camera")?;
         x.extract()
     }
+    /// Camera to which motion is parented (if empty active scene camera is used).
     pub fn set_camera(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("camera", v)
     }

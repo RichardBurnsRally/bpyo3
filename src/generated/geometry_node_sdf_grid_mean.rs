@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Apply mean (box) filter smoothing to a signed distance field. Fast separable averaging filter for general smoothing of the distance field.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSDFGridMean<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

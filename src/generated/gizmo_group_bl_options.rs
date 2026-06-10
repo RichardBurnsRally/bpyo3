@@ -15,15 +15,24 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GizmoGroupBlOptions {
+    /// Use in 3D viewport.
     N3D,
+    /// Scale to respect zoom (otherwise zoom independent display size).
     Scale,
+    /// Supports culled depth by other objects in the view.
     Depth3D,
+    /// Supports selection.
     Select,
     Persistent,
+    /// Show all while interacting, as well as this group when another is being interacted with.
     ShowModalAll,
+    /// Show all except this group while interacting.
     ExcludeModal,
+    /// Postpone running until tool operator run (when used with a tool).
     ToolInit,
+    /// Add fallback tools keymap to this gizmo type.
     ToolFallbackKeymap,
+    /// The gizmos are made for use with virtual reality sessions and require special redraw management.
     VrRedraws,
 }
 impl GizmoGroupBlOptions {

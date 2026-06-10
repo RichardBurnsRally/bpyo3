@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Theme settings for regions that are common among editors.
 #[derive(Clone, Debug)]
 pub struct ThemeRegions<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

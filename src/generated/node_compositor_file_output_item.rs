@@ -183,28 +183,35 @@ impl<'py> NodeCompositorFileOutputItem<'py> {
     pub fn set_socket_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("socket_type", v)
     }
+    /// Dimensions of the vector socket.
     pub fn get_vector_socket_dimensions(&self) -> PyResult<i64> {
         let x = self.bound().getattr("vector_socket_dimensions")?;
         x.extract()
     }
+    /// Dimensions of the vector socket.
     pub fn set_vector_socket_dimensions(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("vector_socket_dimensions", v)
     }
+    /// Color of the corresponding socket type in the node editor.
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
+    /// Use a different format instead of the node format for this file.
     pub fn get_override_node_format(&self) -> PyResult<bool> {
         let x = self.bound().getattr("override_node_format")?;
         x.extract()
     }
+    /// Use a different format instead of the node format for this file.
     pub fn set_override_node_format(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("override_node_format", v)
     }
+    /// Apply render part of display transform when saving byte image.
     pub fn get_save_as_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr("save_as_render")?;
         x.extract()
     }
+    /// Apply render part of display transform when saving byte image.
     pub fn set_save_as_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("save_as_render", v)
     }

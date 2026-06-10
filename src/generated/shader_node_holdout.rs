@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create a "hole" in the image with zero alpha transparency, which is useful for compositing. Note: the holdout shader can only create alpha when transparency is enabled in the film settings.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeHoldout<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

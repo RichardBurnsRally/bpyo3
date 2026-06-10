@@ -16,6 +16,7 @@ use super::*;
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RBRCurveSettingsCurveType {
     None,
+    /// Interactive tape fence.
     Fence,
 }
 impl RBRCurveSettingsCurveType {

@@ -140,6 +140,7 @@ impl BpyPropCollectionTarget for SetLatticeTarget {
     }
 }
 
+/// Lattice data-block defining a grid for deforming other objects.
 #[derive(Clone, Debug)]
 pub struct Lattice<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -190,24 +191,30 @@ impl<'py> Lattice<'py> {
   pub fn unbind(self) -> LatticePy {
      LatticePy(self.0.unbind())
   }
+    /// Points in U direction (cannot be changed when there are shape keys).
     pub fn get_points_u(&self) -> PyResult<i64> {
         let x = self.bound().getattr("points_u")?;
         x.extract()
     }
+    /// Points in U direction (cannot be changed when there are shape keys).
     pub fn set_points_u(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("points_u", v)
     }
+    /// Points in V direction (cannot be changed when there are shape keys).
     pub fn get_points_v(&self) -> PyResult<i64> {
         let x = self.bound().getattr("points_v")?;
         x.extract()
     }
+    /// Points in V direction (cannot be changed when there are shape keys).
     pub fn set_points_v(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("points_v", v)
     }
+    /// Points in W direction (cannot be changed when there are shape keys).
     pub fn get_points_w(&self) -> PyResult<i64> {
         let x = self.bound().getattr("points_w")?;
         x.extract()
     }
+    /// Points in W direction (cannot be changed when there are shape keys).
     pub fn set_points_w(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("points_w", v)
     }
@@ -232,17 +239,21 @@ impl<'py> Lattice<'py> {
     pub fn set_interpolation_type_w(&self, v: LatticeInterpolationTypeW) -> PyResult<()> {
         self.bound().setattr("interpolation_type_w", v)
     }
+    /// Only display and take into account the outer vertices.
     pub fn get_use_outside(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_outside")?;
         x.extract()
     }
+    /// Only display and take into account the outer vertices.
     pub fn set_use_outside(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_outside", v)
     }
+    /// Vertex group to apply the influence of the lattice.
     pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
+    /// Vertex group to apply the influence of the lattice.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
@@ -253,14 +264,17 @@ impl<'py> Lattice<'py> {
         }
         x.extract()
     }
+    /// Points of the lattice.
     pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, LatticePoint<'py>>> {
         let x = self.bound().getattr("points")?;
         x.extract()
     }
+    /// True when used in editmode.
     pub fn get_is_editmode(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_editmode")?;
         x.extract()
     }
+    /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         if x.is_none() {
@@ -268,6 +282,7 @@ impl<'py> Lattice<'py> {
         }
         x.extract()
     }
+    /// Transform lattice by a matrix.
     pub fn transform(
         &self,
         matrix: [[f32; 4]; 4],
@@ -285,6 +300,7 @@ impl<'py> Lattice<'py> {
         let result = self.bound().call_method("transform", args, Some(&kwargs))?;
         Ok(())
     }
+    /// update_gpu_tag.
     pub fn update_gpu_tag(
         &self,
     ) -> PyResult<()>
@@ -295,6 +311,7 @@ impl<'py> Lattice<'py> {
         let result = self.bound().call_method("update_gpu_tag", args, None)?;
         Ok(())
     }
+    /// unit_test_compare.
     pub fn unit_test_compare(
         &self,
         lattice: Option<&Lattice<'py>>,

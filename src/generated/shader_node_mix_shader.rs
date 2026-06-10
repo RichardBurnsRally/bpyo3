@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Mix two shaders together. Typically used for material layering.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeMixShader<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

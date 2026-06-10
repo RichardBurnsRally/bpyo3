@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ObjectConvertSpaceToSpace {
+    /// The most global space in Blender.
     World,
+    /// The pose space of a bone (its armature's object space).
     Pose,
+    /// The rest pose local space of a bone (this matrix includes parent transforms).
     LocalWithParent,
+    /// The local space of an object/bone.
     Local,
 }
 impl ObjectConvertSpaceToSpace {

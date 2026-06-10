@@ -15,12 +15,19 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BlendTextureProgression {
+    /// Create a linear progression.
     Linear,
+    /// Create a quadratic progression.
     Quadratic,
+    /// Create a progression easing from one step to the next.
     Easing,
+    /// Create a diagonal progression.
     Diagonal,
+    /// Create a spherical progression.
     Spherical,
+    /// Create a quadratic progression in the shape of a sphere.
     QuadraticSphere,
+    /// Create a radial progression.
     Radial,
 }
 impl BlendTextureProgression {

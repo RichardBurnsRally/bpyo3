@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpreadsheetTableIDGeometryObjectEvalState {
+    /// Use data from fully or partially evaluated object.
     Evaluated,
+    /// Use data from original object without any modifiers applied.
     Original,
+    /// Use intermediate data from viewer node.
     ViewerNode,
 }
 impl SpreadsheetTableIDGeometryObjectEvalState {

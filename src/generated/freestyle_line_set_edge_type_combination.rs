@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FreestyleLineSetEdgeTypeCombination {
+    /// Select feature edges satisfying at least one of edge type conditions.
     Or,
+    /// Select feature edges satisfying all edge type conditions.
     And,
 }
 impl FreestyleLineSetEdgeTypeCombination {

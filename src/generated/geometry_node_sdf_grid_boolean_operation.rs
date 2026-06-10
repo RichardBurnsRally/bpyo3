@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeSDFGridBooleanOperation {
+    /// Keep the part of the grids that is common between all operands.
     Intersect,
+    /// Combine grids in an additive way.
     Union,
+    /// Combine grids in a subtractive way.
     Difference,
 }
 impl GeometryNodeSDFGridBooleanOperation {

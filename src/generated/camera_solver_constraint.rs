@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Lock motion to the reconstructed camera movement.
 #[derive(Clone, Debug)]
 pub struct CameraSolverConstraint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,17 +64,21 @@ impl<'py> CameraSolverConstraint<'py> {
   pub fn unbind(self) -> CameraSolverConstraintPy {
      CameraSolverConstraintPy(self.0.unbind())
   }
+    /// Movie Clip to get tracking data from.
     pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
         let x = self.bound().getattr("clip")?;
         x.extract()
     }
+    /// Movie Clip to get tracking data from.
     pub fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
         self.bound().setattr("clip", v)
     }
+    /// Use active clip defined in scene.
     pub fn get_use_active_clip(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_active_clip")?;
         x.extract()
     }
+    /// Use active clip defined in scene.
     pub fn set_use_active_clip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_active_clip", v)
     }

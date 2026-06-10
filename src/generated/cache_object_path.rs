@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetCacheObjectPathTarget {
     }
 }
 
+/// Path of an object inside of an Alembic archive.
 #[derive(Clone, Debug)]
 pub struct CacheObjectPath<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -93,10 +94,12 @@ impl<'py> CacheObjectPath<'py> {
   pub fn unbind(self) -> CacheObjectPathPy {
      CacheObjectPathPy(self.0.unbind())
   }
+    /// Object path.
     pub fn get_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("path")?;
         x.extract()
     }
+    /// Object path.
     pub fn set_path(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("path", v)
     }

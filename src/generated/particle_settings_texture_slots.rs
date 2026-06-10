@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of texture slots.
 #[derive(Clone, Debug)]
 pub struct ParticleSettingsTextureSlots<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

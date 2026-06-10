@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a poly spline for each input spline.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeResampleCurve<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeResampleCurve<'py> {
   pub fn unbind(self) -> GeometryNodeResampleCurvePy {
      GeometryNodeResampleCurvePy(self.0.unbind())
   }
+    /// Do not collapse curves to single points if they are shorter than the given length. The collapsing behavior exists for compatibility reasons..
     pub fn get_keep_last_segment(&self) -> PyResult<bool> {
         let x = self.bound().getattr("keep_last_segment")?;
         x.extract()
     }
+    /// Do not collapse curves to single points if they are shorter than the given length. The collapsing behavior exists for compatibility reasons..
     pub fn set_keep_last_segment(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("keep_last_segment", v)
     }

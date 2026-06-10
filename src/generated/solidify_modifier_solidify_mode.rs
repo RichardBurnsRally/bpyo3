@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SolidifyModifierSolidifyMode {
+    /// Output a solidified version of a mesh by simple extrusion.
     Extrude,
+    /// Output a manifold mesh even if the base mesh is non-manifold, where edges have 3 or more connecting faces. This method is slower..
     NonManifold,
 }
 impl SolidifyModifierSolidifyMode {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Which ID types to show/hide, when browsing a library.
 #[derive(Clone, Debug)]
 pub struct FileSelectIDFilter<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,304 +63,390 @@ impl<'py> FileSelectIDFilter<'py> {
   pub fn unbind(self) -> FileSelectIDFilterPy {
      FileSelectIDFilterPy(self.0.unbind())
   }
+    /// Show Action data-blocks.
     pub fn get_filter_action(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_action")?;
         x.extract()
     }
+    /// Show Action data-blocks.
     pub fn set_filter_action(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_action", v)
     }
+    /// Show Armature data-blocks.
     pub fn get_filter_armature(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_armature")?;
         x.extract()
     }
+    /// Show Armature data-blocks.
     pub fn set_filter_armature(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_armature", v)
     }
+    /// Show Brushes data-blocks.
     pub fn get_filter_brush(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_brush")?;
         x.extract()
     }
+    /// Show Brushes data-blocks.
     pub fn set_filter_brush(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_brush", v)
     }
+    /// Show Camera data-blocks.
     pub fn get_filter_camera(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_camera")?;
         x.extract()
     }
+    /// Show Camera data-blocks.
     pub fn set_filter_camera(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_camera", v)
     }
+    /// Show Cache File data-blocks.
     pub fn get_filter_cachefile(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_cachefile")?;
         x.extract()
     }
+    /// Show Cache File data-blocks.
     pub fn set_filter_cachefile(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_cachefile", v)
     }
+    /// Show Curve data-blocks.
     pub fn get_filter_curve(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_curve")?;
         x.extract()
     }
+    /// Show Curve data-blocks.
     pub fn set_filter_curve(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_curve", v)
     }
+    /// Show Annotation data-blocks.
     pub fn get_filter_annotations(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_annotations")?;
         x.extract()
     }
+    /// Show Annotation data-blocks.
     pub fn set_filter_annotations(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_annotations", v)
     }
+    /// Show Grease Pencil data-blocks.
     pub fn get_filter_grease_pencil(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_grease_pencil")?;
         x.extract()
     }
+    /// Show Grease Pencil data-blocks.
     pub fn set_filter_grease_pencil(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_grease_pencil", v)
     }
+    /// Show Collection data-blocks.
     pub fn get_filter_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_group")?;
         x.extract()
     }
+    /// Show Collection data-blocks.
     pub fn set_filter_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_group", v)
     }
+    /// Show/hide Curves data-blocks.
     pub fn get_filter_curves(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_curves")?;
         x.extract()
     }
+    /// Show/hide Curves data-blocks.
     pub fn set_filter_curves(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_curves", v)
     }
+    /// Show Image data-blocks.
     pub fn get_filter_image(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_image")?;
         x.extract()
     }
+    /// Show Image data-blocks.
     pub fn set_filter_image(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_image", v)
     }
+    /// Show Light data-blocks.
     pub fn get_filter_light(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_light")?;
         x.extract()
     }
+    /// Show Light data-blocks.
     pub fn set_filter_light(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_light", v)
     }
+    /// Show Light Probe data-blocks.
     pub fn get_filter_light_probe(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_light_probe")?;
         x.extract()
     }
+    /// Show Light Probe data-blocks.
     pub fn set_filter_light_probe(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_light_probe", v)
     }
+    /// Show Freestyle's Line Style data-blocks.
     pub fn get_filter_linestyle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_linestyle")?;
         x.extract()
     }
+    /// Show Freestyle's Line Style data-blocks.
     pub fn set_filter_linestyle(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_linestyle", v)
     }
+    /// Show Lattice data-blocks.
     pub fn get_filter_lattice(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_lattice")?;
         x.extract()
     }
+    /// Show Lattice data-blocks.
     pub fn set_filter_lattice(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_lattice", v)
     }
+    /// Show Material data-blocks.
     pub fn get_filter_material(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_material")?;
         x.extract()
     }
+    /// Show Material data-blocks.
     pub fn set_filter_material(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_material", v)
     }
+    /// Show Metaball data-blocks.
     pub fn get_filter_metaball(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_metaball")?;
         x.extract()
     }
+    /// Show Metaball data-blocks.
     pub fn set_filter_metaball(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_metaball", v)
     }
+    /// Show Movie Clip data-blocks.
     pub fn get_filter_movie_clip(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_movie_clip")?;
         x.extract()
     }
+    /// Show Movie Clip data-blocks.
     pub fn set_filter_movie_clip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_movie_clip", v)
     }
+    /// Show Mesh data-blocks.
     pub fn get_filter_mesh(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_mesh")?;
         x.extract()
     }
+    /// Show Mesh data-blocks.
     pub fn set_filter_mesh(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_mesh", v)
     }
+    /// Show Mask data-blocks.
     pub fn get_filter_mask(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_mask")?;
         x.extract()
     }
+    /// Show Mask data-blocks.
     pub fn set_filter_mask(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_mask", v)
     }
+    /// Show Node Tree data-blocks.
     pub fn get_filter_node_tree(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_node_tree")?;
         x.extract()
     }
+    /// Show Node Tree data-blocks.
     pub fn set_filter_node_tree(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_node_tree", v)
     }
+    /// Show Object data-blocks.
     pub fn get_filter_object(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_object")?;
         x.extract()
     }
+    /// Show Object data-blocks.
     pub fn set_filter_object(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_object", v)
     }
+    /// Show Particle Settings data-blocks.
     pub fn get_filter_particle_settings(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_particle_settings")?;
         x.extract()
     }
+    /// Show Particle Settings data-blocks.
     pub fn set_filter_particle_settings(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_particle_settings", v)
     }
+    /// Show Palette data-blocks.
     pub fn get_filter_palette(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_palette")?;
         x.extract()
     }
+    /// Show Palette data-blocks.
     pub fn set_filter_palette(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_palette", v)
     }
+    /// Show Paint Curve data-blocks.
     pub fn get_filter_paint_curve(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_paint_curve")?;
         x.extract()
     }
+    /// Show Paint Curve data-blocks.
     pub fn set_filter_paint_curve(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_paint_curve", v)
     }
+    /// Show/hide Point Cloud data-blocks.
     pub fn get_filter_pointcloud(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_pointcloud")?;
         x.extract()
     }
+    /// Show/hide Point Cloud data-blocks.
     pub fn set_filter_pointcloud(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_pointcloud", v)
     }
+    /// Show Scene data-blocks.
     pub fn get_filter_scene(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_scene")?;
         x.extract()
     }
+    /// Show Scene data-blocks.
     pub fn set_filter_scene(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_scene", v)
     }
+    /// Show Speaker data-blocks.
     pub fn get_filter_speaker(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_speaker")?;
         x.extract()
     }
+    /// Show Speaker data-blocks.
     pub fn set_filter_speaker(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_speaker", v)
     }
+    /// Show Sound data-blocks.
     pub fn get_filter_sound(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_sound")?;
         x.extract()
     }
+    /// Show Sound data-blocks.
     pub fn set_filter_sound(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_sound", v)
     }
+    /// Show Texture data-blocks.
     pub fn get_filter_texture(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_texture")?;
         x.extract()
     }
+    /// Show Texture data-blocks.
     pub fn set_filter_texture(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_texture", v)
     }
+    /// Show Text data-blocks.
     pub fn get_filter_text(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_text")?;
         x.extract()
     }
+    /// Show Text data-blocks.
     pub fn set_filter_text(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_text", v)
     }
+    /// Show Font data-blocks.
     pub fn get_filter_font(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_font")?;
         x.extract()
     }
+    /// Show Font data-blocks.
     pub fn set_filter_font(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_font", v)
     }
+    /// Show/hide Volume data-blocks.
     pub fn get_filter_volume(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_volume")?;
         x.extract()
     }
+    /// Show/hide Volume data-blocks.
     pub fn set_filter_volume(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_volume", v)
     }
+    /// Show World data-blocks.
     pub fn get_filter_world(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_world")?;
         x.extract()
     }
+    /// Show World data-blocks.
     pub fn set_filter_world(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_world", v)
     }
+    /// Show workspace data-blocks.
     pub fn get_filter_work_space(&self) -> PyResult<bool> {
         let x = self.bound().getattr("filter_work_space")?;
         x.extract()
     }
+    /// Show workspace data-blocks.
     pub fn set_filter_work_space(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("filter_work_space", v)
     }
+    /// Show scenes.
     pub fn get_category_scene(&self) -> PyResult<bool> {
         let x = self.bound().getattr("category_scene")?;
         x.extract()
     }
+    /// Show scenes.
     pub fn set_category_scene(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("category_scene", v)
     }
+    /// Show animation data.
     pub fn get_category_animation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("category_animation")?;
         x.extract()
     }
+    /// Show animation data.
     pub fn set_category_animation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("category_animation", v)
     }
+    /// Show objects and collections.
     pub fn get_category_object(&self) -> PyResult<bool> {
         let x = self.bound().getattr("category_object")?;
         x.extract()
     }
+    /// Show objects and collections.
     pub fn set_category_object(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("category_object", v)
     }
+    /// Show meshes, curves, lattice, armatures and metaballs data.
     pub fn get_category_geometry(&self) -> PyResult<bool> {
         let x = self.bound().getattr("category_geometry")?;
         x.extract()
     }
+    /// Show meshes, curves, lattice, armatures and metaballs data.
     pub fn set_category_geometry(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("category_geometry", v)
     }
+    /// Show materials, node-trees, textures and Freestyle's line-styles.
     pub fn get_category_shading(&self) -> PyResult<bool> {
         let x = self.bound().getattr("category_shading")?;
         x.extract()
     }
+    /// Show materials, node-trees, textures and Freestyle's line-styles.
     pub fn set_category_shading(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("category_shading", v)
     }
+    /// Show images, movie clips, sounds and masks.
     pub fn get_category_image(&self) -> PyResult<bool> {
         let x = self.bound().getattr("category_image")?;
         x.extract()
     }
+    /// Show images, movie clips, sounds and masks.
     pub fn set_category_image(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("category_image", v)
     }
+    /// Show worlds, lights, cameras and speakers.
     pub fn get_category_environment(&self) -> PyResult<bool> {
         let x = self.bound().getattr("category_environment")?;
         x.extract()
     }
+    /// Show worlds, lights, cameras and speakers.
     pub fn set_category_environment(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("category_environment", v)
     }
+    /// Show other data types.
     pub fn get_category_misc(&self) -> PyResult<bool> {
         let x = self.bound().getattr("category_misc")?;
         x.extract()
     }
+    /// Show other data types.
     pub fn set_category_misc(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("category_misc", v)
     }

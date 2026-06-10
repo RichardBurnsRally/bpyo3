@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of curves.
 #[derive(Clone, Debug)]
 pub struct BlendDataCurves<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataCurves<'py> {
   pub fn unbind(self) -> BlendDataCurvesPy {
      BlendDataCurvesPy(self.0.unbind())
   }
+    /// Add a new curve to the main database.
     pub fn new<A>(
         &self,
         name: &str,
@@ -77,6 +79,7 @@ impl<'py> BlendDataCurves<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(A::unchecked_from_bound(result))
     }
+    /// Remove a curve from the current blendfile.
     pub fn remove<T0>(
         &self,
         curve: &T0,
@@ -104,6 +107,7 @@ impl<'py> BlendDataCurves<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

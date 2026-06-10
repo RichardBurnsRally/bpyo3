@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Calculate the surface area of a mesh's faces.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputMeshFaceArea<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

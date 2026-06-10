@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Compositor Modifier.
 #[derive(Clone, Debug)]
 pub struct SequencerCompositorModifierData<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,10 +64,12 @@ impl<'py> SequencerCompositorModifierData<'py> {
   pub fn unbind(self) -> SequencerCompositorModifierDataPy {
      SequencerCompositorModifierDataPy(self.0.unbind())
   }
+    /// Node group that controls what this modifier does.
     pub fn get_node_group(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr("node_group")?;
         x.extract()
     }
+    /// Node group that controls what this modifier does.
     pub fn set_node_group<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNodeTree<'py>,

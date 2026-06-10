@@ -57,6 +57,7 @@ impl BpyPropCollectionTarget for SetActionChannelbagTarget {
     }
 }
 
+/// Collection of animation channels, typically associated with an action slot.
 #[derive(Clone, Debug)]
 pub struct ActionChannelbag<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -110,6 +111,7 @@ impl<'py> ActionChannelbag<'py> {
         let x = self.bound().getattr("slot_handle")?;
         x.extract()
     }
+    /// The Slot that the Channelbag's animation data is for.
     pub fn get_slot(&self) -> PyResult<ActionSlot<'py>> {
         let x = self.bound().getattr("slot")?;
         if x.is_none() {
@@ -117,10 +119,12 @@ impl<'py> ActionChannelbag<'py> {
         }
         x.extract()
     }
+    /// The individual F-Curves that animate the slot.
     pub fn get_fcurves(&self) -> PyResult<ActionChannelbagFCurves<'py>> {
         let x = self.bound().getattr("fcurves")?;
         x.extract()
     }
+    /// Groupings of F-Curves for display purposes, in e.g. the dopesheet and graph editor.
     pub fn get_groups(&self) -> PyResult<ActionChannelbagGroups<'py>> {
         let x = self.bound().getattr("groups")?;
         x.extract()

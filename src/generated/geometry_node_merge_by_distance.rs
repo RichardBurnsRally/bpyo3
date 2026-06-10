@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Merge vertices or points within a given distance.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeMergeByDistance<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -110,6 +110,7 @@ impl BpyPropCollectionTarget for SetXrActionMapBindingTarget {
     }
 }
 
+/// Binding in an XR action map item.
 #[derive(Clone, Debug)]
 pub struct XrActionMapBinding<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -159,42 +160,53 @@ impl<'py> XrActionMapBinding<'py> {
   pub fn unbind(self) -> XrActionMapBindingPy {
      XrActionMapBindingPy(self.0.unbind())
   }
+    /// Name of the action map binding.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Name of the action map binding.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// OpenXR interaction profile path.
     pub fn get_profile(&self) -> PyResult<String> {
         let x = self.bound().getattr("profile")?;
         x.extract()
     }
+    /// OpenXR interaction profile path.
     pub fn set_profile(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("profile", v)
     }
+    /// OpenXR component paths.
     pub fn get_component_paths(&self) -> PyResult<XrComponentPaths<'py>> {
         let x = self.bound().getattr("component_paths")?;
         x.extract()
     }
+    /// Input threshold for button/axis actions.
     pub fn get_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("threshold")?;
         x.extract()
     }
+    /// Input threshold for button/axis actions.
     pub fn set_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("threshold", v)
     }
+    /// Action execution region for the first input axis.
     pub fn get_axis0_region(&self) -> PyResult<XrActionMapBindingAxis0Region> {
         let x = self.bound().getattr("axis0_region")?;
         x.extract()
     }
+    /// Action execution region for the first input axis.
     pub fn set_axis0_region(&self, v: XrActionMapBindingAxis0Region) -> PyResult<()> {
         self.bound().setattr("axis0_region", v)
     }
+    /// Action execution region for the second input axis.
     pub fn get_axis1_region(&self) -> PyResult<XrActionMapBindingAxis1Region> {
         let x = self.bound().getattr("axis1_region")?;
         x.extract()
     }
+    /// Action execution region for the second input axis.
     pub fn set_axis1_region(&self, v: XrActionMapBindingAxis1Region) -> PyResult<()> {
         self.bound().setattr("axis1_region", v)
     }

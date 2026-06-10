@@ -830,6 +830,7 @@ impl BpyPropCollectionTarget for SetFreestyleLineStyleTarget {
     }
 }
 
+/// Freestyle line style, reusable by multiple line sets.
 #[derive(Clone, Debug)]
 pub struct FreestyleLineStyle<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -880,351 +881,449 @@ impl<'py> FreestyleLineStyle<'py> {
   pub fn unbind(self) -> FreestyleLineStylePy {
      FreestyleLineStylePy(self.0.unbind())
   }
+    /// Texture slots defining the mapping and influence of textures.
     pub fn get_texture_slots(&self) -> PyResult<LineStyleTextureSlots<'py>> {
         let x = self.bound().getattr("texture_slots")?;
         x.extract()
     }
+    /// Active texture slot being displayed.
     pub fn get_active_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
         let x = self.bound().getattr("active_texture")?;
         x.extract()
     }
+    /// Active texture slot being displayed.
     pub fn set_active_texture<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
     {
         self.bound().setattr("active_texture", v.map(|x| x.bound()))
     }
+    /// Index of active texture slot.
     pub fn get_active_texture_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_texture_index")?;
         x.extract()
     }
+    /// Index of active texture slot.
     pub fn set_active_texture_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_texture_index", v)
     }
+    /// Select the property panel to be shown.
     pub fn get_panel(&self) -> PyResult<FreestyleLineStylePanel> {
         let x = self.bound().getattr("panel")?;
         x.extract()
     }
+    /// Select the property panel to be shown.
     pub fn set_panel(&self, v: FreestyleLineStylePanel) -> PyResult<()> {
         self.bound().setattr("panel", v)
     }
+    /// Base line color, possibly modified by line color modifiers.
     pub fn get_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
+    /// Base line color, possibly modified by line color modifiers.
     pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
+    /// Base alpha transparency, possibly modified by alpha transparency modifiers.
     pub fn get_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("alpha")?;
         x.extract()
     }
+    /// Base alpha transparency, possibly modified by alpha transparency modifiers.
     pub fn set_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("alpha", v)
     }
+    /// Base line thickness, possibly modified by line thickness modifiers.
     pub fn get_thickness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thickness")?;
         x.extract()
     }
+    /// Base line thickness, possibly modified by line thickness modifiers.
     pub fn set_thickness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("thickness", v)
     }
+    /// Thickness position of silhouettes and border edges (applicable when plain chaining is used with the Same Object option).
     pub fn get_thickness_position(&self) -> PyResult<FreestyleLineStyleThicknessPosition> {
         let x = self.bound().getattr("thickness_position")?;
         x.extract()
     }
+    /// Thickness position of silhouettes and border edges (applicable when plain chaining is used with the Same Object option).
     pub fn set_thickness_position(&self, v: FreestyleLineStyleThicknessPosition) -> PyResult<()> {
         self.bound().setattr("thickness_position", v)
     }
+    /// A number between 0 (inside) and 1 (outside) specifying the relative position of stroke thickness.
     pub fn get_thickness_ratio(&self) -> PyResult<f32> {
         let x = self.bound().getattr("thickness_ratio")?;
         x.extract()
     }
+    /// A number between 0 (inside) and 1 (outside) specifying the relative position of stroke thickness.
     pub fn set_thickness_ratio(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("thickness_ratio", v)
     }
+    /// List of line color modifiers.
     pub fn get_color_modifiers(&self) -> PyResult<LineStyleColorModifiers<'py>> {
         let x = self.bound().getattr("color_modifiers")?;
         x.extract()
     }
+    /// List of alpha transparency modifiers.
     pub fn get_alpha_modifiers(&self) -> PyResult<LineStyleAlphaModifiers<'py>> {
         let x = self.bound().getattr("alpha_modifiers")?;
         x.extract()
     }
+    /// List of line thickness modifiers.
     pub fn get_thickness_modifiers(&self) -> PyResult<LineStyleThicknessModifiers<'py>> {
         let x = self.bound().getattr("thickness_modifiers")?;
         x.extract()
     }
+    /// List of stroke geometry modifiers.
     pub fn get_geometry_modifiers(&self) -> PyResult<LineStyleGeometryModifiers<'py>> {
         let x = self.bound().getattr("geometry_modifiers")?;
         x.extract()
     }
+    /// Enable chaining of feature edges.
     pub fn get_use_chaining(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_chaining")?;
         x.extract()
     }
+    /// Enable chaining of feature edges.
     pub fn set_use_chaining(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_chaining", v)
     }
+    /// Select the way how feature edges are jointed to form chains.
     pub fn get_chaining(&self) -> PyResult<FreestyleLineStyleChaining> {
         let x = self.bound().getattr("chaining")?;
         x.extract()
     }
+    /// Select the way how feature edges are jointed to form chains.
     pub fn set_chaining(&self, v: FreestyleLineStyleChaining) -> PyResult<()> {
         self.bound().setattr("chaining", v)
     }
+    /// Number of rounds in a sketchy multiple touch.
     pub fn get_rounds(&self) -> PyResult<i64> {
         let x = self.bound().getattr("rounds")?;
         x.extract()
     }
+    /// Number of rounds in a sketchy multiple touch.
     pub fn set_rounds(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("rounds", v)
     }
+    /// If true, only feature edges of the same object are joined.
     pub fn get_use_same_object(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_same_object")?;
         x.extract()
     }
+    /// If true, only feature edges of the same object are joined.
     pub fn set_use_same_object(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_same_object", v)
     }
+    /// Enable chain splitting by curvilinear 2D length.
     pub fn get_use_split_length(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_split_length")?;
         x.extract()
     }
+    /// Enable chain splitting by curvilinear 2D length.
     pub fn set_use_split_length(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_split_length", v)
     }
+    /// Curvilinear 2D length for chain splitting.
     pub fn get_split_length(&self) -> PyResult<f32> {
         let x = self.bound().getattr("split_length")?;
         x.extract()
     }
+    /// Curvilinear 2D length for chain splitting.
     pub fn set_split_length(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("split_length", v)
     }
+    /// Split chains at points with angles smaller than the minimum 2D angle.
     pub fn get_use_angle_min(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_angle_min")?;
         x.extract()
     }
+    /// Split chains at points with angles smaller than the minimum 2D angle.
     pub fn set_use_angle_min(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_angle_min", v)
     }
+    /// Minimum 2D angle for splitting chains.
     pub fn get_angle_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle_min")?;
         x.extract()
     }
+    /// Minimum 2D angle for splitting chains.
     pub fn set_angle_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle_min", v)
     }
+    /// Split chains at points with angles larger than the maximum 2D angle.
     pub fn get_use_angle_max(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_angle_max")?;
         x.extract()
     }
+    /// Split chains at points with angles larger than the maximum 2D angle.
     pub fn set_use_angle_max(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_angle_max", v)
     }
+    /// Maximum 2D angle for splitting chains.
     pub fn get_angle_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle_max")?;
         x.extract()
     }
+    /// Maximum 2D angle for splitting chains.
     pub fn set_angle_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle_max", v)
     }
+    /// Enable the selection of chains by a minimum 2D length.
     pub fn get_use_length_min(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_length_min")?;
         x.extract()
     }
+    /// Enable the selection of chains by a minimum 2D length.
     pub fn set_use_length_min(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_length_min", v)
     }
+    /// Minimum curvilinear 2D length for the selection of chains.
     pub fn get_length_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("length_min")?;
         x.extract()
     }
+    /// Minimum curvilinear 2D length for the selection of chains.
     pub fn set_length_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("length_min", v)
     }
+    /// Enable the selection of chains by a maximum 2D length.
     pub fn get_use_length_max(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_length_max")?;
         x.extract()
     }
+    /// Enable the selection of chains by a maximum 2D length.
     pub fn set_use_length_max(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_length_max", v)
     }
+    /// Maximum curvilinear 2D length for the selection of chains.
     pub fn get_length_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("length_max")?;
         x.extract()
     }
+    /// Maximum curvilinear 2D length for the selection of chains.
     pub fn set_length_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("length_max", v)
     }
+    /// Enable the selection of first N chains.
     pub fn get_use_chain_count(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_chain_count")?;
         x.extract()
     }
+    /// Enable the selection of first N chains.
     pub fn set_use_chain_count(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_chain_count", v)
     }
+    /// Chain count for the selection of first N chains.
     pub fn get_chain_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("chain_count")?;
         x.extract()
     }
+    /// Chain count for the selection of first N chains.
     pub fn set_chain_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("chain_count", v)
     }
+    /// Enable chain splitting by dashed line patterns.
     pub fn get_use_split_pattern(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_split_pattern")?;
         x.extract()
     }
+    /// Enable chain splitting by dashed line patterns.
     pub fn set_use_split_pattern(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_split_pattern", v)
     }
+    /// Length of the 1st dash for splitting.
     pub fn get_split_dash1(&self) -> PyResult<i64> {
         let x = self.bound().getattr("split_dash1")?;
         x.extract()
     }
+    /// Length of the 1st dash for splitting.
     pub fn set_split_dash1(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("split_dash1", v)
     }
+    /// Length of the 1st gap for splitting.
     pub fn get_split_gap1(&self) -> PyResult<i64> {
         let x = self.bound().getattr("split_gap1")?;
         x.extract()
     }
+    /// Length of the 1st gap for splitting.
     pub fn set_split_gap1(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("split_gap1", v)
     }
+    /// Length of the 2nd dash for splitting.
     pub fn get_split_dash2(&self) -> PyResult<i64> {
         let x = self.bound().getattr("split_dash2")?;
         x.extract()
     }
+    /// Length of the 2nd dash for splitting.
     pub fn set_split_dash2(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("split_dash2", v)
     }
+    /// Length of the 2nd gap for splitting.
     pub fn get_split_gap2(&self) -> PyResult<i64> {
         let x = self.bound().getattr("split_gap2")?;
         x.extract()
     }
+    /// Length of the 2nd gap for splitting.
     pub fn set_split_gap2(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("split_gap2", v)
     }
+    /// Length of the 3rd dash for splitting.
     pub fn get_split_dash3(&self) -> PyResult<i64> {
         let x = self.bound().getattr("split_dash3")?;
         x.extract()
     }
+    /// Length of the 3rd dash for splitting.
     pub fn set_split_dash3(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("split_dash3", v)
     }
+    /// Length of the 3rd gap for splitting.
     pub fn get_split_gap3(&self) -> PyResult<i64> {
         let x = self.bound().getattr("split_gap3")?;
         x.extract()
     }
+    /// Length of the 3rd gap for splitting.
     pub fn set_split_gap3(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("split_gap3", v)
     }
+    /// If true, chains of feature edges are split at material boundaries.
     pub fn get_material_boundary(&self) -> PyResult<bool> {
         let x = self.bound().getattr("material_boundary")?;
         x.extract()
     }
+    /// If true, chains of feature edges are split at material boundaries.
     pub fn set_material_boundary(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("material_boundary", v)
     }
+    /// Arrange the stacking order of strokes.
     pub fn get_use_sorting(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sorting")?;
         x.extract()
     }
+    /// Arrange the stacking order of strokes.
     pub fn set_use_sorting(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sorting", v)
     }
+    /// Select the sort key to determine the stacking order of chains.
     pub fn get_sort_key(&self) -> PyResult<FreestyleLineStyleSortKey> {
         let x = self.bound().getattr("sort_key")?;
         x.extract()
     }
+    /// Select the sort key to determine the stacking order of chains.
     pub fn set_sort_key(&self, v: FreestyleLineStyleSortKey) -> PyResult<()> {
         self.bound().setattr("sort_key", v)
     }
+    /// Select the sort order.
     pub fn get_sort_order(&self) -> PyResult<FreestyleLineStyleSortOrder> {
         let x = self.bound().getattr("sort_order")?;
         x.extract()
     }
+    /// Select the sort order.
     pub fn set_sort_order(&self, v: FreestyleLineStyleSortOrder) -> PyResult<()> {
         self.bound().setattr("sort_order", v)
     }
+    /// Select the way how the sort key is computed for each chain.
     pub fn get_integration_type(&self) -> PyResult<FreestyleLineStyleIntegrationType> {
         let x = self.bound().getattr("integration_type")?;
         x.extract()
     }
+    /// Select the way how the sort key is computed for each chain.
     pub fn set_integration_type(&self, v: FreestyleLineStyleIntegrationType) -> PyResult<()> {
         self.bound().setattr("integration_type", v)
     }
+    /// Enable or disable dashed line.
     pub fn get_use_dashed_line(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_dashed_line")?;
         x.extract()
     }
+    /// Enable or disable dashed line.
     pub fn set_use_dashed_line(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_dashed_line", v)
     }
+    /// Select the shape of both ends of strokes.
     pub fn get_caps(&self) -> PyResult<FreestyleLineStyleCaps> {
         let x = self.bound().getattr("caps")?;
         x.extract()
     }
+    /// Select the shape of both ends of strokes.
     pub fn set_caps(&self, v: FreestyleLineStyleCaps) -> PyResult<()> {
         self.bound().setattr("caps", v)
     }
+    /// Length of the 1st dash for dashed lines.
     pub fn get_dash1(&self) -> PyResult<i64> {
         let x = self.bound().getattr("dash1")?;
         x.extract()
     }
+    /// Length of the 1st dash for dashed lines.
     pub fn set_dash1(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("dash1", v)
     }
+    /// Length of the 1st gap for dashed lines.
     pub fn get_gap1(&self) -> PyResult<i64> {
         let x = self.bound().getattr("gap1")?;
         x.extract()
     }
+    /// Length of the 1st gap for dashed lines.
     pub fn set_gap1(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("gap1", v)
     }
+    /// Length of the 2nd dash for dashed lines.
     pub fn get_dash2(&self) -> PyResult<i64> {
         let x = self.bound().getattr("dash2")?;
         x.extract()
     }
+    /// Length of the 2nd dash for dashed lines.
     pub fn set_dash2(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("dash2", v)
     }
+    /// Length of the 2nd gap for dashed lines.
     pub fn get_gap2(&self) -> PyResult<i64> {
         let x = self.bound().getattr("gap2")?;
         x.extract()
     }
+    /// Length of the 2nd gap for dashed lines.
     pub fn set_gap2(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("gap2", v)
     }
+    /// Length of the 3rd dash for dashed lines.
     pub fn get_dash3(&self) -> PyResult<i64> {
         let x = self.bound().getattr("dash3")?;
         x.extract()
     }
+    /// Length of the 3rd dash for dashed lines.
     pub fn set_dash3(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("dash3", v)
     }
+    /// Length of the 3rd gap for dashed lines.
     pub fn get_gap3(&self) -> PyResult<i64> {
         let x = self.bound().getattr("gap3")?;
         x.extract()
     }
+    /// Length of the 3rd gap for dashed lines.
     pub fn set_gap3(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("gap3", v)
     }
+    /// Enable or disable textured strokes.
     pub fn get_use_texture(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_texture")?;
         x.extract()
     }
+    /// Enable or disable textured strokes.
     pub fn set_use_texture(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_texture", v)
     }
+    /// Spacing for textures along stroke length.
     pub fn get_texture_spacing(&self) -> PyResult<f32> {
         let x = self.bound().getattr("texture_spacing")?;
         x.extract()
     }
+    /// Spacing for textures along stroke length.
     pub fn set_texture_spacing(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("texture_spacing", v)
     }
+    /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         if x.is_none() {
@@ -1232,6 +1331,7 @@ impl<'py> FreestyleLineStyle<'py> {
         }
         x.extract()
     }
+    /// Node tree for node-based shaders.
     pub fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("node_tree")?;
         if x.is_none() {
@@ -1239,10 +1339,12 @@ impl<'py> FreestyleLineStyle<'py> {
         }
         x.extract()
     }
+    /// Use shader nodes for the line style.
     pub fn get_use_nodes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_nodes")?;
         x.extract()
     }
+    /// Use shader nodes for the line style.
     pub fn set_use_nodes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_nodes", v)
     }

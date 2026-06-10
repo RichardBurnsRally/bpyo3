@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ModifierTriangulateQuadMethodItems {
+    /// Split the quads in nice triangles, slower method.
     Beauty,
+    /// Split the quads on the first and third vertices.
     Fixed,
+    /// Split the quads on the 2nd and 4th vertices.
     FixedAlternate,
+    /// Split the quads along their shortest diagonal.
     ShortestDiagonal,
+    /// Split the quads along their longest diagonal.
     LongestDiagonal,
 }
 impl ModifierTriangulateQuadMethodItems {

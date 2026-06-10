@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Produce a blueprint using circular, elliptic, and square contour strokes.
 #[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_Blueprint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,63 +65,80 @@ impl<'py> LineStyleGeometryModifier_Blueprint<'py> {
   pub fn unbind(self) -> LineStyleGeometryModifier_BlueprintPy {
      LineStyleGeometryModifier_BlueprintPy(self.0.unbind())
   }
+    /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
+    /// True if the modifier tab is expanded.
     pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
+    /// True if the modifier tab is expanded.
     pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
+    /// Select the shape of blueprint contour strokes.
     pub fn get_shape(&self) -> PyResult<LineStyleGeometryModifier_BlueprintShape> {
         let x = self.bound().getattr("shape")?;
         x.extract()
     }
+    /// Select the shape of blueprint contour strokes.
     pub fn set_shape(&self, v: LineStyleGeometryModifier_BlueprintShape) -> PyResult<()> {
         self.bound().setattr("shape", v)
     }
+    /// Number of rounds in contour strokes.
     pub fn get_rounds(&self) -> PyResult<i64> {
         let x = self.bound().getattr("rounds")?;
         x.extract()
     }
+    /// Number of rounds in contour strokes.
     pub fn set_rounds(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("rounds", v)
     }
+    /// Amount of backbone stretching.
     pub fn get_backbone_length(&self) -> PyResult<f32> {
         let x = self.bound().getattr("backbone_length")?;
         x.extract()
     }
+    /// Amount of backbone stretching.
     pub fn set_backbone_length(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("backbone_length", v)
     }
+    /// Randomness of the radius.
     pub fn get_random_radius(&self) -> PyResult<i64> {
         let x = self.bound().getattr("random_radius")?;
         x.extract()
     }
+    /// Randomness of the radius.
     pub fn set_random_radius(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("random_radius", v)
     }
+    /// Randomness of the center.
     pub fn get_random_center(&self) -> PyResult<i64> {
         let x = self.bound().getattr("random_center")?;
         x.extract()
     }
+    /// Randomness of the center.
     pub fn set_random_center(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("random_center", v)
     }
+    /// Randomness of the backbone stretching.
     pub fn get_random_backbone(&self) -> PyResult<i64> {
         let x = self.bound().getattr("random_backbone")?;
         x.extract()
     }
+    /// Randomness of the backbone stretching.
     pub fn set_random_backbone(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("random_backbone", v)
     }

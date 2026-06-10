@@ -15,23 +15,41 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NodeIntegerMathItems {
+    /// A + B.
     Add,
+    /// A - B.
     Subtract,
+    /// A * B.
     Multiply,
+    /// A / B.
     Divide,
+    /// A * B + C.
     MultiplyAdd,
+    /// Non-negative value of A, abs(A).
     Absolute,
+    /// -A.
     Negate,
+    /// A power B, pow(A,B).
     Power,
+    /// The minimum value from A and B, min(A,B).
     Minimum,
+    /// The maximum value from A and B, max(A,B).
     Maximum,
+    /// Return the sign of A, sign(A).
     Sign,
+    /// Divide and round result toward zero.
     DivideRound,
+    /// Divide and floor result, the largest integer smaller than or equal A.
     DivideFloor,
+    /// Divide and ceil result, the smallest integer greater than or equal A.
     DivideCeil,
+    /// Modulo that is periodic for both negative and positive operands.
     FlooredModulo,
+    /// Modulo which is the remainder of A / B.
     Modulo,
+    /// The largest positive integer that divides into each of the values A and B, e.g. GCD(8,12) = 4.
     Gcd,
+    /// The smallest positive integer that is divisible by both A and B, e.g. LCM(6,10) = 30.
     Lcm,
 }
 impl NodeIntegerMathItems {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Curve data-block used for storing surfaces.
 #[derive(Clone, Debug)]
 pub struct SurfaceCurve<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

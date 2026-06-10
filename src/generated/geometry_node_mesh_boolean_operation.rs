@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeMeshBooleanOperation {
+    /// Keep the part of the mesh that is common between all operands.
     Intersect,
+    /// Combine meshes in an additive way.
     Union,
+    /// Combine meshes in a subtractive way.
     Difference,
 }
 impl GeometryNodeMeshBooleanOperation {

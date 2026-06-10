@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of UDIM tiles.
 #[derive(Clone, Debug)]
 pub struct UDIMTiles<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,13 +63,16 @@ impl<'py> UDIMTiles<'py> {
   pub fn unbind(self) -> UDIMTilesPy {
      UDIMTilesPy(self.0.unbind())
   }
+    /// Active index in tiles array.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Active index in tiles array.
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
+    /// Active Image Tile.
     pub fn get_active(&self) -> PyResult<UDIMTile<'py>> {
         let x = self.bound().getattr("active")?;
         if x.is_none() {
@@ -76,9 +80,11 @@ impl<'py> UDIMTiles<'py> {
         }
         x.extract()
     }
+    /// Active Image Tile.
     pub fn set_active(&self, v: &UDIMTile<'py>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Add a tile to the image.
     pub fn new(
         &self,
         tile_number: i64,
@@ -96,6 +102,7 @@ impl<'py> UDIMTiles<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Get a tile based on its tile number.
     pub fn get(
         &self,
         tile_number: i64,
@@ -108,6 +115,7 @@ impl<'py> UDIMTiles<'py> {
         let result = self.bound().call_method("get", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove an image tile.
     pub fn remove(
         &self,
         tile: &UDIMTile<'py>,

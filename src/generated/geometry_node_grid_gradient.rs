@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Calculate the direction and magnitude of the change in values of a scalar grid.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeGridGradient<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetThemeTarget {
     }
 }
 
+/// User interface styling and color settings.
 #[derive(Clone, Debug)]
 pub struct Theme<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -93,17 +94,21 @@ impl<'py> Theme<'py> {
   pub fn unbind(self) -> ThemePy {
      ThemePy(self.0.unbind())
   }
+    /// Name of the theme.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Name of the theme.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// The path to the preset loaded into this theme (if any).
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
+    /// The path to the preset loaded into this theme (if any).
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
@@ -121,6 +126,7 @@ impl<'py> Theme<'py> {
         }
         x.extract()
     }
+    /// Theme properties for common editor regions.
     pub fn get_regions(&self) -> PyResult<ThemeRegions<'py>> {
         let x = self.bound().getattr("regions")?;
         if x.is_none() {
@@ -128,6 +134,7 @@ impl<'py> Theme<'py> {
         }
         x.extract()
     }
+    /// Theme properties shared by different editors.
     pub fn get_common(&self) -> PyResult<ThemeCommon<'py>> {
         let x = self.bound().getattr("common")?;
         if x.is_none() {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Theme settings for widget state colors.
 #[derive(Clone, Debug)]
 pub struct ThemeWidgetStateColors<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,31 +63,39 @@ impl<'py> ThemeWidgetStateColors<'py> {
   pub fn unbind(self) -> ThemeWidgetStateColorsPy {
      ThemeWidgetStateColorsPy(self.0.unbind())
   }
+    /// Color for error items.
     pub fn get_error(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("error")?;
         x.extract()
     }
+    /// Color for error items.
     pub fn set_error(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("error", v)
     }
+    /// Color for warning items.
     pub fn get_warning(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("warning")?;
         x.extract()
     }
+    /// Color for warning items.
     pub fn set_warning(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("warning", v)
     }
+    /// Color for informational items.
     pub fn get_info(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("info")?;
         x.extract()
     }
+    /// Color for informational items.
     pub fn set_info(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("info", v)
     }
+    /// Color for successful items.
     pub fn get_success(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("success")?;
         x.extract()
     }
+    /// Color for successful items.
     pub fn set_success(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("success", v)
     }

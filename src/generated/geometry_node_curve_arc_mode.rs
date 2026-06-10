@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeCurveArcMode {
+    /// Define arc by 3 points on circle. Arc is calculated between start and end points.
     Points,
+    /// Define radius with a float.
     Radius,
 }
 impl GeometryNodeCurveArcMode {

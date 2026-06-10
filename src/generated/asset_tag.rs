@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetAssetTagTarget {
     }
 }
 
+/// User defined tag (name token).
 #[derive(Clone, Debug)]
 pub struct AssetTag<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -93,10 +94,12 @@ impl<'py> AssetTag<'py> {
   pub fn unbind(self) -> AssetTagPy {
      AssetTagPy(self.0.unbind())
   }
+    /// The identifier that makes up this tag.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// The identifier that makes up this tag.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }

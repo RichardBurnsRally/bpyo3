@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PoseIkSolver {
+    /// Original IK solver.
     Legacy,
+    /// Multi constraint, stateful IK solver.
     Itasc,
 }
 impl PoseIkSolver {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of object modifiers.
 #[derive(Clone, Debug)]
 pub struct ObjectModifiers<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,16 +63,19 @@ impl<'py> ObjectModifiers<'py> {
   pub fn unbind(self) -> ObjectModifiersPy {
      ObjectModifiersPy(self.0.unbind())
   }
+    /// The active modifier in the list.
     pub fn get_active(&self) -> PyResult<Option<SomeModifier<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// The active modifier in the list.
     pub fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsModifier<'py>,
     {
         self.bound().setattr("active", v.map(|x| x.bound()))
     }
+    /// Add a new modifier.
     pub fn new<A>(
         &self,
         name: &str,
@@ -87,6 +91,7 @@ impl<'py> ObjectModifiers<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(A::unchecked_from_bound(result))
     }
+    /// Remove an existing modifier from the object.
     pub fn remove<T0>(
         &self,
         modifier: &T0,
@@ -101,6 +106,7 @@ impl<'py> ObjectModifiers<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Remove all modifiers from the object.
     pub fn clear(
         &self,
     ) -> PyResult<()>
@@ -111,6 +117,7 @@ impl<'py> ObjectModifiers<'py> {
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
+    /// Move a modifier to a different position.
     pub fn move_(
         &self,
         from_index: i64,

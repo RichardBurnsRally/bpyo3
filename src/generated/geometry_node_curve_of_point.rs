@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the curve a control point is part of.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCurveOfPoint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

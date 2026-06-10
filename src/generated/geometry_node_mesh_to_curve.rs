@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a curve from a mesh.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeMeshToCurve<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

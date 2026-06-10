@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Look up transformation from an external file.
 #[derive(Clone, Debug)]
 pub struct TransformCacheConstraint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -70,10 +71,12 @@ impl<'py> TransformCacheConstraint<'py> {
     pub fn set_cache_file(&self, v: Option<&CacheFile<'py>>) -> PyResult<()> {
         self.bound().setattr("cache_file", v)
     }
+    /// Path to the object in the Alembic archive used to lookup the transform matrix.
     pub fn get_object_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("object_path")?;
         x.extract()
     }
+    /// Path to the object in the Alembic archive used to lookup the transform matrix.
     pub fn set_object_path(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("object_path", v)
     }

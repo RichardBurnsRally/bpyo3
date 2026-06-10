@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Virtual socket of a node.
 #[derive(Clone, Debug)]
 pub struct NodeSocketVirtual<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

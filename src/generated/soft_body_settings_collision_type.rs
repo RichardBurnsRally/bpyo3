@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SoftBodySettingsCollisionType {
+    /// Manual adjust.
     Manual,
+    /// Average Spring length * Ball Size.
     Average,
+    /// Minimal Spring length * Ball Size.
     Minimal,
+    /// Maximal Spring length * Ball Size.
     Maximal,
+    /// (Min+Max)/2 * Ball Size.
     Minmax,
 }
 impl SoftBodySettingsCollisionType {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Output a color value chosen with the color picker widget.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeInputColor<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

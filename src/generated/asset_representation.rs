@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Information about an entity that makes it possible for the asset system to deal with the entity as asset.
 #[derive(Clone, Debug)]
 pub struct AssetRepresentation<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -66,6 +67,7 @@ impl<'py> AssetRepresentation<'py> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Additional information about the asset.
     pub fn get_metadata(&self) -> PyResult<AssetMetaData<'py>> {
         let x = self.bound().getattr("metadata")?;
         if x.is_none() {
@@ -73,10 +75,12 @@ impl<'py> AssetRepresentation<'py> {
         }
         x.extract()
     }
+    /// The type of the data-block, if the asset represents one ('NONE' otherwise).
     pub fn get_id_type(&self) -> PyResult<IdTypeItems> {
         let x = self.bound().getattr("id_type")?;
         x.extract()
     }
+    /// The local data-block this asset represents; only valid if that is a data-block in this file.
     pub fn get_local_id(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("local_id")?;
         if x.is_none() {
@@ -84,10 +88,12 @@ impl<'py> AssetRepresentation<'py> {
         }
         x.extract()
     }
+    /// Absolute path to the .blend file containing this asset.
     pub fn get_full_library_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("full_library_path")?;
         x.extract()
     }
+    /// Absolute path to the .blend file containing this asset extended with the path of the asset inside the file.
     pub fn get_full_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("full_path")?;
         x.extract()

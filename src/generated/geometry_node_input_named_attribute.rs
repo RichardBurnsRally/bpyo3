@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the data of a specified attribute.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputNamedAttribute<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeInputNamedAttribute<'py> {
   pub fn unbind(self) -> GeometryNodeInputNamedAttributePy {
      GeometryNodeInputNamedAttributePy(self.0.unbind())
   }
+    /// The data type used to read the attribute values.
     pub fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
+    /// The data type used to read the attribute values.
     pub fn set_data_type(&self, v: AttributeTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }

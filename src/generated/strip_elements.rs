@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of StripElement.
 #[derive(Clone, Debug)]
 pub struct StripElements<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> StripElements<'py> {
   pub fn unbind(self) -> StripElementsPy {
      StripElementsPy(self.0.unbind())
   }
+    /// Push an image from ImageStrip.directory.
     pub fn append(
         &self,
         filename: &str,
@@ -74,6 +76,7 @@ impl<'py> StripElements<'py> {
         let result = self.bound().call_method("append", args, None)?;
         Ok(result.extract()?)
     }
+    /// Pop an image off the collection.
     pub fn pop(
         &self,
         index: i64,

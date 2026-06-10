@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Dividing each curve segment into a specified number of pieces.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSubdivideCurve<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

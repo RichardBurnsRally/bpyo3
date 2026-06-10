@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeTexVoronoiDistance {
+    /// Euclidean distance.
     Euclidean,
+    /// Manhattan distance.
     Manhattan,
+    /// Chebychev distance.
     Chebychev,
+    /// Minkowski distance.
     Minkowski,
 }
 impl ShaderNodeTexVoronoiDistance {

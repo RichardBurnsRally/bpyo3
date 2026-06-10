@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Change alpha transparency based on the distance from an object.
 #[derive(Clone, Debug)]
 pub struct LineStyleAlphaModifier_DistanceFromObject<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,52 +65,66 @@ impl<'py> LineStyleAlphaModifier_DistanceFromObject<'py> {
   pub fn unbind(self) -> LineStyleAlphaModifier_DistanceFromObjectPy {
      LineStyleAlphaModifier_DistanceFromObjectPy(self.0.unbind())
   }
+    /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleAlphaModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Specify how the modifier value is blended into the base value.
     pub fn get_blend(&self) -> PyResult<LineStyleAlphaModifier_DistanceFromObjectBlend> {
         let x = self.bound().getattr("blend")?;
         x.extract()
     }
+    /// Specify how the modifier value is blended into the base value.
     pub fn set_blend(&self, v: LineStyleAlphaModifier_DistanceFromObjectBlend) -> PyResult<()> {
         self.bound().setattr("blend", v)
     }
+    /// Influence factor by which the modifier changes the property.
     pub fn get_influence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("influence")?;
         x.extract()
     }
+    /// Influence factor by which the modifier changes the property.
     pub fn set_influence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("influence", v)
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
+    /// True if the modifier tab is expanded.
     pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
+    /// True if the modifier tab is expanded.
     pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
+    /// Select the mapping type.
     pub fn get_mapping(&self) -> PyResult<LineStyleAlphaModifier_DistanceFromObjectMapping> {
         let x = self.bound().getattr("mapping")?;
         x.extract()
     }
+    /// Select the mapping type.
     pub fn set_mapping(&self, v: LineStyleAlphaModifier_DistanceFromObjectMapping) -> PyResult<()> {
         self.bound().setattr("mapping", v)
     }
+    /// Invert the fade-out direction of the linear mapping.
     pub fn get_invert(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert")?;
         x.extract()
     }
+    /// Invert the fade-out direction of the linear mapping.
     pub fn set_invert(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert", v)
     }
+    /// Curve used for the curve mapping.
     pub fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve")?;
         if x.is_none() {
@@ -117,24 +132,30 @@ impl<'py> LineStyleAlphaModifier_DistanceFromObject<'py> {
         }
         x.extract()
     }
+    /// Lower bound of the input range the mapping is applied.
     pub fn get_range_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("range_min")?;
         x.extract()
     }
+    /// Lower bound of the input range the mapping is applied.
     pub fn set_range_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("range_min", v)
     }
+    /// Upper bound of the input range the mapping is applied.
     pub fn get_range_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("range_max")?;
         x.extract()
     }
+    /// Upper bound of the input range the mapping is applied.
     pub fn set_range_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("range_max", v)
     }
+    /// Target object from which the distance is measured.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
+    /// Target object from which the distance is measured.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }

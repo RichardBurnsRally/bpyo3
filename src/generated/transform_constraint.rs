@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Map transformations of the target to the object.
 #[derive(Clone, Debug)]
 pub struct TransformConstraint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,346 +64,444 @@ impl<'py> TransformConstraint<'py> {
   pub fn unbind(self) -> TransformConstraintPy {
      TransformConstraintPy(self.0.unbind())
   }
+    /// Target object.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
+    /// Target object.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
+    /// Armature bone, mesh or lattice vertex group, ....
     pub fn get_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("subtarget")?;
         x.extract()
     }
+    /// Armature bone, mesh or lattice vertex group, ....
     pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("subtarget", v)
     }
+    /// The transformation type to use from the target.
     pub fn get_map_from(&self) -> PyResult<TransformConstraintMapFrom> {
         let x = self.bound().getattr("map_from")?;
         x.extract()
     }
+    /// The transformation type to use from the target.
     pub fn set_map_from(&self, v: TransformConstraintMapFrom) -> PyResult<()> {
         self.bound().setattr("map_from", v)
     }
+    /// The transformation type to affect on the constrained object.
     pub fn get_map_to(&self) -> PyResult<TransformConstraintMapTo> {
         let x = self.bound().getattr("map_to")?;
         x.extract()
     }
+    /// The transformation type to affect on the constrained object.
     pub fn set_map_to(&self, v: TransformConstraintMapTo) -> PyResult<()> {
         self.bound().setattr("map_to", v)
     }
+    /// The source axis constrained object's X axis uses.
     pub fn get_map_to_x_from(&self) -> PyResult<AxisXyzItems> {
         let x = self.bound().getattr("map_to_x_from")?;
         x.extract()
     }
+    /// The source axis constrained object's X axis uses.
     pub fn set_map_to_x_from(&self, v: AxisXyzItems) -> PyResult<()> {
         self.bound().setattr("map_to_x_from", v)
     }
+    /// The source axis constrained object's Y axis uses.
     pub fn get_map_to_y_from(&self) -> PyResult<AxisXyzItems> {
         let x = self.bound().getattr("map_to_y_from")?;
         x.extract()
     }
+    /// The source axis constrained object's Y axis uses.
     pub fn set_map_to_y_from(&self, v: AxisXyzItems) -> PyResult<()> {
         self.bound().setattr("map_to_y_from", v)
     }
+    /// The source axis constrained object's Z axis uses.
     pub fn get_map_to_z_from(&self) -> PyResult<AxisXyzItems> {
         let x = self.bound().getattr("map_to_z_from")?;
         x.extract()
     }
+    /// The source axis constrained object's Z axis uses.
     pub fn set_map_to_z_from(&self, v: AxisXyzItems) -> PyResult<()> {
         self.bound().setattr("map_to_z_from", v)
     }
+    /// Extrapolate ranges.
     pub fn get_use_motion_extrapolate(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_motion_extrapolate")?;
         x.extract()
     }
+    /// Extrapolate ranges.
     pub fn set_use_motion_extrapolate(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_motion_extrapolate", v)
     }
+    /// Specify the type of rotation channels to use.
     pub fn get_from_rotation_mode(&self) -> PyResult<DriverTargetRotationModeItems> {
         let x = self.bound().getattr("from_rotation_mode")?;
         x.extract()
     }
+    /// Specify the type of rotation channels to use.
     pub fn set_from_rotation_mode(&self, v: DriverTargetRotationModeItems) -> PyResult<()> {
         self.bound().setattr("from_rotation_mode", v)
     }
+    /// Explicitly specify the output euler rotation order.
     pub fn get_to_euler_order(&self) -> PyResult<TransformConstraintToEulerOrder> {
         let x = self.bound().getattr("to_euler_order")?;
         x.extract()
     }
+    /// Explicitly specify the output euler rotation order.
     pub fn set_to_euler_order(&self, v: TransformConstraintToEulerOrder) -> PyResult<()> {
         self.bound().setattr("to_euler_order", v)
     }
+    /// Bottom range of X axis source motion.
     pub fn get_from_min_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("from_min_x")?;
         x.extract()
     }
+    /// Bottom range of X axis source motion.
     pub fn set_from_min_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("from_min_x", v)
     }
+    /// Bottom range of Y axis source motion.
     pub fn get_from_min_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("from_min_y")?;
         x.extract()
     }
+    /// Bottom range of Y axis source motion.
     pub fn set_from_min_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("from_min_y", v)
     }
+    /// Bottom range of Z axis source motion.
     pub fn get_from_min_z(&self) -> PyResult<f32> {
         let x = self.bound().getattr("from_min_z")?;
         x.extract()
     }
+    /// Bottom range of Z axis source motion.
     pub fn set_from_min_z(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("from_min_z", v)
     }
+    /// Top range of X axis source motion.
     pub fn get_from_max_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("from_max_x")?;
         x.extract()
     }
+    /// Top range of X axis source motion.
     pub fn set_from_max_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("from_max_x", v)
     }
+    /// Top range of Y axis source motion.
     pub fn get_from_max_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("from_max_y")?;
         x.extract()
     }
+    /// Top range of Y axis source motion.
     pub fn set_from_max_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("from_max_y", v)
     }
+    /// Top range of Z axis source motion.
     pub fn get_from_max_z(&self) -> PyResult<f32> {
         let x = self.bound().getattr("from_max_z")?;
         x.extract()
     }
+    /// Top range of Z axis source motion.
     pub fn set_from_max_z(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("from_max_z", v)
     }
+    /// Bottom range of X axis destination motion.
     pub fn get_to_min_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("to_min_x")?;
         x.extract()
     }
+    /// Bottom range of X axis destination motion.
     pub fn set_to_min_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("to_min_x", v)
     }
+    /// Bottom range of Y axis destination motion.
     pub fn get_to_min_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("to_min_y")?;
         x.extract()
     }
+    /// Bottom range of Y axis destination motion.
     pub fn set_to_min_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("to_min_y", v)
     }
+    /// Bottom range of Z axis destination motion.
     pub fn get_to_min_z(&self) -> PyResult<f32> {
         let x = self.bound().getattr("to_min_z")?;
         x.extract()
     }
+    /// Bottom range of Z axis destination motion.
     pub fn set_to_min_z(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("to_min_z", v)
     }
+    /// Top range of X axis destination motion.
     pub fn get_to_max_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("to_max_x")?;
         x.extract()
     }
+    /// Top range of X axis destination motion.
     pub fn set_to_max_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("to_max_x", v)
     }
+    /// Top range of Y axis destination motion.
     pub fn get_to_max_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("to_max_y")?;
         x.extract()
     }
+    /// Top range of Y axis destination motion.
     pub fn set_to_max_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("to_max_y", v)
     }
+    /// Top range of Z axis destination motion.
     pub fn get_to_max_z(&self) -> PyResult<f32> {
         let x = self.bound().getattr("to_max_z")?;
         x.extract()
     }
+    /// Top range of Z axis destination motion.
     pub fn set_to_max_z(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("to_max_z", v)
     }
+    /// Specify how to combine the new location with original.
     pub fn get_mix_mode(&self) -> PyResult<TransformConstraintMixMode> {
         let x = self.bound().getattr("mix_mode")?;
         x.extract()
     }
+    /// Specify how to combine the new location with original.
     pub fn set_mix_mode(&self, v: TransformConstraintMixMode) -> PyResult<()> {
         self.bound().setattr("mix_mode", v)
     }
+    /// Bottom range of X axis source motion.
     pub fn get_from_min_x_rot(&self) -> PyResult<f32> {
         let x = self.bound().getattr("from_min_x_rot")?;
         x.extract()
     }
+    /// Bottom range of X axis source motion.
     pub fn set_from_min_x_rot(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("from_min_x_rot", v)
     }
+    /// Bottom range of Y axis source motion.
     pub fn get_from_min_y_rot(&self) -> PyResult<f32> {
         let x = self.bound().getattr("from_min_y_rot")?;
         x.extract()
     }
+    /// Bottom range of Y axis source motion.
     pub fn set_from_min_y_rot(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("from_min_y_rot", v)
     }
+    /// Bottom range of Z axis source motion.
     pub fn get_from_min_z_rot(&self) -> PyResult<f32> {
         let x = self.bound().getattr("from_min_z_rot")?;
         x.extract()
     }
+    /// Bottom range of Z axis source motion.
     pub fn set_from_min_z_rot(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("from_min_z_rot", v)
     }
+    /// Top range of X axis source motion.
     pub fn get_from_max_x_rot(&self) -> PyResult<f32> {
         let x = self.bound().getattr("from_max_x_rot")?;
         x.extract()
     }
+    /// Top range of X axis source motion.
     pub fn set_from_max_x_rot(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("from_max_x_rot", v)
     }
+    /// Top range of Y axis source motion.
     pub fn get_from_max_y_rot(&self) -> PyResult<f32> {
         let x = self.bound().getattr("from_max_y_rot")?;
         x.extract()
     }
+    /// Top range of Y axis source motion.
     pub fn set_from_max_y_rot(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("from_max_y_rot", v)
     }
+    /// Top range of Z axis source motion.
     pub fn get_from_max_z_rot(&self) -> PyResult<f32> {
         let x = self.bound().getattr("from_max_z_rot")?;
         x.extract()
     }
+    /// Top range of Z axis source motion.
     pub fn set_from_max_z_rot(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("from_max_z_rot", v)
     }
+    /// Bottom range of X axis destination motion.
     pub fn get_to_min_x_rot(&self) -> PyResult<f32> {
         let x = self.bound().getattr("to_min_x_rot")?;
         x.extract()
     }
+    /// Bottom range of X axis destination motion.
     pub fn set_to_min_x_rot(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("to_min_x_rot", v)
     }
+    /// Bottom range of Y axis destination motion.
     pub fn get_to_min_y_rot(&self) -> PyResult<f32> {
         let x = self.bound().getattr("to_min_y_rot")?;
         x.extract()
     }
+    /// Bottom range of Y axis destination motion.
     pub fn set_to_min_y_rot(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("to_min_y_rot", v)
     }
+    /// Bottom range of Z axis destination motion.
     pub fn get_to_min_z_rot(&self) -> PyResult<f32> {
         let x = self.bound().getattr("to_min_z_rot")?;
         x.extract()
     }
+    /// Bottom range of Z axis destination motion.
     pub fn set_to_min_z_rot(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("to_min_z_rot", v)
     }
+    /// Top range of X axis destination motion.
     pub fn get_to_max_x_rot(&self) -> PyResult<f32> {
         let x = self.bound().getattr("to_max_x_rot")?;
         x.extract()
     }
+    /// Top range of X axis destination motion.
     pub fn set_to_max_x_rot(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("to_max_x_rot", v)
     }
+    /// Top range of Y axis destination motion.
     pub fn get_to_max_y_rot(&self) -> PyResult<f32> {
         let x = self.bound().getattr("to_max_y_rot")?;
         x.extract()
     }
+    /// Top range of Y axis destination motion.
     pub fn set_to_max_y_rot(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("to_max_y_rot", v)
     }
+    /// Top range of Z axis destination motion.
     pub fn get_to_max_z_rot(&self) -> PyResult<f32> {
         let x = self.bound().getattr("to_max_z_rot")?;
         x.extract()
     }
+    /// Top range of Z axis destination motion.
     pub fn set_to_max_z_rot(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("to_max_z_rot", v)
     }
+    /// Specify how to combine the new rotation with original.
     pub fn get_mix_mode_rot(&self) -> PyResult<TransformConstraintMixModeRot> {
         let x = self.bound().getattr("mix_mode_rot")?;
         x.extract()
     }
+    /// Specify how to combine the new rotation with original.
     pub fn set_mix_mode_rot(&self, v: TransformConstraintMixModeRot) -> PyResult<()> {
         self.bound().setattr("mix_mode_rot", v)
     }
+    /// Bottom range of X axis source motion.
     pub fn get_from_min_x_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("from_min_x_scale")?;
         x.extract()
     }
+    /// Bottom range of X axis source motion.
     pub fn set_from_min_x_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("from_min_x_scale", v)
     }
+    /// Bottom range of Y axis source motion.
     pub fn get_from_min_y_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("from_min_y_scale")?;
         x.extract()
     }
+    /// Bottom range of Y axis source motion.
     pub fn set_from_min_y_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("from_min_y_scale", v)
     }
+    /// Bottom range of Z axis source motion.
     pub fn get_from_min_z_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("from_min_z_scale")?;
         x.extract()
     }
+    /// Bottom range of Z axis source motion.
     pub fn set_from_min_z_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("from_min_z_scale", v)
     }
+    /// Top range of X axis source motion.
     pub fn get_from_max_x_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("from_max_x_scale")?;
         x.extract()
     }
+    /// Top range of X axis source motion.
     pub fn set_from_max_x_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("from_max_x_scale", v)
     }
+    /// Top range of Y axis source motion.
     pub fn get_from_max_y_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("from_max_y_scale")?;
         x.extract()
     }
+    /// Top range of Y axis source motion.
     pub fn set_from_max_y_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("from_max_y_scale", v)
     }
+    /// Top range of Z axis source motion.
     pub fn get_from_max_z_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("from_max_z_scale")?;
         x.extract()
     }
+    /// Top range of Z axis source motion.
     pub fn set_from_max_z_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("from_max_z_scale", v)
     }
+    /// Bottom range of X axis destination motion.
     pub fn get_to_min_x_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("to_min_x_scale")?;
         x.extract()
     }
+    /// Bottom range of X axis destination motion.
     pub fn set_to_min_x_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("to_min_x_scale", v)
     }
+    /// Bottom range of Y axis destination motion.
     pub fn get_to_min_y_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("to_min_y_scale")?;
         x.extract()
     }
+    /// Bottom range of Y axis destination motion.
     pub fn set_to_min_y_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("to_min_y_scale", v)
     }
+    /// Bottom range of Z axis destination motion.
     pub fn get_to_min_z_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("to_min_z_scale")?;
         x.extract()
     }
+    /// Bottom range of Z axis destination motion.
     pub fn set_to_min_z_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("to_min_z_scale", v)
     }
+    /// Top range of X axis destination motion.
     pub fn get_to_max_x_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("to_max_x_scale")?;
         x.extract()
     }
+    /// Top range of X axis destination motion.
     pub fn set_to_max_x_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("to_max_x_scale", v)
     }
+    /// Top range of Y axis destination motion.
     pub fn get_to_max_y_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("to_max_y_scale")?;
         x.extract()
     }
+    /// Top range of Y axis destination motion.
     pub fn set_to_max_y_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("to_max_y_scale", v)
     }
+    /// Top range of Z axis destination motion.
     pub fn get_to_max_z_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("to_max_z_scale")?;
         x.extract()
     }
+    /// Top range of Z axis destination motion.
     pub fn set_to_max_z_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("to_max_z_scale", v)
     }
+    /// Specify how to combine the new scale with original.
     pub fn get_mix_mode_scale(&self) -> PyResult<TransformConstraintMixModeScale> {
         let x = self.bound().getattr("mix_mode_scale")?;
         x.extract()
     }
+    /// Specify how to combine the new scale with original.
     pub fn set_mix_mode_scale(&self, v: TransformConstraintMixModeScale) -> PyResult<()> {
         self.bound().setattr("mix_mode_scale", v)
     }

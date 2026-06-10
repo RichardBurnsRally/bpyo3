@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Scopes for statistical view of an image.
 #[derive(Clone, Debug)]
 pub struct Scopes<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,20 +63,25 @@ impl<'py> Scopes<'py> {
   pub fn unbind(self) -> ScopesPy {
      ScopesPy(self.0.unbind())
   }
+    /// Sample every pixel of the image.
     pub fn get_use_full_resolution(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_full_resolution")?;
         x.extract()
     }
+    /// Sample every pixel of the image.
     pub fn set_use_full_resolution(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_full_resolution", v)
     }
+    /// Proportion of original image source pixel lines to sample.
     pub fn get_accuracy(&self) -> PyResult<f32> {
         let x = self.bound().getattr("accuracy")?;
         x.extract()
     }
+    /// Proportion of original image source pixel lines to sample.
     pub fn set_accuracy(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("accuracy", v)
     }
+    /// Histogram for viewing image statistics.
     pub fn get_histogram(&self) -> PyResult<Histogram<'py>> {
         let x = self.bound().getattr("histogram")?;
         if x.is_none() {
@@ -90,10 +96,12 @@ impl<'py> Scopes<'py> {
     pub fn set_waveform_mode(&self, v: ScopesWaveformMode) -> PyResult<()> {
         self.bound().setattr("waveform_mode", v)
     }
+    /// Opacity of the points.
     pub fn get_waveform_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("waveform_alpha")?;
         x.extract()
     }
+    /// Opacity of the points.
     pub fn set_waveform_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("waveform_alpha", v)
     }
@@ -104,10 +112,12 @@ impl<'py> Scopes<'py> {
     pub fn set_vectorscope_mode(&self, v: ScopesVectorscopeMode) -> PyResult<()> {
         self.bound().setattr("vectorscope_mode", v)
     }
+    /// Opacity of the points.
     pub fn get_vectorscope_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("vectorscope_alpha")?;
         x.extract()
     }
+    /// Opacity of the points.
     pub fn set_vectorscope_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("vectorscope_alpha", v)
     }

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum TextCurveOverflow {
+    /// Let the text overflow outside the text boxes.
     None,
+    /// Scale down the text to fit inside the text boxes.
     Scale,
+    /// Truncate the text that would go outside the text boxes.
     Truncate,
 }
 impl TextCurveOverflow {

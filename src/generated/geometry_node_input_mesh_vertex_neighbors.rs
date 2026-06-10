@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve topology information relating to each vertex of a mesh.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputMeshVertexNeighbors<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

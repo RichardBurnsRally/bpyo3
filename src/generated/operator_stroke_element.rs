@@ -84,31 +84,39 @@ impl<'py> OperatorStrokeElement<'py> {
     pub fn set_mouse_event(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("mouse_event", v)
     }
+    /// Tablet pressure.
     pub fn get_pressure(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pressure")?;
         x.extract()
     }
+    /// Tablet pressure.
     pub fn set_pressure(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pressure", v)
     }
+    /// Brush size in screen space.
     pub fn get_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
+    /// Brush size in screen space.
     pub fn set_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
+    /// Pen tilt from left (-1.0) to right (+1.0).
     pub fn get_x_tilt(&self) -> PyResult<f32> {
         let x = self.bound().getattr("x_tilt")?;
         x.extract()
     }
+    /// Pen tilt from left (-1.0) to right (+1.0).
     pub fn set_x_tilt(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("x_tilt", v)
     }
+    /// Pen tilt from backward (-1.0) to forward (+1.0).
     pub fn get_y_tilt(&self) -> PyResult<f32> {
         let x = self.bound().getattr("y_tilt")?;
         x.extract()
     }
+    /// Pen tilt from backward (-1.0) to forward (+1.0).
     pub fn set_y_tilt(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("y_tilt", v)
     }

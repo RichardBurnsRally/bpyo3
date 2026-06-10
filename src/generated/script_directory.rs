@@ -93,17 +93,21 @@ impl<'py> ScriptDirectory<'py> {
   pub fn unbind(self) -> ScriptDirectoryPy {
      ScriptDirectoryPy(self.0.unbind())
   }
+    /// Identifier for the Python scripts directory.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Identifier for the Python scripts directory.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Alternate script path, matching the default layout with sub-directories: startup, add-ons, modules, and presets (requires restart).
     pub fn get_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("directory")?;
         x.extract()
     }
+    /// Alternate script path, matching the default layout with sub-directories: startup, add-ons, modules, and presets (requires restart).
     pub fn set_directory(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("directory", v)
     }

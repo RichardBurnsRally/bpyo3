@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushSmoothDeformType {
+    /// Smooths the surface and the volume.
     Laplacian,
+    /// Smooths the surface of the mesh, preserving the volume.
     Surface,
 }
 impl BrushSmoothDeformType {

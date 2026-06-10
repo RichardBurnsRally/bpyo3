@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Procedural noise texture.
 #[derive(Clone, Debug)]
 pub struct MarbleTexture<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,24 +65,30 @@ impl<'py> MarbleTexture<'py> {
   pub fn unbind(self) -> MarbleTexturePy {
      MarbleTexturePy(self.0.unbind())
   }
+    /// Scaling for noise input.
     pub fn get_noise_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("noise_scale")?;
         x.extract()
     }
+    /// Scaling for noise input.
     pub fn set_noise_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("noise_scale", v)
     }
+    /// Turbulence of the bandnoise and ringnoise types.
     pub fn get_turbulence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("turbulence")?;
         x.extract()
     }
+    /// Turbulence of the bandnoise and ringnoise types.
     pub fn set_turbulence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("turbulence", v)
     }
+    /// Depth of the cloud calculation.
     pub fn get_noise_depth(&self) -> PyResult<i64> {
         let x = self.bound().getattr("noise_depth")?;
         x.extract()
     }
+    /// Depth of the cloud calculation.
     pub fn set_noise_depth(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("noise_depth", v)
     }
@@ -99,10 +106,12 @@ impl<'py> MarbleTexture<'py> {
     pub fn set_marble_type(&self, v: MarbleTextureMarbleType) -> PyResult<()> {
         self.bound().setattr("marble_type", v)
     }
+    /// Noise basis used for turbulence.
     pub fn get_noise_basis(&self) -> PyResult<MarbleTextureNoiseBasis> {
         let x = self.bound().getattr("noise_basis")?;
         x.extract()
     }
+    /// Noise basis used for turbulence.
     pub fn set_noise_basis(&self, v: MarbleTextureNoiseBasis) -> PyResult<()> {
         self.bound().setattr("noise_basis", v)
     }
@@ -113,10 +122,12 @@ impl<'py> MarbleTexture<'py> {
     pub fn set_noise_basis_2(&self, v: MarbleTextureNoiseBasis2) -> PyResult<()> {
         self.bound().setattr("noise_basis_2", v)
     }
+    /// Size of derivative offset used for calculating normal.
     pub fn get_nabla(&self) -> PyResult<f32> {
         let x = self.bound().getattr("nabla")?;
         x.extract()
     }
+    /// Size of derivative offset used for calculating normal.
     pub fn set_nabla(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("nabla", v)
     }

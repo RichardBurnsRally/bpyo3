@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesRenderSettingsDevice {
+    /// Use CPU for rendering.
     Cpu,
+    /// Use GPU compute device for rendering, configured in the system tab in the user preferences.
     Gpu,
 }
 impl CyclesRenderSettingsDevice {

@@ -62,6 +62,7 @@ impl<'py> NodeEvaluateClosureInputItems<'py> {
   pub fn unbind(self) -> NodeEvaluateClosureInputItemsPy {
      NodeEvaluateClosureInputItemsPy(self.0.unbind())
   }
+    /// Add an item at the end.
     pub fn new(
         &self,
         socket_type: NodeSocketDataTypeItems,
@@ -76,6 +77,7 @@ impl<'py> NodeEvaluateClosureInputItems<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove an item.
     pub fn remove(
         &self,
         item: &NodeEvaluateClosureInputItem<'py>,
@@ -88,6 +90,7 @@ impl<'py> NodeEvaluateClosureInputItems<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Remove all items.
     pub fn clear(
         &self,
     ) -> PyResult<()>
@@ -98,6 +101,7 @@ impl<'py> NodeEvaluateClosureInputItems<'py> {
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
+    /// Move an item to another position.
     pub fn move_(
         &self,
         from_index: i64,

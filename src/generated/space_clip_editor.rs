@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Clip editor space data.
 #[derive(Clone, Debug)]
 pub struct SpaceClipEditor<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -91,13 +92,16 @@ impl<'py> SpaceClipEditor<'py> {
     pub fn set_show_region_hud(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_hud", v)
     }
+    /// Movie clip displayed and edited in this space.
     pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
         let x = self.bound().getattr("clip")?;
         x.extract()
     }
+    /// Movie clip displayed and edited in this space.
     pub fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
         self.bound().setattr("clip", v)
     }
+    /// Parameters defining which frame of the movie clip is displayed.
     pub fn get_clip_user(&self) -> PyResult<MovieClipUser<'py>> {
         let x = self.bound().getattr("clip_user")?;
         if x.is_none() {
@@ -105,17 +109,21 @@ impl<'py> SpaceClipEditor<'py> {
         }
         x.extract()
     }
+    /// Mask displayed and edited in this space.
     pub fn get_mask(&self) -> PyResult<Option<Mask<'py>>> {
         let x = self.bound().getattr("mask")?;
         x.extract()
     }
+    /// Mask displayed and edited in this space.
     pub fn set_mask(&self, v: Option<&Mask<'py>>) -> PyResult<()> {
         self.bound().setattr("mask", v)
     }
+    /// Display type for mask splines.
     pub fn get_mask_display_type(&self) -> PyResult<SpaceClipEditorMaskDisplayType> {
         let x = self.bound().getattr("mask_display_type")?;
         x.extract()
     }
+    /// Display type for mask splines.
     pub fn set_mask_display_type(&self, v: SpaceClipEditorMaskDisplayType) -> PyResult<()> {
         self.bound().setattr("mask_display_type", v)
     }
@@ -133,111 +141,142 @@ impl<'py> SpaceClipEditor<'py> {
     pub fn set_show_mask_overlay(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_mask_overlay", v)
     }
+    /// Overlay mode of rasterized mask.
     pub fn get_mask_overlay_mode(&self) -> PyResult<SpaceClipEditorMaskOverlayMode> {
         let x = self.bound().getattr("mask_overlay_mode")?;
         x.extract()
     }
+    /// Overlay mode of rasterized mask.
     pub fn set_mask_overlay_mode(&self, v: SpaceClipEditorMaskOverlayMode) -> PyResult<()> {
         self.bound().setattr("mask_overlay_mode", v)
     }
+    /// Overlay blending factor of rasterized mask.
     pub fn get_blend_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("blend_factor")?;
         x.extract()
     }
+    /// Overlay blending factor of rasterized mask.
     pub fn set_blend_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("blend_factor", v)
     }
+    /// Editing context being displayed.
     pub fn get_mode(&self) -> PyResult<ClipEditorModeItems> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Editing context being displayed.
     pub fn set_mode(&self, v: ClipEditorModeItems) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
+    /// Type of the clip editor view.
     pub fn get_view(&self) -> PyResult<SpaceClipEditorView> {
         let x = self.bound().getattr("view")?;
         x.extract()
     }
+    /// Type of the clip editor view.
     pub fn set_view(&self, v: SpaceClipEditorView) -> PyResult<()> {
         self.bound().setattr("view", v)
     }
+    /// Show pattern boundbox for markers.
     pub fn get_show_marker_pattern(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_marker_pattern")?;
         x.extract()
     }
+    /// Show pattern boundbox for markers.
     pub fn set_show_marker_pattern(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_marker_pattern", v)
     }
+    /// Show search boundbox for markers.
     pub fn get_show_marker_search(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_marker_search")?;
         x.extract()
     }
+    /// Show search boundbox for markers.
     pub fn set_show_marker_search(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_marker_search", v)
     }
+    /// Lock viewport to selected markers during playback.
     pub fn get_lock_selection(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_selection")?;
         x.extract()
     }
+    /// Lock viewport to selected markers during playback.
     pub fn set_lock_selection(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_selection", v)
     }
+    /// Lock curves view to time cursor during playback and tracking.
     pub fn get_lock_time_cursor(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_time_cursor")?;
         x.extract()
     }
+    /// Lock curves view to time cursor during playback and tracking.
     pub fn set_lock_time_cursor(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_time_cursor", v)
     }
+    /// Show path of how track moves.
     pub fn get_show_track_path(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_track_path")?;
         x.extract()
     }
+    /// Show path of how track moves.
     pub fn set_show_track_path(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_track_path", v)
     }
+    /// Length of displaying path, in frames.
     pub fn get_path_length(&self) -> PyResult<i64> {
         let x = self.bound().getattr("path_length")?;
         x.extract()
     }
+    /// Length of displaying path, in frames.
     pub fn set_path_length(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("path_length", v)
     }
+    /// Show markers in a more compact manner.
     pub fn get_show_tiny_markers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_tiny_markers")?;
         x.extract()
     }
+    /// Show markers in a more compact manner.
     pub fn set_show_tiny_markers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_tiny_markers", v)
     }
+    /// Show projection of 3D markers into footage.
     pub fn get_show_bundles(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_bundles")?;
         x.extract()
     }
+    /// Show projection of 3D markers into footage.
     pub fn set_show_bundles(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_bundles", v)
     }
+    /// Mute footage and show black background instead.
     pub fn get_use_mute_footage(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mute_footage")?;
         x.extract()
     }
+    /// Mute footage and show black background instead.
     pub fn set_use_mute_footage(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mute_footage", v)
     }
+    /// Show disabled tracks from the footage.
     pub fn get_show_disabled(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_disabled")?;
         x.extract()
     }
+    /// Show disabled tracks from the footage.
     pub fn set_show_disabled(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_disabled", v)
     }
+    /// Show metadata of clip.
     pub fn get_show_metadata(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_metadata")?;
         x.extract()
     }
+    /// Show metadata of clip.
     pub fn set_show_metadata(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_metadata", v)
     }
+    /// Scopes to visualize movie clip statistics.
     pub fn get_scopes(&self) -> PyResult<MovieClipScopes<'py>> {
         let x = self.bound().getattr("scopes")?;
         if x.is_none() {
@@ -245,160 +284,205 @@ impl<'py> SpaceClipEditor<'py> {
         }
         x.extract()
     }
+    /// Show track names and status.
     pub fn get_show_names(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_names")?;
         x.extract()
     }
+    /// Show track names and status.
     pub fn set_show_names(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_names", v)
     }
+    /// Show grid showing lens distortion.
     pub fn get_show_grid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_grid")?;
         x.extract()
     }
+    /// Show grid showing lens distortion.
     pub fn set_show_grid(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_grid", v)
     }
+    /// Show stable footage in editor (if stabilization is enabled).
     pub fn get_show_stable(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_stable")?;
         x.extract()
     }
+    /// Show stable footage in editor (if stabilization is enabled).
     pub fn set_show_stable(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_stable", v)
     }
+    /// Use manual calibration helpers.
     pub fn get_use_manual_calibration(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_manual_calibration")?;
         x.extract()
     }
+    /// Use manual calibration helpers.
     pub fn set_use_manual_calibration(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_manual_calibration", v)
     }
+    /// Show annotations for this view.
     pub fn get_show_annotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_annotation")?;
         x.extract()
     }
+    /// Show annotations for this view.
     pub fn set_show_annotation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_annotation", v)
     }
+    /// Show filters for graph editor.
     pub fn get_show_filters(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_filters")?;
         x.extract()
     }
+    /// Show filters for graph editor.
     pub fn set_show_filters(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_filters", v)
     }
+    /// Show curve for per-frame average error (camera motion should be solved first).
     pub fn get_show_graph_frames(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_graph_frames")?;
         x.extract()
     }
+    /// Show curve for per-frame average error (camera motion should be solved first).
     pub fn set_show_graph_frames(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_graph_frames", v)
     }
+    /// Display speed curves for the selected tracks.
     pub fn get_show_graph_tracks_motion(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_graph_tracks_motion")?;
         x.extract()
     }
+    /// Display speed curves for the selected tracks.
     pub fn set_show_graph_tracks_motion(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_graph_tracks_motion", v)
     }
+    /// Display the reprojection error curve for selected tracks.
     pub fn get_show_graph_tracks_error(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_graph_tracks_error")?;
         x.extract()
     }
+    /// Display the reprojection error curve for selected tracks.
     pub fn set_show_graph_tracks_error(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_graph_tracks_error", v)
     }
+    /// Only include channels relating to selected objects and data.
     pub fn get_show_graph_only_selected(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_graph_only_selected")?;
         x.extract()
     }
+    /// Only include channels relating to selected objects and data.
     pub fn set_show_graph_only_selected(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_graph_only_selected", v)
     }
+    /// Include channels from objects/bone that are not visible.
     pub fn get_show_graph_hidden(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_graph_hidden")?;
         x.extract()
     }
+    /// Include channels from objects/bone that are not visible.
     pub fn set_show_graph_hidden(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_graph_hidden", v)
     }
+    /// Show red channel in the frame.
     pub fn get_show_red_channel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_red_channel")?;
         x.extract()
     }
+    /// Show red channel in the frame.
     pub fn set_show_red_channel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_red_channel", v)
     }
+    /// Show green channel in the frame.
     pub fn get_show_green_channel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_green_channel")?;
         x.extract()
     }
+    /// Show green channel in the frame.
     pub fn set_show_green_channel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_green_channel", v)
     }
+    /// Show blue channel in the frame.
     pub fn get_show_blue_channel(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_blue_channel")?;
         x.extract()
     }
+    /// Show blue channel in the frame.
     pub fn set_show_blue_channel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_blue_channel", v)
     }
+    /// Display frame in grayscale mode.
     pub fn get_use_grayscale_preview(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_grayscale_preview")?;
         x.extract()
     }
+    /// Display frame in grayscale mode.
     pub fn set_use_grayscale_preview(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_grayscale_preview", v)
     }
+    /// Show timing as a timecode instead of frames.
     pub fn get_show_seconds(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_seconds")?;
         x.extract()
     }
+    /// Show timing as a timecode instead of frames.
     pub fn set_show_seconds(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_seconds", v)
     }
+    /// Where the annotation comes from.
     pub fn get_annotation_source(&self) -> PyResult<SpaceClipEditorAnnotationSource> {
         let x = self.bound().getattr("annotation_source")?;
         x.extract()
     }
+    /// Where the annotation comes from.
     pub fn set_annotation_source(&self, v: SpaceClipEditorAnnotationSource) -> PyResult<()> {
         self.bound().setattr("annotation_source", v)
     }
+    /// 2D cursor location for this view.
     pub fn get_cursor_location(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("cursor_location")?;
         x.extract()
     }
+    /// 2D cursor location for this view.
     pub fn set_cursor_location(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("cursor_location", v)
     }
+    /// Pivot center for rotation/scaling.
     pub fn get_pivot_point(&self) -> PyResult<SpaceClipEditorPivotPoint> {
         let x = self.bound().getattr("pivot_point")?;
         x.extract()
     }
+    /// Pivot center for rotation/scaling.
     pub fn set_pivot_point(&self, v: SpaceClipEditorPivotPoint) -> PyResult<()> {
         self.bound().setattr("pivot_point", v)
     }
+    /// Show gizmos of all types.
     pub fn get_show_gizmo(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_gizmo")?;
         x.extract()
     }
+    /// Show gizmos of all types.
     pub fn set_show_gizmo(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_gizmo", v)
     }
+    /// Viewport navigation gizmo.
     pub fn get_show_gizmo_navigate(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_gizmo_navigate")?;
         x.extract()
     }
+    /// Viewport navigation gizmo.
     pub fn set_show_gizmo_navigate(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_gizmo_navigate", v)
     }
+    /// Zoom percentage.
     pub fn get_zoom_percentage(&self) -> PyResult<f32> {
         let x = self.bound().getattr("zoom_percentage")?;
         x.extract()
     }
+    /// Zoom percentage.
     pub fn set_zoom_percentage(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("zoom_percentage", v)
     }
+    /// Settings for display of overlays in the Movie Clip editor.
     pub fn get_overlay(&self) -> PyResult<SpaceClipOverlay<'py>> {
         let x = self.bound().getattr("overlay")?;
         if x.is_none() {

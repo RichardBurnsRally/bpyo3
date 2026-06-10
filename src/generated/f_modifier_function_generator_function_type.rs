@@ -20,6 +20,7 @@ pub enum FModifierFunctionGeneratorFunctionType {
     Tan,
     Sqrt,
     Ln,
+    /// sin(x) / x.
     Sinc,
 }
 impl FModifierFunctionGeneratorFunctionType {

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeCurvePrimitiveCircleMode {
+    /// Define the radius and location with three points.
     Points,
+    /// Define the radius with a float.
     Radius,
 }
 impl GeometryNodeCurvePrimitiveCircleMode {

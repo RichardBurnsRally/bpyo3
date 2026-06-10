@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeSampleCurveMode {
+    /// Find sample positions on the curve using a factor of its total length.
     Factor,
+    /// Find sample positions on the curve using a distance from its beginning.
     Length,
 }
 impl GeometryNodeSampleCurveMode {

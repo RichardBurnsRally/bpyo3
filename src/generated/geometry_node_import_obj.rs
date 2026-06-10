@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Import geometry from an OBJ file.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeImportOBJ<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

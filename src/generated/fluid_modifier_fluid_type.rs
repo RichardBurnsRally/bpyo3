@@ -16,8 +16,11 @@ use super::*;
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FluidModifierFluidType {
     None,
+    /// Container of the fluid simulation.
     Domain,
+    /// Add or remove fluid to a domain object.
     Flow,
+    /// Deflect fluids and influence the fluid flow.
     Effector,
 }
 impl FluidModifierFluidType {

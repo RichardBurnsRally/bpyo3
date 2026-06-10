@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Settings for Grease Pencil brush.
 #[derive(Clone, Debug)]
 pub struct BrushGpencilSettings<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,83 +63,106 @@ impl<'py> BrushGpencilSettings<'py> {
   pub fn unbind(self) -> BrushGpencilSettingsPy {
      BrushGpencilSettingsPy(self.0.unbind())
   }
+    /// Color strength for new strokes (affect alpha factor of color).
     pub fn get_pen_strength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pen_strength")?;
         x.extract()
     }
+    /// Color strength for new strokes (affect alpha factor of color).
     pub fn set_pen_strength(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pen_strength", v)
     }
+    /// Jitter factor of brush radius for new strokes.
     pub fn get_pen_jitter(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pen_jitter")?;
         x.extract()
     }
+    /// Jitter factor of brush radius for new strokes.
     pub fn set_pen_jitter(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pen_jitter", v)
     }
+    /// Randomness factor for pressure in new strokes.
     pub fn get_random_pressure(&self) -> PyResult<f32> {
         let x = self.bound().getattr("random_pressure")?;
         x.extract()
     }
+    /// Randomness factor for pressure in new strokes.
     pub fn set_random_pressure(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("random_pressure", v)
     }
+    /// Randomness factor strength in new strokes.
     pub fn get_random_strength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("random_strength")?;
         x.extract()
     }
+    /// Randomness factor strength in new strokes.
     pub fn set_random_strength(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("random_strength", v)
     }
+    /// Direction of the stroke at which brush gives maximal thickness (0° for horizontal).
     pub fn get_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle")?;
         x.extract()
     }
+    /// Direction of the stroke at which brush gives maximal thickness (0° for horizontal).
     pub fn set_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle", v)
     }
+    /// Reduce brush thickness by this factor when stroke is perpendicular to 'Angle' direction.
     pub fn get_angle_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle_factor")?;
         x.extract()
     }
+    /// Reduce brush thickness by this factor when stroke is perpendicular to 'Angle' direction.
     pub fn set_angle_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle_factor", v)
     }
+    /// Amount of smoothing to apply after finish newly created strokes, to reduce jitter/noise.
     pub fn get_pen_smooth_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pen_smooth_factor")?;
         x.extract()
     }
+    /// Amount of smoothing to apply after finish newly created strokes, to reduce jitter/noise.
     pub fn set_pen_smooth_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pen_smooth_factor", v)
     }
+    /// Number of times to smooth newly created strokes.
     pub fn get_pen_smooth_steps(&self) -> PyResult<i64> {
         let x = self.bound().getattr("pen_smooth_steps")?;
         x.extract()
     }
+    /// Number of times to smooth newly created strokes.
     pub fn set_pen_smooth_steps(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("pen_smooth_steps", v)
     }
+    /// Number of times to subdivide newly created strokes, for less jagged strokes.
     pub fn get_pen_subdivision_steps(&self) -> PyResult<i64> {
         let x = self.bound().getattr("pen_subdivision_steps")?;
         x.extract()
     }
+    /// Number of times to subdivide newly created strokes, for less jagged strokes.
     pub fn set_pen_subdivision_steps(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("pen_subdivision_steps", v)
     }
+    /// Factor of Simplify using adaptive algorithm.
     pub fn get_simplify_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("simplify_factor")?;
         x.extract()
     }
+    /// Factor of Simplify using adaptive algorithm.
     pub fn set_simplify_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("simplify_factor", v)
     }
+    /// Threshold in screen space used for the simplify algorithm. Points within this threshold are treated as if they were in a straight line..
     pub fn get_simplify_pixel_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("simplify_pixel_threshold")?;
         x.extract()
     }
+    /// Threshold in screen space used for the simplify algorithm. Points within this threshold are treated as if they were in a straight line..
     pub fn set_simplify_pixel_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("simplify_pixel_threshold", v)
     }
+    /// Curve used for the sensitivity.
     pub fn get_curve_sensitivity(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_sensitivity")?;
         if x.is_none() {
@@ -146,6 +170,7 @@ impl<'py> BrushGpencilSettings<'py> {
         }
         x.extract()
     }
+    /// Curve used for the strength.
     pub fn get_curve_strength(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_strength")?;
         if x.is_none() {
@@ -153,6 +178,7 @@ impl<'py> BrushGpencilSettings<'py> {
         }
         x.extract()
     }
+    /// Curve used for the jitter effect.
     pub fn get_curve_jitter(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_jitter")?;
         if x.is_none() {
@@ -160,6 +186,7 @@ impl<'py> BrushGpencilSettings<'py> {
         }
         x.extract()
     }
+    /// Curve used for modulating effect.
     pub fn get_curve_random_pressure(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_random_pressure")?;
         if x.is_none() {
@@ -167,6 +194,7 @@ impl<'py> BrushGpencilSettings<'py> {
         }
         x.extract()
     }
+    /// Curve used for modulating effect.
     pub fn get_curve_random_strength(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_random_strength")?;
         if x.is_none() {
@@ -174,6 +202,7 @@ impl<'py> BrushGpencilSettings<'py> {
         }
         x.extract()
     }
+    /// Curve used for modulating effect.
     pub fn get_curve_random_uv(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_random_uv")?;
         if x.is_none() {
@@ -181,6 +210,7 @@ impl<'py> BrushGpencilSettings<'py> {
         }
         x.extract()
     }
+    /// Curve used for modulating effect.
     pub fn get_curve_random_hue(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_random_hue")?;
         if x.is_none() {
@@ -188,6 +218,7 @@ impl<'py> BrushGpencilSettings<'py> {
         }
         x.extract()
     }
+    /// Curve used for modulating effect.
     pub fn get_curve_random_saturation(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_random_saturation")?;
         if x.is_none() {
@@ -195,6 +226,7 @@ impl<'py> BrushGpencilSettings<'py> {
         }
         x.extract()
     }
+    /// Curve used for modulating effect.
     pub fn get_curve_random_value(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("curve_random_value")?;
         if x.is_none() {
@@ -202,38 +234,48 @@ impl<'py> BrushGpencilSettings<'py> {
         }
         x.extract()
     }
+    /// Threshold to consider color transparent for filling.
     pub fn get_fill_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fill_threshold")?;
         x.extract()
     }
+    /// Threshold to consider color transparent for filling.
     pub fn set_fill_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fill_threshold", v)
     }
+    /// Factor for fill boundary accuracy, higher values are more accurate but slower.
     pub fn get_fill_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fill_factor")?;
         x.extract()
     }
+    /// Factor for fill boundary accuracy, higher values are more accurate but slower.
     pub fn set_fill_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fill_factor", v)
     }
+    /// Number of simplify steps (large values reduce fill accuracy).
     pub fn get_fill_simplify_level(&self) -> PyResult<i64> {
         let x = self.bound().getattr("fill_simplify_level")?;
         x.extract()
     }
+    /// Number of simplify steps (large values reduce fill accuracy).
     pub fn set_fill_simplify_level(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("fill_simplify_level", v)
     }
+    /// Random factor for auto-generated UV rotation.
     pub fn get_uv_random(&self) -> PyResult<f32> {
         let x = self.bound().getattr("uv_random")?;
         x.extract()
     }
+    /// Random factor for auto-generated UV rotation.
     pub fn set_uv_random(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("uv_random", v)
     }
+    /// Gradient from the center of Dot and Box strokes (set to 1 for a solid stroke).
     pub fn get_hardness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("hardness")?;
         x.extract()
     }
+    /// Gradient from the center of Dot and Box strokes (set to 1 for a solid stroke).
     pub fn set_hardness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("hardness", v)
     }
@@ -244,402 +286,516 @@ impl<'py> BrushGpencilSettings<'py> {
     pub fn set_aspect(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("aspect", v)
     }
+    /// Generated intermediate points for very fast mouse movements (Set to 0 to disable).
     pub fn get_input_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("input_samples")?;
         x.extract()
     }
+    /// Generated intermediate points for very fast mouse movements (Set to 0 to disable).
     pub fn set_input_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("input_samples", v)
     }
+    /// Amount of smoothing while drawing.
     pub fn get_active_smooth_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("active_smooth_factor")?;
         x.extract()
     }
+    /// Amount of smoothing while drawing.
     pub fn set_active_smooth_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("active_smooth_factor", v)
     }
+    /// Amount of erasing for strength.
     pub fn get_eraser_strength_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("eraser_strength_factor")?;
         x.extract()
     }
+    /// Amount of erasing for strength.
     pub fn set_eraser_strength_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("eraser_strength_factor", v)
     }
+    /// Amount of erasing for thickness.
     pub fn get_eraser_thickness_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("eraser_thickness_factor")?;
         x.extract()
     }
+    /// Amount of erasing for thickness.
     pub fn set_eraser_thickness_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("eraser_thickness_factor", v)
     }
+    /// Defines how vertex color affect to the strokes.
     pub fn get_vertex_mode(&self) -> PyResult<BrushGpencilSettingsVertexMode> {
         let x = self.bound().getattr("vertex_mode")?;
         x.extract()
     }
+    /// Defines how vertex color affect to the strokes.
     pub fn set_vertex_mode(&self, v: BrushGpencilSettingsVertexMode) -> PyResult<()> {
         self.bound().setattr("vertex_mode", v)
     }
+    /// Factor used to mix vertex color to get final color.
     pub fn get_vertex_color_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("vertex_color_factor")?;
         x.extract()
     }
+    /// Factor used to mix vertex color to get final color.
     pub fn set_vertex_color_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("vertex_color_factor", v)
     }
+    /// Random factor to modify original hue.
     pub fn get_random_hue_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("random_hue_factor")?;
         x.extract()
     }
+    /// Random factor to modify original hue.
     pub fn set_random_hue_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("random_hue_factor", v)
     }
+    /// Random factor to modify original saturation.
     pub fn get_random_saturation_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("random_saturation_factor")?;
         x.extract()
     }
+    /// Random factor to modify original saturation.
     pub fn set_random_saturation_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("random_saturation_factor", v)
     }
+    /// Random factor to modify original value.
     pub fn get_random_value_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("random_value_factor")?;
         x.extract()
     }
+    /// Random factor to modify original value.
     pub fn set_random_value_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("random_value_factor", v)
     }
+    /// Strokes end extension for closing gaps, use zero to disable.
     pub fn get_extend_stroke_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("extend_stroke_factor")?;
         x.extract()
     }
+    /// Strokes end extension for closing gaps, use zero to disable.
     pub fn set_extend_stroke_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("extend_stroke_factor", v)
     }
+    /// Types of stroke extensions used for closing gaps.
     pub fn get_fill_extend_mode(&self) -> PyResult<BrushGpencilSettingsFillExtendMode> {
         let x = self.bound().getattr("fill_extend_mode")?;
         x.extract()
     }
+    /// Types of stroke extensions used for closing gaps.
     pub fn set_fill_extend_mode(&self, v: BrushGpencilSettingsFillExtendMode) -> PyResult<()> {
         self.bound().setattr("fill_extend_mode", v)
     }
+    /// Number of pixels to expand or contract fill area.
     pub fn get_dilate(&self) -> PyResult<i64> {
         let x = self.bound().getattr("dilate")?;
         x.extract()
     }
+    /// Number of pixels to expand or contract fill area.
     pub fn set_dilate(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("dilate", v)
     }
+    /// Thickness of the outline stroke relative to current brush thickness.
     pub fn get_outline_thickness_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("outline_thickness_factor")?;
         x.extract()
     }
+    /// Thickness of the outline stroke relative to current brush thickness.
     pub fn set_outline_thickness_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("outline_thickness_factor", v)
     }
+    /// Use tablet pressure.
     pub fn get_use_pressure(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pressure")?;
         x.extract()
     }
+    /// Use tablet pressure.
     pub fn set_use_pressure(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pressure", v)
     }
+    /// Use tablet pressure for color strength.
     pub fn get_use_strength_pressure(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_strength_pressure")?;
         x.extract()
     }
+    /// Use tablet pressure for color strength.
     pub fn set_use_strength_pressure(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_strength_pressure", v)
     }
+    /// Use tablet pressure for jitter.
     pub fn get_use_jitter_pressure(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_jitter_pressure")?;
         x.extract()
     }
+    /// Use tablet pressure for jitter.
     pub fn set_use_jitter_pressure(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_jitter_pressure", v)
     }
+    /// Use randomness at stroke level.
     pub fn get_use_stroke_random_hue(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stroke_random_hue")?;
         x.extract()
     }
+    /// Use randomness at stroke level.
     pub fn set_use_stroke_random_hue(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stroke_random_hue", v)
     }
+    /// Use randomness at stroke level.
     pub fn get_use_stroke_random_sat(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stroke_random_sat")?;
         x.extract()
     }
+    /// Use randomness at stroke level.
     pub fn set_use_stroke_random_sat(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stroke_random_sat", v)
     }
+    /// Use randomness at stroke level.
     pub fn get_use_stroke_random_val(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stroke_random_val")?;
         x.extract()
     }
+    /// Use randomness at stroke level.
     pub fn set_use_stroke_random_val(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stroke_random_val", v)
     }
+    /// Use randomness at stroke level.
     pub fn get_use_stroke_random_radius(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stroke_random_radius")?;
         x.extract()
     }
+    /// Use randomness at stroke level.
     pub fn set_use_stroke_random_radius(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stroke_random_radius", v)
     }
+    /// Use randomness at stroke level.
     pub fn get_use_stroke_random_strength(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stroke_random_strength")?;
         x.extract()
     }
+    /// Use randomness at stroke level.
     pub fn set_use_stroke_random_strength(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stroke_random_strength", v)
     }
+    /// Use randomness at stroke level.
     pub fn get_use_stroke_random_uv(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_stroke_random_uv")?;
         x.extract()
     }
+    /// Use randomness at stroke level.
     pub fn set_use_stroke_random_uv(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_stroke_random_uv", v)
     }
+    /// Use pressure to modulate randomness.
     pub fn get_use_random_press_hue(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_random_press_hue")?;
         x.extract()
     }
+    /// Use pressure to modulate randomness.
     pub fn set_use_random_press_hue(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_random_press_hue", v)
     }
+    /// Use pressure to modulate randomness.
     pub fn get_use_random_press_sat(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_random_press_sat")?;
         x.extract()
     }
+    /// Use pressure to modulate randomness.
     pub fn set_use_random_press_sat(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_random_press_sat", v)
     }
+    /// Use pressure to modulate randomness.
     pub fn get_use_random_press_val(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_random_press_val")?;
         x.extract()
     }
+    /// Use pressure to modulate randomness.
     pub fn set_use_random_press_val(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_random_press_val", v)
     }
+    /// Use pressure to modulate randomness.
     pub fn get_use_random_press_radius(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_random_press_radius")?;
         x.extract()
     }
+    /// Use pressure to modulate randomness.
     pub fn set_use_random_press_radius(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_random_press_radius", v)
     }
+    /// Use pressure to modulate randomness.
     pub fn get_use_random_press_strength(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_random_press_strength")?;
         x.extract()
     }
+    /// Use pressure to modulate randomness.
     pub fn set_use_random_press_strength(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_random_press_strength", v)
     }
+    /// Use pressure to modulate randomness.
     pub fn get_use_random_press_uv(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_random_press_uv")?;
         x.extract()
     }
+    /// Use pressure to modulate randomness.
     pub fn set_use_random_press_uv(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_random_press_uv", v)
     }
+    /// Draw lines with a delay to allow smooth strokes (press Shift key to override while drawing).
     pub fn get_use_settings_stabilizer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_settings_stabilizer")?;
         x.extract()
     }
+    /// Draw lines with a delay to allow smooth strokes (press Shift key to override while drawing).
     pub fn set_use_settings_stabilizer(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_settings_stabilizer", v)
     }
+    /// Eraser Mode.
     pub fn get_eraser_mode(&self) -> PyResult<BrushGpencilSettingsEraserMode> {
         let x = self.bound().getattr("eraser_mode")?;
         x.extract()
     }
+    /// Eraser Mode.
     pub fn set_eraser_mode(&self, v: BrushGpencilSettingsEraserMode) -> PyResult<()> {
         self.bound().setattr("eraser_mode", v)
     }
+    /// The shape of the start and end of the stroke.
     pub fn get_caps_type(&self) -> PyResult<BrushGpencilSettingsCapsType> {
         let x = self.bound().getattr("caps_type")?;
         x.extract()
     }
+    /// The shape of the start and end of the stroke.
     pub fn set_caps_type(&self, v: BrushGpencilSettingsCapsType) -> PyResult<()> {
         self.bound().setattr("caps_type", v)
     }
+    /// Mode to draw boundary limits.
     pub fn get_fill_draw_mode(&self) -> PyResult<BrushGpencilSettingsFillDrawMode> {
         let x = self.bound().getattr("fill_draw_mode")?;
         x.extract()
     }
+    /// Mode to draw boundary limits.
     pub fn set_fill_draw_mode(&self, v: BrushGpencilSettingsFillDrawMode) -> PyResult<()> {
         self.bound().setattr("fill_draw_mode", v)
     }
+    /// Layers used as boundaries.
     pub fn get_fill_layer_mode(&self) -> PyResult<BrushGpencilSettingsFillLayerMode> {
         let x = self.bound().getattr("fill_layer_mode")?;
         x.extract()
     }
+    /// Layers used as boundaries.
     pub fn set_fill_layer_mode(&self, v: BrushGpencilSettingsFillLayerMode) -> PyResult<()> {
         self.bound().setattr("fill_layer_mode", v)
     }
+    /// Direction of the fill.
     pub fn get_fill_direction(&self) -> PyResult<BrushGpencilSettingsFillDirection> {
         let x = self.bound().getattr("fill_direction")?;
         x.extract()
     }
+    /// Direction of the fill.
     pub fn set_fill_direction(&self, v: BrushGpencilSettingsFillDirection) -> PyResult<()> {
         self.bound().setattr("fill_direction", v)
     }
+    /// Pin the mode to the brush.
     pub fn get_pin_draw_mode(&self) -> PyResult<bool> {
         let x = self.bound().getattr("pin_draw_mode")?;
         x.extract()
     }
+    /// Pin the mode to the brush.
     pub fn set_pin_draw_mode(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("pin_draw_mode", v)
     }
+    /// Preselected mode when using this brush.
     pub fn get_brush_draw_mode(&self) -> PyResult<BrushGpencilSettingsBrushDrawMode> {
         let x = self.bound().getattr("brush_draw_mode")?;
         x.extract()
     }
+    /// Preselected mode when using this brush.
     pub fn set_brush_draw_mode(&self, v: BrushGpencilSettingsBrushDrawMode) -> PyResult<()> {
         self.bound().setattr("brush_draw_mode", v)
     }
+    /// Trim intersecting stroke ends.
     pub fn get_use_trim(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_trim")?;
         x.extract()
     }
+    /// Trim intersecting stroke ends.
     pub fn set_use_trim(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_trim", v)
     }
+    /// Convert stroke to outline.
     pub fn get_use_settings_outline(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_settings_outline")?;
         x.extract()
     }
+    /// Convert stroke to outline.
     pub fn set_use_settings_outline(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_settings_outline", v)
     }
+    /// The brush affects the position of the point.
     pub fn get_use_edit_position(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_edit_position")?;
         x.extract()
     }
+    /// The brush affects the position of the point.
     pub fn set_use_edit_position(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_edit_position", v)
     }
+    /// The brush affects the color strength of the point.
     pub fn get_use_edit_strength(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_edit_strength")?;
         x.extract()
     }
+    /// The brush affects the color strength of the point.
     pub fn set_use_edit_strength(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_edit_strength", v)
     }
+    /// The brush affects the thickness of the point.
     pub fn get_use_edit_thickness(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_edit_thickness")?;
         x.extract()
     }
+    /// The brush affects the thickness of the point.
     pub fn set_use_edit_thickness(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_edit_thickness", v)
     }
+    /// The brush affects the UV rotation of the point.
     pub fn get_use_edit_uv(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_edit_uv")?;
         x.extract()
     }
+    /// The brush affects the UV rotation of the point.
     pub fn set_use_edit_uv(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_edit_uv", v)
     }
+    /// Material used for strokes drawn using this brush.
     pub fn get_material(&self) -> PyResult<Option<Material<'py>>> {
         let x = self.bound().getattr("material")?;
         x.extract()
     }
+    /// Material used for strokes drawn using this brush.
     pub fn set_material(&self, v: Option<&Material<'py>>) -> PyResult<()> {
         self.bound().setattr("material", v)
     }
+    /// Material used for secondary uses for this brush.
     pub fn get_material_alt(&self) -> PyResult<Option<Material<'py>>> {
         let x = self.bound().getattr("material_alt")?;
         x.extract()
     }
+    /// Material used for secondary uses for this brush.
     pub fn set_material_alt(&self, v: Option<&Material<'py>>) -> PyResult<()> {
         self.bound().setattr("material_alt", v)
     }
+    /// Show help lines for filling to see boundaries.
     pub fn get_show_fill_boundary(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_fill_boundary")?;
         x.extract()
     }
+    /// Show help lines for filling to see boundaries.
     pub fn set_show_fill_boundary(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_fill_boundary", v)
     }
+    /// Show help lines for stroke extension.
     pub fn get_show_fill_extend(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_fill_extend")?;
         x.extract()
     }
+    /// Show help lines for stroke extension.
     pub fn set_show_fill_extend(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_fill_extend", v)
     }
+    /// Check if extend lines collide with strokes.
     pub fn get_use_collide_strokes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_collide_strokes")?;
         x.extract()
     }
+    /// Check if extend lines collide with strokes.
     pub fn set_use_collide_strokes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_collide_strokes", v)
     }
+    /// Show transparent lines to use as boundary for filling.
     pub fn get_show_fill(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_fill")?;
         x.extract()
     }
+    /// Show transparent lines to use as boundary for filling.
     pub fn set_show_fill(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_fill", v)
     }
+    /// Automatically remove fill guide strokes after fill operation.
     pub fn get_use_auto_remove_fill_guides(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_remove_fill_guides")?;
         x.extract()
     }
+    /// Automatically remove fill guide strokes after fill operation.
     pub fn set_use_auto_remove_fill_guides(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_remove_fill_guides", v)
     }
+    /// Fill only visible areas in viewport.
     pub fn get_use_fill_limit(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_fill_limit")?;
         x.extract()
     }
+    /// Fill only visible areas in viewport.
     pub fn set_use_fill_limit(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_fill_limit", v)
     }
+    /// Additional post processing options for new strokes.
     pub fn get_use_settings_postprocess(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_settings_postprocess")?;
         x.extract()
     }
+    /// Additional post processing options for new strokes.
     pub fn set_use_settings_postprocess(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_settings_postprocess", v)
     }
+    /// Random brush settings.
     pub fn get_use_settings_random(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_settings_random")?;
         x.extract()
     }
+    /// Random brush settings.
     pub fn set_use_settings_random(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_settings_random", v)
     }
+    /// Keep material assigned to brush.
     pub fn get_use_material_pin(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_material_pin")?;
         x.extract()
     }
+    /// Keep material assigned to brush.
     pub fn set_use_material_pin(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_material_pin", v)
     }
+    /// Do not display fill color while drawing the stroke.
     pub fn get_show_lasso(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_lasso")?;
         x.extract()
     }
+    /// Do not display fill color while drawing the stroke.
     pub fn set_show_lasso(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_lasso", v)
     }
+    /// Erase only strokes visible and not occluded.
     pub fn get_use_occlude_eraser(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_occlude_eraser")?;
         x.extract()
     }
+    /// Erase only strokes visible and not occluded.
     pub fn set_use_occlude_eraser(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_occlude_eraser", v)
     }
+    /// Keep the caps as they are and don't flatten them when erasing.
     pub fn get_use_keep_caps_eraser(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_keep_caps_eraser")?;
         x.extract()
     }
+    /// Keep the caps as they are and don't flatten them when erasing.
     pub fn set_use_keep_caps_eraser(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_keep_caps_eraser", v)
     }
+    /// Only edit the active layer of the object.
     pub fn get_use_active_layer_only(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_active_layer_only")?;
         x.extract()
     }
+    /// Only edit the active layer of the object.
     pub fn set_use_active_layer_only(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_active_layer_only", v)
     }

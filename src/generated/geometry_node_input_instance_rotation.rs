@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the rotation of each instance in the geometry.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputInstanceRotation<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

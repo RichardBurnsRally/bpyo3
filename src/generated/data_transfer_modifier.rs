@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Modifier transferring some data from a source mesh.
 #[derive(Clone, Debug)]
 pub struct DataTransferModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,213 +64,273 @@ impl<'py> DataTransferModifier<'py> {
   pub fn unbind(self) -> DataTransferModifierPy {
      DataTransferModifierPy(self.0.unbind())
   }
+    /// Object to transfer data from.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
+    /// Object to transfer data from.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
+    /// Evaluate source and destination meshes in global space.
     pub fn get_use_object_transform(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_object_transform")?;
         x.extract()
     }
+    /// Evaluate source and destination meshes in global space.
     pub fn set_use_object_transform(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_object_transform", v)
     }
+    /// Enable vertex data transfer.
     pub fn get_use_vert_data(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_vert_data")?;
         x.extract()
     }
+    /// Enable vertex data transfer.
     pub fn set_use_vert_data(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_vert_data", v)
     }
+    /// Enable edge data transfer.
     pub fn get_use_edge_data(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_edge_data")?;
         x.extract()
     }
+    /// Enable edge data transfer.
     pub fn set_use_edge_data(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_edge_data", v)
     }
+    /// Enable face corner data transfer.
     pub fn get_use_loop_data(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_loop_data")?;
         x.extract()
     }
+    /// Enable face corner data transfer.
     pub fn set_use_loop_data(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_loop_data", v)
     }
+    /// Enable face data transfer.
     pub fn get_use_poly_data(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_poly_data")?;
         x.extract()
     }
+    /// Enable face data transfer.
     pub fn set_use_poly_data(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_poly_data", v)
     }
+    /// Which vertex data layers to transfer.
     pub fn get_data_types_verts(&self) -> PyResult<HashSet<DataTransferModifierDataTypesVerts>> {
         let x = self.bound().getattr("data_types_verts")?;
         x.extract()
     }
+    /// Which vertex data layers to transfer.
     pub fn set_data_types_verts(&self, v: HashSet<DataTransferModifierDataTypesVerts>) -> PyResult<()> {
         self.bound().setattr("data_types_verts", v)
     }
+    /// Which edge data layers to transfer.
     pub fn get_data_types_edges(&self) -> PyResult<HashSet<DataTransferModifierDataTypesEdges>> {
         let x = self.bound().getattr("data_types_edges")?;
         x.extract()
     }
+    /// Which edge data layers to transfer.
     pub fn set_data_types_edges(&self, v: HashSet<DataTransferModifierDataTypesEdges>) -> PyResult<()> {
         self.bound().setattr("data_types_edges", v)
     }
+    /// Which face corner data layers to transfer.
     pub fn get_data_types_loops(&self) -> PyResult<HashSet<DataTransferModifierDataTypesLoops>> {
         let x = self.bound().getattr("data_types_loops")?;
         x.extract()
     }
+    /// Which face corner data layers to transfer.
     pub fn set_data_types_loops(&self, v: HashSet<DataTransferModifierDataTypesLoops>) -> PyResult<()> {
         self.bound().setattr("data_types_loops", v)
     }
+    /// Which face data layers to transfer.
     pub fn get_data_types_polys(&self) -> PyResult<HashSet<DataTransferModifierDataTypesPolys>> {
         let x = self.bound().getattr("data_types_polys")?;
         x.extract()
     }
+    /// Which face data layers to transfer.
     pub fn set_data_types_polys(&self, v: HashSet<DataTransferModifierDataTypesPolys>) -> PyResult<()> {
         self.bound().setattr("data_types_polys", v)
     }
+    /// Method used to map source vertices to destination ones.
     pub fn get_vert_mapping(&self) -> PyResult<DtMethodVertexItems> {
         let x = self.bound().getattr("vert_mapping")?;
         x.extract()
     }
+    /// Method used to map source vertices to destination ones.
     pub fn set_vert_mapping(&self, v: DtMethodVertexItems) -> PyResult<()> {
         self.bound().setattr("vert_mapping", v)
     }
+    /// Method used to map source edges to destination ones.
     pub fn get_edge_mapping(&self) -> PyResult<DtMethodEdgeItems> {
         let x = self.bound().getattr("edge_mapping")?;
         x.extract()
     }
+    /// Method used to map source edges to destination ones.
     pub fn set_edge_mapping(&self, v: DtMethodEdgeItems) -> PyResult<()> {
         self.bound().setattr("edge_mapping", v)
     }
+    /// Method used to map source faces' corners to destination ones.
     pub fn get_loop_mapping(&self) -> PyResult<DtMethodLoopItems> {
         let x = self.bound().getattr("loop_mapping")?;
         x.extract()
     }
+    /// Method used to map source faces' corners to destination ones.
     pub fn set_loop_mapping(&self, v: DtMethodLoopItems) -> PyResult<()> {
         self.bound().setattr("loop_mapping", v)
     }
+    /// Method used to map source faces to destination ones.
     pub fn get_poly_mapping(&self) -> PyResult<DtMethodPolyItems> {
         let x = self.bound().getattr("poly_mapping")?;
         x.extract()
     }
+    /// Method used to map source faces to destination ones.
     pub fn set_poly_mapping(&self, v: DtMethodPolyItems) -> PyResult<()> {
         self.bound().setattr("poly_mapping", v)
     }
+    /// Source elements must be closer than given distance from destination one.
     pub fn get_use_max_distance(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_max_distance")?;
         x.extract()
     }
+    /// Source elements must be closer than given distance from destination one.
     pub fn set_use_max_distance(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_max_distance", v)
     }
+    /// Maximum allowed distance between source and destination element, for non-topology mappings.
     pub fn get_max_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("max_distance")?;
         x.extract()
     }
+    /// Maximum allowed distance between source and destination element, for non-topology mappings.
     pub fn set_max_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("max_distance", v)
     }
+    /// 'Width' of rays (especially useful when raycasting against vertices or edges).
     pub fn get_ray_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ray_radius")?;
         x.extract()
     }
+    /// 'Width' of rays (especially useful when raycasting against vertices or edges).
     pub fn set_ray_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ray_radius", v)
     }
+    /// Factor controlling precision of islands handling (typically, 0.1 should be enough, higher values can make things really slow).
     pub fn get_islands_precision(&self) -> PyResult<f32> {
         let x = self.bound().getattr("islands_precision")?;
         x.extract()
     }
+    /// Factor controlling precision of islands handling (typically, 0.1 should be enough, higher values can make things really slow).
     pub fn set_islands_precision(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("islands_precision", v)
     }
+    /// Which layers to transfer, in case of multi-layers types.
     pub fn get_layers_vgroup_select_src(&self) -> PyResult<DtLayersSelectSrcItems> {
         let x = self.bound().getattr("layers_vgroup_select_src")?;
         x.extract()
     }
+    /// Which layers to transfer, in case of multi-layers types.
     pub fn set_layers_vgroup_select_src(&self, v: DtLayersSelectSrcItems) -> PyResult<()> {
         self.bound().setattr("layers_vgroup_select_src", v)
     }
+    /// Which layers to transfer, in case of multi-layers types.
     pub fn get_layers_vcol_vert_select_src(&self) -> PyResult<DtLayersSelectSrcItems> {
         let x = self.bound().getattr("layers_vcol_vert_select_src")?;
         x.extract()
     }
+    /// Which layers to transfer, in case of multi-layers types.
     pub fn set_layers_vcol_vert_select_src(&self, v: DtLayersSelectSrcItems) -> PyResult<()> {
         self.bound().setattr("layers_vcol_vert_select_src", v)
     }
+    /// Which layers to transfer, in case of multi-layers types.
     pub fn get_layers_vcol_loop_select_src(&self) -> PyResult<DtLayersSelectSrcItems> {
         let x = self.bound().getattr("layers_vcol_loop_select_src")?;
         x.extract()
     }
+    /// Which layers to transfer, in case of multi-layers types.
     pub fn set_layers_vcol_loop_select_src(&self, v: DtLayersSelectSrcItems) -> PyResult<()> {
         self.bound().setattr("layers_vcol_loop_select_src", v)
     }
+    /// Which layers to transfer, in case of multi-layers types.
     pub fn get_layers_uv_select_src(&self) -> PyResult<DtLayersSelectSrcItems> {
         let x = self.bound().getattr("layers_uv_select_src")?;
         x.extract()
     }
+    /// Which layers to transfer, in case of multi-layers types.
     pub fn set_layers_uv_select_src(&self, v: DtLayersSelectSrcItems) -> PyResult<()> {
         self.bound().setattr("layers_uv_select_src", v)
     }
+    /// How to match source and destination layers.
     pub fn get_layers_vgroup_select_dst(&self) -> PyResult<DtLayersSelectDstItems> {
         let x = self.bound().getattr("layers_vgroup_select_dst")?;
         x.extract()
     }
+    /// How to match source and destination layers.
     pub fn set_layers_vgroup_select_dst(&self, v: DtLayersSelectDstItems) -> PyResult<()> {
         self.bound().setattr("layers_vgroup_select_dst", v)
     }
+    /// How to match source and destination layers.
     pub fn get_layers_vcol_vert_select_dst(&self) -> PyResult<DtLayersSelectDstItems> {
         let x = self.bound().getattr("layers_vcol_vert_select_dst")?;
         x.extract()
     }
+    /// How to match source and destination layers.
     pub fn set_layers_vcol_vert_select_dst(&self, v: DtLayersSelectDstItems) -> PyResult<()> {
         self.bound().setattr("layers_vcol_vert_select_dst", v)
     }
+    /// How to match source and destination layers.
     pub fn get_layers_vcol_loop_select_dst(&self) -> PyResult<DtLayersSelectDstItems> {
         let x = self.bound().getattr("layers_vcol_loop_select_dst")?;
         x.extract()
     }
+    /// How to match source and destination layers.
     pub fn set_layers_vcol_loop_select_dst(&self, v: DtLayersSelectDstItems) -> PyResult<()> {
         self.bound().setattr("layers_vcol_loop_select_dst", v)
     }
+    /// How to match source and destination layers.
     pub fn get_layers_uv_select_dst(&self) -> PyResult<DtLayersSelectDstItems> {
         let x = self.bound().getattr("layers_uv_select_dst")?;
         x.extract()
     }
+    /// How to match source and destination layers.
     pub fn set_layers_uv_select_dst(&self, v: DtLayersSelectDstItems) -> PyResult<()> {
         self.bound().setattr("layers_uv_select_dst", v)
     }
+    /// How to affect destination elements with source values.
     pub fn get_mix_mode(&self) -> PyResult<DtMixModeItems> {
         let x = self.bound().getattr("mix_mode")?;
         x.extract()
     }
+    /// How to affect destination elements with source values.
     pub fn set_mix_mode(&self, v: DtMixModeItems) -> PyResult<()> {
         self.bound().setattr("mix_mode", v)
     }
+    /// Factor to use when applying data to destination (exact behavior depends on mix mode, multiplied with weights from vertex group when defined).
     pub fn get_mix_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("mix_factor")?;
         x.extract()
     }
+    /// Factor to use when applying data to destination (exact behavior depends on mix mode, multiplied with weights from vertex group when defined).
     pub fn set_mix_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("mix_factor", v)
     }
+    /// Vertex group name for selecting the affected areas.
     pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
+    /// Vertex group name for selecting the affected areas.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
+    /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
+    /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }

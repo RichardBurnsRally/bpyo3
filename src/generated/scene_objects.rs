@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// All of the scene objects.
 #[derive(Clone, Debug)]
 pub struct SceneObjects<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

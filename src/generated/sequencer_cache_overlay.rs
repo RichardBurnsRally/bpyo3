@@ -62,24 +62,30 @@ impl<'py> SequencerCacheOverlay<'py> {
   pub fn unbind(self) -> SequencerCacheOverlayPy {
      SequencerCacheOverlayPy(self.0.unbind())
   }
+    /// Visualize cached images on the timeline.
     pub fn get_show_cache(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_cache")?;
         x.extract()
     }
+    /// Visualize cached images on the timeline.
     pub fn set_show_cache(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_cache", v)
     }
+    /// Visualize cached complete frames.
     pub fn get_show_cache_final_out(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_cache_final_out")?;
         x.extract()
     }
+    /// Visualize cached complete frames.
     pub fn set_show_cache_final_out(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_cache_final_out", v)
     }
+    /// Visualize cached raw images.
     pub fn get_show_cache_raw(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_cache_raw")?;
         x.extract()
     }
+    /// Visualize cached raw images.
     pub fn set_show_cache_raw(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_cache_raw", v)
     }

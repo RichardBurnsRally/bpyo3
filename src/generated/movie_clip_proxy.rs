@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Proxy parameters for a movie clip.
 #[derive(Clone, Debug)]
 pub struct MovieClipProxy<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,73 +63,93 @@ impl<'py> MovieClipProxy<'py> {
   pub fn unbind(self) -> MovieClipProxyPy {
      MovieClipProxyPy(self.0.unbind())
   }
+    /// Build proxy resolution 25% of the original footage dimension.
     pub fn get_build_25(&self) -> PyResult<bool> {
         let x = self.bound().getattr("build_25")?;
         x.extract()
     }
+    /// Build proxy resolution 25% of the original footage dimension.
     pub fn set_build_25(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("build_25", v)
     }
+    /// Build proxy resolution 50% of the original footage dimension.
     pub fn get_build_50(&self) -> PyResult<bool> {
         let x = self.bound().getattr("build_50")?;
         x.extract()
     }
+    /// Build proxy resolution 50% of the original footage dimension.
     pub fn set_build_50(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("build_50", v)
     }
+    /// Build proxy resolution 75% of the original footage dimension.
     pub fn get_build_75(&self) -> PyResult<bool> {
         let x = self.bound().getattr("build_75")?;
         x.extract()
     }
+    /// Build proxy resolution 75% of the original footage dimension.
     pub fn set_build_75(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("build_75", v)
     }
+    /// Build proxy resolution 100% of the original footage dimension.
     pub fn get_build_100(&self) -> PyResult<bool> {
         let x = self.bound().getattr("build_100")?;
         x.extract()
     }
+    /// Build proxy resolution 100% of the original footage dimension.
     pub fn set_build_100(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("build_100", v)
     }
+    /// Build proxy resolution 25% of the original undistorted footage dimension.
     pub fn get_build_undistorted_25(&self) -> PyResult<bool> {
         let x = self.bound().getattr("build_undistorted_25")?;
         x.extract()
     }
+    /// Build proxy resolution 25% of the original undistorted footage dimension.
     pub fn set_build_undistorted_25(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("build_undistorted_25", v)
     }
+    /// Build proxy resolution 50% of the original undistorted footage dimension.
     pub fn get_build_undistorted_50(&self) -> PyResult<bool> {
         let x = self.bound().getattr("build_undistorted_50")?;
         x.extract()
     }
+    /// Build proxy resolution 50% of the original undistorted footage dimension.
     pub fn set_build_undistorted_50(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("build_undistorted_50", v)
     }
+    /// Build proxy resolution 75% of the original undistorted footage dimension.
     pub fn get_build_undistorted_75(&self) -> PyResult<bool> {
         let x = self.bound().getattr("build_undistorted_75")?;
         x.extract()
     }
+    /// Build proxy resolution 75% of the original undistorted footage dimension.
     pub fn set_build_undistorted_75(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("build_undistorted_75", v)
     }
+    /// Build proxy resolution 100% of the original undistorted footage dimension.
     pub fn get_build_undistorted_100(&self) -> PyResult<bool> {
         let x = self.bound().getattr("build_undistorted_100")?;
         x.extract()
     }
+    /// Build proxy resolution 100% of the original undistorted footage dimension.
     pub fn set_build_undistorted_100(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("build_undistorted_100", v)
     }
+    /// Build record run time code index.
     pub fn get_build_record_run(&self) -> PyResult<bool> {
         let x = self.bound().getattr("build_record_run")?;
         x.extract()
     }
+    /// Build record run time code index.
     pub fn set_build_record_run(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("build_record_run", v)
     }
+    /// JPEG quality of proxy images.
     pub fn get_quality(&self) -> PyResult<i64> {
         let x = self.bound().getattr("quality")?;
         x.extract()
     }
+    /// JPEG quality of proxy images.
     pub fn set_quality(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("quality", v)
     }
@@ -139,10 +160,12 @@ impl<'py> MovieClipProxy<'py> {
     pub fn set_timecode(&self, v: MovieClipProxyTimecode) -> PyResult<()> {
         self.bound().setattr("timecode", v)
     }
+    /// Location to store the proxy files.
     pub fn get_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("directory")?;
         x.extract()
     }
+    /// Location to store the proxy files.
     pub fn set_directory(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("directory", v)
     }

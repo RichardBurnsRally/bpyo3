@@ -260,6 +260,7 @@ impl BpyPropCollectionTarget for SetFModifierTarget {
     }
 }
 
+/// Modifier for values of F-Curve.
 #[derive(Clone, Debug)]
 pub struct FModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -311,89 +312,114 @@ impl<'py> FModifier<'py> {
      FModifierPy(self.0.unbind())
   }
 }
+/// Modifier for values of F-Curve.
 pub trait IsFModifier<'py>: BpyStruct<'py> {
+    /// F-Curve Modifier name.
     fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// F-Curve Modifier name.
     fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// F-Curve Modifier Type.
     fn get_type(&self) -> PyResult<FmodifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// F-Curve Modifier's panel is expanded in UI.
     fn get_show_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_expanded")?;
         x.extract()
     }
+    /// F-Curve Modifier's panel is expanded in UI.
     fn set_show_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_expanded", v)
     }
+    /// Enable F-Curve modifier evaluation.
     fn get_mute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mute")?;
         x.extract()
     }
+    /// Enable F-Curve modifier evaluation.
     fn set_mute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mute", v)
     }
+    /// F-Curve Modifier has invalid settings and will not be evaluated.
     fn get_is_valid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_valid")?;
         x.extract()
     }
+    /// F-Curve modifier will show settings in the editor.
     fn get_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// F-Curve modifier will show settings in the editor.
     fn set_active(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// F-Curve Modifier is only applied for the specified frame range to help mask off effects in order to chain them.
     fn get_use_restricted_range(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_restricted_range")?;
         x.extract()
     }
+    /// F-Curve Modifier is only applied for the specified frame range to help mask off effects in order to chain them.
     fn set_use_restricted_range(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_restricted_range", v)
     }
+    /// Frame that modifier's influence starts (if Restrict Frame Range is in use).
     fn get_frame_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
+    /// Frame that modifier's influence starts (if Restrict Frame Range is in use).
     fn set_frame_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
+    /// Frame that modifier's influence ends (if Restrict Frame Range is in use).
     fn get_frame_end(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
+    /// Frame that modifier's influence ends (if Restrict Frame Range is in use).
     fn set_frame_end(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
+    /// Number of frames from start frame for influence to take effect.
     fn get_blend_in(&self) -> PyResult<f32> {
         let x = self.bound().getattr("blend_in")?;
         x.extract()
     }
+    /// Number of frames from start frame for influence to take effect.
     fn set_blend_in(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("blend_in", v)
     }
+    /// Number of frames from end frame for influence to fade out.
     fn get_blend_out(&self) -> PyResult<f32> {
         let x = self.bound().getattr("blend_out")?;
         x.extract()
     }
+    /// Number of frames from end frame for influence to fade out.
     fn set_blend_out(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("blend_out", v)
     }
+    /// F-Curve Modifier's effects will be tempered by a default factor.
     fn get_use_influence(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_influence")?;
         x.extract()
     }
+    /// F-Curve Modifier's effects will be tempered by a default factor.
     fn set_use_influence(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_influence", v)
     }
+    /// Amount of influence F-Curve Modifier will have when not fading in/out.
     fn get_influence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("influence")?;
         x.extract()
     }
+    /// Amount of influence F-Curve Modifier will have when not fading in/out.
     fn set_influence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("influence", v)
     }

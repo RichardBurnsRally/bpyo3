@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create a matte from an object or material index pass.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeIDMask<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

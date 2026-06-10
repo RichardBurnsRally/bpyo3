@@ -15,16 +15,27 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum DriverTargetRotationModeItems {
+    /// Euler using the rotation order of the target.
     Auto,
+    /// Euler using the XYZ rotation order.
     Xyz,
+    /// Euler using the XZY rotation order.
     Xzy,
+    /// Euler using the YXZ rotation order.
     Yxz,
+    /// Euler using the YZX rotation order.
     Yzx,
+    /// Euler using the ZXY rotation order.
     Zxy,
+    /// Euler using the ZYX rotation order.
     Zyx,
+    /// Quaternion rotation.
     Quaternion,
+    /// Decompose into a swing rotation to aim the X axis, followed by twist around it.
     SwingTwistX,
+    /// Decompose into a swing rotation to aim the Y axis, followed by twist around it.
     SwingTwistY,
+    /// Decompose into a swing rotation to aim the Z axis, followed by twist around it.
     SwingTwistZ,
 }
 impl DriverTargetRotationModeItems {

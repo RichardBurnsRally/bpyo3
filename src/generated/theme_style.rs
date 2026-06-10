@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetThemeStyleTarget {
     }
 }
 
+/// Theme settings for style sets.
 #[derive(Clone, Debug)]
 pub struct ThemeStyle<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

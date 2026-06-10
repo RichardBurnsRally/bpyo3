@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create separate geometries containing the elements from the same group.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSplitToInstances<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeSplitToInstances<'py> {
   pub fn unbind(self) -> GeometryNodeSplitToInstancesPy {
      GeometryNodeSplitToInstancesPy(self.0.unbind())
   }
+    /// Attribute domain for the Selection and Group ID inputs.
     pub fn get_domain(&self) -> PyResult<AttributeDomainWithoutCornerItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
+    /// Attribute domain for the Selection and Group ID inputs.
     pub fn set_domain(&self, v: AttributeDomainWithoutCornerItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }

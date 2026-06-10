@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetEQCurveMappingDataTarget {
     }
 }
 
+/// EQCurveMappingData.
 #[derive(Clone, Debug)]
 pub struct EQCurveMappingData<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

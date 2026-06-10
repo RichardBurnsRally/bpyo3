@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RenderSettingsCompositorPrecision {
+    /// Full precision for final renders, half precision otherwise.
     Auto,
+    /// Full precision.
     Full,
 }
 impl RenderSettingsCompositorPrecision {

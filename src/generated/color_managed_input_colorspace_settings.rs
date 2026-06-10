@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Input color space settings.
 #[derive(Clone, Debug)]
 pub struct ColorManagedInputColorspaceSettings<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,17 +63,21 @@ impl<'py> ColorManagedInputColorspaceSettings<'py> {
   pub fn unbind(self) -> ColorManagedInputColorspaceSettingsPy {
      ColorManagedInputColorspaceSettingsPy(self.0.unbind())
   }
+    /// Color space in the image file, to convert to and from when saving and loading the image.
     pub fn get_name(&self) -> PyResult<ColorSpaceConvertDefaultItems> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Color space in the image file, to convert to and from when saving and loading the image.
     pub fn set_name(&self, v: ColorSpaceConvertDefaultItems) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Treat image as non-color data without color management, like normal or displacement maps.
     pub fn get_is_data(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_data")?;
         x.extract()
     }
+    /// Treat image as non-color data without color management, like normal or displacement maps.
     pub fn set_is_data(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_data", v)
     }

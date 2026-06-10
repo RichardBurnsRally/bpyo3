@@ -130,6 +130,7 @@ impl BpyPropCollectionTarget for SetWorkSpaceTarget {
     }
 }
 
+/// Workspace data-block, defining the working environment for the user.
 #[derive(Clone, Debug)]
 pub struct WorkSpace<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -180,6 +181,7 @@ impl<'py> WorkSpace<'py> {
   pub fn unbind(self) -> WorkSpacePy {
      WorkSpacePy(self.0.unbind())
   }
+    /// Screen layouts of a workspace.
     pub fn get_screens(&self) -> PyResult<BpyPropCollection<'py, Screen<'py>>> {
         let x = self.bound().getattr("screens")?;
         x.extract()
@@ -192,31 +194,39 @@ impl<'py> WorkSpace<'py> {
         let x = self.bound().getattr("tools")?;
         x.extract()
     }
+    /// Switch to this object mode when activating the workspace.
     pub fn get_object_mode(&self) -> PyResult<WorkspaceObjectModeItems> {
         let x = self.bound().getattr("object_mode")?;
         x.extract()
     }
+    /// Switch to this object mode when activating the workspace.
     pub fn set_object_mode(&self, v: WorkspaceObjectModeItems) -> PyResult<()> {
         self.bound().setattr("object_mode", v)
     }
+    /// Remember the last used scene for the workspace and switch to it whenever this workspace is activated again.
     pub fn get_use_pin_scene(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pin_scene")?;
         x.extract()
     }
+    /// Remember the last used scene for the workspace and switch to it whenever this workspace is activated again.
     pub fn set_use_pin_scene(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pin_scene", v)
     }
+    /// Filter the UI by tags.
     pub fn get_use_filter_by_owner(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter_by_owner")?;
         x.extract()
     }
+    /// Filter the UI by tags.
     pub fn set_use_filter_by_owner(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter_by_owner", v)
     }
+    /// Active asset library to show in the UI, not used by the Asset Browser (which has its own active asset library).
     pub fn get_asset_library_reference(&self) -> PyResult<WorkSpaceAssetLibraryReference> {
         let x = self.bound().getattr("asset_library_reference")?;
         x.extract()
     }
+    /// Active asset library to show in the UI, not used by the Asset Browser (which has its own active asset library).
     pub fn set_asset_library_reference(&self, v: WorkSpaceAssetLibraryReference) -> PyResult<()> {
         self.bound().setattr("asset_library_reference", v)
     }
@@ -227,17 +237,21 @@ impl<'py> WorkSpace<'py> {
     pub fn set_sequencer_scene(&self, v: Option<&Scene<'py>>) -> PyResult<()> {
         self.bound().setattr("sequencer_scene", v)
     }
+    /// Set the active scene and time based on the current scene strip.
     pub fn get_use_scene_time_sync(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_scene_time_sync")?;
         x.extract()
     }
+    /// Set the active scene and time based on the current scene strip.
     pub fn set_use_scene_time_sync(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_scene_time_sync", v)
     }
+    /// Active Add-on in the Workspace Add-ons filter.
     pub fn get_active_addon(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_addon")?;
         x.extract()
     }
+    /// Active Add-on in the Workspace Add-ons filter.
     pub fn set_active_addon(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_addon", v)
     }

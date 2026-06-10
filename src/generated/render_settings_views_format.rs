@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RenderSettingsViewsFormat {
+    /// Single stereo camera system, adjust the stereo settings in the camera panel.
     Stereo3D,
+    /// Multi camera system, adjust the cameras individually.
     Multiview,
 }
 impl RenderSettingsViewsFormat {

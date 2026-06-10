@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Split a bundle into multiple sockets..
 #[derive(Clone, Debug)]
 pub struct NodeSeparateBundle<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -68,17 +69,21 @@ impl<'py> NodeSeparateBundle<'py> {
         let x = self.bound().getattr("bundle_items")?;
         x.extract()
     }
+    /// Index of the active item.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Index of the active item.
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
+    /// This node defines a bundle signature that should be used by other nodes.
     pub fn get_define_signature(&self) -> PyResult<bool> {
         let x = self.bound().getattr("define_signature")?;
         x.extract()
     }
+    /// This node defines a bundle signature that should be used by other nodes.
     pub fn set_define_signature(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("define_signature", v)
     }

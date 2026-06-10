@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum EditBoneInheritScale {
+    /// Inherit all effects of parent scaling.
     Full,
+    /// Inherit scaling, but remove shearing of the child in the rest orientation.
     FixShear,
+    /// Rotate non-uniform parent scaling to align with the child, applying parent X scale to child X axis, and so forth.
     Aligned,
+    /// Inherit uniform scaling representing the overall change in the volume of the parent.
     Average,
+    /// Completely ignore parent scaling.
     None,
+    /// Ignore parent scaling without compensating for parent shear. Replicates the effect of disabling the original Inherit Scale checkbox..
     NoneLegacy,
 }
 impl EditBoneInheritScale {

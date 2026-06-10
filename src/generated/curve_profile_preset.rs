@@ -15,10 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CurveProfilePreset {
+    /// Default.
     Line,
+    /// Loops on each side of the profile.
     Supports,
     Cornice,
     Crown,
+    /// A number of steps defined by the segments.
     Steps,
 }
 impl CurveProfilePreset {

@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum AnimDataActionBlendType {
+    /// The strip values replace the accumulated results by amount specified by influence.
     Replace,
+    /// The strip values are combined with accumulated results by appropriately using addition, multiplication, or quaternion math, based on channel type.
     Combine,
+    /// Weighted result of strip is added to the accumulated results.
     Add,
+    /// Weighted result of strip is removed from the accumulated results.
     Subtract,
+    /// Weighted result of strip is multiplied with the accumulated results.
     Multiply,
 }
 impl AnimDataActionBlendType {

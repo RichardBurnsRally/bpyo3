@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Data used to identify a spreadsheet table.
 #[derive(Clone, Debug)]
 pub struct SpreadsheetTableID<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> SpreadsheetTableID<'py> {
   pub fn unbind(self) -> SpreadsheetTableIDPy {
      SpreadsheetTableIDPy(self.0.unbind())
   }
+    /// The type of the table identifier.
     pub fn get_type(&self) -> PyResult<SpreadsheetTableIDType> {
         let x = self.bound().getattr("type")?;
         x.extract()

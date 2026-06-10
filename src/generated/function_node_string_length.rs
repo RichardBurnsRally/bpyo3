@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Output the number of characters in the given string.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeStringLength<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

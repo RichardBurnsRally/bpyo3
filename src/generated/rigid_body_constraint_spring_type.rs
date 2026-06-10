@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RigidBodyConstraintSpringType {
+    /// Spring implementation used in Blender 2.7. Damping is capped at 1.0.
     Spring1,
+    /// New implementation available since 2.8.
     Spring2,
 }
 impl RigidBodyConstraintSpringType {

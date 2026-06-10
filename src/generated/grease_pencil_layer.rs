@@ -312,6 +312,7 @@ impl BpyPropCollectionTarget for SetGreasePencilLayerTarget {
     }
 }
 
+/// Collection of related drawings.
 #[derive(Clone, Debug)]
 pub struct GreasePencilLayer<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -362,134 +363,171 @@ impl<'py> GreasePencilLayer<'py> {
   pub fn unbind(self) -> GreasePencilLayerPy {
      GreasePencilLayerPy(self.0.unbind())
   }
+    /// Grease Pencil frames.
     pub fn get_frames(&self) -> PyResult<GreasePencilFrames<'py>> {
         let x = self.bound().getattr("frames")?;
         x.extract()
     }
+    /// List of Masking Layers.
     pub fn get_mask_layers(&self) -> PyResult<GreasePencilLayerMasks<'py>> {
         let x = self.bound().getattr("mask_layers")?;
         x.extract()
     }
+    /// Lock current frame displayed by layer.
     pub fn get_lock_frame(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_frame")?;
         x.extract()
     }
+    /// Lock current frame displayed by layer.
     pub fn set_lock_frame(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_frame", v)
     }
+    /// Layer Opacity.
     pub fn get_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("opacity")?;
         x.extract()
     }
+    /// Layer Opacity.
     pub fn set_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("opacity", v)
     }
+    /// Color for tinting stroke colors.
     pub fn get_tint_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("tint_color")?;
         x.extract()
     }
+    /// Color for tinting stroke colors.
     pub fn set_tint_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("tint_color", v)
     }
+    /// Factor of tinting color.
     pub fn get_tint_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("tint_factor")?;
         x.extract()
     }
+    /// Factor of tinting color.
     pub fn set_tint_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("tint_factor", v)
     }
+    /// Radius change to apply to current strokes.
     pub fn get_radius_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("radius_offset")?;
         x.extract()
     }
+    /// Radius change to apply to current strokes.
     pub fn set_radius_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("radius_offset", v)
     }
+    /// Enable the use of lights on stroke and fill materials.
     pub fn get_use_lights(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_lights")?;
         x.extract()
     }
+    /// Enable the use of lights on stroke and fill materials.
     pub fn set_use_lights(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_lights", v)
     }
+    /// Index number for the "Layer Index" pass.
     pub fn get_pass_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("pass_index")?;
         x.extract()
     }
+    /// Index number for the "Layer Index" pass.
     pub fn set_pass_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("pass_index", v)
     }
+    /// Parent object.
     pub fn get_parent(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("parent")?;
         x.extract()
     }
+    /// Parent object.
     pub fn set_parent(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("parent", v)
     }
+    /// Name of parent bone. Only used when the parent object is an armature..
     pub fn get_parent_bone(&self) -> PyResult<String> {
         let x = self.bound().getattr("parent_bone")?;
         x.extract()
     }
+    /// Name of parent bone. Only used when the parent object is an armature..
     pub fn set_parent_bone(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("parent_bone", v)
     }
+    /// Translation of the layer.
     pub fn get_translation(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("translation")?;
         x.extract()
     }
+    /// Translation of the layer.
     pub fn set_translation(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("translation", v)
     }
+    /// Euler rotation of the layer.
     pub fn get_rotation(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
+    /// Euler rotation of the layer.
     pub fn set_rotation(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("rotation", v)
     }
+    /// Scale of the layer.
     pub fn get_scale(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
+    /// Scale of the layer.
     pub fn set_scale(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
+    /// Only include Layer in this View Layer render output (leave blank to include always).
     pub fn get_viewlayer_render(&self) -> PyResult<String> {
         let x = self.bound().getattr("viewlayer_render")?;
         x.extract()
     }
+    /// Only include Layer in this View Layer render output (leave blank to include always).
     pub fn set_viewlayer_render(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("viewlayer_render", v)
     }
+    /// Include the mask layers when rendering the view-layer.
     pub fn get_use_viewlayer_masks(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_viewlayer_masks")?;
         x.extract()
     }
+    /// Include the mask layers when rendering the view-layer.
     pub fn set_use_viewlayer_masks(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_viewlayer_masks", v)
     }
+    /// Blend mode.
     pub fn get_blend_mode(&self) -> PyResult<GreasePencilLayerBlendMode> {
         let x = self.bound().getattr("blend_mode")?;
         x.extract()
     }
+    /// Blend mode.
     pub fn set_blend_mode(&self, v: GreasePencilLayerBlendMode) -> PyResult<()> {
         self.bound().setattr("blend_mode", v)
     }
+    /// Allow editing strokes even if they use locked materials.
     pub fn get_ignore_locked_materials(&self) -> PyResult<bool> {
         let x = self.bound().getattr("ignore_locked_materials")?;
         x.extract()
     }
+    /// Allow editing strokes even if they use locked materials.
     pub fn set_ignore_locked_materials(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("ignore_locked_materials", v)
     }
+    /// Local transformation matrix of the layer.
     pub fn get_matrix_local(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("matrix_local")?;
         x.extract()
     }
+    /// Inverse of layer's parent transformation matrix.
     pub fn get_matrix_parent_inverse(&self) -> PyResult<[[f32; 4]; 4]> {
         let x = self.bound().getattr("matrix_parent_inverse")?;
         x.extract()
     }
+    /// Get the frame at given frame number.
     pub fn get_frame_at(
         &self,
         frame_number: i64,
@@ -502,6 +540,7 @@ impl<'py> GreasePencilLayer<'py> {
         let result = self.bound().call_method("get_frame_at", args, None)?;
         Ok(result.extract()?)
     }
+    /// The Grease Pencil frame at the current scene time on this layer.
     pub fn current_frame(
         &self,
     ) -> PyResult<(GreasePencilFrame<'py>)>

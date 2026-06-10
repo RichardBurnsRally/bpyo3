@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum View3DShadingColorType {
+    /// Show material color.
     Material,
+    /// Show object color.
     Object,
+    /// Show random object color.
     Random,
+    /// Show active color attribute.
     Vertex,
+    /// Show the texture from the active image texture node using the active UV map coordinates.
     Texture,
+    /// Show scene in a single custom color.
     Single,
 }
 impl View3DShadingColorType {

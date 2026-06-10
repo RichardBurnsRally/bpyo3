@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Theme color or custom color of a bone.
 #[derive(Clone, Debug)]
 pub struct BoneColor<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,17 +63,21 @@ impl<'py> BoneColor<'py> {
   pub fn unbind(self) -> BoneColorPy {
      BoneColorPy(self.0.unbind())
   }
+    /// Color palette to use.
     pub fn get_palette(&self) -> PyResult<BoneColorPalette> {
         let x = self.bound().getattr("palette")?;
         x.extract()
     }
+    /// Color palette to use.
     pub fn set_palette(&self, v: BoneColorPalette) -> PyResult<()> {
         self.bound().setattr("palette", v)
     }
+    /// A color palette is user-defined, instead of using a theme-defined one.
     pub fn get_is_custom(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_custom")?;
         x.extract()
     }
+    /// The custom bone colors, used when palette is 'CUSTOM'.
     pub fn get_custom(&self) -> PyResult<ThemeBoneColorSet<'py>> {
         let x = self.bound().getattr("custom")?;
         if x.is_none() {

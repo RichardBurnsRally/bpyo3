@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Remove lens distortion from footage, using motion tracking camera lens settings.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeMovieDistortion<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

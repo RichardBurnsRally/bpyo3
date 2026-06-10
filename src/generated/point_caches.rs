@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of point caches.
 #[derive(Clone, Debug)]
 pub struct PointCaches<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

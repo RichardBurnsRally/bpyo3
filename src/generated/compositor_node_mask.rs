@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Input mask from a mask data-block, created in the image editor.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeMask<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

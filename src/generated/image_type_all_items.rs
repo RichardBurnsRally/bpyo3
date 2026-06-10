@@ -15,19 +15,33 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ImageTypeAllItems {
+    /// Output image in JPEG format.
     Jpeg,
+    /// Output image in OpenEXR format.
     OpenExr,
+    /// Output image in PNG format.
     Png,
+    /// Output image in WebP format.
     Webp,
+    /// Output image in bitmap format.
     Bmp,
+    /// Output image in Cineon format.
     Cineon,
+    /// Output image in DPX format.
     Dpx,
+    /// Output image in SGI IRIS format.
     Iris,
+    /// Output image in JPEG 2000 format.
     Jpeg2000,
+    /// Output image in Radiance HDR format.
     Hdr,
+    /// Output image in Targa format.
     Targa,
+    /// Output image in uncompressed Targa format.
     TargaRaw,
+    /// Output image in TIFF format.
     Tiff,
+    /// Output image in multilayer OpenEXR format.
     OpenExrMultilayer,
     Ffmpeg,
 }

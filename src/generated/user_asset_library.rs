@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetUserAssetLibraryTarget {
     }
 }
 
+/// Settings to define a reusable library for Asset Browsers to use.
 #[derive(Clone, Debug)]
 pub struct UserAssetLibrary<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -119,31 +120,39 @@ impl<'py> UserAssetLibrary<'py> {
   pub fn unbind(self) -> UserAssetLibraryPy {
      UserAssetLibraryPy(self.0.unbind())
   }
+    /// Identifier (not necessarily unique) for the asset library.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Identifier (not necessarily unique) for the asset library.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Path to a directory with .blend files to use as an asset library.
     pub fn get_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("path")?;
         x.extract()
     }
+    /// Path to a directory with .blend files to use as an asset library.
     pub fn set_path(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("path", v)
     }
+    /// Determine how the asset will be imported, unless overridden by the Asset Browser.
     pub fn get_import_method(&self) -> PyResult<UserAssetLibraryImportMethod> {
         let x = self.bound().getattr("import_method")?;
         x.extract()
     }
+    /// Determine how the asset will be imported, unless overridden by the Asset Browser.
     pub fn set_import_method(&self, v: UserAssetLibraryImportMethod) -> PyResult<()> {
         self.bound().setattr("import_method", v)
     }
+    /// Use relative path when linking assets from this asset library.
     pub fn get_use_relative_path(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_relative_path")?;
         x.extract()
     }
+    /// Use relative path when linking assets from this asset library.
     pub fn set_use_relative_path(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_relative_path", v)
     }

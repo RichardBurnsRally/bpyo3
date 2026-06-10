@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the object that contains the geometry nodes modifier currently being executed.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSelfObject<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

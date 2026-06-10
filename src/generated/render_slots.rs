@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of render layers.
 #[derive(Clone, Debug)]
 pub struct RenderSlots<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,20 +63,25 @@ impl<'py> RenderSlots<'py> {
   pub fn unbind(self) -> RenderSlotsPy {
      RenderSlotsPy(self.0.unbind())
   }
+    /// Active render slot of the image.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Active render slot of the image.
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
+    /// Active render slot of the image.
     pub fn get_active(&self) -> PyResult<Option<RenderSlot<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active render slot of the image.
     pub fn set_active(&self, v: Option<&RenderSlot<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Add a render slot to the image.
     pub fn new(
         &self,
         name: Option<&str>,

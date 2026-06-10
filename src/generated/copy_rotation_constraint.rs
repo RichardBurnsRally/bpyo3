@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Copy the rotation of the target.
 #[derive(Clone, Debug)]
 pub struct CopyRotationConstraint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,80 +64,102 @@ impl<'py> CopyRotationConstraint<'py> {
   pub fn unbind(self) -> CopyRotationConstraintPy {
      CopyRotationConstraintPy(self.0.unbind())
   }
+    /// Target object.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
+    /// Target object.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
+    /// Armature bone, mesh or lattice vertex group, ....
     pub fn get_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("subtarget")?;
         x.extract()
     }
+    /// Armature bone, mesh or lattice vertex group, ....
     pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("subtarget", v)
     }
+    /// Copy the target's X rotation.
     pub fn get_use_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_x")?;
         x.extract()
     }
+    /// Copy the target's X rotation.
     pub fn set_use_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_x", v)
     }
+    /// Copy the target's Y rotation.
     pub fn get_use_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_y")?;
         x.extract()
     }
+    /// Copy the target's Y rotation.
     pub fn set_use_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_y", v)
     }
+    /// Copy the target's Z rotation.
     pub fn get_use_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_z")?;
         x.extract()
     }
+    /// Copy the target's Z rotation.
     pub fn set_use_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_z", v)
     }
+    /// Invert the X rotation.
     pub fn get_invert_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_x")?;
         x.extract()
     }
+    /// Invert the X rotation.
     pub fn set_invert_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_x", v)
     }
+    /// Invert the Y rotation.
     pub fn get_invert_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_y")?;
         x.extract()
     }
+    /// Invert the Y rotation.
     pub fn set_invert_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_y", v)
     }
+    /// Invert the Z rotation.
     pub fn get_invert_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_z")?;
         x.extract()
     }
+    /// Invert the Z rotation.
     pub fn set_invert_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_z", v)
     }
+    /// Explicitly specify the euler rotation order.
     pub fn get_euler_order(&self) -> PyResult<CopyRotationConstraintEulerOrder> {
         let x = self.bound().getattr("euler_order")?;
         x.extract()
     }
+    /// Explicitly specify the euler rotation order.
     pub fn set_euler_order(&self, v: CopyRotationConstraintEulerOrder) -> PyResult<()> {
         self.bound().setattr("euler_order", v)
     }
+    /// Specify how the copied and existing rotations are combined.
     pub fn get_mix_mode(&self) -> PyResult<CopyRotationConstraintMixMode> {
         let x = self.bound().getattr("mix_mode")?;
         x.extract()
     }
+    /// Specify how the copied and existing rotations are combined.
     pub fn set_mix_mode(&self, v: CopyRotationConstraintMixMode) -> PyResult<()> {
         self.bound().setattr("mix_mode", v)
     }
+    /// DEPRECATED: Add original rotation into copied rotation.
     pub fn get_use_offset(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_offset")?;
         x.extract()
     }
+    /// DEPRECATED: Add original rotation into copied rotation.
     pub fn set_use_offset(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_offset", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Set sculpt face set values for faces.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeToolSetFaceSet<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

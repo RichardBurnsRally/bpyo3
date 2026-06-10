@@ -66,14 +66,17 @@ impl<'py> SpreadsheetTableIDGeometry<'py> {
         let x = self.bound().getattr("object_eval_state")?;
         x.extract()
     }
+    /// Part of the geometry to display data from.
     pub fn get_geometry_component_type(&self) -> PyResult<GeometryComponentTypeItems> {
         let x = self.bound().getattr("geometry_component_type")?;
         x.extract()
     }
+    /// Attribute domain to display.
     pub fn get_attribute_domain(&self) -> PyResult<AttributeDomainItems> {
         let x = self.bound().getattr("attribute_domain")?;
         x.extract()
     }
+    /// Path to the data that is displayed.
     pub fn get_viewer_path(&self) -> PyResult<ViewerPath<'py>> {
         let x = self.bound().getattr("viewer_path")?;
         if x.is_none() {
@@ -81,6 +84,7 @@ impl<'py> SpreadsheetTableIDGeometry<'py> {
         }
         x.extract()
     }
+    /// Index of the Grease Pencil layer.
     pub fn get_layer_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("layer_index")?;
         x.extract()

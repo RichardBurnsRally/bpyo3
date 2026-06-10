@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of Node Links.
 #[derive(Clone, Debug)]
 pub struct NodeLinks<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> NodeLinks<'py> {
   pub fn unbind(self) -> NodeLinksPy {
      NodeLinksPy(self.0.unbind())
   }
+    /// Add a node link to this node tree.
     pub fn new<T0, T1>(
         &self,
         input: &T0,
@@ -88,6 +90,7 @@ impl<'py> NodeLinks<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// remove a node link from the node tree.
     pub fn remove(
         &self,
         link: &NodeLink<'py>,
@@ -100,6 +103,7 @@ impl<'py> NodeLinks<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// remove all node links from the node tree.
     pub fn clear(
         &self,
     ) -> PyResult<()>

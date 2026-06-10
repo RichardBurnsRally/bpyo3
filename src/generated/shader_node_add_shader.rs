@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Add two Shaders together.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeAddShader<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

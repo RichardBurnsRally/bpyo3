@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushDirection {
+    /// Add effect of brush.
     Add,
+    /// Subtract effect of brush.
     Subtract,
 }
 impl BrushDirection {

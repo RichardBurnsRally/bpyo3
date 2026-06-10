@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetStringAttributeValueTarget {
     }
 }
 
+/// String value in geometry attribute.
 #[derive(Clone, Debug)]
 pub struct StringAttributeValue<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

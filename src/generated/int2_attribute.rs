@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Geometry attribute that stores 2D integer vectors.
 #[derive(Clone, Debug)]
 pub struct Int2Attribute<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

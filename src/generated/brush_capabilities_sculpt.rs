@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Read-only indications of which brush operations are supported by the current sculpt tool.
 #[derive(Clone, Debug)]
 pub struct BrushCapabilitiesSculpt<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum LineStyleTextureSlotTextureCoords {
+    /// Use screen coordinates as texture coordinates.
     Window,
+    /// Use global coordinates for the texture coordinates.
     Global,
+    /// Use stroke length for texture coordinates.
     AlongStroke,
+    /// Use the original undeformed coordinates of the object.
     Orco,
 }
 impl LineStyleTextureSlotTextureCoords {

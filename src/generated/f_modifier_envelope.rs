@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Scale the values of the modified F-Curve.
 #[derive(Clone, Debug)]
 pub struct FModifierEnvelope<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,28 +64,35 @@ impl<'py> FModifierEnvelope<'py> {
   pub fn unbind(self) -> FModifierEnvelopePy {
      FModifierEnvelopePy(self.0.unbind())
   }
+    /// Control points defining the shape of the envelope.
     pub fn get_control_points(&self) -> PyResult<FModifierEnvelopeControlPoints<'py>> {
         let x = self.bound().getattr("control_points")?;
         x.extract()
     }
+    /// Value that envelope's influence is centered around / based on.
     pub fn get_reference_value(&self) -> PyResult<f32> {
         let x = self.bound().getattr("reference_value")?;
         x.extract()
     }
+    /// Value that envelope's influence is centered around / based on.
     pub fn set_reference_value(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("reference_value", v)
     }
+    /// Lower distance from Reference Value for 1:1 default influence.
     pub fn get_default_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("default_min")?;
         x.extract()
     }
+    /// Lower distance from Reference Value for 1:1 default influence.
     pub fn set_default_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("default_min", v)
     }
+    /// Upper distance from Reference Value for 1:1 default influence.
     pub fn get_default_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("default_max")?;
         x.extract()
     }
+    /// Upper distance from Reference Value for 1:1 default influence.
     pub fn set_default_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("default_max", v)
     }

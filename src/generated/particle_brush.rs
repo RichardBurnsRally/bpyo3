@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Particle editing brush.
 #[derive(Clone, Debug)]
 pub struct ParticleBrush<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,31 +63,39 @@ impl<'py> ParticleBrush<'py> {
   pub fn unbind(self) -> ParticleBrushPy {
      ParticleBrushPy(self.0.unbind())
   }
+    /// Radius of the brush in pixels.
     pub fn get_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
+    /// Radius of the brush in pixels.
     pub fn set_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
+    /// Brush strength.
     pub fn get_strength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("strength")?;
         x.extract()
     }
+    /// Brush strength.
     pub fn set_strength(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("strength", v)
     }
+    /// Particle count.
     pub fn get_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("count")?;
         x.extract()
     }
+    /// Particle count.
     pub fn set_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("count", v)
     }
+    /// Brush steps.
     pub fn get_steps(&self) -> PyResult<i64> {
         let x = self.bound().getattr("steps")?;
         x.extract()
     }
+    /// Brush steps.
     pub fn set_steps(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("steps", v)
     }
@@ -97,10 +106,12 @@ impl<'py> ParticleBrush<'py> {
     pub fn set_puff_mode(&self, v: ParticleBrushPuffMode) -> PyResult<()> {
         self.bound().setattr("puff_mode", v)
     }
+    /// Apply puff to unselected end-points (helps maintain hair volume when puffing root).
     pub fn get_use_puff_volume(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_puff_volume")?;
         x.extract()
     }
+    /// Apply puff to unselected end-points (helps maintain hair volume when puffing root).
     pub fn set_use_puff_volume(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_puff_volume", v)
     }

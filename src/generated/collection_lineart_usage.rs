@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CollectionLineartUsage {
+    /// Generate feature lines for this collection.
     Include,
+    /// Only use the collection to produce occlusion.
     OcclusionOnly,
+    /// Don't use this collection in Line Art.
     Exclude,
+    /// Only generate intersection lines for this collection.
     IntersectionOnly,
+    /// Include this collection but do not generate intersection lines.
     NoIntersection,
+    /// Generate intersection lines even with objects that disabled intersection.
     ForceIntersection,
 }
 impl CollectionLineartUsage {

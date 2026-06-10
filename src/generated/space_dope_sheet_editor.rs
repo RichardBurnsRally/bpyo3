@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Dope Sheet space data.
 #[derive(Clone, Debug)]
 pub struct SpaceDopeSheetEditor<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -91,83 +92,106 @@ impl<'py> SpaceDopeSheetEditor<'py> {
     pub fn set_show_region_hud(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_hud", v)
     }
+    /// Editing context being displayed.
     pub fn get_mode(&self) -> PyResult<SpaceDopeSheetEditorMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Editing context being displayed.
     pub fn set_mode(&self, v: SpaceDopeSheetEditorMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
+    /// Editing context being displayed.
     pub fn get_ui_mode(&self) -> PyResult<SpaceDopeSheetEditorUiMode> {
         let x = self.bound().getattr("ui_mode")?;
         x.extract()
     }
+    /// Editing context being displayed.
     pub fn set_ui_mode(&self, v: SpaceDopeSheetEditorUiMode) -> PyResult<()> {
         self.bound().setattr("ui_mode", v)
     }
+    /// Show timing as a timecode instead of frames.
     pub fn get_show_seconds(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_seconds")?;
         x.extract()
     }
+    /// Show timing as a timecode instead of frames.
     pub fn set_show_seconds(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_seconds", v)
     }
+    /// Show sliders beside F-Curve channels.
     pub fn get_show_sliders(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_sliders")?;
         x.extract()
     }
+    /// Show sliders beside F-Curve channels.
     pub fn set_show_sliders(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_sliders", v)
     }
+    /// Show markers belonging to the active action instead of Scene markers (Action and Shape Key Editors only).
     pub fn get_show_pose_markers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_pose_markers")?;
         x.extract()
     }
+    /// Show markers belonging to the active action instead of Scene markers (Action and Shape Key Editors only).
     pub fn set_show_pose_markers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_pose_markers", v)
     }
+    /// Display keyframe handle types and non-Bézier interpolation modes.
     pub fn get_show_interpolation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_interpolation")?;
         x.extract()
     }
+    /// Display keyframe handle types and non-Bézier interpolation modes.
     pub fn set_show_interpolation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_interpolation", v)
     }
+    /// Mark keyframes where the key value flow changes direction, based on comparison with adjacent keys.
     pub fn get_show_extremes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_extremes")?;
         x.extract()
     }
+    /// Mark keyframes where the key value flow changes direction, based on comparison with adjacent keys.
     pub fn set_show_extremes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_extremes", v)
     }
+    /// If any exists, show markers in a separate row at the bottom of the editor.
     pub fn get_show_markers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_markers")?;
         x.extract()
     }
+    /// If any exists, show markers in a separate row at the bottom of the editor.
     pub fn set_show_markers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_markers", v)
     }
+    /// Automatically merge nearby keyframes.
     pub fn get_use_auto_merge_keyframes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_merge_keyframes")?;
         x.extract()
     }
+    /// Automatically merge nearby keyframes.
     pub fn set_use_auto_merge_keyframes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_merge_keyframes", v)
     }
+    /// When transforming keyframes, changes to the animation data are flushed to other views.
     pub fn get_use_realtime_update(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_realtime_update")?;
         x.extract()
     }
+    /// When transforming keyframes, changes to the animation data are flushed to other views.
     pub fn set_use_realtime_update(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_realtime_update", v)
     }
+    /// Sync Markers with keyframe edits.
     pub fn get_use_marker_sync(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_marker_sync")?;
         x.extract()
     }
+    /// Sync Markers with keyframe edits.
     pub fn set_use_marker_sync(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_marker_sync", v)
     }
+    /// Settings for filtering animation data.
     pub fn get_dopesheet(&self) -> PyResult<DopeSheet<'py>> {
         let x = self.bound().getattr("dopesheet")?;
         if x.is_none() {
@@ -175,62 +199,79 @@ impl<'py> SpaceDopeSheetEditor<'py> {
         }
         x.extract()
     }
+    /// Show the status of cached frames in the timeline.
     pub fn get_show_cache(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_cache")?;
         x.extract()
     }
+    /// Show the status of cached frames in the timeline.
     pub fn set_show_cache(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_cache", v)
     }
+    /// Show the active object's softbody point cache.
     pub fn get_cache_softbody(&self) -> PyResult<bool> {
         let x = self.bound().getattr("cache_softbody")?;
         x.extract()
     }
+    /// Show the active object's softbody point cache.
     pub fn set_cache_softbody(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("cache_softbody", v)
     }
+    /// Show the active object's particle point cache.
     pub fn get_cache_particles(&self) -> PyResult<bool> {
         let x = self.bound().getattr("cache_particles")?;
         x.extract()
     }
+    /// Show the active object's particle point cache.
     pub fn set_cache_particles(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("cache_particles", v)
     }
+    /// Show the active object's cloth point cache.
     pub fn get_cache_cloth(&self) -> PyResult<bool> {
         let x = self.bound().getattr("cache_cloth")?;
         x.extract()
     }
+    /// Show the active object's cloth point cache.
     pub fn set_cache_cloth(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("cache_cloth", v)
     }
+    /// Show the active object's smoke cache.
     pub fn get_cache_smoke(&self) -> PyResult<bool> {
         let x = self.bound().getattr("cache_smoke")?;
         x.extract()
     }
+    /// Show the active object's smoke cache.
     pub fn set_cache_smoke(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("cache_smoke", v)
     }
+    /// Show the active object's simulation nodes cache and bake data.
     pub fn get_cache_simulation_nodes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("cache_simulation_nodes")?;
         x.extract()
     }
+    /// Show the active object's simulation nodes cache and bake data.
     pub fn set_cache_simulation_nodes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("cache_simulation_nodes", v)
     }
+    /// Show the active object's Dynamic Paint cache.
     pub fn get_cache_dynamicpaint(&self) -> PyResult<bool> {
         let x = self.bound().getattr("cache_dynamicpaint")?;
         x.extract()
     }
+    /// Show the active object's Dynamic Paint cache.
     pub fn set_cache_dynamicpaint(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("cache_dynamicpaint", v)
     }
+    /// Show the active object's Rigid Body cache.
     pub fn get_cache_rigidbody(&self) -> PyResult<bool> {
         let x = self.bound().getattr("cache_rigidbody")?;
         x.extract()
     }
+    /// Show the active object's Rigid Body cache.
     pub fn set_cache_rigidbody(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("cache_rigidbody", v)
     }
+    /// Settings for display of overlays.
     pub fn get_overlays(&self) -> PyResult<SpaceDopeSheetOverlay<'py>> {
         let x = self.bound().getattr("overlays")?;
         if x.is_none() {

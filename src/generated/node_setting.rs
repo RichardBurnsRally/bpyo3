@@ -63,10 +63,12 @@ impl<'py> NodeSetting<'py> {
   pub fn unbind(self) -> NodeSettingPy {
      NodeSettingPy(self.0.unbind())
   }
+    /// Python expression to be evaluated as the initial node setting.
     pub fn get_value(&self) -> PyResult<String> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }
+    /// Python expression to be evaluated as the initial node setting.
     pub fn set_value(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("value", v)
     }

@@ -130,6 +130,7 @@ impl BpyPropCollectionTarget for SetLineStyleTextureSlotTarget {
     }
 }
 
+/// Texture slot for textures in a LineStyle data-block.
 #[derive(Clone, Debug)]
 pub struct LineStyleTextureSlot<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -208,38 +209,48 @@ impl<'py> LineStyleTextureSlot<'py> {
     pub fn set_mapping(&self, v: LineStyleTextureSlotMapping) -> PyResult<()> {
         self.bound().setattr("mapping", v)
     }
+    /// The texture affects basic color of the stroke.
     pub fn get_use_map_color_diffuse(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_color_diffuse")?;
         x.extract()
     }
+    /// The texture affects basic color of the stroke.
     pub fn set_use_map_color_diffuse(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_color_diffuse", v)
     }
+    /// The texture affects the alpha value.
     pub fn get_use_map_alpha(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_alpha")?;
         x.extract()
     }
+    /// The texture affects the alpha value.
     pub fn set_use_map_alpha(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_alpha", v)
     }
+    /// Texture coordinates used to map the texture onto the background.
     pub fn get_texture_coords(&self) -> PyResult<LineStyleTextureSlotTextureCoords> {
         let x = self.bound().getattr("texture_coords")?;
         x.extract()
     }
+    /// Texture coordinates used to map the texture onto the background.
     pub fn set_texture_coords(&self, v: LineStyleTextureSlotTextureCoords) -> PyResult<()> {
         self.bound().setattr("texture_coords", v)
     }
+    /// Amount texture affects alpha.
     pub fn get_alpha_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("alpha_factor")?;
         x.extract()
     }
+    /// Amount texture affects alpha.
     pub fn set_alpha_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("alpha_factor", v)
     }
+    /// Amount texture affects diffuse color.
     pub fn get_diffuse_color_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("diffuse_color_factor")?;
         x.extract()
     }
+    /// Amount texture affects diffuse color.
     pub fn set_diffuse_color_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("diffuse_color_factor", v)
     }

@@ -110,6 +110,7 @@ impl BpyPropCollectionTarget for SetMeshSkinVertexTarget {
     }
 }
 
+/// Per-vertex skin data for use with the Skin modifier.
 #[derive(Clone, Debug)]
 pub struct MeshSkinVertex<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -159,24 +160,30 @@ impl<'py> MeshSkinVertex<'py> {
   pub fn unbind(self) -> MeshSkinVertexPy {
      MeshSkinVertexPy(self.0.unbind())
   }
+    /// Radius of the skin.
     pub fn get_radius(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("radius")?;
         x.extract()
     }
+    /// Radius of the skin.
     pub fn set_radius(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("radius", v)
     }
+    /// Vertex is a root for rotation calculations and armature generation, setting this flag does not clear other roots in the same mesh island.
     pub fn get_use_root(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_root")?;
         x.extract()
     }
+    /// Vertex is a root for rotation calculations and armature generation, setting this flag does not clear other roots in the same mesh island.
     pub fn set_use_root(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_root", v)
     }
+    /// If vertex has multiple adjacent edges, it is hulled to them directly.
     pub fn get_use_loose(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_loose")?;
         x.extract()
     }
+    /// If vertex has multiple adjacent edges, it is hulled to them directly.
     pub fn set_use_loose(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_loose", v)
     }

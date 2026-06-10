@@ -15,13 +15,21 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NodeTreeInterfaceSocketDefaultInput {
+    /// The node socket's default value.
     Value,
+    /// The index from the context.
     Index,
+    /// The "id" attribute if available, otherwise the index.
     IdOrIndex,
+    /// The geometry's normal direction.
     Normal,
+    /// The position from the context.
     Position,
+    /// Transformation of each instance from the geometry context.
     InstanceTransform,
+    /// The left Bézier control point handle from the context.
     HandleLeft,
+    /// The right Bézier control point handle from the context.
     HandleRight,
 }
 impl NodeTreeInterfaceSocketDefaultInput {

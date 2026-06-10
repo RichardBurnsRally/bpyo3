@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Reduce number of colors in an image, converting smooth gradients into sharp transitions.
 #[derive(Clone, Debug)]
 pub struct CompositorNodePosterize<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

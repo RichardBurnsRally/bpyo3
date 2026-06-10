@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Combine two images using depth maps.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeZcombine<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

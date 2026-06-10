@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushGpencilSettingsVertexMode {
+    /// Vertex Color affects to Stroke only.
     Stroke,
+    /// Vertex Color affects to Fill only.
     Fill,
+    /// Vertex Color affects to Stroke and Fill.
     Both,
 }
 impl BrushGpencilSettingsVertexMode {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Point toward the target along the track axis, while locking the other axis.
 #[derive(Clone, Debug)]
 pub struct LockedTrackConstraint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,45 +64,57 @@ impl<'py> LockedTrackConstraint<'py> {
   pub fn unbind(self) -> LockedTrackConstraintPy {
      LockedTrackConstraintPy(self.0.unbind())
   }
+    /// Target along length of bone: Head is 0, Tail is 1.
     pub fn get_head_tail(&self) -> PyResult<f32> {
         let x = self.bound().getattr("head_tail")?;
         x.extract()
     }
+    /// Target along length of bone: Head is 0, Tail is 1.
     pub fn set_head_tail(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("head_tail", v)
     }
+    /// Follow shape of B-Bone segments when calculating Head/Tail position.
     pub fn get_use_bbone_shape(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bbone_shape")?;
         x.extract()
     }
+    /// Follow shape of B-Bone segments when calculating Head/Tail position.
     pub fn set_use_bbone_shape(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bbone_shape", v)
     }
+    /// Target object.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
+    /// Target object.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
+    /// Armature bone, mesh or lattice vertex group, ....
     pub fn get_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("subtarget")?;
         x.extract()
     }
+    /// Armature bone, mesh or lattice vertex group, ....
     pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("subtarget", v)
     }
+    /// Axis that points to the target object.
     pub fn get_track_axis(&self) -> PyResult<LockedTrackConstraintTrackAxis> {
         let x = self.bound().getattr("track_axis")?;
         x.extract()
     }
+    /// Axis that points to the target object.
     pub fn set_track_axis(&self, v: LockedTrackConstraintTrackAxis) -> PyResult<()> {
         self.bound().setattr("track_axis", v)
     }
+    /// Axis that points upward.
     pub fn get_lock_axis(&self) -> PyResult<LockedTrackConstraintLockAxis> {
         let x = self.bound().getattr("lock_axis")?;
         x.extract()
     }
+    /// Axis that points upward.
     pub fn set_lock_axis(&self, v: LockedTrackConstraintLockAxis) -> PyResult<()> {
         self.bound().setattr("lock_axis", v)
     }

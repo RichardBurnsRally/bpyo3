@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Map a texture using UV coordinates, to apply a texture to objects in compositing.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeMapUV<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

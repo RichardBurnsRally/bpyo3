@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FreestyleLineStyleThicknessPosition {
+    /// Silhouettes and border edges are centered along stroke geometry.
     Center,
+    /// Silhouettes and border edges are drawn inside of stroke geometry.
     Inside,
+    /// Silhouettes and border edges are drawn outside of stroke geometry.
     Outside,
+    /// Silhouettes and border edges are shifted by a user-defined ratio.
     Relative,
 }
 impl FreestyleLineStyleThicknessPosition {

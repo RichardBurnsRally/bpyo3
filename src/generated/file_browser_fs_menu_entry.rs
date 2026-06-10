@@ -80,6 +80,7 @@ impl BpyPropCollectionTarget for SetFileBrowserFSMenuEntryTarget {
     }
 }
 
+/// File Select Parameters.
 #[derive(Clone, Debug)]
 pub struct FileBrowserFSMenuEntry<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -150,6 +151,7 @@ impl<'py> FileBrowserFSMenuEntry<'py> {
     pub fn set_icon(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("icon", v)
     }
+    /// Whether this path is saved in bookmarks, or generated from OS.
     pub fn get_use_save(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_save")?;
         x.extract()

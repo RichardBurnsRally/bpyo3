@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate image with bokeh shape for use with the Bokeh Blur filter node.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeBokehImage<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeToolSetSelectionSelectionType {
+    /// Store true or false selection values in edit mode.
     Boolean,
+    /// Store floating point selection values. For mesh geometry, stored inverted as the sculpt mode mask.
     Float,
 }
 impl GeometryNodeToolSetSelectionSelectionType {

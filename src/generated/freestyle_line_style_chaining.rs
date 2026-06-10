@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FreestyleLineStyleChaining {
+    /// Plain chaining.
     Plain,
+    /// Sketchy chaining with a multiple touch.
     Sketchy,
 }
 impl FreestyleLineStyleChaining {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of Lightgroups.
 #[derive(Clone, Debug)]
 pub struct Lightgroups<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> Lightgroups<'py> {
   pub fn unbind(self) -> LightgroupsPy {
      LightgroupsPy(self.0.unbind())
   }
+    /// add.
     pub fn add(
         &self,
         name: Option<&str>,
@@ -77,6 +79,7 @@ impl<'py> Lightgroups<'py> {
         let result = self.bound().call_method("add", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove given light group.
     pub fn remove(
         &self,
         lightgroup: &Lightgroup<'py>,

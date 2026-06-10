@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FluidDomainSettingsGridlinesColorField {
+    /// None.
     None,
+    /// Flag grid of the fluid domain.
     Flags,
+    /// Highlight the voxels with values of the color mapped field within the range.
     Range,
 }
 impl FluidDomainSettingsGridlinesColorField {

@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GreasePencilTimeModifierMode {
+    /// Apply offset in usual animation direction.
     Normal,
+    /// Apply offset in reverse animation direction.
     Reverse,
+    /// Keep frame and do not change with time.
     Fix,
+    /// Loop back and forth starting in reverse.
     Pingpong,
+    /// List of chained animation segments.
     Chain,
 }
 impl GreasePencilTimeModifierMode {

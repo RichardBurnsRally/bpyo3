@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Import a mesh from an STL file.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeImportSTL<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

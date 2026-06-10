@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RenderSettingsMotionBlurPosition {
+    /// The shutter opens at the current frame.
     Start,
+    /// The shutter is open during the current frame.
     Center,
+    /// The shutter closes at the current frame.
     End,
 }
 impl RenderSettingsMotionBlurPosition {

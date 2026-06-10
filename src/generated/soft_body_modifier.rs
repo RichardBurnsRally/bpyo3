@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Soft body simulation modifier.
 #[derive(Clone, Debug)]
 pub struct SoftBodyModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

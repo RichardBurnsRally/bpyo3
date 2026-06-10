@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesRenderSettingsDirectLightSamplingType {
+    /// Multiple importance sampling is used to combine direct light contributions from next-event estimation and forward path tracing.
     MultipleImportanceSampling,
+    /// Direct light contributions are only sampled using forward path tracing.
     ForwardPathTracing,
+    /// Direct light contributions are only sampled using next-event estimation.
     NextEventEstimation,
 }
 impl CyclesRenderSettingsDirectLightSamplingType {

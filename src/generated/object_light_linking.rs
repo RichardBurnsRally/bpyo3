@@ -62,17 +62,21 @@ impl<'py> ObjectLightLinking<'py> {
   pub fn unbind(self) -> ObjectLightLinkingPy {
      ObjectLightLinkingPy(self.0.unbind())
   }
+    /// Collection which defines light linking relation of this emitter.
     pub fn get_receiver_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("receiver_collection")?;
         x.extract()
     }
+    /// Collection which defines light linking relation of this emitter.
     pub fn set_receiver_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
         self.bound().setattr("receiver_collection", v)
     }
+    /// Collection which defines objects which block light from this emitter.
     pub fn get_blocker_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("blocker_collection")?;
         x.extract()
     }
+    /// Collection which defines objects which block light from this emitter.
     pub fn set_blocker_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
         self.bound().setattr("blocker_collection", v)
     }

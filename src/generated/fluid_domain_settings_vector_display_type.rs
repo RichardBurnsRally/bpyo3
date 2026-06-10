@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FluidDomainSettingsVectorDisplayType {
+    /// Display vectors as needles.
     Needle,
+    /// Display vectors as streamlines.
     Streamline,
+    /// Display vector field as MAC grid.
     Mac,
 }
 impl FluidDomainSettingsVectorDisplayType {

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ArmatureRelationLinePosition {
+    /// Draw the relationship line from the parent tail to the child head.
     Tail,
+    /// Draw the relationship line from the parent head to the child head.
     Head,
 }
 impl ArmatureRelationLinePosition {

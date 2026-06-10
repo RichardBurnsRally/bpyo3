@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Apply a gamma correction.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeGamma<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

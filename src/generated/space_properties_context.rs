@@ -15,25 +15,45 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpacePropertiesContext {
+    /// Active Tool and Workspace settings.
     Tool,
+    /// Scene Properties.
     Scene,
+    /// Render Properties.
     Render,
+    /// Output Properties.
     Output,
+    /// View Layer Properties.
     ViewLayer,
+    /// World Properties.
     World,
+    /// Collection Properties.
     Collection,
+    /// Object Properties.
     Object,
+    /// Object Constraint Properties.
     Constraint,
+    /// Modifier Properties.
     Modifier,
+    /// Object Data Properties.
     Data,
+    /// Bone Properties.
     Bone,
+    /// Bone Constraint Properties.
     BoneConstraint,
+    /// Material Properties.
     Material,
+    /// Texture Properties.
     Texture,
+    /// Particle Properties.
     Particles,
+    /// Physics Properties.
     Physics,
+    /// Visual Effects Properties.
     Shaderfx,
+    /// Strip Properties.
     Strip,
+    /// Strip Modifier Properties.
     StripModifier,
 }
 impl SpacePropertiesContext {

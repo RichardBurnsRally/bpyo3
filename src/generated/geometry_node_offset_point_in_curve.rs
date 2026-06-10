@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Offset a control point index within its curve.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeOffsetPointInCurve<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

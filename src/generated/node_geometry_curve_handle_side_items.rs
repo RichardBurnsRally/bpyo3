@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NodeGeometryCurveHandleSideItems {
+    /// Use the left handles.
     Left,
+    /// Use the right handles.
     Right,
 }
 impl NodeGeometryCurveHandleSideItems {

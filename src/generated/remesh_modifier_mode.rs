@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RemeshModifierMode {
+    /// Output a blocky surface with no smoothing.
     Blocks,
+    /// Output a smooth surface with no sharp-features detection.
     Smooth,
+    /// Output a surface that reproduces sharp edges and corners from the input mesh.
     Sharp,
+    /// Output a mesh corresponding to the volume of the original mesh.
     Voxel,
 }
 impl RemeshModifierMode {

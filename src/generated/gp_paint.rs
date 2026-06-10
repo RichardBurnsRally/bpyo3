@@ -63,10 +63,12 @@ impl<'py> GpPaint<'py> {
   pub fn unbind(self) -> GpPaintPy {
      GpPaintPy(self.0.unbind())
   }
+    /// Paint Mode.
     pub fn get_color_mode(&self) -> PyResult<GpPaintColorMode> {
         let x = self.bound().getattr("color_mode")?;
         x.extract()
     }
+    /// Paint Mode.
     pub fn set_color_mode(&self, v: GpPaintColorMode) -> PyResult<()> {
         self.bound().setattr("color_mode", v)
     }

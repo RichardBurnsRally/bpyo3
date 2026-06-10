@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Pixelate effect.
 #[derive(Clone, Debug)]
 pub struct ShaderFxPixel<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,17 +64,21 @@ impl<'py> ShaderFxPixel<'py> {
   pub fn unbind(self) -> ShaderFxPixelPy {
      ShaderFxPixelPy(self.0.unbind())
   }
+    /// Pixel size.
     pub fn get_size(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
+    /// Pixel size.
     pub fn set_size(&self, v: [i64; 2]) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
+    /// Antialias pixels.
     pub fn get_use_antialiasing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_antialiasing")?;
         x.extract()
     }
+    /// Antialias pixels.
     pub fn set_use_antialiasing(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_antialiasing", v)
     }

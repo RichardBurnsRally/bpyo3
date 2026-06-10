@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of objects.
 #[derive(Clone, Debug)]
 pub struct BlendDataObjects<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataObjects<'py> {
   pub fn unbind(self) -> BlendDataObjectsPy {
      BlendDataObjectsPy(self.0.unbind())
   }
+    /// Add a new object to the main database.
     pub fn new<T0>(
         &self,
         name: &str,
@@ -78,6 +80,7 @@ impl<'py> BlendDataObjects<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove an object from the current blendfile.
     pub fn remove(
         &self,
         object: &Object<'py>,
@@ -103,6 +106,7 @@ impl<'py> BlendDataObjects<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

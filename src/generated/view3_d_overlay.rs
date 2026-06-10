@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Settings for display of overlays in the 3D viewport.
 #[derive(Clone, Debug)]
 pub struct View3DOverlay<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,469 +63,602 @@ impl<'py> View3DOverlay<'py> {
   pub fn unbind(self) -> View3DOverlayPy {
      View3DOverlayPy(self.0.unbind())
   }
+    /// Display overlays like gizmos and outlines.
     pub fn get_show_overlays(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_overlays")?;
         x.extract()
     }
+    /// Display overlays like gizmos and outlines.
     pub fn set_show_overlays(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_overlays", v)
     }
+    /// Show grid in orthographic side view.
     pub fn get_show_ortho_grid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_ortho_grid")?;
         x.extract()
     }
+    /// Show grid in orthographic side view.
     pub fn set_show_ortho_grid(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_ortho_grid", v)
     }
+    /// Show the ground plane grid.
     pub fn get_show_floor(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_floor")?;
         x.extract()
     }
+    /// Show the ground plane grid.
     pub fn set_show_floor(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_floor", v)
     }
+    /// Show the X axis line.
     pub fn get_show_axis_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_axis_x")?;
         x.extract()
     }
+    /// Show the X axis line.
     pub fn set_show_axis_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_axis_x", v)
     }
+    /// Show the Y axis line.
     pub fn get_show_axis_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_axis_y")?;
         x.extract()
     }
+    /// Show the Y axis line.
     pub fn set_show_axis_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_axis_y", v)
     }
+    /// Show the Z axis line.
     pub fn get_show_axis_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_axis_z")?;
         x.extract()
     }
+    /// Show the Z axis line.
     pub fn set_show_axis_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_axis_z", v)
     }
+    /// Multiplier for the distance between 3D View grid lines.
     pub fn get_grid_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("grid_scale")?;
         x.extract()
     }
+    /// Multiplier for the distance between 3D View grid lines.
     pub fn set_grid_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("grid_scale", v)
     }
+    /// Number of grid lines to display in perspective view.
     pub fn get_grid_lines(&self) -> PyResult<i64> {
         let x = self.bound().getattr("grid_lines")?;
         x.extract()
     }
+    /// Number of grid lines to display in perspective view.
     pub fn set_grid_lines(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("grid_lines", v)
     }
+    /// Number of subdivisions between grid lines.
     pub fn get_grid_subdivisions(&self) -> PyResult<i64> {
         let x = self.bound().getattr("grid_subdivisions")?;
         x.extract()
     }
+    /// Number of subdivisions between grid lines.
     pub fn set_grid_subdivisions(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("grid_subdivisions", v)
     }
+    /// Grid cell size scaled by scene unit system settings.
     pub fn get_grid_scale_unit(&self) -> PyResult<f32> {
         let x = self.bound().getattr("grid_scale_unit")?;
         x.extract()
     }
+    /// Show an outline highlight around selected objects.
     pub fn get_show_outline_selected(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_outline_selected")?;
         x.extract()
     }
+    /// Show an outline highlight around selected objects.
     pub fn set_show_outline_selected(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_outline_selected", v)
     }
+    /// Show object center dots.
     pub fn get_show_object_origins(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_origins")?;
         x.extract()
     }
+    /// Show object center dots.
     pub fn set_show_object_origins(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_origins", v)
     }
+    /// Show the object origin center dot for all (selected and unselected) objects.
     pub fn get_show_object_origins_all(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_origins_all")?;
         x.extract()
     }
+    /// Show the object origin center dot for all (selected and unselected) objects.
     pub fn set_show_object_origins_all(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_origins_all", v)
     }
+    /// Show dashed lines indicating parent or constraint relationships.
     pub fn get_show_relationship_lines(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_relationship_lines")?;
         x.extract()
     }
+    /// Show dashed lines indicating parent or constraint relationships.
     pub fn set_show_relationship_lines(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_relationship_lines", v)
     }
+    /// Display 3D Cursor Overlay.
     pub fn get_show_cursor(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_cursor")?;
         x.extract()
     }
+    /// Display 3D Cursor Overlay.
     pub fn set_show_cursor(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_cursor", v)
     }
+    /// Display overlay text.
     pub fn get_show_text(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_text")?;
         x.extract()
     }
+    /// Display overlay text.
     pub fn set_show_text(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_text", v)
     }
+    /// Display scene statistics overlay text.
     pub fn get_show_stats(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_stats")?;
         x.extract()
     }
+    /// Display scene statistics overlay text.
     pub fn set_show_stats(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_stats", v)
     }
+    /// Show camera composition guides.
     pub fn get_show_camera_guides(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_camera_guides")?;
         x.extract()
     }
+    /// Show camera composition guides.
     pub fn set_show_camera_guides(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_camera_guides", v)
     }
+    /// Show camera passepartout.
     pub fn get_show_camera_passepartout(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_camera_passepartout")?;
         x.extract()
     }
+    /// Show camera passepartout.
     pub fn set_show_camera_passepartout(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_camera_passepartout", v)
     }
+    /// Object details, including empty wire, cameras and other visual guides.
     pub fn get_show_extras(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_extras")?;
         x.extract()
     }
+    /// Object details, including empty wire, cameras and other visual guides.
     pub fn set_show_extras(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_extras", v)
     }
+    /// Show light colors.
     pub fn get_show_light_colors(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_light_colors")?;
         x.extract()
     }
+    /// Show light colors.
     pub fn set_show_light_colors(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_light_colors", v)
     }
+    /// Display bones (disable to show motion paths only).
     pub fn get_show_bones(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_bones")?;
         x.extract()
     }
+    /// Display bones (disable to show motion paths only).
     pub fn set_show_bones(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_bones", v)
     }
+    /// Show the Face Orientation Overlay.
     pub fn get_show_face_orientation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_face_orientation")?;
         x.extract()
     }
+    /// Show the Face Orientation Overlay.
     pub fn set_show_face_orientation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_face_orientation", v)
     }
+    /// Fade inactive geometry using the viewport background color.
     pub fn get_show_fade_inactive(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_fade_inactive")?;
         x.extract()
     }
+    /// Fade inactive geometry using the viewport background color.
     pub fn set_show_fade_inactive(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_fade_inactive", v)
     }
+    /// Strength of the fade effect.
     pub fn get_fade_inactive_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fade_inactive_alpha")?;
         x.extract()
     }
+    /// Strength of the fade effect.
     pub fn set_fade_inactive_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fade_inactive_alpha", v)
     }
+    /// Show the bone selection overlay.
     pub fn get_show_xray_bone(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_xray_bone")?;
         x.extract()
     }
+    /// Show the bone selection overlay.
     pub fn set_show_xray_bone(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_xray_bone", v)
     }
+    /// Opacity to use for bone selection.
     pub fn get_xray_alpha_bone(&self) -> PyResult<f32> {
         let x = self.bound().getattr("xray_alpha_bone")?;
         x.extract()
     }
+    /// Opacity to use for bone selection.
     pub fn set_xray_alpha_bone(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("xray_alpha_bone", v)
     }
+    /// Maximum opacity of bones in wireframe display mode.
     pub fn get_bone_wire_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bone_wire_alpha")?;
         x.extract()
     }
+    /// Maximum opacity of bones in wireframe display mode.
     pub fn set_bone_wire_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bone_wire_alpha", v)
     }
+    /// Show the Motion Paths Overlay.
     pub fn get_show_motion_paths(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_motion_paths")?;
         x.extract()
     }
+    /// Show the Motion Paths Overlay.
     pub fn set_show_motion_paths(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_motion_paths", v)
     }
+    /// Show the Onion Skinning Overlay.
     pub fn get_show_onion_skins(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_onion_skins")?;
         x.extract()
     }
+    /// Show the Onion Skinning Overlay.
     pub fn set_show_onion_skins(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_onion_skins", v)
     }
+    /// Show reference spheres with neutral shading that react to lighting to assist in look development.
     pub fn get_show_look_dev(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_look_dev")?;
         x.extract()
     }
+    /// Show reference spheres with neutral shading that react to lighting to assist in look development.
     pub fn set_show_look_dev(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_look_dev", v)
     }
+    /// Show face edges wires.
     pub fn get_show_wireframes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_wireframes")?;
         x.extract()
     }
+    /// Show face edges wires.
     pub fn set_show_wireframes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_wireframes", v)
     }
+    /// Adjust the angle threshold for displaying edges (1.0 for all).
     pub fn get_wireframe_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wireframe_threshold")?;
         x.extract()
     }
+    /// Adjust the angle threshold for displaying edges (1.0 for all).
     pub fn set_wireframe_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("wireframe_threshold", v)
     }
+    /// Opacity of the displayed edges (1.0 for opaque).
     pub fn get_wireframe_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wireframe_opacity")?;
         x.extract()
     }
+    /// Opacity of the displayed edges (1.0 for opaque).
     pub fn set_wireframe_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("wireframe_opacity", v)
     }
+    /// Show attribute overlay for active viewer node.
     pub fn get_show_viewer_attribute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_viewer_attribute")?;
         x.extract()
     }
+    /// Show attribute overlay for active viewer node.
     pub fn set_show_viewer_attribute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_viewer_attribute", v)
     }
+    /// Opacity of the attribute that is currently visualized.
     pub fn get_viewer_attribute_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("viewer_attribute_opacity")?;
         x.extract()
     }
+    /// Opacity of the attribute that is currently visualized.
     pub fn set_viewer_attribute_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("viewer_attribute_opacity", v)
     }
+    /// Show attribute values as text in viewport.
     pub fn get_show_viewer_text(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_viewer_text")?;
         x.extract()
     }
+    /// Show attribute values as text in viewport.
     pub fn set_show_viewer_text(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_viewer_text", v)
     }
+    /// Use wireframe display in painting modes.
     pub fn get_show_paint_wire(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_paint_wire")?;
         x.extract()
     }
+    /// Use wireframe display in painting modes.
     pub fn set_show_paint_wire(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_paint_wire", v)
     }
+    /// Show contour lines formed by points with the same interpolated weight.
     pub fn get_show_wpaint_contours(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_wpaint_contours")?;
         x.extract()
     }
+    /// Show contour lines formed by points with the same interpolated weight.
     pub fn set_show_wpaint_contours(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_wpaint_contours", v)
     }
+    /// Display weights in editmode.
     pub fn get_show_weight(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_weight")?;
         x.extract()
     }
+    /// Display weights in editmode.
     pub fn set_show_weight(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_weight", v)
     }
+    /// Hide the solid mesh and offset the overlay towards the view. Selection is occluded by inactive geometry, unless X-Ray is enabled.
     pub fn get_show_retopology(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_retopology")?;
         x.extract()
     }
+    /// Hide the solid mesh and offset the overlay towards the view. Selection is occluded by inactive geometry, unless X-Ray is enabled.
     pub fn set_show_retopology(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_retopology", v)
     }
+    /// Offset used to draw edit mesh in front of other geometry.
     pub fn get_retopology_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("retopology_offset")?;
         x.extract()
     }
+    /// Offset used to draw edit mesh in front of other geometry.
     pub fn set_retopology_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("retopology_offset", v)
     }
+    /// Display face normals as lines.
     pub fn get_show_face_normals(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_face_normals")?;
         x.extract()
     }
+    /// Display face normals as lines.
     pub fn set_show_face_normals(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_face_normals", v)
     }
+    /// Display vertex normals as lines.
     pub fn get_show_vertex_normals(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_vertex_normals")?;
         x.extract()
     }
+    /// Display vertex normals as lines.
     pub fn set_show_vertex_normals(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_vertex_normals", v)
     }
+    /// Display vertex-per-face normals as lines.
     pub fn get_show_split_normals(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_split_normals")?;
         x.extract()
     }
+    /// Display vertex-per-face normals as lines.
     pub fn set_show_split_normals(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_split_normals", v)
     }
+    /// Display a face selection overlay.
     pub fn get_show_faces(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_faces")?;
         x.extract()
     }
+    /// Display a face selection overlay.
     pub fn set_show_faces(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_faces", v)
     }
+    /// Display face center when face selection is enabled in solid shading modes.
     pub fn get_show_face_center(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_face_center")?;
         x.extract()
     }
+    /// Display face center when face selection is enabled in solid shading modes.
     pub fn set_show_face_center(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_face_center", v)
     }
+    /// Display creases created for Subdivision Surface modifier.
     pub fn get_show_edge_crease(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_edge_crease")?;
         x.extract()
     }
+    /// Display creases created for Subdivision Surface modifier.
     pub fn set_show_edge_crease(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_edge_crease", v)
     }
+    /// Display weights created for the Bevel modifier.
     pub fn get_show_edge_bevel_weight(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_edge_bevel_weight")?;
         x.extract()
     }
+    /// Display weights created for the Bevel modifier.
     pub fn set_show_edge_bevel_weight(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_edge_bevel_weight", v)
     }
+    /// Display UV unwrapping seams.
     pub fn get_show_edge_seams(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_edge_seams")?;
         x.extract()
     }
+    /// Display UV unwrapping seams.
     pub fn set_show_edge_seams(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_edge_seams", v)
     }
+    /// Display sharp edges, used with the Edge Split modifier.
     pub fn get_show_edge_sharp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_edge_sharp")?;
         x.extract()
     }
+    /// Display sharp edges, used with the Edge Split modifier.
     pub fn set_show_edge_sharp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_edge_sharp", v)
     }
+    /// Display Freestyle edge marks, used with the Freestyle renderer.
     pub fn get_show_freestyle_edge_marks(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_freestyle_edge_marks")?;
         x.extract()
     }
+    /// Display Freestyle edge marks, used with the Freestyle renderer.
     pub fn set_show_freestyle_edge_marks(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_freestyle_edge_marks", v)
     }
+    /// Display Freestyle face marks, used with the Freestyle renderer.
     pub fn get_show_freestyle_face_marks(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_freestyle_face_marks")?;
         x.extract()
     }
+    /// Display Freestyle face marks, used with the Freestyle renderer.
     pub fn set_show_freestyle_face_marks(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_freestyle_face_marks", v)
     }
+    /// Display statistical information about the mesh.
     pub fn get_show_statvis(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_statvis")?;
         x.extract()
     }
+    /// Display statistical information about the mesh.
     pub fn set_show_statvis(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_statvis", v)
     }
+    /// Display selected edge lengths, using global values when set in the transform panel.
     pub fn get_show_extra_edge_length(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_extra_edge_length")?;
         x.extract()
     }
+    /// Display selected edge lengths, using global values when set in the transform panel.
     pub fn set_show_extra_edge_length(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_extra_edge_length", v)
     }
+    /// Display selected edge angle, using global values when set in the transform panel.
     pub fn get_show_extra_edge_angle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_extra_edge_angle")?;
         x.extract()
     }
+    /// Display selected edge angle, using global values when set in the transform panel.
     pub fn set_show_extra_edge_angle(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_extra_edge_angle", v)
     }
+    /// Display the angles in the selected edges, using global values when set in the transform panel.
     pub fn get_show_extra_face_angle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_extra_face_angle")?;
         x.extract()
     }
+    /// Display the angles in the selected edges, using global values when set in the transform panel.
     pub fn set_show_extra_face_angle(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_extra_face_angle", v)
     }
+    /// Display the area of selected faces, using global values when set in the transform panel.
     pub fn get_show_extra_face_area(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_extra_face_area")?;
         x.extract()
     }
+    /// Display the area of selected faces, using global values when set in the transform panel.
     pub fn set_show_extra_face_area(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_extra_face_area", v)
     }
+    /// Display the index numbers of selected vertices, edges, and faces.
     pub fn get_show_extra_indices(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_extra_indices")?;
         x.extract()
     }
+    /// Display the index numbers of selected vertices, edges, and faces.
     pub fn set_show_extra_indices(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_extra_indices", v)
     }
+    /// Limit the display of curve handles in edit mode.
     pub fn get_display_handle(&self) -> PyResult<View3DOverlayDisplayHandle> {
         let x = self.bound().getattr("display_handle")?;
         x.extract()
     }
+    /// Limit the display of curve handles in edit mode.
     pub fn set_display_handle(&self, v: View3DOverlayDisplayHandle) -> PyResult<()> {
         self.bound().setattr("display_handle", v)
     }
+    /// Display 3D curve normals in editmode.
     pub fn get_show_curve_normals(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_curve_normals")?;
         x.extract()
     }
+    /// Display 3D curve normals in editmode.
     pub fn set_show_curve_normals(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_curve_normals", v)
     }
+    /// Display size for normals in the 3D view.
     pub fn get_normals_length(&self) -> PyResult<f32> {
         let x = self.bound().getattr("normals_length")?;
         x.extract()
     }
+    /// Display size for normals in the 3D view.
     pub fn set_normals_length(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("normals_length", v)
     }
+    /// Screen size for normals in the 3D view.
     pub fn get_normals_constant_screen_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("normals_constant_screen_size")?;
         x.extract()
     }
+    /// Screen size for normals in the 3D view.
     pub fn set_normals_constant_screen_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("normals_constant_screen_size", v)
     }
+    /// Keep size of normals constant in relation to 3D view.
     pub fn get_use_normals_constant_screen_size(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_normals_constant_screen_size")?;
         x.extract()
     }
+    /// Keep size of normals constant in relation to 3D view.
     pub fn set_use_normals_constant_screen_size(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_normals_constant_screen_size", v)
     }
+    /// Opacity of the texture paint mode stencil mask overlay.
     pub fn get_texture_paint_mode_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("texture_paint_mode_opacity")?;
         x.extract()
     }
+    /// Opacity of the texture paint mode stencil mask overlay.
     pub fn set_texture_paint_mode_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("texture_paint_mode_opacity", v)
     }
+    /// Opacity of the texture paint mode stencil mask overlay.
     pub fn get_vertex_paint_mode_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("vertex_paint_mode_opacity")?;
         x.extract()
     }
+    /// Opacity of the texture paint mode stencil mask overlay.
     pub fn set_vertex_paint_mode_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("vertex_paint_mode_opacity", v)
     }
+    /// Opacity of the weight paint mode overlay.
     pub fn get_weight_paint_mode_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight_paint_mode_opacity")?;
         x.extract()
     }
+    /// Opacity of the weight paint mode overlay.
     pub fn set_weight_paint_mode_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight_paint_mode_opacity", v)
     }
@@ -535,17 +669,21 @@ impl<'py> View3DOverlay<'py> {
     pub fn set_sculpt_mode_mask_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sculpt_mode_mask_opacity", v)
     }
+    /// Show original curves that are currently being edited.
     pub fn get_show_sculpt_curves_cage(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_sculpt_curves_cage")?;
         x.extract()
     }
+    /// Show original curves that are currently being edited.
     pub fn set_show_sculpt_curves_cage(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_sculpt_curves_cage", v)
     }
+    /// Opacity of the cage overlay in curves sculpt mode.
     pub fn get_sculpt_curves_cage_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sculpt_curves_cage_opacity")?;
         x.extract()
     }
+    /// Opacity of the cage overlay in curves sculpt mode.
     pub fn set_sculpt_curves_cage_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sculpt_curves_cage_opacity", v)
     }
@@ -570,157 +708,201 @@ impl<'py> View3DOverlay<'py> {
     pub fn set_show_sculpt_face_sets(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_sculpt_face_sets", v)
     }
+    /// Show annotations for this view.
     pub fn get_show_annotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_annotation")?;
         x.extract()
     }
+    /// Show annotations for this view.
     pub fn set_show_annotation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_annotation", v)
     }
+    /// Fade all viewport objects with a full color layer to improve visibility.
     pub fn get_use_gpencil_fade_objects(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_fade_objects")?;
         x.extract()
     }
+    /// Fade all viewport objects with a full color layer to improve visibility.
     pub fn set_use_gpencil_fade_objects(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_fade_objects", v)
     }
+    /// Display a grid over Grease Pencil paper.
     pub fn get_use_gpencil_grid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_grid")?;
         x.extract()
     }
+    /// Display a grid over Grease Pencil paper.
     pub fn set_use_gpencil_grid(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_grid", v)
     }
+    /// Toggle fading of Grease Pencil layers except the active one.
     pub fn get_use_gpencil_fade_layers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_fade_layers")?;
         x.extract()
     }
+    /// Toggle fading of Grease Pencil layers except the active one.
     pub fn set_use_gpencil_fade_layers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_fade_layers", v)
     }
+    /// Fade Grease Pencil Objects, except the active one.
     pub fn get_use_gpencil_fade_gp_objects(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_fade_gp_objects")?;
         x.extract()
     }
+    /// Fade Grease Pencil Objects, except the active one.
     pub fn set_use_gpencil_fade_gp_objects(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_fade_gp_objects", v)
     }
+    /// Show Canvas grid in front.
     pub fn get_use_gpencil_canvas_xray(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_canvas_xray")?;
         x.extract()
     }
+    /// Show Canvas grid in front.
     pub fn set_use_gpencil_canvas_xray(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_canvas_xray", v)
     }
+    /// Show stroke drawing direction with a bigger green dot (start) and smaller red dot (end) points.
     pub fn get_use_gpencil_show_directions(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_show_directions")?;
         x.extract()
     }
+    /// Show stroke drawing direction with a bigger green dot (start) and smaller red dot (end) points.
     pub fn set_use_gpencil_show_directions(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_show_directions", v)
     }
+    /// Show material name assigned to each stroke.
     pub fn get_use_gpencil_show_material_name(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_show_material_name")?;
         x.extract()
     }
+    /// Show material name assigned to each stroke.
     pub fn set_use_gpencil_show_material_name(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_show_material_name", v)
     }
+    /// Canvas grid opacity.
     pub fn get_gpencil_grid_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("gpencil_grid_opacity")?;
         x.extract()
     }
+    /// Canvas grid opacity.
     pub fn set_gpencil_grid_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("gpencil_grid_opacity", v)
     }
+    /// Canvas grid color.
     pub fn get_gpencil_grid_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("gpencil_grid_color")?;
         x.extract()
     }
+    /// Canvas grid color.
     pub fn set_gpencil_grid_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("gpencil_grid_color", v)
     }
+    /// Canvas grid scale.
     pub fn get_gpencil_grid_scale(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("gpencil_grid_scale")?;
         x.extract()
     }
+    /// Canvas grid scale.
     pub fn set_gpencil_grid_scale(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("gpencil_grid_scale", v)
     }
+    /// Canvas grid offset.
     pub fn get_gpencil_grid_offset(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("gpencil_grid_offset")?;
         x.extract()
     }
+    /// Canvas grid offset.
     pub fn set_gpencil_grid_offset(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("gpencil_grid_offset", v)
     }
+    /// Canvas grid subdivisions.
     pub fn get_gpencil_grid_subdivisions(&self) -> PyResult<i64> {
         let x = self.bound().getattr("gpencil_grid_subdivisions")?;
         x.extract()
     }
+    /// Canvas grid subdivisions.
     pub fn set_gpencil_grid_subdivisions(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("gpencil_grid_subdivisions", v)
     }
+    /// Fade factor.
     pub fn get_gpencil_fade_objects(&self) -> PyResult<f32> {
         let x = self.bound().getattr("gpencil_fade_objects")?;
         x.extract()
     }
+    /// Fade factor.
     pub fn set_gpencil_fade_objects(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("gpencil_fade_objects", v)
     }
+    /// Fade layer opacity for Grease Pencil layers except the active one.
     pub fn get_gpencil_fade_layer(&self) -> PyResult<f32> {
         let x = self.bound().getattr("gpencil_fade_layer")?;
         x.extract()
     }
+    /// Fade layer opacity for Grease Pencil layers except the active one.
     pub fn set_gpencil_fade_layer(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("gpencil_fade_layer", v)
     }
+    /// Show Edit Lines when editing strokes.
     pub fn get_use_gpencil_edit_lines(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_edit_lines")?;
         x.extract()
     }
+    /// Show Edit Lines when editing strokes.
     pub fn set_use_gpencil_edit_lines(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_edit_lines", v)
     }
+    /// Show Edit Lines only in multiframe.
     pub fn get_use_gpencil_multiedit_line_only(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_multiedit_line_only")?;
         x.extract()
     }
+    /// Show Edit Lines only in multiframe.
     pub fn set_use_gpencil_multiedit_line_only(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_multiedit_line_only", v)
     }
+    /// Show ghosts of the keyframes before and after the current frame.
     pub fn get_use_gpencil_onion_skin(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_onion_skin")?;
         x.extract()
     }
+    /// Show ghosts of the keyframes before and after the current frame.
     pub fn set_use_gpencil_onion_skin(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_onion_skin", v)
     }
+    /// Show only the onion skins of the active object.
     pub fn get_use_gpencil_onion_skin_active_object(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_gpencil_onion_skin_active_object")?;
         x.extract()
     }
+    /// Show only the onion skins of the active object.
     pub fn set_use_gpencil_onion_skin_active_object(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_gpencil_onion_skin_active_object", v)
     }
+    /// Opacity for edit vertices.
     pub fn get_vertex_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("vertex_opacity")?;
         x.extract()
     }
+    /// Opacity for edit vertices.
     pub fn set_vertex_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("vertex_opacity", v)
     }
+    /// Vertex Paint mix factor.
     pub fn get_gpencil_vertex_paint_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("gpencil_vertex_paint_opacity")?;
         x.extract()
     }
+    /// Vertex Paint mix factor.
     pub fn set_gpencil_vertex_paint_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("gpencil_vertex_paint_opacity", v)
     }
+    /// Freeze view culling bounds.
     pub fn get_use_debug_freeze_view_culling(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_debug_freeze_view_culling")?;
         x.extract()
     }
+    /// Freeze view culling bounds.
     pub fn set_use_debug_freeze_view_culling(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_debug_freeze_view_culling", v)
     }

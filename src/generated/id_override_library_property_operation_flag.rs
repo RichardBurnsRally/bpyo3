@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum IDOverrideLibraryPropertyOperationFlag {
+    /// For templates, prevents the user from removing predefined operation (NOT USED).
     Mandatory,
+    /// Prevents the user from modifying that override operation (NOT USED).
     Locked,
+    /// The ID pointer overridden by this operation is expected to match the reference hierarchy.
     IdpointerMatchReference,
+    /// RNA collections of IDs only, the reference to the item also uses the ID pointer itself, not only its name.
     IdpointerItemUseId,
 }
 impl IDOverrideLibraryPropertyOperationFlag {

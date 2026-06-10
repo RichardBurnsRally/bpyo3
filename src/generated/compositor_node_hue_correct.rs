@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Adjust hue, saturation, and value with a curve.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeHueCorrect<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

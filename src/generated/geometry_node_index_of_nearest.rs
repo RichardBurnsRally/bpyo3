@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Find the nearest element in a group. Similar to the "Sample Nearest" node.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeIndexOfNearest<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

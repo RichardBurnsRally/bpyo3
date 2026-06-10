@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Alpha modifiers for changing line alphas.
 #[derive(Clone, Debug)]
 pub struct LineStyleAlphaModifiers<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> LineStyleAlphaModifiers<'py> {
   pub fn unbind(self) -> LineStyleAlphaModifiersPy {
      LineStyleAlphaModifiersPy(self.0.unbind())
   }
+    /// Add a alpha modifier to line style.
     pub fn new(
         &self,
         name: &str,
@@ -76,6 +78,7 @@ impl<'py> LineStyleAlphaModifiers<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a alpha modifier from line style.
     pub fn remove<T0>(
         &self,
         modifier: &T0,

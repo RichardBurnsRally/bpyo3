@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetAddonTarget {
     }
 }
 
+/// Python add-ons to be loaded automatically.
 #[derive(Clone, Debug)]
 pub struct Addon<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -93,10 +94,12 @@ impl<'py> Addon<'py> {
   pub fn unbind(self) -> AddonPy {
      AddonPy(self.0.unbind())
   }
+    /// Module name.
     pub fn get_module(&self) -> PyResult<String> {
         let x = self.bound().getattr("module")?;
         x.extract()
     }
+    /// Module name.
     pub fn set_module(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("module", v)
     }

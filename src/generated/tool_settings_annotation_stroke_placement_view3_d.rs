@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ToolSettingsAnnotationStrokePlacementView3D {
+    /// Draw stroke at 3D cursor location.
     Cursor,
+    /// Stick stroke to the view.
     View,
+    /// Stick stroke to surfaces.
     Surface,
 }
 impl ToolSettingsAnnotationStrokePlacementView3D {

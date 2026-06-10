@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Tone mapping modifier.
 #[derive(Clone, Debug)]
 pub struct SequencerTonemapModifierData<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,59 +64,75 @@ impl<'py> SequencerTonemapModifierData<'py> {
   pub fn unbind(self) -> SequencerTonemapModifierDataPy {
      SequencerTonemapModifierDataPy(self.0.unbind())
   }
+    /// Tone mapping algorithm.
     pub fn get_tonemap_type(&self) -> PyResult<SequencerTonemapModifierDataTonemapType> {
         let x = self.bound().getattr("tonemap_type")?;
         x.extract()
     }
+    /// Tone mapping algorithm.
     pub fn set_tonemap_type(&self, v: SequencerTonemapModifierDataTonemapType) -> PyResult<()> {
         self.bound().setattr("tonemap_type", v)
     }
+    /// The value the average luminance is mapped to.
     pub fn get_key(&self) -> PyResult<f32> {
         let x = self.bound().getattr("key")?;
         x.extract()
     }
+    /// The value the average luminance is mapped to.
     pub fn set_key(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("key", v)
     }
+    /// Normally always 1, but can be used as an extra control to alter the brightness curve.
     pub fn get_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
+    /// Normally always 1, but can be used as an extra control to alter the brightness curve.
     pub fn set_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
+    /// If not used, set to 1.
     pub fn get_gamma(&self) -> PyResult<f32> {
         let x = self.bound().getattr("gamma")?;
         x.extract()
     }
+    /// If not used, set to 1.
     pub fn set_gamma(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("gamma", v)
     }
+    /// If less than zero, darkens image; otherwise, makes it brighter.
     pub fn get_intensity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("intensity")?;
         x.extract()
     }
+    /// If less than zero, darkens image; otherwise, makes it brighter.
     pub fn set_intensity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("intensity", v)
     }
+    /// Set to 0 to use estimate from input image.
     pub fn get_contrast(&self) -> PyResult<f32> {
         let x = self.bound().getattr("contrast")?;
         x.extract()
     }
+    /// Set to 0 to use estimate from input image.
     pub fn set_contrast(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("contrast", v)
     }
+    /// If 0, global; if 1, based on pixel intensity.
     pub fn get_adaptation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("adaptation")?;
         x.extract()
     }
+    /// If 0, global; if 1, based on pixel intensity.
     pub fn set_adaptation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("adaptation", v)
     }
+    /// If 0, same for all channels; if 1, each independent.
     pub fn get_correction(&self) -> PyResult<f32> {
         let x = self.bound().getattr("correction")?;
         x.extract()
     }
+    /// If 0, same for all channels; if 1, each independent.
     pub fn set_correction(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("correction", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Theme settings for Info.
 #[derive(Clone, Debug)]
 pub struct ThemeInfo<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> ThemeInfo<'py> {
   pub fn unbind(self) -> ThemeInfoPy {
      ThemeInfoPy(self.0.unbind())
   }
+    /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         if x.is_none() {
@@ -69,80 +71,102 @@ impl<'py> ThemeInfo<'py> {
         }
         x.extract()
     }
+    /// Background color of selected line.
     pub fn get_info_selected(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("info_selected")?;
         x.extract()
     }
+    /// Background color of selected line.
     pub fn set_info_selected(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("info_selected", v)
     }
+    /// Text color of selected line.
     pub fn get_info_selected_text(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("info_selected_text")?;
         x.extract()
     }
+    /// Text color of selected line.
     pub fn set_info_selected_text(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("info_selected_text", v)
     }
+    /// Foreground color of Error icon.
     pub fn get_info_error_text(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("info_error_text")?;
         x.extract()
     }
+    /// Foreground color of Error icon.
     pub fn set_info_error_text(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("info_error_text", v)
     }
+    /// Foreground color of Warning icon.
     pub fn get_info_warning_text(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("info_warning_text")?;
         x.extract()
     }
+    /// Foreground color of Warning icon.
     pub fn set_info_warning_text(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("info_warning_text", v)
     }
+    /// Foreground color of Info icon.
     pub fn get_info_info_text(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("info_info_text")?;
         x.extract()
     }
+    /// Foreground color of Info icon.
     pub fn set_info_info_text(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("info_info_text", v)
     }
+    /// Background color of Debug icon.
     pub fn get_info_debug(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("info_debug")?;
         x.extract()
     }
+    /// Background color of Debug icon.
     pub fn set_info_debug(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("info_debug", v)
     }
+    /// Foreground color of Debug icon.
     pub fn get_info_debug_text(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("info_debug_text")?;
         x.extract()
     }
+    /// Foreground color of Debug icon.
     pub fn set_info_debug_text(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("info_debug_text", v)
     }
+    /// Background color of Property icon.
     pub fn get_info_property(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("info_property")?;
         x.extract()
     }
+    /// Background color of Property icon.
     pub fn set_info_property(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("info_property", v)
     }
+    /// Foreground color of Property icon.
     pub fn get_info_property_text(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("info_property_text")?;
         x.extract()
     }
+    /// Foreground color of Property icon.
     pub fn set_info_property_text(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("info_property_text", v)
     }
+    /// Background color of Operator icon.
     pub fn get_info_operator(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("info_operator")?;
         x.extract()
     }
+    /// Background color of Operator icon.
     pub fn set_info_operator(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("info_operator", v)
     }
+    /// Foreground color of Operator icon.
     pub fn get_info_operator_text(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("info_operator_text")?;
         x.extract()
     }
+    /// Foreground color of Operator icon.
     pub fn set_info_operator_text(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("info_operator_text", v)
     }

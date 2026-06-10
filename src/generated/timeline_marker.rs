@@ -90,6 +90,7 @@ impl BpyPropCollectionTarget for SetTimelineMarkerTarget {
     }
 }
 
+/// Marker for noting points in the timeline.
 #[derive(Clone, Debug)]
 pub struct TimelineMarker<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -146,27 +147,34 @@ impl<'py> TimelineMarker<'py> {
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// The frame on which the timeline marker appears.
     pub fn get_frame(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame")?;
         x.extract()
     }
+    /// The frame on which the timeline marker appears.
     pub fn set_frame(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame", v)
     }
+    /// Marker selection state.
     pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
+    /// Marker selection state.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
+    /// Camera that becomes active on this frame.
     pub fn get_camera(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("camera")?;
         x.extract()
     }
+    /// Camera that becomes active on this frame.
     pub fn set_camera(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("camera", v)
     }
+    /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.
     pub fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,

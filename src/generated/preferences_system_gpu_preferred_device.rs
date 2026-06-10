@@ -15,6 +15,7 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesSystemGpuPreferredDevice {
+    /// Auto detect best GPU for running Blender.
     Auto,
 }
 impl PreferencesSystemGpuPreferredDevice {

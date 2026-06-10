@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of animation strips.
 #[derive(Clone, Debug)]
 pub struct ActionStrips<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> ActionStrips<'py> {
   pub fn unbind(self) -> ActionStripsPy {
      ActionStripsPy(self.0.unbind())
   }
+    /// Add a new strip to the layer. Currently a layer can only have one strip, with infinite boundaries..
     pub fn new(
         &self,
         type_: Option<ActionStripsNewType>,
@@ -77,6 +79,7 @@ impl<'py> ActionStrips<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove the strip from the animation layer.
     pub fn remove(
         &self,
         anim_strip: &ActionStrip<'py>,

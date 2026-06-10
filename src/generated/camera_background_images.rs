@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of background images.
 #[derive(Clone, Debug)]
 pub struct CameraBackgroundImages<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> CameraBackgroundImages<'py> {
   pub fn unbind(self) -> CameraBackgroundImagesPy {
      CameraBackgroundImagesPy(self.0.unbind())
   }
+    /// Add new background image.
     pub fn new(
         &self,
     ) -> PyResult<(CameraBackgroundImage<'py>)>
@@ -72,6 +74,7 @@ impl<'py> CameraBackgroundImages<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove background image.
     pub fn remove(
         &self,
         image: &CameraBackgroundImage<'py>,
@@ -84,6 +87,7 @@ impl<'py> CameraBackgroundImages<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Remove all background images.
     pub fn clear(
         &self,
     ) -> PyResult<()>

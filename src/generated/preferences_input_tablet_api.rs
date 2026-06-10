@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesInputTabletApi {
+    /// Automatically choose Wintab or Windows Ink depending on the device.
     Automatic,
+    /// Use native Windows Ink API, for modern tablet and pen devices. Requires Windows 8 or newer..
     WindowsInk,
+    /// Use Wintab driver for older tablets and Windows versions.
     Wintab,
 }
 impl PreferencesInputTabletApi {

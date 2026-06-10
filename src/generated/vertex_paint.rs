@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Properties of vertex and weight paint mode.
 #[derive(Clone, Debug)]
 pub struct VertexPaint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,10 +64,12 @@ impl<'py> VertexPaint<'py> {
   pub fn unbind(self) -> VertexPaintPy {
      VertexPaintPy(self.0.unbind())
   }
+    /// Restrict painting to vertices in the group.
     pub fn get_use_group_restrict(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_group_restrict")?;
         x.extract()
     }
+    /// Restrict painting to vertices in the group.
     pub fn set_use_group_restrict(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_group_restrict", v)
     }

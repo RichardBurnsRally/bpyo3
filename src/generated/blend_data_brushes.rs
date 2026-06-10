@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of brushes.
 #[derive(Clone, Debug)]
 pub struct BlendDataBrushes<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataBrushes<'py> {
   pub fn unbind(self) -> BlendDataBrushesPy {
      BlendDataBrushesPy(self.0.unbind())
   }
+    /// Add a new brush to the main database.
     pub fn new(
         &self,
         name: &str,
@@ -79,6 +81,7 @@ impl<'py> BlendDataBrushes<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove a brush from the current blendfile.
     pub fn remove(
         &self,
         brush: &Brush<'py>,
@@ -104,6 +107,7 @@ impl<'py> BlendDataBrushes<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,
@@ -116,6 +120,7 @@ impl<'py> BlendDataBrushes<'py> {
         let result = self.bound().call_method("tag", args, None)?;
         Ok(())
     }
+    /// Add Grease Pencil brush settings.
     pub fn create_gpencil_data(
         &self,
         brush: &Brush<'py>,

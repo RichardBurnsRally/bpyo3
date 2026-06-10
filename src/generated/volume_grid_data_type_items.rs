@@ -15,16 +15,27 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum VolumeGridDataTypeItems {
+    /// Boolean.
     Boolean,
+    /// Single precision float.
     Float,
+    /// Double precision.
     Double,
+    /// 32-bit integer.
     Int,
+    /// 64-bit integer.
     Int64,
+    /// No data, boolean mask of active voxels.
     Mask,
+    /// 3D float vector.
     VectorFloat,
+    /// 3D double vector.
     VectorDouble,
+    /// 3D integer vector.
     VectorInt,
+    /// Points grid, currently unsupported by volume objects.
     Points,
+    /// Unsupported data type.
     Unknown,
 }
 impl VolumeGridDataTypeItems {

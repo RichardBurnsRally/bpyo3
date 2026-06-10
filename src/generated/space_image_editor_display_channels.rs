@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceImageEditorDisplayChannels {
+    /// Display image with RGB colors and alpha transparency.
     ColorAlpha,
+    /// Display image with RGB colors.
     Color,
+    /// Display alpha transparency channel.
     Alpha,
+    /// Display Z-buffer associated with image (mapped from camera clip start to end).
     ZBuffer,
     Red,
     Green,

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create a filled volume grid from a mesh.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeMeshToDensityGrid<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

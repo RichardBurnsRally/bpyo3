@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetCurveMapTarget {
     }
 }
 
+/// Curve in a curve mapping.
 #[derive(Clone, Debug)]
 pub struct CurveMap<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

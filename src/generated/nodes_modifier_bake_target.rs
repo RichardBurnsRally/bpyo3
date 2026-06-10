@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NodesModifierBakeTarget {
+    /// Pack the baked data into the .blend file.
     Packed,
+    /// Store the baked data in a directory on disk.
     Disk,
 }
 impl NodesModifierBakeTarget {

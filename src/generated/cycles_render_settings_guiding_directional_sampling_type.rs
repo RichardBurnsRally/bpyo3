@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesRenderSettingsGuidingDirectionalSamplingType {
+    /// Guided diffuse BSDF component based on the incoming light distribution and the cosine product (closed form product).
     Mis,
+    /// Perform RIS sampling to guided based on the product of the incoming light distribution and the BSDF.
     Ris,
+    /// Adjust the guiding probability based on the roughness of the material components.
     Roughness,
 }
 impl CyclesRenderSettingsGuidingDirectionalSamplingType {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Set the display size of point cloud points.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetPointRadius<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

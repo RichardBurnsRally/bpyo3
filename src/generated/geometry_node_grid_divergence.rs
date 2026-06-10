@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Calculate the flow into and out of each point of a directional vector grid.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeGridDivergence<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

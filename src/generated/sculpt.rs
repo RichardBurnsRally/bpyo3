@@ -63,125 +63,160 @@ impl<'py> Sculpt<'py> {
   pub fn unbind(self) -> SculptPy {
      SculptPy(self.0.unbind())
   }
+    /// Disallow changes to the X axis of vertices.
     pub fn get_lock_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_x")?;
         x.extract()
     }
+    /// Disallow changes to the X axis of vertices.
     pub fn set_lock_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_x", v)
     }
+    /// Disallow changes to the Y axis of vertices.
     pub fn get_lock_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_y")?;
         x.extract()
     }
+    /// Disallow changes to the Y axis of vertices.
     pub fn set_lock_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_y", v)
     }
+    /// Disallow changes to the Z axis of vertices.
     pub fn get_lock_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_z")?;
         x.extract()
     }
+    /// Disallow changes to the Z axis of vertices.
     pub fn set_lock_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_z", v)
     }
+    /// Use only deformation modifiers (temporary disable all constructive modifiers except multi-resolution).
     pub fn get_use_deform_only(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_deform_only")?;
         x.extract()
     }
+    /// Use only deformation modifiers (temporary disable all constructive modifiers except multi-resolution).
     pub fn set_use_deform_only(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_deform_only", v)
     }
+    /// Maximum edge length for dynamic topology sculpting (in pixels).
     pub fn get_detail_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("detail_size")?;
         x.extract()
     }
+    /// Maximum edge length for dynamic topology sculpting (in pixels).
     pub fn set_detail_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("detail_size", v)
     }
+    /// Maximum edge length for dynamic topology sculpting (in brush percentage).
     pub fn get_detail_percent(&self) -> PyResult<f32> {
         let x = self.bound().getattr("detail_percent")?;
         x.extract()
     }
+    /// Maximum edge length for dynamic topology sculpting (in brush percentage).
     pub fn set_detail_percent(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("detail_percent", v)
     }
+    /// Maximum edge length for dynamic topology sculpting (as divisor of Blender unit - higher value means smaller edge length).
     pub fn get_constant_detail_resolution(&self) -> PyResult<f32> {
         let x = self.bound().getattr("constant_detail_resolution")?;
         x.extract()
     }
+    /// Maximum edge length for dynamic topology sculpting (as divisor of Blender unit - higher value means smaller edge length).
     pub fn set_constant_detail_resolution(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("constant_detail_resolution", v)
     }
+    /// Affect only vertices connected to the active vertex under the brush.
     pub fn get_use_automasking_topology(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_automasking_topology")?;
         x.extract()
     }
+    /// Affect only vertices connected to the active vertex under the brush.
     pub fn set_use_automasking_topology(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_automasking_topology", v)
     }
+    /// Affect only vertices that share Face Sets with the active vertex.
     pub fn get_use_automasking_face_sets(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_automasking_face_sets")?;
         x.extract()
     }
+    /// Affect only vertices that share Face Sets with the active vertex.
     pub fn set_use_automasking_face_sets(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_automasking_face_sets", v)
     }
+    /// Do not affect non manifold boundary edges.
     pub fn get_use_automasking_boundary_edges(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_automasking_boundary_edges")?;
         x.extract()
     }
+    /// Do not affect non manifold boundary edges.
     pub fn set_use_automasking_boundary_edges(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_automasking_boundary_edges", v)
     }
+    /// Do not affect vertices that belong to a Face Set boundary.
     pub fn get_use_automasking_boundary_face_sets(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_automasking_boundary_face_sets")?;
         x.extract()
     }
+    /// Do not affect vertices that belong to a Face Set boundary.
     pub fn set_use_automasking_boundary_face_sets(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_automasking_boundary_face_sets", v)
     }
+    /// Do not affect vertices on peaks, based on the surface curvature.
     pub fn get_use_automasking_cavity(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_automasking_cavity")?;
         x.extract()
     }
+    /// Do not affect vertices on peaks, based on the surface curvature.
     pub fn set_use_automasking_cavity(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_automasking_cavity", v)
     }
+    /// Do not affect vertices within crevices, based on the surface curvature.
     pub fn get_use_automasking_cavity_inverted(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_automasking_cavity_inverted")?;
         x.extract()
     }
+    /// Do not affect vertices within crevices, based on the surface curvature.
     pub fn set_use_automasking_cavity_inverted(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_automasking_cavity_inverted", v)
     }
+    /// Use custom curve.
     pub fn get_use_automasking_custom_cavity_curve(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_automasking_custom_cavity_curve")?;
         x.extract()
     }
+    /// Use custom curve.
     pub fn set_use_automasking_custom_cavity_curve(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_automasking_custom_cavity_curve", v)
     }
+    /// Distance where boundary edge automasking is going to protect vertices from the fully masked edge.
     pub fn get_automasking_boundary_edges_propagation_steps(&self) -> PyResult<i64> {
         let x = self.bound().getattr("automasking_boundary_edges_propagation_steps")?;
         x.extract()
     }
+    /// Distance where boundary edge automasking is going to protect vertices from the fully masked edge.
     pub fn set_automasking_boundary_edges_propagation_steps(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("automasking_boundary_edges_propagation_steps", v)
     }
+    /// The contrast of the cavity mask.
     pub fn get_automasking_cavity_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("automasking_cavity_factor")?;
         x.extract()
     }
+    /// The contrast of the cavity mask.
     pub fn set_automasking_cavity_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("automasking_cavity_factor", v)
     }
+    /// The number of times the cavity mask is blurred.
     pub fn get_automasking_cavity_blur_steps(&self) -> PyResult<i64> {
         let x = self.bound().getattr("automasking_cavity_blur_steps")?;
         x.extract()
     }
+    /// The number of times the cavity mask is blurred.
     pub fn set_automasking_cavity_blur_steps(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("automasking_cavity_blur_steps", v)
     }
+    /// Curve used for the sensitivity.
     pub fn get_automasking_cavity_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("automasking_cavity_curve")?;
         if x.is_none() {
@@ -189,6 +224,7 @@ impl<'py> Sculpt<'py> {
         }
         x.extract()
     }
+    /// Curve used for the sensitivity.
     pub fn get_automasking_cavity_curve_op(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("automasking_cavity_curve_op")?;
         if x.is_none() {
@@ -196,94 +232,120 @@ impl<'py> Sculpt<'py> {
         }
         x.extract()
     }
+    /// Affect only vertices with a similar normal to where the stroke starts.
     pub fn get_use_automasking_start_normal(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_automasking_start_normal")?;
         x.extract()
     }
+    /// Affect only vertices with a similar normal to where the stroke starts.
     pub fn set_use_automasking_start_normal(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_automasking_start_normal", v)
     }
+    /// Affect only vertices with a normal that faces the viewer.
     pub fn get_use_automasking_view_normal(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_automasking_view_normal")?;
         x.extract()
     }
+    /// Affect only vertices with a normal that faces the viewer.
     pub fn set_use_automasking_view_normal(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_automasking_view_normal", v)
     }
+    /// Only affect vertices that are not occluded by other faces (slower performance).
     pub fn get_use_automasking_view_occlusion(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_automasking_view_occlusion")?;
         x.extract()
     }
+    /// Only affect vertices that are not occluded by other faces (slower performance).
     pub fn set_use_automasking_view_occlusion(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_automasking_view_occlusion", v)
     }
+    /// The range of angles that will be affected.
     pub fn get_automasking_start_normal_limit(&self) -> PyResult<f32> {
         let x = self.bound().getattr("automasking_start_normal_limit")?;
         x.extract()
     }
+    /// The range of angles that will be affected.
     pub fn set_automasking_start_normal_limit(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("automasking_start_normal_limit", v)
     }
+    /// Extend the angular range with a falloff gradient.
     pub fn get_automasking_start_normal_falloff(&self) -> PyResult<f32> {
         let x = self.bound().getattr("automasking_start_normal_falloff")?;
         x.extract()
     }
+    /// Extend the angular range with a falloff gradient.
     pub fn set_automasking_start_normal_falloff(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("automasking_start_normal_falloff", v)
     }
+    /// The range of angles that will be affected.
     pub fn get_automasking_view_normal_limit(&self) -> PyResult<f32> {
         let x = self.bound().getattr("automasking_view_normal_limit")?;
         x.extract()
     }
+    /// The range of angles that will be affected.
     pub fn set_automasking_view_normal_limit(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("automasking_view_normal_limit", v)
     }
+    /// Extend the angular range with a falloff gradient.
     pub fn get_automasking_view_normal_falloff(&self) -> PyResult<f32> {
         let x = self.bound().getattr("automasking_view_normal_falloff")?;
         x.extract()
     }
+    /// Extend the angular range with a falloff gradient.
     pub fn set_automasking_view_normal_falloff(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("automasking_view_normal_falloff", v)
     }
+    /// Source and destination for symmetrize operator.
     pub fn get_symmetrize_direction(&self) -> PyResult<SymmetrizeDirectionItems> {
         let x = self.bound().getattr("symmetrize_direction")?;
         x.extract()
     }
+    /// Source and destination for symmetrize operator.
     pub fn set_symmetrize_direction(&self, v: SymmetrizeDirectionItems) -> PyResult<()> {
         self.bound().setattr("symmetrize_direction", v)
     }
+    /// In dynamic-topology mode, how to add or remove mesh detail.
     pub fn get_detail_refine_method(&self) -> PyResult<SculptDetailRefineMethod> {
         let x = self.bound().getattr("detail_refine_method")?;
         x.extract()
     }
+    /// In dynamic-topology mode, how to add or remove mesh detail.
     pub fn set_detail_refine_method(&self, v: SculptDetailRefineMethod) -> PyResult<()> {
         self.bound().setattr("detail_refine_method", v)
     }
+    /// In dynamic-topology mode, how mesh detail size is calculated.
     pub fn get_detail_type_method(&self) -> PyResult<SculptDetailTypeMethod> {
         let x = self.bound().getattr("detail_type_method")?;
         x.extract()
     }
+    /// In dynamic-topology mode, how mesh detail size is calculated.
     pub fn set_detail_type_method(&self, v: SculptDetailTypeMethod) -> PyResult<()> {
         self.bound().setattr("detail_type_method", v)
     }
+    /// Amount of gravity after each dab.
     pub fn get_gravity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("gravity")?;
         x.extract()
     }
+    /// Amount of gravity after each dab.
     pub fn set_gravity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("gravity", v)
     }
+    /// How the transformation is going to be applied to the target.
     pub fn get_transform_mode(&self) -> PyResult<SculptTransformMode> {
         let x = self.bound().getattr("transform_mode")?;
         x.extract()
     }
+    /// How the transformation is going to be applied to the target.
     pub fn set_transform_mode(&self, v: SculptTransformMode) -> PyResult<()> {
         self.bound().setattr("transform_mode", v)
     }
+    /// Object whose Z axis defines orientation of gravity.
     pub fn get_gravity_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("gravity_object")?;
         x.extract()
     }
+    /// Object whose Z axis defines orientation of gravity.
     pub fn set_gravity_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("gravity_object", v)
     }

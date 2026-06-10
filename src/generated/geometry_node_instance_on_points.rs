@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a reference to geometry at each of the input points, without duplicating its underlying data.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInstanceOnPoints<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

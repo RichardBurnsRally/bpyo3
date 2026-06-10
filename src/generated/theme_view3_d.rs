@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Theme settings for the 3D viewport.
 #[derive(Clone, Debug)]
 pub struct ThemeView3D<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> ThemeView3D<'py> {
   pub fn unbind(self) -> ThemeView3DPy {
      ThemeView3DPy(self.0.unbind())
   }
+    /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGradient<'py>> {
         let x = self.bound().getattr("space")?;
         if x.is_none() {
@@ -90,10 +92,12 @@ impl<'py> ThemeView3D<'py> {
     pub fn set_wire(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("wire", v)
     }
+    /// Color for wireframe when in edit mode, but edge selection is active.
     pub fn get_wire_edit(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("wire_edit")?;
         x.extract()
     }
+    /// Color for wireframe when in edit mode, but edge selection is active.
     pub fn set_wire_edit(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("wire_edit", v)
     }
@@ -125,10 +129,12 @@ impl<'py> ThemeView3D<'py> {
     pub fn set_gp_vertex_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("gp_vertex_size", v)
     }
+    /// Color for indicating Grease Pencil keyframes.
     pub fn get_text_grease_pencil(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("text_grease_pencil")?;
         x.extract()
     }
+    /// Color for indicating Grease Pencil keyframes.
     pub fn set_text_grease_pencil(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("text_grease_pencil", v)
     }
@@ -384,45 +390,57 @@ impl<'py> ThemeView3D<'py> {
     pub fn set_nurb_sel_vline(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("nurb_sel_vline", v)
     }
+    /// Outline color of selected pose bones.
     pub fn get_bone_pose(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("bone_pose")?;
         x.extract()
     }
+    /// Outline color of selected pose bones.
     pub fn set_bone_pose(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("bone_pose", v)
     }
+    /// Outline color of active pose bones.
     pub fn get_bone_pose_active(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("bone_pose_active")?;
         x.extract()
     }
+    /// Outline color of active pose bones.
     pub fn set_bone_pose_active(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("bone_pose_active", v)
     }
+    /// Default color of the solid shapes of bones.
     pub fn get_bone_solid(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("bone_solid")?;
         x.extract()
     }
+    /// Default color of the solid shapes of bones.
     pub fn set_bone_solid(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("bone_solid", v)
     }
+    /// Shade for bones corresponding to a locked weight group during painting.
     pub fn get_bone_locked_weight(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("bone_locked_weight")?;
         x.extract()
     }
+    /// Shade for bones corresponding to a locked weight group during painting.
     pub fn set_bone_locked_weight(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("bone_locked_weight", v)
     }
+    /// The color for things before the current frame (for onion skinning, motion paths, etc.).
     pub fn get_before_current_frame(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("before_current_frame")?;
         x.extract()
     }
+    /// The color for things before the current frame (for onion skinning, motion paths, etc.).
     pub fn set_before_current_frame(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("before_current_frame", v)
     }
+    /// The color for things after the current frame (for onion skinning, motion paths, etc.).
     pub fn get_after_current_frame(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("after_current_frame")?;
         x.extract()
     }
+    /// The color for things after the current frame (for onion skinning, motion paths, etc.).
     pub fn set_after_current_frame(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("after_current_frame", v)
     }
@@ -475,10 +493,12 @@ impl<'py> ThemeView3D<'py> {
     pub fn set_outline_width(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("outline_width", v)
     }
+    /// Diameter in pixels for object/light origin display.
     pub fn get_object_origin_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("object_origin_size")?;
         x.extract()
     }
+    /// Diameter in pixels for object/light origin display.
     pub fn set_object_origin_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("object_origin_size", v)
     }

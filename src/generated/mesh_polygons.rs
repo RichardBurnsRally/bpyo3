@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of mesh polygons.
 #[derive(Clone, Debug)]
 pub struct MeshPolygons<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,13 +63,16 @@ impl<'py> MeshPolygons<'py> {
   pub fn unbind(self) -> MeshPolygonsPy {
      MeshPolygonsPy(self.0.unbind())
   }
+    /// The active face for this mesh.
     pub fn get_active(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// The active face for this mesh.
     pub fn set_active(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// add.
     pub fn add(
         &self,
         count: i64,

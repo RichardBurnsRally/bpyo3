@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Convert instances into real geometry data.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeRealizeInstances<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

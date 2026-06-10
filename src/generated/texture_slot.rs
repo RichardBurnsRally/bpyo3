@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Texture slot defining the mapping and influence of a texture.
 #[derive(Clone, Debug)]
 pub struct TextureSlot<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,60 +65,76 @@ impl<'py> TextureSlot<'py> {
      TextureSlotPy(self.0.unbind())
   }
 }
+/// Texture slot defining the mapping and influence of a texture.
 pub trait IsTextureSlot<'py>: BpyStruct<'py> {
+    /// Texture data-block used by this texture slot.
     fn get_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
         let x = self.bound().getattr("texture")?;
         x.extract()
     }
+    /// Texture data-block used by this texture slot.
     fn set_texture<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
     {
         self.bound().setattr("texture", v.map(|x| x.bound()))
     }
+    /// Texture slot name.
     fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Fine tune of the texture mapping X, Y and Z locations.
     fn get_offset(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
+    /// Fine tune of the texture mapping X, Y and Z locations.
     fn set_offset(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
+    /// Set scaling for the texture's X, Y and Z sizes.
     fn get_scale(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
+    /// Set scaling for the texture's X, Y and Z sizes.
     fn set_scale(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
+    /// Default color for textures that don't return RGB or when RGB to intensity is enabled.
     fn get_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
+    /// Default color for textures that don't return RGB or when RGB to intensity is enabled.
     fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
+    /// Mode used to apply the texture.
     fn get_blend_type(&self) -> PyResult<TextureSlotBlendType> {
         let x = self.bound().getattr("blend_type")?;
         x.extract()
     }
+    /// Mode used to apply the texture.
     fn set_blend_type(&self, v: TextureSlotBlendType) -> PyResult<()> {
         self.bound().setattr("blend_type", v)
     }
+    /// Value to use for Ref, Spec, Amb, Emit, Alpha, RayMir, TransLu and Hard.
     fn get_default_value(&self) -> PyResult<f32> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
+    /// Value to use for Ref, Spec, Amb, Emit, Alpha, RayMir, TransLu and Hard.
     fn set_default_value(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }
+    /// Which output node to use, for node-based textures.
     fn get_output_node(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("output_node")?;
         x.extract()
     }
+    /// Which output node to use, for node-based textures.
     fn set_output_node(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
         self.bound().setattr("output_node", v)
     }

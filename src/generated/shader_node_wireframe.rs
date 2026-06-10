@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the edges of an object as it appears to Cycles. Note: as meshes are triangulated before being processed by Cycles, topology will always appear triangulated.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeWireframe<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeWireframe<'py> {
   pub fn unbind(self) -> ShaderNodeWireframePy {
      ShaderNodeWireframePy(self.0.unbind())
   }
+    /// Use screen pixel size instead of world units.
     pub fn get_use_pixel_size(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pixel_size")?;
         x.extract()
     }
+    /// Use screen pixel size instead of world units.
     pub fn set_use_pixel_size(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pixel_size", v)
     }

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesRenderSettingsDebugBvhType {
+    /// Objects can be individually updated, at the cost of slower render time.
     DynamicBvh,
+    /// Any object modification requires a complete BVH rebuild, but renders faster.
     StaticBvh,
 }
 impl CyclesRenderSettingsDebugBvhType {

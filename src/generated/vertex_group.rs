@@ -80,6 +80,7 @@ impl BpyPropCollectionTarget for SetVertexGroupTarget {
     }
 }
 
+/// Group of vertices, used for armature deform and other purposes.
 #[derive(Clone, Debug)]
 pub struct VertexGroup<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -129,24 +130,30 @@ impl<'py> VertexGroup<'py> {
   pub fn unbind(self) -> VertexGroupPy {
      VertexGroupPy(self.0.unbind())
   }
+    /// Vertex group name.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Vertex group name.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Maintain the relative weights for the group.
     pub fn get_lock_weight(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_weight")?;
         x.extract()
     }
+    /// Maintain the relative weights for the group.
     pub fn set_lock_weight(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_weight", v)
     }
+    /// Index number of the vertex group.
     pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }
+    /// Add vertices to the group.
     pub fn add(
         &self,
         index: [i64; 1],
@@ -163,6 +170,7 @@ impl<'py> VertexGroup<'py> {
         let result = self.bound().call_method("add", args, None)?;
         Ok(())
     }
+    /// Remove vertices from the group.
     pub fn remove(
         &self,
         index: [i64; 1],
@@ -175,6 +183,7 @@ impl<'py> VertexGroup<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Get a vertex weight from the group.
     pub fn weight(
         &self,
         index: i64,

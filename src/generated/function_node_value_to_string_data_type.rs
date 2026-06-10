@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FunctionNodeValueToStringDataType {
+    /// Floating-point value.
     Float,
+    /// 32-bit integer.
     Int,
 }
 impl FunctionNodeValueToStringDataType {

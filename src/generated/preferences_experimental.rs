@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Experimental features.
 #[derive(Clone, Debug)]
 pub struct PreferencesExperimental<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,122 +63,156 @@ impl<'py> PreferencesExperimental<'py> {
   pub fn unbind(self) -> PreferencesExperimentalPy {
      PreferencesExperimentalPy(self.0.unbind())
   }
+    /// Use legacy undo (slower than the new default one, but may be more stable in some cases).
     pub fn get_use_undo_legacy(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_undo_legacy")?;
         x.extract()
     }
+    /// Use legacy undo (slower than the new default one, but may be more stable in some cases).
     pub fn set_use_undo_legacy(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_undo_legacy", v)
     }
+    /// Disable library overrides automatic resync detection and process on file load (can be useful to help fixing broken files). Also see the "--disable-liboverride-auto-resync" command line option.
     pub fn get_override_auto_resync(&self) -> PyResult<bool> {
         let x = self.bound().getattr("override_auto_resync")?;
         x.extract()
     }
+    /// Disable library overrides automatic resync detection and process on file load (can be useful to help fixing broken files). Also see the "--disable-liboverride-auto-resync" command line option.
     pub fn set_override_auto_resync(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("override_auto_resync", v)
     }
+    /// Enable additional features for the new curves data block.
     pub fn get_use_new_curves_tools(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_new_curves_tools")?;
         x.extract()
     }
+    /// Enable additional features for the new curves data block.
     pub fn set_use_new_curves_tools(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_new_curves_tools", v)
     }
+    /// Enable Cycles debugging options for developers.
     pub fn get_use_cycles_debug(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cycles_debug")?;
         x.extract()
     }
+    /// Enable Cycles debugging options for developers.
     pub fn set_use_cycles_debug(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cycles_debug", v)
     }
+    /// Enable EEVEE debugging options for developers.
     pub fn get_use_eevee_debug(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_eevee_debug")?;
         x.extract()
     }
+    /// Enable EEVEE debugging options for developers.
     pub fn set_use_eevee_debug(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_eevee_debug", v)
     }
+    /// Use texture painting in Sculpt Mode.
     pub fn get_use_sculpt_texture_paint(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sculpt_texture_paint")?;
         x.extract()
     }
+    /// Use texture painting in Sculpt Mode.
     pub fn set_use_sculpt_texture_paint(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sculpt_texture_paint", v)
     }
+    /// Enable Asset Browser editor and operators to manage regular data-blocks as assets, not just poses.
     pub fn get_use_extended_asset_browser(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_extended_asset_browser")?;
         x.extract()
     }
+    /// Enable Asset Browser editor and operators to manage regular data-blocks as assets, not just poses.
     pub fn set_use_extended_asset_browser(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_extended_asset_browser", v)
     }
+    /// Enable some extra fields in the Asset Browser to aid in debugging.
     pub fn get_show_asset_debug_info(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_asset_debug_info")?;
         x.extract()
     }
+    /// Enable some extra fields in the Asset Browser to aid in debugging.
     pub fn set_show_asset_debug_info(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_asset_debug_info", v)
     }
+    /// Disable the asset indexer, to force every asset library refresh to completely reread assets from disk.
     pub fn get_use_asset_indexing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_asset_indexing")?;
         x.extract()
     }
+    /// Disable the asset indexer, to force every asset library refresh to completely reread assets from disk.
     pub fn set_use_asset_indexing(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_asset_indexing", v)
     }
+    /// Enable viewport debugging options for developers in the overlays pop-over.
     pub fn get_use_viewport_debug(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_viewport_debug")?;
         x.extract()
     }
+    /// Enable viewport debugging options for developers in the overlays pop-over.
     pub fn set_use_viewport_debug(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_viewport_debug", v)
     }
+    /// Use file format used before Blender 5.0. This format is more limited but it may have better compatibility with tools that don't support the new format yet.
     pub fn get_write_legacy_blend_file_format(&self) -> PyResult<bool> {
         let x = self.bound().getattr("write_legacy_blend_file_format")?;
         x.extract()
     }
+    /// Use file format used before Blender 5.0. This format is more limited but it may have better compatibility with tools that don't support the new format yet.
     pub fn set_write_legacy_blend_file_format(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("write_legacy_blend_file_format", v)
     }
+    /// Fall-back to appending instead of packing data-blocks.
     pub fn get_no_data_block_packing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("no_data_block_packing")?;
         x.extract()
     }
+    /// Fall-back to appending instead of packing data-blocks.
     pub fn set_no_data_block_packing(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("no_data_block_packing", v)
     }
+    /// Forces all linked data to be considered as directly linked. Workaround for current issues/limitations in BAT (Blender studio pipeline tool).
     pub fn get_use_all_linked_data_direct(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_all_linked_data_direct")?;
         x.extract()
     }
+    /// Forces all linked data to be considered as directly linked. Workaround for current issues/limitations in BAT (Blender studio pipeline tool).
     pub fn set_use_all_linked_data_direct(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_all_linked_data_direct", v)
     }
+    /// Enables previews in the shader node editor.
     pub fn get_use_shader_node_previews(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_shader_node_previews")?;
         x.extract()
     }
+    /// Enables previews in the shader node editor.
     pub fn set_use_shader_node_previews(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_shader_node_previews", v)
     }
+    /// Enable new list types and nodes.
     pub fn get_use_geometry_nodes_lists(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_geometry_nodes_lists")?;
         x.extract()
     }
+    /// Enable new list types and nodes.
     pub fn set_use_geometry_nodes_lists(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_geometry_nodes_lists", v)
     }
+    /// Extra debugging information & developer support utilities for extensions.
     pub fn get_use_extensions_debug(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_extensions_debug")?;
         x.extract()
     }
+    /// Extra debugging information & developer support utilities for extensions.
     pub fn set_use_extensions_debug(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_extensions_debug", v)
     }
+    /// Recompute all ID usercounts before saving to a blendfile. Allows to work around invalid usercount handling in code that may lead to loss of data due to wrongly detected unused data-blocks.
     pub fn get_use_recompute_usercount_on_save_debug(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_recompute_usercount_on_save_debug")?;
         x.extract()
     }
+    /// Recompute all ID usercounts before saving to a blendfile. Allows to work around invalid usercount handling in code that may lead to loss of data due to wrongly detected unused data-blocks.
     pub fn set_use_recompute_usercount_on_save_debug(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_recompute_usercount_on_save_debug", v)
     }

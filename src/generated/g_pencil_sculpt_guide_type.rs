@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GPencilSculptGuideType {
+    /// Use single point to create rings.
     Circular,
+    /// Use single point as direction.
     Radial,
+    /// Parallel lines.
     Parallel,
+    /// Grid allows horizontal and vertical lines.
     Grid,
+    /// Grid allows isometric and vertical lines.
     Iso,
 }
 impl GPencilSculptGuideType {

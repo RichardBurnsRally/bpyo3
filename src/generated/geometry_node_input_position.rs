@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve a vector indicating the location of each element.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputPosition<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

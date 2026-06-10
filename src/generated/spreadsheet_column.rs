@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetSpreadsheetColumnTarget {
     }
 }
 
+/// Persistent data associated with a spreadsheet column.
 #[derive(Clone, Debug)]
 pub struct SpreadsheetColumn<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -93,10 +94,12 @@ impl<'py> SpreadsheetColumn<'py> {
   pub fn unbind(self) -> SpreadsheetColumnPy {
      SpreadsheetColumnPy(self.0.unbind())
   }
+    /// The data type of the corresponding column visible in the spreadsheet.
     pub fn get_data_type(&self) -> PyResult<SpreadsheetColumnDataType> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
+    /// Data used to identify the corresponding data from the data source.
     pub fn get_id(&self) -> PyResult<SpreadsheetColumnID<'py>> {
         let x = self.bound().getattr("id")?;
         if x.is_none() {

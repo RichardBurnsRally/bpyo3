@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of annotation frames.
 #[derive(Clone, Debug)]
 pub struct AnnotationFrames<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> AnnotationFrames<'py> {
   pub fn unbind(self) -> AnnotationFramesPy {
      AnnotationFramesPy(self.0.unbind())
   }
+    /// Add a new annotation frame.
     pub fn new(
         &self,
         frame_number: i64,
@@ -79,6 +81,7 @@ impl<'py> AnnotationFrames<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove an annotation frame.
     pub fn remove(
         &self,
         frame: &AnnotationFrame<'py>,
@@ -91,6 +94,7 @@ impl<'py> AnnotationFrames<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Copy an annotation frame.
     pub fn copy(
         &self,
         source: &AnnotationFrame<'py>,

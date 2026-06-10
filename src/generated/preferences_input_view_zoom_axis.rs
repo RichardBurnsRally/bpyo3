@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesInputViewZoomAxis {
+    /// Zoom in and out based on vertical mouse movement.
     Vertical,
+    /// Zoom in and out based on horizontal mouse movement.
     Horizontal,
 }
 impl PreferencesInputViewZoomAxis {

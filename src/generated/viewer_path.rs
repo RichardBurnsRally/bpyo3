@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Path to data that is viewed.
 #[derive(Clone, Debug)]
 pub struct ViewerPath<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

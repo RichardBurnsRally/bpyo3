@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Object display settings for 3D viewport.
 #[derive(Clone, Debug)]
 pub struct ObjectDisplay<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,10 +63,12 @@ impl<'py> ObjectDisplay<'py> {
   pub fn unbind(self) -> ObjectDisplayPy {
      ObjectDisplayPy(self.0.unbind())
   }
+    /// Object cast shadows in the 3D viewport.
     pub fn get_show_shadows(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_shadows")?;
         x.extract()
     }
+    /// Object cast shadows in the 3D viewport.
     pub fn set_show_shadows(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_shadows", v)
     }

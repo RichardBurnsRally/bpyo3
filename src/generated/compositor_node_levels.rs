@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Compute average and standard deviation of pixel values.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeLevels<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeNormalMapSpace {
+    /// Tangent space normal mapping.
     Tangent,
+    /// Object space normal mapping.
     Object,
+    /// World space normal mapping.
     World,
+    /// Object space normal mapping, compatible with Blender render baking.
     BlenderObject,
+    /// World space normal mapping, compatible with Blender render baking.
     BlenderWorld,
 }
 impl ShaderNodeNormalMapSpace {

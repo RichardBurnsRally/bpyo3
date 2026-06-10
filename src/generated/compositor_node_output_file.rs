@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Write image file to disk.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeOutputFile<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -69,24 +70,30 @@ impl<'py> CompositorNodeOutputFile<'py> {
         let x = self.bound().getattr("file_output_items")?;
         x.extract()
     }
+    /// Index of the active item.
     pub fn get_active_item_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_item_index")?;
         x.extract()
     }
+    /// Index of the active item.
     pub fn set_active_item_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_item_index", v)
     }
+    /// The directory where the image will be written.
     pub fn get_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("directory")?;
         x.extract()
     }
+    /// The directory where the image will be written.
     pub fn set_directory(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("directory", v)
     }
+    /// The base name of the file. Other information might be included in the final file name depending on the node options.
     pub fn get_file_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("file_name")?;
         x.extract()
     }
+    /// The base name of the file. Other information might be included in the final file name depending on the node options.
     pub fn set_file_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("file_name", v)
     }
@@ -97,10 +104,12 @@ impl<'py> CompositorNodeOutputFile<'py> {
         }
         x.extract()
     }
+    /// Apply render part of display transform when saving byte image.
     pub fn get_save_as_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr("save_as_render")?;
         x.extract()
     }
+    /// Apply render part of display transform when saving byte image.
     pub fn set_save_as_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("save_as_render", v)
     }

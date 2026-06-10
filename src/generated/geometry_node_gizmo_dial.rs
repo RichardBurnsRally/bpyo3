@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Show a dial gizmo in the viewport for a value.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeGizmoDial<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

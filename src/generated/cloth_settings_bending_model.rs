@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ClothSettingsBendingModel {
+    /// Cloth model with angular bending springs.
     Angular,
+    /// Cloth model with linear bending springs (legacy).
     Linear,
 }
 impl ClothSettingsBendingModel {

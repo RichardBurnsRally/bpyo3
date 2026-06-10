@@ -15,6 +15,7 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FFmpegSettingsConstantRateFactor {
+    /// Configure constant bit rate, rather than constant output quality.
     None,
     Lossless,
     PercLossless,

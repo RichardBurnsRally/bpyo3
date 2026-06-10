@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeSetGreasePencilColorMode {
+    /// Set the color and opacity for the points of the stroke.
     Stroke,
+    /// Set the color and opacity for the stroke fills.
     Fill,
 }
 impl GeometryNodeSetGreasePencilColorMode {

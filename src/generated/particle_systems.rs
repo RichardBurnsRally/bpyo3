@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of particle systems.
 #[derive(Clone, Debug)]
 pub struct ParticleSystems<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> ParticleSystems<'py> {
   pub fn unbind(self) -> ParticleSystemsPy {
      ParticleSystemsPy(self.0.unbind())
   }
+    /// Active particle system being displayed.
     pub fn get_active(&self) -> PyResult<ParticleSystem<'py>> {
         let x = self.bound().getattr("active")?;
         if x.is_none() {
@@ -69,10 +71,12 @@ impl<'py> ParticleSystems<'py> {
         }
         x.extract()
     }
+    /// Index of active particle system slot.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Index of active particle system slot.
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }

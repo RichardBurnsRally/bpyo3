@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a point cloud by sampling positions along curves.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCurveToPoints<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeCurveToPoints<'py> {
   pub fn unbind(self) -> GeometryNodeCurveToPointsPy {
      GeometryNodeCurveToPointsPy(self.0.unbind())
   }
+    /// How to generate points from the input curve.
     pub fn get_mode(&self) -> PyResult<GeometryNodeCurveToPointsMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// How to generate points from the input curve.
     pub fn set_mode(&self, v: GeometryNodeCurveToPointsMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }

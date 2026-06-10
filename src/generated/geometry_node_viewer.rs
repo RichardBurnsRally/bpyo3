@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Display the input data in the Spreadsheet Editor.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeViewer<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -76,10 +77,12 @@ impl<'py> GeometryNodeViewer<'py> {
         let x = self.bound().getattr("viewer_items")?;
         x.extract()
     }
+    /// Index of the active item.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Index of the active item.
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
@@ -90,10 +93,12 @@ impl<'py> GeometryNodeViewer<'py> {
     pub fn set_active_item(&self, v: Option<&NodeGeometryViewerItem<'py>>) -> PyResult<()> {
         self.bound().setattr("active_item", v)
     }
+    /// Domain to evaluate fields on.
     pub fn get_domain(&self) -> PyResult<AttributeDomainWithAutoItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
+    /// Domain to evaluate fields on.
     pub fn set_domain(&self, v: AttributeDomainWithAutoItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }

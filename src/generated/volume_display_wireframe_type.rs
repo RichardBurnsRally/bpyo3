@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum VolumeDisplayWireframeType {
+    /// Don't display volume in wireframe mode.
     None,
+    /// Display single bounding box for the entire grid.
     Bounds,
+    /// Display bounding boxes for nodes in the volume tree.
     Boxes,
+    /// Display points for nodes in the volume tree.
     Points,
 }
 impl VolumeDisplayWireframeType {

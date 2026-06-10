@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FluidEffectorSettingsEffectorType {
+    /// Create collision object.
     Collision,
+    /// Create guide object.
     Guide,
 }
 impl FluidEffectorSettingsEffectorType {

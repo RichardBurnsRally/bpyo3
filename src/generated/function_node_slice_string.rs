@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Extract a string segment from a larger string.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeSliceString<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

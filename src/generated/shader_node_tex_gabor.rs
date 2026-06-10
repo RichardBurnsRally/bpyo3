@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate Gabor noise.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTexGabor<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,6 +66,7 @@ impl<'py> ShaderNodeTexGabor<'py> {
   pub fn unbind(self) -> ShaderNodeTexGaborPy {
      ShaderNodeTexGaborPy(self.0.unbind())
   }
+    /// Texture coordinate mapping settings.
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         if x.is_none() {
@@ -72,6 +74,7 @@ impl<'py> ShaderNodeTexGabor<'py> {
         }
         x.extract()
     }
+    /// Color mapping settings.
     pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
         if x.is_none() {
@@ -79,10 +82,12 @@ impl<'py> ShaderNodeTexGabor<'py> {
         }
         x.extract()
     }
+    /// The type of Gabor noise to evaluate.
     pub fn get_gabor_type(&self) -> PyResult<ShaderNodeTexGaborGaborType> {
         let x = self.bound().getattr("gabor_type")?;
         x.extract()
     }
+    /// The type of Gabor noise to evaluate.
     pub fn set_gabor_type(&self, v: ShaderNodeTexGaborGaborType) -> PyResult<()> {
         self.bound().setattr("gabor_type", v)
     }

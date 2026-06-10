@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of layers used by mask.
 #[derive(Clone, Debug)]
 pub struct MaskLayers<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,13 +63,16 @@ impl<'py> MaskLayers<'py> {
   pub fn unbind(self) -> MaskLayersPy {
      MaskLayersPy(self.0.unbind())
   }
+    /// Active layer in this mask.
     pub fn get_active(&self) -> PyResult<Option<MaskLayer<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active layer in this mask.
     pub fn set_active(&self, v: Option<&MaskLayer<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Add layer to this mask.
     pub fn new(
         &self,
         name: Option<&str>,
@@ -84,6 +88,7 @@ impl<'py> MaskLayers<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove layer from this mask.
     pub fn remove(
         &self,
         layer: &MaskLayer<'py>,
@@ -96,6 +101,7 @@ impl<'py> MaskLayers<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Remove all mask layers.
     pub fn clear(
         &self,
     ) -> PyResult<()>

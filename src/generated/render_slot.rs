@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetRenderSlotTarget {
     }
 }
 
+/// Parameters defining the render slot.
 #[derive(Clone, Debug)]
 pub struct RenderSlot<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -93,13 +94,16 @@ impl<'py> RenderSlot<'py> {
   pub fn unbind(self) -> RenderSlotPy {
      RenderSlotPy(self.0.unbind())
   }
+    /// Render slot name.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Render slot name.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Clear the render slot.
     pub fn clear(
         &self,
         iuser: &ImageUser<'py>,

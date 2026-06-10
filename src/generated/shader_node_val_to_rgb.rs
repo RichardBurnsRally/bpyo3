@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Map values to colors with the use of a gradient.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeValToRGB<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

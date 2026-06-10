@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Swirl effect.
 #[derive(Clone, Debug)]
 pub struct ShaderFxSwirl<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,31 +64,39 @@ impl<'py> ShaderFxSwirl<'py> {
   pub fn unbind(self) -> ShaderFxSwirlPy {
      ShaderFxSwirlPy(self.0.unbind())
   }
+    /// Radius to apply.
     pub fn get_radius(&self) -> PyResult<i64> {
         let x = self.bound().getattr("radius")?;
         x.extract()
     }
+    /// Radius to apply.
     pub fn set_radius(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("radius", v)
     }
+    /// Angle of rotation.
     pub fn get_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle")?;
         x.extract()
     }
+    /// Angle of rotation.
     pub fn set_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle", v)
     }
+    /// Make image transparent outside of radius.
     pub fn get_use_transparent(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_transparent")?;
         x.extract()
     }
+    /// Make image transparent outside of radius.
     pub fn set_use_transparent(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_transparent", v)
     }
+    /// Object to determine center location.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
+    /// Object to determine center location.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }

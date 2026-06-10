@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MotionpathBakeLocationItems {
+    /// Calculate bone paths from heads.
     Heads,
+    /// Calculate bone paths from tails.
     Tails,
 }
 impl MotionpathBakeLocationItems {

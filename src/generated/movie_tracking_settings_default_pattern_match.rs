@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MovieTrackingSettingsDefaultPatternMatch {
+    /// Track pattern from keyframe to next frame.
     Keyframe,
+    /// Track pattern from current frame to next frame.
     PrevFrame,
 }
 impl MovieTrackingSettingsDefaultPatternMatch {

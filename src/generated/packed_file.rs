@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// External file packed into the .blend file.
 #[derive(Clone, Debug)]
 pub struct PackedFile<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,10 +63,12 @@ impl<'py> PackedFile<'py> {
   pub fn unbind(self) -> PackedFilePy {
      PackedFilePy(self.0.unbind())
   }
+    /// Size of packed file in bytes.
     pub fn get_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
+    /// Raw data (bytes, exact content of the embedded file).
     pub fn get_data(&self) -> PyResult<String> {
         let x = self.bound().getattr("data")?;
         x.extract()

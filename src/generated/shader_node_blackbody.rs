@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Convert a blackbody temperature to an RGB value.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBlackbody<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

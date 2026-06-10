@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GreasePencilBuildModifierTimeMode {
+    /// Use recorded speed multiplied by a factor.
     Drawspeed,
+    /// Set a fixed number of frames for all build animations.
     Frames,
+    /// Set a manual percentage to build.
     Percentage,
 }
 impl GreasePencilBuildModifierTimeMode {

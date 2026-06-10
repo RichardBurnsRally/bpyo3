@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CorrectiveSmoothModifierRestSource {
+    /// Use base mesh vertex coordinates as the rest position.
     Orco,
+    /// Use bind vertex coordinates for rest position.
     Bind,
 }
 impl CorrectiveSmoothModifierRestSource {

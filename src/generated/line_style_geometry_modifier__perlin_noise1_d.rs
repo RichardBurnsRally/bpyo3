@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Add one-dimensional Perlin noise to stroke backbone geometry.
 #[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_PerlinNoise1D<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,56 +65,71 @@ impl<'py> LineStyleGeometryModifier_PerlinNoise1D<'py> {
   pub fn unbind(self) -> LineStyleGeometryModifier_PerlinNoise1DPy {
      LineStyleGeometryModifier_PerlinNoise1DPy(self.0.unbind())
   }
+    /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
+    /// True if the modifier tab is expanded.
     pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
+    /// True if the modifier tab is expanded.
     pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
+    /// Frequency of the Perlin noise.
     pub fn get_frequency(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frequency")?;
         x.extract()
     }
+    /// Frequency of the Perlin noise.
     pub fn set_frequency(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frequency", v)
     }
+    /// Amplitude of the Perlin noise.
     pub fn get_amplitude(&self) -> PyResult<f32> {
         let x = self.bound().getattr("amplitude")?;
         x.extract()
     }
+    /// Amplitude of the Perlin noise.
     pub fn set_amplitude(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("amplitude", v)
     }
+    /// Number of octaves (i.e., the amount of detail of the Perlin noise).
     pub fn get_octaves(&self) -> PyResult<i64> {
         let x = self.bound().getattr("octaves")?;
         x.extract()
     }
+    /// Number of octaves (i.e., the amount of detail of the Perlin noise).
     pub fn set_octaves(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("octaves", v)
     }
+    /// Displacement direction.
     pub fn get_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle")?;
         x.extract()
     }
+    /// Displacement direction.
     pub fn set_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle", v)
     }
+    /// Seed for random number generation (if negative, time is used as a seed instead).
     pub fn get_seed(&self) -> PyResult<i64> {
         let x = self.bound().getattr("seed")?;
         x.extract()
     }
+    /// Seed for random number generation (if negative, time is used as a seed instead).
     pub fn set_seed(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("seed", v)
     }

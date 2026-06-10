@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Color balance modifier for sequence strip.
 #[derive(Clone, Debug)]
 pub struct ColorBalanceModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -70,10 +71,12 @@ impl<'py> ColorBalanceModifier<'py> {
         }
         x.extract()
     }
+    /// Multiply the intensity of each pixel.
     pub fn get_color_multiply(&self) -> PyResult<f32> {
         let x = self.bound().getattr("color_multiply")?;
         x.extract()
     }
+    /// Multiply the intensity of each pixel.
     pub fn set_color_multiply(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("color_multiply", v)
     }

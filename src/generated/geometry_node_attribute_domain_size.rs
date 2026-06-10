@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the number of elements in a geometry for each attribute domain.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeAttributeDomainSize<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RigidBodyObjectMeshSource {
+    /// Base mesh.
     Base,
+    /// Deformations (shape keys, deform modifiers).
     Deform,
+    /// All modifiers.
     Final,
 }
 impl RigidBodyObjectMeshSource {

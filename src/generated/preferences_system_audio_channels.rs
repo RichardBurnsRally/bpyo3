@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesSystemAudioChannels {
+    /// Set audio channels to mono.
     Mono,
+    /// Set audio channels to stereo.
     Stereo,
+    /// Set audio channels to 4 channels.
     Surround4,
+    /// Set audio channels to 5.1 surround sound.
     Surround51,
+    /// Set audio channels to 7.1 surround sound.
     Surround71,
 }
 impl PreferencesSystemAudioChannels {

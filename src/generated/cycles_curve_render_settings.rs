@@ -63,17 +63,21 @@ impl<'py> CyclesCurveRenderSettings<'py> {
   pub fn unbind(self) -> CyclesCurveRenderSettingsPy {
      CyclesCurveRenderSettingsPy(self.0.unbind())
   }
+    /// Form of curves.
     pub fn get_shape(&self) -> PyResult<CyclesCurveRenderSettingsShape> {
         let x = self.bound().getattr("shape")?;
         x.extract()
     }
+    /// Form of curves.
     pub fn set_shape(&self, v: CyclesCurveRenderSettingsShape) -> PyResult<()> {
         self.bound().setattr("shape", v)
     }
+    /// Number of subdivisions used in Cardinal curve intersection (power of 2).
     pub fn get_subdivisions(&self) -> PyResult<i64> {
         let x = self.bound().getattr("subdivisions")?;
         x.extract()
     }
+    /// Number of subdivisions used in Cardinal curve intersection (power of 2).
     pub fn set_subdivisions(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("subdivisions", v)
     }

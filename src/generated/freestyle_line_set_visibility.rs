@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FreestyleLineSetVisibility {
+    /// Select visible feature edges.
     Visible,
+    /// Select hidden feature edges.
     Hidden,
+    /// Select feature edges within a range of quantitative invisibility (QI) values.
     Range,
 }
 impl FreestyleLineSetVisibility {

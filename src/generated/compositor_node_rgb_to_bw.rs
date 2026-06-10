@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Convert RGB input into grayscale using luminance.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeRGBToBW<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

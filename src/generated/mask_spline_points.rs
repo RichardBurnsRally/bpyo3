@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of masking spline points.
 #[derive(Clone, Debug)]
 pub struct MaskSplinePoints<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> MaskSplinePoints<'py> {
   pub fn unbind(self) -> MaskSplinePointsPy {
      MaskSplinePointsPy(self.0.unbind())
   }
+    /// Add a number of point to this spline.
     pub fn add(
         &self,
         count: i64,
@@ -74,6 +76,7 @@ impl<'py> MaskSplinePoints<'py> {
         let result = self.bound().call_method("add", args, None)?;
         Ok(())
     }
+    /// Remove a point from a spline.
     pub fn remove(
         &self,
         point: &MaskSplinePoint<'py>,

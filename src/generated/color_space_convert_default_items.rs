@@ -15,6 +15,7 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ColorSpaceConvertDefaultItems {
+    /// Do not perform any color transform on load, treat colors as in scene linear space already.
     None,
 }
 impl ColorSpaceConvertDefaultItems {

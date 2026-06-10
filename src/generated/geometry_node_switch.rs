@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Switch between two inputs.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSwitch<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

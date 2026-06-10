@@ -77,6 +77,7 @@ impl BpyPropCollectionTarget for SetStripElementTarget {
     }
 }
 
+/// Sequence strip data for a single frame.
 #[derive(Clone, Debug)]
 pub struct StripElement<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -126,21 +127,26 @@ impl<'py> StripElement<'py> {
   pub fn unbind(self) -> StripElementPy {
      StripElementPy(self.0.unbind())
   }
+    /// Name of the source file.
     pub fn get_filename(&self) -> PyResult<String> {
         let x = self.bound().getattr("filename")?;
         x.extract()
     }
+    /// Name of the source file.
     pub fn set_filename(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filename", v)
     }
+    /// Original image width.
     pub fn get_orig_width(&self) -> PyResult<i64> {
         let x = self.bound().getattr("orig_width")?;
         x.extract()
     }
+    /// Original image height.
     pub fn get_orig_height(&self) -> PyResult<i64> {
         let x = self.bound().getattr("orig_height")?;
         x.extract()
     }
+    /// Original frames per second.
     pub fn get_orig_fps(&self) -> PyResult<f32> {
         let x = self.bound().getattr("orig_fps")?;
         x.extract()

@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GreasePencilFrameKeyframeType {
+    /// Normal keyframe, e.g. for key poses.
     Keyframe,
+    /// A breakdown pose, e.g. for transitions between key poses.
     Breakdown,
+    /// A keyframe that is part of a moving hold.
     MovingHold,
+    /// An 'extreme' pose, or some other purpose as needed.
     Extreme,
+    /// A filler or baked keyframe for keying on ones, or some other purpose as needed.
     Jitter,
+    /// A key generated automatically by a tool, not manually created.
     Generated,
 }
 impl GreasePencilFrameKeyframeType {

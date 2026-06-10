@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// State of all panels defined by the node group.
 #[derive(Clone, Debug)]
 pub struct NodesModifierPanels<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

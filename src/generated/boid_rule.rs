@@ -142,10 +142,12 @@ impl<'py> BoidRule<'py> {
   }
 }
 pub trait IsBoidRule<'py>: BpyStruct<'py> {
+    /// Boid rule name.
     fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Boid rule name.
     fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
@@ -153,17 +155,21 @@ pub trait IsBoidRule<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Use rule when boid is flying.
     fn get_use_in_air(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_in_air")?;
         x.extract()
     }
+    /// Use rule when boid is flying.
     fn set_use_in_air(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_in_air", v)
     }
+    /// Use rule when boid is on land.
     fn get_use_on_land(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_on_land")?;
         x.extract()
     }
+    /// Use rule when boid is on land.
     fn set_use_on_land(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_on_land", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Settings for stereo output.
 #[derive(Clone, Debug)]
 pub struct Stereo3dFormat<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -83,24 +84,30 @@ impl<'py> Stereo3dFormat<'py> {
     pub fn set_interlace_type(&self, v: Stereo3DInterlaceTypeItems) -> PyResult<()> {
         self.bound().setattr("interlace_type", v)
     }
+    /// Swap left and right stereo channels.
     pub fn get_use_interlace_swap(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_interlace_swap")?;
         x.extract()
     }
+    /// Swap left and right stereo channels.
     pub fn set_use_interlace_swap(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_interlace_swap", v)
     }
+    /// Right eye should see left image and vice versa.
     pub fn get_use_sidebyside_crosseyed(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sidebyside_crosseyed")?;
         x.extract()
     }
+    /// Right eye should see left image and vice versa.
     pub fn set_use_sidebyside_crosseyed(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sidebyside_crosseyed", v)
     }
+    /// Combine both views in a squeezed image.
     pub fn get_use_squeezed_frame(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_squeezed_frame")?;
         x.extract()
     }
+    /// Combine both views in a squeezed image.
     pub fn set_use_squeezed_frame(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_squeezed_frame", v)
     }

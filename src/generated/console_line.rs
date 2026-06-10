@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetConsoleLineTarget {
     }
 }
 
+/// Input line for the interactive console.
 #[derive(Clone, Debug)]
 pub struct ConsoleLine<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -119,10 +120,12 @@ impl<'py> ConsoleLine<'py> {
   pub fn unbind(self) -> ConsoleLinePy {
      ConsoleLinePy(self.0.unbind())
   }
+    /// Text in the line.
     pub fn get_body(&self) -> PyResult<String> {
         let x = self.bound().getattr("body")?;
         x.extract()
     }
+    /// Text in the line.
     pub fn set_body(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("body", v)
     }
@@ -133,10 +136,12 @@ impl<'py> ConsoleLine<'py> {
     pub fn set_current_character(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("current_character", v)
     }
+    /// Console line type when used in scrollback.
     pub fn get_type(&self) -> PyResult<ConsoleLineType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Console line type when used in scrollback.
     pub fn set_type(&self, v: ConsoleLineType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }

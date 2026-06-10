@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetShapeKeyPointTarget {
     }
 }
 
+/// Point in a shape key.
 #[derive(Clone, Debug)]
 pub struct ShapeKeyPoint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

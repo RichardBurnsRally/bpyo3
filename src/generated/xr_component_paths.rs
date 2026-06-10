@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of OpenXR component paths.
 #[derive(Clone, Debug)]
 pub struct XrComponentPaths<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> XrComponentPaths<'py> {
   pub fn unbind(self) -> XrComponentPathsPy {
      XrComponentPathsPy(self.0.unbind())
   }
+    /// new.
     pub fn new(
         &self,
         path: &str,
@@ -74,6 +76,7 @@ impl<'py> XrComponentPaths<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// remove.
     pub fn remove(
         &self,
         component_path: &XrComponentPath<'py>,
@@ -86,6 +89,7 @@ impl<'py> XrComponentPaths<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// find.
     pub fn find(
         &self,
         path: &str,

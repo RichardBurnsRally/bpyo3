@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Manipulate how light intensity decreases over distance. Typically used for non-physically-based effects; in reality light always falls off quadratically.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeLightFalloff<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

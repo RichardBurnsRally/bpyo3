@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Apply common image enhancement filters.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeFilter<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

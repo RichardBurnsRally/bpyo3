@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Apply a transformation matrix to the given vector.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeTransformPoint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetThemeStripColorTarget {
     }
 }
 
+/// Theme settings for strip colors.
 #[derive(Clone, Debug)]
 pub struct ThemeStripColor<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -119,10 +120,12 @@ impl<'py> ThemeStripColor<'py> {
   pub fn unbind(self) -> ThemeStripColorPy {
      ThemeStripColorPy(self.0.unbind())
   }
+    /// Strip Color.
     pub fn get_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
+    /// Strip Color.
     pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }

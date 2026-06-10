@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a planar mesh on the XY plane.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeMeshGrid<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RBRSceneSettingsSurface {
+    /// Tarmac.
     Tarmac,
+    /// Gravel.
     Gravel,
+    /// Snow.
     Snow,
 }
 impl RBRSceneSettingsSurface {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Node tree consisting of linked nodes used for compositing.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeTree<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,10 +65,12 @@ impl<'py> CompositorNodeTree<'py> {
   pub fn unbind(self) -> CompositorNodeTreePy {
      CompositorNodeTreePy(self.0.unbind())
   }
+    /// Use boundaries for viewer nodes and composite backdrop.
     pub fn get_use_viewer_border(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_viewer_border")?;
         x.extract()
     }
+    /// Use boundaries for viewer nodes and composite backdrop.
     pub fn set_use_viewer_border(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_viewer_border", v)
     }

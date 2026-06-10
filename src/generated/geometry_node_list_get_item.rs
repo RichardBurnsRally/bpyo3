@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve a value from a list.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeListGetItem<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

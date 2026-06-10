@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Texture coordinate mapping settings.
 #[derive(Clone, Debug)]
 pub struct TexMapping<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,10 +63,12 @@ impl<'py> TexMapping<'py> {
   pub fn unbind(self) -> TexMappingPy {
      TexMappingPy(self.0.unbind())
   }
+    /// Type of vector that the mapping transforms.
     pub fn get_vector_type(&self) -> PyResult<MappingTypeItems> {
         let x = self.bound().getattr("vector_type")?;
         x.extract()
     }
+    /// Type of vector that the mapping transforms.
     pub fn set_vector_type(&self, v: MappingTypeItems) -> PyResult<()> {
         self.bound().setattr("vector_type", v)
     }
@@ -90,31 +93,39 @@ impl<'py> TexMapping<'py> {
     pub fn set_scale(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
+    /// Minimum value for clipping.
     pub fn get_min(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("min")?;
         x.extract()
     }
+    /// Minimum value for clipping.
     pub fn set_min(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("min", v)
     }
+    /// Maximum value for clipping.
     pub fn get_max(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("max")?;
         x.extract()
     }
+    /// Maximum value for clipping.
     pub fn set_max(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("max", v)
     }
+    /// Whether to use minimum clipping value.
     pub fn get_use_min(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_min")?;
         x.extract()
     }
+    /// Whether to use minimum clipping value.
     pub fn set_use_min(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_min", v)
     }
+    /// Whether to use maximum clipping value.
     pub fn get_use_max(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_max")?;
         x.extract()
     }
+    /// Whether to use maximum clipping value.
     pub fn set_use_max(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_max", v)
     }

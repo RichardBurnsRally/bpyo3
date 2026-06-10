@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SequencerToolSettingsOverlapMode {
+    /// Move strips so transformed strips fit.
     Expand,
+    /// Trim or split strips to resolve overlap.
     Overwrite,
+    /// Move transformed strips to nearest free space to resolve overlap.
     Shuffle,
 }
 impl SequencerToolSettingsOverlapMode {

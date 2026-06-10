@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeVolumeScatterPhase {
+    /// Henyey-Greenstein, default phase function for the scattering of light.
     HenyeyGreenstein,
+    /// Fournier-Forand phase function, used for the scattering of light in underwater environments.
     FournierForand,
+    /// Draine phase functions, mostly used for the scattering of light in interstellar dust.
     Draine,
+    /// Rayleigh phase function, mostly used for particles smaller than the wavelength of light, such as scattering of sunlight in earth's atmosphere.
     Rayleigh,
+    /// Approximation of Mie scattering in water droplets, used for scattering in clouds and fog.
     Mie,
 }
 impl ShaderNodeVolumeScatterPhase {

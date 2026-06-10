@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Set the evaluation mode for curve normals.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetCurveNormal<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

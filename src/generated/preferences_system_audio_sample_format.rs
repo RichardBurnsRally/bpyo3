@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesSystemAudioSampleFormat {
+    /// Set audio sample format to 8-bit unsigned integer.
     U8,
+    /// Set audio sample format to 16-bit signed integer.
     S16,
+    /// Set audio sample format to 24-bit signed integer.
     S24,
+    /// Set audio sample format to 32-bit signed integer.
     S32,
+    /// Set audio sample format to 32-bit float.
     Float,
+    /// Set audio sample format to 64-bit float.
     Double,
 }
 impl PreferencesSystemAudioSampleFormat {

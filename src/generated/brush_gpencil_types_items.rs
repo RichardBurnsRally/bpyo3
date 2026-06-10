@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushGpencilTypesItems {
+    /// The brush is of type used for drawing strokes.
     Draw,
+    /// The brush is of type used for filling areas.
     Fill,
+    /// The brush is used for erasing strokes.
     Erase,
+    /// The brush is of type used for tinting strokes.
     Tint,
 }
 impl BrushGpencilTypesItems {

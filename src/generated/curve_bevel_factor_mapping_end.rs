@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CurveBevelFactorMappingEnd {
+    /// Map the geometry factor to the number of subdivisions of a spline (U resolution).
     Resolution,
+    /// Map the geometry factor to the length of a segment and to the number of subdivisions of a segment.
     Segments,
+    /// Map the geometry factor to the length of a spline.
     Spline,
 }
 impl CurveBevelFactorMappingEnd {

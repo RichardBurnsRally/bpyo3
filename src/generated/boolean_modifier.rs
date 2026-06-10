@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Boolean operations modifier.
 #[derive(Clone, Debug)]
 pub struct BooleanModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,17 +64,21 @@ impl<'py> BooleanModifier<'py> {
   pub fn unbind(self) -> BooleanModifierPy {
      BooleanModifierPy(self.0.unbind())
   }
+    /// Mesh object to use for Boolean operation.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
+    /// Mesh object to use for Boolean operation.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
+    /// Use mesh objects in this collection for Boolean operation.
     pub fn get_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("collection")?;
         x.extract()
     }
+    /// Use mesh objects in this collection for Boolean operation.
     pub fn set_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
         self.bound().setattr("collection", v)
     }
@@ -91,45 +96,57 @@ impl<'py> BooleanModifier<'py> {
     pub fn set_operand_type(&self, v: BooleanModifierOperandType) -> PyResult<()> {
         self.bound().setattr("operand_type", v)
     }
+    /// Threshold for checking overlapping geometry.
     pub fn get_double_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("double_threshold")?;
         x.extract()
     }
+    /// Threshold for checking overlapping geometry.
     pub fn set_double_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("double_threshold", v)
     }
+    /// Method for calculating booleans.
     pub fn get_solver(&self) -> PyResult<BooleanModifierSolver> {
         let x = self.bound().getattr("solver")?;
         x.extract()
     }
+    /// Method for calculating booleans.
     pub fn set_solver(&self, v: BooleanModifierSolver) -> PyResult<()> {
         self.bound().setattr("solver", v)
     }
+    /// Allow self-intersection in operands.
     pub fn get_use_self(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_self")?;
         x.extract()
     }
+    /// Allow self-intersection in operands.
     pub fn set_use_self(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_self", v)
     }
+    /// Better results when there are holes (slower).
     pub fn get_use_hole_tolerant(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_hole_tolerant")?;
         x.extract()
     }
+    /// Better results when there are holes (slower).
     pub fn set_use_hole_tolerant(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_hole_tolerant", v)
     }
+    /// Method for setting materials on the new faces.
     pub fn get_material_mode(&self) -> PyResult<BooleanModifierMaterialMode> {
         let x = self.bound().getattr("material_mode")?;
         x.extract()
     }
+    /// Method for setting materials on the new faces.
     pub fn set_material_mode(&self, v: BooleanModifierMaterialMode) -> PyResult<()> {
         self.bound().setattr("material_mode", v)
     }
+    /// Debugging options, only when started with '-d'.
     pub fn get_debug_options(&self) -> PyResult<HashSet<BooleanModifierDebugOptions>> {
         let x = self.bound().getattr("debug_options")?;
         x.extract()
     }
+    /// Debugging options, only when started with '-d'.
     pub fn set_debug_options(&self, v: HashSet<BooleanModifierDebugOptions>) -> PyResult<()> {
         self.bound().setattr("debug_options", v)
     }

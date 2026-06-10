@@ -90,6 +90,7 @@ impl BpyPropCollectionTarget for SetCurveMapPointTarget {
     }
 }
 
+/// Point of a curve used for a curve mapping.
 #[derive(Clone, Debug)]
 pub struct CurveMapPoint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -139,24 +140,30 @@ impl<'py> CurveMapPoint<'py> {
   pub fn unbind(self) -> CurveMapPointPy {
      CurveMapPointPy(self.0.unbind())
   }
+    /// X/Y coordinates of the curve point.
     pub fn get_location(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("location")?;
         x.extract()
     }
+    /// X/Y coordinates of the curve point.
     pub fn set_location(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("location", v)
     }
+    /// Curve interpolation at this point: Bézier or vector.
     pub fn get_handle_type(&self) -> PyResult<CurveMapPointHandleType> {
         let x = self.bound().getattr("handle_type")?;
         x.extract()
     }
+    /// Curve interpolation at this point: Bézier or vector.
     pub fn set_handle_type(&self, v: CurveMapPointHandleType) -> PyResult<()> {
         self.bound().setattr("handle_type", v)
     }
+    /// Selection state of the curve point.
     pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
+    /// Selection state of the curve point.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }

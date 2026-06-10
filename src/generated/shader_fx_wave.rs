@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Wave Deformation effect.
 #[derive(Clone, Debug)]
 pub struct ShaderFxWave<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,31 +64,39 @@ impl<'py> ShaderFxWave<'py> {
   pub fn unbind(self) -> ShaderFxWavePy {
      ShaderFxWavePy(self.0.unbind())
   }
+    /// Direction of the wave.
     pub fn get_orientation(&self) -> PyResult<ShaderFxWaveOrientation> {
         let x = self.bound().getattr("orientation")?;
         x.extract()
     }
+    /// Direction of the wave.
     pub fn set_orientation(&self, v: ShaderFxWaveOrientation) -> PyResult<()> {
         self.bound().setattr("orientation", v)
     }
+    /// Amplitude of Wave.
     pub fn get_amplitude(&self) -> PyResult<f32> {
         let x = self.bound().getattr("amplitude")?;
         x.extract()
     }
+    /// Amplitude of Wave.
     pub fn set_amplitude(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("amplitude", v)
     }
+    /// Period of Wave.
     pub fn get_period(&self) -> PyResult<f32> {
         let x = self.bound().getattr("period")?;
         x.extract()
     }
+    /// Period of Wave.
     pub fn set_period(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("period", v)
     }
+    /// Phase Shift of Wave.
     pub fn get_phase(&self) -> PyResult<f32> {
         let x = self.bound().getattr("phase")?;
         x.extract()
     }
+    /// Phase Shift of Wave.
     pub fn set_phase(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("phase", v)
     }

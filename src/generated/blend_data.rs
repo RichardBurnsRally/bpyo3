@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Main data structure representing a .blend file and all its data-blocks.
 #[derive(Clone, Debug)]
 pub struct BlendData<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,185 +63,231 @@ impl<'py> BlendData<'py> {
   pub fn unbind(self) -> BlendDataPy {
      BlendDataPy(self.0.unbind())
   }
+    /// Path to the .blend file.
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
+    /// Have recent edits been saved to disk.
     pub fn get_is_dirty(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_dirty")?;
         x.extract()
     }
+    /// Has the current session been saved to disk as a .blend file.
     pub fn get_is_saved(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_saved")?;
         x.extract()
     }
+    /// Automatically pack all external data into .blend file.
     pub fn get_use_autopack(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_autopack")?;
         x.extract()
     }
+    /// Automatically pack all external data into .blend file.
     pub fn set_use_autopack(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_autopack", v)
     }
+    /// File format version the .blend file was saved with.
     pub fn get_version(&self) -> PyResult<[i64; 3]> {
         let x = self.bound().getattr("version")?;
         x.extract()
     }
+    /// Camera data-blocks.
     pub fn get_cameras(&self) -> PyResult<BlendDataCameras<'py>> {
         let x = self.bound().getattr("cameras")?;
         x.extract()
     }
+    /// Scene data-blocks.
     pub fn get_scenes(&self) -> PyResult<BlendDataScenes<'py>> {
         let x = self.bound().getattr("scenes")?;
         x.extract()
     }
+    /// Object data-blocks.
     pub fn get_objects(&self) -> PyResult<BlendDataObjects<'py>> {
         let x = self.bound().getattr("objects")?;
         x.extract()
     }
+    /// Material data-blocks.
     pub fn get_materials(&self) -> PyResult<BlendDataMaterials<'py>> {
         let x = self.bound().getattr("materials")?;
         x.extract()
     }
+    /// Node group data-blocks.
     pub fn get_node_groups(&self) -> PyResult<BlendDataNodeTrees<'py>> {
         let x = self.bound().getattr("node_groups")?;
         x.extract()
     }
+    /// Mesh data-blocks.
     pub fn get_meshes(&self) -> PyResult<BlendDataMeshes<'py>> {
         let x = self.bound().getattr("meshes")?;
         x.extract()
     }
+    /// Light data-blocks.
     pub fn get_lights(&self) -> PyResult<BlendDataLights<'py>> {
         let x = self.bound().getattr("lights")?;
         x.extract()
     }
+    /// Library data-blocks.
     pub fn get_libraries(&self) -> PyResult<BlendDataLibraries<'py>> {
         let x = self.bound().getattr("libraries")?;
         x.extract()
     }
+    /// Screen data-blocks.
     pub fn get_screens(&self) -> PyResult<BlendDataScreens<'py>> {
         let x = self.bound().getattr("screens")?;
         x.extract()
     }
+    /// Window manager data-blocks.
     pub fn get_window_managers(&self) -> PyResult<BlendDataWindowManagers<'py>> {
         let x = self.bound().getattr("window_managers")?;
         x.extract()
     }
+    /// Image data-blocks.
     pub fn get_images(&self) -> PyResult<BlendDataImages<'py>> {
         let x = self.bound().getattr("images")?;
         x.extract()
     }
+    /// Lattice data-blocks.
     pub fn get_lattices(&self) -> PyResult<BlendDataLattices<'py>> {
         let x = self.bound().getattr("lattices")?;
         x.extract()
     }
+    /// Curve data-blocks.
     pub fn get_curves(&self) -> PyResult<BlendDataCurves<'py>> {
         let x = self.bound().getattr("curves")?;
         x.extract()
     }
+    /// Metaball data-blocks.
     pub fn get_metaballs(&self) -> PyResult<BlendDataMetaBalls<'py>> {
         let x = self.bound().getattr("metaballs")?;
         x.extract()
     }
+    /// Vector font data-blocks.
     pub fn get_fonts(&self) -> PyResult<BlendDataFonts<'py>> {
         let x = self.bound().getattr("fonts")?;
         x.extract()
     }
+    /// Texture data-blocks.
     pub fn get_textures(&self) -> PyResult<BlendDataTextures<'py>> {
         let x = self.bound().getattr("textures")?;
         x.extract()
     }
+    /// Brush data-blocks.
     pub fn get_brushes(&self) -> PyResult<BlendDataBrushes<'py>> {
         let x = self.bound().getattr("brushes")?;
         x.extract()
     }
+    /// World data-blocks.
     pub fn get_worlds(&self) -> PyResult<BlendDataWorlds<'py>> {
         let x = self.bound().getattr("worlds")?;
         x.extract()
     }
+    /// Collection data-blocks.
     pub fn get_collections(&self) -> PyResult<BlendDataCollections<'py>> {
         let x = self.bound().getattr("collections")?;
         x.extract()
     }
+    /// Shape Key data-blocks.
     pub fn get_shape_keys(&self) -> PyResult<BpyPropCollection<'py, Key<'py>>> {
         let x = self.bound().getattr("shape_keys")?;
         x.extract()
     }
+    /// Text data-blocks.
     pub fn get_texts(&self) -> PyResult<BlendDataTexts<'py>> {
         let x = self.bound().getattr("texts")?;
         x.extract()
     }
+    /// Speaker data-blocks.
     pub fn get_speakers(&self) -> PyResult<BlendDataSpeakers<'py>> {
         let x = self.bound().getattr("speakers")?;
         x.extract()
     }
+    /// Sound data-blocks.
     pub fn get_sounds(&self) -> PyResult<BlendDataSounds<'py>> {
         let x = self.bound().getattr("sounds")?;
         x.extract()
     }
+    /// Armature data-blocks.
     pub fn get_armatures(&self) -> PyResult<BlendDataArmatures<'py>> {
         let x = self.bound().getattr("armatures")?;
         x.extract()
     }
+    /// Action data-blocks.
     pub fn get_actions(&self) -> PyResult<BlendDataActions<'py>> {
         let x = self.bound().getattr("actions")?;
         x.extract()
     }
+    /// Particle data-blocks.
     pub fn get_particles(&self) -> PyResult<BlendDataParticles<'py>> {
         let x = self.bound().getattr("particles")?;
         x.extract()
     }
+    /// Palette data-blocks.
     pub fn get_palettes(&self) -> PyResult<BlendDataPalettes<'py>> {
         let x = self.bound().getattr("palettes")?;
         x.extract()
     }
+    /// Annotation data-blocks (legacy Grease Pencil).
     pub fn get_annotations(&self) -> PyResult<BlendDataAnnotations<'py>> {
         let x = self.bound().getattr("annotations")?;
         x.extract()
     }
+    /// Grease Pencil data-blocks.
     pub fn get_grease_pencils(&self) -> PyResult<BlendDataGreasePencilsV3<'py>> {
         let x = self.bound().getattr("grease_pencils")?;
         x.extract()
     }
+    /// Movie Clip data-blocks.
     pub fn get_movieclips(&self) -> PyResult<BlendDataMovieClips<'py>> {
         let x = self.bound().getattr("movieclips")?;
         x.extract()
     }
+    /// Masks data-blocks.
     pub fn get_masks(&self) -> PyResult<BlendDataMasks<'py>> {
         let x = self.bound().getattr("masks")?;
         x.extract()
     }
+    /// Line Style data-blocks.
     pub fn get_linestyles(&self) -> PyResult<BlendDataLineStyles<'py>> {
         let x = self.bound().getattr("linestyles")?;
         x.extract()
     }
+    /// Cache Files data-blocks.
     pub fn get_cache_files(&self) -> PyResult<BlendDataCacheFiles<'py>> {
         let x = self.bound().getattr("cache_files")?;
         x.extract()
     }
+    /// Paint Curves data-blocks.
     pub fn get_paint_curves(&self) -> PyResult<BlendDataPaintCurves<'py>> {
         let x = self.bound().getattr("paint_curves")?;
         x.extract()
     }
+    /// Workspace data-blocks.
     pub fn get_workspaces(&self) -> PyResult<BlendDataWorkSpaces<'py>> {
         let x = self.bound().getattr("workspaces")?;
         x.extract()
     }
+    /// Light Probe data-blocks.
     pub fn get_lightprobes(&self) -> PyResult<BlendDataProbes<'py>> {
         let x = self.bound().getattr("lightprobes")?;
         x.extract()
     }
+    /// Hair curve data-blocks.
     pub fn get_hair_curves(&self) -> PyResult<BlendDataHairCurves<'py>> {
         let x = self.bound().getattr("hair_curves")?;
         x.extract()
     }
+    /// Point cloud data-blocks.
     pub fn get_pointclouds(&self) -> PyResult<BlendDataPointClouds<'py>> {
         let x = self.bound().getattr("pointclouds")?;
         x.extract()
     }
+    /// Volume data-blocks.
     pub fn get_volumes(&self) -> PyResult<BlendDataVolumes<'py>> {
         let x = self.bound().getattr("volumes")?;
         x.extract()
     }
+    /// Information about the color space used for data-blocks in a blend file.
     pub fn get_colorspace(&self) -> PyResult<BlendFileColorspace<'py>> {
         let x = self.bound().getattr("colorspace")?;
         if x.is_none() {
@@ -248,6 +295,7 @@ impl<'py> BlendData<'py> {
         }
         x.extract()
     }
+    /// Pack the given linked ID and its dependencies into current blendfile.
     pub fn pack_linked_ids_hierarchy<T0>(
         &self,
         root_id: &T0,

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the angle at each control point used to twist the curve's normal around its tangent.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputCurveTilt<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -140,6 +140,7 @@ impl BpyPropCollectionTarget for SetMeshLoopTarget {
     }
 }
 
+/// Loop in a Mesh data-block.
 #[derive(Clone, Debug)]
 pub struct MeshLoop<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -189,36 +190,45 @@ impl<'py> MeshLoop<'py> {
   pub fn unbind(self) -> MeshLoopPy {
      MeshLoopPy(self.0.unbind())
   }
+    /// Vertex index.
     pub fn get_vertex_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("vertex_index")?;
         x.extract()
     }
+    /// Vertex index.
     pub fn set_vertex_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("vertex_index", v)
     }
+    /// Edge index.
     pub fn get_edge_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("edge_index")?;
         x.extract()
     }
+    /// Edge index.
     pub fn set_edge_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("edge_index", v)
     }
+    /// Index of this loop.
     pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }
+    /// The normal direction of the face corner, taking into account sharp faces, sharp edges, and custom normal data.
     pub fn get_normal(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("normal")?;
         x.extract()
     }
+    /// Local space unit length tangent vector of this vertex for this face (must be computed beforehand using calc_tangents).
     pub fn get_tangent(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("tangent")?;
         x.extract()
     }
+    /// Sign of the bitangent vector of this vertex for this face (must be computed beforehand using calc_tangents, bitangent = bitangent_sign * cross(normal, tangent)).
     pub fn get_bitangent_sign(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bitangent_sign")?;
         x.extract()
     }
+    /// Bitangent vector of this vertex for this face (must be computed beforehand using calc_tangents, use it only if really needed, slower access than bitangent_sign).
     pub fn get_bitangent(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("bitangent")?;
         x.extract()

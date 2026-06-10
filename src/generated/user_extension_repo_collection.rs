@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of user extension repositories.
 #[derive(Clone, Debug)]
 pub struct UserExtensionRepoCollection<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

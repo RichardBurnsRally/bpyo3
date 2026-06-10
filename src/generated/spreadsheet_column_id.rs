@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Data used to identify a spreadsheet column.
 #[derive(Clone, Debug)]
 pub struct SpreadsheetColumnID<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

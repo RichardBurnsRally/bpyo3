@@ -15,6 +15,7 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NodeTreeColorTag {
+    /// Default color tag for new nodes and node groups.
     None,
     Attribute,
     Color,

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushGpencilSettingsBrushDrawMode {
+    /// Use current mode.
     Active,
+    /// Use always material mode.
     Material,
+    /// Use always Vertex Color mode.
     Vertexcolor,
 }
 impl BrushGpencilSettingsBrushDrawMode {

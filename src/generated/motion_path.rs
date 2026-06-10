@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Cache of the world-space positions of an element over a frame range.
 #[derive(Clone, Debug)]
 pub struct MotionPath<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,65 +63,82 @@ impl<'py> MotionPath<'py> {
   pub fn unbind(self) -> MotionPathPy {
      MotionPathPy(self.0.unbind())
   }
+    /// Cached positions per frame.
     pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, MotionPathVert<'py>>> {
         let x = self.bound().getattr("points")?;
         x.extract()
     }
+    /// Starting frame of the stored range.
     pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
+    /// End frame of the stored range.
     pub fn get_frame_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
+    /// Number of frames cached.
     pub fn get_length(&self) -> PyResult<i64> {
         let x = self.bound().getattr("length")?;
         x.extract()
     }
+    /// Custom color for motion path before the current frame.
     pub fn get_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
+    /// Custom color for motion path before the current frame.
     pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
+    /// Custom color for motion path after the current frame.
     pub fn get_color_post(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("color_post")?;
         x.extract()
     }
+    /// Custom color for motion path after the current frame.
     pub fn set_color_post(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("color_post", v)
     }
+    /// Line thickness for motion path.
     pub fn get_line_thickness(&self) -> PyResult<i64> {
         let x = self.bound().getattr("line_thickness")?;
         x.extract()
     }
+    /// Line thickness for motion path.
     pub fn set_line_thickness(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("line_thickness", v)
     }
+    /// For PoseBone paths, use the bone head location when calculating this path.
     pub fn get_use_bone_head(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bone_head")?;
         x.extract()
     }
+    /// Path is being edited.
     pub fn get_is_modified(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_modified")?;
         x.extract()
     }
+    /// Path is being edited.
     pub fn set_is_modified(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_modified", v)
     }
+    /// Use custom color for this motion path.
     pub fn get_use_custom_color(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_custom_color")?;
         x.extract()
     }
+    /// Use custom color for this motion path.
     pub fn set_use_custom_color(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_custom_color", v)
     }
+    /// Use straight lines between keyframe points.
     pub fn get_lines(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lines")?;
         x.extract()
     }
+    /// Use straight lines between keyframe points.
     pub fn set_lines(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lines", v)
     }

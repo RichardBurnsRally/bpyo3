@@ -110,6 +110,7 @@ impl BpyPropCollectionTarget for SetMaskTarget {
     }
 }
 
+/// Mask data-block defining mask for compositing.
 #[derive(Clone, Debug)]
 pub struct Mask<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -160,31 +161,39 @@ impl<'py> Mask<'py> {
   pub fn unbind(self) -> MaskPy {
      MaskPy(self.0.unbind())
   }
+    /// Collection of layers which defines this mask.
     pub fn get_layers(&self) -> PyResult<MaskLayers<'py>> {
         let x = self.bound().getattr("layers")?;
         x.extract()
     }
+    /// Index of active layer in list of all mask's layers.
     pub fn get_active_layer_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_layer_index")?;
         x.extract()
     }
+    /// Index of active layer in list of all mask's layers.
     pub fn set_active_layer_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_layer_index", v)
     }
+    /// First frame of the mask (used for sequencer).
     pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
+    /// First frame of the mask (used for sequencer).
     pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
+    /// Final frame of the mask (used for sequencer).
     pub fn get_frame_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
+    /// Final frame of the mask (used for sequencer).
     pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
+    /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         if x.is_none() {

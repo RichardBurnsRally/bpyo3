@@ -15,14 +15,23 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RBRMeshSettingsScmPhysics {
+    /// Undefined.
     Undefined,
+    /// Bush.
     Bush,
+    /// Bendable Tree.
     BendableTree,
+    /// Tree.
     Tree,
+    /// Tree Stump.
     TreeStump,
+    /// Tree Trunk.
     TreeTrunk,
+    /// Metal Barrier.
     MetalBarrier,
+    /// Metal Pole.
     MetalPole,
+    /// Rock.
     Rock,
 }
 impl RBRMeshSettingsScmPhysics {

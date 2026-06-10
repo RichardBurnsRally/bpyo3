@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FluidDomainSettingsDomainType {
+    /// Create domain for gases.
     Gas,
+    /// Create domain for liquids.
     Liquid,
 }
 impl FluidDomainSettingsDomainType {

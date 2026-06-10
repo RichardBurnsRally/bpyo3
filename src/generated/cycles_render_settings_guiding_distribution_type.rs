@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesRenderSettingsGuidingDistributionType {
+    /// Use Parallax-aware von Mises-Fisher models as directional distribution.
     ParallaxAwareVmm,
+    /// Use Directional Quad Trees as directional distribution.
     DirectionalQuadTree,
+    /// Use von Mises-Fisher models as directional distribution.
     Vmm,
 }
 impl CyclesRenderSettingsGuidingDistributionType {

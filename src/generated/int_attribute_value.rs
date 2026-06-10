@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetIntAttributeValueTarget {
     }
 }
 
+/// Integer value in geometry attribute.
 #[derive(Clone, Debug)]
 pub struct IntAttributeValue<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

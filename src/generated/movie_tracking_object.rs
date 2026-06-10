@@ -120,6 +120,7 @@ impl BpyPropCollectionTarget for SetMovieTrackingObjectTarget {
     }
 }
 
+/// Match-moving object tracking and reconstruction data.
 #[derive(Clone, Debug)]
 pub struct MovieTrackingObject<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -169,21 +170,26 @@ impl<'py> MovieTrackingObject<'py> {
   pub fn unbind(self) -> MovieTrackingObjectPy {
      MovieTrackingObjectPy(self.0.unbind())
   }
+    /// Unique name of object.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Unique name of object.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Object is used for camera tracking.
     pub fn get_is_camera(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_camera")?;
         x.extract()
     }
+    /// Collection of tracks in this tracking data object.
     pub fn get_tracks(&self) -> PyResult<MovieTrackingObjectTracks<'py>> {
         let x = self.bound().getattr("tracks")?;
         x.extract()
     }
+    /// Collection of plane tracks in this tracking data object.
     pub fn get_plane_tracks(&self) -> PyResult<MovieTrackingObjectPlaneTracks<'py>> {
         let x = self.bound().getattr("plane_tracks")?;
         x.extract()
@@ -195,24 +201,30 @@ impl<'py> MovieTrackingObject<'py> {
         }
         x.extract()
     }
+    /// Scale of object solution in camera space.
     pub fn get_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
+    /// Scale of object solution in camera space.
     pub fn set_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
+    /// First keyframe used for reconstruction initialization.
     pub fn get_keyframe_a(&self) -> PyResult<i64> {
         let x = self.bound().getattr("keyframe_a")?;
         x.extract()
     }
+    /// First keyframe used for reconstruction initialization.
     pub fn set_keyframe_a(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("keyframe_a", v)
     }
+    /// Second keyframe used for reconstruction initialization.
     pub fn get_keyframe_b(&self) -> PyResult<i64> {
         let x = self.bound().getattr("keyframe_b")?;
         x.extract()
     }
+    /// Second keyframe used for reconstruction initialization.
     pub fn set_keyframe_b(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("keyframe_b", v)
     }

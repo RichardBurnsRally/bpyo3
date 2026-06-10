@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collect related nodes together in a common area. Useful for organization when the re-usability of a node group is not required.
 #[derive(Clone, Debug)]
 pub struct NodeFrame<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -71,17 +72,21 @@ impl<'py> NodeFrame<'py> {
     pub fn set_text(&self, v: Option<&Text<'py>>) -> PyResult<()> {
         self.bound().setattr("text", v)
     }
+    /// Shrink the frame to minimal bounding box.
     pub fn get_shrink(&self) -> PyResult<bool> {
         let x = self.bound().getattr("shrink")?;
         x.extract()
     }
+    /// Shrink the frame to minimal bounding box.
     pub fn set_shrink(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("shrink", v)
     }
+    /// Font size to use for displaying the label.
     pub fn get_label_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("label_size")?;
         x.extract()
     }
+    /// Font size to use for displaying the label.
     pub fn set_label_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("label_size", v)
     }

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesRenderSettingsUseLayerSamples {
+    /// Per render layer number of samples override scene samples.
     Use,
+    /// Bound per render layer number of samples by global samples.
     Bounded,
+    /// Ignore per render layer number of samples.
     Ignore,
 }
 impl CyclesRenderSettingsUseLayerSamples {

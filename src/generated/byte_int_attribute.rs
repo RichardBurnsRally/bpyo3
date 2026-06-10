@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Geometry attribute that stores 8-bit integers.
 #[derive(Clone, Debug)]
 pub struct ByteIntAttribute<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

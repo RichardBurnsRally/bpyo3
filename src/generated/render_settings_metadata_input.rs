@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RenderSettingsMetadataInput {
+    /// Use metadata from the current scene.
     Scene,
+    /// Use metadata from the strips in the sequencer.
     Strips,
 }
 impl RenderSettingsMetadataInput {

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ToolSettingsGpencilStrokeSnapMode {
+    /// Snap to all points.
     None,
+    /// Snap to first and last points and interpolate.
     Ends,
+    /// Snap to first point.
     First,
 }
 impl ToolSettingsGpencilStrokeSnapMode {

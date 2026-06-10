@@ -69,10 +69,12 @@ impl<'py> TransformOrientation<'py> {
     pub fn set_matrix(&self, v: [[f32; 3]; 3]) -> PyResult<()> {
         self.bound().setattr("matrix", v)
     }
+    /// Name of the custom transform orientation.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Name of the custom transform orientation.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }

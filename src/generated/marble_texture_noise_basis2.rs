@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MarbleTextureNoiseBasis2 {
+    /// Use a sine wave to produce bands.
     Sin,
+    /// Use a saw wave to produce bands.
     Saw,
+    /// Use a triangle wave to produce bands.
     Tri,
 }
 impl MarbleTextureNoiseBasis2 {

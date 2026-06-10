@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Delete an attribute with a specified name from a geometry. Typically used to optimize performance.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeRemoveAttribute<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Set the transformation matrix of every instance.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetInstanceTransform<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

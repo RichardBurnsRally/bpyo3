@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FileAssetSelectParamsImportMethod {
+    /// Use the import method set in the Preferences for this asset library, don't override it for this Asset Browser.
     FollowPrefs,
+    /// Import the assets as linked data-block.
     Link,
+    /// Import the asset as copied data-block, with no link to the original asset data-block.
     Append,
+    /// Import the asset as copied data-block while avoiding multiple copies of nested, typically heavy data. For example the textures of a material asset, or the mesh of an object asset, don't have to be copied every time this asset is imported. The instances of the asset share the data instead.
     AppendReuse,
+    /// Import the asset as linked data-block, and pack it in the current file (ensures that it remains unchanged in case the library data is modified, is not available anymore, etc.).
     Pack,
 }
 impl FileAssetSelectParamsImportMethod {

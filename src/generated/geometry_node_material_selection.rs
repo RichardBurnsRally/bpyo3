@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Provide a selection of faces that use the specified material.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeMaterialSelection<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

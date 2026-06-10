@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a poly spline in a parabola shape with control points positions.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCurveQuadraticBezier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

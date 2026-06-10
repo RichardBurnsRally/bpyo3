@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ClothSolverResultStatus {
+    /// Computation was successful.
     Success,
+    /// The provided data did not satisfy the prerequisites.
     NumericalIssue,
+    /// Iterative procedure did not converge.
     NoConvergence,
+    /// The inputs are invalid, or the algorithm has been improperly called.
     InvalidInput,
 }
 impl ClothSolverResultStatus {

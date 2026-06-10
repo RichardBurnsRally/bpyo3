@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeCollectionInfoTransformSpace {
+    /// Output the geometry relative to the collection offset.
     Original,
+    /// Bring the input collection geometry into the modified object, maintaining the relative position between the objects in the scene.
     Relative,
 }
 impl GeometryNodeCollectionInfoTransformSpace {

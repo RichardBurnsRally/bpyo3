@@ -180,6 +180,7 @@ impl BpyPropCollectionTarget for SetMovieClipTarget {
     }
 }
 
+/// MovieClip data-block referencing an external movie file.
 #[derive(Clone, Debug)]
 pub struct MovieClip<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -230,10 +231,12 @@ impl<'py> MovieClip<'py> {
   pub fn unbind(self) -> MovieClipPy {
      MovieClipPy(self.0.unbind())
   }
+    /// Filename of the movie or sequence file.
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("filepath")?;
         x.extract()
     }
+    /// Filename of the movie or sequence file.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
@@ -251,64 +254,81 @@ impl<'py> MovieClip<'py> {
         }
         x.extract()
     }
+    /// Use a preview proxy and/or timecode index for this clip.
     pub fn get_use_proxy(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_proxy")?;
         x.extract()
     }
+    /// Use a preview proxy and/or timecode index for this clip.
     pub fn set_use_proxy(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_proxy", v)
     }
+    /// Width and height in pixels, zero when image data cannot be loaded.
     pub fn get_size(&self) -> PyResult<[i64; 2]> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
+    /// Display Aspect for this clip, does not affect rendering.
     pub fn get_display_aspect(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("display_aspect")?;
         x.extract()
     }
+    /// Display Aspect for this clip, does not affect rendering.
     pub fn set_display_aspect(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("display_aspect", v)
     }
+    /// Where the clip comes from.
     pub fn get_source(&self) -> PyResult<MovieClipSource> {
         let x = self.bound().getattr("source")?;
         x.extract()
     }
+    /// Create proxy images in a custom directory (default is movie location).
     pub fn get_use_proxy_custom_directory(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_proxy_custom_directory")?;
         x.extract()
     }
+    /// Create proxy images in a custom directory (default is movie location).
     pub fn set_use_proxy_custom_directory(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_proxy_custom_directory", v)
     }
+    /// Annotation data for this movie clip.
     pub fn get_annotation(&self) -> PyResult<Option<Annotation<'py>>> {
         let x = self.bound().getattr("annotation")?;
         x.extract()
     }
+    /// Annotation data for this movie clip.
     pub fn set_annotation(&self, v: Option<&Annotation<'py>>) -> PyResult<()> {
         self.bound().setattr("annotation", v)
     }
+    /// Global scene frame number at which this movie starts playing (affects all data associated with a clip).
     pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
+    /// Global scene frame number at which this movie starts playing (affects all data associated with a clip).
     pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
+    /// Offset of footage first frame relative to its file name (affects only how footage is loading, does not change data associated with a clip).
     pub fn get_frame_offset(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_offset")?;
         x.extract()
     }
+    /// Offset of footage first frame relative to its file name (affects only how footage is loading, does not change data associated with a clip).
     pub fn set_frame_offset(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_offset", v)
     }
+    /// Detected duration of movie clip in frames.
     pub fn get_frame_duration(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_duration")?;
         x.extract()
     }
+    /// Detected frame rate of the movie clip in frames per second.
     pub fn get_fps(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fps")?;
         x.extract()
     }
+    /// Input color space settings.
     pub fn get_colorspace_settings(&self) -> PyResult<ColorManagedInputColorspaceSettings<'py>> {
         let x = self.bound().getattr("colorspace_settings")?;
         if x.is_none() {
@@ -316,6 +336,7 @@ impl<'py> MovieClip<'py> {
         }
         x.extract()
     }
+    /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         if x.is_none() {
@@ -323,6 +344,7 @@ impl<'py> MovieClip<'py> {
         }
         x.extract()
     }
+    /// Retrieve metadata of the movie file.
     pub fn metadata(
         &self,
     ) -> PyResult<(IDPropertyWrapPtr<'py>)>

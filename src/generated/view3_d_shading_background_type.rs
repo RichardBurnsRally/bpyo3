@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum View3DShadingBackgroundType {
+    /// Use the theme for background color.
     Theme,
+    /// Use the world for background color.
     World,
+    /// Use a custom color limited to this viewport only.
     Viewport,
 }
 impl View3DShadingBackgroundType {

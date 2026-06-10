@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a poly spline in a spiral shape.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCurveSpiral<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

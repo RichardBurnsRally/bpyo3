@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushUseLockedSize {
+    /// Measure brush size relative to the view.
     View,
+    /// Measure brush size relative to the scene.
     Scene,
 }
 impl BrushUseLockedSize {

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CurvePaintSettingsSurfacePlane {
+    /// Draw in a plane perpendicular to the surface.
     NormalView,
+    /// Draw in the surface plane.
     NormalSurface,
+    /// Draw in a plane aligned to the viewport.
     View,
 }
 impl CurvePaintSettingsSurfacePlane {

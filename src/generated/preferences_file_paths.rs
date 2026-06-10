@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Default paths for external files.
 #[derive(Clone, Debug)]
 pub struct PreferencesFilePaths<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,94 +63,120 @@ impl<'py> PreferencesFilePaths<'py> {
   pub fn unbind(self) -> PreferencesFilePathsPy {
      PreferencesFilePathsPy(self.0.unbind())
   }
+    /// Show files and data-blocks that are normally hidden.
     pub fn get_show_hidden_files_datablocks(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_hidden_files_datablocks")?;
         x.extract()
     }
+    /// Show files and data-blocks that are normally hidden.
     pub fn set_show_hidden_files_datablocks(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_hidden_files_datablocks", v)
     }
+    /// Enable filtering of files in the File Browser.
     pub fn get_use_filter_files(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_filter_files")?;
         x.extract()
     }
+    /// Enable filtering of files in the File Browser.
     pub fn set_use_filter_files(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_filter_files", v)
     }
+    /// Show Recent locations list in the File Browser.
     pub fn get_show_recent_locations(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_recent_locations")?;
         x.extract()
     }
+    /// Show Recent locations list in the File Browser.
     pub fn set_show_recent_locations(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_recent_locations", v)
     }
+    /// Show System locations list in the File Browser.
     pub fn get_show_system_bookmarks(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_system_bookmarks")?;
         x.extract()
     }
+    /// Show System locations list in the File Browser.
     pub fn set_show_system_bookmarks(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_system_bookmarks", v)
     }
+    /// Default relative path option for the file selector, when no path is defined yet.
     pub fn get_use_relative_paths(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_relative_paths")?;
         x.extract()
     }
+    /// Default relative path option for the file selector, when no path is defined yet.
     pub fn set_use_relative_paths(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_relative_paths", v)
     }
+    /// Enable file compression when saving .blend files.
     pub fn get_use_file_compression(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_file_compression")?;
         x.extract()
     }
+    /// Enable file compression when saving .blend files.
     pub fn set_use_file_compression(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_file_compression", v)
     }
+    /// Load user interface setup when loading .blend files.
     pub fn get_use_load_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_load_ui")?;
         x.extract()
     }
+    /// Load user interface setup when loading .blend files.
     pub fn set_use_load_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_load_ui", v)
     }
+    /// Allow any .blend file to run scripts automatically (unsafe with blend files from an untrusted source).
     pub fn get_use_scripts_auto_execute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_scripts_auto_execute")?;
         x.extract()
     }
+    /// Allow any .blend file to run scripts automatically (unsafe with blend files from an untrusted source).
     pub fn set_use_scripts_auto_execute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_scripts_auto_execute", v)
     }
+    /// Automatically convert all new tabs into spaces for new and loaded text files.
     pub fn get_use_tabs_as_spaces(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_tabs_as_spaces")?;
         x.extract()
     }
+    /// Automatically convert all new tabs into spaces for new and loaded text files.
     pub fn set_use_tabs_as_spaces(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_tabs_as_spaces", v)
     }
+    /// The user has been shown the "Online Access" prompt and made a choice.
     pub fn get_use_extension_online_access_handled(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_extension_online_access_handled")?;
         x.extract()
     }
+    /// The user has been shown the "Online Access" prompt and made a choice.
     pub fn set_use_extension_online_access_handled(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_extension_online_access_handled", v)
     }
+    /// The default directory to search for loading fonts.
     pub fn get_font_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("font_directory")?;
         x.extract()
     }
+    /// The default directory to search for loading fonts.
     pub fn set_font_directory(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("font_directory", v)
     }
+    /// The default directory to search for textures.
     pub fn get_texture_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("texture_directory")?;
         x.extract()
     }
+    /// The default directory to search for textures.
     pub fn set_texture_directory(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("texture_directory", v)
     }
+    /// The default directory for rendering output, for new scenes.
     pub fn get_render_output_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("render_output_directory")?;
         x.extract()
     }
+    /// The default directory for rendering output, for new scenes.
     pub fn set_render_output_directory(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("render_output_directory", v)
     }
@@ -157,101 +184,129 @@ impl<'py> PreferencesFilePaths<'py> {
         let x = self.bound().getattr("script_directories")?;
         x.extract()
     }
+    /// The path to the '/branches' directory of your local svn-translation copy, to allow translating from the UI.
     pub fn get_i18n_branches_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("i18n_branches_directory")?;
         x.extract()
     }
+    /// The path to the '/branches' directory of your local svn-translation copy, to allow translating from the UI.
     pub fn set_i18n_branches_directory(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("i18n_branches_directory", v)
     }
+    /// The default directory to search for sounds.
     pub fn get_sound_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("sound_directory")?;
         x.extract()
     }
+    /// The default directory to search for sounds.
     pub fn set_sound_directory(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("sound_directory", v)
     }
+    /// The directory for storing temporary save files. The path must reference an existing directory or it will be ignored.
     pub fn get_temporary_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("temporary_directory")?;
         x.extract()
     }
+    /// The directory for storing temporary save files. The path must reference an existing directory or it will be ignored.
     pub fn set_temporary_directory(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("temporary_directory", v)
     }
+    /// Where to cache raw render results.
     pub fn get_render_cache_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("render_cache_directory")?;
         x.extract()
     }
+    /// Where to cache raw render results.
     pub fn set_render_cache_directory(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("render_cache_directory", v)
     }
+    /// Path to an image editor.
     pub fn get_image_editor(&self) -> PyResult<String> {
         let x = self.bound().getattr("image_editor")?;
         x.extract()
     }
+    /// Path to an image editor.
     pub fn set_image_editor(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("image_editor", v)
     }
+    /// Command to launch the text editor, either a full path or a command in $PATH. Use the internal editor when left blank.
     pub fn get_text_editor(&self) -> PyResult<String> {
         let x = self.bound().getattr("text_editor")?;
         x.extract()
     }
+    /// Command to launch the text editor, either a full path or a command in $PATH. Use the internal editor when left blank.
     pub fn set_text_editor(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("text_editor", v)
     }
+    /// Defines the specific format of the arguments with which the text editor opens files. The supported expansions are as follows: $filepath The absolute path of the file. $line The line to open at (Optional). $column The column to open from the beginning of the line (Optional). $line0 & column0 start at zero. Example: -f $filepath -l $line -c $column.
     pub fn get_text_editor_args(&self) -> PyResult<String> {
         let x = self.bound().getattr("text_editor_args")?;
         x.extract()
     }
+    /// Defines the specific format of the arguments with which the text editor opens files. The supported expansions are as follows: $filepath The absolute path of the file. $line The line to open at (Optional). $column The column to open from the beginning of the line (Optional). $line0 & column0 start at zero. Example: -f $filepath -l $line -c $column.
     pub fn set_text_editor_args(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("text_editor_args", v)
     }
+    /// Path to a custom animation/frame sequence player.
     pub fn get_animation_player(&self) -> PyResult<String> {
         let x = self.bound().getattr("animation_player")?;
         x.extract()
     }
+    /// Path to a custom animation/frame sequence player.
     pub fn set_animation_player(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("animation_player", v)
     }
+    /// Preset configs for external animation players.
     pub fn get_animation_player_preset(&self) -> PyResult<PreferencesFilePathsAnimationPlayerPreset> {
         let x = self.bound().getattr("animation_player_preset")?;
         x.extract()
     }
+    /// Preset configs for external animation players.
     pub fn set_animation_player_preset(&self, v: PreferencesFilePathsAnimationPlayerPreset) -> PyResult<()> {
         self.bound().setattr("animation_player_preset", v)
     }
+    /// The number of old versions to maintain in the current directory, when manually saving.
     pub fn get_save_version(&self) -> PyResult<i64> {
         let x = self.bound().getattr("save_version")?;
         x.extract()
     }
+    /// The number of old versions to maintain in the current directory, when manually saving.
     pub fn set_save_version(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("save_version", v)
     }
+    /// Automatic saving of temporary files in temp directory, uses process ID. Warning: Sculpt and edit mode data won't be saved.
     pub fn get_use_auto_save_temporary_files(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_save_temporary_files")?;
         x.extract()
     }
+    /// Automatic saving of temporary files in temp directory, uses process ID. Warning: Sculpt and edit mode data won't be saved.
     pub fn set_use_auto_save_temporary_files(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_save_temporary_files", v)
     }
+    /// The time (in minutes) to wait between automatic temporary saves.
     pub fn get_auto_save_time(&self) -> PyResult<i64> {
         let x = self.bound().getattr("auto_save_time")?;
         x.extract()
     }
+    /// The time (in minutes) to wait between automatic temporary saves.
     pub fn set_auto_save_time(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("auto_save_time", v)
     }
+    /// Maximum number of recently opened files to remember.
     pub fn get_recent_files(&self) -> PyResult<i64> {
         let x = self.bound().getattr("recent_files")?;
         x.extract()
     }
+    /// Maximum number of recently opened files to remember.
     pub fn set_recent_files(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("recent_files", v)
     }
+    /// What type of blend preview to create.
     pub fn get_file_preview_type(&self) -> PyResult<PreferencesFilePathsFilePreviewType> {
         let x = self.bound().getattr("file_preview_type")?;
         x.extract()
     }
+    /// What type of blend preview to create.
     pub fn set_file_preview_type(&self, v: PreferencesFilePathsFilePreviewType) -> PyResult<()> {
         self.bound().setattr("file_preview_type", v)
     }
@@ -259,10 +314,12 @@ impl<'py> PreferencesFilePaths<'py> {
         let x = self.bound().getattr("asset_libraries")?;
         x.extract()
     }
+    /// Index of the asset library being edited in the Preferences UI.
     pub fn get_active_asset_library(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_asset_library")?;
         x.extract()
     }
+    /// Index of the asset library being edited in the Preferences UI.
     pub fn set_active_asset_library(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_asset_library", v)
     }

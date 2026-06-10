@@ -15,29 +15,53 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushBlend {
+    /// Use Mix blending mode while painting.
     Mix,
+    /// Use Darken blending mode while painting.
     Darken,
+    /// Use Multiply blending mode while painting.
     Mul,
+    /// Use Color Burn blending mode while painting.
     Colorburn,
+    /// Use Linear Burn blending mode while painting.
     Linearburn,
+    /// Use Lighten blending mode while painting.
     Lighten,
+    /// Use Screen blending mode while painting.
     Screen,
+    /// Use Color Dodge blending mode while painting.
     Colordodge,
+    /// Use Add blending mode while painting.
     Add,
+    /// Use Overlay blending mode while painting.
     Overlay,
+    /// Use Soft Light blending mode while painting.
     Softlight,
+    /// Use Hard Light blending mode while painting.
     Hardlight,
+    /// Use Vivid Light blending mode while painting.
     Vividlight,
+    /// Use Linear Light blending mode while painting.
     Linearlight,
+    /// Use Pin Light blending mode while painting.
     Pinlight,
+    /// Use Difference blending mode while painting.
     Difference,
+    /// Use Exclusion blending mode while painting.
     Exclusion,
+    /// Use Subtract blending mode while painting.
     Sub,
+    /// Use Hue blending mode while painting.
     Hue,
+    /// Use Saturation blending mode while painting.
     Saturation,
+    /// Use Color blending mode while painting.
     Color,
+    /// Use Value blending mode while painting.
     Luminosity,
+    /// Erase alpha while painting.
     EraseAlpha,
+    /// Add alpha while painting.
     AddAlpha,
 }
 impl BrushBlend {

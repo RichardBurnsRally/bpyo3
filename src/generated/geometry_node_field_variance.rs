@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Calculate the standard deviation and variance of a given field.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeFieldVariance<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeFieldVariance<'py> {
   pub fn unbind(self) -> GeometryNodeFieldVariancePy {
      GeometryNodeFieldVariancePy(self.0.unbind())
   }
+    /// Type of data the outputs are calculated from.
     pub fn get_data_type(&self) -> PyResult<GeometryNodeFieldVarianceDataType> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
+    /// Type of data the outputs are calculated from.
     pub fn set_data_type(&self, v: GeometryNodeFieldVarianceDataType) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }

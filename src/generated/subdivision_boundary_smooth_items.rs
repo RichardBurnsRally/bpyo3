@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SubdivisionBoundarySmoothItems {
+    /// Smooth boundaries, but corners are kept sharp.
     PreserveCorners,
+    /// Smooth boundaries, including corners.
     All,
 }
 impl SubdivisionBoundarySmoothItems {

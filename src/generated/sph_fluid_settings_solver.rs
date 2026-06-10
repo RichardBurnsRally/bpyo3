@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SPHFluidSettingsSolver {
+    /// An artistic solver with strong surface tension effects (original).
     Ddr,
+    /// A more physically-accurate solver.
     Classical,
 }
 impl SPHFluidSettingsSolver {

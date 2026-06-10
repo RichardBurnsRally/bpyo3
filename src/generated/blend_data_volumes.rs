@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of volumes.
 #[derive(Clone, Debug)]
 pub struct BlendDataVolumes<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataVolumes<'py> {
   pub fn unbind(self) -> BlendDataVolumesPy {
      BlendDataVolumesPy(self.0.unbind())
   }
+    /// Add a new volume to the main database.
     pub fn new(
         &self,
         name: &str,
@@ -74,6 +76,7 @@ impl<'py> BlendDataVolumes<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a volume from the current blendfile.
     pub fn remove(
         &self,
         volume: &Volume<'py>,
@@ -99,6 +102,7 @@ impl<'py> BlendDataVolumes<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

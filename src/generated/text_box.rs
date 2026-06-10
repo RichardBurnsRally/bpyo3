@@ -130,6 +130,7 @@ impl BpyPropCollectionTarget for SetTextBoxTarget {
     }
 }
 
+/// Text bounding box for layout.
 #[derive(Clone, Debug)]
 pub struct TextBox<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

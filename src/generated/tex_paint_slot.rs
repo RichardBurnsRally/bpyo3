@@ -67,6 +67,7 @@ impl BpyPropCollectionTarget for SetTexPaintSlotTarget {
     }
 }
 
+/// Slot that contains information about texture painting.
 #[derive(Clone, Debug)]
 pub struct TexPaintSlot<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -116,21 +117,26 @@ impl<'py> TexPaintSlot<'py> {
   pub fn unbind(self) -> TexPaintSlotPy {
      TexPaintSlotPy(self.0.unbind())
   }
+    /// Name of the slot.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Paint slot icon.
     pub fn get_icon_value(&self) -> PyResult<i64> {
         let x = self.bound().getattr("icon_value")?;
         x.extract()
     }
+    /// Name of UV map.
     pub fn get_uv_layer(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_layer")?;
         x.extract()
     }
+    /// Name of UV map.
     pub fn set_uv_layer(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("uv_layer", v)
     }
+    /// Slot has a valid image and UV map.
     pub fn get_is_valid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_valid")?;
         x.extract()

@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceDopeSheetEditorUiMode {
+    /// Edit all keyframes in scene.
     Dopesheet,
+    /// Edit keyframes in active object's Object-level action.
     Action,
+    /// Edit keyframes in active object's Shape Keys action.
     Shapekey,
+    /// Edit timings for all Grease Pencil sketches in file.
     Gpencil,
+    /// Edit timings for Mask Editor splines.
     Mask,
+    /// Edit timings for Cache File data-blocks.
     Cachefile,
 }
 impl SpaceDopeSheetEditorUiMode {

@@ -15,12 +15,19 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum VoronoiTextureDistanceMetric {
+    /// sqrt(x*x+y*y+z*z).
     Distance,
+    /// (x*x+y*y+z*z).
     DistanceSquared,
+    /// The length of the distance in axial directions.
     Manhattan,
+    /// The length of the longest Axial journey.
     Chebychev,
+    /// Set Minkowski variable to 0.5.
     MinkovskyHalf,
+    /// Set Minkowski variable to 4.
     MinkovskyFour,
+    /// Use the Minkowski function to calculate distance (exponent value determines the shape of the boundaries).
     Minkovsky,
 }
 impl VoronoiTextureDistanceMetric {

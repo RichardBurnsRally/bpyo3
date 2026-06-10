@@ -15,12 +15,19 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushStrokeMethod {
+    /// Apply paint on each mouse move step.
     Dots,
+    /// Allows a single dot to be carefully positioned.
     DragDot,
+    /// Limit brush application to the distance specified by spacing.
     Space,
+    /// Keep applying paint effect while holding mouse (spray).
     Airbrush,
+    /// Keep the brush anchored to the initial location.
     Anchored,
+    /// Draw a line with dabs separated according to spacing.
     Line,
+    /// Define the stroke curve with a Bézier curve (dabs are separated according to spacing).
     Curve,
 }
 impl BrushStrokeMethod {

@@ -93,10 +93,12 @@ impl<'py> NodesModifierDataBlock<'py> {
   pub fn unbind(self) -> NodesModifierDataBlockPy {
      NodesModifierDataBlockPy(self.0.unbind())
   }
+    /// Name that is mapped to the referenced data-block.
     pub fn get_id_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("id_name")?;
         x.extract()
     }
+    /// Used when the data block is not local to the current .blend file but is linked from some library.
     pub fn get_lib_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("lib_name")?;
         x.extract()

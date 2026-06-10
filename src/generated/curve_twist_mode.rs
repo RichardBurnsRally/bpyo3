@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CurveTwistMode {
+    /// Use Z-Up axis to calculate the curve twist at each point.
     ZUp,
+    /// Use the least twist over the entire curve.
     Minimum,
+    /// Use the tangent to calculate twist.
     Tangent,
 }
 impl CurveTwistMode {

@@ -210,6 +210,7 @@ impl BpyPropCollectionTarget for SetIDTarget {
     }
 }
 
+/// Base type for data-blocks, defining a unique name, linking from other libraries and garbage collection.
 #[derive(Clone, Debug)]
 pub struct ID<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -261,30 +262,38 @@ impl<'py> ID<'py> {
      IDPy(self.0.unbind())
   }
 }
+/// Base type for data-blocks, defining a unique name, linking from other libraries and garbage collection.
 pub trait IsID<'py>: BpyStruct<'py> {
+    /// Unique data-block ID name (within a same type and library).
     fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Unique data-block ID name (within a same type and library).
     fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Unique data-block ID name, including library one if any.
     fn get_name_full(&self) -> PyResult<String> {
         let x = self.bound().getattr("name_full")?;
         x.extract()
     }
+    /// Type identifier of this data-block.
     fn get_id_type(&self) -> PyResult<IdTypeItems> {
         let x = self.bound().getattr("id_type")?;
         x.extract()
     }
+    /// A session-wide unique identifier for the data block that remains the same across renames and internal reallocations, unchanged when reloading the file.
     fn get_session_uid(&self) -> PyResult<i64> {
         let x = self.bound().getattr("session_uid")?;
         x.extract()
     }
+    /// Whether this ID is runtime-only, evaluated data-block, or actual data from .blend file.
     fn get_is_evaluated(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_evaluated")?;
         x.extract()
     }
+    /// Actual data-block from .blend file (Main database) that generated that evaluated one.
     fn get_original(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("original")?;
         if x.is_none() {
@@ -292,58 +301,73 @@ pub trait IsID<'py>: BpyStruct<'py> {
         }
         x.extract()
     }
+    /// Number of times this data-block is referenced.
     fn get_users(&self) -> PyResult<i64> {
         let x = self.bound().getattr("users")?;
         x.extract()
     }
+    /// Save this data-block even if it has no users.
     fn get_use_fake_user(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_fake_user")?;
         x.extract()
     }
+    /// Save this data-block even if it has no users.
     fn set_use_fake_user(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_fake_user", v)
     }
+    /// Indicates whether an extra user is set or not (mainly for internal/debug usages).
     fn get_use_extra_user(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_extra_user")?;
         x.extract()
     }
+    /// Indicates whether an extra user is set or not (mainly for internal/debug usages).
     fn set_use_extra_user(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_extra_user", v)
     }
+    /// This data-block is not an independent one, but is actually a sub-data of another ID (typical example: root node trees or master collections).
     fn get_is_embedded_data(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_embedded_data")?;
         x.extract()
     }
+    /// This data-block is linked and packed into the .blend file.
     fn get_is_linked_packed(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_linked_packed")?;
         x.extract()
     }
+    /// This data-block is a place-holder for missing linked data (i.e. it is [an override of] a linked data that could not be found anymore).
     fn get_is_missing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_missing")?;
         x.extract()
     }
+    /// This data-block is runtime data, i.e. it won't be saved in .blend file. Note that e.g. evaluated IDs are always runtime, so this value is only editable for data-blocks in Main data-base..
     fn get_is_runtime_data(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_runtime_data")?;
         x.extract()
     }
+    /// This data-block is runtime data, i.e. it won't be saved in .blend file. Note that e.g. evaluated IDs are always runtime, so this value is only editable for data-blocks in Main data-base..
     fn set_is_runtime_data(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_runtime_data", v)
     }
+    /// This data-block is editable in the user interface. Linked data-blocks are not editable, except if they were loaded as editable assets..
     fn get_is_editable(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_editable")?;
         x.extract()
     }
+    /// Tools can use this to tag data for their own purposes (initial state is undefined).
     fn get_tag(&self) -> PyResult<bool> {
         let x = self.bound().getattr("tag")?;
         x.extract()
     }
+    /// Tools can use this to tag data for their own purposes (initial state is undefined).
     fn set_tag(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("tag", v)
     }
+    /// Is this ID block linked indirectly.
     fn get_is_library_indirect(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_library_indirect")?;
         x.extract()
     }
+    /// Library file the data-block is linked from.
     fn get_library(&self) -> PyResult<Library<'py>> {
         let x = self.bound().getattr("library")?;
         if x.is_none() {
@@ -351,6 +375,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         }
         x.extract()
     }
+    /// Weak reference to a data-block in another library .blend file (used to re-use already appended data instead of appending new copies).
     fn get_library_weak_reference(&self) -> PyResult<LibraryWeakReference<'py>> {
         let x = self.bound().getattr("library_weak_reference")?;
         if x.is_none() {
@@ -358,13 +383,16 @@ pub trait IsID<'py>: BpyStruct<'py> {
         }
         x.extract()
     }
+    /// Additional data for an asset data-block.
     fn get_asset_data(&self) -> PyResult<Option<AssetMetaData<'py>>> {
         let x = self.bound().getattr("asset_data")?;
         x.extract()
     }
+    /// Additional data for an asset data-block.
     fn set_asset_data(&self, v: Option<&AssetMetaData<'py>>) -> PyResult<()> {
         self.bound().setattr("asset_data", v)
     }
+    /// Library override data.
     fn get_override_library(&self) -> PyResult<IDOverrideLibrary<'py>> {
         let x = self.bound().getattr("override_library")?;
         if x.is_none() {
@@ -372,6 +400,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         }
         x.extract()
     }
+    /// Preview image and icon of this data-block (always None if not supported for this type of data).
     fn get_preview(&self) -> PyResult<ImagePreview<'py>> {
         let x = self.bound().getattr("preview")?;
         if x.is_none() {
@@ -379,6 +408,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         }
         x.extract()
     }
+    /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.
     fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
@@ -394,6 +424,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("bl_system_properties_get", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// More refined handling in case the new name collides with another ID's name.
     fn rename(
         &self,
         name: &str,
@@ -411,6 +442,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("rename", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Get corresponding evaluated ID from the given dependency graph. Note that this does not ensure the dependency graph is fully evaluated, it just returns the result of the last evaluation..
     fn evaluated_get(
         &self,
         depsgraph: &Depsgraph<'py>,
@@ -423,6 +455,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("evaluated_get", args, None)?;
         Ok(result.extract()?)
     }
+    /// Create a copy of this data-block (not supported for all data-blocks). The result is added to the Blend-File Data (Main database), with all references to other data-blocks ensured to be from within the same Blend-File Data..
     fn copy(
         &self,
     ) -> PyResult<(SomeID<'py>)>
@@ -433,6 +466,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("copy", args, None)?;
         Ok(result.extract()?)
     }
+    /// Enable easier reuse of the data-block through the Asset Browser, with the help of customizable metadata (like previews, descriptions and tags).
     fn asset_mark(
         &self,
     ) -> PyResult<()>
@@ -443,6 +477,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("asset_mark", args, None)?;
         Ok(())
     }
+    /// Delete all asset metadata and turn the asset data-block back into a normal data-block.
     fn asset_clear(
         &self,
     ) -> PyResult<()>
@@ -453,6 +488,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("asset_clear", args, None)?;
         Ok(())
     }
+    /// Generate preview image (might be scheduled in a background thread).
     fn asset_generate_preview(
         &self,
     ) -> PyResult<()>
@@ -463,6 +499,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("asset_generate_preview", args, None)?;
         Ok(())
     }
+    /// Create an overridden local copy of this linked data-block (not supported for all data-blocks).
     fn override_create(
         &self,
         remap_local_usages: Option<bool>,
@@ -478,6 +515,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("override_create", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Create an overridden local copy of this linked data-block, and most of its dependencies when it is a Collection or and Object.
     fn override_hierarchy_create<T0>(
         &self,
         scene: &Scene<'py>,
@@ -503,6 +541,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("override_hierarchy_create", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Clear the user count of a data-block so its not saved, on reload the data will be removed.
     fn user_clear(
         &self,
     ) -> PyResult<()>
@@ -513,6 +552,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("user_clear", args, None)?;
         Ok(())
     }
+    /// Replace all usage in the .blend file of this ID by new given one.
     fn user_remap<T0>(
         &self,
         new_id: &T0,
@@ -527,6 +567,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("user_remap", args, None)?;
         Ok(())
     }
+    /// Make this data-block local, return local one (may be a copy of the original, in case it is also indirectly used).
     fn make_local(
         &self,
         clear_proxy: Option<bool>,
@@ -550,6 +591,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("make_local", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Count the number of times that ID uses/references given one.
     fn user_of_id<T0>(
         &self,
         id: &T0,
@@ -564,6 +606,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("user_of_id", args, None)?;
         Ok(result.extract()?)
     }
+    /// Create animation data to this ID, note that not all ID types support this.
     fn animation_data_create(
         &self,
     ) -> PyResult<(AnimData<'py>)>
@@ -574,6 +617,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("animation_data_create", args, None)?;
         Ok(result.extract()?)
     }
+    /// Clear animation on this ID.
     fn animation_data_clear(
         &self,
     ) -> PyResult<()>
@@ -584,6 +628,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("animation_data_clear", args, None)?;
         Ok(())
     }
+    /// Tag the ID to update its display data, e.g. when calling :class:`bpy.types.Scene.update`.
     fn update_tag(
         &self,
         refresh: Option<HashSet<IDUpdateTagRefresh>>,
@@ -599,6 +644,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("update_tag", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Ensure that this ID has preview data (if ID type supports it).
     fn preview_ensure(
         &self,
     ) -> PyResult<(ImagePreview<'py>)>

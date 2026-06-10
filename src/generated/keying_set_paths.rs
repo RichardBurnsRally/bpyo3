@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of keying set paths.
 #[derive(Clone, Debug)]
 pub struct KeyingSetPaths<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,20 +63,25 @@ impl<'py> KeyingSetPaths<'py> {
   pub fn unbind(self) -> KeyingSetPathsPy {
      KeyingSetPathsPy(self.0.unbind())
   }
+    /// Active Keying Set used to insert/delete keyframes.
     pub fn get_active(&self) -> PyResult<Option<KeyingSetPath<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active Keying Set used to insert/delete keyframes.
     pub fn set_active(&self, v: Option<&KeyingSetPath<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Current Keying Set index.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Current Keying Set index.
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
+    /// Add a new path for the Keying Set.
     pub fn add<T0>(
         &self,
         target_id: &T0,
@@ -105,6 +111,7 @@ impl<'py> KeyingSetPaths<'py> {
         let result = self.bound().call_method("add", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove the given path from the Keying Set.
     pub fn remove(
         &self,
         path: &KeyingSetPath<'py>,
@@ -117,6 +124,7 @@ impl<'py> KeyingSetPaths<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Remove all the paths from the Keying Set.
     pub fn clear(
         &self,
     ) -> PyResult<()>

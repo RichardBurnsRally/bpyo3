@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Custom Compositor Group Node for Python nodes.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeCustomGroup<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

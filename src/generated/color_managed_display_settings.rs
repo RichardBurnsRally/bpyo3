@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Color management specific to display device.
 #[derive(Clone, Debug)]
 pub struct ColorManagedDisplaySettings<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,17 +63,21 @@ impl<'py> ColorManagedDisplaySettings<'py> {
   pub fn unbind(self) -> ColorManagedDisplaySettingsPy {
      ColorManagedDisplaySettingsPy(self.0.unbind())
   }
+    /// Display name. For viewing, this is the display device that will be emulated by limiting the gamut and HDR colors. For image and video output, this is the display space used for writing..
     pub fn get_display_device(&self) -> PyResult<ColorManagedDisplaySettingsDisplayDevice> {
         let x = self.bound().getattr("display_device")?;
         x.extract()
     }
+    /// Display name. For viewing, this is the display device that will be emulated by limiting the gamut and HDR colors. For image and video output, this is the display space used for writing..
     pub fn set_display_device(&self, v: ColorManagedDisplaySettingsDisplayDevice) -> PyResult<()> {
         self.bound().setattr("display_device", v)
     }
+    /// Control how images in the chosen display are mapped to the physical display.
     pub fn get_emulation(&self) -> PyResult<ColorManagedDisplaySettingsEmulation> {
         let x = self.bound().getattr("emulation")?;
         x.extract()
     }
+    /// Control how images in the chosen display are mapped to the physical display.
     pub fn set_emulation(&self, v: ColorManagedDisplaySettingsEmulation) -> PyResult<()> {
         self.bound().setattr("emulation", v)
     }

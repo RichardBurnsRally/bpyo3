@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// User selection of the edited geometry, for tool execution.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeToolSelection<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Geometry attribute that stores RGBA colors as floating-point values using 32-bits per channel.
 #[derive(Clone, Debug)]
 pub struct FloatColorAttribute<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

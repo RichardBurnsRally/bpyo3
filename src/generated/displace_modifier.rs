@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Displacement modifier.
 #[derive(Clone, Debug)]
 pub struct DisplaceModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,24 +64,30 @@ impl<'py> DisplaceModifier<'py> {
   pub fn unbind(self) -> DisplaceModifierPy {
      DisplaceModifierPy(self.0.unbind())
   }
+    /// Name of Vertex Group which determines influence of modifier per point.
     pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
+    /// Name of Vertex Group which determines influence of modifier per point.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
+    /// Material value that gives no displacement.
     pub fn get_mid_level(&self) -> PyResult<f32> {
         let x = self.bound().getattr("mid_level")?;
         x.extract()
     }
+    /// Material value that gives no displacement.
     pub fn set_mid_level(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("mid_level", v)
     }
+    /// Amount to displace geometry.
     pub fn get_strength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("strength")?;
         x.extract()
     }
+    /// Amount to displace geometry.
     pub fn set_strength(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("strength", v)
     }
@@ -98,10 +105,12 @@ impl<'py> DisplaceModifier<'py> {
     pub fn set_space(&self, v: DisplaceModifierSpace) -> PyResult<()> {
         self.bound().setattr("space", v)
     }
+    /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
+    /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
@@ -122,24 +131,30 @@ impl<'py> DisplaceModifier<'py> {
     pub fn set_texture_coords(&self, v: DisplaceModifierTextureCoords) -> PyResult<()> {
         self.bound().setattr("texture_coords", v)
     }
+    /// UV map name.
     pub fn get_uv_layer(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_layer")?;
         x.extract()
     }
+    /// UV map name.
     pub fn set_uv_layer(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("uv_layer", v)
     }
+    /// Object to set the texture coordinates.
     pub fn get_texture_coords_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("texture_coords_object")?;
         x.extract()
     }
+    /// Object to set the texture coordinates.
     pub fn set_texture_coords_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("texture_coords_object", v)
     }
+    /// Bone to set the texture coordinates.
     pub fn get_texture_coords_bone(&self) -> PyResult<String> {
         let x = self.bound().getattr("texture_coords_bone")?;
         x.extract()
     }
+    /// Bone to set the texture coordinates.
     pub fn set_texture_coords_bone(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("texture_coords_bone", v)
     }

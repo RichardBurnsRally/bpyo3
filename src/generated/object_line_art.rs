@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Object Line Art settings.
 #[derive(Clone, Debug)]
 pub struct ObjectLineArt<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,38 +63,48 @@ impl<'py> ObjectLineArt<'py> {
   pub fn unbind(self) -> ObjectLineArtPy {
      ObjectLineArtPy(self.0.unbind())
   }
+    /// How to use this object in Line Art calculation.
     pub fn get_usage(&self) -> PyResult<ObjectLineArtUsage> {
         let x = self.bound().getattr("usage")?;
         x.extract()
     }
+    /// How to use this object in Line Art calculation.
     pub fn set_usage(&self, v: ObjectLineArtUsage) -> PyResult<()> {
         self.bound().setattr("usage", v)
     }
+    /// Use this object's crease setting to overwrite scene global.
     pub fn get_use_crease_override(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_crease_override")?;
         x.extract()
     }
+    /// Use this object's crease setting to overwrite scene global.
     pub fn set_use_crease_override(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_crease_override", v)
     }
+    /// Angles smaller than this will be treated as creases.
     pub fn get_crease_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("crease_threshold")?;
         x.extract()
     }
+    /// Angles smaller than this will be treated as creases.
     pub fn set_crease_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("crease_threshold", v)
     }
+    /// Use this object's intersection priority to override collection setting.
     pub fn get_use_intersection_priority_override(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_intersection_priority_override")?;
         x.extract()
     }
+    /// Use this object's intersection priority to override collection setting.
     pub fn set_use_intersection_priority_override(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_intersection_priority_override", v)
     }
+    /// The intersection line will be included into the object with the higher intersection priority value.
     pub fn get_intersection_priority(&self) -> PyResult<i64> {
         let x = self.bound().getattr("intersection_priority")?;
         x.extract()
     }
+    /// The intersection line will be included into the object with the higher intersection priority value.
     pub fn set_intersection_priority(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("intersection_priority", v)
     }

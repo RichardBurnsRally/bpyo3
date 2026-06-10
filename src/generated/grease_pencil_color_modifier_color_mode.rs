@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GreasePencilColorModifierColorMode {
+    /// Modify fill and stroke colors.
     Both,
+    /// Modify stroke color only.
     Stroke,
+    /// Modify fill color only.
     Fill,
 }
 impl GreasePencilColorModifierColorMode {

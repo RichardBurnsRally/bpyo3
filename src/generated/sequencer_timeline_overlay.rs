@@ -62,24 +62,30 @@ impl<'py> SequencerTimelineOverlay<'py> {
   pub fn unbind(self) -> SequencerTimelineOverlayPy {
      SequencerTimelineOverlayPy(self.0.unbind())
   }
+    /// How Waveforms are displayed.
     pub fn get_waveform_display_type(&self) -> PyResult<SequencerTimelineOverlayWaveformDisplayType> {
         let x = self.bound().getattr("waveform_display_type")?;
         x.extract()
     }
+    /// How Waveforms are displayed.
     pub fn set_waveform_display_type(&self, v: SequencerTimelineOverlayWaveformDisplayType) -> PyResult<()> {
         self.bound().setattr("waveform_display_type", v)
     }
+    /// How Waveforms are displayed.
     pub fn get_waveform_display_style(&self) -> PyResult<SequencerTimelineOverlayWaveformDisplayStyle> {
         let x = self.bound().getattr("waveform_display_style")?;
         x.extract()
     }
+    /// How Waveforms are displayed.
     pub fn set_waveform_display_style(&self, v: SequencerTimelineOverlayWaveformDisplayStyle) -> PyResult<()> {
         self.bound().setattr("waveform_display_style", v)
     }
+    /// Display strip opacity/volume curve.
     pub fn get_show_fcurves(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_fcurves")?;
         x.extract()
     }
+    /// Display strip opacity/volume curve.
     pub fn set_show_fcurves(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_fcurves", v)
     }
@@ -90,10 +96,12 @@ impl<'py> SequencerTimelineOverlay<'py> {
     pub fn set_show_strip_name(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_strip_name", v)
     }
+    /// Display path to source file, or name of source data-block.
     pub fn get_show_strip_source(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_strip_source")?;
         x.extract()
     }
+    /// Display path to source file, or name of source data-block.
     pub fn set_show_strip_source(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_strip_source", v)
     }
@@ -104,38 +112,48 @@ impl<'py> SequencerTimelineOverlay<'py> {
     pub fn set_show_strip_duration(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_strip_duration", v)
     }
+    /// Show vertical grid lines.
     pub fn get_show_grid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_grid")?;
         x.extract()
     }
+    /// Show vertical grid lines.
     pub fn set_show_grid(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_grid", v)
     }
+    /// Display strip in/out offsets.
     pub fn get_show_strip_offset(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_strip_offset")?;
         x.extract()
     }
+    /// Display strip in/out offsets.
     pub fn set_show_strip_offset(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_strip_offset", v)
     }
+    /// Show strip thumbnails.
     pub fn get_show_thumbnails(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_thumbnails")?;
         x.extract()
     }
+    /// Show strip thumbnails.
     pub fn set_show_thumbnails(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_thumbnails", v)
     }
+    /// Display the strip color tags in the sequencer.
     pub fn get_show_strip_tag_color(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_strip_tag_color")?;
         x.extract()
     }
+    /// Display the strip color tags in the sequencer.
     pub fn set_show_strip_tag_color(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_strip_tag_color", v)
     }
+    /// Display retiming keys on top of strips.
     pub fn get_show_strip_retiming(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_strip_retiming")?;
         x.extract()
     }
+    /// Display retiming keys on top of strips.
     pub fn set_show_strip_retiming(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_strip_retiming", v)
     }

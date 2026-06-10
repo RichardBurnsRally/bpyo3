@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum UserExtensionRepoSource {
+    /// Repository managed by the user, stored in user directories.
     User,
+    /// Read-only repository provided by the system.
     System,
 }
 impl UserExtensionRepoSource {

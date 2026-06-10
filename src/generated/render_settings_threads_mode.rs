@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RenderSettingsThreadsMode {
+    /// Automatically determine the number of threads, based on CPUs.
     Auto,
+    /// Manually determine the number of threads.
     Fixed,
 }
 impl RenderSettingsThreadsMode {

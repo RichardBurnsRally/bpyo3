@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a circular ring of edges.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeMeshCircle<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

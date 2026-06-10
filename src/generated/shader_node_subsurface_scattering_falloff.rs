@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeSubsurfaceScatteringFalloff {
+    /// Approximation to physically based volume scattering.
     Burley,
+    /// Volumetric approximation to physically based volume scattering, using the scattering radius as specified.
     RandomWalk,
+    /// Volumetric approximation to physically based volume scattering, with scattering radius automatically adjusted to match color textures. Designed for skin shading..
     RandomWalkSkin,
 }
 impl ShaderNodeSubsurfaceScatteringFalloff {

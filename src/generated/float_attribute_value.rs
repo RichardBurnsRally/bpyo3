@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetFloatAttributeValueTarget {
     }
 }
 
+/// Floating-point value in geometry attribute.
 #[derive(Clone, Debug)]
 pub struct FloatAttributeValue<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

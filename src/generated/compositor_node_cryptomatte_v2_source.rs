@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CompositorNodeCryptomatteV2Source {
+    /// Use Cryptomatte passes from a render.
     Render,
+    /// Use Cryptomatte passes from an image.
     Image,
 }
 impl CompositorNodeCryptomatteV2Source {

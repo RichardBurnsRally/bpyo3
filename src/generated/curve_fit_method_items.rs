@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CurveFitMethodItems {
+    /// Incrementally refit the curve (high quality).
     Refit,
+    /// Split the curve until the tolerance is met (fast).
     Split,
 }
 impl CurveFitMethodItems {

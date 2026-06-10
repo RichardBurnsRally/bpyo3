@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetAnnotationStrokeTarget {
     }
 }
 
+/// Freehand curve defining part of a sketch.
 #[derive(Clone, Debug)]
 pub struct AnnotationStroke<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -93,6 +94,7 @@ impl<'py> AnnotationStroke<'py> {
   pub fn unbind(self) -> AnnotationStrokePy {
      AnnotationStrokePy(self.0.unbind())
   }
+    /// Stroke data points.
     pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, AnnotationStrokePoint<'py>>> {
         let x = self.bound().getattr("points")?;
         x.extract()

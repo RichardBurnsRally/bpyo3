@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FluidFlowSettingsTextureMapType {
+    /// Generated coordinates centered to flow object.
     Auto,
+    /// Use UV layer for texture coordinates.
     Uv,
 }
 impl FluidFlowSettingsTextureMapType {

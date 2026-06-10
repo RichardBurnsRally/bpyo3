@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NlaStripType {
+    /// NLA Strip references some Action.
     Clip,
+    /// NLA Strip 'transitions' between adjacent strips.
     Transition,
+    /// NLA Strip acts as a container for adjacent strips.
     Meta,
+    /// NLA Strip representing a sound event for speakers.
     Sound,
 }
 impl NlaStripType {

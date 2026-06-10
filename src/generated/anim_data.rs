@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Animation data for data-block.
 #[derive(Clone, Debug)]
 pub struct AnimData<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,67 +63,85 @@ impl<'py> AnimData<'py> {
   pub fn unbind(self) -> AnimDataPy {
      AnimDataPy(self.0.unbind())
   }
+    /// NLA Tracks (i.e. Animation Layers).
     pub fn get_nla_tracks(&self) -> PyResult<NlaTracks<'py>> {
         let x = self.bound().getattr("nla_tracks")?;
         x.extract()
     }
+    /// Active Action for this data-block.
     pub fn get_action(&self) -> PyResult<Option<Action<'py>>> {
         let x = self.bound().getattr("action")?;
         x.extract()
     }
+    /// Active Action for this data-block.
     pub fn set_action(&self, v: Option<&Action<'py>>) -> PyResult<()> {
         self.bound().setattr("action", v)
     }
+    /// Action to take for gaps past the Active Action's range (when evaluating with NLA).
     pub fn get_action_extrapolation(&self) -> PyResult<AnimDataActionExtrapolation> {
         let x = self.bound().getattr("action_extrapolation")?;
         x.extract()
     }
+    /// Action to take for gaps past the Active Action's range (when evaluating with NLA).
     pub fn set_action_extrapolation(&self, v: AnimDataActionExtrapolation) -> PyResult<()> {
         self.bound().setattr("action_extrapolation", v)
     }
+    /// Method used for combining Active Action's result with result of NLA stack.
     pub fn get_action_blend_type(&self) -> PyResult<AnimDataActionBlendType> {
         let x = self.bound().getattr("action_blend_type")?;
         x.extract()
     }
+    /// Method used for combining Active Action's result with result of NLA stack.
     pub fn set_action_blend_type(&self, v: AnimDataActionBlendType) -> PyResult<()> {
         self.bound().setattr("action_blend_type", v)
     }
+    /// Amount the Active Action contributes to the result of the NLA stack.
     pub fn get_action_influence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("action_influence")?;
         x.extract()
     }
+    /// Amount the Active Action contributes to the result of the NLA stack.
     pub fn set_action_influence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("action_influence", v)
     }
+    /// Storage to temporarily hold the main action while in tweak mode.
     pub fn get_action_tweak_storage(&self) -> PyResult<Option<Action<'py>>> {
         let x = self.bound().getattr("action_tweak_storage")?;
         x.extract()
     }
+    /// Storage to temporarily hold the main action while in tweak mode.
     pub fn set_action_tweak_storage(&self, v: Option<&Action<'py>>) -> PyResult<()> {
         self.bound().setattr("action_tweak_storage", v)
     }
+    /// Storage to temporarily hold the main action slot while in tweak mode.
     pub fn get_action_slot_handle_tweak_storage(&self) -> PyResult<i64> {
         let x = self.bound().getattr("action_slot_handle_tweak_storage")?;
         x.extract()
     }
+    /// Storage to temporarily hold the main action slot while in tweak mode.
     pub fn set_action_slot_handle_tweak_storage(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("action_slot_handle_tweak_storage", v)
     }
+    /// The Drivers/Expressions for this data-block.
     pub fn get_drivers(&self) -> PyResult<AnimDataDrivers<'py>> {
         let x = self.bound().getattr("drivers")?;
         x.extract()
     }
+    /// NLA stack is evaluated when evaluating this block.
     pub fn get_use_nla(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_nla")?;
         x.extract()
     }
+    /// NLA stack is evaluated when evaluating this block.
     pub fn set_use_nla(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_nla", v)
     }
+    /// Whether to enable or disable tweak mode in NLA.
     pub fn get_use_tweak_mode(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_tweak_mode")?;
         x.extract()
     }
+    /// Whether to enable or disable tweak mode in NLA.
     pub fn set_use_tweak_mode(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_tweak_mode", v)
     }
@@ -133,31 +152,39 @@ impl<'py> AnimData<'py> {
     pub fn set_use_pin(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pin", v)
     }
+    /// A number that identifies which sub-set of the Action is considered to be for this data-block.
     pub fn get_action_slot_handle(&self) -> PyResult<i64> {
         let x = self.bound().getattr("action_slot_handle")?;
         x.extract()
     }
+    /// A number that identifies which sub-set of the Action is considered to be for this data-block.
     pub fn set_action_slot_handle(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("action_slot_handle", v)
     }
+    /// The identifier of the most recently assigned action slot. The slot identifies which sub-set of the Action is considered to be for this data-block, and its identifier is used to find the right slot when assigning an Action..
     pub fn get_last_slot_identifier(&self) -> PyResult<String> {
         let x = self.bound().getattr("last_slot_identifier")?;
         x.extract()
     }
+    /// The identifier of the most recently assigned action slot. The slot identifies which sub-set of the Action is considered to be for this data-block, and its identifier is used to find the right slot when assigning an Action..
     pub fn set_last_slot_identifier(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("last_slot_identifier", v)
     }
+    /// The slot identifies which sub-set of the Action is considered to be for this data-block, and its name is used to find the right slot when assigning an Action.
     pub fn get_action_slot(&self) -> PyResult<Option<ActionSlot<'py>>> {
         let x = self.bound().getattr("action_slot")?;
         x.extract()
     }
+    /// The slot identifies which sub-set of the Action is considered to be for this data-block, and its name is used to find the right slot when assigning an Action.
     pub fn set_action_slot(&self, v: Option<&ActionSlot<'py>>) -> PyResult<()> {
         self.bound().setattr("action_slot", v)
     }
+    /// The list of slots in this animation data-block.
     pub fn get_action_suitable_slots(&self) -> PyResult<BpyPropCollection<'py, ActionSlot<'py>>> {
         let x = self.bound().getattr("action_suitable_slots")?;
         x.extract()
     }
+    /// Convert a time value from the local time of the tweaked strip to scene time, exactly as done by built-in key editing tools. Returns the input time unchanged if not tweaking..
     pub fn nla_tweak_strip_time_to_scene(
         &self,
         frame: f32,
@@ -175,6 +202,7 @@ impl<'py> AnimData<'py> {
         let result = self.bound().call_method("nla_tweak_strip_time_to_scene", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Rename the property paths in the animation system, since properties are animated via string paths, it's needed to keep them valid after properties has been renamed.
     pub fn fix_paths_rename_all(
         &self,
         prefix: Option<&str>,

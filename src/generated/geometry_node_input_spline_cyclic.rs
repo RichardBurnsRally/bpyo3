@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve whether each spline endpoint connects to the beginning.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputSplineCyclic<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

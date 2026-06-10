@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Wave effect modifier.
 #[derive(Clone, Debug)]
 pub struct WaveModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,143 +64,183 @@ impl<'py> WaveModifier<'py> {
   pub fn unbind(self) -> WaveModifierPy {
      WaveModifierPy(self.0.unbind())
   }
+    /// X axis motion.
     pub fn get_use_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_x")?;
         x.extract()
     }
+    /// X axis motion.
     pub fn set_use_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_x", v)
     }
+    /// Y axis motion.
     pub fn get_use_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_y")?;
         x.extract()
     }
+    /// Y axis motion.
     pub fn set_use_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_y", v)
     }
+    /// Cyclic wave effect.
     pub fn get_use_cyclic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cyclic")?;
         x.extract()
     }
+    /// Cyclic wave effect.
     pub fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cyclic", v)
     }
+    /// Displace along normals.
     pub fn get_use_normal(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_normal")?;
         x.extract()
     }
+    /// Displace along normals.
     pub fn set_use_normal(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_normal", v)
     }
+    /// Enable displacement along the X normal.
     pub fn get_use_normal_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_normal_x")?;
         x.extract()
     }
+    /// Enable displacement along the X normal.
     pub fn set_use_normal_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_normal_x", v)
     }
+    /// Enable displacement along the Y normal.
     pub fn get_use_normal_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_normal_y")?;
         x.extract()
     }
+    /// Enable displacement along the Y normal.
     pub fn set_use_normal_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_normal_y", v)
     }
+    /// Enable displacement along the Z normal.
     pub fn get_use_normal_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_normal_z")?;
         x.extract()
     }
+    /// Enable displacement along the Z normal.
     pub fn set_use_normal_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_normal_z", v)
     }
+    /// Either the starting frame (for positive speed) or ending frame (for negative speed).
     pub fn get_time_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time_offset")?;
         x.extract()
     }
+    /// Either the starting frame (for positive speed) or ending frame (for negative speed).
     pub fn set_time_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("time_offset", v)
     }
+    /// Lifetime of the wave in frames, zero means infinite.
     pub fn get_lifetime(&self) -> PyResult<f32> {
         let x = self.bound().getattr("lifetime")?;
         x.extract()
     }
+    /// Lifetime of the wave in frames, zero means infinite.
     pub fn set_lifetime(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("lifetime", v)
     }
+    /// Number of frames in which the wave damps out after it dies.
     pub fn get_damping_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("damping_time")?;
         x.extract()
     }
+    /// Number of frames in which the wave damps out after it dies.
     pub fn set_damping_time(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("damping_time", v)
     }
+    /// Distance after which it fades out.
     pub fn get_falloff_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("falloff_radius")?;
         x.extract()
     }
+    /// Distance after which it fades out.
     pub fn set_falloff_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("falloff_radius", v)
     }
+    /// X coordinate of the start position.
     pub fn get_start_position_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("start_position_x")?;
         x.extract()
     }
+    /// X coordinate of the start position.
     pub fn set_start_position_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("start_position_x", v)
     }
+    /// Y coordinate of the start position.
     pub fn get_start_position_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("start_position_y")?;
         x.extract()
     }
+    /// Y coordinate of the start position.
     pub fn set_start_position_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("start_position_y", v)
     }
+    /// Object which defines the wave center.
     pub fn get_start_position_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("start_position_object")?;
         x.extract()
     }
+    /// Object which defines the wave center.
     pub fn set_start_position_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("start_position_object", v)
     }
+    /// Vertex group name for modulating the wave.
     pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
+    /// Vertex group name for modulating the wave.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
+    /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
+    /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
+    /// Speed of the wave, towards the starting point when negative.
     pub fn get_speed(&self) -> PyResult<f32> {
         let x = self.bound().getattr("speed")?;
         x.extract()
     }
+    /// Speed of the wave, towards the starting point when negative.
     pub fn set_speed(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("speed", v)
     }
+    /// Height of the wave.
     pub fn get_height(&self) -> PyResult<f32> {
         let x = self.bound().getattr("height")?;
         x.extract()
     }
+    /// Height of the wave.
     pub fn set_height(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("height", v)
     }
+    /// Distance between the waves.
     pub fn get_width(&self) -> PyResult<f32> {
         let x = self.bound().getattr("width")?;
         x.extract()
     }
+    /// Distance between the waves.
     pub fn set_width(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("width", v)
     }
+    /// Distance between the top and the base of a wave, the higher the value, the more narrow the wave.
     pub fn get_narrowness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("narrowness")?;
         x.extract()
     }
+    /// Distance between the top and the base of a wave, the higher the value, the more narrow the wave.
     pub fn set_narrowness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("narrowness", v)
     }
@@ -220,24 +261,30 @@ impl<'py> WaveModifier<'py> {
     pub fn set_texture_coords(&self, v: WaveModifierTextureCoords) -> PyResult<()> {
         self.bound().setattr("texture_coords", v)
     }
+    /// UV map name.
     pub fn get_uv_layer(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_layer")?;
         x.extract()
     }
+    /// UV map name.
     pub fn set_uv_layer(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("uv_layer", v)
     }
+    /// Object to set the texture coordinates.
     pub fn get_texture_coords_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("texture_coords_object")?;
         x.extract()
     }
+    /// Object to set the texture coordinates.
     pub fn set_texture_coords_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("texture_coords_object", v)
     }
+    /// Bone to set the texture coordinates.
     pub fn get_texture_coords_bone(&self) -> PyResult<String> {
         let x = self.bound().getattr("texture_coords_bone")?;
         x.extract()
     }
+    /// Bone to set the texture coordinates.
     pub fn set_texture_coords_bone(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("texture_coords_bone", v)
     }

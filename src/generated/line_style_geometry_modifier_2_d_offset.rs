@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Add two-dimensional offsets to stroke backbone geometry.
 #[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_2DOffset<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,49 +65,62 @@ impl<'py> LineStyleGeometryModifier_2DOffset<'py> {
   pub fn unbind(self) -> LineStyleGeometryModifier_2DOffsetPy {
      LineStyleGeometryModifier_2DOffsetPy(self.0.unbind())
   }
+    /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
+    /// True if the modifier tab is expanded.
     pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
+    /// True if the modifier tab is expanded.
     pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
+    /// Displacement that is applied from the beginning of the stroke.
     pub fn get_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("start")?;
         x.extract()
     }
+    /// Displacement that is applied from the beginning of the stroke.
     pub fn set_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("start", v)
     }
+    /// Displacement that is applied from the end of the stroke.
     pub fn get_end(&self) -> PyResult<f32> {
         let x = self.bound().getattr("end")?;
         x.extract()
     }
+    /// Displacement that is applied from the end of the stroke.
     pub fn set_end(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("end", v)
     }
+    /// Displacement that is applied to the X coordinates of stroke vertices.
     pub fn get_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("x")?;
         x.extract()
     }
+    /// Displacement that is applied to the X coordinates of stroke vertices.
     pub fn set_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("x", v)
     }
+    /// Displacement that is applied to the Y coordinates of stroke vertices.
     pub fn get_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("y")?;
         x.extract()
     }
+    /// Displacement that is applied to the Y coordinates of stroke vertices.
     pub fn set_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("y", v)
     }

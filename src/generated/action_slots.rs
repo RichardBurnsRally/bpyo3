@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of action slots.
 #[derive(Clone, Debug)]
 pub struct ActionSlots<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,13 +63,16 @@ impl<'py> ActionSlots<'py> {
   pub fn unbind(self) -> ActionSlotsPy {
      ActionSlotsPy(self.0.unbind())
   }
+    /// Active slot for this action.
     pub fn get_active(&self) -> PyResult<Option<ActionSlot<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active slot for this action.
     pub fn set_active(&self, v: Option<&ActionSlot<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Add a slot to the Action.
     pub fn new(
         &self,
         id_type: IdTypeItems,
@@ -83,6 +87,7 @@ impl<'py> ActionSlots<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove the slot from the Action, including all animation that is associated with that slot.
     pub fn remove(
         &self,
         action_slot: &ActionSlot<'py>,

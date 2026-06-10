@@ -77,6 +77,7 @@ impl BpyPropCollectionTarget for SetDepsgraphUpdateTarget {
     }
 }
 
+/// Information about ID that was updated.
 #[derive(Clone, Debug)]
 pub struct DepsgraphUpdate<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -126,6 +127,7 @@ impl<'py> DepsgraphUpdate<'py> {
   pub fn unbind(self) -> DepsgraphUpdatePy {
      DepsgraphUpdatePy(self.0.unbind())
   }
+    /// Updated data-block.
     pub fn get_id(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("id")?;
         if x.is_none() {
@@ -133,14 +135,17 @@ impl<'py> DepsgraphUpdate<'py> {
         }
         x.extract()
     }
+    /// Object transformation is updated.
     pub fn get_is_updated_transform(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_updated_transform")?;
         x.extract()
     }
+    /// Object geometry is updated.
     pub fn get_is_updated_geometry(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_updated_geometry")?;
         x.extract()
     }
+    /// Object shading is updated.
     pub fn get_is_updated_shading(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_updated_shading")?;
         x.extract()

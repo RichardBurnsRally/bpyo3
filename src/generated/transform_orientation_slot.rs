@@ -119,10 +119,12 @@ impl<'py> TransformOrientationSlot<'py> {
   pub fn unbind(self) -> TransformOrientationSlotPy {
      TransformOrientationSlotPy(self.0.unbind())
   }
+    /// Transformation orientation.
     pub fn get_type(&self) -> PyResult<TransformOrientationItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Transformation orientation.
     pub fn set_type(&self, v: TransformOrientationItems) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
@@ -133,10 +135,12 @@ impl<'py> TransformOrientationSlot<'py> {
         }
         x.extract()
     }
+    /// Use scene orientation instead of a custom setting.
     pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
+    /// Use scene orientation instead of a custom setting.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }

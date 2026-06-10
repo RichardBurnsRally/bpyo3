@@ -67,6 +67,7 @@ impl<'py> CompositorNode<'py> {
   }
 }
 pub trait IsCompositorNode<'py>: IsNodeInternal<'py> {
+    /// Tag the node for compositor update.
     fn tag_need_exec(
         &self,
     ) -> PyResult<()>

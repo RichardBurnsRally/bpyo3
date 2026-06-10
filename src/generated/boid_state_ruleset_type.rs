@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BoidStateRulesetType {
+    /// Rules are gone through top to bottom (only the first rule which effect is above fuzziness threshold is evaluated).
     Fuzzy,
+    /// A random rule is selected for each boid.
     Random,
+    /// All rules are averaged.
     Average,
 }
 impl BoidStateRulesetType {

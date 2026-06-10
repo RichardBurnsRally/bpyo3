@@ -320,6 +320,7 @@ impl BpyPropCollectionTarget for SetSomeLightTarget {
     }
 }
 
+/// Light data-block for lighting a scene.
 #[derive(Clone, Debug)]
 pub struct Light<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -372,78 +373,100 @@ impl<'py> Light<'py> {
      LightPy(self.0.unbind())
   }
 }
+/// Light data-block for lighting a scene.
 pub trait IsLight<'py>: IsID<'py> {
+    /// Type of light.
     fn get_type(&self) -> PyResult<LightTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Type of light.
     fn set_type(&self, v: LightTypeItems) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
+    /// Use blackbody temperature to define a natural light color.
     fn get_use_temperature(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_temperature")?;
         x.extract()
     }
+    /// Use blackbody temperature to define a natural light color.
     fn set_use_temperature(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_temperature", v)
     }
+    /// Light color.
     fn get_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
+    /// Light color.
     fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
+    /// Light color temperature in Kelvin.
     fn get_temperature(&self) -> PyResult<f32> {
         let x = self.bound().getattr("temperature")?;
         x.extract()
     }
+    /// Light color temperature in Kelvin.
     fn set_temperature(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("temperature", v)
     }
+    /// Color from Temperature.
     fn get_temperature_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("temperature_color")?;
         x.extract()
     }
+    /// Specular reflection multiplier.
     fn get_specular_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("specular_factor")?;
         x.extract()
     }
+    /// Specular reflection multiplier.
     fn set_specular_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("specular_factor", v)
     }
+    /// Diffuse reflection multiplier.
     fn get_diffuse_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("diffuse_factor")?;
         x.extract()
     }
+    /// Diffuse reflection multiplier.
     fn set_diffuse_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("diffuse_factor", v)
     }
+    /// Transmission light multiplier.
     fn get_transmission_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("transmission_factor")?;
         x.extract()
     }
+    /// Transmission light multiplier.
     fn set_transmission_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("transmission_factor", v)
     }
+    /// Volume light multiplier.
     fn get_volume_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("volume_factor")?;
         x.extract()
     }
+    /// Volume light multiplier.
     fn set_volume_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("volume_factor", v)
     }
+    /// Use custom attenuation distance instead of global light threshold.
     fn get_use_custom_distance(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_custom_distance")?;
         x.extract()
     }
+    /// Use custom attenuation distance instead of global light threshold.
     fn set_use_custom_distance(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_custom_distance", v)
     }
+    /// Distance at which the light influence will be set to 0.
     fn get_cutoff_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("cutoff_distance")?;
         x.extract()
     }
+    /// Distance at which the light influence will be set to 0.
     fn set_cutoff_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("cutoff_distance", v)
     }
@@ -454,20 +477,25 @@ pub trait IsLight<'py>: IsID<'py> {
     fn set_use_shadow(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_shadow", v)
     }
+    /// Scales the power of the light exponentially, multiplying the intensity by 2^exposure.
     fn get_exposure(&self) -> PyResult<f32> {
         let x = self.bound().getattr("exposure")?;
         x.extract()
     }
+    /// Scales the power of the light exponentially, multiplying the intensity by 2^exposure.
     fn set_exposure(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("exposure", v)
     }
+    /// Normalize intensity by light area, for consistent total light output regardless of size and shape.
     fn get_normalize(&self) -> PyResult<bool> {
         let x = self.bound().getattr("normalize")?;
         x.extract()
     }
+    /// Normalize intensity by light area, for consistent total light output regardless of size and shape.
     fn set_normalize(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("normalize", v)
     }
+    /// Node tree for node based lights.
     fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("node_tree")?;
         if x.is_none() {
@@ -475,13 +503,16 @@ pub trait IsLight<'py>: IsID<'py> {
         }
         x.extract()
     }
+    /// Use shader nodes to render the light.
     fn get_use_nodes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_nodes")?;
         x.extract()
     }
+    /// Use shader nodes to render the light.
     fn set_use_nodes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_nodes", v)
     }
+    /// Animation data for this data-block.
     fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         if x.is_none() {
@@ -489,6 +520,7 @@ pub trait IsLight<'py>: IsID<'py> {
         }
         x.extract()
     }
+    /// Cycles light settings.
     fn get_cycles(&self) -> PyResult<CyclesLightSettings<'py>> {
         let x = self.bound().getattr("cycles")?;
         if x.is_none() {
@@ -496,6 +528,7 @@ pub trait IsLight<'py>: IsID<'py> {
         }
         x.extract()
     }
+    /// Compute light area based on type and shape. The normalize option divides light intensity by this area.
     fn area(
         &self,
         matrix_world: Option<[[f32; 4]; 4]>,

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum XrActionMapItemOpMode {
+    /// Execute operator on button press (non-modal operators only).
     Press,
+    /// Execute operator on button release (non-modal operators only).
     Release,
+    /// Use modal execution (modal operators only).
     Modal,
 }
 impl XrActionMapItemOpMode {

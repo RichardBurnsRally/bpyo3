@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Settings for Grease Pencil interpolation tools.
 #[derive(Clone, Debug)]
 pub struct GPencilInterpolateSettings<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> GPencilInterpolateSettings<'py> {
   pub fn unbind(self) -> GPencilInterpolateSettingsPy {
      GPencilInterpolateSettingsPy(self.0.unbind())
   }
+    /// Custom curve to control 'sequence' interpolation between Grease Pencil frames.
     pub fn get_interpolation_curve(&self) -> PyResult<CurveMapping<'py>> {
         let x = self.bound().getattr("interpolation_curve")?;
         if x.is_none() {

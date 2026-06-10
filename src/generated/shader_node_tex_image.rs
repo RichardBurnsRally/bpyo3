@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Sample an image file as a texture.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTexImage<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -72,6 +73,7 @@ impl<'py> ShaderNodeTexImage<'py> {
     pub fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
         self.bound().setattr("image", v)
     }
+    /// Texture coordinate mapping settings.
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         if x.is_none() {
@@ -79,6 +81,7 @@ impl<'py> ShaderNodeTexImage<'py> {
         }
         x.extract()
     }
+    /// Color mapping settings.
     pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
         if x.is_none() {
@@ -86,34 +89,43 @@ impl<'py> ShaderNodeTexImage<'py> {
         }
         x.extract()
     }
+    /// Method to project 2D image on object with a 3D texture vector.
     pub fn get_projection(&self) -> PyResult<ShaderNodeTexImageProjection> {
         let x = self.bound().getattr("projection")?;
         x.extract()
     }
+    /// Method to project 2D image on object with a 3D texture vector.
     pub fn set_projection(&self, v: ShaderNodeTexImageProjection) -> PyResult<()> {
         self.bound().setattr("projection", v)
     }
+    /// Texture interpolation.
     pub fn get_interpolation(&self) -> PyResult<ShaderNodeTexImageInterpolation> {
         let x = self.bound().getattr("interpolation")?;
         x.extract()
     }
+    /// Texture interpolation.
     pub fn set_interpolation(&self, v: ShaderNodeTexImageInterpolation) -> PyResult<()> {
         self.bound().setattr("interpolation", v)
     }
+    /// For box projection, amount of blend to use between sides.
     pub fn get_projection_blend(&self) -> PyResult<f32> {
         let x = self.bound().getattr("projection_blend")?;
         x.extract()
     }
+    /// For box projection, amount of blend to use between sides.
     pub fn set_projection_blend(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("projection_blend", v)
     }
+    /// How the image is extrapolated past its original bounds.
     pub fn get_extension(&self) -> PyResult<ShaderNodeTexImageExtension> {
         let x = self.bound().getattr("extension")?;
         x.extract()
     }
+    /// How the image is extrapolated past its original bounds.
     pub fn set_extension(&self, v: ShaderNodeTexImageExtension) -> PyResult<()> {
         self.bound().setattr("extension", v)
     }
+    /// Parameters defining which layer, pass and frame of the image is displayed.
     pub fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
         let x = self.bound().getattr("image_user")?;
         if x.is_none() {

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MovieTrackingSettingsCleanAction {
+    /// Select unclean tracks.
     Select,
+    /// Delete unclean tracks.
     DeleteTrack,
+    /// Delete unclean segments of tracks.
     DeleteSegments,
 }
 impl MovieTrackingSettingsCleanAction {

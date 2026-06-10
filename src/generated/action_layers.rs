@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of animation layers.
 #[derive(Clone, Debug)]
 pub struct ActionLayers<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> ActionLayers<'py> {
   pub fn unbind(self) -> ActionLayersPy {
      ActionLayersPy(self.0.unbind())
   }
+    /// Add a layer to the Animation. Currently an Animation can only have at most one layer..
     pub fn new(
         &self,
         name: &str,
@@ -74,6 +76,7 @@ impl<'py> ActionLayers<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove the layer from the animation.
     pub fn remove(
         &self,
         anim_layer: &ActionLayer<'py>,

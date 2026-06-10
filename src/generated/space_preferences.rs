@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Blender preferences space data.
 #[derive(Clone, Debug)]
 pub struct SpacePreferences<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -70,17 +71,21 @@ impl<'py> SpacePreferences<'py> {
     pub fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_ui", v)
     }
+    /// Filter method.
     pub fn get_filter_type(&self) -> PyResult<SpacePreferencesFilterType> {
         let x = self.bound().getattr("filter_type")?;
         x.extract()
     }
+    /// Filter method.
     pub fn set_filter_type(&self, v: SpacePreferencesFilterType) -> PyResult<()> {
         self.bound().setattr("filter_type", v)
     }
+    /// Search term for filtering in the UI.
     pub fn get_filter_text(&self) -> PyResult<String> {
         let x = self.bound().getattr("filter_text")?;
         x.extract()
     }
+    /// Search term for filtering in the UI.
     pub fn set_filter_text(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filter_text", v)
     }

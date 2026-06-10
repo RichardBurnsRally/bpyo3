@@ -90,6 +90,7 @@ impl BpyPropCollectionTarget for SetMotionPathVertTarget {
     }
 }
 
+/// Cached location on path.
 #[derive(Clone, Debug)]
 pub struct MotionPathVert<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -146,10 +147,12 @@ impl<'py> MotionPathVert<'py> {
     pub fn set_co(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("co", v)
     }
+    /// Path point is selected for editing.
     pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
+    /// Path point is selected for editing.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }

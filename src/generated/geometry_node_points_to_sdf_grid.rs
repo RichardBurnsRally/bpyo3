@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create a signed distance volume grid from points.
 #[derive(Clone, Debug)]
 pub struct GeometryNodePointsToSDFGrid<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

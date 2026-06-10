@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Apply a rotation to a given vector.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeRotateVector<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

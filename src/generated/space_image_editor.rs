@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Image and UV editor space data.
 #[derive(Clone, Debug)]
 pub struct SpaceImageEditor<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -91,20 +92,25 @@ impl<'py> SpaceImageEditor<'py> {
     pub fn set_show_region_hud(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_hud", v)
     }
+    /// Display a region with assets that may currently be relevant (such as brushes in paint modes, or poses in Pose Mode).
     pub fn get_show_region_asset_shelf(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_region_asset_shelf")?;
         x.extract()
     }
+    /// Display a region with assets that may currently be relevant (such as brushes in paint modes, or poses in Pose Mode).
     pub fn set_show_region_asset_shelf(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_asset_shelf", v)
     }
+    /// Image displayed and edited in this space.
     pub fn get_image(&self) -> PyResult<Option<Image<'py>>> {
         let x = self.bound().getattr("image")?;
         x.extract()
     }
+    /// Image displayed and edited in this space.
     pub fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
         self.bound().setattr("image", v)
     }
+    /// Parameters defining which layer, pass and frame of the image is displayed.
     pub fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
         let x = self.bound().getattr("image_user")?;
         if x.is_none() {
@@ -112,6 +118,7 @@ impl<'py> SpaceImageEditor<'py> {
         }
         x.extract()
     }
+    /// Scopes to visualize image statistics.
     pub fn get_scopes(&self) -> PyResult<Scopes<'py>> {
         let x = self.bound().getattr("scopes")?;
         if x.is_none() {
@@ -119,13 +126,16 @@ impl<'py> SpaceImageEditor<'py> {
         }
         x.extract()
     }
+    /// Display current image regardless of object selection.
     pub fn get_use_image_pin(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_image_pin")?;
         x.extract()
     }
+    /// Display current image regardless of object selection.
     pub fn set_use_image_pin(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_image_pin", v)
     }
+    /// Sampled colors along line.
     pub fn get_sample_histogram(&self) -> PyResult<Histogram<'py>> {
         let x = self.bound().getattr("sample_histogram")?;
         if x.is_none() {
@@ -133,52 +143,66 @@ impl<'py> SpaceImageEditor<'py> {
         }
         x.extract()
     }
+    /// Zoom factor.
     pub fn get_zoom(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("zoom")?;
         x.extract()
     }
+    /// Zoom percentage.
     pub fn get_zoom_percentage(&self) -> PyResult<f32> {
         let x = self.bound().getattr("zoom_percentage")?;
         x.extract()
     }
+    /// Zoom percentage.
     pub fn set_zoom_percentage(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("zoom_percentage", v)
     }
+    /// Display the image repeated outside of the main view.
     pub fn get_show_repeat(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_repeat")?;
         x.extract()
     }
+    /// Display the image repeated outside of the main view.
     pub fn set_show_repeat(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_repeat", v)
     }
+    /// Show annotations for this view.
     pub fn get_show_annotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_annotation")?;
         x.extract()
     }
+    /// Show annotations for this view.
     pub fn set_show_annotation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_annotation", v)
     }
+    /// Channels of the image to display.
     pub fn get_display_channels(&self) -> PyResult<SpaceImageEditorDisplayChannels> {
         let x = self.bound().getattr("display_channels")?;
         x.extract()
     }
+    /// Channels of the image to display.
     pub fn set_display_channels(&self, v: SpaceImageEditorDisplayChannels) -> PyResult<()> {
         self.bound().setattr("display_channels", v)
     }
+    /// Display the image in Stereo 3D.
     pub fn get_show_stereo_3d(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_stereo_3d")?;
         x.extract()
     }
+    /// Display the image in Stereo 3D.
     pub fn set_show_stereo_3d(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_stereo_3d", v)
     }
+    /// Display the render result for the sequencer scene instead of the active scene.
     pub fn get_show_sequencer_scene(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_sequencer_scene")?;
         x.extract()
     }
+    /// Display the render result for the sequencer scene instead of the active scene.
     pub fn set_show_sequencer_scene(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_sequencer_scene", v)
     }
+    /// UV editor settings.
     pub fn get_uv_editor(&self) -> PyResult<SpaceUVEditor<'py>> {
         let x = self.bound().getattr("uv_editor")?;
         if x.is_none() {
@@ -186,78 +210,99 @@ impl<'py> SpaceImageEditor<'py> {
         }
         x.extract()
     }
+    /// Editing context being displayed.
     pub fn get_mode(&self) -> PyResult<SpaceImageModeAllItems> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Editing context being displayed.
     pub fn set_mode(&self, v: SpaceImageModeAllItems) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
+    /// Editing context being displayed.
     pub fn get_ui_mode(&self) -> PyResult<SpaceImageEditorUiMode> {
         let x = self.bound().getattr("ui_mode")?;
         x.extract()
     }
+    /// Editing context being displayed.
     pub fn set_ui_mode(&self, v: SpaceImageEditorUiMode) -> PyResult<()> {
         self.bound().setattr("ui_mode", v)
     }
+    /// 2D cursor location for this view.
     pub fn get_cursor_location(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("cursor_location")?;
         x.extract()
     }
+    /// 2D cursor location for this view.
     pub fn set_cursor_location(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("cursor_location", v)
     }
+    /// Rotation/Scaling Pivot.
     pub fn get_pivot_point(&self) -> PyResult<SpaceImageEditorPivotPoint> {
         let x = self.bound().getattr("pivot_point")?;
         x.extract()
     }
+    /// Rotation/Scaling Pivot.
     pub fn set_pivot_point(&self, v: SpaceImageEditorPivotPoint) -> PyResult<()> {
         self.bound().setattr("pivot_point", v)
     }
+    /// Annotation data for this space.
     pub fn get_annotation(&self) -> PyResult<Option<Annotation<'py>>> {
         let x = self.bound().getattr("annotation")?;
         x.extract()
     }
+    /// Annotation data for this space.
     pub fn set_annotation(&self, v: Option<&Annotation<'py>>) -> PyResult<()> {
         self.bound().setattr("annotation", v)
     }
+    /// Update other affected window spaces automatically to reflect changes during interactive operations such as transform.
     pub fn get_use_realtime_update(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_realtime_update")?;
         x.extract()
     }
+    /// Update other affected window spaces automatically to reflect changes during interactive operations such as transform.
     pub fn set_use_realtime_update(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_realtime_update", v)
     }
+    /// Show render related properties.
     pub fn get_show_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_render")?;
         x.extract()
     }
+    /// Show paint related properties.
     pub fn get_show_paint(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_paint")?;
         x.extract()
     }
+    /// Show UV editing related properties.
     pub fn get_show_uvedit(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_uvedit")?;
         x.extract()
     }
+    /// Show Mask editing related properties.
     pub fn get_show_maskedit(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_maskedit")?;
         x.extract()
     }
+    /// Show gizmos of all types.
     pub fn get_show_gizmo(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_gizmo")?;
         x.extract()
     }
+    /// Show gizmos of all types.
     pub fn set_show_gizmo(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_gizmo", v)
     }
+    /// Viewport navigation gizmo.
     pub fn get_show_gizmo_navigate(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_gizmo_navigate")?;
         x.extract()
     }
+    /// Viewport navigation gizmo.
     pub fn set_show_gizmo_navigate(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_gizmo_navigate", v)
     }
+    /// Settings for display of overlays in the UV/Image editor.
     pub fn get_overlay(&self) -> PyResult<SpaceImageOverlay<'py>> {
         let x = self.bound().getattr("overlay")?;
         if x.is_none() {
@@ -265,17 +310,21 @@ impl<'py> SpaceImageEditor<'py> {
         }
         x.extract()
     }
+    /// Mask displayed and edited in this space.
     pub fn get_mask(&self) -> PyResult<Option<Mask<'py>>> {
         let x = self.bound().getattr("mask")?;
         x.extract()
     }
+    /// Mask displayed and edited in this space.
     pub fn set_mask(&self, v: Option<&Mask<'py>>) -> PyResult<()> {
         self.bound().setattr("mask", v)
     }
+    /// Display type for mask splines.
     pub fn get_mask_display_type(&self) -> PyResult<SpaceImageEditorMaskDisplayType> {
         let x = self.bound().getattr("mask_display_type")?;
         x.extract()
     }
+    /// Display type for mask splines.
     pub fn set_mask_display_type(&self, v: SpaceImageEditorMaskDisplayType) -> PyResult<()> {
         self.bound().setattr("mask_display_type", v)
     }
@@ -293,17 +342,21 @@ impl<'py> SpaceImageEditor<'py> {
     pub fn set_show_mask_overlay(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_mask_overlay", v)
     }
+    /// Overlay mode of rasterized mask.
     pub fn get_mask_overlay_mode(&self) -> PyResult<SpaceImageEditorMaskOverlayMode> {
         let x = self.bound().getattr("mask_overlay_mode")?;
         x.extract()
     }
+    /// Overlay mode of rasterized mask.
     pub fn set_mask_overlay_mode(&self, v: SpaceImageEditorMaskOverlayMode) -> PyResult<()> {
         self.bound().setattr("mask_overlay_mode", v)
     }
+    /// Overlay blending factor of rasterized mask.
     pub fn get_blend_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("blend_factor")?;
         x.extract()
     }
+    /// Overlay blending factor of rasterized mask.
     pub fn set_blend_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("blend_factor", v)
     }

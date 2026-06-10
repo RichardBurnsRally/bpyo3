@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Check if a given string exists within another string.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeMatchString<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

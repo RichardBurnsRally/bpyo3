@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeTexWaveBandsDirection {
+    /// Bands across X axis.
     X,
+    /// Bands across Y axis.
     Y,
+    /// Bands across Z axis.
     Z,
+    /// Bands across diagonal axis.
     Diagonal,
 }
 impl ShaderNodeTexWaveBandsDirection {

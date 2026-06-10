@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesMaterialSettingsVolumeSampling {
+    /// Use distance sampling, best for dense volumes with lights far away.
     Distance,
+    /// Use equiangular sampling, best for volumes with low density with light inside or near the volume.
     Equiangular,
+    /// Combine distance and equi-angular sampling for volumes where neither method is ideal.
     MultipleImportance,
 }
 impl CyclesMaterialSettingsVolumeSampling {

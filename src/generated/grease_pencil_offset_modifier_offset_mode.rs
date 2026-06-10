@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GreasePencilOffsetModifierOffsetMode {
+    /// Randomize stroke offset.
     Random,
+    /// Offset layers by the same factor.
     Layer,
+    /// Offset strokes by the same factor based on stroke draw order.
     Stroke,
+    /// Offset materials by the same factor.
     Material,
 }
 impl GreasePencilOffsetModifierOffsetMode {

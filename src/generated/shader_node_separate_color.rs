@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Split a color into its individual components using multiple models.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeSeparateColor<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeSeparateColor<'py> {
   pub fn unbind(self) -> ShaderNodeSeparateColorPy {
      ShaderNodeSeparateColorPy(self.0.unbind())
   }
+    /// Mode of color processing.
     pub fn get_mode(&self) -> PyResult<NodeCombsepColorItems> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Mode of color processing.
     pub fn set_mode(&self, v: NodeCombsepColorItems) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }

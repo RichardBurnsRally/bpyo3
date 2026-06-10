@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SceneTimeJumpUnit {
+    /// Jump by frames.
     Frame,
+    /// Jump by seconds.
     Second,
 }
 impl SceneTimeJumpUnit {

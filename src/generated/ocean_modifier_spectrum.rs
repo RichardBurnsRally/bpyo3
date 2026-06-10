@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum OceanModifierSpectrum {
+    /// Use for turbulent seas with foam.
     Phillips,
+    /// Use for a large area, established ocean (Pierson-Moskowitz method).
     PiersonMoskowitz,
+    /// Use for established oceans ('JONSWAP', Pierson-Moskowitz method) with peak sharpening.
     Jonswap,
+    /// Use for shallow water ('JONSWAP', 'TMA' - Texel-Marsen-Arsloe method).
     TexelMarsenArsloe,
 }
 impl OceanModifierSpectrum {

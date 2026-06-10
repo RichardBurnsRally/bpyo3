@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum DataTransferModifierDataTypesEdges {
+    /// Transfer sharp mark.
     SharpEdge,
+    /// Transfer UV seam mark.
     Seam,
+    /// Transfer subdivision crease values.
     Crease,
+    /// Transfer bevel weights.
     BevelWeightEdge,
+    /// Transfer Freestyle edge mark.
     FreestyleEdge,
 }
 impl DataTransferModifierDataTypesEdges {

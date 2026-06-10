@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of movie tracking tracks.
 #[derive(Clone, Debug)]
 pub struct MovieTrackingObjectTracks<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,13 +63,16 @@ impl<'py> MovieTrackingObjectTracks<'py> {
   pub fn unbind(self) -> MovieTrackingObjectTracksPy {
      MovieTrackingObjectTracksPy(self.0.unbind())
   }
+    /// Active track in this tracking data object.
     pub fn get_active(&self) -> PyResult<Option<MovieTrackingTrack<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active track in this tracking data object.
     pub fn set_active(&self, v: Option<&MovieTrackingTrack<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// create new motion track in this movie clip.
     pub fn new(
         &self,
         name: Option<&str>,

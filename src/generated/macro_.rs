@@ -57,6 +57,7 @@ impl BpyPropCollectionTarget for SetMacroTarget {
     }
 }
 
+/// Storage of a macro operator being executed, or registered after execution.
 #[derive(Clone, Debug)]
 pub struct Macro<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -117,6 +118,7 @@ impl<'py> Macro<'py> {
         }
         x.extract()
     }
+    /// Operator has a set of reports (warnings and errors) from last execution.
     pub fn get_has_reports(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_reports")?;
         x.extract()
@@ -156,20 +158,25 @@ impl<'py> Macro<'py> {
     pub fn set_bl_undo_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_undo_group", v)
     }
+    /// Options for this operator type.
     pub fn get_bl_options(&self) -> PyResult<HashSet<OperatorTypeFlagItems>> {
         let x = self.bound().getattr("bl_options")?;
         x.extract()
     }
+    /// Options for this operator type.
     pub fn set_bl_options(&self, v: HashSet<OperatorTypeFlagItems>) -> PyResult<()> {
         self.bound().setattr("bl_options", v)
     }
+    /// Cursor to use when waiting for the user to select a location to activate the operator (when ``bl_options`` has ``DEPENDS_ON_CURSOR`` set).
     pub fn get_bl_cursor_pending(&self) -> PyResult<WindowCursorItems> {
         let x = self.bound().getattr("bl_cursor_pending")?;
         x.extract()
     }
+    /// Cursor to use when waiting for the user to select a location to activate the operator (when ``bl_options`` has ``DEPENDS_ON_CURSOR`` set).
     pub fn set_bl_cursor_pending(&self, v: WindowCursorItems) -> PyResult<()> {
         self.bound().setattr("bl_cursor_pending", v)
     }
+    /// report.
     pub fn report(
         &self,
         type_: HashSet<WmReportItems>,
@@ -184,6 +191,7 @@ impl<'py> Macro<'py> {
         let result = self.bound().call_method("report", args, None)?;
         Ok(())
     }
+    /// Draw function for the operator.
     pub fn draw(
         &self,
         context: &Context<'py>,

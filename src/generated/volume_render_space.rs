@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum VolumeRenderSpace {
+    /// Keep volume opacity and detail the same regardless of object scale.
     Object,
+    /// Specify volume step size and density in world space.
     World,
 }
 impl VolumeRenderSpace {

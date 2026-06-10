@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Lambertian diffuse transmission.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfTranslucent<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

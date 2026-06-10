@@ -15,13 +15,21 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesRenderSettingsTextureLimitRender {
+    /// No texture size limit.
     Off,
+    /// Limit texture size to 128 pixels.
     N128,
+    /// Limit texture size to 256 pixels.
     N256,
+    /// Limit texture size to 512 pixels.
     N512,
+    /// Limit texture size to 1024 pixels.
     N1024,
+    /// Limit texture size to 2048 pixels.
     N2048,
+    /// Limit texture size to 4096 pixels.
     N4096,
+    /// Limit texture size to 8192 pixels.
     N8192,
 }
 impl CyclesRenderSettingsTextureLimitRender {

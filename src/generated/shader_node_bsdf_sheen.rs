@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Reflection for materials such as cloth. Typically mixed with other shaders (such as a Diffuse Shader) and is not particularly useful on its own.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfSheen<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeBsdfSheen<'py> {
   pub fn unbind(self) -> ShaderNodeBsdfSheenPy {
      ShaderNodeBsdfSheenPy(self.0.unbind())
   }
+    /// Sheen shading model.
     pub fn get_distribution(&self) -> PyResult<ShaderNodeBsdfSheenDistribution> {
         let x = self.bound().getattr("distribution")?;
         x.extract()
     }
+    /// Sheen shading model.
     pub fn set_distribution(&self, v: ShaderNodeBsdfSheenDistribution) -> PyResult<()> {
         self.bound().setattr("distribution", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// The Bone Collections that contain this Bone.
 #[derive(Clone, Debug)]
 pub struct BoneCollectionMemberships<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BoneCollectionMemberships<'py> {
   pub fn unbind(self) -> BoneCollectionMembershipsPy {
      BoneCollectionMembershipsPy(self.0.unbind())
   }
+    /// Remove this bone from all bone collections.
     pub fn clear(
         &self,
     ) -> PyResult<()>

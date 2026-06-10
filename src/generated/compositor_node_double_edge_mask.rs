@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create a gradient between two masks.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeDoubleEdgeMask<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

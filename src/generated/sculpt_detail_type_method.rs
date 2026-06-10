@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SculptDetailTypeMethod {
+    /// Mesh detail is relative to the brush size and detail size.
     Relative,
+    /// Mesh detail is constant in world space according to detail size.
     Constant,
+    /// Mesh detail is relative to brush size.
     Brush,
+    /// Mesh detail does not change on each stroke, only when using Flood Fill.
     Manual,
 }
 impl SculptDetailTypeMethod {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the radius at each point on curve or point cloud geometry.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputRadius<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

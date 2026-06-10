@@ -970,6 +970,7 @@ impl BpyPropCollectionTarget for SetCameraTarget {
     }
 }
 
+/// Camera data-block for storing camera settings.
 #[derive(Clone, Debug)]
 pub struct Camera<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -1020,108 +1021,138 @@ impl<'py> Camera<'py> {
   pub fn unbind(self) -> CameraPy {
      CameraPy(self.0.unbind())
   }
+    /// Camera types.
     pub fn get_type(&self) -> PyResult<CameraType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Camera types.
     pub fn set_type(&self, v: CameraType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
+    /// Method to fit image and field of view angle inside the sensor.
     pub fn get_sensor_fit(&self) -> PyResult<CameraSensorFit> {
         let x = self.bound().getattr("sensor_fit")?;
         x.extract()
     }
+    /// Method to fit image and field of view angle inside the sensor.
     pub fn set_sensor_fit(&self, v: CameraSensorFit) -> PyResult<()> {
         self.bound().setattr("sensor_fit", v)
     }
+    /// Opacity (alpha) of the darkened overlay in Camera view.
     pub fn get_passepartout_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("passepartout_alpha")?;
         x.extract()
     }
+    /// Opacity (alpha) of the darkened overlay in Camera view.
     pub fn set_passepartout_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("passepartout_alpha", v)
     }
+    /// Camera lens horizontal field of view.
     pub fn get_angle_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle_x")?;
         x.extract()
     }
+    /// Camera lens horizontal field of view.
     pub fn set_angle_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle_x", v)
     }
+    /// Camera lens vertical field of view.
     pub fn get_angle_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle_y")?;
         x.extract()
     }
+    /// Camera lens vertical field of view.
     pub fn set_angle_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle_y", v)
     }
+    /// Camera lens field of view.
     pub fn get_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle")?;
         x.extract()
     }
+    /// Camera lens field of view.
     pub fn set_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle", v)
     }
+    /// Camera near clipping distance.
     pub fn get_clip_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clip_start")?;
         x.extract()
     }
+    /// Camera near clipping distance.
     pub fn set_clip_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clip_start", v)
     }
+    /// Camera far clipping distance.
     pub fn get_clip_end(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clip_end")?;
         x.extract()
     }
+    /// Camera far clipping distance.
     pub fn set_clip_end(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clip_end", v)
     }
+    /// Perspective Camera focal length value in millimeters.
     pub fn get_lens(&self) -> PyResult<f32> {
         let x = self.bound().getattr("lens")?;
         x.extract()
     }
+    /// Perspective Camera focal length value in millimeters.
     pub fn set_lens(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("lens", v)
     }
+    /// Horizontal size of the image sensor area in millimeters.
     pub fn get_sensor_width(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sensor_width")?;
         x.extract()
     }
+    /// Horizontal size of the image sensor area in millimeters.
     pub fn set_sensor_width(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sensor_width", v)
     }
+    /// Vertical size of the image sensor area in millimeters.
     pub fn get_sensor_height(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sensor_height")?;
         x.extract()
     }
+    /// Vertical size of the image sensor area in millimeters.
     pub fn set_sensor_height(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sensor_height", v)
     }
+    /// Orthographic Camera scale (similar to zoom).
     pub fn get_ortho_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ortho_scale")?;
         x.extract()
     }
+    /// Orthographic Camera scale (similar to zoom).
     pub fn set_ortho_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ortho_scale", v)
     }
+    /// Apparent size of the Camera object in the 3D View.
     pub fn get_display_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("display_size")?;
         x.extract()
     }
+    /// Apparent size of the Camera object in the 3D View.
     pub fn set_display_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("display_size", v)
     }
+    /// Camera horizontal shift.
     pub fn get_shift_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shift_x")?;
         x.extract()
     }
+    /// Camera horizontal shift.
     pub fn set_shift_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shift_x", v)
     }
+    /// Camera vertical shift.
     pub fn get_shift_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shift_y")?;
         x.extract()
     }
+    /// Camera vertical shift.
     pub fn set_shift_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shift_y", v)
     }
@@ -1132,262 +1163,336 @@ impl<'py> Camera<'py> {
         }
         x.extract()
     }
+    /// Display the clipping range and focus point on the camera.
     pub fn get_show_limits(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_limits")?;
         x.extract()
     }
+    /// Display the clipping range and focus point on the camera.
     pub fn set_show_limits(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_limits", v)
     }
+    /// Display a line from the Camera to indicate the mist area.
     pub fn get_show_mist(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_mist")?;
         x.extract()
     }
+    /// Display a line from the Camera to indicate the mist area.
     pub fn set_show_mist(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_mist", v)
     }
+    /// Show a darkened overlay outside the image area in Camera view.
     pub fn get_show_passepartout(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_passepartout")?;
         x.extract()
     }
+    /// Show a darkened overlay outside the image area in Camera view.
     pub fn set_show_passepartout(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_passepartout", v)
     }
+    /// Show TV title safe and action safe areas in Camera view.
     pub fn get_show_safe_areas(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_safe_areas")?;
         x.extract()
     }
+    /// Show TV title safe and action safe areas in Camera view.
     pub fn set_show_safe_areas(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_safe_areas", v)
     }
+    /// Show safe areas to fit content in a different aspect ratio.
     pub fn get_show_safe_center(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_safe_center")?;
         x.extract()
     }
+    /// Show safe areas to fit content in a different aspect ratio.
     pub fn set_show_safe_center(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_safe_center", v)
     }
+    /// Show the active Camera's name in Camera view.
     pub fn get_show_name(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_name")?;
         x.extract()
     }
+    /// Show the active Camera's name in Camera view.
     pub fn set_show_name(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_name", v)
     }
+    /// Show sensor size (film gate) in Camera view.
     pub fn get_show_sensor(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_sensor")?;
         x.extract()
     }
+    /// Show sensor size (film gate) in Camera view.
     pub fn set_show_sensor(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_sensor", v)
     }
+    /// Display reference images behind objects in the 3D View.
     pub fn get_show_background_images(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_background_images")?;
         x.extract()
     }
+    /// Display reference images behind objects in the 3D View.
     pub fn set_show_background_images(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_background_images", v)
     }
+    /// Unit to edit lens in for the user interface.
     pub fn get_lens_unit(&self) -> PyResult<CameraLensUnit> {
         let x = self.bound().getattr("lens_unit")?;
         x.extract()
     }
+    /// Unit to edit lens in for the user interface.
     pub fn set_lens_unit(&self, v: CameraLensUnit) -> PyResult<()> {
         self.bound().setattr("lens_unit", v)
     }
+    /// Color and alpha for compositional guide overlays.
     pub fn get_composition_guide_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("composition_guide_color")?;
         x.extract()
     }
+    /// Color and alpha for compositional guide overlays.
     pub fn set_composition_guide_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("composition_guide_color", v)
     }
+    /// Display center composition guide inside the camera view.
     pub fn get_show_composition_center(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_composition_center")?;
         x.extract()
     }
+    /// Display center composition guide inside the camera view.
     pub fn set_show_composition_center(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_composition_center", v)
     }
+    /// Display diagonal center composition guide inside the camera view.
     pub fn get_show_composition_center_diagonal(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_composition_center_diagonal")?;
         x.extract()
     }
+    /// Display diagonal center composition guide inside the camera view.
     pub fn set_show_composition_center_diagonal(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_composition_center_diagonal", v)
     }
+    /// Display rule of thirds composition guide inside the camera view.
     pub fn get_show_composition_thirds(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_composition_thirds")?;
         x.extract()
     }
+    /// Display rule of thirds composition guide inside the camera view.
     pub fn set_show_composition_thirds(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_composition_thirds", v)
     }
+    /// Display golden ratio composition guide inside the camera view.
     pub fn get_show_composition_golden(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_composition_golden")?;
         x.extract()
     }
+    /// Display golden ratio composition guide inside the camera view.
     pub fn set_show_composition_golden(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_composition_golden", v)
     }
+    /// Display golden triangle A composition guide inside the camera view.
     pub fn get_show_composition_golden_tria_a(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_composition_golden_tria_a")?;
         x.extract()
     }
+    /// Display golden triangle A composition guide inside the camera view.
     pub fn set_show_composition_golden_tria_a(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_composition_golden_tria_a", v)
     }
+    /// Display golden triangle B composition guide inside the camera view.
     pub fn get_show_composition_golden_tria_b(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_composition_golden_tria_b")?;
         x.extract()
     }
+    /// Display golden triangle B composition guide inside the camera view.
     pub fn set_show_composition_golden_tria_b(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_composition_golden_tria_b", v)
     }
+    /// Display harmony A composition guide inside the camera view.
     pub fn get_show_composition_harmony_tri_a(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_composition_harmony_tri_a")?;
         x.extract()
     }
+    /// Display harmony A composition guide inside the camera view.
     pub fn set_show_composition_harmony_tri_a(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_composition_harmony_tri_a", v)
     }
+    /// Display harmony B composition guide inside the camera view.
     pub fn get_show_composition_harmony_tri_b(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_composition_harmony_tri_b")?;
         x.extract()
     }
+    /// Display harmony B composition guide inside the camera view.
     pub fn set_show_composition_harmony_tri_b(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_composition_harmony_tri_b", v)
     }
+    /// Distortion to use for the calculation.
     pub fn get_panorama_type(&self) -> PyResult<CameraPanoramaType> {
         let x = self.bound().getattr("panorama_type")?;
         x.extract()
     }
+    /// Distortion to use for the calculation.
     pub fn set_panorama_type(&self, v: CameraPanoramaType) -> PyResult<()> {
         self.bound().setattr("panorama_type", v)
     }
+    /// Field of view for the fisheye lens.
     pub fn get_fisheye_fov(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fisheye_fov")?;
         x.extract()
     }
+    /// Field of view for the fisheye lens.
     pub fn set_fisheye_fov(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fisheye_fov", v)
     }
+    /// Lens focal length (mm).
     pub fn get_fisheye_lens(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fisheye_lens")?;
         x.extract()
     }
+    /// Lens focal length (mm).
     pub fn set_fisheye_lens(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fisheye_lens", v)
     }
+    /// Minimum latitude (vertical angle) for the equirectangular lens.
     pub fn get_latitude_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("latitude_min")?;
         x.extract()
     }
+    /// Minimum latitude (vertical angle) for the equirectangular lens.
     pub fn set_latitude_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("latitude_min", v)
     }
+    /// Maximum latitude (vertical angle) for the equirectangular lens.
     pub fn get_latitude_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("latitude_max")?;
         x.extract()
     }
+    /// Maximum latitude (vertical angle) for the equirectangular lens.
     pub fn set_latitude_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("latitude_max", v)
     }
+    /// Minimum longitude (horizontal angle) for the equirectangular lens.
     pub fn get_longitude_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("longitude_min")?;
         x.extract()
     }
+    /// Minimum longitude (horizontal angle) for the equirectangular lens.
     pub fn set_longitude_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("longitude_min", v)
     }
+    /// Maximum longitude (horizontal angle) for the equirectangular lens.
     pub fn get_longitude_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("longitude_max")?;
         x.extract()
     }
+    /// Maximum longitude (horizontal angle) for the equirectangular lens.
     pub fn set_longitude_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("longitude_max", v)
     }
+    /// Coefficient K0 of the lens polynomial.
     pub fn get_fisheye_polynomial_k0(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fisheye_polynomial_k0")?;
         x.extract()
     }
+    /// Coefficient K0 of the lens polynomial.
     pub fn set_fisheye_polynomial_k0(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fisheye_polynomial_k0", v)
     }
+    /// Coefficient K1 of the lens polynomial.
     pub fn get_fisheye_polynomial_k1(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fisheye_polynomial_k1")?;
         x.extract()
     }
+    /// Coefficient K1 of the lens polynomial.
     pub fn set_fisheye_polynomial_k1(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fisheye_polynomial_k1", v)
     }
+    /// Coefficient K2 of the lens polynomial.
     pub fn get_fisheye_polynomial_k2(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fisheye_polynomial_k2")?;
         x.extract()
     }
+    /// Coefficient K2 of the lens polynomial.
     pub fn set_fisheye_polynomial_k2(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fisheye_polynomial_k2", v)
     }
+    /// Coefficient K3 of the lens polynomial.
     pub fn get_fisheye_polynomial_k3(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fisheye_polynomial_k3")?;
         x.extract()
     }
+    /// Coefficient K3 of the lens polynomial.
     pub fn set_fisheye_polynomial_k3(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fisheye_polynomial_k3", v)
     }
+    /// Coefficient K4 of the lens polynomial.
     pub fn get_fisheye_polynomial_k4(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fisheye_polynomial_k4")?;
         x.extract()
     }
+    /// Coefficient K4 of the lens polynomial.
     pub fn set_fisheye_polynomial_k4(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fisheye_polynomial_k4", v)
     }
+    /// Minimum Longitude value for the central cylindrical lens.
     pub fn get_central_cylindrical_range_u_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("central_cylindrical_range_u_min")?;
         x.extract()
     }
+    /// Minimum Longitude value for the central cylindrical lens.
     pub fn set_central_cylindrical_range_u_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("central_cylindrical_range_u_min", v)
     }
+    /// Maximum Longitude value for the central cylindrical lens.
     pub fn get_central_cylindrical_range_u_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("central_cylindrical_range_u_max")?;
         x.extract()
     }
+    /// Maximum Longitude value for the central cylindrical lens.
     pub fn set_central_cylindrical_range_u_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("central_cylindrical_range_u_max", v)
     }
+    /// Minimum Height value for the central cylindrical lens.
     pub fn get_central_cylindrical_range_v_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("central_cylindrical_range_v_min")?;
         x.extract()
     }
+    /// Minimum Height value for the central cylindrical lens.
     pub fn set_central_cylindrical_range_v_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("central_cylindrical_range_v_min", v)
     }
+    /// Maximum Height value for the central cylindrical lens.
     pub fn get_central_cylindrical_range_v_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("central_cylindrical_range_v_max")?;
         x.extract()
     }
+    /// Maximum Height value for the central cylindrical lens.
     pub fn set_central_cylindrical_range_v_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("central_cylindrical_range_v_max", v)
     }
+    /// Radius of the virtual cylinder.
     pub fn get_central_cylindrical_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("central_cylindrical_radius")?;
         x.extract()
     }
+    /// Radius of the virtual cylinder.
     pub fn set_central_cylindrical_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("central_cylindrical_radius", v)
     }
+    /// Path to the shader defining the custom camera.
     pub fn get_custom_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr("custom_filepath")?;
         x.extract()
     }
+    /// Path to the shader defining the custom camera.
     pub fn set_custom_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("custom_filepath", v)
     }
+    /// Shader defining the custom camera.
     pub fn get_custom_shader(&self) -> PyResult<Option<Text<'py>>> {
         let x = self.bound().getattr("custom_shader")?;
         x.extract()
     }
+    /// Shader defining the custom camera.
     pub fn set_custom_shader(&self, v: Option<&Text<'py>>) -> PyResult<()> {
         self.bound().setattr("custom_shader", v)
     }
@@ -1398,17 +1503,21 @@ impl<'py> Camera<'py> {
     pub fn set_custom_mode(&self, v: CameraCustomMode) -> PyResult<()> {
         self.bound().setattr("custom_mode", v)
     }
+    /// Compiled bytecode of the custom shader.
     pub fn get_custom_bytecode(&self) -> PyResult<String> {
         let x = self.bound().getattr("custom_bytecode")?;
         x.extract()
     }
+    /// Compiled bytecode of the custom shader.
     pub fn set_custom_bytecode(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("custom_bytecode", v)
     }
+    /// Hash of the compiled bytecode of the custom shader, for quick equality checking.
     pub fn get_custom_bytecode_hash(&self) -> PyResult<String> {
         let x = self.bound().getattr("custom_bytecode_hash")?;
         x.extract()
     }
+    /// Hash of the compiled bytecode of the custom shader, for quick equality checking.
     pub fn set_custom_bytecode_hash(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("custom_bytecode_hash", v)
     }
@@ -1419,10 +1528,12 @@ impl<'py> Camera<'py> {
         }
         x.extract()
     }
+    /// List of background images.
     pub fn get_background_images(&self) -> PyResult<CameraBackgroundImages<'py>> {
         let x = self.bound().getattr("background_images")?;
         x.extract()
     }
+    /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         if x.is_none() {
@@ -1430,6 +1541,7 @@ impl<'py> Camera<'py> {
         }
         x.extract()
     }
+    /// Parameters for custom (OSL-based) cameras.
     pub fn get_cycles_custom(&self) -> PyResult<CyclesCustomCameraSettings<'py>> {
         let x = self.bound().getattr("cycles_custom")?;
         if x.is_none() {
@@ -1444,6 +1556,7 @@ impl<'py> Camera<'py> {
         }
         x.extract()
     }
+    /// Return 4 points for the cameras frame (before object transformation).
     pub fn view_frame(
         &self,
         scene: Option<&Scene<'py>>,

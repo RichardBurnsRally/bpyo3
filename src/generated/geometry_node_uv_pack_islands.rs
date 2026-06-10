@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Scale islands of a UV map and move them so they fill the UV space as much as possible.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeUVPackIslands<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

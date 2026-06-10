@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Expand and shrink masks.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeDilateErode<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

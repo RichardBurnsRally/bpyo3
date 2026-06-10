@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BevelModifierLimitMethod {
+    /// Bevel the entire mesh by a constant amount.
     None,
+    /// Only bevel edges with sharp enough angles between faces.
     Angle,
+    /// Use bevel weights to determine how much bevel is applied in edge mode.
     Weight,
+    /// Use vertex group weights to select whether vertex or edge is beveled.
     Vgroup,
 }
 impl BevelModifierLimitMethod {

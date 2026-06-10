@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Split a vector into its X, Y, and Z components.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeSeparateXYZ<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeDistributePointsInGridMode {
+    /// Distribute points randomly inside of the volume.
     DensityRandom,
+    /// Distribute the points in a grid pattern inside of the volume.
     DensityGrid,
 }
 impl GeometryNodeDistributePointsInGridMode {

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MaterialGPencilStyleMode {
+    /// Draw strokes using a continuous line.
     Line,
+    /// Draw strokes using separated dots.
     Dots,
+    /// Draw strokes using separated squares.
     Box,
 }
 impl MaterialGPencilStyleMode {

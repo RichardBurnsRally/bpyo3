@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum AttributeDomainEdgeFaceItems {
+    /// Attribute on mesh edge.
     Edge,
+    /// Attribute on mesh faces.
     Face,
 }
 impl AttributeDomainEdgeFaceItems {

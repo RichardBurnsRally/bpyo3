@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// NDOF motion data for window manager events.
 #[derive(Clone, Debug)]
 pub struct NDOFMotionEventData<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,18 +63,22 @@ impl<'py> NDOFMotionEventData<'py> {
   pub fn unbind(self) -> NDOFMotionEventDataPy {
      NDOFMotionEventDataPy(self.0.unbind())
   }
+    /// The translation of this motion event. The range on each axis is [-1 to 1], before being multiplied by the sensitivity preference. This is typically scaled by the time-delta before use..
     pub fn get_translation(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("translation")?;
         x.extract()
     }
+    /// Axis-angle rotation of this motion event. The vector magnitude is the angle where 1.0 represents 360 degrees. The angle is typically scaled by the time-delta before use..
     pub fn get_rotation(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
+    /// Indicates the gesture phase.
     pub fn get_progress(&self) -> PyResult<NDOFMotionEventDataProgress> {
         let x = self.bound().getattr("progress")?;
         x.extract()
     }
+    /// Time since previous motion event (in seconds).
     pub fn get_time_delta(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time_delta")?;
         x.extract()

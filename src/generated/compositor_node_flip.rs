@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Flip an image along a defined axis.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeFlip<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

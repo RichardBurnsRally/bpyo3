@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Scene display settings for 3D viewport.
 #[derive(Clone, Debug)]
 pub struct SceneEEVEE<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,349 +63,448 @@ impl<'py> SceneEEVEE<'py> {
   pub fn unbind(self) -> SceneEEVEEPy {
      SceneEEVEEPy(self.0.unbind())
   }
+    /// Number of times the light is reinjected inside light grids, 0 disable indirect diffuse light.
     pub fn get_gi_diffuse_bounces(&self) -> PyResult<i64> {
         let x = self.bound().getattr("gi_diffuse_bounces")?;
         x.extract()
     }
+    /// Number of times the light is reinjected inside light grids, 0 disable indirect diffuse light.
     pub fn set_gi_diffuse_bounces(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("gi_diffuse_bounces", v)
     }
+    /// Size of every cubemaps.
     pub fn get_gi_cubemap_resolution(&self) -> PyResult<SceneEEVEEGiCubemapResolution> {
         let x = self.bound().getattr("gi_cubemap_resolution")?;
         x.extract()
     }
+    /// Size of every cubemaps.
     pub fn set_gi_cubemap_resolution(&self, v: SceneEEVEEGiCubemapResolution) -> PyResult<()> {
         self.bound().setattr("gi_cubemap_resolution", v)
     }
+    /// Size of the shadow map applied to each irradiance sample.
     pub fn get_gi_visibility_resolution(&self) -> PyResult<SceneEEVEEGiVisibilityResolution> {
         let x = self.bound().getattr("gi_visibility_resolution")?;
         x.extract()
     }
+    /// Size of the shadow map applied to each irradiance sample.
     pub fn set_gi_visibility_resolution(&self, v: SceneEEVEEGiVisibilityResolution) -> PyResult<()> {
         self.bound().setattr("gi_visibility_resolution", v)
     }
+    /// Clamp pixel intensity to reduce noise inside glossy reflections from reflection cubemaps (0 to disable).
     pub fn get_gi_glossy_clamp(&self) -> PyResult<f32> {
         let x = self.bound().getattr("gi_glossy_clamp")?;
         x.extract()
     }
+    /// Clamp pixel intensity to reduce noise inside glossy reflections from reflection cubemaps (0 to disable).
     pub fn set_gi_glossy_clamp(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("gi_glossy_clamp", v)
     }
+    /// Size of the irradiance pool, a bigger pool size allows for more irradiance grid in the scene but might not fit into GPU memory and decrease performance.
     pub fn get_gi_irradiance_pool_size(&self) -> PyResult<SceneEEVEEGiIrradiancePoolSize> {
         let x = self.bound().getattr("gi_irradiance_pool_size")?;
         x.extract()
     }
+    /// Size of the irradiance pool, a bigger pool size allows for more irradiance grid in the scene but might not fit into GPU memory and decrease performance.
     pub fn set_gi_irradiance_pool_size(&self, v: SceneEEVEEGiIrradiancePoolSize) -> PyResult<()> {
         self.bound().setattr("gi_irradiance_pool_size", v)
     }
+    /// Number of samples, unlimited if 0.
     pub fn get_taa_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("taa_samples")?;
         x.extract()
     }
+    /// Number of samples, unlimited if 0.
     pub fn set_taa_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("taa_samples", v)
     }
+    /// Number of samples per pixel for rendering.
     pub fn get_taa_render_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("taa_render_samples")?;
         x.extract()
     }
+    /// Number of samples per pixel for rendering.
     pub fn set_taa_render_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("taa_render_samples", v)
     }
+    /// Denoise image using temporal reprojection (can leave some ghosting).
     pub fn get_use_taa_reprojection(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_taa_reprojection")?;
         x.extract()
     }
+    /// Denoise image using temporal reprojection (can leave some ghosting).
     pub fn set_use_taa_reprojection(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_taa_reprojection", v)
     }
+    /// Select the tracing method used to find scene-ray intersections.
     pub fn get_ray_tracing_method(&self) -> PyResult<SceneEEVEERayTracingMethod> {
         let x = self.bound().getattr("ray_tracing_method")?;
         x.extract()
     }
+    /// Select the tracing method used to find scene-ray intersections.
     pub fn set_ray_tracing_method(&self, v: SceneEEVEERayTracingMethod) -> PyResult<()> {
         self.bound().setattr("ray_tracing_method", v)
     }
+    /// Enable jittered shadows on the viewport. (Jittered shadows are always enabled for final renders)..
     pub fn get_use_shadow_jitter_viewport(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_shadow_jitter_viewport")?;
         x.extract()
     }
+    /// Enable jittered shadows on the viewport. (Jittered shadows are always enabled for final renders)..
     pub fn set_use_shadow_jitter_viewport(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_shadow_jitter_viewport", v)
     }
+    /// If non-zero, the maximum value for lights contribution on a surface. Higher values will be scaled down to avoid too much noise and slow convergence at the cost of accuracy. Used by light objects..
     pub fn get_clamp_surface_direct(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clamp_surface_direct")?;
         x.extract()
     }
+    /// If non-zero, the maximum value for lights contribution on a surface. Higher values will be scaled down to avoid too much noise and slow convergence at the cost of accuracy. Used by light objects..
     pub fn set_clamp_surface_direct(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clamp_surface_direct", v)
     }
+    /// If non-zero, the maximum value for indirect lighting on surface. Higher values will be scaled down to avoid too much noise and slow convergence at the cost of accuracy. Used by ray-tracing and light-probes..
     pub fn get_clamp_surface_indirect(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clamp_surface_indirect")?;
         x.extract()
     }
+    /// If non-zero, the maximum value for indirect lighting on surface. Higher values will be scaled down to avoid too much noise and slow convergence at the cost of accuracy. Used by ray-tracing and light-probes..
     pub fn set_clamp_surface_indirect(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clamp_surface_indirect", v)
     }
+    /// If non-zero, the maximum value for lights contribution in volumes. Higher values will be scaled down to avoid too much noise and slow convergence at the cost of accuracy. Used by light objects..
     pub fn get_clamp_volume_direct(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clamp_volume_direct")?;
         x.extract()
     }
+    /// If non-zero, the maximum value for lights contribution in volumes. Higher values will be scaled down to avoid too much noise and slow convergence at the cost of accuracy. Used by light objects..
     pub fn set_clamp_volume_direct(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clamp_volume_direct", v)
     }
+    /// If non-zero, the maximum value for indirect lighting in volumes. Higher values will be scaled down to avoid too much noise and slow convergence at the cost of accuracy. Used by light-probes..
     pub fn get_clamp_volume_indirect(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clamp_volume_indirect")?;
         x.extract()
     }
+    /// If non-zero, the maximum value for indirect lighting in volumes. Higher values will be scaled down to avoid too much noise and slow convergence at the cost of accuracy. Used by light-probes..
     pub fn set_clamp_volume_indirect(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clamp_volume_indirect", v)
     }
+    /// Start distance of the volumetric effect.
     pub fn get_volumetric_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("volumetric_start")?;
         x.extract()
     }
+    /// Start distance of the volumetric effect.
     pub fn set_volumetric_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("volumetric_start", v)
     }
+    /// End distance of the volumetric effect.
     pub fn get_volumetric_end(&self) -> PyResult<f32> {
         let x = self.bound().getattr("volumetric_end")?;
         x.extract()
     }
+    /// End distance of the volumetric effect.
     pub fn set_volumetric_end(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("volumetric_end", v)
     }
+    /// Control the quality of the volumetric effects. Higher resolution uses more memory..
     pub fn get_volumetric_tile_size(&self) -> PyResult<SceneEEVEEVolumetricTileSize> {
         let x = self.bound().getattr("volumetric_tile_size")?;
         x.extract()
     }
+    /// Control the quality of the volumetric effects. Higher resolution uses more memory..
     pub fn set_volumetric_tile_size(&self, v: SceneEEVEEVolumetricTileSize) -> PyResult<()> {
         self.bound().setattr("volumetric_tile_size", v)
     }
+    /// Number of steps to compute volumetric effects. Higher step count increase VRAM usage and quality..
     pub fn get_volumetric_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("volumetric_samples")?;
         x.extract()
     }
+    /// Number of steps to compute volumetric effects. Higher step count increase VRAM usage and quality..
     pub fn set_volumetric_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("volumetric_samples", v)
     }
+    /// Distribute more samples closer to the camera.
     pub fn get_volumetric_sample_distribution(&self) -> PyResult<f32> {
         let x = self.bound().getattr("volumetric_sample_distribution")?;
         x.extract()
     }
+    /// Distribute more samples closer to the camera.
     pub fn set_volumetric_sample_distribution(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("volumetric_sample_distribution", v)
     }
+    /// Maximum surface intersection count used by the accurate volume intersection method. Will create artifact if it is exceeded. Higher count increases VRAM usage..
     pub fn get_volumetric_ray_depth(&self) -> PyResult<i64> {
         let x = self.bound().getattr("volumetric_ray_depth")?;
         x.extract()
     }
+    /// Maximum surface intersection count used by the accurate volume intersection method. Will create artifact if it is exceeded. Higher count increases VRAM usage..
     pub fn set_volumetric_ray_depth(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("volumetric_ray_depth", v)
     }
+    /// Maximum light contribution, reducing noise.
     pub fn get_volumetric_light_clamp(&self) -> PyResult<f32> {
         let x = self.bound().getattr("volumetric_light_clamp")?;
         x.extract()
     }
+    /// Maximum light contribution, reducing noise.
     pub fn set_volumetric_light_clamp(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("volumetric_light_clamp", v)
     }
+    /// Cast shadows from volumetric materials onto volumetric materials (Very expensive).
     pub fn get_use_volumetric_shadows(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_volumetric_shadows")?;
         x.extract()
     }
+    /// Cast shadows from volumetric materials onto volumetric materials (Very expensive).
     pub fn set_use_volumetric_shadows(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_volumetric_shadows", v)
     }
+    /// Number of samples to compute volumetric shadowing.
     pub fn get_volumetric_shadow_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("volumetric_shadow_samples")?;
         x.extract()
     }
+    /// Number of samples to compute volumetric shadowing.
     pub fn set_volumetric_shadow_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("volumetric_shadow_samples", v)
     }
+    /// Enable custom start and end clip distances for volume computation.
     pub fn get_use_volume_custom_range(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_volume_custom_range")?;
         x.extract()
     }
+    /// Enable custom start and end clip distances for volume computation.
     pub fn set_use_volume_custom_range(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_volume_custom_range", v)
     }
+    /// Use faster global illumination technique for high roughness surfaces.
     pub fn get_use_fast_gi(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_fast_gi")?;
         x.extract()
     }
+    /// Use faster global illumination technique for high roughness surfaces.
     pub fn set_use_fast_gi(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_fast_gi", v)
     }
+    /// Geometric thickness of the surfaces when computing fast GI and ambient occlusion. Reduces light leaking and missing contact occlusion..
     pub fn get_fast_gi_thickness_near(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fast_gi_thickness_near")?;
         x.extract()
     }
+    /// Geometric thickness of the surfaces when computing fast GI and ambient occlusion. Reduces light leaking and missing contact occlusion..
     pub fn set_fast_gi_thickness_near(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fast_gi_thickness_near", v)
     }
+    /// Angular thickness of the surfaces when computing fast GI and ambient occlusion. Reduces energy loss and missing occlusion of far geometry..
     pub fn get_fast_gi_thickness_far(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fast_gi_thickness_far")?;
         x.extract()
     }
+    /// Angular thickness of the surfaces when computing fast GI and ambient occlusion. Reduces energy loss and missing occlusion of far geometry..
     pub fn set_fast_gi_thickness_far(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fast_gi_thickness_far", v)
     }
+    /// Precision of the fast GI ray marching.
     pub fn get_fast_gi_quality(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fast_gi_quality")?;
         x.extract()
     }
+    /// Precision of the fast GI ray marching.
     pub fn set_fast_gi_quality(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fast_gi_quality", v)
     }
+    /// Amount of screen sample per GI ray.
     pub fn get_fast_gi_step_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("fast_gi_step_count")?;
         x.extract()
     }
+    /// Amount of screen sample per GI ray.
     pub fn set_fast_gi_step_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("fast_gi_step_count", v)
     }
+    /// Amount of GI ray to trace for each pixel.
     pub fn get_fast_gi_ray_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("fast_gi_ray_count")?;
         x.extract()
     }
+    /// Amount of GI ray to trace for each pixel.
     pub fn set_fast_gi_ray_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("fast_gi_ray_count", v)
     }
+    /// Fast GI approximation method.
     pub fn get_fast_gi_method(&self) -> PyResult<SceneEEVEEFastGiMethod> {
         let x = self.bound().getattr("fast_gi_method")?;
         x.extract()
     }
+    /// Fast GI approximation method.
     pub fn set_fast_gi_method(&self, v: SceneEEVEEFastGiMethod) -> PyResult<()> {
         self.bound().setattr("fast_gi_method", v)
     }
+    /// If non-zero, the maximum distance at which other surfaces will contribute to the fast GI approximation.
     pub fn get_fast_gi_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fast_gi_distance")?;
         x.extract()
     }
+    /// If non-zero, the maximum distance at which other surfaces will contribute to the fast GI approximation.
     pub fn set_fast_gi_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fast_gi_distance", v)
     }
+    /// Bias the shading normal to reduce self intersection artifacts.
     pub fn get_fast_gi_bias(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fast_gi_bias")?;
         x.extract()
     }
+    /// Bias the shading normal to reduce self intersection artifacts.
     pub fn set_fast_gi_bias(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fast_gi_bias", v)
     }
+    /// Control the quality of the fast GI lighting. Higher resolution uses more memory..
     pub fn get_fast_gi_resolution(&self) -> PyResult<SceneEEVEEFastGiResolution> {
         let x = self.bound().getattr("fast_gi_resolution")?;
         x.extract()
     }
+    /// Control the quality of the fast GI lighting. Higher resolution uses more memory..
     pub fn set_fast_gi_resolution(&self, v: SceneEEVEEFastGiResolution) -> PyResult<()> {
         self.bound().setattr("fast_gi_resolution", v)
     }
+    /// Max size of the bokeh shape for the depth of field (lower is faster).
     pub fn get_bokeh_max_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bokeh_max_size")?;
         x.extract()
     }
+    /// Max size of the bokeh shape for the depth of field (lower is faster).
     pub fn set_bokeh_max_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bokeh_max_size", v)
     }
+    /// Brightness threshold for using sprite base depth of field.
     pub fn get_bokeh_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bokeh_threshold")?;
         x.extract()
     }
+    /// Brightness threshold for using sprite base depth of field.
     pub fn set_bokeh_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bokeh_threshold", v)
     }
+    /// Maximum brightness to consider when rejecting bokeh sprites based on neighborhood (lower is faster).
     pub fn get_bokeh_neighbor_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bokeh_neighbor_max")?;
         x.extract()
     }
+    /// Maximum brightness to consider when rejecting bokeh sprites based on neighborhood (lower is faster).
     pub fn set_bokeh_neighbor_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bokeh_neighbor_max", v)
     }
+    /// Jitter camera position to create accurate blurring using render samples (only for final render).
     pub fn get_use_bokeh_jittered(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bokeh_jittered")?;
         x.extract()
     }
+    /// Jitter camera position to create accurate blurring using render samples (only for final render).
     pub fn set_use_bokeh_jittered(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bokeh_jittered", v)
     }
+    /// Apply blur to each jittered sample to reduce under-sampling artifacts.
     pub fn get_bokeh_overblur(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bokeh_overblur")?;
         x.extract()
     }
+    /// Apply blur to each jittered sample to reduce under-sampling artifacts.
     pub fn set_bokeh_overblur(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bokeh_overblur", v)
     }
+    /// Lower values will reduce background bleeding onto foreground elements.
     pub fn get_motion_blur_depth_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("motion_blur_depth_scale")?;
         x.extract()
     }
+    /// Lower values will reduce background bleeding onto foreground elements.
     pub fn set_motion_blur_depth_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("motion_blur_depth_scale", v)
     }
+    /// Maximum blur distance a pixel can spread over.
     pub fn get_motion_blur_max(&self) -> PyResult<i64> {
         let x = self.bound().getattr("motion_blur_max")?;
         x.extract()
     }
+    /// Maximum blur distance a pixel can spread over.
     pub fn set_motion_blur_max(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("motion_blur_max", v)
     }
+    /// Controls accuracy of motion blur, more steps means longer render time.
     pub fn get_motion_blur_steps(&self) -> PyResult<i64> {
         let x = self.bound().getattr("motion_blur_steps")?;
         x.extract()
     }
+    /// Controls accuracy of motion blur, more steps means longer render time.
     pub fn set_motion_blur_steps(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("motion_blur_steps", v)
     }
+    /// Enable shadow casting from lights.
     pub fn get_use_shadows(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_shadows")?;
         x.extract()
     }
+    /// Enable shadow casting from lights.
     pub fn set_use_shadows(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_shadows", v)
     }
+    /// Size of the shadow pool, a bigger pool size allows for more shadows in the scene but might not fit into GPU memory.
     pub fn get_shadow_pool_size(&self) -> PyResult<SceneEEVEEShadowPoolSize> {
         let x = self.bound().getattr("shadow_pool_size")?;
         x.extract()
     }
+    /// Size of the shadow pool, a bigger pool size allows for more shadows in the scene but might not fit into GPU memory.
     pub fn set_shadow_pool_size(&self, v: SceneEEVEEShadowPoolSize) -> PyResult<()> {
         self.bound().setattr("shadow_pool_size", v)
     }
+    /// Amount of shadow ray to trace for each light.
     pub fn get_shadow_ray_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("shadow_ray_count")?;
         x.extract()
     }
+    /// Amount of shadow ray to trace for each light.
     pub fn set_shadow_ray_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("shadow_ray_count", v)
     }
+    /// Amount of shadow map sample per shadow ray.
     pub fn get_shadow_step_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("shadow_step_count")?;
         x.extract()
     }
+    /// Amount of shadow map sample per shadow ray.
     pub fn set_shadow_step_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("shadow_step_count", v)
     }
+    /// Minimum light intensity for a light to contribute to the lighting.
     pub fn get_light_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("light_threshold")?;
         x.extract()
     }
+    /// Minimum light intensity for a light to contribute to the lighting.
     pub fn set_light_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("light_threshold", v)
     }
+    /// Internally render past the image border to avoid screen-space effects disappearing.
     pub fn get_use_overscan(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_overscan")?;
         x.extract()
     }
+    /// Internally render past the image border to avoid screen-space effects disappearing.
     pub fn set_use_overscan(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_overscan", v)
     }
+    /// Percentage of render size to add as overscan to the internal render buffers.
     pub fn get_overscan_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("overscan_size")?;
         x.extract()
     }
+    /// Percentage of render size to add as overscan to the internal render buffers.
     pub fn set_overscan_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("overscan_size", v)
     }
+    /// EEVEE settings for tracing reflections.
     pub fn get_ray_tracing_options(&self) -> PyResult<RaytraceEEVEE<'py>> {
         let x = self.bound().getattr("ray_tracing_options")?;
         if x.is_none() {
@@ -412,17 +512,21 @@ impl<'py> SceneEEVEE<'py> {
         }
         x.extract()
     }
+    /// Enable the ray-tracing module.
     pub fn get_use_raytracing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_raytracing")?;
         x.extract()
     }
+    /// Enable the ray-tracing module.
     pub fn set_use_raytracing(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_raytracing", v)
     }
+    /// Resolution percentage of shadow maps.
     pub fn get_shadow_resolution_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_resolution_scale")?;
         x.extract()
     }
+    /// Resolution percentage of shadow maps.
     pub fn set_shadow_resolution_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_resolution_scale", v)
     }

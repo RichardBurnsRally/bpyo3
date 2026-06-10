@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Theme settings for the Dope Sheet.
 #[derive(Clone, Debug)]
 pub struct ThemeDopeSheet<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> ThemeDopeSheet<'py> {
   pub fn unbind(self) -> ThemeDopeSheetPy {
      ThemeDopeSheetPy(self.0.unbind())
   }
+    /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr("space")?;
         if x.is_none() {
@@ -76,38 +78,48 @@ impl<'py> ThemeDopeSheet<'py> {
     pub fn set_grid(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("grid", v)
     }
+    /// Color of keyframe border.
     pub fn get_keyframe_border(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("keyframe_border")?;
         x.extract()
     }
+    /// Color of keyframe border.
     pub fn set_keyframe_border(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("keyframe_border", v)
     }
+    /// Color of selected keyframe border.
     pub fn get_keyframe_border_selected(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("keyframe_border_selected")?;
         x.extract()
     }
+    /// Color of selected keyframe border.
     pub fn set_keyframe_border_selected(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("keyframe_border_selected", v)
     }
+    /// Scale factor for adjusting the height of keyframes.
     pub fn get_keyframe_scale_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("keyframe_scale_factor")?;
         x.extract()
     }
+    /// Scale factor for adjusting the height of keyframes.
     pub fn set_keyframe_scale_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("keyframe_scale_factor", v)
     }
+    /// Color of summary channel.
     pub fn get_summary(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("summary")?;
         x.extract()
     }
+    /// Color of summary channel.
     pub fn set_summary(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("summary", v)
     }
+    /// Color of lines showing non-Bézier interpolation modes.
     pub fn get_interpolation_line(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("interpolation_line")?;
         x.extract()
     }
+    /// Color of lines showing non-Bézier interpolation modes.
     pub fn set_interpolation_line(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("interpolation_line", v)
     }

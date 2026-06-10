@@ -77,17 +77,21 @@ impl<'py> RBRWorldSettings<'py> {
     pub fn set_sky(&self, v: RBRWorldSettingsSky) -> PyResult<()> {
         self.bound().setattr("sky", v)
     }
+    /// Automatically set terrain reflectance multiplier to balance vertex colors.
     pub fn get_auto_balance(&self) -> PyResult<bool> {
         let x = self.bound().getattr("auto_balance")?;
         x.extract()
     }
+    /// Automatically set terrain reflectance multiplier to balance vertex colors.
     pub fn set_auto_balance(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("auto_balance", v)
     }
+    /// Sun object to derive light direction from.
     pub fn get_sun(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("sun")?;
         x.extract()
     }
+    /// Sun object to derive light direction from.
     pub fn set_sun(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("sun", v)
     }

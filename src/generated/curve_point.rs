@@ -100,6 +100,7 @@ impl BpyPropCollectionTarget for SetCurvePointTarget {
     }
 }
 
+/// Curve control point.
 #[derive(Clone, Debug)]
 pub struct CurvePoint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -163,6 +164,7 @@ impl<'py> CurvePoint<'py> {
     pub fn set_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("radius", v)
     }
+    /// Index of this point.
     pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()

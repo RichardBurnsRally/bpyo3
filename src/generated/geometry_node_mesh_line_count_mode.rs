@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeMeshLineCountMode {
+    /// Specify the total number of vertices.
     Total,
+    /// Specify the distance between vertices.
     Resolution,
 }
 impl GeometryNodeMeshLineCountMode {

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum VolumeDisplaceModifierTextureMapMode {
+    /// Use the local coordinate system for the texture coordinates.
     Local,
+    /// Use the global coordinate system for the texture coordinates.
     Global,
+    /// Use the linked object's local coordinate system for the texture coordinates.
     Object,
 }
 impl VolumeDisplaceModifierTextureMapMode {

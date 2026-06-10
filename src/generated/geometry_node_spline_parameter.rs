@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve how far along each spline a control point is.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSplineParameter<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

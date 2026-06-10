@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RBRSceneSettingsActiveSurfaceAge {
+    /// New.
     New,
+    /// Normal.
     Normal,
+    /// Worn.
     Worn,
 }
 impl RBRSceneSettingsActiveSurfaceAge {

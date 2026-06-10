@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Window event timer.
 #[derive(Clone, Debug)]
 pub struct Timer<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -66,10 +67,12 @@ impl<'py> Timer<'py> {
         let x = self.bound().getattr("time_step")?;
         x.extract()
     }
+    /// Time since last step in seconds.
     pub fn get_time_delta(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time_delta")?;
         x.extract()
     }
+    /// Time since the timer started seconds.
     pub fn get_time_duration(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time_duration")?;
         x.extract()

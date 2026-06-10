@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// A list of style modules (to be applied from top to bottom).
 #[derive(Clone, Debug)]
 pub struct FreestyleModules<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> FreestyleModules<'py> {
   pub fn unbind(self) -> FreestyleModulesPy {
      FreestyleModulesPy(self.0.unbind())
   }
+    /// Add a style module to scene render layer Freestyle settings.
     pub fn new(
         &self,
     ) -> PyResult<(FreestyleModuleSettings<'py>)>
@@ -72,6 +74,7 @@ impl<'py> FreestyleModules<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a style module from scene render layer Freestyle settings.
     pub fn remove(
         &self,
         module: &FreestyleModuleSettings<'py>,

@@ -72,24 +72,30 @@ impl<'py> NodeClosureOutput<'py> {
         let x = self.bound().getattr("output_items")?;
         x.extract()
     }
+    /// Index of the active item.
     pub fn get_active_input_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_input_index")?;
         x.extract()
     }
+    /// Index of the active item.
     pub fn set_active_input_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_input_index", v)
     }
+    /// Index of the active item.
     pub fn get_active_output_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_output_index")?;
         x.extract()
     }
+    /// Index of the active item.
     pub fn set_active_output_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_output_index", v)
     }
+    /// This zone defines a closure signature that should be used by other nodes.
     pub fn get_define_signature(&self) -> PyResult<bool> {
         let x = self.bound().getattr("define_signature")?;
         x.extract()
     }
+    /// This zone defines a closure signature that should be used by other nodes.
     pub fn set_define_signature(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("define_signature", v)
     }

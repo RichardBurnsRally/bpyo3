@@ -72,6 +72,7 @@ impl<'py> TextureNodeImage<'py> {
     pub fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
         self.bound().setattr("image", v)
     }
+    /// Parameters defining the image duration, offset and related settings.
     pub fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
         let x = self.bound().getattr("image_user")?;
         if x.is_none() {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Adjust color and values.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeColorBalance<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,17 +66,21 @@ impl<'py> CompositorNodeColorBalance<'py> {
   pub fn unbind(self) -> CompositorNodeColorBalancePy {
      CompositorNodeColorBalancePy(self.0.unbind())
   }
+    /// The color which gets mapped to white (automatically converted to/from temperature and tint).
     pub fn get_input_whitepoint(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("input_whitepoint")?;
         x.extract()
     }
+    /// The color which gets mapped to white (automatically converted to/from temperature and tint).
     pub fn set_input_whitepoint(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("input_whitepoint", v)
     }
+    /// The color which gets white gets mapped to (automatically converted to/from temperature and tint).
     pub fn get_output_whitepoint(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("output_whitepoint")?;
         x.extract()
     }
+    /// The color which gets white gets mapped to (automatically converted to/from temperature and tint).
     pub fn set_output_whitepoint(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("output_whitepoint", v)
     }

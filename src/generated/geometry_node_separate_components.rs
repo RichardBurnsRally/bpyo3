@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Split a geometry into a separate output for each type of data in the geometry.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSeparateComponents<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

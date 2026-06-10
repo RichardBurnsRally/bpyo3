@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Sequence strip creating a gaussian blur.
 #[derive(Clone, Debug)]
 pub struct GaussianBlurStrip<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -68,6 +69,7 @@ impl<'py> GaussianBlurStrip<'py> {
         let x = self.bound().getattr("input_count")?;
         x.extract()
     }
+    /// First input for the effect strip.
     pub fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
         let x = self.bound().getattr("input_1")?;
         if x.is_none() {
@@ -75,23 +77,28 @@ impl<'py> GaussianBlurStrip<'py> {
         }
         x.extract()
     }
+    /// First input for the effect strip.
     pub fn set_input_1<T>(&self, v: &T) -> PyResult<()>
     where
         T: IsStrip<'py>,
     {
         self.bound().setattr("input_1", v.bound())
     }
+    /// Size of the blur along X axis.
     pub fn get_size_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("size_x")?;
         x.extract()
     }
+    /// Size of the blur along X axis.
     pub fn set_size_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("size_x", v)
     }
+    /// Size of the blur along Y axis.
     pub fn get_size_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("size_y")?;
         x.extract()
     }
+    /// Size of the blur along Y axis.
     pub fn set_size_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("size_y", v)
     }

@@ -106,6 +106,7 @@ impl<'py> IndexSwitchItem<'py> {
   pub fn unbind(self) -> IndexSwitchItemPy {
      IndexSwitchItemPy(self.0.unbind())
   }
+    /// Consistent identifier used for the item.
     pub fn get_identifier(&self) -> PyResult<i64> {
         let x = self.bound().getattr("identifier")?;
         x.extract()

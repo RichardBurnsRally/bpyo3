@@ -54,6 +54,7 @@ pub enum ActionSlotTargetIdType {
     Windowmanager,
     Workspace,
     World,
+    /// Not yet specified. When this slot is first assigned to a data-block, this will be set to the type of that data-block.
     Unspecified,
 }
 impl ActionSlotTargetIdType {

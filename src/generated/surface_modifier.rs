@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Surface modifier defining modifier stack position used for surface fields.
 #[derive(Clone, Debug)]
 pub struct SurfaceModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

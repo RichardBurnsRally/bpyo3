@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum TextCurveAlignY {
+    /// Align text to the top.
     Top,
+    /// Align text to the top line's baseline.
     TopBaseline,
+    /// Align text to the middle.
     Center,
+    /// Align text to the bottom line's baseline.
     BottomBaseline,
+    /// Align text to the bottom.
     Bottom,
 }
 impl TextCurveAlignY {

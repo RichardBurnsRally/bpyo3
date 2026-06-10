@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MaskSplineOffsetMode {
+    /// Calculate even feather offset.
     Even,
+    /// Calculate feather offset as a second curve.
     Smooth,
 }
 impl MaskSplineOffsetMode {

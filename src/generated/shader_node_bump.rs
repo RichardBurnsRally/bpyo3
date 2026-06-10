@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a perturbed normal from a height texture for bump mapping. Typically used for faking highly detailed surfaces.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBump<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeBump<'py> {
   pub fn unbind(self) -> ShaderNodeBumpPy {
      ShaderNodeBumpPy(self.0.unbind())
   }
+    /// Invert the bump mapping direction to push into the surface instead of out.
     pub fn get_invert(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert")?;
         x.extract()
     }
+    /// Invert the bump mapping direction to push into the surface instead of out.
     pub fn set_invert(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert", v)
     }

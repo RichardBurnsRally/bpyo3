@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CameraStereoDataConvergenceMode {
+    /// Off-axis frustums converging in a plane.
     Offaxis,
+    /// Parallel cameras with no convergence.
     Parallel,
+    /// Rotated cameras, looking at the same point at the convergence distance.
     Toe,
 }
 impl CameraStereoDataConvergenceMode {

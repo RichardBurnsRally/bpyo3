@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Converts values that are relative to the image size to be in terms of pixels.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeRelativeToPixel<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,17 +66,21 @@ impl<'py> CompositorNodeRelativeToPixel<'py> {
   pub fn unbind(self) -> CompositorNodeRelativeToPixelPy {
      CompositorNodeRelativeToPixelPy(self.0.unbind())
   }
+    /// The type of data.
     pub fn get_data_type(&self) -> PyResult<CompositorNodeRelativeToPixelDataType> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
+    /// The type of data.
     pub fn set_data_type(&self, v: CompositorNodeRelativeToPixelDataType) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
+    /// Defines the dimension of the image that the relative value is in reference to.
     pub fn get_reference_dimension(&self) -> PyResult<CompositorNodeRelativeToPixelReferenceDimension> {
         let x = self.bound().getattr("reference_dimension")?;
         x.extract()
     }
+    /// Defines the dimension of the image that the relative value is in reference to.
     pub fn set_reference_dimension(&self, v: CompositorNodeRelativeToPixelReferenceDimension) -> PyResult<()> {
         self.bound().setattr("reference_dimension", v)
     }

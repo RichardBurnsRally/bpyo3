@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Apply mean curvature flow smoothing to a signed distance field. Evolves the surface based on its mean curvature, naturally smoothing high-curvature regions more than flat areas.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSDFGridMeanCurvature<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

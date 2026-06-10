@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BevelModifierMiterInner {
+    /// Inside of miter is sharp.
     MiterSharp,
+    /// Inside of miter is arc.
     MiterArc,
 }
 impl BevelModifierMiterInner {

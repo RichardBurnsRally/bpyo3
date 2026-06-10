@@ -119,24 +119,30 @@ impl<'py> AOV<'py> {
   pub fn unbind(self) -> AOVPy {
      AOVPy(self.0.unbind())
   }
+    /// Name of the AOV.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Name of the AOV.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Is the name of the AOV conflicting.
     pub fn get_is_valid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_valid")?;
         x.extract()
     }
+    /// Is the name of the AOV conflicting.
     pub fn set_is_valid(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_valid", v)
     }
+    /// Data type of the AOV.
     pub fn get_type(&self) -> PyResult<AOVType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Data type of the AOV.
     pub fn set_type(&self, v: AOVType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }

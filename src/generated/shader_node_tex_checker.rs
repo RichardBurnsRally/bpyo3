@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a checkerboard texture.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTexChecker<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,6 +66,7 @@ impl<'py> ShaderNodeTexChecker<'py> {
   pub fn unbind(self) -> ShaderNodeTexCheckerPy {
      ShaderNodeTexCheckerPy(self.0.unbind())
   }
+    /// Texture coordinate mapping settings.
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         if x.is_none() {
@@ -72,6 +74,7 @@ impl<'py> ShaderNodeTexChecker<'py> {
         }
         x.extract()
     }
+    /// Color mapping settings.
     pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
         if x.is_none() {

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ParticleEditSelectMode {
+    /// Path edit mode.
     Path,
+    /// Point select mode.
     Point,
+    /// Tip select mode.
     Tip,
 }
 impl ParticleEditSelectMode {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Base node type for custom registered node group types.
 #[derive(Clone, Debug)]
 pub struct NodeCustomGroup<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

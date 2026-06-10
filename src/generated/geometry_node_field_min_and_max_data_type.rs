@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeFieldMinAndMaxDataType {
+    /// Floating-point value.
     Float,
+    /// 32-bit integer.
     Int,
+    /// 3D vector with floating-point values.
     FloatVector,
 }
 impl GeometryNodeFieldMinAndMaxDataType {

@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShrinkwrapConstraintProjectAxisSpace {
+    /// The constraint is applied relative to the world coordinate system.
     World,
+    /// The constraint is applied in local space of a custom object/bone/vertex group.
     Custom,
+    /// The constraint is applied in Pose Space, the object transformation is ignored.
     Pose,
+    /// The constraint is applied relative to the rest pose local coordinate system of the bone, thus including the parent-induced transformation.
     LocalWithParent,
+    /// The constraint is applied relative to the local coordinate system of the object.
     Local,
 }
 impl ShrinkwrapConstraintProjectAxisSpace {

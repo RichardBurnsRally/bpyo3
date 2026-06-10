@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BooleanModifierOperandType {
+    /// Use a mesh object as the operand for the Boolean operation.
     Object,
+    /// Use a collection of mesh objects as the operand for the Boolean operation.
     Collection,
 }
 impl BooleanModifierOperandType {

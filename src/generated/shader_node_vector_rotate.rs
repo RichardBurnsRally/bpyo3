@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Rotate a vector around a pivot point (center).
 #[derive(Clone, Debug)]
 pub struct ShaderNodeVectorRotate<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,17 +66,21 @@ impl<'py> ShaderNodeVectorRotate<'py> {
   pub fn unbind(self) -> ShaderNodeVectorRotatePy {
      ShaderNodeVectorRotatePy(self.0.unbind())
   }
+    /// Type of angle input.
     pub fn get_rotation_type(&self) -> PyResult<ShaderNodeVectorRotateRotationType> {
         let x = self.bound().getattr("rotation_type")?;
         x.extract()
     }
+    /// Type of angle input.
     pub fn set_rotation_type(&self, v: ShaderNodeVectorRotateRotationType) -> PyResult<()> {
         self.bound().setattr("rotation_type", v)
     }
+    /// Invert the rotation angle.
     pub fn get_invert(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert")?;
         x.extract()
     }
+    /// Invert the rotation angle.
     pub fn set_invert(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert", v)
     }

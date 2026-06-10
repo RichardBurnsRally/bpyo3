@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum LineStyleGeometryModifier_BlueprintShape {
+    /// Draw a blueprint using circular contour strokes.
     Circles,
+    /// Draw a blueprint using elliptic contour strokes.
     Ellipses,
+    /// Draw a blueprint using square contour strokes.
     Squares,
 }
 impl LineStyleGeometryModifier_BlueprintShape {

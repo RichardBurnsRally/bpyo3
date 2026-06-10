@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of texts.
 #[derive(Clone, Debug)]
 pub struct BlendDataTexts<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataTexts<'py> {
   pub fn unbind(self) -> BlendDataTextsPy {
      BlendDataTextsPy(self.0.unbind())
   }
+    /// Add a new text to the main database.
     pub fn new(
         &self,
         name: &str,
@@ -74,6 +76,7 @@ impl<'py> BlendDataTexts<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a text from the current blendfile.
     pub fn remove(
         &self,
         text: &Text<'py>,
@@ -99,6 +102,7 @@ impl<'py> BlendDataTexts<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Add a new text to the main database from a file.
     pub fn load(
         &self,
         filepath: &str,
@@ -116,6 +120,7 @@ impl<'py> BlendDataTexts<'py> {
         let result = self.bound().call_method("load", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

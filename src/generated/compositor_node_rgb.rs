@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// A color picker.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeRGB<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

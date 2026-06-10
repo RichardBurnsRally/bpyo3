@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate vertices in a line and connect them with edges.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeMeshLine<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

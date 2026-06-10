@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Plane warp transformation using explicit corner values.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeCornerPin<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

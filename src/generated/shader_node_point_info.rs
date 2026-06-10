@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve information about points in a point cloud.
 #[derive(Clone, Debug)]
 pub struct ShaderNodePointInfo<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

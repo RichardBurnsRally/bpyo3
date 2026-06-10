@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum UILayoutSeparatorType {
+    /// Best guess at what type of separator is needed..
     Auto,
+    /// Horizontal or Vertical empty space, depending on layout direction..
     Space,
+    /// Horizontal or Vertical line, depending on layout direction..
     Line,
 }
 impl UILayoutSeparatorType {

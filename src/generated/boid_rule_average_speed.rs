@@ -63,24 +63,30 @@ impl<'py> BoidRuleAverageSpeed<'py> {
   pub fn unbind(self) -> BoidRuleAverageSpeedPy {
      BoidRuleAverageSpeedPy(self.0.unbind())
   }
+    /// How fast velocity's direction is randomized.
     pub fn get_wander(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wander")?;
         x.extract()
     }
+    /// How fast velocity's direction is randomized.
     pub fn set_wander(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("wander", v)
     }
+    /// How much velocity's z-component is kept constant.
     pub fn get_level(&self) -> PyResult<f32> {
         let x = self.bound().getattr("level")?;
         x.extract()
     }
+    /// How much velocity's z-component is kept constant.
     pub fn set_level(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("level", v)
     }
+    /// Percentage of maximum speed.
     pub fn get_speed(&self) -> PyResult<f32> {
         let x = self.bound().getattr("speed")?;
         x.extract()
     }
+    /// Percentage of maximum speed.
     pub fn set_speed(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("speed", v)
     }

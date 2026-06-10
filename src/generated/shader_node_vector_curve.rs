@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Map input vector components with curves.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeVectorCurve<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

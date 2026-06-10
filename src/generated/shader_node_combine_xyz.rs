@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create a vector from X, Y, and Z components.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeCombineXYZ<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

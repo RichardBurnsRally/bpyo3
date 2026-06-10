@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Light linking settings of objects and children collections of a collection.
 #[derive(Clone, Debug)]
 pub struct CollectionLightLinking<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,10 +63,12 @@ impl<'py> CollectionLightLinking<'py> {
   pub fn unbind(self) -> CollectionLightLinkingPy {
      CollectionLightLinkingPy(self.0.unbind())
   }
+    /// Light or shadow receiving state of the object or collection.
     pub fn get_link_state(&self) -> PyResult<CollectionLightLinkingLinkState> {
         let x = self.bound().getattr("link_state")?;
         x.extract()
     }
+    /// Light or shadow receiving state of the object or collection.
     pub fn set_link_state(&self, v: CollectionLightLinkingLinkState) -> PyResult<()> {
         self.bound().setattr("link_state", v)
     }

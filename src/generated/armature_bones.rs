@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of armature bones.
 #[derive(Clone, Debug)]
 pub struct ArmatureBones<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,10 +63,12 @@ impl<'py> ArmatureBones<'py> {
   pub fn unbind(self) -> ArmatureBonesPy {
      ArmatureBonesPy(self.0.unbind())
   }
+    /// Armature's active bone.
     pub fn get_active(&self) -> PyResult<Option<Bone<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Armature's active bone.
     pub fn set_active(&self, v: Option<&Bone<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }

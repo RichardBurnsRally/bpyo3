@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BevelModifierFaceStrengthMode {
+    /// Do not set face strength.
     FstrNone,
+    /// Set face strength on new faces only.
     FstrNew,
+    /// Set face strength on new and affected faces only.
     FstrAffected,
+    /// Set face strength on all faces.
     FstrAll,
 }
 impl BevelModifierFaceStrengthMode {

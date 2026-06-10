@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeTexWaveWaveType {
+    /// Use standard wave texture in bands.
     Bands,
+    /// Use wave texture in rings.
     Rings,
 }
 impl ShaderNodeTexWaveWaveType {

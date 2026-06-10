@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesViewFactorDisplayType {
+    /// Display factors as values between 0 and 1.
     Factor,
+    /// Display factors as percentages.
     Percentage,
 }
 impl PreferencesViewFactorDisplayType {

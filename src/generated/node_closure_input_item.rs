@@ -120,14 +120,17 @@ impl<'py> NodeClosureInputItem<'py> {
     pub fn set_socket_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("socket_type", v)
     }
+    /// Color of the corresponding socket type in the node editor.
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
+    /// What kind of higher order types are expected to flow through this socket.
     pub fn get_structure_type(&self) -> PyResult<NodeSocketStructureTypeItems> {
         let x = self.bound().getattr("structure_type")?;
         x.extract()
     }
+    /// What kind of higher order types are expected to flow through this socket.
     pub fn set_structure_type(&self, v: NodeSocketStructureTypeItems) -> PyResult<()> {
         self.bound().setattr("structure_type", v)
     }

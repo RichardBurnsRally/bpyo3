@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NodeTreeType {
+    /// Undefined type of nodes (can happen e.g. when a linked node tree goes missing).
     Undefined,
+    /// Custom nodes.
     Custom,
+    /// Shader nodes.
     Shader,
+    /// Texture nodes.
     Texture,
+    /// Compositing nodes.
     Compositing,
+    /// Geometry nodes.
     Geometry,
 }
 impl NodeTreeType {

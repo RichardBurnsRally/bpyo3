@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum TextCurveAlignX {
+    /// Align text to the left.
     Left,
+    /// Center text.
     Center,
+    /// Align text to the right.
     Right,
+    /// Align to the left and the right.
     Justify,
+    /// Align to the left and the right, with equal character spacing.
     Flush,
 }
 impl TextCurveAlignX {

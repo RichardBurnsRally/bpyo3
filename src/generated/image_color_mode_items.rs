@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ImageColorModeItems {
+    /// Images get saved in 8-bit grayscale (only PNG, JPEG, TGA, TIF).
     Bw,
+    /// Images are saved with RGB (color) data.
     Rgb,
+    /// Images are saved with RGB and Alpha data (if supported).
     Rgba,
 }
 impl ImageColorModeItems {

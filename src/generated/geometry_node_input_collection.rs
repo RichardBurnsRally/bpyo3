@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Output a single collection.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputCollection<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

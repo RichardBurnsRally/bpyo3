@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SceneEEVEEFastGiMethod {
+    /// Use ambient occlusion instead of full global illumination.
     AmbientOcclusionOnly,
+    /// Compute global illumination taking into account light bouncing off surrounding objects.
     GlobalIllumination,
 }
 impl SceneEEVEEFastGiMethod {

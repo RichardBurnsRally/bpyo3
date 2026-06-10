@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Produce a matte that isolates foreground content by comparing it with a reference background image.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeDiffMatte<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

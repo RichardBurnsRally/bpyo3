@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve information from a camera object.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCameraInfo<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

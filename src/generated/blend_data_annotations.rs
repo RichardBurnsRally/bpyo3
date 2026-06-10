@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of annotations.
 #[derive(Clone, Debug)]
 pub struct BlendDataAnnotations<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataAnnotations<'py> {
   pub fn unbind(self) -> BlendDataAnnotationsPy {
      BlendDataAnnotationsPy(self.0.unbind())
   }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,
@@ -74,6 +76,7 @@ impl<'py> BlendDataAnnotations<'py> {
         let result = self.bound().call_method("tag", args, None)?;
         Ok(())
     }
+    /// Add a new annotation data-block to the main database.
     pub fn new(
         &self,
         name: &str,
@@ -86,6 +89,7 @@ impl<'py> BlendDataAnnotations<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove annotation instance from the current blendfile.
     pub fn remove(
         &self,
         annotation: &Annotation<'py>,

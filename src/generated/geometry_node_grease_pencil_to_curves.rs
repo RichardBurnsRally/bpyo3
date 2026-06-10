@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Convert Grease Pencil layers into curve instances.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeGreasePencilToCurves<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

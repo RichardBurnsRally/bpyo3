@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of Dynamic Paint Canvas surfaces.
 #[derive(Clone, Debug)]
 pub struct DynamicPaintSurfaces<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -69,6 +70,7 @@ impl<'py> DynamicPaintSurfaces<'py> {
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
+    /// Active Dynamic Paint surface being displayed.
     pub fn get_active(&self) -> PyResult<DynamicPaintSurface<'py>> {
         let x = self.bound().getattr("active")?;
         if x.is_none() {

@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetLineStyleGeometryModifierTarget {
     }
 }
 
+/// Base type to define stroke geometry modifiers.
 #[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -96,11 +97,14 @@ impl<'py> LineStyleGeometryModifier<'py> {
      LineStyleGeometryModifierPy(self.0.unbind())
   }
 }
+/// Base type to define stroke geometry modifiers.
 pub trait IsLineStyleGeometryModifier<'py>: IsLineStyleModifier<'py> {
+    /// Name of the modifier.
     fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Name of the modifier.
     fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }

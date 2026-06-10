@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Volume object render settings.
 #[derive(Clone, Debug)]
 pub struct VolumeRender<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,31 +63,39 @@ impl<'py> VolumeRender<'py> {
   pub fn unbind(self) -> VolumeRenderPy {
      VolumeRenderPy(self.0.unbind())
   }
+    /// Specify volume data precision. Lower values reduce memory consumption at the cost of detail..
     pub fn get_precision(&self) -> PyResult<VolumeRenderPrecision> {
         let x = self.bound().getattr("precision")?;
         x.extract()
     }
+    /// Specify volume data precision. Lower values reduce memory consumption at the cost of detail..
     pub fn set_precision(&self, v: VolumeRenderPrecision) -> PyResult<()> {
         self.bound().setattr("precision", v)
     }
+    /// Specify volume density and step size in object or world space.
     pub fn get_space(&self) -> PyResult<VolumeRenderSpace> {
         let x = self.bound().getattr("space")?;
         x.extract()
     }
+    /// Specify volume density and step size in object or world space.
     pub fn set_space(&self, v: VolumeRenderSpace) -> PyResult<()> {
         self.bound().setattr("space", v)
     }
+    /// Distance between volume samples. Lower values render more detail at the cost of performance. If set to zero, the step size is automatically determined based on voxel size..
     pub fn get_step_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("step_size")?;
         x.extract()
     }
+    /// Distance between volume samples. Lower values render more detail at the cost of performance. If set to zero, the step size is automatically determined based on voxel size..
     pub fn set_step_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("step_size", v)
     }
+    /// Value under which voxels are considered empty space to optimize rendering.
     pub fn get_clipping(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clipping")?;
         x.extract()
     }
+    /// Value under which voxels are considered empty space to optimize rendering.
     pub fn set_clipping(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clipping", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Color modifiers for changing line colors.
 #[derive(Clone, Debug)]
 pub struct LineStyleColorModifiers<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> LineStyleColorModifiers<'py> {
   pub fn unbind(self) -> LineStyleColorModifiersPy {
      LineStyleColorModifiersPy(self.0.unbind())
   }
+    /// Add a color modifier to line style.
     pub fn new(
         &self,
         name: &str,
@@ -76,6 +78,7 @@ impl<'py> LineStyleColorModifiers<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a color modifier from line style.
     pub fn remove<T0>(
         &self,
         modifier: &T0,

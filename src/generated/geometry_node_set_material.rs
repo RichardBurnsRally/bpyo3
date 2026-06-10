@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Assign a material to geometry elements.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetMaterial<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ToolSettingsSnapElementsTool {
+    /// Snap to all geometry.
     Geometry,
+    /// Use the current snap settings.
     Default,
 }
 impl ToolSettingsSnapElementsTool {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Group of geometry attributes.
 #[derive(Clone, Debug)]
 pub struct AttributeGroupGreasePencil<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,23 +63,28 @@ impl<'py> AttributeGroupGreasePencil<'py> {
   pub fn unbind(self) -> AttributeGroupGreasePencilPy {
      AttributeGroupGreasePencilPy(self.0.unbind())
   }
+    /// Active attribute.
     pub fn get_active(&self) -> PyResult<Option<SomeAttribute<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active attribute.
     pub fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsAttribute<'py>,
     {
         self.bound().setattr("active", v.map(|x| x.bound()))
     }
+    /// Active attribute index or -1 when none are active.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Active attribute index or -1 when none are active.
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
+    /// Add attribute to geometry.
     pub fn new<A>(
         &self,
         name: &str,
@@ -96,6 +102,7 @@ impl<'py> AttributeGroupGreasePencil<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(A::unchecked_from_bound(result))
     }
+    /// Remove attribute from geometry.
     pub fn remove<T0>(
         &self,
         attribute: &T0,
@@ -110,6 +117,7 @@ impl<'py> AttributeGroupGreasePencil<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Get the size of a given domain.
     pub fn domain_size(
         &self,
         domain: AttributeDomainItems,

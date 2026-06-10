@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceOutlinerLibOverrideViewMode {
+    /// Display all local override data-blocks with their overridden properties and buttons to edit them.
     Properties,
+    /// Display library override relationships.
     Hierarchies,
 }
 impl SpaceOutlinerLibOverrideViewMode {

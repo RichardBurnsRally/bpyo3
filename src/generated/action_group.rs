@@ -180,6 +180,7 @@ impl BpyPropCollectionTarget for SetActionGroupTarget {
     }
 }
 
+/// Groups of F-Curves.
 #[derive(Clone, Debug)]
 pub struct ActionGroup<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -236,42 +237,53 @@ impl<'py> ActionGroup<'py> {
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// F-Curves in this group.
     pub fn get_channels(&self) -> PyResult<BpyPropCollection<'py, FCurve<'py>>> {
         let x = self.bound().getattr("channels")?;
         x.extract()
     }
+    /// Action group is selected.
     pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
+    /// Action group is selected.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
+    /// Action group is locked.
     pub fn get_lock(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock")?;
         x.extract()
     }
+    /// Action group is locked.
     pub fn set_lock(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock", v)
     }
+    /// Action group is muted.
     pub fn get_mute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mute")?;
         x.extract()
     }
+    /// Action group is muted.
     pub fn set_mute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mute", v)
     }
+    /// Action group is expanded except in graph editor.
     pub fn get_show_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_expanded")?;
         x.extract()
     }
+    /// Action group is expanded except in graph editor.
     pub fn set_show_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_expanded", v)
     }
+    /// Action group is expanded in graph editor.
     pub fn get_show_expanded_graph(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_expanded_graph")?;
         x.extract()
     }
+    /// Action group is expanded in graph editor.
     pub fn set_show_expanded_graph(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_expanded_graph", v)
     }
@@ -282,17 +294,21 @@ impl<'py> ActionGroup<'py> {
     pub fn set_use_pin(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pin", v)
     }
+    /// Custom color set to use.
     pub fn get_color_set(&self) -> PyResult<ColorSetsItems> {
         let x = self.bound().getattr("color_set")?;
         x.extract()
     }
+    /// Custom color set to use.
     pub fn set_color_set(&self, v: ColorSetsItems) -> PyResult<()> {
         self.bound().setattr("color_set", v)
     }
+    /// Color set is user-defined instead of a fixed theme color set.
     pub fn get_is_custom_color_set(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_custom_color_set")?;
         x.extract()
     }
+    /// Copy of the colors associated with the group's color set.
     pub fn get_colors(&self) -> PyResult<ThemeBoneColorSet<'py>> {
         let x = self.bound().getattr("colors")?;
         if x.is_none() {

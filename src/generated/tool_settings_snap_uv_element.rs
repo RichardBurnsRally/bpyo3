@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ToolSettingsSnapUvElement {
+    /// Snap to increments of grid.
     Increment,
+    /// Snap to grid.
     Grid,
+    /// Snap to vertices.
     Vertex,
 }
 impl ToolSettingsSnapUvElement {

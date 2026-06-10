@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Perform a comparison operation on the two given inputs.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeCompare<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

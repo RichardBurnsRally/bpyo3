@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum StripTransformFilter {
+    /// Automatically choose filter based on scaling factor.
     Auto,
+    /// Use nearest sample.
     Nearest,
+    /// Interpolate between 2×2 samples.
     Bilinear,
+    /// Cubic Mitchell filter on 4×4 samples.
     CubicMitchell,
+    /// Cubic B-Spline filter (blurry but no ringing) on 4×4 samples.
     CubicBspline,
+    /// Averages source image samples that fall under destination pixel.
     Box,
 }
 impl StripTransformFilter {

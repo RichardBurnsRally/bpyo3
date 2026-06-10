@@ -340,6 +340,7 @@ impl BpyPropCollectionTarget for SetSplineTarget {
     }
 }
 
+/// Element of a curve, either NURBS, Bézier or Polyline or a character with text objects.
 #[derive(Clone, Debug)]
 pub struct Spline<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -389,138 +390,176 @@ impl<'py> Spline<'py> {
   pub fn unbind(self) -> SplinePy {
      SplinePy(self.0.unbind())
   }
+    /// Collection of points that make up this poly or nurbs spline.
     pub fn get_points(&self) -> PyResult<SplinePoints<'py>> {
         let x = self.bound().getattr("points")?;
         x.extract()
     }
+    /// Collection of points for Bézier curves only.
     pub fn get_bezier_points(&self) -> PyResult<SplineBezierPoints<'py>> {
         let x = self.bound().getattr("bezier_points")?;
         x.extract()
     }
+    /// The type of tilt interpolation for 3D, Bézier curves.
     pub fn get_tilt_interpolation(&self) -> PyResult<SplineTiltInterpolation> {
         let x = self.bound().getattr("tilt_interpolation")?;
         x.extract()
     }
+    /// The type of tilt interpolation for 3D, Bézier curves.
     pub fn set_tilt_interpolation(&self, v: SplineTiltInterpolation) -> PyResult<()> {
         self.bound().setattr("tilt_interpolation", v)
     }
+    /// The type of radius interpolation for Bézier curves.
     pub fn get_radius_interpolation(&self) -> PyResult<SplineRadiusInterpolation> {
         let x = self.bound().getattr("radius_interpolation")?;
         x.extract()
     }
+    /// The type of radius interpolation for Bézier curves.
     pub fn set_radius_interpolation(&self, v: SplineRadiusInterpolation) -> PyResult<()> {
         self.bound().setattr("radius_interpolation", v)
     }
+    /// The interpolation type for this curve element.
     pub fn get_type(&self) -> PyResult<SplineType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// The interpolation type for this curve element.
     pub fn set_type(&self, v: SplineType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
+    /// Total number points for the curve or surface in the U direction.
     pub fn get_point_count_u(&self) -> PyResult<i64> {
         let x = self.bound().getattr("point_count_u")?;
         x.extract()
     }
+    /// Total number points for the surface on the V direction.
     pub fn get_point_count_v(&self) -> PyResult<i64> {
         let x = self.bound().getattr("point_count_v")?;
         x.extract()
     }
+    /// NURBS order in the U direction. Higher values make each point influence a greater area, but have worse performance..
     pub fn get_order_u(&self) -> PyResult<i64> {
         let x = self.bound().getattr("order_u")?;
         x.extract()
     }
+    /// NURBS order in the U direction. Higher values make each point influence a greater area, but have worse performance..
     pub fn set_order_u(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("order_u", v)
     }
+    /// NURBS order in the V direction. Higher values make each point influence a greater area, but have worse performance..
     pub fn get_order_v(&self) -> PyResult<i64> {
         let x = self.bound().getattr("order_v")?;
         x.extract()
     }
+    /// NURBS order in the V direction. Higher values make each point influence a greater area, but have worse performance..
     pub fn set_order_v(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("order_v", v)
     }
+    /// Curve or Surface subdivisions per segment.
     pub fn get_resolution_u(&self) -> PyResult<i64> {
         let x = self.bound().getattr("resolution_u")?;
         x.extract()
     }
+    /// Curve or Surface subdivisions per segment.
     pub fn set_resolution_u(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("resolution_u", v)
     }
+    /// Surface subdivisions per segment.
     pub fn get_resolution_v(&self) -> PyResult<i64> {
         let x = self.bound().getattr("resolution_v")?;
         x.extract()
     }
+    /// Surface subdivisions per segment.
     pub fn set_resolution_v(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("resolution_v", v)
     }
+    /// Make this curve or surface a closed loop in the U direction.
     pub fn get_use_cyclic_u(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cyclic_u")?;
         x.extract()
     }
+    /// Make this curve or surface a closed loop in the U direction.
     pub fn set_use_cyclic_u(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cyclic_u", v)
     }
+    /// Make this surface a closed loop in the V direction.
     pub fn get_use_cyclic_v(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cyclic_v")?;
         x.extract()
     }
+    /// Make this surface a closed loop in the V direction.
     pub fn set_use_cyclic_v(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cyclic_v", v)
     }
+    /// Make this nurbs curve or surface meet the endpoints in the U direction.
     pub fn get_use_endpoint_u(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_endpoint_u")?;
         x.extract()
     }
+    /// Make this nurbs curve or surface meet the endpoints in the U direction.
     pub fn set_use_endpoint_u(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_endpoint_u", v)
     }
+    /// Make this nurbs surface meet the endpoints in the V direction.
     pub fn get_use_endpoint_v(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_endpoint_v")?;
         x.extract()
     }
+    /// Make this nurbs surface meet the endpoints in the V direction.
     pub fn set_use_endpoint_v(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_endpoint_v", v)
     }
+    /// Make this nurbs curve or surface act like a Bézier spline in the U direction.
     pub fn get_use_bezier_u(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bezier_u")?;
         x.extract()
     }
+    /// Make this nurbs curve or surface act like a Bézier spline in the U direction.
     pub fn set_use_bezier_u(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bezier_u", v)
     }
+    /// Make this nurbs surface act like a Bézier spline in the V direction.
     pub fn get_use_bezier_v(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bezier_v")?;
         x.extract()
     }
+    /// Make this nurbs surface act like a Bézier spline in the V direction.
     pub fn set_use_bezier_v(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bezier_v", v)
     }
+    /// Smooth the normals of the surface or beveled curve.
     pub fn get_use_smooth(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_smooth")?;
         x.extract()
     }
+    /// Smooth the normals of the surface or beveled curve.
     pub fn set_use_smooth(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_smooth", v)
     }
+    /// Hide this curve in Edit mode.
     pub fn get_hide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide")?;
         x.extract()
     }
+    /// Hide this curve in Edit mode.
     pub fn set_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide", v)
     }
+    /// Material slot index of this curve.
     pub fn get_material_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_index")?;
         x.extract()
     }
+    /// Material slot index of this curve.
     pub fn set_material_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("material_index", v)
     }
+    /// Location of this character in the text data (only for text curves).
     pub fn get_character_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("character_index")?;
         x.extract()
     }
+    /// Calculate spline length.
     pub fn calc_length(
         &self,
         resolution: Option<i64>,
@@ -536,6 +575,7 @@ impl<'py> Spline<'py> {
         let result = self.bound().call_method("calc_length", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Return the message.
     pub fn valid_message(
         &self,
         direction: i64,

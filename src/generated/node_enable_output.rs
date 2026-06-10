@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Either pass through the input value or output the fallback value.
 #[derive(Clone, Debug)]
 pub struct NodeEnableOutput<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

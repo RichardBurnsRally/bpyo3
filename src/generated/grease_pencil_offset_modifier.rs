@@ -63,94 +63,120 @@ impl<'py> GreasePencilOffsetModifier<'py> {
   pub fn unbind(self) -> GreasePencilOffsetModifierPy {
      GreasePencilOffsetModifierPy(self.0.unbind())
   }
+    /// Layer name.
     pub fn get_tree_node_filter(&self) -> PyResult<String> {
         let x = self.bound().getattr("tree_node_filter")?;
         x.extract()
     }
+    /// Layer name.
     pub fn set_tree_node_filter(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("tree_node_filter", v)
     }
+    /// Use layer pass filter.
     pub fn get_use_layer_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_layer_pass_filter")?;
         x.extract()
     }
+    /// Use layer pass filter.
     pub fn set_use_layer_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_layer_pass_filter", v)
     }
+    /// Layer pass filter.
     pub fn get_layer_pass_filter(&self) -> PyResult<i64> {
         let x = self.bound().getattr("layer_pass_filter")?;
         x.extract()
     }
+    /// Layer pass filter.
     pub fn set_layer_pass_filter(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("layer_pass_filter", v)
     }
+    /// Invert layer filter.
     pub fn get_invert_layer_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_layer_filter")?;
         x.extract()
     }
+    /// Invert layer filter.
     pub fn set_invert_layer_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_layer_filter", v)
     }
+    /// Invert layer pass filter.
     pub fn get_invert_layer_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_layer_pass_filter")?;
         x.extract()
     }
+    /// Invert layer pass filter.
     pub fn set_invert_layer_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_layer_pass_filter", v)
     }
+    /// Filter by layer group name.
     pub fn get_use_layer_group_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_layer_group_filter")?;
         x.extract()
     }
+    /// Filter by layer group name.
     pub fn set_use_layer_group_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_layer_group_filter", v)
     }
+    /// Material used for filtering.
     pub fn get_material_filter(&self) -> PyResult<Option<Material<'py>>> {
         let x = self.bound().getattr("material_filter")?;
         x.extract()
     }
+    /// Material used for filtering.
     pub fn set_material_filter(&self, v: Option<&Material<'py>>) -> PyResult<()> {
         self.bound().setattr("material_filter", v)
     }
+    /// Use material pass filter.
     pub fn get_use_material_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_material_pass_filter")?;
         x.extract()
     }
+    /// Use material pass filter.
     pub fn set_use_material_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_material_pass_filter", v)
     }
+    /// Material pass.
     pub fn get_material_pass_filter(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_pass_filter")?;
         x.extract()
     }
+    /// Material pass.
     pub fn set_material_pass_filter(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("material_pass_filter", v)
     }
+    /// Invert material filter.
     pub fn get_invert_material_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_material_filter")?;
         x.extract()
     }
+    /// Invert material filter.
     pub fn set_invert_material_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_material_filter", v)
     }
+    /// Invert material pass filter.
     pub fn get_invert_material_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_material_pass_filter")?;
         x.extract()
     }
+    /// Invert material pass filter.
     pub fn set_invert_material_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_material_pass_filter", v)
     }
+    /// Vertex group name for modulating the deform.
     pub fn get_vertex_group_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_name")?;
         x.extract()
     }
+    /// Vertex group name for modulating the deform.
     pub fn set_vertex_group_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_name", v)
     }
+    /// Invert vertex group weights.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
+    /// Invert vertex group weights.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
@@ -175,73 +201,93 @@ impl<'py> GreasePencilOffsetModifier<'py> {
     pub fn set_offset_mode(&self, v: GreasePencilOffsetModifierOffsetMode) -> PyResult<()> {
         self.bound().setattr("offset_mode", v)
     }
+    /// Values for change location.
     pub fn get_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("location")?;
         x.extract()
     }
+    /// Values for change location.
     pub fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("location", v)
     }
+    /// Values for changes in rotation.
     pub fn get_rotation(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
+    /// Values for changes in rotation.
     pub fn set_rotation(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("rotation", v)
     }
+    /// Values for changes in scale.
     pub fn get_scale(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
+    /// Values for changes in scale.
     pub fn set_scale(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
+    /// Value for changes in location.
     pub fn get_stroke_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("stroke_location")?;
         x.extract()
     }
+    /// Value for changes in location.
     pub fn set_stroke_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("stroke_location", v)
     }
+    /// Value for changes in rotation.
     pub fn get_stroke_rotation(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("stroke_rotation")?;
         x.extract()
     }
+    /// Value for changes in rotation.
     pub fn set_stroke_rotation(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("stroke_rotation", v)
     }
+    /// Value for changes in scale.
     pub fn get_stroke_scale(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("stroke_scale")?;
         x.extract()
     }
+    /// Value for changes in scale.
     pub fn set_stroke_scale(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("stroke_scale", v)
     }
+    /// Random seed.
     pub fn get_seed(&self) -> PyResult<i64> {
         let x = self.bound().getattr("seed")?;
         x.extract()
     }
+    /// Random seed.
     pub fn set_seed(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("seed", v)
     }
+    /// Number of elements that will be grouped.
     pub fn get_stroke_step(&self) -> PyResult<i64> {
         let x = self.bound().getattr("stroke_step")?;
         x.extract()
     }
+    /// Number of elements that will be grouped.
     pub fn set_stroke_step(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("stroke_step", v)
     }
+    /// Offset starting point.
     pub fn get_stroke_start_offset(&self) -> PyResult<i64> {
         let x = self.bound().getattr("stroke_start_offset")?;
         x.extract()
     }
+    /// Offset starting point.
     pub fn set_stroke_start_offset(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("stroke_start_offset", v)
     }
+    /// Use the same random seed for each scale axis for a uniform scale.
     pub fn get_use_uniform_random_scale(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_uniform_random_scale")?;
         x.extract()
     }
+    /// Use the same random seed for each scale axis for a uniform scale.
     pub fn set_use_uniform_random_scale(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_uniform_random_scale", v)
     }

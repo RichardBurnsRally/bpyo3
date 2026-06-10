@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesMaterialSettingsEmissionSampling {
+    /// Do not use this surface as a light for sampling.
     None,
+    /// Automatically determine if the surface should be treated as a light for sampling, based on estimated emission intensity.
     Auto,
+    /// Treat only front side of the surface as a light, usually for closed meshes whose interior is not visible.
     Front,
+    /// Treat only back side of the surface as a light for sampling.
     Back,
+    /// Treat surface as a light for sampling, emitting from both the front and back side.
     FrontBack,
 }
 impl CyclesMaterialSettingsEmissionSampling {

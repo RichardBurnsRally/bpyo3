@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CompositorNodeDefocusBokeh {
+    /// 8 sides.
     Octagon,
+    /// 7 sides.
     Heptagon,
+    /// 6 sides.
     Hexagon,
+    /// 5 sides.
     Pentagon,
+    /// 4 sides.
     Square,
+    /// 3 sides.
     Triangle,
     Circle,
 }

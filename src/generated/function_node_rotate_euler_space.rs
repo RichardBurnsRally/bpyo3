@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FunctionNodeRotateEulerSpace {
+    /// Rotate the input rotation in the local space of the object.
     Object,
+    /// Rotate the input rotation in its local space.
     Local,
 }
 impl FunctionNodeRotateEulerSpace {

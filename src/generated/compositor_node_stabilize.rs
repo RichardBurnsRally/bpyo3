@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Stabilize footage using 2D stabilization motion tracking settings.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeStabilize<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of palette colors.
 #[derive(Clone, Debug)]
 pub struct PaletteColors<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -69,6 +70,7 @@ impl<'py> PaletteColors<'py> {
     pub fn set_active(&self, v: Option<&PaletteColor<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Add a new color to the palette.
     pub fn new(
         &self,
     ) -> PyResult<(PaletteColor<'py>)>
@@ -79,6 +81,7 @@ impl<'py> PaletteColors<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a color from the palette.
     pub fn remove(
         &self,
         color: &PaletteColor<'py>,
@@ -91,6 +94,7 @@ impl<'py> PaletteColors<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Remove all colors from the palette.
     pub fn clear(
         &self,
     ) -> PyResult<()>

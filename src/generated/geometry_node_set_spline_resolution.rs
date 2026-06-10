@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Control how many evaluated points should be generated on every curve segment.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetSplineResolution<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

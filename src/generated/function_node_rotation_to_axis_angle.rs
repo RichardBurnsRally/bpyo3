@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Convert a rotation to axis angle components.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeRotationToAxisAngle<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

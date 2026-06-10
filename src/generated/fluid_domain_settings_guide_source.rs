@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FluidDomainSettingsGuideSource {
+    /// Use a fluid domain for guiding (domain needs to be baked already so that velocities can be extracted). Guiding domain can be of any type (i.e. gas or liquid)..
     Domain,
+    /// Use guiding (effector) objects to create fluid guiding (guiding objects should be animated and baked once set up completely).
     Effector,
 }
 impl FluidDomainSettingsGuideSource {

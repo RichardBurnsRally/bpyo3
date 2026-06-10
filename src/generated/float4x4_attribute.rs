@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Geometry attribute that stores a 4 by 4 float matrix.
 #[derive(Clone, Debug)]
 pub struct Float4x4Attribute<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

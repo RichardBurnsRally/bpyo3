@@ -15,15 +15,25 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RBRWorldSettingsWeather {
+    /// Crisp.
     Crisp,
+    /// Hazy.
     Hazy,
+    /// Light Fog.
     LightFog,
+    /// Heavy Fog.
     HeavyFog,
+    /// No Rain.
     NoRain,
+    /// Light Rain.
     LightRain,
+    /// Heavy Rain.
     HeavyRain,
+    /// No Snow.
     NoSnow,
+    /// Light Snow.
     LightSnow,
+    /// Heavy Snow.
     HeavySnow,
 }
 impl RBRWorldSettingsWeather {

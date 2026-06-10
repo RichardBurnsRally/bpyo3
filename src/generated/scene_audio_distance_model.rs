@@ -15,12 +15,19 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SceneAudioDistanceModel {
+    /// No distance attenuation.
     None,
+    /// Inverse distance model.
     Inverse,
+    /// Inverse distance model with clamping.
     InverseClamped,
+    /// Linear distance model.
     Linear,
+    /// Linear distance model with clamping.
     LinearClamped,
+    /// Exponential distance model.
     Exponent,
+    /// Exponential distance model with clamping.
     ExponentClamped,
 }
 impl SceneAudioDistanceModel {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Lambertian and Oren-Nayar diffuse reflection.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfDiffuse<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum KeyframeHandleTypeItems {
+    /// Completely independent manually set handle.
     Free,
+    /// Manually set handle with rotation locked together with its pair.
     Aligned,
+    /// Automatic handles that create straight lines.
     Vector,
+    /// Automatic handles that create smooth curves.
     Auto,
+    /// Automatic handles that create smooth curves which only change direction at keyframes.
     AutoClamped,
 }
 impl KeyframeHandleTypeItems {

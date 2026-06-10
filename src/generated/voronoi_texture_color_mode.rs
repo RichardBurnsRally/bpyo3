@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum VoronoiTextureColorMode {
+    /// Only calculate intensity.
     Intensity,
+    /// Color cells by position.
     Position,
+    /// Use position plus an outline based on F2-F1.
     PositionOutline,
+    /// Multiply position and outline by intensity.
     PositionOutlineIntensity,
 }
 impl VoronoiTextureColorMode {

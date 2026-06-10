@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate procedural bands or rings with noise.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTexWave<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,6 +66,7 @@ impl<'py> ShaderNodeTexWave<'py> {
   pub fn unbind(self) -> ShaderNodeTexWavePy {
      ShaderNodeTexWavePy(self.0.unbind())
   }
+    /// Texture coordinate mapping settings.
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         if x.is_none() {
@@ -72,6 +74,7 @@ impl<'py> ShaderNodeTexWave<'py> {
         }
         x.extract()
     }
+    /// Color mapping settings.
     pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
         if x.is_none() {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Output data from inside of a node group.
 #[derive(Clone, Debug)]
 pub struct NodeGroupOutput<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -67,10 +68,12 @@ impl<'py> NodeGroupOutput<'py> {
   pub fn unbind(self) -> NodeGroupOutputPy {
      NodeGroupOutputPy(self.0.unbind())
   }
+    /// True if this node is used as the active group output.
     pub fn get_is_active_output(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_active_output")?;
         x.extract()
     }
+    /// True if this node is used as the active group output.
     pub fn set_is_active_output(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_active_output", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of Grease Pencils.
 #[derive(Clone, Debug)]
 pub struct BlendDataGreasePencilsV3<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataGreasePencilsV3<'py> {
   pub fn unbind(self) -> BlendDataGreasePencilsV3Py {
      BlendDataGreasePencilsV3Py(self.0.unbind())
   }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,
@@ -74,6 +76,7 @@ impl<'py> BlendDataGreasePencilsV3<'py> {
         let result = self.bound().call_method("tag", args, None)?;
         Ok(())
     }
+    /// Add a new Grease Pencil data-block to the main database.
     pub fn new(
         &self,
         name: &str,
@@ -86,6 +89,7 @@ impl<'py> BlendDataGreasePencilsV3<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a Grease Pencil instance from the current blendfile.
     pub fn remove(
         &self,
         grease_pencil: &GreasePencil<'py>,

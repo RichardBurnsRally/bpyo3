@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FluidDomainSettingsSndparticleBoundary {
+    /// Delete secondary particles that are inside obstacles or left the domain.
     Delete,
+    /// Push secondary particles that left the domain back into the domain.
     Pushout,
 }
 impl FluidDomainSettingsSndparticleBoundary {

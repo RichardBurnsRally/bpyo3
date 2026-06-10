@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Convolves an image with a kernel.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeConvolve<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

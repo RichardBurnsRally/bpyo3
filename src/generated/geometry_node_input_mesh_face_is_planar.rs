@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve whether all triangles in a face are on the same plane, i.e. whether they have the same normal.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputMeshFaceIsPlanar<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

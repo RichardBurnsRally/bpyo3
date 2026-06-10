@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Overlay a foreground image onto a background image.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeAlphaOver<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

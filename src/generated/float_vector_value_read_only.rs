@@ -106,6 +106,7 @@ impl<'py> FloatVectorValueReadOnly<'py> {
   pub fn unbind(self) -> FloatVectorValueReadOnlyPy {
      FloatVectorValueReadOnlyPy(self.0.unbind())
   }
+    /// 3D vector.
     pub fn get_vector(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("vector")?;
         x.extract()

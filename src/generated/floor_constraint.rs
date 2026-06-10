@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Use the target object for location limitation.
 #[derive(Clone, Debug)]
 pub struct FloorConstraint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,38 +64,48 @@ impl<'py> FloorConstraint<'py> {
   pub fn unbind(self) -> FloorConstraintPy {
      FloorConstraintPy(self.0.unbind())
   }
+    /// Target object.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
+    /// Target object.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
+    /// Armature bone, mesh or lattice vertex group, ....
     pub fn get_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("subtarget")?;
         x.extract()
     }
+    /// Armature bone, mesh or lattice vertex group, ....
     pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("subtarget", v)
     }
+    /// Location of target that object will not pass through.
     pub fn get_floor_location(&self) -> PyResult<FloorConstraintFloorLocation> {
         let x = self.bound().getattr("floor_location")?;
         x.extract()
     }
+    /// Location of target that object will not pass through.
     pub fn set_floor_location(&self, v: FloorConstraintFloorLocation) -> PyResult<()> {
         self.bound().setattr("floor_location", v)
     }
+    /// Use the target's rotation to determine floor.
     pub fn get_use_rotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_rotation")?;
         x.extract()
     }
+    /// Use the target's rotation to determine floor.
     pub fn set_use_rotation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_rotation", v)
     }
+    /// Offset of floor from object origin.
     pub fn get_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
+    /// Offset of floor from object origin.
     pub fn set_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }

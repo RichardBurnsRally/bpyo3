@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// String socket of a node.
 #[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketStringFilePath<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,20 +65,25 @@ impl<'py> NodeTreeInterfaceSocketStringFilePath<'py> {
   pub fn unbind(self) -> NodeTreeInterfaceSocketStringFilePathPy {
      NodeTreeInterfaceSocketStringFilePathPy(self.0.unbind())
   }
+    /// Subtype of the default value.
     pub fn get_subtype(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("subtype")?;
         x.extract()
     }
+    /// Subtype of the default value.
     pub fn set_subtype(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
         self.bound().setattr("subtype", v)
     }
+    /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<String> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
+    /// Input value used for unconnected socket.
     pub fn set_default_value(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }
+    /// Draw interface socket settings.
     pub fn draw(
         &self,
         context: &Context<'py>,
@@ -92,6 +98,7 @@ impl<'py> NodeTreeInterfaceSocketStringFilePath<'py> {
         let result = self.bound().call_method("draw", args, None)?;
         Ok(())
     }
+    /// Initialize a node socket instance.
     pub fn init_socket<T0, T1>(
         &self,
         node: &T0,
@@ -111,6 +118,7 @@ impl<'py> NodeTreeInterfaceSocketStringFilePath<'py> {
         let result = self.bound().call_method("init_socket", args, None)?;
         Ok(())
     }
+    /// Setup template parameters from an existing socket.
     pub fn from_socket<T0, T1>(
         &self,
         node: &T0,

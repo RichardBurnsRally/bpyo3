@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of items that make up an enum.
 #[derive(Clone, Debug)]
 pub struct NodeMenuSwitchItems<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> NodeMenuSwitchItems<'py> {
   pub fn unbind(self) -> NodeMenuSwitchItemsPy {
      NodeMenuSwitchItemsPy(self.0.unbind())
   }
+    /// Add an a new enum item.
     pub fn new(
         &self,
         name: &str,
@@ -74,6 +76,7 @@ impl<'py> NodeMenuSwitchItems<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove an item.
     pub fn remove(
         &self,
         item: &NodeEnumItem<'py>,
@@ -86,6 +89,7 @@ impl<'py> NodeMenuSwitchItems<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Remove all items.
     pub fn clear(
         &self,
     ) -> PyResult<()>
@@ -96,6 +100,7 @@ impl<'py> NodeMenuSwitchItems<'py> {
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
+    /// Move an item to another position.
     pub fn move_(
         &self,
         from_index: i64,

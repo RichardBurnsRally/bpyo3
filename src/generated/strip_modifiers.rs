@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of strip modifiers.
 #[derive(Clone, Debug)]
 pub struct StripModifiers<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,16 +63,19 @@ impl<'py> StripModifiers<'py> {
   pub fn unbind(self) -> StripModifiersPy {
      StripModifiersPy(self.0.unbind())
   }
+    /// The active strip modifier in the list.
     pub fn get_active(&self) -> PyResult<Option<SomeStripModifier<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// The active strip modifier in the list.
     pub fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsStripModifier<'py>,
     {
         self.bound().setattr("active", v.map(|x| x.bound()))
     }
+    /// Add a new modifier.
     pub fn new(
         &self,
         name: &str,
@@ -86,6 +90,7 @@ impl<'py> StripModifiers<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove an existing modifier from the strip.
     pub fn remove<T0>(
         &self,
         modifier: &T0,
@@ -100,6 +105,7 @@ impl<'py> StripModifiers<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Remove all modifiers from the strip.
     pub fn clear(
         &self,
     ) -> PyResult<()>

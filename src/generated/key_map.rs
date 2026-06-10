@@ -120,6 +120,7 @@ impl BpyPropCollectionTarget for SetKeyMapTarget {
     }
 }
 
+/// Input configuration, including keymaps.
 #[derive(Clone, Debug)]
 pub struct KeyMap<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -169,58 +170,73 @@ impl<'py> KeyMap<'py> {
   pub fn unbind(self) -> KeyMapPy {
      KeyMapPy(self.0.unbind())
   }
+    /// Name of the key map.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Internal owner.
     pub fn get_bl_owner_id(&self) -> PyResult<String> {
         let x = self.bound().getattr("bl_owner_id")?;
         x.extract()
     }
+    /// Internal owner.
     pub fn set_bl_owner_id(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("bl_owner_id", v)
     }
+    /// Optional space type keymap is associated with.
     pub fn get_space_type(&self) -> PyResult<SpaceTypeItems> {
         let x = self.bound().getattr("space_type")?;
         x.extract()
     }
+    /// Optional region type keymap is associated with.
     pub fn get_region_type(&self) -> PyResult<RegionTypeItems> {
         let x = self.bound().getattr("region_type")?;
         x.extract()
     }
+    /// Items in the keymap, linking an operator to an input event.
     pub fn get_keymap_items(&self) -> PyResult<KeyMapItems<'py>> {
         let x = self.bound().getattr("keymap_items")?;
         x.extract()
     }
+    /// Keymap is defined by the user.
     pub fn get_is_user_modified(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_user_modified")?;
         x.extract()
     }
+    /// Keymap is defined by the user.
     pub fn set_is_user_modified(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_user_modified", v)
     }
+    /// Indicates that a keymap is used for translate modal events for an operator.
     pub fn get_is_modal(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_modal")?;
         x.extract()
     }
+    /// Expanded in the user interface.
     pub fn get_show_expanded_items(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_expanded_items")?;
         x.extract()
     }
+    /// Expanded in the user interface.
     pub fn set_show_expanded_items(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_expanded_items", v)
     }
+    /// Children expanded in the user interface.
     pub fn get_show_expanded_children(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_expanded_children")?;
         x.extract()
     }
+    /// Children expanded in the user interface.
     pub fn set_show_expanded_children(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_expanded_children", v)
     }
+    /// Give access to the possible event values of this modal keymap's items (#KeyMapItem.propvalue), for API introspection.
     pub fn get_modal_event_values(&self) -> PyResult<BpyPropCollection<'py, EnumPropertyItem<'py>>> {
         let x = self.bound().getattr("modal_event_values")?;
         x.extract()
     }
+    /// active.
     pub fn active(
         &self,
     ) -> PyResult<(KeyMap<'py>)>
@@ -231,6 +247,7 @@ impl<'py> KeyMap<'py> {
         let result = self.bound().call_method("active", args, None)?;
         Ok(result.extract()?)
     }
+    /// restore_to_default.
     pub fn restore_to_default(
         &self,
     ) -> PyResult<()>
@@ -241,6 +258,7 @@ impl<'py> KeyMap<'py> {
         let result = self.bound().call_method("restore_to_default", args, None)?;
         Ok(())
     }
+    /// restore_item_to_default.
     pub fn restore_item_to_default(
         &self,
         item: &KeyMapItem<'py>,

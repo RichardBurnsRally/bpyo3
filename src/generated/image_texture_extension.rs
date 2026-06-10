@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ImageTextureExtension {
+    /// Extend by repeating edge pixels of the image.
     Extend,
+    /// Clip to image size and set exterior pixels as transparent.
     Clip,
+    /// Clip to cubic-shaped area around the image and set exterior pixels as transparent.
     ClipCube,
+    /// Cause the image to repeat horizontally and vertically.
     Repeat,
+    /// Cause the image to repeat in checker board pattern.
     Checker,
 }
 impl ImageTextureExtension {

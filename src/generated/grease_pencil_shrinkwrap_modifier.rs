@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Shrink wrapping modifier to shrink wrap an object to a target.
 #[derive(Clone, Debug)]
 pub struct GreasePencilShrinkwrapModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,94 +64,120 @@ impl<'py> GreasePencilShrinkwrapModifier<'py> {
   pub fn unbind(self) -> GreasePencilShrinkwrapModifierPy {
      GreasePencilShrinkwrapModifierPy(self.0.unbind())
   }
+    /// Layer name.
     pub fn get_tree_node_filter(&self) -> PyResult<String> {
         let x = self.bound().getattr("tree_node_filter")?;
         x.extract()
     }
+    /// Layer name.
     pub fn set_tree_node_filter(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("tree_node_filter", v)
     }
+    /// Use layer pass filter.
     pub fn get_use_layer_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_layer_pass_filter")?;
         x.extract()
     }
+    /// Use layer pass filter.
     pub fn set_use_layer_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_layer_pass_filter", v)
     }
+    /// Layer pass filter.
     pub fn get_layer_pass_filter(&self) -> PyResult<i64> {
         let x = self.bound().getattr("layer_pass_filter")?;
         x.extract()
     }
+    /// Layer pass filter.
     pub fn set_layer_pass_filter(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("layer_pass_filter", v)
     }
+    /// Invert layer filter.
     pub fn get_invert_layer_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_layer_filter")?;
         x.extract()
     }
+    /// Invert layer filter.
     pub fn set_invert_layer_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_layer_filter", v)
     }
+    /// Invert layer pass filter.
     pub fn get_invert_layer_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_layer_pass_filter")?;
         x.extract()
     }
+    /// Invert layer pass filter.
     pub fn set_invert_layer_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_layer_pass_filter", v)
     }
+    /// Filter by layer group name.
     pub fn get_use_layer_group_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_layer_group_filter")?;
         x.extract()
     }
+    /// Filter by layer group name.
     pub fn set_use_layer_group_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_layer_group_filter", v)
     }
+    /// Material used for filtering.
     pub fn get_material_filter(&self) -> PyResult<Option<Material<'py>>> {
         let x = self.bound().getattr("material_filter")?;
         x.extract()
     }
+    /// Material used for filtering.
     pub fn set_material_filter(&self, v: Option<&Material<'py>>) -> PyResult<()> {
         self.bound().setattr("material_filter", v)
     }
+    /// Use material pass filter.
     pub fn get_use_material_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_material_pass_filter")?;
         x.extract()
     }
+    /// Use material pass filter.
     pub fn set_use_material_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_material_pass_filter", v)
     }
+    /// Material pass.
     pub fn get_material_pass_filter(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_pass_filter")?;
         x.extract()
     }
+    /// Material pass.
     pub fn set_material_pass_filter(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("material_pass_filter", v)
     }
+    /// Invert material filter.
     pub fn get_invert_material_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_material_filter")?;
         x.extract()
     }
+    /// Invert material filter.
     pub fn set_invert_material_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_material_filter", v)
     }
+    /// Invert material pass filter.
     pub fn get_invert_material_pass_filter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_material_pass_filter")?;
         x.extract()
     }
+    /// Invert material pass filter.
     pub fn set_invert_material_pass_filter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_material_pass_filter", v)
     }
+    /// Vertex group name for modulating the deform.
     pub fn get_vertex_group_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group_name")?;
         x.extract()
     }
+    /// Vertex group name for modulating the deform.
     pub fn set_vertex_group_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group_name", v)
     }
+    /// Invert vertex group weights.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
+    /// Invert vertex group weights.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
@@ -168,45 +195,57 @@ impl<'py> GreasePencilShrinkwrapModifier<'py> {
     pub fn set_wrap_method(&self, v: ShrinkwrapTypeItems) -> PyResult<()> {
         self.bound().setattr("wrap_method", v)
     }
+    /// Select how vertices are constrained to the target surface.
     pub fn get_wrap_mode(&self) -> PyResult<ModifierShrinkwrapModeItems> {
         let x = self.bound().getattr("wrap_mode")?;
         x.extract()
     }
+    /// Select how vertices are constrained to the target surface.
     pub fn set_wrap_mode(&self, v: ModifierShrinkwrapModeItems) -> PyResult<()> {
         self.bound().setattr("wrap_mode", v)
     }
+    /// Stop vertices from projecting to a face on the target when facing towards/away.
     pub fn get_cull_face(&self) -> PyResult<ShrinkwrapFaceCullItems> {
         let x = self.bound().getattr("cull_face")?;
         x.extract()
     }
+    /// Stop vertices from projecting to a face on the target when facing towards/away.
     pub fn set_cull_face(&self, v: ShrinkwrapFaceCullItems) -> PyResult<()> {
         self.bound().setattr("cull_face", v)
     }
+    /// Mesh target to shrink to.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
+    /// Mesh target to shrink to.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
+    /// Additional mesh target to shrink to.
     pub fn get_auxiliary_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("auxiliary_target")?;
         x.extract()
     }
+    /// Additional mesh target to shrink to.
     pub fn set_auxiliary_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("auxiliary_target", v)
     }
+    /// Distance to keep from the target.
     pub fn get_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
+    /// Distance to keep from the target.
     pub fn set_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
+    /// Limit the distance used for projection (zero disables).
     pub fn get_project_limit(&self) -> PyResult<f32> {
         let x = self.bound().getattr("project_limit")?;
         x.extract()
     }
+    /// Limit the distance used for projection (zero disables).
     pub fn set_project_limit(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("project_limit", v)
     }
@@ -231,45 +270,57 @@ impl<'py> GreasePencilShrinkwrapModifier<'py> {
     pub fn set_use_project_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_project_z", v)
     }
+    /// Number of subdivisions that must be performed before extracting vertices' positions and normals.
     pub fn get_subsurf_levels(&self) -> PyResult<i64> {
         let x = self.bound().getattr("subsurf_levels")?;
         x.extract()
     }
+    /// Number of subdivisions that must be performed before extracting vertices' positions and normals.
     pub fn set_subsurf_levels(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("subsurf_levels", v)
     }
+    /// Allow vertices to move in the negative direction of axis.
     pub fn get_use_negative_direction(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_negative_direction")?;
         x.extract()
     }
+    /// Allow vertices to move in the negative direction of axis.
     pub fn set_use_negative_direction(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_negative_direction", v)
     }
+    /// Allow vertices to move in the positive direction of axis.
     pub fn get_use_positive_direction(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_positive_direction")?;
         x.extract()
     }
+    /// Allow vertices to move in the positive direction of axis.
     pub fn set_use_positive_direction(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_positive_direction", v)
     }
+    /// When projecting in the negative direction invert the face cull mode.
     pub fn get_use_invert_cull(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_invert_cull")?;
         x.extract()
     }
+    /// When projecting in the negative direction invert the face cull mode.
     pub fn set_use_invert_cull(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_invert_cull", v)
     }
+    /// Amount of smoothing to apply.
     pub fn get_smooth_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("smooth_factor")?;
         x.extract()
     }
+    /// Amount of smoothing to apply.
     pub fn set_smooth_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("smooth_factor", v)
     }
+    /// Number of times to apply smooth (high numbers can reduce FPS).
     pub fn get_smooth_step(&self) -> PyResult<i64> {
         let x = self.bound().getattr("smooth_step")?;
         x.extract()
     }
+    /// Number of times to apply smooth (high numbers can reduce FPS).
     pub fn set_smooth_step(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("smooth_step", v)
     }

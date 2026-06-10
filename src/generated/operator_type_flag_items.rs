@@ -15,17 +15,29 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum OperatorTypeFlagItems {
+    /// Display in the info window and support the redo toolbar panel.
     Register,
+    /// Push an undo event when the operator returns `FINISHED` (needed for operator redo, mandatory if the operator modifies Blender data).
     Undo,
+    /// Push a single undo event for repeated instances of this operator.
     UndoGrouped,
+    /// Block anything else from using the cursor.
     Blocking,
+    /// Use to check if an operator is a macro.
     Macro,
+    /// Use so the operator grabs the mouse focus, enables wrapping when continuous grab is enabled.
     GrabCursor,
+    /// Grab, only warping the X axis.
     GrabCursorX,
+    /// Grab, only warping the Y axis.
     GrabCursorY,
+    /// The initial cursor location is used, when running from a menus or buttons the user is prompted to place the cursor before beginning the operation.
     DependsOnCursor,
+    /// Display a preset button with the operators settings.
     Preset,
+    /// Removes the operator from search results.
     Internal,
+    /// Handle events before other modal operators without this option. Use with caution, do not modify data that other modal operators assume is unchanged during their operation..
     ModalPriority,
 }
 impl OperatorTypeFlagItems {

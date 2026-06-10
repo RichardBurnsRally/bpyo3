@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum DataTransferModifierDataTypesLoops {
+    /// Transfer custom normals.
     CustomNormal,
+    /// Transfer color attributes.
     ColorCorner,
+    /// Transfer UV layers.
     Uv,
 }
 impl DataTransferModifierDataTypesLoops {

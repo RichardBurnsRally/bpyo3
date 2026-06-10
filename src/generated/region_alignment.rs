@@ -15,6 +15,7 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RegionAlignment {
+    /// Don't use any fixed alignment, fill available space.
     None,
     Top,
     Bottom,
@@ -22,7 +23,9 @@ pub enum RegionAlignment {
     Right,
     HorizontalSplit,
     VerticalSplit,
+    /// Region floats on screen, does not use any fixed alignment.
     Float,
+    /// Region is split horizontally and vertically.
     QuadSplit,
 }
 impl RegionAlignment {

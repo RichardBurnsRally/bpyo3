@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Control the mixing of texture information into the base color of line styles.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeOutputLineStyle<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,17 +66,21 @@ impl<'py> ShaderNodeOutputLineStyle<'py> {
   pub fn unbind(self) -> ShaderNodeOutputLineStylePy {
      ShaderNodeOutputLineStylePy(self.0.unbind())
   }
+    /// True if this node is used as the active output.
     pub fn get_is_active_output(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_active_output")?;
         x.extract()
     }
+    /// True if this node is used as the active output.
     pub fn set_is_active_output(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_active_output", v)
     }
+    /// Which renderer and viewport shading types to use the shaders for.
     pub fn get_target(&self) -> PyResult<ShaderNodeOutputLineStyleTarget> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
+    /// Which renderer and viewport shading types to use the shaders for.
     pub fn set_target(&self, v: ShaderNodeOutputLineStyleTarget) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
@@ -86,17 +91,21 @@ impl<'py> ShaderNodeOutputLineStyle<'py> {
     pub fn set_blend_type(&self, v: RampBlendItems) -> PyResult<()> {
         self.bound().setattr("blend_type", v)
     }
+    /// Include alpha of second input in this operation.
     pub fn get_use_alpha(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_alpha")?;
         x.extract()
     }
+    /// Include alpha of second input in this operation.
     pub fn set_use_alpha(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_alpha", v)
     }
+    /// Clamp result of the node to 0.0 to 1.0 range.
     pub fn get_use_clamp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_clamp")?;
         x.extract()
     }
+    /// Clamp result of the node to 0.0 to 1.0 range.
     pub fn set_use_clamp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_clamp", v)
     }

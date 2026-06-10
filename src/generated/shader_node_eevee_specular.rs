@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Similar to the Principled BSDF node but uses the specular workflow instead of metallic, which functions by specifying the facing (along normal) reflection color. Energy is not conserved, so the result may not be physically accurate.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeEeveeSpecular<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

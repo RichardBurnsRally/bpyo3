@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create a color from individual components using multiple models.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeCombineColor<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeCombineColor<'py> {
   pub fn unbind(self) -> ShaderNodeCombineColorPy {
      ShaderNodeCombineColorPy(self.0.unbind())
   }
+    /// Mode of color processing.
     pub fn get_mode(&self) -> PyResult<NodeCombsepColorItems> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Mode of color processing.
     pub fn set_mode(&self, v: NodeCombsepColorItems) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }

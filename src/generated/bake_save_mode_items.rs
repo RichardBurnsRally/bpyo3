@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BakeSaveModeItems {
+    /// Save the baking map in an internal image data-block.
     Internal,
+    /// Save the baking map in an external file.
     External,
 }
 impl BakeSaveModeItems {

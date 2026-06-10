@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum View3DShadingWireframeColorType {
+    /// Show scene wireframes with the theme's wire color.
     Theme,
+    /// Show object color on wireframe.
     Object,
+    /// Show random object color on wireframe.
     Random,
 }
 impl View3DShadingWireframeColorType {

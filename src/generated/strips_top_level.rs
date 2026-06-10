@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of Strips.
 #[derive(Clone, Debug)]
 pub struct StripsTopLevel<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> StripsTopLevel<'py> {
   pub fn unbind(self) -> StripsTopLevelPy {
      StripsTopLevelPy(self.0.unbind())
   }
+    /// Add a new movie clip strip.
     pub fn new_clip(
         &self,
         name: &str,
@@ -80,6 +82,7 @@ impl<'py> StripsTopLevel<'py> {
         let result = self.bound().call_method("new_clip", args, None)?;
         Ok(result.extract()?)
     }
+    /// Add a new mask strip.
     pub fn new_mask(
         &self,
         name: &str,
@@ -98,6 +101,7 @@ impl<'py> StripsTopLevel<'py> {
         let result = self.bound().call_method("new_mask", args, None)?;
         Ok(result.extract()?)
     }
+    /// Add a new scene strip.
     pub fn new_scene(
         &self,
         name: &str,
@@ -116,6 +120,7 @@ impl<'py> StripsTopLevel<'py> {
         let result = self.bound().call_method("new_scene", args, None)?;
         Ok(result.extract()?)
     }
+    /// Add a new image strip.
     pub fn new_image(
         &self,
         name: &str,
@@ -139,6 +144,7 @@ impl<'py> StripsTopLevel<'py> {
         let result = self.bound().call_method("new_image", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Add a new movie strip.
     pub fn new_movie(
         &self,
         name: &str,
@@ -162,6 +168,7 @@ impl<'py> StripsTopLevel<'py> {
         let result = self.bound().call_method("new_movie", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Add a new sound strip.
     pub fn new_sound(
         &self,
         name: &str,
@@ -180,6 +187,7 @@ impl<'py> StripsTopLevel<'py> {
         let result = self.bound().call_method("new_sound", args, None)?;
         Ok(result.extract()?)
     }
+    /// Add a new meta strip.
     pub fn new_meta(
         &self,
         name: &str,
@@ -196,6 +204,7 @@ impl<'py> StripsTopLevel<'py> {
         let result = self.bound().call_method("new_meta", args, None)?;
         Ok(result.extract()?)
     }
+    /// Add a new effect strip.
     pub fn new_effect<T0, T1>(
         &self,
         name: &str,
@@ -230,6 +239,7 @@ impl<'py> StripsTopLevel<'py> {
         let result = self.bound().call_method("new_effect", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove a Strip.
     pub fn remove<T0>(
         &self,
         sequence: &T0,

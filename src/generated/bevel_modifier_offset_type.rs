@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BevelModifierOffsetType {
+    /// Amount is offset of new edges from original.
     Offset,
+    /// Amount is width of new face.
     Width,
+    /// Amount is perpendicular distance from original edge to bevel face.
     Depth,
+    /// Amount is percent of adjacent edge length.
     Percent,
+    /// Amount is absolute distance along adjacent edge.
     Absolute,
 }
 impl BevelModifierOffsetType {

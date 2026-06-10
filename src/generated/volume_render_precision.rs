@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum VolumeRenderPrecision {
+    /// Use 32-bit floating-point numbers for all data.
     Full,
+    /// Use 16-bit floating-point numbers for all data.
     Half,
+    /// Use variable bit quantization.
     Variable,
 }
 impl VolumeRenderPrecision {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Get volume grid from a volume geometry with the specified name.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeGetNamedGrid<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeGetNamedGrid<'py> {
   pub fn unbind(self) -> GeometryNodeGetNamedGridPy {
      GeometryNodeGetNamedGridPy(self.0.unbind())
   }
+    /// Node socket data type.
     pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
+    /// Node socket data type.
     pub fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }

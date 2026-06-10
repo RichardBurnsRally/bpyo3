@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetUVProjectorTarget {
     }
 }
 
+/// UV projector used by the UV project modifier.
 #[derive(Clone, Debug)]
 pub struct UVProjector<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -93,10 +94,12 @@ impl<'py> UVProjector<'py> {
   pub fn unbind(self) -> UVProjectorPy {
      UVProjectorPy(self.0.unbind())
   }
+    /// Object to use as projector transform.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
+    /// Object to use as projector transform.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }

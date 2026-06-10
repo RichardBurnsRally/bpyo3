@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve information about the camera and how it relates to the current shading point's position.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeCameraData<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

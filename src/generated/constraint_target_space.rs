@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ConstraintTargetSpace {
+    /// The transformation of the target is evaluated relative to the world coordinate system.
     World,
+    /// The transformation of the target is evaluated relative to a custom object/bone/vertex group.
     Custom,
+    /// The transformation of the target is only evaluated in the Pose Space, the target armature object transformation is ignored.
     Pose,
+    /// The transformation of the target bone is evaluated relative to its rest pose local coordinate system, thus including the parent-induced transformation.
     LocalWithParent,
+    /// The transformation of the target is evaluated relative to its local coordinate system.
     Local,
+    /// The transformation of the target bone is evaluated relative to its local coordinate system, followed by a correction for the difference in target and owner rest pose orientations. When applied as local transform to the owner produces the same global motion as the target if the parents are still in rest pose..
     LocalOwnerOrient,
 }
 impl ConstraintTargetSpace {

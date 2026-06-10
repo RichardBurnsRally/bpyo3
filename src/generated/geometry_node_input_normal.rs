@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve a unit length vector indicating the direction pointing away from the geometry at each element.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputNormal<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeInputNormal<'py> {
   pub fn unbind(self) -> GeometryNodeInputNormalPy {
      GeometryNodeInputNormalPy(self.0.unbind())
   }
+    /// Always use face normals for the face corner domain, matching old behavior of the node.
     pub fn get_legacy_corner_normals(&self) -> PyResult<bool> {
         let x = self.bound().getattr("legacy_corner_normals")?;
         x.extract()
     }
+    /// Always use face normals for the face corner domain, matching old behavior of the node.
     pub fn set_legacy_corner_normals(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("legacy_corner_normals", v)
     }

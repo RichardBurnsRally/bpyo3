@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Adjust brightness and contrast.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeBrightContrast<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

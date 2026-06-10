@@ -87,6 +87,7 @@ impl BpyPropCollectionTarget for SetRegionTarget {
     }
 }
 
+/// Region in a subdivided screen area.
 #[derive(Clone, Debug)]
 pub struct Region<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -136,26 +137,32 @@ impl<'py> Region<'py> {
   pub fn unbind(self) -> RegionPy {
      RegionPy(self.0.unbind())
   }
+    /// Type of this region.
     pub fn get_type(&self) -> PyResult<RegionTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// The window relative vertical location of the region.
     pub fn get_x(&self) -> PyResult<i64> {
         let x = self.bound().getattr("x")?;
         x.extract()
     }
+    /// The window relative horizontal location of the region.
     pub fn get_y(&self) -> PyResult<i64> {
         let x = self.bound().getattr("y")?;
         x.extract()
     }
+    /// Region width.
     pub fn get_width(&self) -> PyResult<i64> {
         let x = self.bound().getattr("width")?;
         x.extract()
     }
+    /// Region height.
     pub fn get_height(&self) -> PyResult<i64> {
         let x = self.bound().getattr("height")?;
         x.extract()
     }
+    /// 2D view of the region.
     pub fn get_view2d(&self) -> PyResult<View2D<'py>> {
         let x = self.bound().getattr("view2d")?;
         if x.is_none() {
@@ -163,10 +170,12 @@ impl<'py> Region<'py> {
         }
         x.extract()
     }
+    /// Alignment of the region within the area.
     pub fn get_alignment(&self) -> PyResult<RegionAlignment> {
         let x = self.bound().getattr("alignment")?;
         x.extract()
     }
+    /// Region specific data (the type depends on the region type).
     pub fn get_data(&self) -> PyResult<AnyType<'py>> {
         let x = self.bound().getattr("data")?;
         if x.is_none() {
@@ -174,13 +183,16 @@ impl<'py> Region<'py> {
         }
         x.extract()
     }
+    /// The current active panel category, may be Null if the region does not support this feature (NOTE: these categories are generated at runtime, so list may be empty at initialization, before any drawing took place).
     pub fn get_active_panel_category(&self) -> PyResult<RegionActivePanelCategory> {
         let x = self.bound().getattr("active_panel_category")?;
         x.extract()
     }
+    /// The current active panel category, may be Null if the region does not support this feature (NOTE: these categories are generated at runtime, so list may be empty at initialization, before any drawing took place).
     pub fn set_active_panel_category(&self, v: RegionActivePanelCategory) -> PyResult<()> {
         self.bound().setattr("active_panel_category", v)
     }
+    /// tag_redraw.
     pub fn tag_redraw(
         &self,
     ) -> PyResult<()>
@@ -191,6 +203,7 @@ impl<'py> Region<'py> {
         let result = self.bound().call_method("tag_redraw", args, None)?;
         Ok(())
     }
+    /// tag_refresh_ui.
     pub fn tag_refresh_ui(
         &self,
     ) -> PyResult<()>

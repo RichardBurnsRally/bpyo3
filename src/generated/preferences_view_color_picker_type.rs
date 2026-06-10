@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesViewColorPickerType {
+    /// A circular Hue/Saturation color wheel, with Value slider.
     CircleHsv,
+    /// A circular Hue/Saturation color wheel, with Lightness slider.
     CircleHsl,
+    /// A square showing Saturation/Value, with Hue slider.
     SquareSv,
+    /// A square showing Hue/Saturation, with Value slider.
     SquareHs,
+    /// A square showing Hue/Value, with Saturation slider.
     SquareHv,
 }
 impl PreferencesViewColorPickerType {

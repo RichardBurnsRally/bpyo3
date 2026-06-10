@@ -63,31 +63,39 @@ impl<'py> CyclesLightSettings<'py> {
   pub fn unbind(self) -> CyclesLightSettingsPy {
      CyclesLightSettingsPy(self.0.unbind())
   }
+    /// Maximum number of bounces the light will contribute to the render.
     pub fn get_max_bounces(&self) -> PyResult<i64> {
         let x = self.bound().getattr("max_bounces")?;
         x.extract()
     }
+    /// Maximum number of bounces the light will contribute to the render.
     pub fn set_max_bounces(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("max_bounces", v)
     }
+    /// Use multiple importance sampling for the light, reduces noise for area lights and sharp glossy materials.
     pub fn get_use_multiple_importance_sampling(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_multiple_importance_sampling")?;
         x.extract()
     }
+    /// Use multiple importance sampling for the light, reduces noise for area lights and sharp glossy materials.
     pub fn set_use_multiple_importance_sampling(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_multiple_importance_sampling", v)
     }
+    /// Use this area light to guide sampling of the background, note that this will make the light invisible.
     pub fn get_is_portal(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_portal")?;
         x.extract()
     }
+    /// Use this area light to guide sampling of the background, note that this will make the light invisible.
     pub fn set_is_portal(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_portal", v)
     }
+    /// Generate approximate caustics in shadows of refractive surfaces. Lights, caster and receiver objects must have shadow caustics options set to enable this.
     pub fn get_is_caustics_light(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_caustics_light")?;
         x.extract()
     }
+    /// Generate approximate caustics in shadows of refractive surfaces. Lights, caster and receiver objects must have shadow caustics options set to enable this.
     pub fn set_is_caustics_light(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_caustics_light", v)
     }

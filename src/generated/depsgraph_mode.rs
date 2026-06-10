@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum DepsgraphMode {
+    /// Viewport non-rendered mode.
     Viewport,
+    /// Render.
     Render,
 }
 impl DepsgraphMode {

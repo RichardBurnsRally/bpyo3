@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FunctionNodeAlignEulerToVectorAxis {
+    /// Align the X axis with the vector.
     X,
+    /// Align the Y axis with the vector.
     Y,
+    /// Align the Z axis with the vector.
     Z,
 }
 impl FunctionNodeAlignEulerToVectorAxis {

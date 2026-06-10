@@ -15,21 +15,37 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum StripsTopLevelNewEffectType {
+    /// Fade out of one video, fading into another.
     Cross,
+    /// Add together color channels from two videos.
     Add,
+    /// Subtract one strip's color from another.
     Subtract,
+    /// Blend alpha on top of another video.
     AlphaOver,
+    /// Blend alpha below another video.
     AlphaUnder,
+    /// Crossfade with color correction.
     GammaCross,
+    /// Multiply color channels from two videos.
     Multiply,
+    /// Sweep a transition line across the frame.
     Wipe,
+    /// Add blur and brightness to light areas.
     Glow,
+    /// Add a simple color strip.
     Color,
+    /// Timewarp video strips, modifying playback speed.
     Speed,
+    /// Control active camera angles.
     Multicam,
+    /// Apply nondestructive effects.
     Adjustment,
+    /// Soften details along axes.
     GaussianBlur,
+    /// Add a simple text strip.
     Text,
+    /// Combine two strips using blend modes.
     Colormix,
 }
 impl StripsTopLevelNewEffectType {

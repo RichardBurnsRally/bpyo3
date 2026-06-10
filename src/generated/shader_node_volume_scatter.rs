@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Scatter light as it passes through the volume, often used to add fog to a scene.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeVolumeScatter<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeVolumeScatter<'py> {
   pub fn unbind(self) -> ShaderNodeVolumeScatterPy {
      ShaderNodeVolumeScatterPy(self.0.unbind())
   }
+    /// Phase function for the scattered light.
     pub fn get_phase(&self) -> PyResult<ShaderNodeVolumeScatterPhase> {
         let x = self.bound().getattr("phase")?;
         x.extract()
     }
+    /// Phase function for the scattered light.
     pub fn set_phase(&self, v: ShaderNodeVolumeScatterPhase) -> PyResult<()> {
         self.bound().setattr("phase", v)
     }

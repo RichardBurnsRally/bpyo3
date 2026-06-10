@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SolidifyModifierNonmanifoldThicknessMode {
+    /// Most basic thickness calculation.
     Fixed,
+    /// Even thickness calculation which takes the angle between faces into account.
     Even,
+    /// Thickness calculation using constraints, most advanced.
     Constraints,
 }
 impl SolidifyModifierNonmanifoldThicknessMode {

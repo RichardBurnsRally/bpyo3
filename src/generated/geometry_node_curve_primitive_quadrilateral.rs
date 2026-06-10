@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a polygon with four points.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCurvePrimitiveQuadrilateral<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

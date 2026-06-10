@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Translate and rotate curves based on changes between the object's original and evaluated surface mesh.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeDeformCurvesOnSurface<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

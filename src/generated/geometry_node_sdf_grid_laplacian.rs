@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Apply Laplacian flow smoothing to a signed distance field. Computationally efficient alternative to mean curvature flow, ideal when combined with SDF normalization.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSDFGridLaplacian<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

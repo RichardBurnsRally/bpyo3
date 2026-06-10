@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetPointCloudTarget {
     }
 }
 
+/// Point cloud data-block.
 #[derive(Clone, Debug)]
 pub struct PointCloud<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -102,14 +103,17 @@ impl<'py> PointCloud<'py> {
         let x = self.bound().getattr("materials")?;
         x.extract()
     }
+    /// Geometry attributes.
     pub fn get_attributes(&self) -> PyResult<AttributeGroupPointCloud<'py>> {
         let x = self.bound().getattr("attributes")?;
         x.extract()
     }
+    /// Geometry color attributes.
     pub fn get_color_attributes(&self) -> PyResult<AttributeGroupPointCloud<'py>> {
         let x = self.bound().getattr("color_attributes")?;
         x.extract()
     }
+    /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         if x.is_none() {

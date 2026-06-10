@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of Grease Pencil layers.
 #[derive(Clone, Debug)]
 pub struct GreasePencilv3Layers<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,13 +63,16 @@ impl<'py> GreasePencilv3Layers<'py> {
   pub fn unbind(self) -> GreasePencilv3LayersPy {
      GreasePencilv3LayersPy(self.0.unbind())
   }
+    /// Active Grease Pencil layer.
     pub fn get_active(&self) -> PyResult<Option<GreasePencilLayer<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active Grease Pencil layer.
     pub fn set_active(&self, v: Option<&GreasePencilLayer<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Add a new Grease Pencil layer.
     pub fn new(
         &self,
         name: &str,
@@ -90,6 +94,7 @@ impl<'py> GreasePencilv3Layers<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove a Grease Pencil layer.
     pub fn remove(
         &self,
         layer: &GreasePencilLayer<'py>,
@@ -102,6 +107,7 @@ impl<'py> GreasePencilv3Layers<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Move a Grease Pencil layer in the layer group or main stack.
     pub fn move_(
         &self,
         layer: &GreasePencilLayer<'py>,
@@ -116,6 +122,7 @@ impl<'py> GreasePencilv3Layers<'py> {
         let result = self.bound().call_method("move", args, None)?;
         Ok(())
     }
+    /// Move a Grease Pencil layer to the top of the layer group or main stack.
     pub fn move_top(
         &self,
         layer: &GreasePencilLayer<'py>,
@@ -128,6 +135,7 @@ impl<'py> GreasePencilv3Layers<'py> {
         let result = self.bound().call_method("move_top", args, None)?;
         Ok(())
     }
+    /// Move a Grease Pencil layer to the bottom of the layer group or main stack.
     pub fn move_bottom(
         &self,
         layer: &GreasePencilLayer<'py>,
@@ -140,6 +148,7 @@ impl<'py> GreasePencilv3Layers<'py> {
         let result = self.bound().call_method("move_bottom", args, None)?;
         Ok(())
     }
+    /// Move a Grease Pencil layer into a layer group.
     pub fn move_to_layer_group(
         &self,
         layer: &GreasePencilLayer<'py>,

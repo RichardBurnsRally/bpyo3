@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum VertexWeightMixModifierMixSet {
+    /// Affect all vertices (might add some to VGroup A).
     All,
+    /// Affect vertices in VGroup A.
     A,
+    /// Affect vertices in VGroup B (might add some to VGroup A).
     B,
+    /// Affect vertices in at least one of both VGroups (might add some to VGroup A).
     Or,
+    /// Affect vertices in both groups.
     And,
 }
 impl VertexWeightMixModifierMixSet {

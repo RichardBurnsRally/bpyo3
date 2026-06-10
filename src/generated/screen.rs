@@ -310,6 +310,7 @@ impl BpyPropCollectionTarget for SetScreenTarget {
     }
 }
 
+/// Screen data-block, defining the layout of areas in a window.
 #[derive(Clone, Debug)]
 pub struct Screen<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -360,14 +361,17 @@ impl<'py> Screen<'py> {
   pub fn unbind(self) -> ScreenPy {
      ScreenPy(self.0.unbind())
   }
+    /// Areas the screen is subdivided into.
     pub fn get_areas(&self) -> PyResult<BpyPropCollection<'py, Area<'py>>> {
         let x = self.bound().getattr("areas")?;
         x.extract()
     }
+    /// Animation playback is active.
     pub fn get_is_animation_playing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_animation_playing")?;
         x.extract()
     }
+    /// True when the user is scrubbing through time.
     pub fn get_is_scrubbing(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_scrubbing")?;
         x.extract()
@@ -376,14 +380,17 @@ impl<'py> Screen<'py> {
         let x = self.bound().getattr("is_temporary")?;
         x.extract()
     }
+    /// An area is maximized, filling this screen.
     pub fn get_show_fullscreen(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_fullscreen")?;
         x.extract()
     }
+    /// Show status bar.
     pub fn get_show_statusbar(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_statusbar")?;
         x.extract()
     }
+    /// Show status bar.
     pub fn set_show_statusbar(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_statusbar", v)
     }
@@ -401,10 +408,12 @@ impl<'py> Screen<'py> {
     pub fn set_use_play_3d_editors(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_play_3d_editors", v)
     }
+    /// Follow current frame in editors.
     pub fn get_use_follow(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_follow")?;
         x.extract()
     }
+    /// Follow current frame in editors.
     pub fn set_use_follow(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_follow", v)
     }
@@ -457,6 +466,7 @@ impl<'py> Screen<'py> {
     pub fn set_use_play_spreadsheet_editors(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_play_spreadsheet_editors", v)
     }
+    /// statusbar_info.
     pub fn statusbar_info(
         &self,
     ) -> PyResult<(String)>

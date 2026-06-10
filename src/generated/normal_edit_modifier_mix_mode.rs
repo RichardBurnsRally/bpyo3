@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NormalEditModifierMixMode {
+    /// Copy new normals (overwrite existing).
     Copy,
+    /// Copy sum of new and old normals.
     Add,
+    /// Copy new normals minus old normals.
     Sub,
+    /// Copy product of old and new normals (not cross product).
     Mul,
 }
 impl NormalEditModifierMixMode {

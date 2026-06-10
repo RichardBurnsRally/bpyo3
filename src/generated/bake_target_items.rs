@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BakeTargetItems {
+    /// Bake to image data-blocks associated with active image texture nodes in materials.
     ImageTextures,
+    /// Bake to the active color attribute on meshes.
     VertexColors,
 }
 impl BakeTargetItems {

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FreestyleLineSetCollectionNegation {
+    /// Select feature edges belonging to some object in the group.
     Inclusive,
+    /// Select feature edges not belonging to any object in the group.
     Exclusive,
 }
 impl FreestyleLineSetCollectionNegation {

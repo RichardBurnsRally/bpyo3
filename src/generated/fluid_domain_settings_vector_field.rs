@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FluidDomainSettingsVectorField {
+    /// Velocity field of the fluid domain.
     FluidVelocity,
+    /// Guide velocity field of the fluid domain.
     GuideVelocity,
+    /// Force field of the fluid domain.
     Force,
 }
 impl FluidDomainSettingsVectorField {

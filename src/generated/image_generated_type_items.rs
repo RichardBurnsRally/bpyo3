@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ImageGeneratedTypeItems {
+    /// Generate a blank image.
     Blank,
+    /// Generated grid to test UV mappings.
     UvGrid,
+    /// Generated improved UV grid to test UV mappings.
     ColorGrid,
 }
 impl ImageGeneratedTypeItems {

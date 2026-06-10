@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of paint curves.
 #[derive(Clone, Debug)]
 pub struct BlendDataPaintCurves<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataPaintCurves<'py> {
   pub fn unbind(self) -> BlendDataPaintCurvesPy {
      BlendDataPaintCurvesPy(self.0.unbind())
   }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

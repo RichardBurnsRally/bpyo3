@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Node tree consisting of linked nodes used for materials (and other shading data-blocks).
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTree<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -71,6 +72,7 @@ impl<'py> ShaderNodeTree<'py> {
         }
         x.extract()
     }
+    /// Return active shader output node for the specified target.
     pub fn get_output_node(
         &self,
         target: ShaderNodeTreeGetOutputNodeTarget,

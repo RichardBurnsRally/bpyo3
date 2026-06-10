@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the scene's active camera.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputActiveCamera<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

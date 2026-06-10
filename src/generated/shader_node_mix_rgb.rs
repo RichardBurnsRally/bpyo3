@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Mix two input colors.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeMixRGB<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -72,17 +73,21 @@ impl<'py> ShaderNodeMixRGB<'py> {
     pub fn set_blend_type(&self, v: RampBlendItems) -> PyResult<()> {
         self.bound().setattr("blend_type", v)
     }
+    /// Include alpha of second input in this operation.
     pub fn get_use_alpha(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_alpha")?;
         x.extract()
     }
+    /// Include alpha of second input in this operation.
     pub fn set_use_alpha(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_alpha", v)
     }
+    /// Clamp result of the node to 0.0 to 1.0 range.
     pub fn get_use_clamp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_clamp")?;
         x.extract()
     }
+    /// Clamp result of the node to 0.0 to 1.0 range.
     pub fn set_use_clamp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_clamp", v)
     }

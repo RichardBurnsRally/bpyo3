@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeCurvePrimitiveQuadrilateralMode {
+    /// Create a rectangle.
     Rectangle,
+    /// Create a parallelogram.
     Parallelogram,
+    /// Create a trapezoid.
     Trapezoid,
+    /// Create a Kite / Dart.
     Kite,
+    /// Create a quadrilateral from four points.
     Points,
 }
 impl GeometryNodeCurvePrimitiveQuadrilateralMode {

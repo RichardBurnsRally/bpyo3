@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate fractal Perlin noise.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTexNoise<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,6 +66,7 @@ impl<'py> ShaderNodeTexNoise<'py> {
   pub fn unbind(self) -> ShaderNodeTexNoisePy {
      ShaderNodeTexNoisePy(self.0.unbind())
   }
+    /// Texture coordinate mapping settings.
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         if x.is_none() {
@@ -72,6 +74,7 @@ impl<'py> ShaderNodeTexNoise<'py> {
         }
         x.extract()
     }
+    /// Color mapping settings.
     pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
         if x.is_none() {
@@ -79,24 +82,30 @@ impl<'py> ShaderNodeTexNoise<'py> {
         }
         x.extract()
     }
+    /// Number of dimensions to output noise for.
     pub fn get_noise_dimensions(&self) -> PyResult<ShaderNodeTexNoiseNoiseDimensions> {
         let x = self.bound().getattr("noise_dimensions")?;
         x.extract()
     }
+    /// Number of dimensions to output noise for.
     pub fn set_noise_dimensions(&self, v: ShaderNodeTexNoiseNoiseDimensions) -> PyResult<()> {
         self.bound().setattr("noise_dimensions", v)
     }
+    /// Type of the Noise texture.
     pub fn get_noise_type(&self) -> PyResult<ShaderNodeTexNoiseNoiseType> {
         let x = self.bound().getattr("noise_type")?;
         x.extract()
     }
+    /// Type of the Noise texture.
     pub fn set_noise_type(&self, v: ShaderNodeTexNoiseNoiseType) -> PyResult<()> {
         self.bound().setattr("noise_type", v)
     }
+    /// Normalize outputs to 0.0 to 1.0 range.
     pub fn get_normalize(&self) -> PyResult<bool> {
         let x = self.bound().getattr("normalize")?;
         x.extract()
     }
+    /// Normalize outputs to 0.0 to 1.0 range.
     pub fn set_normalize(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("normalize", v)
     }

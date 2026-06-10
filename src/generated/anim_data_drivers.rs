@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of Driver F-Curves.
 #[derive(Clone, Debug)]
 pub struct AnimDataDrivers<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> AnimDataDrivers<'py> {
   pub fn unbind(self) -> AnimDataDriversPy {
      AnimDataDriversPy(self.0.unbind())
   }
+    /// new.
     pub fn new(
         &self,
         data_path: &str,
@@ -79,6 +81,7 @@ impl<'py> AnimDataDrivers<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// remove.
     pub fn remove(
         &self,
         driver: &FCurve<'py>,
@@ -91,6 +94,7 @@ impl<'py> AnimDataDrivers<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Add a new driver given an existing one.
     pub fn from_existing(
         &self,
         src_driver: Option<&FCurve<'py>>,
@@ -106,6 +110,7 @@ impl<'py> AnimDataDrivers<'py> {
         let result = self.bound().call_method("from_existing", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Find a driver F-Curve. Note that this function performs a linear scan of all driver F-Curves..
     pub fn find(
         &self,
         data_path: &str,

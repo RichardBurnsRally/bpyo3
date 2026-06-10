@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of AOVs.
 #[derive(Clone, Debug)]
 pub struct AOVs<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> AOVs<'py> {
   pub fn unbind(self) -> AOVsPy {
      AOVsPy(self.0.unbind())
   }
+    /// add.
     pub fn add(
         &self,
     ) -> PyResult<(AOV<'py>)>
@@ -72,6 +74,7 @@ impl<'py> AOVs<'py> {
         let result = self.bound().call_method("add", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove an AOV.
     pub fn remove(
         &self,
         aov: &AOV<'py>,

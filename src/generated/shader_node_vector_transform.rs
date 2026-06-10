@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Convert a vector, point, or normal between world, camera, and object coordinate space.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeVectorTransform<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -72,17 +73,21 @@ impl<'py> ShaderNodeVectorTransform<'py> {
     pub fn set_vector_type(&self, v: ShaderNodeVectorTransformVectorType) -> PyResult<()> {
         self.bound().setattr("vector_type", v)
     }
+    /// Space to convert from.
     pub fn get_convert_from(&self) -> PyResult<ShaderNodeVectorTransformConvertFrom> {
         let x = self.bound().getattr("convert_from")?;
         x.extract()
     }
+    /// Space to convert from.
     pub fn set_convert_from(&self, v: ShaderNodeVectorTransformConvertFrom) -> PyResult<()> {
         self.bound().setattr("convert_from", v)
     }
+    /// Space to convert to.
     pub fn get_convert_to(&self) -> PyResult<ShaderNodeVectorTransformConvertTo> {
         let x = self.bound().getattr("convert_to")?;
         x.extract()
     }
+    /// Space to convert to.
     pub fn set_convert_to(&self, v: ShaderNodeVectorTransformConvertTo) -> PyResult<()> {
         self.bound().setattr("convert_to", v)
     }

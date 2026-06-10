@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Theme settings for widget color sets.
 #[derive(Clone, Debug)]
 pub struct ThemeWidgetColors<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -132,10 +133,12 @@ impl<'py> ThemeWidgetColors<'py> {
     pub fn set_shadedown(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("shadedown", v)
     }
+    /// Amount of edge rounding.
     pub fn get_roundness(&self) -> PyResult<f32> {
         let x = self.bound().getattr("roundness")?;
         x.extract()
     }
+    /// Amount of edge rounding.
     pub fn set_roundness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("roundness", v)
     }

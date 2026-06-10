@@ -119,13 +119,16 @@ impl<'py> XrActionMap<'py> {
   pub fn unbind(self) -> XrActionMapPy {
      XrActionMapPy(self.0.unbind())
   }
+    /// Name of the action map.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Name of the action map.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Items in the action map, mapping an XR event to an operator, pose, or haptic output.
     pub fn get_actionmap_items(&self) -> PyResult<XrActionMapItems<'py>> {
         let x = self.bound().getattr("actionmap_items")?;
         x.extract()

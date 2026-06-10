@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Scale groups of connected edges and faces.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeScaleElements<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeScaleElements<'py> {
   pub fn unbind(self) -> GeometryNodeScaleElementsPy {
      GeometryNodeScaleElementsPy(self.0.unbind())
   }
+    /// Element type to transform.
     pub fn get_domain(&self) -> PyResult<GeometryNodeScaleElementsDomain> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
+    /// Element type to transform.
     pub fn set_domain(&self, v: GeometryNodeScaleElementsDomain) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }

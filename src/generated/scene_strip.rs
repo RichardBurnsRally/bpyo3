@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Sequence strip using the rendered image of a scene.
 #[derive(Clone, Debug)]
 pub struct SceneStrip<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,31 +64,39 @@ impl<'py> SceneStrip<'py> {
   pub fn unbind(self) -> SceneStripPy {
      SceneStripPy(self.0.unbind())
   }
+    /// Scene that this strip uses.
     pub fn get_scene(&self) -> PyResult<Option<Scene<'py>>> {
         let x = self.bound().getattr("scene")?;
         x.extract()
     }
+    /// Scene that this strip uses.
     pub fn set_scene(&self, v: Option<&Scene<'py>>) -> PyResult<()> {
         self.bound().setattr("scene", v)
     }
+    /// Override the scene's active camera.
     pub fn get_scene_camera(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("scene_camera")?;
         x.extract()
     }
+    /// Override the scene's active camera.
     pub fn set_scene_camera(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("scene_camera", v)
     }
+    /// Input type to use for the Scene strip.
     pub fn get_scene_input(&self) -> PyResult<SceneStripSceneInput> {
         let x = self.bound().getattr("scene_input")?;
         x.extract()
     }
+    /// Input type to use for the Scene strip.
     pub fn set_scene_input(&self, v: SceneStripSceneInput) -> PyResult<()> {
         self.bound().setattr("scene_input", v)
     }
+    /// Show Annotations in OpenGL previews.
     pub fn get_use_annotations(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_annotations")?;
         x.extract()
     }
+    /// Show Annotations in OpenGL previews.
     pub fn set_use_annotations(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_annotations", v)
     }
@@ -95,52 +104,66 @@ impl<'py> SceneStrip<'py> {
         let x = self.bound().getattr("retiming_keys")?;
         x.extract()
     }
+    /// Playback volume of the sound.
     pub fn get_volume(&self) -> PyResult<f32> {
         let x = self.bound().getattr("volume")?;
         x.extract()
     }
+    /// Playback volume of the sound.
     pub fn set_volume(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("volume", v)
     }
+    /// Remove fields from video movies.
     pub fn get_use_deinterlace(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_deinterlace")?;
         x.extract()
     }
+    /// Remove fields from video movies.
     pub fn set_use_deinterlace(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_deinterlace", v)
     }
+    /// Representation of alpha information in the RGBA pixels.
     pub fn get_alpha_mode(&self) -> PyResult<SceneStripAlphaMode> {
         let x = self.bound().getattr("alpha_mode")?;
         x.extract()
     }
+    /// Representation of alpha information in the RGBA pixels.
     pub fn set_alpha_mode(&self, v: SceneStripAlphaMode) -> PyResult<()> {
         self.bound().setattr("alpha_mode", v)
     }
+    /// Flip on the X axis.
     pub fn get_use_flip_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_flip_x")?;
         x.extract()
     }
+    /// Flip on the X axis.
     pub fn set_use_flip_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_flip_x", v)
     }
+    /// Flip on the Y axis.
     pub fn get_use_flip_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_flip_y")?;
         x.extract()
     }
+    /// Flip on the Y axis.
     pub fn set_use_flip_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_flip_y", v)
     }
+    /// Convert input to float data.
     pub fn get_use_float(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_float")?;
         x.extract()
     }
+    /// Convert input to float data.
     pub fn set_use_float(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_float", v)
     }
+    /// Reverse frame order.
     pub fn get_use_reverse_frames(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_reverse_frames")?;
         x.extract()
     }
+    /// Reverse frame order.
     pub fn set_use_reverse_frames(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_reverse_frames", v)
     }
@@ -151,24 +174,30 @@ impl<'py> SceneStrip<'py> {
     pub fn set_color_multiply(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("color_multiply", v)
     }
+    /// Multiply alpha along with color channels.
     pub fn get_multiply_alpha(&self) -> PyResult<bool> {
         let x = self.bound().getattr("multiply_alpha")?;
         x.extract()
     }
+    /// Multiply alpha along with color channels.
     pub fn set_multiply_alpha(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("multiply_alpha", v)
     }
+    /// Adjust the intensity of the input's color.
     pub fn get_color_saturation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("color_saturation")?;
         x.extract()
     }
+    /// Adjust the intensity of the input's color.
     pub fn set_color_saturation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("color_saturation", v)
     }
+    /// Only display every nth frame.
     pub fn get_strobe(&self) -> PyResult<f32> {
         let x = self.bound().getattr("strobe")?;
         x.extract()
     }
+    /// Only display every nth frame.
     pub fn set_strobe(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("strobe", v)
     }
@@ -186,10 +215,12 @@ impl<'py> SceneStrip<'py> {
         }
         x.extract()
     }
+    /// Use a preview proxy and/or time-code index for this strip.
     pub fn get_use_proxy(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_proxy")?;
         x.extract()
     }
+    /// Use a preview proxy and/or time-code index for this strip.
     pub fn set_use_proxy(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_proxy", v)
     }
@@ -200,20 +231,25 @@ impl<'py> SceneStrip<'py> {
         }
         x.extract()
     }
+    /// Animation start offset (trim start).
     pub fn get_animation_offset_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("animation_offset_start")?;
         x.extract()
     }
+    /// Animation start offset (trim start).
     pub fn set_animation_offset_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("animation_offset_start", v)
     }
+    /// Animation end offset (trim end).
     pub fn get_animation_offset_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("animation_offset_end")?;
         x.extract()
     }
+    /// Animation end offset (trim end).
     pub fn set_animation_offset_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("animation_offset_end", v)
     }
+    /// Frames per second.
     pub fn get_fps(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fps")?;
         x.extract()

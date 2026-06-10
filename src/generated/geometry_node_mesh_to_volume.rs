@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create a fog volume with the shape of the input mesh's surface.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeMeshToVolume<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

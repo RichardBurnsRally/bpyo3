@@ -15,13 +15,21 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RigidbodyConstraintTypeItems {
+    /// Glue rigid bodies together.
     Fixed,
+    /// Constrain rigid bodies to move around common pivot point.
     Point,
+    /// Restrict rigid body rotation to one axis.
     Hinge,
+    /// Restrict rigid body translation to one axis.
     Slider,
+    /// Restrict rigid body translation and rotation to one axis.
     Piston,
+    /// Restrict translation and rotation to specified axes.
     Generic,
+    /// Restrict translation and rotation to specified axes with springs.
     GenericSpring,
+    /// Drive rigid body around or along an axis.
     Motor,
 }
 impl RigidbodyConstraintTypeItems {

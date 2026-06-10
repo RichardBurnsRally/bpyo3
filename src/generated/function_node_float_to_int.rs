@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Convert the given floating-point number to an integer, with a choice of methods.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeFloatToInt<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -66,10 +67,12 @@ impl<'py> FunctionNodeFloatToInt<'py> {
   pub fn unbind(self) -> FunctionNodeFloatToIntPy {
      FunctionNodeFloatToIntPy(self.0.unbind())
   }
+    /// Method used to convert the float to an integer.
     pub fn get_rounding_mode(&self) -> PyResult<NodeFloatToIntItems> {
         let x = self.bound().getattr("rounding_mode")?;
         x.extract()
     }
+    /// Method used to convert the float to an integer.
     pub fn set_rounding_mode(&self, v: NodeFloatToIntItems) -> PyResult<()> {
         self.bound().setattr("rounding_mode", v)
     }

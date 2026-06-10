@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushCurvesSculptSettingsDensityMode {
+    /// Either add or remove curves depending on the minimum distance of the curves under the cursor.
     Auto,
+    /// Add new curves between existing curves, taking the minimum distance into account.
     Add,
+    /// Remove curves whose root points are too close.
     Remove,
 }
 impl BrushCurvesSculptSettingsDensityMode {

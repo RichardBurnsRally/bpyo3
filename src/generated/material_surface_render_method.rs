@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MaterialSurfaceRenderMethod {
+    /// Allows for grayscale hashed transparency, and compatible with render passes and raytracing. Also known as deferred rendering..
     Dithered,
+    /// Allows for colored transparency, but incompatible with render passes and raytracing. Also known as forward rendering..
     Blended,
 }
 impl MaterialSurfaceRenderMethod {

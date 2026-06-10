@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GreasePencilBuildModifierMode {
+    /// Strokes appear/disappear one after the other, but only a single one changes at a time.
     Sequential,
+    /// Multiple strokes appear/disappear at once.
     Concurrent,
+    /// Builds only new strokes (assuming 'additive' drawing).
     Additive,
 }
 impl GreasePencilBuildModifierMode {

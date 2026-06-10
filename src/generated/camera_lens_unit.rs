@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CameraLensUnit {
+    /// Specify focal length of the lens in millimeters.
     Millimeters,
+    /// Specify the lens as the field of view's angle.
     Fov,
 }
 impl CameraLensUnit {

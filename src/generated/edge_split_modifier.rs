@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Edge splitting modifier to create sharp edges.
 #[derive(Clone, Debug)]
 pub struct EdgeSplitModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,24 +64,30 @@ impl<'py> EdgeSplitModifier<'py> {
   pub fn unbind(self) -> EdgeSplitModifierPy {
      EdgeSplitModifierPy(self.0.unbind())
   }
+    /// Angle above which to split edges.
     pub fn get_split_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("split_angle")?;
         x.extract()
     }
+    /// Angle above which to split edges.
     pub fn set_split_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("split_angle", v)
     }
+    /// Split edges with high angle between faces.
     pub fn get_use_edge_angle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_edge_angle")?;
         x.extract()
     }
+    /// Split edges with high angle between faces.
     pub fn set_use_edge_angle(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_edge_angle", v)
     }
+    /// Split edges that are marked as sharp.
     pub fn get_use_edge_sharp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_edge_sharp")?;
         x.extract()
     }
+    /// Split edges that are marked as sharp.
     pub fn set_use_edge_sharp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_edge_sharp", v)
     }

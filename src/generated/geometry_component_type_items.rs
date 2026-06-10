@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryComponentTypeItems {
+    /// Mesh component containing point, corner, edge and face data.
     Mesh,
+    /// Point cloud component containing only point data.
     Pointcloud,
+    /// Curve component containing spline and control point data.
     Curve,
+    /// Instances of objects or collections.
     Instances,
+    /// Grease Pencil component containing layers and curves data.
     Greasepencil,
 }
 impl GeometryComponentTypeItems {

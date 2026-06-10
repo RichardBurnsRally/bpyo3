@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Self-contained rigid body simulation environment and settings.
 #[derive(Clone, Debug)]
 pub struct RigidBodyWorld<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,52 +63,66 @@ impl<'py> RigidBodyWorld<'py> {
   pub fn unbind(self) -> RigidBodyWorldPy {
      RigidBodyWorldPy(self.0.unbind())
   }
+    /// Collection containing objects participating in this simulation.
     pub fn get_collection(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("collection")?;
         x.extract()
     }
+    /// Collection containing objects participating in this simulation.
     pub fn set_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
         self.bound().setattr("collection", v)
     }
+    /// Collection containing rigid body constraint objects.
     pub fn get_constraints(&self) -> PyResult<Option<Collection<'py>>> {
         let x = self.bound().getattr("constraints")?;
         x.extract()
     }
+    /// Collection containing rigid body constraint objects.
     pub fn set_constraints(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
         self.bound().setattr("constraints", v)
     }
+    /// Simulation will be evaluated.
     pub fn get_enabled(&self) -> PyResult<bool> {
         let x = self.bound().getattr("enabled")?;
         x.extract()
     }
+    /// Simulation will be evaluated.
     pub fn set_enabled(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("enabled", v)
     }
+    /// Change the speed of the simulation.
     pub fn get_time_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time_scale")?;
         x.extract()
     }
+    /// Change the speed of the simulation.
     pub fn set_time_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("time_scale", v)
     }
+    /// Number of simulation steps taken per frame (higher values are more accurate but slower).
     pub fn get_substeps_per_frame(&self) -> PyResult<i64> {
         let x = self.bound().getattr("substeps_per_frame")?;
         x.extract()
     }
+    /// Number of simulation steps taken per frame (higher values are more accurate but slower).
     pub fn set_substeps_per_frame(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("substeps_per_frame", v)
     }
+    /// Number of constraint solver iterations made per simulation step (higher values are more accurate but slower).
     pub fn get_solver_iterations(&self) -> PyResult<i64> {
         let x = self.bound().getattr("solver_iterations")?;
         x.extract()
     }
+    /// Number of constraint solver iterations made per simulation step (higher values are more accurate but slower).
     pub fn set_solver_iterations(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("solver_iterations", v)
     }
+    /// Reduce extra velocity that can build up when objects collide (lowers simulation stability a little so use only when necessary).
     pub fn get_use_split_impulse(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_split_impulse")?;
         x.extract()
     }
+    /// Reduce extra velocity that can build up when objects collide (lowers simulation stability a little so use only when necessary).
     pub fn set_use_split_impulse(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_split_impulse", v)
     }
@@ -125,6 +140,7 @@ impl<'py> RigidBodyWorld<'py> {
         }
         x.extract()
     }
+    /// Sweep test convex rigidbody against the current rigidbody world.
     pub fn convex_sweep_test(
         &self,
         object: &Object<'py>,

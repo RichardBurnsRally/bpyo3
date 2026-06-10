@@ -150,6 +150,7 @@ impl BpyPropCollectionTarget for SetCurvesTarget {
     }
 }
 
+/// Hair data-block for hair curves.
 #[derive(Clone, Debug)]
 pub struct Curves<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -200,10 +201,12 @@ impl<'py> Curves<'py> {
   pub fn unbind(self) -> CurvesPy {
      CurvesPy(self.0.unbind())
   }
+    /// All curves in the data-block.
     pub fn get_curves(&self) -> PyResult<BpyPropCollection<'py, CurveSlice<'py>>> {
         let x = self.bound().getattr("curves")?;
         x.extract()
     }
+    /// Control points of all curves.
     pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, CurvePoint<'py>>> {
         let x = self.bound().getattr("points")?;
         x.extract()
@@ -216,6 +219,7 @@ impl<'py> Curves<'py> {
         let x = self.bound().getattr("curve_offset_data")?;
         x.extract()
     }
+    /// The curve normal value at each of the curve's control points.
     pub fn get_normals(&self) -> PyResult<BpyPropCollection<'py, FloatVectorValueReadOnly<'py>>> {
         let x = self.bound().getattr("normals")?;
         x.extract()
@@ -224,38 +228,48 @@ impl<'py> Curves<'py> {
         let x = self.bound().getattr("materials")?;
         x.extract()
     }
+    /// Mesh object that the curves can be attached to.
     pub fn get_surface(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("surface")?;
         x.extract()
     }
+    /// Mesh object that the curves can be attached to.
     pub fn set_surface(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("surface", v)
     }
+    /// The name of the attribute on the surface mesh used to define the attachment of each curve.
     pub fn get_surface_uv_map(&self) -> PyResult<String> {
         let x = self.bound().getattr("surface_uv_map")?;
         x.extract()
     }
+    /// The name of the attribute on the surface mesh used to define the attachment of each curve.
     pub fn set_surface_uv_map(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("surface_uv_map", v)
     }
+    /// Enable symmetry in the X axis.
     pub fn get_use_mirror_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mirror_x")?;
         x.extract()
     }
+    /// Enable symmetry in the X axis.
     pub fn set_use_mirror_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mirror_x", v)
     }
+    /// Enable symmetry in the Y axis.
     pub fn get_use_mirror_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mirror_y")?;
         x.extract()
     }
+    /// Enable symmetry in the Y axis.
     pub fn set_use_mirror_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mirror_y", v)
     }
+    /// Enable symmetry in the Z axis.
     pub fn get_use_mirror_z(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mirror_z")?;
         x.extract()
     }
+    /// Enable symmetry in the Z axis.
     pub fn set_use_mirror_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mirror_z", v)
     }
@@ -266,28 +280,35 @@ impl<'py> Curves<'py> {
     pub fn set_selection_domain(&self, v: AttributeCurvesDomainItems) -> PyResult<()> {
         self.bound().setattr("selection_domain", v)
     }
+    /// Enable collision with the surface while sculpting.
     pub fn get_use_sculpt_collision(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sculpt_collision")?;
         x.extract()
     }
+    /// Enable collision with the surface while sculpting.
     pub fn set_use_sculpt_collision(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sculpt_collision", v)
     }
+    /// Distance to keep the curves away from the surface.
     pub fn get_surface_collision_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("surface_collision_distance")?;
         x.extract()
     }
+    /// Distance to keep the curves away from the surface.
     pub fn set_surface_collision_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("surface_collision_distance", v)
     }
+    /// Geometry attributes.
     pub fn get_attributes(&self) -> PyResult<AttributeGroupCurves<'py>> {
         let x = self.bound().getattr("attributes")?;
         x.extract()
     }
+    /// Geometry color attributes.
     pub fn get_color_attributes(&self) -> PyResult<AttributeGroupCurves<'py>> {
         let x = self.bound().getattr("color_attributes")?;
         x.extract()
     }
+    /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         if x.is_none() {
@@ -295,6 +316,7 @@ impl<'py> Curves<'py> {
         }
         x.extract()
     }
+    /// add_curves.
     pub fn add_curves(
         &self,
         sizes: [i64; 1],
@@ -307,6 +329,7 @@ impl<'py> Curves<'py> {
         let result = self.bound().call_method("add_curves", args, None)?;
         Ok(())
     }
+    /// Remove all curves. If indices are provided, remove only the curves with the given indices..
     pub fn remove_curves(
         &self,
         indices: Option<[i64; 1]>,
@@ -322,6 +345,7 @@ impl<'py> Curves<'py> {
         let result = self.bound().call_method("remove_curves", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Resize all existing curves. If indices are provided, resize only the curves with the given indices. If the new size for a curve is smaller, the curve is trimmed. If the new size for a curve is larger, the new end values are default initialized..
     pub fn resize_curves(
         &self,
         sizes: [i64; 1],
@@ -339,6 +363,7 @@ impl<'py> Curves<'py> {
         let result = self.bound().call_method("resize_curves", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Reorder the curves by the new indices..
     pub fn reorder_curves(
         &self,
         new_indices: [i64; 1],
@@ -351,6 +376,7 @@ impl<'py> Curves<'py> {
         let result = self.bound().call_method("reorder_curves", args, None)?;
         Ok(())
     }
+    /// Set the curve type. If indices are provided, set only the types with the given curve indices..
     pub fn set_types(
         &self,
         type_: Option<CurvesTypeItems>,
@@ -370,6 +396,7 @@ impl<'py> Curves<'py> {
         let result = self.bound().call_method("set_types", args, Some(&kwargs))?;
         Ok(())
     }
+    /// unit_test_compare.
     pub fn unit_test_compare(
         &self,
         curves: Option<&Curves<'py>>,

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve a UV map from the geometry, or the default fallback if none is specified.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeUVMap<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,17 +66,21 @@ impl<'py> ShaderNodeUVMap<'py> {
   pub fn unbind(self) -> ShaderNodeUVMapPy {
      ShaderNodeUVMapPy(self.0.unbind())
   }
+    /// Use the parent of the instance object if possible.
     pub fn get_from_instancer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("from_instancer")?;
         x.extract()
     }
+    /// Use the parent of the instance object if possible.
     pub fn set_from_instancer(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("from_instancer", v)
     }
+    /// UV coordinates to be used for mapping.
     pub fn get_uv_map(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_map")?;
         x.extract()
     }
+    /// UV coordinates to be used for mapping.
     pub fn set_uv_map(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("uv_map", v)
     }

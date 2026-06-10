@@ -130,6 +130,7 @@ impl BpyPropCollectionTarget for SetParticleHairKeyTarget {
     }
 }
 
+/// Particle key for hair particle system.
 #[derive(Clone, Debug)]
 pub struct ParticleHairKey<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -179,34 +180,43 @@ impl<'py> ParticleHairKey<'py> {
   pub fn unbind(self) -> ParticleHairKeyPy {
      ParticleHairKeyPy(self.0.unbind())
   }
+    /// Relative time of key over hair length.
     pub fn get_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time")?;
         x.extract()
     }
+    /// Relative time of key over hair length.
     pub fn set_time(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("time", v)
     }
+    /// Weight for cloth simulation.
     pub fn get_weight(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight")?;
         x.extract()
     }
+    /// Weight for cloth simulation.
     pub fn set_weight(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight", v)
     }
+    /// Location of the hair key in object space.
     pub fn get_co(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("co")?;
         x.extract()
     }
+    /// Location of the hair key in object space.
     pub fn set_co(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("co", v)
     }
+    /// Location of the hair key in its local coordinate system, relative to the emitting face.
     pub fn get_co_local(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("co_local")?;
         x.extract()
     }
+    /// Location of the hair key in its local coordinate system, relative to the emitting face.
     pub fn set_co_local(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("co_local", v)
     }
+    /// Obtain hairkey location with particle and modifier data.
     pub fn co_object(
         &self,
         object: &Object<'py>,
@@ -223,6 +233,7 @@ impl<'py> ParticleHairKey<'py> {
         let result = self.bound().call_method("co_object", args, None)?;
         Ok(result.extract()?)
     }
+    /// Set hairkey location with particle and modifier data.
     pub fn co_object_set(
         &self,
         object: &Object<'py>,

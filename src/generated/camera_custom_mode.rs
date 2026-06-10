@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CameraCustomMode {
+    /// Use internal text data-block.
     Internal,
+    /// Use external file.
     External,
 }
 impl CameraCustomMode {

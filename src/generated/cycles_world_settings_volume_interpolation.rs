@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesWorldSettingsVolumeInterpolation {
+    /// Good smoothness and speed.
     Linear,
+    /// Smoothed high quality interpolation, but slower.
     Cubic,
 }
 impl CyclesWorldSettingsVolumeInterpolation {

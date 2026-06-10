@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Combine any number of input strings.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeStringJoin<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// View Layer settings for EEVEE.
 #[derive(Clone, Debug)]
 pub struct ViewLayerEEVEE<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,31 +63,39 @@ impl<'py> ViewLayerEEVEE<'py> {
   pub fn unbind(self) -> ViewLayerEEVEEPy {
      ViewLayerEEVEEPy(self.0.unbind())
   }
+    /// Deliver volume direct light pass.
     pub fn get_use_pass_volume_direct(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_volume_direct")?;
         x.extract()
     }
+    /// Deliver volume direct light pass.
     pub fn set_use_pass_volume_direct(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_volume_direct", v)
     }
+    /// Deliver bloom pass (deprecated).
     pub fn get_use_pass_bloom(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_bloom")?;
         x.extract()
     }
+    /// Deliver bloom pass (deprecated).
     pub fn set_use_pass_bloom(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_bloom", v)
     }
+    /// Deliver alpha blended surfaces in a separate pass.
     pub fn get_use_pass_transparent(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pass_transparent")?;
         x.extract()
     }
+    /// Deliver alpha blended surfaces in a separate pass.
     pub fn set_use_pass_transparent(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pass_transparent", v)
     }
+    /// Distance of object that contribute to the ambient occlusion effect.
     pub fn get_ambient_occlusion_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ambient_occlusion_distance")?;
         x.extract()
     }
+    /// Distance of object that contribute to the ambient occlusion effect.
     pub fn set_ambient_occlusion_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ambient_occlusion_distance", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of f-curve groups.
 #[derive(Clone, Debug)]
 pub struct ActionChannelbagGroups<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> ActionChannelbagGroups<'py> {
   pub fn unbind(self) -> ActionChannelbagGroupsPy {
      ActionChannelbagGroupsPy(self.0.unbind())
   }
+    /// Create a new action group and add it to the action.
     pub fn new(
         &self,
         name: &str,
@@ -74,6 +76,7 @@ impl<'py> ActionChannelbagGroups<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove action group.
     pub fn remove(
         &self,
         action_group: &ActionGroup<'py>,

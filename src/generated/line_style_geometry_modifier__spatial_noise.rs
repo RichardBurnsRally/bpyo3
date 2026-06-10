@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Add spatial noise to stroke backbone geometry.
 #[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_SpatialNoise<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,56 +65,71 @@ impl<'py> LineStyleGeometryModifier_SpatialNoise<'py> {
   pub fn unbind(self) -> LineStyleGeometryModifier_SpatialNoisePy {
      LineStyleGeometryModifier_SpatialNoisePy(self.0.unbind())
   }
+    /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
+    /// True if the modifier tab is expanded.
     pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
+    /// True if the modifier tab is expanded.
     pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
+    /// Amplitude of the spatial noise.
     pub fn get_amplitude(&self) -> PyResult<f32> {
         let x = self.bound().getattr("amplitude")?;
         x.extract()
     }
+    /// Amplitude of the spatial noise.
     pub fn set_amplitude(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("amplitude", v)
     }
+    /// Scale of the spatial noise.
     pub fn get_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
+    /// Scale of the spatial noise.
     pub fn set_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
+    /// Number of octaves (i.e., the amount of detail of the spatial noise).
     pub fn get_octaves(&self) -> PyResult<i64> {
         let x = self.bound().getattr("octaves")?;
         x.extract()
     }
+    /// Number of octaves (i.e., the amount of detail of the spatial noise).
     pub fn set_octaves(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("octaves", v)
     }
+    /// If true, the spatial noise is smooth.
     pub fn get_smooth(&self) -> PyResult<bool> {
         let x = self.bound().getattr("smooth")?;
         x.extract()
     }
+    /// If true, the spatial noise is smooth.
     pub fn set_smooth(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("smooth", v)
     }
+    /// If true, the spatial noise does not show any coherence.
     pub fn get_use_pure_random(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pure_random")?;
         x.extract()
     }
+    /// If true, the spatial noise does not show any coherence.
     pub fn set_use_pure_random(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_pure_random", v)
     }

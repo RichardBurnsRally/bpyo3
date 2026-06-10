@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Provide a vector value that can be connected to other nodes in the tree.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeInputVector<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -120,6 +120,7 @@ impl BpyPropCollectionTarget for SetActionSlotTarget {
     }
 }
 
+/// Identifier for a set of channels in this Action, that can be used by a data-block to specify what it gets animated by.
 #[derive(Clone, Debug)]
 pub struct ActionSlot<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -169,17 +170,21 @@ impl<'py> ActionSlot<'py> {
   pub fn unbind(self) -> ActionSlotPy {
      ActionSlotPy(self.0.unbind())
   }
+    /// Used when connecting an Action to a data-block, to find the correct slot handle. This is the display name, prefixed by two characters determined by the slot's ID type.
     pub fn get_identifier(&self) -> PyResult<String> {
         let x = self.bound().getattr("identifier")?;
         x.extract()
     }
+    /// Used when connecting an Action to a data-block, to find the correct slot handle. This is the display name, prefixed by two characters determined by the slot's ID type.
     pub fn set_identifier(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("identifier", v)
     }
+    /// Type of data-block that this slot is intended to animate; can be set when 'UNSPECIFIED' but is otherwise read-only.
     pub fn get_target_id_type(&self) -> PyResult<ActionSlotTargetIdType> {
         let x = self.bound().getattr("target_id_type")?;
         x.extract()
     }
+    /// Type of data-block that this slot is intended to animate; can be set when 'UNSPECIFIED' but is otherwise read-only.
     pub fn set_target_id_type(&self, v: ActionSlotTargetIdType) -> PyResult<()> {
         self.bound().setattr("target_id_type", v)
     }
@@ -187,35 +192,44 @@ impl<'py> ActionSlot<'py> {
         let x = self.bound().getattr("target_id_type_icon")?;
         x.extract()
     }
+    /// Name of the slot, for display in the user interface. This name combined with the slot's data-block type is unique within its Action.
     pub fn get_name_display(&self) -> PyResult<String> {
         let x = self.bound().getattr("name_display")?;
         x.extract()
     }
+    /// Name of the slot, for display in the user interface. This name combined with the slot's data-block type is unique within its Action.
     pub fn set_name_display(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name_display", v)
     }
+    /// Number specific to this Slot, unique within the Action. This is used, for example, on a ActionKeyframeStrip to look up the ActionChannelbag for this Slot.
     pub fn get_handle(&self) -> PyResult<i64> {
         let x = self.bound().getattr("handle")?;
         x.extract()
     }
+    /// Whether this is the active slot, can be set by assigning to action.slots.active.
     pub fn get_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Selection state of the slot.
     pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
+    /// Selection state of the slot.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
+    /// Expanded state of the slot.
     pub fn get_show_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_expanded")?;
         x.extract()
     }
+    /// Expanded state of the slot.
     pub fn set_show_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_expanded", v)
     }
+    /// Return the data-blocks that are animated by this slot of this action.
     pub fn users(
         &self,
     ) -> PyResult<(BpyPropCollection<'py, SomeID<'py>>)>
@@ -226,6 +240,7 @@ impl<'py> ActionSlot<'py> {
         let result = self.bound().call_method("users", args, None)?;
         Ok(result.extract()?)
     }
+    /// Duplicate this slot, including all the animation data associated with it.
     pub fn duplicate(
         &self,
     ) -> PyResult<(ActionSlot<'py>)>

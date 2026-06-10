@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GreasePencilLengthModifierMode {
+    /// Length in ratio to the stroke's length.
     Relative,
+    /// Length in geometry space.
     Absolute,
 }
 impl GreasePencilLengthModifierMode {

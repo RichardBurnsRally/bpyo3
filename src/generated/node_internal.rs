@@ -66,6 +66,7 @@ impl<'py> NodeInternal<'py> {
   }
 }
 pub trait IsNodeInternal<'py>: IsNode<'py> {
+    /// If non-null output is returned, the node can be added to the tree.
     fn poll_instance<T0>(
         &self,
         node_tree: &T0,
@@ -80,6 +81,7 @@ pub trait IsNodeInternal<'py>: IsNode<'py> {
         let result = self.bound().call_method("poll_instance", args, None)?;
         Ok(result.extract()?)
     }
+    /// Update on node graph topology changes (adding or removing nodes and links).
     fn update(
         &self,
     ) -> PyResult<()>
@@ -90,6 +92,7 @@ pub trait IsNodeInternal<'py>: IsNode<'py> {
         let result = self.bound().call_method("update", args, None)?;
         Ok(())
     }
+    /// Draw node buttons.
     fn draw_buttons(
         &self,
         context: &Context<'py>,
@@ -104,6 +107,7 @@ pub trait IsNodeInternal<'py>: IsNode<'py> {
         let result = self.bound().call_method("draw_buttons", args, None)?;
         Ok(())
     }
+    /// Draw node buttons in the sidebar.
     fn draw_buttons_ext(
         &self,
         context: &Context<'py>,

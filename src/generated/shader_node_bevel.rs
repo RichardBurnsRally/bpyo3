@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generates normals with round corners. Note: only supported in Cycles, and may slow down renders.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBevel<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeBevel<'py> {
   pub fn unbind(self) -> ShaderNodeBevelPy {
      ShaderNodeBevelPy(self.0.unbind())
   }
+    /// Number of rays to trace per shader evaluation.
     pub fn get_samples(&self) -> PyResult<i64> {
         let x = self.bound().getattr("samples")?;
         x.extract()
     }
+    /// Number of rays to trace per shader evaluation.
     pub fn set_samples(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("samples", v)
     }

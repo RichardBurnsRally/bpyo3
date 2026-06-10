@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Set color and opacity attributes on Grease Pencil geometry.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetGreasePencilColor<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

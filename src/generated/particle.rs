@@ -310,6 +310,7 @@ impl BpyPropCollectionTarget for SetParticleTarget {
     }
 }
 
+/// Particle in a particle system.
 #[derive(Clone, Debug)]
 pub struct Particle<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -466,6 +467,7 @@ impl<'py> Particle<'py> {
     pub fn set_alive_state(&self, v: ParticleAliveState) -> PyResult<()> {
         self.bound().setattr("alive_state", v)
     }
+    /// Obtain UV coordinates for a particle on an evaluated mesh..
     pub fn uv_on_emitter(
         &self,
         modifier: &ParticleSystemModifier<'py>,

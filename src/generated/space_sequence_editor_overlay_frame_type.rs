@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceSequenceEditorOverlayFrameType {
+    /// Show rectangle area overlay.
     Rectangle,
+    /// Show reference frame only.
     Reference,
+    /// Show current frame only.
     Current,
 }
 impl SpaceSequenceEditorOverlayFrameType {

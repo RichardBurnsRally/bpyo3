@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeTrimCurveMode {
+    /// Find the endpoint positions using a factor of each spline's length.
     Factor,
+    /// Find the endpoint positions using a length from the start of each spline.
     Length,
 }
 impl GeometryNodeTrimCurveMode {

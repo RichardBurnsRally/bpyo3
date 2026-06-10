@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ImageStripAlphaMode {
+    /// RGB channels in transparent pixels are unaffected by the alpha channel.
     Straight,
+    /// RGB channels in transparent pixels are multiplied by the alpha channel.
     Premul,
 }
 impl ImageStripAlphaMode {

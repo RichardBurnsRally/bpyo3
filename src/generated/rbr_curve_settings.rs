@@ -77,17 +77,21 @@ impl<'py> RBRCurveSettings<'py> {
         }
         x.extract()
     }
+    /// Multiplier for the render distance, only required if the 1000m blender limit is too small.
     pub fn get_render_distance_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("render_distance_scale")?;
         x.extract()
     }
+    /// Multiplier for the render distance, only required if the 1000m blender limit is too small.
     pub fn set_render_distance_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("render_distance_scale", v)
     }
+    /// Blender viewport visible distance.
     pub fn get_alpha_far(&self) -> PyResult<f32> {
         let x = self.bound().getattr("alpha_far")?;
         x.extract()
     }
+    /// Blender viewport visible distance.
     pub fn set_alpha_far(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("alpha_far", v)
     }

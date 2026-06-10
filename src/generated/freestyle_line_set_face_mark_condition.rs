@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FreestyleLineSetFaceMarkCondition {
+    /// Select a feature edge if either of its adjacent faces is marked.
     One,
+    /// Select a feature edge if both of its adjacent faces are marked.
     Both,
 }
 impl FreestyleLineSetFaceMarkCondition {

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ParticleBrushPuffMode {
+    /// Make hairs more puffy.
     Add,
+    /// Make hairs less puffy.
     Sub,
 }
 impl ParticleBrushPuffMode {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// File browser space data.
 #[derive(Clone, Debug)]
 pub struct SpaceFileBrowser<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -84,13 +85,16 @@ impl<'py> SpaceFileBrowser<'py> {
     pub fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_region_ui", v)
     }
+    /// Type of the File Editor view (regular file browsing or asset browsing).
     pub fn get_browse_mode(&self) -> PyResult<SpaceFileBrowseModeItems> {
         let x = self.bound().getattr("browse_mode")?;
         x.extract()
     }
+    /// Type of the File Editor view (regular file browsing or asset browsing).
     pub fn set_browse_mode(&self, v: SpaceFileBrowseModeItems) -> PyResult<()> {
         self.bound().setattr("browse_mode", v)
     }
+    /// Parameters and Settings for the Filebrowser.
     pub fn get_params(&self) -> PyResult<FileSelectParams<'py>> {
         let x = self.bound().getattr("params")?;
         if x.is_none() {
@@ -112,39 +116,49 @@ impl<'py> SpaceFileBrowser<'py> {
         }
         x.extract()
     }
+    /// System's folders (usually root, available hard drives, etc).
     pub fn get_system_folders(&self) -> PyResult<BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>> {
         let x = self.bound().getattr("system_folders")?;
         x.extract()
     }
+    /// Index of active system folder (-1 if none).
     pub fn get_system_folders_active(&self) -> PyResult<i64> {
         let x = self.bound().getattr("system_folders_active")?;
         x.extract()
     }
+    /// Index of active system folder (-1 if none).
     pub fn set_system_folders_active(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("system_folders_active", v)
     }
+    /// System's bookmarks.
     pub fn get_system_bookmarks(&self) -> PyResult<BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>> {
         let x = self.bound().getattr("system_bookmarks")?;
         x.extract()
     }
+    /// Index of active system bookmark (-1 if none).
     pub fn get_system_bookmarks_active(&self) -> PyResult<i64> {
         let x = self.bound().getattr("system_bookmarks_active")?;
         x.extract()
     }
+    /// Index of active system bookmark (-1 if none).
     pub fn set_system_bookmarks_active(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("system_bookmarks_active", v)
     }
+    /// User's bookmarks.
     pub fn get_bookmarks(&self) -> PyResult<Option<BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>>> {
         let x = self.bound().getattr("bookmarks")?;
         x.extract()
     }
+    /// User's bookmarks.
     pub fn set_bookmarks(&self, v: Option<&BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>>) -> PyResult<()> {
         self.bound().setattr("bookmarks", v)
     }
+    /// Index of active bookmark (-1 if none).
     pub fn get_bookmarks_active(&self) -> PyResult<i64> {
         let x = self.bound().getattr("bookmarks_active")?;
         x.extract()
     }
+    /// Index of active bookmark (-1 if none).
     pub fn set_bookmarks_active(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("bookmarks_active", v)
     }
@@ -155,13 +169,16 @@ impl<'py> SpaceFileBrowser<'py> {
     pub fn set_recent_folders(&self, v: Option<&BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>>) -> PyResult<()> {
         self.bound().setattr("recent_folders", v)
     }
+    /// Index of active recent folder (-1 if none).
     pub fn get_recent_folders_active(&self) -> PyResult<i64> {
         let x = self.bound().getattr("recent_folders_active")?;
         x.extract()
     }
+    /// Index of active recent folder (-1 if none).
     pub fn set_recent_folders_active(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("recent_folders_active", v)
     }
+    /// Activate and select the asset entry that represents the given ID.
     pub fn activate_asset_by_id<T0>(
         &self,
         id_to_activate: &T0,
@@ -181,6 +198,7 @@ impl<'py> SpaceFileBrowser<'py> {
         let result = self.bound().call_method("activate_asset_by_id", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Set active file and add to selection based on relative path to current File Browser directory.
     pub fn activate_file_by_relative_path(
         &self,
         relative_path: Option<&str>,
@@ -196,6 +214,7 @@ impl<'py> SpaceFileBrowser<'py> {
         let result = self.bound().call_method("activate_file_by_relative_path", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Deselect all files.
     pub fn deselect_all(
         &self,
     ) -> PyResult<()>

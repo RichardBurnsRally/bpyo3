@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve a stable random identifier value from the "id" attribute on the point domain, or the index if the attribute does not exist.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputID<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

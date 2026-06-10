@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Construct a 4x4 matrix from its individual values.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeCombineMatrix<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

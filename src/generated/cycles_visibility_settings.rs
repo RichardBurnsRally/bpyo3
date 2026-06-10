@@ -63,45 +63,57 @@ impl<'py> CyclesVisibilitySettings<'py> {
   pub fn unbind(self) -> CyclesVisibilitySettingsPy {
      CyclesVisibilitySettingsPy(self.0.unbind())
   }
+    /// World visibility for camera rays.
     pub fn get_camera(&self) -> PyResult<bool> {
         let x = self.bound().getattr("camera")?;
         x.extract()
     }
+    /// World visibility for camera rays.
     pub fn set_camera(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("camera", v)
     }
+    /// World visibility for diffuse reflection rays.
     pub fn get_diffuse(&self) -> PyResult<bool> {
         let x = self.bound().getattr("diffuse")?;
         x.extract()
     }
+    /// World visibility for diffuse reflection rays.
     pub fn set_diffuse(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("diffuse", v)
     }
+    /// World visibility for glossy reflection rays.
     pub fn get_glossy(&self) -> PyResult<bool> {
         let x = self.bound().getattr("glossy")?;
         x.extract()
     }
+    /// World visibility for glossy reflection rays.
     pub fn set_glossy(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("glossy", v)
     }
+    /// World visibility for transmission rays.
     pub fn get_transmission(&self) -> PyResult<bool> {
         let x = self.bound().getattr("transmission")?;
         x.extract()
     }
+    /// World visibility for transmission rays.
     pub fn set_transmission(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("transmission", v)
     }
+    /// World visibility for shadow rays.
     pub fn get_shadow(&self) -> PyResult<bool> {
         let x = self.bound().getattr("shadow")?;
         x.extract()
     }
+    /// World visibility for shadow rays.
     pub fn set_shadow(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("shadow", v)
     }
+    /// World visibility for volume scatter rays.
     pub fn get_scatter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("scatter")?;
         x.extract()
     }
+    /// World visibility for volume scatter rays.
     pub fn set_scatter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("scatter", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Compute the determinant of the given matrix.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeMatrixDeterminant<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Rearrange geometry elements, changing their indices.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSortElements<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

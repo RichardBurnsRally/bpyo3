@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FluidDomainSettingsCacheType {
+    /// Use the timeline to bake the scene.
     Replay,
+    /// Bake every stage of the simulation separately.
     Modular,
+    /// Bake all simulation settings at once.
     All,
 }
 impl FluidDomainSettingsCacheType {

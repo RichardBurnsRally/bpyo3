@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BevelModifierProfileType {
+    /// The profile can be a concave or convex curve.
     Superellipse,
+    /// The profile can be any arbitrary path between its endpoints.
     Custom,
 }
 impl BevelModifierProfileType {

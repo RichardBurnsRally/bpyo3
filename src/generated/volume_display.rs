@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Volume object display settings for 3D viewport.
 #[derive(Clone, Debug)]
 pub struct VolumeDisplay<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,38 +63,48 @@ impl<'py> VolumeDisplay<'py> {
   pub fn unbind(self) -> VolumeDisplayPy {
      VolumeDisplayPy(self.0.unbind())
   }
+    /// Thickness of volume display in the viewport.
     pub fn get_density(&self) -> PyResult<f32> {
         let x = self.bound().getattr("density")?;
         x.extract()
     }
+    /// Thickness of volume display in the viewport.
     pub fn set_density(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("density", v)
     }
+    /// Type of wireframe display.
     pub fn get_wireframe_type(&self) -> PyResult<VolumeDisplayWireframeType> {
         let x = self.bound().getattr("wireframe_type")?;
         x.extract()
     }
+    /// Type of wireframe display.
     pub fn set_wireframe_type(&self, v: VolumeDisplayWireframeType) -> PyResult<()> {
         self.bound().setattr("wireframe_type", v)
     }
+    /// Amount of detail for wireframe display.
     pub fn get_wireframe_detail(&self) -> PyResult<VolumeDisplayWireframeDetail> {
         let x = self.bound().getattr("wireframe_detail")?;
         x.extract()
     }
+    /// Amount of detail for wireframe display.
     pub fn set_wireframe_detail(&self, v: VolumeDisplayWireframeDetail) -> PyResult<()> {
         self.bound().setattr("wireframe_detail", v)
     }
+    /// Interpolation method to use for volumes in solid mode.
     pub fn get_interpolation_method(&self) -> PyResult<VolumeDisplayInterpolationMethod> {
         let x = self.bound().getattr("interpolation_method")?;
         x.extract()
     }
+    /// Interpolation method to use for volumes in solid mode.
     pub fn set_interpolation_method(&self, v: VolumeDisplayInterpolationMethod) -> PyResult<()> {
         self.bound().setattr("interpolation_method", v)
     }
+    /// Perform a single slice of the domain object.
     pub fn get_use_slice(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_slice")?;
         x.extract()
     }
+    /// Perform a single slice of the domain object.
     pub fn set_use_slice(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_slice", v)
     }
@@ -104,10 +115,12 @@ impl<'py> VolumeDisplay<'py> {
     pub fn set_slice_axis(&self, v: VolumeDisplaySliceAxis) -> PyResult<()> {
         self.bound().setattr("slice_axis", v)
     }
+    /// Position of the slice.
     pub fn get_slice_depth(&self) -> PyResult<f32> {
         let x = self.bound().getattr("slice_depth")?;
         x.extract()
     }
+    /// Position of the slice.
     pub fn set_slice_depth(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("slice_depth", v)
     }

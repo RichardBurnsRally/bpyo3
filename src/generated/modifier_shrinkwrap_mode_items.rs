@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ModifierShrinkwrapModeItems {
+    /// The point is constrained to the surface of the target object, with distance offset towards the original point location.
     OnSurface,
+    /// The point is constrained to be inside the target object.
     Inside,
+    /// The point is constrained to be outside the target object.
     Outside,
+    /// The point is constrained to the surface of the target object, with distance offset always to the outside, towards or away from the original location.
     OutsideSurface,
+    /// The point is constrained to the surface of the target object, with distance offset applied exactly along the target normal.
     AboveSurface,
 }
 impl ModifierShrinkwrapModeItems {

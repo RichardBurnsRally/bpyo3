@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve whether the nodes are being evaluated for the viewport rather than the final render.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeIsViewport<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

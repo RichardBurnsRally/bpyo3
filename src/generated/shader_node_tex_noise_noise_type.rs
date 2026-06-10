@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeTexNoiseNoiseType {
+    /// More uneven result (varies with location), more similar to a real terrain.
     Multifractal,
+    /// Create sharp peaks.
     RidgedMultifractal,
+    /// Create peaks and valleys with different roughness values.
     HybridMultifractal,
+    /// The standard fractal Perlin noise.
     Fbm,
+    /// Similar to Hybrid Multifractal creates a heterogeneous terrain, but with the likeness of river channels.
     HeteroTerrain,
 }
 impl ShaderNodeTexNoiseNoiseType {

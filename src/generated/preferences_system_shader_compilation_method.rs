@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesSystemShaderCompilationMethod {
+    /// Use threads for compiling shaders.
     Thread,
+    /// Use subprocesses for compiling shaders.
     Subprocess,
 }
 impl PreferencesSystemShaderCompilationMethod {

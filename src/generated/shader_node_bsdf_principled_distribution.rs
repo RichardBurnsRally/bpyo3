@@ -16,6 +16,7 @@ use super::*;
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeBsdfPrincipledDistribution {
     Ggx,
+    /// GGX with additional correction to account for multiple scattering, preserve energy and prevent unexpected darkening at high roughness.
     MultiGgx,
 }
 impl ShaderNodeBsdfPrincipledDistribution {

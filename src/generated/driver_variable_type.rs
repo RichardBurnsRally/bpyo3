@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum DriverVariableType {
+    /// Use the value from some RNA property.
     SingleProp,
+    /// Final transformation value of object or bone.
     Transforms,
+    /// Use the angle between two bones.
     RotationDiff,
+    /// Distance between two bones or objects.
     LocDiff,
+    /// Use the value from some RNA property within the current evaluation context.
     ContextProp,
 }
 impl DriverVariableType {

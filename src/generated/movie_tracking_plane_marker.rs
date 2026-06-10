@@ -112,6 +112,7 @@ impl BpyPropCollectionTarget for SetMovieTrackingPlaneMarkerTarget {
     }
 }
 
+/// Match-moving plane marker data for tracking.
 #[derive(Clone, Debug)]
 pub struct MovieTrackingPlaneMarker<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -161,24 +162,30 @@ impl<'py> MovieTrackingPlaneMarker<'py> {
   pub fn unbind(self) -> MovieTrackingPlaneMarkerPy {
      MovieTrackingPlaneMarkerPy(self.0.unbind())
   }
+    /// Frame number marker is keyframed on.
     pub fn get_frame(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame")?;
         x.extract()
     }
+    /// Frame number marker is keyframed on.
     pub fn set_frame(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame", v)
     }
+    /// Array of coordinates which represents UI rectangle corners in frame normalized coordinates.
     pub fn get_corners(&self) -> PyResult<[[f32; 2]; 4]> {
         let x = self.bound().getattr("corners")?;
         x.extract()
     }
+    /// Array of coordinates which represents UI rectangle corners in frame normalized coordinates.
     pub fn set_corners(&self, v: [[f32; 2]; 4]) -> PyResult<()> {
         self.bound().setattr("corners", v)
     }
+    /// Is marker muted for current frame.
     pub fn get_mute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mute")?;
         x.extract()
     }
+    /// Is marker muted for current frame.
     pub fn set_mute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mute", v)
     }

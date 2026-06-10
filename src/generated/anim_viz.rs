@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Settings for the visualization of motion.
 #[derive(Clone, Debug)]
 pub struct AnimViz<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> AnimViz<'py> {
   pub fn unbind(self) -> AnimVizPy {
      AnimVizPy(self.0.unbind())
   }
+    /// Motion Path settings for visualization.
     pub fn get_motion_path(&self) -> PyResult<AnimVizMotionPaths<'py>> {
         let x = self.bound().getattr("motion_path")?;
         if x.is_none() {

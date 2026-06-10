@@ -62,6 +62,7 @@ impl<'py> IDPropertyWrapPtr<'py> {
   pub fn unbind(self) -> IDPropertyWrapPtrPy {
      IDPropertyWrapPtrPy(self.0.unbind())
   }
+    /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.
     pub fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushSnakeHookDeformType {
+    /// Applies the brush falloff in the tip of the brush.
     Falloff,
+    /// Modifies the entire mesh using elastic deform.
     Elastic,
 }
 impl BrushSnakeHookDeformType {

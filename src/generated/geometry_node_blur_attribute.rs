@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Mix attribute values of neighboring elements.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeBlurAttribute<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SculptTransformMode {
+    /// Applies the transformation to all vertices in the mesh.
     AllVertices,
+    /// Applies the transformation simulating elasticity using the radius of the cursor.
     RadiusElastic,
 }
 impl SculptTransformMode {

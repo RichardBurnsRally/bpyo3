@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of NLA Tracks.
 #[derive(Clone, Debug)]
 pub struct NlaTracks<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,13 +63,16 @@ impl<'py> NlaTracks<'py> {
   pub fn unbind(self) -> NlaTracksPy {
      NlaTracksPy(self.0.unbind())
   }
+    /// Active NLA Track.
     pub fn get_active(&self) -> PyResult<Option<NlaTrack<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active NLA Track.
     pub fn set_active(&self, v: Option<&NlaTrack<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Add a new NLA Track.
     pub fn new(
         &self,
         prev: Option<&NlaTrack<'py>>,
@@ -84,6 +88,7 @@ impl<'py> NlaTracks<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove a NLA Track.
     pub fn remove(
         &self,
         track: &NlaTrack<'py>,

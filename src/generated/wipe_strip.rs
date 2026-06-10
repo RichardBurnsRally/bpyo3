@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Sequence strip creating a wipe transition.
 #[derive(Clone, Debug)]
 pub struct WipeStrip<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -68,6 +69,7 @@ impl<'py> WipeStrip<'py> {
         let x = self.bound().getattr("input_count")?;
         x.extract()
     }
+    /// First input for the effect strip.
     pub fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
         let x = self.bound().getattr("input_1")?;
         if x.is_none() {
@@ -75,12 +77,14 @@ impl<'py> WipeStrip<'py> {
         }
         x.extract()
     }
+    /// First input for the effect strip.
     pub fn set_input_1<T>(&self, v: &T) -> PyResult<()>
     where
         T: IsStrip<'py>,
     {
         self.bound().setattr("input_1", v.bound())
     }
+    /// Second input for the effect strip.
     pub fn get_input_2(&self) -> PyResult<SomeStrip<'py>> {
         let x = self.bound().getattr("input_2")?;
         if x.is_none() {
@@ -88,30 +92,37 @@ impl<'py> WipeStrip<'py> {
         }
         x.extract()
     }
+    /// Second input for the effect strip.
     pub fn set_input_2<T>(&self, v: &T) -> PyResult<()>
     where
         T: IsStrip<'py>,
     {
         self.bound().setattr("input_2", v.bound())
     }
+    /// Width of the blur for the transition, in percentage relative to the image size.
     pub fn get_blur_width(&self) -> PyResult<f32> {
         let x = self.bound().getattr("blur_width")?;
         x.extract()
     }
+    /// Width of the blur for the transition, in percentage relative to the image size.
     pub fn set_blur_width(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("blur_width", v)
     }
+    /// Angle of the transition.
     pub fn get_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle")?;
         x.extract()
     }
+    /// Angle of the transition.
     pub fn set_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle", v)
     }
+    /// Whether to fade in or out.
     pub fn get_direction(&self) -> PyResult<WipeStripDirection> {
         let x = self.bound().getattr("direction")?;
         x.extract()
     }
+    /// Whether to fade in or out.
     pub fn set_direction(&self, v: WipeStripDirection) -> PyResult<()> {
         self.bound().setattr("direction", v)
     }

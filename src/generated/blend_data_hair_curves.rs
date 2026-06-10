@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of hair curves.
 #[derive(Clone, Debug)]
 pub struct BlendDataHairCurves<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataHairCurves<'py> {
   pub fn unbind(self) -> BlendDataHairCurvesPy {
      BlendDataHairCurvesPy(self.0.unbind())
   }
+    /// Add a new hair to the main database.
     pub fn new(
         &self,
         name: &str,
@@ -74,6 +76,7 @@ impl<'py> BlendDataHairCurves<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a curves data-block from the current blendfile.
     pub fn remove(
         &self,
         curves: &Curves<'py>,
@@ -99,6 +102,7 @@ impl<'py> BlendDataHairCurves<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

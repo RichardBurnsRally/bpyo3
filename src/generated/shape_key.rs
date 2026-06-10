@@ -160,6 +160,7 @@ impl BpyPropCollectionTarget for SetShapeKeyTarget {
     }
 }
 
+/// Shape key in a shape keys data-block.
 #[derive(Clone, Debug)]
 pub struct ShapeKey<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -209,38 +210,48 @@ impl<'py> ShapeKey<'py> {
   pub fn unbind(self) -> ShapeKeyPy {
      ShapeKeyPy(self.0.unbind())
   }
+    /// Name of Shape Key.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Name of Shape Key.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Frame for absolute keys.
     pub fn get_frame(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame")?;
         x.extract()
     }
+    /// Value of shape key at the current frame.
     pub fn get_value(&self) -> PyResult<f32> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }
+    /// Value of shape key at the current frame.
     pub fn set_value(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("value", v)
     }
+    /// Interpolation type for absolute shape keys.
     pub fn get_interpolation(&self) -> PyResult<ShapeKeyInterpolation> {
         let x = self.bound().getattr("interpolation")?;
         x.extract()
     }
+    /// Interpolation type for absolute shape keys.
     pub fn set_interpolation(&self, v: ShapeKeyInterpolation) -> PyResult<()> {
         self.bound().setattr("interpolation", v)
     }
+    /// Vertex weight group, to blend with basis shape.
     pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
+    /// Vertex weight group, to blend with basis shape.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
+    /// Shape used as a relative key.
     pub fn get_relative_key(&self) -> PyResult<ShapeKey<'py>> {
         let x = self.bound().getattr("relative_key")?;
         if x.is_none() {
@@ -248,34 +259,43 @@ impl<'py> ShapeKey<'py> {
         }
         x.extract()
     }
+    /// Shape used as a relative key.
     pub fn set_relative_key(&self, v: &ShapeKey<'py>) -> PyResult<()> {
         self.bound().setattr("relative_key", v)
     }
+    /// Toggle this shape key.
     pub fn get_mute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mute")?;
         x.extract()
     }
+    /// Toggle this shape key.
     pub fn set_mute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mute", v)
     }
+    /// Protect the shape key from accidental sculpting and editing.
     pub fn get_lock_shape(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_shape")?;
         x.extract()
     }
+    /// Protect the shape key from accidental sculpting and editing.
     pub fn set_lock_shape(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_shape", v)
     }
+    /// Minimum for slider.
     pub fn get_slider_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("slider_min")?;
         x.extract()
     }
+    /// Minimum for slider.
     pub fn set_slider_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("slider_min", v)
     }
+    /// Maximum for slider.
     pub fn get_slider_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("slider_max")?;
         x.extract()
     }
+    /// Maximum for slider.
     pub fn set_slider_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("slider_max", v)
     }
@@ -283,10 +303,12 @@ impl<'py> ShapeKey<'py> {
         let x = self.bound().getattr("data")?;
         x.extract()
     }
+    /// Optimized access to shape keys point data, when using foreach_get/foreach_set accessors. Warning: Does not support legacy Curve shape keys..
     pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, ShapeKeyPoint<'py>>> {
         let x = self.bound().getattr("points")?;
         x.extract()
     }
+    /// Compute local space vertices' normals for this shape key.
     pub fn normals_vertex_get(
         &self,
     ) -> PyResult<(f32)>
@@ -297,6 +319,7 @@ impl<'py> ShapeKey<'py> {
         let result = self.bound().call_method("normals_vertex_get", args, None)?;
         Ok(result.extract()?)
     }
+    /// Compute local space faces' normals for this shape key.
     pub fn normals_polygon_get(
         &self,
     ) -> PyResult<(f32)>
@@ -307,6 +330,7 @@ impl<'py> ShapeKey<'py> {
         let result = self.bound().call_method("normals_polygon_get", args, None)?;
         Ok(result.extract()?)
     }
+    /// Compute local space face corners' normals for this shape key.
     pub fn normals_split_get(
         &self,
     ) -> PyResult<(f32)>

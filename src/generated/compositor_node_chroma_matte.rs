@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create matte based on chroma values.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeChromaMatte<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

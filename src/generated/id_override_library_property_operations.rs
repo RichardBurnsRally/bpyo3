@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of override operations.
 #[derive(Clone, Debug)]
 pub struct IDOverrideLibraryPropertyOperations<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> IDOverrideLibraryPropertyOperations<'py> {
   pub fn unbind(self) -> IDOverrideLibraryPropertyOperationsPy {
      IDOverrideLibraryPropertyOperationsPy(self.0.unbind())
   }
+    /// Add a new operation.
     pub fn add<T0, T1>(
         &self,
         operation: IDOverrideLibraryPropertyOperationsAddOperation,
@@ -106,6 +108,7 @@ impl<'py> IDOverrideLibraryPropertyOperations<'py> {
         let result = self.bound().call_method("add", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove and delete an operation.
     pub fn remove(
         &self,
         operation: &IDOverrideLibraryPropertyOperation<'py>,

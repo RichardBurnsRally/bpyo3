@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of fonts.
 #[derive(Clone, Debug)]
 pub struct BlendDataFonts<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataFonts<'py> {
   pub fn unbind(self) -> BlendDataFontsPy {
      BlendDataFontsPy(self.0.unbind())
   }
+    /// Load a new font into the main database.
     pub fn load(
         &self,
         filepath: &str,
@@ -79,6 +81,7 @@ impl<'py> BlendDataFonts<'py> {
         let result = self.bound().call_method("load", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove a font from the current blendfile.
     pub fn remove(
         &self,
         vfont: &VectorFont<'py>,
@@ -104,6 +107,7 @@ impl<'py> BlendDataFonts<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

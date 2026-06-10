@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FluidDomainSettingsCacheNoiseFormat {
+    /// Uni file format (.uni).
     Uni,
+    /// OpenVDB file format (.vdb).
     Openvdb,
+    /// Raw file format (.raw).
     Raw,
 }
 impl FluidDomainSettingsCacheNoiseFormat {

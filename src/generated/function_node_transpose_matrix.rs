@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Flip a matrix over its diagonal, turning columns into rows and vice-versa.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeTransposeMatrix<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

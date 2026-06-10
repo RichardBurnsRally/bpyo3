@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Arbitrary Output Variables. Provide custom render passes for arbitrary shader node outputs.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeOutputAOV<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeOutputAOV<'py> {
   pub fn unbind(self) -> ShaderNodeOutputAOVPy {
      ShaderNodeOutputAOVPy(self.0.unbind())
   }
+    /// Name of the AOV that this output writes to.
     pub fn get_aov_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("aov_name")?;
         x.extract()
     }
+    /// Name of the AOV that this output writes to.
     pub fn set_aov_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("aov_name", v)
     }

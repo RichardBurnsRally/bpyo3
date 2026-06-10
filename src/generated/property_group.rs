@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetPropertyGroupTarget {
     }
 }
 
+/// Group of ID properties.
 #[derive(Clone, Debug)]
 pub struct PropertyGroup<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -95,14 +96,18 @@ impl<'py> PropertyGroup<'py> {
      PropertyGroupPy(self.0.unbind())
   }
 }
+/// Group of ID properties.
 pub trait IsPropertyGroup<'py>: BpyStruct<'py> {
+    /// Unique name used in the code and scripting.
     fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Unique name used in the code and scripting.
     fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.
     fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,

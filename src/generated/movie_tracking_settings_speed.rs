@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MovieTrackingSettingsSpeed {
+    /// Track as fast as possible.
     Fastest,
+    /// Track with double speed.
     Double,
+    /// Track with realtime speed.
     Realtime,
+    /// Track with half of realtime speed.
     Half,
+    /// Track with quarter of realtime speed.
     Quarter,
 }
 impl MovieTrackingSettingsSpeed {

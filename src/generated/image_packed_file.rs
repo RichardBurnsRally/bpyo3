@@ -138,6 +138,7 @@ impl<'py> ImagePackedFile<'py> {
         let x = self.bound().getattr("tile_number")?;
         x.extract()
     }
+    /// Save the packed file to its filepath.
     pub fn save(
         &self,
     ) -> PyResult<()>

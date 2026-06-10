@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Geometry attribute that stores RGBA colors as positive integer values using 8-bits per channel.
 #[derive(Clone, Debug)]
 pub struct ByteColorAttribute<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -63,17 +63,21 @@ impl<'py> CyclesView3DShadingSettings<'py> {
   pub fn unbind(self) -> CyclesView3DShadingSettingsPy {
      CyclesView3DShadingSettingsPy(self.0.unbind())
   }
+    /// Render pass to show in the 3D Viewport.
     pub fn get_render_pass(&self) -> PyResult<CyclesView3DShadingSettingsRenderPass> {
         let x = self.bound().getattr("render_pass")?;
         x.extract()
     }
+    /// Render pass to show in the 3D Viewport.
     pub fn set_render_pass(&self, v: CyclesView3DShadingSettingsRenderPass) -> PyResult<()> {
         self.bound().setattr("render_pass", v)
     }
+    /// When using adaptive sampling highlight pixels which are being sampled.
     pub fn get_show_active_pixels(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_active_pixels")?;
         x.extract()
     }
+    /// When using adaptive sampling highlight pixels which are being sampled.
     pub fn set_show_active_pixels(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_active_pixels", v)
     }

@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FCurveBakeRemove {
+    /// Keep all keys.
     None,
+    /// Remove all keys within the defined range.
     InRange,
+    /// Remove all keys outside the defined range.
     OutRange,
+    /// Remove all existing keys.
     All,
 }
 impl FCurveBakeRemove {

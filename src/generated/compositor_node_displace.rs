@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Displace pixel position using an offset vector.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeDisplace<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

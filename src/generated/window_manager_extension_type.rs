@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum WindowManagerExtensionType {
+    /// Show all extension types.
     All,
+    /// Only show add-ons.
     Addon,
+    /// Only show themes.
     Theme,
 }
 impl WindowManagerExtensionType {

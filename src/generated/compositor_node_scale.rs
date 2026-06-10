@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Change the size of the image.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeScale<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -360,6 +360,7 @@ impl BpyPropCollectionTarget for SetKeyMapItemTarget {
     }
 }
 
+/// Item in a Key Map.
 #[derive(Clone, Debug)]
 pub struct KeyMapItem<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -409,17 +410,21 @@ impl<'py> KeyMapItem<'py> {
   pub fn unbind(self) -> KeyMapItemPy {
      KeyMapItemPy(self.0.unbind())
   }
+    /// Identifier of operator to call on input event.
     pub fn get_idname(&self) -> PyResult<String> {
         let x = self.bound().getattr("idname")?;
         x.extract()
     }
+    /// Identifier of operator to call on input event.
     pub fn set_idname(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("idname", v)
     }
+    /// Name of operator (translated) to call on input event.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Properties to set when the operator is called.
     pub fn get_properties(&self) -> PyResult<OperatorProperties<'py>> {
         let x = self.bound().getattr("properties")?;
         if x.is_none() {
@@ -427,17 +432,21 @@ impl<'py> KeyMapItem<'py> {
         }
         x.extract()
     }
+    /// Type of event mapping.
     pub fn get_map_type(&self) -> PyResult<KeyMapItemMapType> {
         let x = self.bound().getattr("map_type")?;
         x.extract()
     }
+    /// Type of event mapping.
     pub fn set_map_type(&self, v: KeyMapItemMapType) -> PyResult<()> {
         self.bound().setattr("map_type", v)
     }
+    /// Type of event.
     pub fn get_type(&self) -> PyResult<EventTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Type of event.
     pub fn set_type(&self, v: EventTypeItems) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
@@ -448,137 +457,175 @@ impl<'py> KeyMapItem<'py> {
     pub fn set_value(&self, v: EventValueItems) -> PyResult<()> {
         self.bound().setattr("value", v)
     }
+    /// The direction (only applies to drag events).
     pub fn get_direction(&self) -> PyResult<EventDirectionItems> {
         let x = self.bound().getattr("direction")?;
         x.extract()
     }
+    /// The direction (only applies to drag events).
     pub fn set_direction(&self, v: EventDirectionItems) -> PyResult<()> {
         self.bound().setattr("direction", v)
     }
+    /// ID of the item.
     pub fn get_id(&self) -> PyResult<i64> {
         let x = self.bound().getattr("id")?;
         x.extract()
     }
+    /// Any modifier keys pressed.
     pub fn get_any(&self) -> PyResult<bool> {
         let x = self.bound().getattr("any")?;
         x.extract()
     }
+    /// Any modifier keys pressed.
     pub fn set_any(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("any", v)
     }
+    /// Shift key pressed, -1 for any state.
     pub fn get_shift(&self) -> PyResult<i64> {
         let x = self.bound().getattr("shift")?;
         x.extract()
     }
+    /// Shift key pressed, -1 for any state.
     pub fn set_shift(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("shift", v)
     }
+    /// Control key pressed, -1 for any state.
     pub fn get_ctrl(&self) -> PyResult<i64> {
         let x = self.bound().getattr("ctrl")?;
         x.extract()
     }
+    /// Control key pressed, -1 for any state.
     pub fn set_ctrl(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("ctrl", v)
     }
+    /// Alt key pressed, -1 for any state.
     pub fn get_alt(&self) -> PyResult<i64> {
         let x = self.bound().getattr("alt")?;
         x.extract()
     }
+    /// Alt key pressed, -1 for any state.
     pub fn set_alt(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("alt", v)
     }
+    /// Operating system key pressed, -1 for any state.
     pub fn get_oskey(&self) -> PyResult<i64> {
         let x = self.bound().getattr("oskey")?;
         x.extract()
     }
+    /// Operating system key pressed, -1 for any state.
     pub fn set_oskey(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("oskey", v)
     }
+    /// Hyper key pressed, -1 for any state.
     pub fn get_hyper(&self) -> PyResult<i64> {
         let x = self.bound().getattr("hyper")?;
         x.extract()
     }
+    /// Hyper key pressed, -1 for any state.
     pub fn set_hyper(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("hyper", v)
     }
+    /// Shift key pressed.
     pub fn get_shift_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("shift_ui")?;
         x.extract()
     }
+    /// Shift key pressed.
     pub fn set_shift_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("shift_ui", v)
     }
+    /// Control key pressed.
     pub fn get_ctrl_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("ctrl_ui")?;
         x.extract()
     }
+    /// Control key pressed.
     pub fn set_ctrl_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("ctrl_ui", v)
     }
+    /// Alt key pressed.
     pub fn get_alt_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("alt_ui")?;
         x.extract()
     }
+    /// Alt key pressed.
     pub fn set_alt_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("alt_ui", v)
     }
+    /// Operating system key pressed.
     pub fn get_oskey_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("oskey_ui")?;
         x.extract()
     }
+    /// Operating system key pressed.
     pub fn set_oskey_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("oskey_ui", v)
     }
+    /// Hyper key pressed. An additional modifier which can be configured on Linux, typically replacing CapsLock.
     pub fn get_hyper_ui(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hyper_ui")?;
         x.extract()
     }
+    /// Hyper key pressed. An additional modifier which can be configured on Linux, typically replacing CapsLock.
     pub fn set_hyper_ui(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hyper_ui", v)
     }
+    /// Regular key pressed as a modifier.
     pub fn get_key_modifier(&self) -> PyResult<EventTypeItems> {
         let x = self.bound().getattr("key_modifier")?;
         x.extract()
     }
+    /// Regular key pressed as a modifier.
     pub fn set_key_modifier(&self, v: EventTypeItems) -> PyResult<()> {
         self.bound().setattr("key_modifier", v)
     }
+    /// Active on key-repeat events (when a key is held).
     pub fn get_repeat(&self) -> PyResult<bool> {
         let x = self.bound().getattr("repeat")?;
         x.extract()
     }
+    /// Active on key-repeat events (when a key is held).
     pub fn set_repeat(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("repeat", v)
     }
+    /// Show key map event and property details in the user interface.
     pub fn get_show_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_expanded")?;
         x.extract()
     }
+    /// Show key map event and property details in the user interface.
     pub fn set_show_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_expanded", v)
     }
+    /// The value this event translates to in a modal keymap.
     pub fn get_propvalue(&self) -> PyResult<KeymapPropvalueItems> {
         let x = self.bound().getattr("propvalue")?;
         x.extract()
     }
+    /// The value this event translates to in a modal keymap.
     pub fn set_propvalue(&self, v: KeymapPropvalueItems) -> PyResult<()> {
         self.bound().setattr("propvalue", v)
     }
+    /// Activate or deactivate item.
     pub fn get_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Activate or deactivate item.
     pub fn set_active(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Is this keymap item modified by the user.
     pub fn get_is_user_modified(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_user_modified")?;
         x.extract()
     }
+    /// Is this keymap item user defined (does not just replace a builtin item).
     pub fn get_is_user_defined(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_user_defined")?;
         x.extract()
     }
+    /// compare.
     pub fn compare(
         &self,
         item: &KeyMapItem<'py>,
@@ -591,6 +638,7 @@ impl<'py> KeyMapItem<'py> {
         let result = self.bound().call_method("compare", args, None)?;
         Ok(result.extract()?)
     }
+    /// to_string.
     pub fn to_string(
         &self,
         compact: Option<bool>,

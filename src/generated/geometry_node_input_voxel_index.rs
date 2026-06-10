@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the integer coordinates of the voxel that the field is evaluated on.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputVoxelIndex<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

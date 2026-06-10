@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MeshToVolumeModifierResolutionMode {
+    /// Desired number of voxels along one axis.
     VoxelAmount,
+    /// Desired voxel side length.
     VoxelSize,
 }
 impl MeshToVolumeModifierResolutionMode {

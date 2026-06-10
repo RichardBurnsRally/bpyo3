@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MaterialGPencilStyleGradientType {
+    /// Fill area with gradient color.
     Linear,
+    /// Fill area with radial gradient.
     Radial,
 }
 impl MaterialGPencilStyleGradientType {

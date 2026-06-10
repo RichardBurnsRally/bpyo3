@@ -15,12 +15,19 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceOutlinerDisplayMode {
+    /// Display scenes and their view layers, collections and objects.
     Scenes,
+    /// Display collections and objects in the view layer.
     ViewLayer,
+    /// Display data belonging to the Video Sequencer.
     Sequence,
+    /// Display data of current file and linked libraries.
     Libraries,
+    /// Display low level Blender data and its properties.
     DataApi,
+    /// Display data-blocks with library overrides and list their overridden properties.
     LibraryOverrides,
+    /// Display data that is unused and/or will be lost when the file is reloaded.
     OrphanData,
 }
 impl SpaceOutlinerDisplayMode {

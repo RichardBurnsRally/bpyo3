@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Depth of Field settings.
 #[derive(Clone, Debug)]
 pub struct CameraDOFSettings<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,59 +63,75 @@ impl<'py> CameraDOFSettings<'py> {
   pub fn unbind(self) -> CameraDOFSettingsPy {
      CameraDOFSettingsPy(self.0.unbind())
   }
+    /// Use Depth of Field.
     pub fn get_use_dof(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_dof")?;
         x.extract()
     }
+    /// Use Depth of Field.
     pub fn set_use_dof(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_dof", v)
     }
+    /// Use this object to define the depth of field focal point.
     pub fn get_focus_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("focus_object")?;
         x.extract()
     }
+    /// Use this object to define the depth of field focal point.
     pub fn set_focus_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("focus_object", v)
     }
+    /// Use this armature bone to define the depth of field focal point.
     pub fn get_focus_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("focus_subtarget")?;
         x.extract()
     }
+    /// Use this armature bone to define the depth of field focal point.
     pub fn set_focus_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("focus_subtarget", v)
     }
+    /// Distance to the focus point for depth of field.
     pub fn get_focus_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("focus_distance")?;
         x.extract()
     }
+    /// Distance to the focus point for depth of field.
     pub fn set_focus_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("focus_distance", v)
     }
+    /// F-Stop ratio (lower numbers give more defocus, higher numbers give a sharper image).
     pub fn get_aperture_fstop(&self) -> PyResult<f32> {
         let x = self.bound().getattr("aperture_fstop")?;
         x.extract()
     }
+    /// F-Stop ratio (lower numbers give more defocus, higher numbers give a sharper image).
     pub fn set_aperture_fstop(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("aperture_fstop", v)
     }
+    /// Number of blades in aperture for polygonal bokeh (at least 3).
     pub fn get_aperture_blades(&self) -> PyResult<i64> {
         let x = self.bound().getattr("aperture_blades")?;
         x.extract()
     }
+    /// Number of blades in aperture for polygonal bokeh (at least 3).
     pub fn set_aperture_blades(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("aperture_blades", v)
     }
+    /// Rotation of blades in aperture.
     pub fn get_aperture_rotation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("aperture_rotation")?;
         x.extract()
     }
+    /// Rotation of blades in aperture.
     pub fn set_aperture_rotation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("aperture_rotation", v)
     }
+    /// Distortion to simulate anamorphic lens bokeh.
     pub fn get_aperture_ratio(&self) -> PyResult<f32> {
         let x = self.bound().getattr("aperture_ratio")?;
         x.extract()
     }
+    /// Distortion to simulate anamorphic lens bokeh.
     pub fn set_aperture_ratio(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("aperture_ratio", v)
     }

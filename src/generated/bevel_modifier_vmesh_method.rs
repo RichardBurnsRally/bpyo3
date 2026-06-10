@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BevelModifierVmeshMethod {
+    /// Default patterned fill.
     Adj,
+    /// A cut-off at the end of each profile before the intersection.
     Cutoff,
 }
 impl BevelModifierVmeshMethod {

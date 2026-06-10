@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Perform math operations.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeMath<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -72,10 +73,12 @@ impl<'py> ShaderNodeMath<'py> {
     pub fn set_operation(&self, v: NodeMathItems) -> PyResult<()> {
         self.bound().setattr("operation", v)
     }
+    /// Clamp result of the node to 0.0 to 1.0 range.
     pub fn get_use_clamp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_clamp")?;
         x.extract()
     }
+    /// Clamp result of the node to 0.0 to 1.0 range.
     pub fn set_use_clamp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_clamp", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Read-only indications of supported operations.
 #[derive(Clone, Debug)]
 pub struct BrushCapabilitiesVertexPaint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

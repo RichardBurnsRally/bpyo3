@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FluidDomainSettingsGridlinesCellFilter {
+    /// Highlight the cells regardless of their type.
     None,
+    /// Highlight only the cells of type Fluid.
     Fluid,
+    /// Highlight only the cells of type Obstacle.
     Obstacle,
+    /// Highlight only the cells of type Empty.
     Empty,
+    /// Highlight only the cells of type Inflow.
     Inflow,
+    /// Highlight only the cells of type Outflow.
     Outflow,
 }
 impl FluidDomainSettingsGridlinesCellFilter {

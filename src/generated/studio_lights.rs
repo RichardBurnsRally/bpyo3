@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of studio lights.
 #[derive(Clone, Debug)]
 pub struct StudioLights<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> StudioLights<'py> {
   pub fn unbind(self) -> StudioLightsPy {
      StudioLightsPy(self.0.unbind())
   }
+    /// Load studiolight from file.
     pub fn load(
         &self,
         path: &str,
@@ -76,6 +78,7 @@ impl<'py> StudioLights<'py> {
         let result = self.bound().call_method("load", args, None)?;
         Ok(result.extract()?)
     }
+    /// Create studiolight from default lighting.
     pub fn new(
         &self,
         path: &str,
@@ -88,6 +91,7 @@ impl<'py> StudioLights<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a studio light.
     pub fn remove(
         &self,
         studio_light: &StudioLight<'py>,
@@ -100,6 +104,7 @@ impl<'py> StudioLights<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Refresh Studio Lights from disk.
     pub fn refresh(
         &self,
     ) -> PyResult<()>

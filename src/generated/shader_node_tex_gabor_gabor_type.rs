@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeTexGaborGaborType {
+    /// Use the 2D vector (X, Y) as input. The Z component is ignored..
     N2D,
+    /// Use the 3D vector (X, Y, Z) as input.
     N3D,
 }
 impl ShaderNodeTexGaborGaborType {

@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeVectorRotateRotationType {
+    /// Rotate a point using axis angle.
     AxisAngle,
+    /// Rotate a point using X axis.
     XAxis,
+    /// Rotate a point using Y axis.
     YAxis,
+    /// Rotate a point using Z axis.
     ZAxis,
+    /// Rotate a point using XYZ order.
     EulerXyz,
 }
 impl ShaderNodeVectorRotateRotationType {

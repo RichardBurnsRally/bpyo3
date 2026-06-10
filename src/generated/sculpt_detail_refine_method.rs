@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SculptDetailRefineMethod {
+    /// Subdivide long edges to add mesh detail where needed.
     Subdivide,
+    /// Collapse short edges to remove mesh detail where possible.
     Collapse,
+    /// Both subdivide long edges and collapse short edges to refine mesh detail.
     SubdivideCollapse,
 }
 impl SculptDetailRefineMethod {

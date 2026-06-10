@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve a point index within a curve.
 #[derive(Clone, Debug)]
 pub struct GeometryNodePointsOfCurve<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

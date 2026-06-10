@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the type of incoming ray for which the shader is being executed. Typically used for non-physically-based tricks.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeLightPath<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

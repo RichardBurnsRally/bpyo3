@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Absorb light as it passes through the volume.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeVolumeAbsorption<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

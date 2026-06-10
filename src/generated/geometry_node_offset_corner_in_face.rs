@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve corners in the same face as another.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeOffsetCornerInFace<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

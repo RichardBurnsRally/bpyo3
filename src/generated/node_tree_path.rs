@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetNodeTreePathTarget {
     }
 }
 
+/// Element of the node space tree path.
 #[derive(Clone, Debug)]
 pub struct NodeTreePath<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -93,6 +94,7 @@ impl<'py> NodeTreePath<'py> {
   pub fn unbind(self) -> NodeTreePathPy {
      NodeTreePathPy(self.0.unbind())
   }
+    /// Base node tree from context.
     pub fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("node_tree")?;
         if x.is_none() {

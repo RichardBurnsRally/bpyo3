@@ -162,6 +162,7 @@ impl<'py> WorkSpaceTool<'py> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Does this tool use a painting canvas.
     pub fn get_use_paint_canvas(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_paint_canvas")?;
         x.extract()
@@ -174,6 +175,7 @@ impl<'py> WorkSpaceTool<'py> {
         let x = self.bound().getattr("use_brushes")?;
         x.extract()
     }
+    /// If the tool uses brushes and is limited to a specific brush type, the identifier of the brush type.
     pub fn get_brush_type(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("brush_type")?;
         x.extract()
@@ -182,6 +184,7 @@ impl<'py> WorkSpaceTool<'py> {
         let x = self.bound().getattr("widget")?;
         x.extract()
     }
+    /// Set the tool settings.
     pub fn setup(
         &self,
         idname: &str,
@@ -235,6 +238,7 @@ impl<'py> WorkSpaceTool<'py> {
         let result = self.bound().call_method("setup", args, Some(&kwargs))?;
         Ok(())
     }
+    /// operator_properties.
     pub fn operator_properties(
         &self,
         operator: &str,
@@ -247,6 +251,7 @@ impl<'py> WorkSpaceTool<'py> {
         let result = self.bound().call_method("operator_properties", args, None)?;
         Ok(result.extract()?)
     }
+    /// gizmo_group_properties.
     pub fn gizmo_group_properties(
         &self,
         group: &str,
@@ -259,6 +264,7 @@ impl<'py> WorkSpaceTool<'py> {
         let result = self.bound().call_method("gizmo_group_properties", args, None)?;
         Ok(result.extract()?)
     }
+    /// refresh_from_context.
     pub fn refresh_from_context(
         &self,
     ) -> PyResult<()>

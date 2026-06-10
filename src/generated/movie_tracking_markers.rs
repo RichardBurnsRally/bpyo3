@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of markers for movie tracking track.
 #[derive(Clone, Debug)]
 pub struct MovieTrackingMarkers<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> MovieTrackingMarkers<'py> {
   pub fn unbind(self) -> MovieTrackingMarkersPy {
      MovieTrackingMarkersPy(self.0.unbind())
   }
+    /// Get marker for specified frame.
     pub fn find_frame(
         &self,
         frame: i64,
@@ -79,6 +81,7 @@ impl<'py> MovieTrackingMarkers<'py> {
         let result = self.bound().call_method("find_frame", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Insert a new marker at the specified frame.
     pub fn insert_frame(
         &self,
         frame: i64,
@@ -96,6 +99,7 @@ impl<'py> MovieTrackingMarkers<'py> {
         let result = self.bound().call_method("insert_frame", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Delete marker at specified frame.
     pub fn delete_frame(
         &self,
         frame: i64,

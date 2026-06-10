@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Switch between two images using a checkbox.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeSwitch<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

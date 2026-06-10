@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Fluid simulation modifier.
 #[derive(Clone, Debug)]
 pub struct FluidModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

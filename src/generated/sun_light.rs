@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Constant direction parallel ray Light.
 #[derive(Clone, Debug)]
 pub struct SunLight<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,87 +65,111 @@ impl<'py> SunLight<'py> {
   pub fn unbind(self) -> SunLightPy {
      SunLightPy(self.0.unbind())
   }
+    /// Angular diameter of the Sun as seen from the Earth.
     pub fn get_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle")?;
         x.extract()
     }
+    /// Angular diameter of the Sun as seen from the Earth.
     pub fn set_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle", v)
     }
+    /// Sunlight strength in watts per meter squared (W/m²).
     pub fn get_energy(&self) -> PyResult<f32> {
         let x = self.bound().getattr("energy")?;
         x.extract()
     }
+    /// Sunlight strength in watts per meter squared (W/m²).
     pub fn set_energy(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("energy", v)
     }
+    /// Shadow map clip start, below which objects will not generate shadows.
     pub fn get_shadow_buffer_clip_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_buffer_clip_start")?;
         x.extract()
     }
+    /// Shadow map clip start, below which objects will not generate shadows.
     pub fn set_shadow_buffer_clip_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_buffer_clip_start", v)
     }
+    /// Light size for ray shadow sampling (Raytraced shadows).
     pub fn get_shadow_soft_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_soft_size")?;
         x.extract()
     }
+    /// Light size for ray shadow sampling (Raytraced shadows).
     pub fn set_shadow_soft_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_soft_size", v)
     }
+    /// Blur shadow aliasing using Percentage Closer Filtering.
     pub fn get_shadow_filter_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_filter_radius")?;
         x.extract()
     }
+    /// Blur shadow aliasing using Percentage Closer Filtering.
     pub fn set_shadow_filter_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_filter_radius", v)
     }
+    /// Minimum size of a shadow map pixel. Higher values use less memory at the cost of shadow quality..
     pub fn get_shadow_maximum_resolution(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_maximum_resolution")?;
         x.extract()
     }
+    /// Minimum size of a shadow map pixel. Higher values use less memory at the cost of shadow quality..
     pub fn set_shadow_maximum_resolution(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_maximum_resolution", v)
     }
+    /// Enable jittered soft shadows to increase shadow precision (disabled in viewport unless enabled in the render settings). Has a high performance impact..
     pub fn get_use_shadow_jitter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_shadow_jitter")?;
         x.extract()
     }
+    /// Enable jittered soft shadows to increase shadow precision (disabled in viewport unless enabled in the render settings). Has a high performance impact..
     pub fn set_use_shadow_jitter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_shadow_jitter", v)
     }
+    /// Apply shadow tracing to each jittered sample to reduce under-sampling artifacts.
     pub fn get_shadow_jitter_overblur(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_jitter_overblur")?;
         x.extract()
     }
+    /// Apply shadow tracing to each jittered sample to reduce under-sampling artifacts.
     pub fn set_shadow_jitter_overblur(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_jitter_overblur", v)
     }
+    /// End distance of the cascaded shadow map (only in perspective view).
     pub fn get_shadow_cascade_max_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_cascade_max_distance")?;
         x.extract()
     }
+    /// End distance of the cascaded shadow map (only in perspective view).
     pub fn set_shadow_cascade_max_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_cascade_max_distance", v)
     }
+    /// Number of texture used by the cascaded shadow map.
     pub fn get_shadow_cascade_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("shadow_cascade_count")?;
         x.extract()
     }
+    /// Number of texture used by the cascaded shadow map.
     pub fn set_shadow_cascade_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("shadow_cascade_count", v)
     }
+    /// Higher value increase resolution towards the viewpoint.
     pub fn get_shadow_cascade_exponent(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_cascade_exponent")?;
         x.extract()
     }
+    /// Higher value increase resolution towards the viewpoint.
     pub fn set_shadow_cascade_exponent(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_cascade_exponent", v)
     }
+    /// How smooth is the transition between each cascade.
     pub fn get_shadow_cascade_fade(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shadow_cascade_fade")?;
         x.extract()
     }
+    /// How smooth is the transition between each cascade.
     pub fn set_shadow_cascade_fade(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shadow_cascade_fade", v)
     }

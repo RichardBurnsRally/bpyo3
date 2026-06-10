@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of override properties.
 #[derive(Clone, Debug)]
 pub struct IDOverrideLibraryProperties<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> IDOverrideLibraryProperties<'py> {
   pub fn unbind(self) -> IDOverrideLibraryPropertiesPy {
      IDOverrideLibraryPropertiesPy(self.0.unbind())
   }
+    /// Add a property to the override library when it doesn't exist yet.
     pub fn add(
         &self,
         rna_path: &str,
@@ -74,6 +76,7 @@ impl<'py> IDOverrideLibraryProperties<'py> {
         let result = self.bound().call_method("add", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove and delete a property.
     pub fn remove(
         &self,
         property: &IDOverrideLibraryProperty<'py>,

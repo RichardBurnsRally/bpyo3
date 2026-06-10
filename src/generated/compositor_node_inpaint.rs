@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Extend borders of an image into transparent or masked regions.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeInpaint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

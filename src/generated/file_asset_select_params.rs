@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Settings for the file selection in Asset Browser mode.
 #[derive(Clone, Debug)]
 pub struct FileAssetSelectParams<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -69,13 +70,16 @@ impl<'py> FileAssetSelectParams<'py> {
     pub fn set_asset_library_reference(&self, v: FileAssetSelectParamsAssetLibraryReference) -> PyResult<()> {
         self.bound().setattr("asset_library_reference", v)
     }
+    /// The UUID of the catalog shown in the browser.
     pub fn get_catalog_id(&self) -> PyResult<String> {
         let x = self.bound().getattr("catalog_id")?;
         x.extract()
     }
+    /// The UUID of the catalog shown in the browser.
     pub fn set_catalog_id(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("catalog_id", v)
     }
+    /// Which asset types to show/hide, when browsing an asset library.
     pub fn get_filter_asset_id(&self) -> PyResult<FileAssetSelectIDFilter<'py>> {
         let x = self.bound().getattr("filter_asset_id")?;
         if x.is_none() {
@@ -83,24 +87,30 @@ impl<'py> FileAssetSelectParams<'py> {
         }
         x.extract()
     }
+    /// Determine how the asset will be imported.
     pub fn get_import_method(&self) -> PyResult<FileAssetSelectParamsImportMethod> {
         let x = self.bound().getattr("import_method")?;
         x.extract()
     }
+    /// Determine how the asset will be imported.
     pub fn set_import_method(&self, v: FileAssetSelectParamsImportMethod) -> PyResult<()> {
         self.bound().setattr("import_method", v)
     }
+    /// Create instances for collections when linking, rather than adding them directly to the scene.
     pub fn get_instance_collections_on_link(&self) -> PyResult<bool> {
         let x = self.bound().getattr("instance_collections_on_link")?;
         x.extract()
     }
+    /// Create instances for collections when linking, rather than adding them directly to the scene.
     pub fn set_instance_collections_on_link(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("instance_collections_on_link", v)
     }
+    /// Create instances for collections when appending, rather than adding them directly to the scene.
     pub fn get_instance_collections_on_append(&self) -> PyResult<bool> {
         let x = self.bound().getattr("instance_collections_on_append")?;
         x.extract()
     }
+    /// Create instances for collections when appending, rather than adding them directly to the scene.
     pub fn set_instance_collections_on_append(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("instance_collections_on_append", v)
     }

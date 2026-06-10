@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// A collection of pose channels, including settings for animating bones.
 #[derive(Clone, Debug)]
 pub struct Pose<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,17 +63,21 @@ impl<'py> Pose<'py> {
   pub fn unbind(self) -> PosePy {
      PosePy(self.0.unbind())
   }
+    /// Individual pose bones for the armature.
     pub fn get_bones(&self) -> PyResult<BpyPropCollection<'py, PoseBone<'py>>> {
         let x = self.bound().getattr("bones")?;
         x.extract()
     }
+    /// Selection of IK solver for IK chain.
     pub fn get_ik_solver(&self) -> PyResult<PoseIkSolver> {
         let x = self.bound().getattr("ik_solver")?;
         x.extract()
     }
+    /// Selection of IK solver for IK chain.
     pub fn set_ik_solver(&self, v: PoseIkSolver) -> PyResult<()> {
         self.bound().setattr("ik_solver", v)
     }
+    /// Parameters for IK solver.
     pub fn get_ik_param(&self) -> PyResult<IKParam<'py>> {
         let x = self.bound().getattr("ik_param")?;
         if x.is_none() {
@@ -80,27 +85,34 @@ impl<'py> Pose<'py> {
         }
         x.extract()
     }
+    /// Apply changes to matching bone on opposite side of X-Axis.
     pub fn get_use_mirror_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mirror_x")?;
         x.extract()
     }
+    /// Apply changes to matching bone on opposite side of X-Axis.
     pub fn set_use_mirror_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mirror_x", v)
     }
+    /// Apply relative transformations in X-mirror mode (not supported with Auto IK).
     pub fn get_use_mirror_relative(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mirror_relative")?;
         x.extract()
     }
+    /// Apply relative transformations in X-mirror mode (not supported with Auto IK).
     pub fn set_use_mirror_relative(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mirror_relative", v)
     }
+    /// Add temporary IK constraints while grabbing bones in Pose Mode.
     pub fn get_use_auto_ik(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_ik")?;
         x.extract()
     }
+    /// Add temporary IK constraints while grabbing bones in Pose Mode.
     pub fn set_use_auto_ik(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_ik", v)
     }
+    /// Animation data for this data-block.
     pub fn get_animation_visualization(&self) -> PyResult<AnimViz<'py>> {
         let x = self.bound().getattr("animation_visualization")?;
         if x.is_none() {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve information from an object.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeObjectInfo<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeObjectInfo<'py> {
   pub fn unbind(self) -> GeometryNodeObjectInfoPy {
      GeometryNodeObjectInfoPy(self.0.unbind())
   }
+    /// The transformation of the vector and geometry outputs.
     pub fn get_transform_space(&self) -> PyResult<GeometryNodeObjectInfoTransformSpace> {
         let x = self.bound().getattr("transform_space")?;
         x.extract()
     }
+    /// The transformation of the vector and geometry outputs.
     pub fn set_transform_space(&self, v: GeometryNodeObjectInfoTransformSpace) -> PyResult<()> {
         self.bound().setattr("transform_space", v)
     }

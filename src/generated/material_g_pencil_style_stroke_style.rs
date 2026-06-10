@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MaterialGPencilStyleStrokeStyle {
+    /// Draw strokes with solid color.
     Solid,
+    /// Draw strokes using texture.
     Texture,
 }
 impl MaterialGPencilStyleStrokeStyle {

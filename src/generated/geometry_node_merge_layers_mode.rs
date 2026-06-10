@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeMergeLayersMode {
+    /// Combine all layers which have the same name.
     MergeByName,
+    /// Provide a custom group ID for each layer and all layers with the same ID will be merged into one.
     MergeById,
 }
 impl GeometryNodeMergeLayersMode {

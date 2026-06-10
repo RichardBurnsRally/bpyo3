@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Add background light emission. Note: This node should only be used for the world surface output.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBackground<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

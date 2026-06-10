@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Parameters defining how a MovieClip data-block is used by another data-block.
 #[derive(Clone, Debug)]
 pub struct MovieClipUser<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,24 +63,30 @@ impl<'py> MovieClipUser<'py> {
   pub fn unbind(self) -> MovieClipUserPy {
      MovieClipUserPy(self.0.unbind())
   }
+    /// Current frame number in movie or image sequence.
     pub fn get_frame_current(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_current")?;
         x.extract()
     }
+    /// Current frame number in movie or image sequence.
     pub fn set_frame_current(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_current", v)
     }
+    /// Display preview using full resolution or different proxy resolutions.
     pub fn get_proxy_render_size(&self) -> PyResult<MovieClipUserProxyRenderSize> {
         let x = self.bound().getattr("proxy_render_size")?;
         x.extract()
     }
+    /// Display preview using full resolution or different proxy resolutions.
     pub fn set_proxy_render_size(&self, v: MovieClipUserProxyRenderSize) -> PyResult<()> {
         self.bound().setattr("proxy_render_size", v)
     }
+    /// Render preview using undistorted proxy.
     pub fn get_use_render_undistorted(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_render_undistorted")?;
         x.extract()
     }
+    /// Render preview using undistorted proxy.
     pub fn set_use_render_undistorted(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_render_undistorted", v)
     }

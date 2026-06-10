@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetBoolAttributeValueTarget {
     }
 }
 
+/// Bool value in geometry attribute.
 #[derive(Clone, Debug)]
 pub struct BoolAttributeValue<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

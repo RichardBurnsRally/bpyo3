@@ -80,6 +80,7 @@ impl BpyPropCollectionTarget for SetGreasePencilFrameTarget {
     }
 }
 
+/// A Grease Pencil keyframe.
 #[derive(Clone, Debug)]
 pub struct GreasePencilFrame<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -129,28 +130,35 @@ impl<'py> GreasePencilFrame<'py> {
   pub fn unbind(self) -> GreasePencilFramePy {
      GreasePencilFramePy(self.0.unbind())
   }
+    /// A Grease Pencil drawing.
     pub fn get_drawing(&self) -> PyResult<Option<GreasePencilDrawing<'py>>> {
         let x = self.bound().getattr("drawing")?;
         x.extract()
     }
+    /// A Grease Pencil drawing.
     pub fn set_drawing(&self, v: Option<&GreasePencilDrawing<'py>>) -> PyResult<()> {
         self.bound().setattr("drawing", v)
     }
+    /// The frame number in the scene.
     pub fn get_frame_number(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_number")?;
         x.extract()
     }
+    /// Frame Selection in the Dope Sheet.
     pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
+    /// Frame Selection in the Dope Sheet.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
+    /// Type of keyframe.
     pub fn get_keyframe_type(&self) -> PyResult<GreasePencilFrameKeyframeType> {
         let x = self.bound().getattr("keyframe_type")?;
         x.extract()
     }
+    /// Type of keyframe.
     pub fn set_keyframe_type(&self, v: GreasePencilFrameKeyframeType) -> PyResult<()> {
         self.bound().setattr("keyframe_type", v)
     }

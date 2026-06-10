@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FunctionNodeRotateRotationRotationSpace {
+    /// Rotate the input rotation in global space.
     Global,
+    /// Rotate the input rotation in its local space.
     Local,
 }
 impl FunctionNodeRotateRotationRotationSpace {

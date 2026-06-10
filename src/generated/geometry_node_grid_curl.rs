@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Calculate the magnitude and direction of circulation of a directional vector grid.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeGridCurl<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

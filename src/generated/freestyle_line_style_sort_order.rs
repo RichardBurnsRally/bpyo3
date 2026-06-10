@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FreestyleLineStyleSortOrder {
+    /// Default order of the sort key.
     Default,
+    /// Reverse order.
     Reverse,
 }
 impl FreestyleLineStyleSortOrder {

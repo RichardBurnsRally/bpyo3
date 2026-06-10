@@ -63,10 +63,12 @@ impl<'py> ModifierViewerPathElem<'py> {
   pub fn unbind(self) -> ModifierViewerPathElemPy {
      ModifierViewerPathElemPy(self.0.unbind())
   }
+    /// The persistent UID of the modifier.
     pub fn get_modifier_uid(&self) -> PyResult<i64> {
         let x = self.bound().getattr("modifier_uid")?;
         x.extract()
     }
+    /// The persistent UID of the modifier.
     pub fn set_modifier_uid(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("modifier_uid", v)
     }

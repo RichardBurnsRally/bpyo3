@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Match-moving reconstruction data from tracker.
 #[derive(Clone, Debug)]
 pub struct MovieTrackingReconstruction<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,14 +63,17 @@ impl<'py> MovieTrackingReconstruction<'py> {
   pub fn unbind(self) -> MovieTrackingReconstructionPy {
      MovieTrackingReconstructionPy(self.0.unbind())
   }
+    /// Whether the tracking data contains valid reconstruction information.
     pub fn get_is_valid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_valid")?;
         x.extract()
     }
+    /// Average error of reconstruction.
     pub fn get_average_error(&self) -> PyResult<f32> {
         let x = self.bound().getattr("average_error")?;
         x.extract()
     }
+    /// Collection of solved cameras.
     pub fn get_cameras(&self) -> PyResult<MovieTrackingReconstructedCameras<'py>> {
         let x = self.bound().getattr("cameras")?;
         x.extract()

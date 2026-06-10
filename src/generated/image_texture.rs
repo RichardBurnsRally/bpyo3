@@ -64,129 +64,165 @@ impl<'py> ImageTexture<'py> {
   pub fn unbind(self) -> ImageTexturePy {
      ImageTexturePy(self.0.unbind())
   }
+    /// Interpolate pixels using selected filter.
     pub fn get_use_interpolation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_interpolation")?;
         x.extract()
     }
+    /// Interpolate pixels using selected filter.
     pub fn set_use_interpolation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_interpolation", v)
     }
+    /// Flip the texture's X and Y axis.
     pub fn get_use_flip_axis(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_flip_axis")?;
         x.extract()
     }
+    /// Flip the texture's X and Y axis.
     pub fn set_use_flip_axis(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_flip_axis", v)
     }
+    /// Use the alpha channel information in the image.
     pub fn get_use_alpha(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_alpha")?;
         x.extract()
     }
+    /// Use the alpha channel information in the image.
     pub fn set_use_alpha(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_alpha", v)
     }
+    /// Calculate an alpha channel based on RGB values in the image.
     pub fn get_use_calculate_alpha(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_calculate_alpha")?;
         x.extract()
     }
+    /// Calculate an alpha channel based on RGB values in the image.
     pub fn set_use_calculate_alpha(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_calculate_alpha", v)
     }
+    /// Invert all the alpha values in the image.
     pub fn get_invert_alpha(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_alpha")?;
         x.extract()
     }
+    /// Invert all the alpha values in the image.
     pub fn set_invert_alpha(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_alpha", v)
     }
+    /// Multiply the filter size used by interpolation.
     pub fn get_filter_size(&self) -> PyResult<f32> {
         let x = self.bound().getattr("filter_size")?;
         x.extract()
     }
+    /// Multiply the filter size used by interpolation.
     pub fn set_filter_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("filter_size", v)
     }
+    /// How the image is extrapolated past its original bounds.
     pub fn get_extension(&self) -> PyResult<ImageTextureExtension> {
         let x = self.bound().getattr("extension")?;
         x.extract()
     }
+    /// How the image is extrapolated past its original bounds.
     pub fn set_extension(&self, v: ImageTextureExtension) -> PyResult<()> {
         self.bound().setattr("extension", v)
     }
+    /// Repetition multiplier in the X direction.
     pub fn get_repeat_x(&self) -> PyResult<i64> {
         let x = self.bound().getattr("repeat_x")?;
         x.extract()
     }
+    /// Repetition multiplier in the X direction.
     pub fn set_repeat_x(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("repeat_x", v)
     }
+    /// Repetition multiplier in the Y direction.
     pub fn get_repeat_y(&self) -> PyResult<i64> {
         let x = self.bound().getattr("repeat_y")?;
         x.extract()
     }
+    /// Repetition multiplier in the Y direction.
     pub fn set_repeat_y(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("repeat_y", v)
     }
+    /// Mirror the image repetition on the X direction.
     pub fn get_use_mirror_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mirror_x")?;
         x.extract()
     }
+    /// Mirror the image repetition on the X direction.
     pub fn set_use_mirror_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mirror_x", v)
     }
+    /// Mirror the image repetition on the Y direction.
     pub fn get_use_mirror_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mirror_y")?;
         x.extract()
     }
+    /// Mirror the image repetition on the Y direction.
     pub fn set_use_mirror_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mirror_y", v)
     }
+    /// Odd checker tiles.
     pub fn get_use_checker_odd(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_checker_odd")?;
         x.extract()
     }
+    /// Odd checker tiles.
     pub fn set_use_checker_odd(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_checker_odd", v)
     }
+    /// Even checker tiles.
     pub fn get_use_checker_even(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_checker_even")?;
         x.extract()
     }
+    /// Even checker tiles.
     pub fn set_use_checker_even(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_checker_even", v)
     }
+    /// Distance between checker tiles.
     pub fn get_checker_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("checker_distance")?;
         x.extract()
     }
+    /// Distance between checker tiles.
     pub fn set_checker_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("checker_distance", v)
     }
+    /// Minimum X value to crop the image.
     pub fn get_crop_min_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("crop_min_x")?;
         x.extract()
     }
+    /// Minimum X value to crop the image.
     pub fn set_crop_min_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("crop_min_x", v)
     }
+    /// Minimum Y value to crop the image.
     pub fn get_crop_min_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("crop_min_y")?;
         x.extract()
     }
+    /// Minimum Y value to crop the image.
     pub fn set_crop_min_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("crop_min_y", v)
     }
+    /// Maximum X value to crop the image.
     pub fn get_crop_max_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("crop_max_x")?;
         x.extract()
     }
+    /// Maximum X value to crop the image.
     pub fn set_crop_max_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("crop_max_x", v)
     }
+    /// Maximum Y value to crop the image.
     pub fn get_crop_max_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("crop_max_y")?;
         x.extract()
     }
+    /// Maximum Y value to crop the image.
     pub fn set_crop_max_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("crop_max_y", v)
     }
@@ -197,6 +233,7 @@ impl<'py> ImageTexture<'py> {
     pub fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
         self.bound().setattr("image", v)
     }
+    /// Parameters defining which layer, pass and frame of the image is displayed.
     pub fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
         let x = self.bound().getattr("image_user")?;
         if x.is_none() {
@@ -204,10 +241,12 @@ impl<'py> ImageTexture<'py> {
         }
         x.extract()
     }
+    /// Use image RGB values for normal mapping.
     pub fn get_use_normal_map(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_normal_map")?;
         x.extract()
     }
+    /// Use image RGB values for normal mapping.
     pub fn set_use_normal_map(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_normal_map", v)
     }

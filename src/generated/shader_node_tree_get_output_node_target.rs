@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeTreeGetOutputNodeTarget {
+    /// Use shaders for all renderers and viewports, unless there exists a more specific output.
     All,
+    /// Use shaders for EEVEE renderer.
     Eevee,
+    /// Use shaders for Cycles renderer.
     Cycles,
 }
 impl ShaderNodeTreeGetOutputNodeTarget {

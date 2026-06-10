@@ -63,45 +63,57 @@ impl<'py> RBRObjectSettings<'py> {
   pub fn unbind(self) -> RBRObjectSettingsPy {
      RBRObjectSettingsPy(self.0.unbind())
   }
+    /// The exporter will run 'Make Instances Real' and export the instances.
     pub fn get_contains_instances(&self) -> PyResult<bool> {
         let x = self.bound().getattr("contains_instances")?;
         x.extract()
     }
+    /// The exporter will run 'Make Instances Real' and export the instances.
     pub fn set_contains_instances(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("contains_instances", v)
     }
+    /// The exporter will run 'Convert to Mesh' and export the mesh data.
     pub fn get_contains_mesh_data(&self) -> PyResult<bool> {
         let x = self.bound().getattr("contains_mesh_data")?;
         x.extract()
     }
+    /// The exporter will run 'Convert to Mesh' and export the mesh data.
     pub fn set_contains_mesh_data(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("contains_mesh_data", v)
     }
+    /// Export morning tint set.
     pub fn get_tint_set_morning(&self) -> PyResult<bool> {
         let x = self.bound().getattr("tint_set_morning")?;
         x.extract()
     }
+    /// Export morning tint set.
     pub fn set_tint_set_morning(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("tint_set_morning", v)
     }
+    /// Export noon tint set.
     pub fn get_tint_set_noon(&self) -> PyResult<bool> {
         let x = self.bound().getattr("tint_set_noon")?;
         x.extract()
     }
+    /// Export noon tint set.
     pub fn set_tint_set_noon(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("tint_set_noon", v)
     }
+    /// Export evening tint set.
     pub fn get_tint_set_evening(&self) -> PyResult<bool> {
         let x = self.bound().getattr("tint_set_evening")?;
         x.extract()
     }
+    /// Export evening tint set.
     pub fn set_tint_set_evening(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("tint_set_evening", v)
     }
+    /// Export overcast tint set.
     pub fn get_tint_set_overcast(&self) -> PyResult<bool> {
         let x = self.bound().getattr("tint_set_overcast")?;
         x.extract()
     }
+    /// Export overcast tint set.
     pub fn set_tint_set_overcast(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("tint_set_overcast", v)
     }

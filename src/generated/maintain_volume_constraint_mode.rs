@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MaintainVolumeConstraintMode {
+    /// Volume is strictly preserved, overriding the scaling of non-free axes.
     Strict,
+    /// Volume is preserved when the object is scaled uniformly. Deviations from uniform scale on non-free axes are passed through..
     Uniform,
+    /// Volume is preserved when the object is scaled only on the free axis. Non-free axis scaling is passed through..
     SingleAxis,
 }
 impl MaintainVolumeConstraintMode {

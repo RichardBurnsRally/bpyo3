@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Apply a secondary rotation to a given rotation value.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeRotateRotation<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -66,10 +67,12 @@ impl<'py> FunctionNodeRotateRotation<'py> {
   pub fn unbind(self) -> FunctionNodeRotateRotationPy {
      FunctionNodeRotateRotationPy(self.0.unbind())
   }
+    /// Base orientation for the rotation.
     pub fn get_rotation_space(&self) -> PyResult<FunctionNodeRotateRotationRotationSpace> {
         let x = self.bound().getattr("rotation_space")?;
         x.extract()
     }
+    /// Base orientation for the rotation.
     pub fn set_rotation_space(&self, v: FunctionNodeRotateRotationRotationSpace) -> PyResult<()> {
         self.bound().setattr("rotation_space", v)
     }

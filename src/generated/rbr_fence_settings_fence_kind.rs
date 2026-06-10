@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RBRFenceSettingsFenceKind {
+    /// Tape.
     Tape,
+    /// Net.
     Net,
+    /// Barbed Wire.
     BarbedWire,
 }
 impl RBRFenceSettingsFenceKind {

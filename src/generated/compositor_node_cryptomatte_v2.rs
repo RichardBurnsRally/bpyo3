@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate matte for individual objects and materials using Cryptomatte render passes.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeCryptomatteV2<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> CompositorNodeCryptomatteV2<'py> {
   pub fn unbind(self) -> CompositorNodeCryptomatteV2Py {
      CompositorNodeCryptomatteV2Py(self.0.unbind())
   }
+    /// Where the Cryptomatte passes are loaded from.
     pub fn get_source(&self) -> PyResult<CompositorNodeCryptomatteV2Source> {
         let x = self.bound().getattr("source")?;
         x.extract()
     }
+    /// Where the Cryptomatte passes are loaded from.
     pub fn set_source(&self, v: CompositorNodeCryptomatteV2Source) -> PyResult<()> {
         self.bound().setattr("source", v)
     }
@@ -86,31 +89,39 @@ impl<'py> CompositorNodeCryptomatteV2<'py> {
     pub fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
         self.bound().setattr("image", v)
     }
+    /// List of object and material crypto IDs to include in matte.
     pub fn get_matte_id(&self) -> PyResult<String> {
         let x = self.bound().getattr("matte_id")?;
         x.extract()
     }
+    /// List of object and material crypto IDs to include in matte.
     pub fn set_matte_id(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("matte_id", v)
     }
+    /// Add object or material to matte, by picking a color from the Pick output.
     pub fn get_add(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("add")?;
         x.extract()
     }
+    /// Add object or material to matte, by picking a color from the Pick output.
     pub fn set_add(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("add", v)
     }
+    /// Remove object or material from matte, by picking a color from the Pick output.
     pub fn get_remove(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("remove")?;
         x.extract()
     }
+    /// Remove object or material from matte, by picking a color from the Pick output.
     pub fn set_remove(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("remove", v)
     }
+    /// What Cryptomatte layer is used.
     pub fn get_layer_name(&self) -> PyResult<CompositorNodeCryptomatteV2LayerName> {
         let x = self.bound().getattr("layer_name")?;
         x.extract()
     }
+    /// What Cryptomatte layer is used.
     pub fn set_layer_name(&self, v: CompositorNodeCryptomatteV2LayerName) -> PyResult<()> {
         self.bound().setattr("layer_name", v)
     }
@@ -118,38 +129,48 @@ impl<'py> CompositorNodeCryptomatteV2<'py> {
         let x = self.bound().getattr("entries")?;
         x.extract()
     }
+    /// Number of images of a movie to use.
     pub fn get_frame_duration(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_duration")?;
         x.extract()
     }
+    /// Number of images of a movie to use.
     pub fn set_frame_duration(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_duration", v)
     }
+    /// Global starting frame of the movie/sequence, assuming first picture has a #1.
     pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
+    /// Global starting frame of the movie/sequence, assuming first picture has a #1.
     pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
+    /// Offset the number of the frame to use in the animation.
     pub fn get_frame_offset(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_offset")?;
         x.extract()
     }
+    /// Offset the number of the frame to use in the animation.
     pub fn set_frame_offset(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_offset", v)
     }
+    /// Cycle the images in the movie.
     pub fn get_use_cyclic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cyclic")?;
         x.extract()
     }
+    /// Cycle the images in the movie.
     pub fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cyclic", v)
     }
+    /// Always refresh image on frame changes.
     pub fn get_use_auto_refresh(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_auto_refresh")?;
         x.extract()
     }
+    /// Always refresh image on frame changes.
     pub fn set_use_auto_refresh(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_auto_refresh", v)
     }
@@ -160,6 +181,7 @@ impl<'py> CompositorNodeCryptomatteV2<'py> {
     pub fn set_layer(&self, v: CompositorNodeCryptomatteV2Layer) -> PyResult<()> {
         self.bound().setattr("layer", v)
     }
+    /// True if this image has any named layer.
     pub fn get_has_layers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_layers")?;
         x.extract()
@@ -171,6 +193,7 @@ impl<'py> CompositorNodeCryptomatteV2<'py> {
     pub fn set_view(&self, v: CompositorNodeCryptomatteV2View) -> PyResult<()> {
         self.bound().setattr("view", v)
     }
+    /// True if this image has multiple views.
     pub fn get_has_views(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_views")?;
         x.extract()

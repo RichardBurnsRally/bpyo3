@@ -20,8 +20,11 @@ pub enum PreferenceSectionItems {
     Lights,
     Editing,
     Animation,
+    /// Browse, install and manage extensions from remote and local repositories.
     Extensions,
+    /// Manage add-ons installed via Extensions.
     Addons,
+    /// Edit and save themes installed via Extensions.
     Themes,
     Input,
     Navigation,

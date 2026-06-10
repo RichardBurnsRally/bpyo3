@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Find the shortest paths along mesh edges to selected end vertices, with customizable cost per edge.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputShortestEdgePaths<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

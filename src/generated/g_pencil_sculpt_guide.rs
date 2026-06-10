@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Guides for drawing.
 #[derive(Clone, Debug)]
 pub struct GPencilSculptGuide<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,66 +63,84 @@ impl<'py> GPencilSculptGuide<'py> {
   pub fn unbind(self) -> GPencilSculptGuidePy {
      GPencilSculptGuidePy(self.0.unbind())
   }
+    /// Enable speed guides.
     pub fn get_use_guide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_guide")?;
         x.extract()
     }
+    /// Enable speed guides.
     pub fn set_use_guide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_guide", v)
     }
+    /// Enable snapping to guides angle or spacing options.
     pub fn get_use_snapping(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snapping")?;
         x.extract()
     }
+    /// Enable snapping to guides angle or spacing options.
     pub fn set_use_snapping(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snapping", v)
     }
+    /// Object used for reference point.
     pub fn get_reference_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("reference_object")?;
         x.extract()
     }
+    /// Object used for reference point.
     pub fn set_reference_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("reference_object", v)
     }
+    /// Type of speed guide.
     pub fn get_reference_point(&self) -> PyResult<GPencilSculptGuideReferencePoint> {
         let x = self.bound().getattr("reference_point")?;
         x.extract()
     }
+    /// Type of speed guide.
     pub fn set_reference_point(&self, v: GPencilSculptGuideReferencePoint) -> PyResult<()> {
         self.bound().setattr("reference_point", v)
     }
+    /// Type of speed guide.
     pub fn get_type(&self) -> PyResult<GPencilSculptGuideType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Type of speed guide.
     pub fn set_type(&self, v: GPencilSculptGuideType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
+    /// Direction of lines.
     pub fn get_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle")?;
         x.extract()
     }
+    /// Direction of lines.
     pub fn set_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle", v)
     }
+    /// Angle snapping.
     pub fn get_angle_snap(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle_snap")?;
         x.extract()
     }
+    /// Angle snapping.
     pub fn set_angle_snap(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle_snap", v)
     }
+    /// Guide spacing.
     pub fn get_spacing(&self) -> PyResult<f32> {
         let x = self.bound().getattr("spacing")?;
         x.extract()
     }
+    /// Guide spacing.
     pub fn set_spacing(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("spacing", v)
     }
+    /// Custom reference point for guides.
     pub fn get_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("location")?;
         x.extract()
     }
+    /// Custom reference point for guides.
     pub fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("location", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Scroll and zoom for a 2D region.
 #[derive(Clone, Debug)]
 pub struct View2D<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> View2D<'py> {
   pub fn unbind(self) -> View2DPy {
      View2DPy(self.0.unbind())
   }
+    /// Transform region coordinates to 2D view.
     pub fn region_to_view(
         &self,
         x: f32,
@@ -76,6 +78,7 @@ impl<'py> View2D<'py> {
         let result = self.bound().call_method("region_to_view", args, None)?;
         Ok(result.extract()?)
     }
+    /// Transform 2D view coordinates to region.
     pub fn view_to_region(
         &self,
         x: f32,

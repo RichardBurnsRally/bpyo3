@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// The scene's 3D cursor location and rotation.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeTool3DCursor<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

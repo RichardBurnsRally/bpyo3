@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ParticleSettingsTextureSlotMapping {
+    /// Map X and Y coordinates directly.
     Flat,
+    /// Map using the normal vector.
     Cube,
+    /// Map with Z as central axis.
     Tube,
+    /// Map with Z as central axis.
     Sphere,
 }
 impl ParticleSettingsTextureSlotMapping {

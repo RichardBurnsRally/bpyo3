@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NlaStripExtrapolation {
+    /// Strip has no influence past its extents.
     Nothing,
+    /// Hold the first frame if no previous strips in track, and always hold last frame.
     Hold,
+    /// Only hold last frame.
     HoldForward,
 }
 impl NlaStripExtrapolation {

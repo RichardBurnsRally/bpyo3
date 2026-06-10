@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate interpolated color and intensity values based on the input vector.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTexGradient<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,6 +66,7 @@ impl<'py> ShaderNodeTexGradient<'py> {
   pub fn unbind(self) -> ShaderNodeTexGradientPy {
      ShaderNodeTexGradientPy(self.0.unbind())
   }
+    /// Texture coordinate mapping settings.
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         if x.is_none() {
@@ -72,6 +74,7 @@ impl<'py> ShaderNodeTexGradient<'py> {
         }
         x.extract()
     }
+    /// Color mapping settings.
     pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
         if x.is_none() {
@@ -79,10 +82,12 @@ impl<'py> ShaderNodeTexGradient<'py> {
         }
         x.extract()
     }
+    /// Style of the color blending.
     pub fn get_gradient_type(&self) -> PyResult<ShaderNodeTexGradientGradientType> {
         let x = self.bound().getattr("gradient_type")?;
         x.extract()
     }
+    /// Style of the color blending.
     pub fn set_gradient_type(&self, v: ShaderNodeTexGradientGradientType) -> PyResult<()> {
         self.bound().setattr("gradient_type", v)
     }

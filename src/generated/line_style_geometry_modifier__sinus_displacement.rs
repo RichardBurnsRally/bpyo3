@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Add sinus displacement to stroke backbone geometry.
 #[derive(Clone, Debug)]
 pub struct LineStyleGeometryModifier_SinusDisplacement<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,42 +65,53 @@ impl<'py> LineStyleGeometryModifier_SinusDisplacement<'py> {
   pub fn unbind(self) -> LineStyleGeometryModifier_SinusDisplacementPy {
      LineStyleGeometryModifier_SinusDisplacementPy(self.0.unbind())
   }
+    /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
+    /// True if the modifier tab is expanded.
     pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
+    /// True if the modifier tab is expanded.
     pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
+    /// Wavelength of the sinus displacement.
     pub fn get_wavelength(&self) -> PyResult<f32> {
         let x = self.bound().getattr("wavelength")?;
         x.extract()
     }
+    /// Wavelength of the sinus displacement.
     pub fn set_wavelength(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("wavelength", v)
     }
+    /// Amplitude of the sinus displacement.
     pub fn get_amplitude(&self) -> PyResult<f32> {
         let x = self.bound().getattr("amplitude")?;
         x.extract()
     }
+    /// Amplitude of the sinus displacement.
     pub fn set_amplitude(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("amplitude", v)
     }
+    /// Phase of the sinus displacement.
     pub fn get_phase(&self) -> PyResult<f32> {
         let x = self.bound().getattr("phase")?;
         x.extract()
     }
+    /// Phase of the sinus displacement.
     pub fn set_phase(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("phase", v)
     }

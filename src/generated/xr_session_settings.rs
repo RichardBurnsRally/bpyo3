@@ -69,353 +69,453 @@ impl<'py> XrSessionSettings<'py> {
         }
         x.extract()
     }
+    /// Define where the location and rotation for the VR view come from, to which translation and rotation deltas from the VR headset will be applied to.
     pub fn get_base_pose_type(&self) -> PyResult<XrSessionSettingsBasePoseType> {
         let x = self.bound().getattr("base_pose_type")?;
         x.extract()
     }
+    /// Define where the location and rotation for the VR view come from, to which translation and rotation deltas from the VR headset will be applied to.
     pub fn set_base_pose_type(&self, v: XrSessionSettingsBasePoseType) -> PyResult<()> {
         self.bound().setattr("base_pose_type", v)
     }
+    /// Object to take the location and rotation to which translation and rotation deltas from the VR headset will be applied to.
     pub fn get_base_pose_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("base_pose_object")?;
         x.extract()
     }
+    /// Object to take the location and rotation to which translation and rotation deltas from the VR headset will be applied to.
     pub fn set_base_pose_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("base_pose_object", v)
     }
+    /// Coordinates to apply translation deltas from the VR headset to.
     pub fn get_base_pose_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("base_pose_location")?;
         x.extract()
     }
+    /// Coordinates to apply translation deltas from the VR headset to.
     pub fn set_base_pose_location(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("base_pose_location", v)
     }
+    /// Rotation angle around the Z-Axis to apply the rotation deltas from the VR headset to.
     pub fn get_base_pose_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("base_pose_angle")?;
         x.extract()
     }
+    /// Rotation angle around the Z-Axis to apply the rotation deltas from the VR headset to.
     pub fn set_base_pose_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("base_pose_angle", v)
     }
+    /// Uniform scale to apply to VR view.
     pub fn get_base_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("base_scale")?;
         x.extract()
     }
+    /// Uniform scale to apply to VR view.
     pub fn set_base_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("base_scale", v)
     }
+    /// Show the ground plane grid.
     pub fn get_show_floor(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_floor")?;
         x.extract()
     }
+    /// Show the ground plane grid.
     pub fn set_show_floor(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_floor", v)
     }
+    /// Show the passthrough view.
     pub fn get_show_passthrough(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_passthrough")?;
         x.extract()
     }
+    /// Show the passthrough view.
     pub fn set_show_passthrough(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_passthrough", v)
     }
+    /// Show annotations for this view.
     pub fn get_show_annotation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_annotation")?;
         x.extract()
     }
+    /// Show annotations for this view.
     pub fn set_show_annotation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_annotation", v)
     }
+    /// Show selection outlines.
     pub fn get_show_selection(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_selection")?;
         x.extract()
     }
+    /// Show selection outlines.
     pub fn set_show_selection(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_selection", v)
     }
+    /// Show VR controllers (requires VR actions for controller poses).
     pub fn get_show_controllers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_controllers")?;
         x.extract()
     }
+    /// Show VR controllers (requires VR actions for controller poses).
     pub fn set_show_controllers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_controllers", v)
     }
+    /// Show custom VR overlays.
     pub fn get_show_custom_overlays(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_custom_overlays")?;
         x.extract()
     }
+    /// Show custom VR overlays.
     pub fn set_show_custom_overlays(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_custom_overlays", v)
     }
+    /// Show object extras, including empties, lights, and cameras.
     pub fn get_show_object_extras(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_extras")?;
         x.extract()
     }
+    /// Show object extras, including empties, lights, and cameras.
     pub fn set_show_object_extras(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_extras", v)
     }
+    /// Style to use when drawing VR controllers.
     pub fn get_controller_draw_style(&self) -> PyResult<XrSessionSettingsControllerDrawStyle> {
         let x = self.bound().getattr("controller_draw_style")?;
         x.extract()
     }
+    /// Style to use when drawing VR controllers.
     pub fn set_controller_draw_style(&self, v: XrSessionSettingsControllerDrawStyle) -> PyResult<()> {
         self.bound().setattr("controller_draw_style", v)
     }
+    /// VR viewport near clipping distance.
     pub fn get_clip_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clip_start")?;
         x.extract()
     }
+    /// VR viewport near clipping distance.
     pub fn set_clip_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clip_start", v)
     }
+    /// VR viewport far clipping distance.
     pub fn get_clip_end(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clip_end")?;
         x.extract()
     }
+    /// VR viewport far clipping distance.
     pub fn set_clip_end(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clip_end", v)
     }
+    /// Fly speed in meters per second.
     pub fn get_fly_speed(&self) -> PyResult<f32> {
         let x = self.bound().getattr("fly_speed")?;
         x.extract()
     }
+    /// Fly speed in meters per second.
     pub fn set_fly_speed(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("fly_speed", v)
     }
+    /// Allow VR headsets to affect the location in virtual space, in addition to the rotation.
     pub fn get_use_positional_tracking(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_positional_tracking")?;
         x.extract()
     }
+    /// Allow VR headsets to affect the location in virtual space, in addition to the rotation.
     pub fn set_use_positional_tracking(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_positional_tracking", v)
     }
+    /// Allow the VR tracking origin to be defined independently of the headset location.
     pub fn get_use_absolute_tracking(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_absolute_tracking")?;
         x.extract()
     }
+    /// Allow the VR tracking origin to be defined independently of the headset location.
     pub fn set_use_absolute_tracking(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_absolute_tracking", v)
     }
+    /// Show mesh objects.
     pub fn get_show_object_viewport_mesh(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_viewport_mesh")?;
         x.extract()
     }
+    /// Show mesh objects.
     pub fn set_show_object_viewport_mesh(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_viewport_mesh", v)
     }
+    /// Show curves.
     pub fn get_show_object_viewport_curve(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_viewport_curve")?;
         x.extract()
     }
+    /// Show curves.
     pub fn set_show_object_viewport_curve(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_viewport_curve", v)
     }
+    /// Show surfaces.
     pub fn get_show_object_viewport_surf(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_viewport_surf")?;
         x.extract()
     }
+    /// Show surfaces.
     pub fn set_show_object_viewport_surf(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_viewport_surf", v)
     }
+    /// Show metaballs.
     pub fn get_show_object_viewport_meta(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_viewport_meta")?;
         x.extract()
     }
+    /// Show metaballs.
     pub fn set_show_object_viewport_meta(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_viewport_meta", v)
     }
+    /// Show text objects.
     pub fn get_show_object_viewport_font(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_viewport_font")?;
         x.extract()
     }
+    /// Show text objects.
     pub fn set_show_object_viewport_font(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_viewport_font", v)
     }
+    /// Show hair curves.
     pub fn get_show_object_viewport_curves(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_viewport_curves")?;
         x.extract()
     }
+    /// Show hair curves.
     pub fn set_show_object_viewport_curves(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_viewport_curves", v)
     }
+    /// Show point clouds.
     pub fn get_show_object_viewport_pointcloud(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_viewport_pointcloud")?;
         x.extract()
     }
+    /// Show point clouds.
     pub fn set_show_object_viewport_pointcloud(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_viewport_pointcloud", v)
     }
+    /// Show volumes.
     pub fn get_show_object_viewport_volume(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_viewport_volume")?;
         x.extract()
     }
+    /// Show volumes.
     pub fn set_show_object_viewport_volume(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_viewport_volume", v)
     }
+    /// Show armatures.
     pub fn get_show_object_viewport_armature(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_viewport_armature")?;
         x.extract()
     }
+    /// Show armatures.
     pub fn set_show_object_viewport_armature(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_viewport_armature", v)
     }
+    /// Show lattices.
     pub fn get_show_object_viewport_lattice(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_viewport_lattice")?;
         x.extract()
     }
+    /// Show lattices.
     pub fn set_show_object_viewport_lattice(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_viewport_lattice", v)
     }
+    /// Show empties.
     pub fn get_show_object_viewport_empty(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_viewport_empty")?;
         x.extract()
     }
+    /// Show empties.
     pub fn set_show_object_viewport_empty(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_viewport_empty", v)
     }
+    /// Show Grease Pencil objects.
     pub fn get_show_object_viewport_grease_pencil(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_viewport_grease_pencil")?;
         x.extract()
     }
+    /// Show Grease Pencil objects.
     pub fn set_show_object_viewport_grease_pencil(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_viewport_grease_pencil", v)
     }
+    /// Show cameras.
     pub fn get_show_object_viewport_camera(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_viewport_camera")?;
         x.extract()
     }
+    /// Show cameras.
     pub fn set_show_object_viewport_camera(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_viewport_camera", v)
     }
+    /// Show lights.
     pub fn get_show_object_viewport_light(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_viewport_light")?;
         x.extract()
     }
+    /// Show lights.
     pub fn set_show_object_viewport_light(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_viewport_light", v)
     }
+    /// Show speakers.
     pub fn get_show_object_viewport_speaker(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_viewport_speaker")?;
         x.extract()
     }
+    /// Show speakers.
     pub fn set_show_object_viewport_speaker(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_viewport_speaker", v)
     }
+    /// Show light probes.
     pub fn get_show_object_viewport_light_probe(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_viewport_light_probe")?;
         x.extract()
     }
+    /// Show light probes.
     pub fn set_show_object_viewport_light_probe(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_viewport_light_probe", v)
     }
+    /// Allow selection of mesh objects.
     pub fn get_show_object_select_mesh(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_select_mesh")?;
         x.extract()
     }
+    /// Allow selection of mesh objects.
     pub fn set_show_object_select_mesh(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_select_mesh", v)
     }
+    /// Allow selection of curves.
     pub fn get_show_object_select_curve(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_select_curve")?;
         x.extract()
     }
+    /// Allow selection of curves.
     pub fn set_show_object_select_curve(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_select_curve", v)
     }
+    /// Allow selection of surfaces.
     pub fn get_show_object_select_surf(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_select_surf")?;
         x.extract()
     }
+    /// Allow selection of surfaces.
     pub fn set_show_object_select_surf(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_select_surf", v)
     }
+    /// Allow selection of metaballs.
     pub fn get_show_object_select_meta(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_select_meta")?;
         x.extract()
     }
+    /// Allow selection of metaballs.
     pub fn set_show_object_select_meta(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_select_meta", v)
     }
+    /// Allow selection of text objects.
     pub fn get_show_object_select_font(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_select_font")?;
         x.extract()
     }
+    /// Allow selection of text objects.
     pub fn set_show_object_select_font(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_select_font", v)
     }
+    /// Allow selection of hair curves.
     pub fn get_show_object_select_curves(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_select_curves")?;
         x.extract()
     }
+    /// Allow selection of hair curves.
     pub fn set_show_object_select_curves(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_select_curves", v)
     }
+    /// Allow selection of point clouds.
     pub fn get_show_object_select_pointcloud(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_select_pointcloud")?;
         x.extract()
     }
+    /// Allow selection of point clouds.
     pub fn set_show_object_select_pointcloud(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_select_pointcloud", v)
     }
+    /// Allow selection of volumes.
     pub fn get_show_object_select_volume(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_select_volume")?;
         x.extract()
     }
+    /// Allow selection of volumes.
     pub fn set_show_object_select_volume(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_select_volume", v)
     }
+    /// Allow selection of armatures.
     pub fn get_show_object_select_armature(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_select_armature")?;
         x.extract()
     }
+    /// Allow selection of armatures.
     pub fn set_show_object_select_armature(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_select_armature", v)
     }
+    /// Allow selection of lattices.
     pub fn get_show_object_select_lattice(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_select_lattice")?;
         x.extract()
     }
+    /// Allow selection of lattices.
     pub fn set_show_object_select_lattice(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_select_lattice", v)
     }
+    /// Allow selection of empties.
     pub fn get_show_object_select_empty(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_select_empty")?;
         x.extract()
     }
+    /// Allow selection of empties.
     pub fn set_show_object_select_empty(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_select_empty", v)
     }
+    /// Allow selection of Grease Pencil objects.
     pub fn get_show_object_select_grease_pencil(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_select_grease_pencil")?;
         x.extract()
     }
+    /// Allow selection of Grease Pencil objects.
     pub fn set_show_object_select_grease_pencil(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_select_grease_pencil", v)
     }
+    /// Allow selection of cameras.
     pub fn get_show_object_select_camera(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_select_camera")?;
         x.extract()
     }
+    /// Allow selection of cameras.
     pub fn set_show_object_select_camera(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_select_camera", v)
     }
+    /// Allow selection of lights.
     pub fn get_show_object_select_light(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_select_light")?;
         x.extract()
     }
+    /// Allow selection of lights.
     pub fn set_show_object_select_light(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_select_light", v)
     }
+    /// Allow selection of speakers.
     pub fn get_show_object_select_speaker(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_select_speaker")?;
         x.extract()
     }
+    /// Allow selection of speakers.
     pub fn set_show_object_select_speaker(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_select_speaker", v)
     }
+    /// Allow selection of light probes.
     pub fn get_show_object_select_light_probe(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_object_select_light_probe")?;
         x.extract()
     }
+    /// Allow selection of light probes.
     pub fn set_show_object_select_light_probe(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_select_light_probe", v)
     }

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceClipEditorMaskOverlayMode {
+    /// Show alpha channel of the mask.
     Alphachannel,
+    /// Combine space background image with the mask.
     Combined,
 }
 impl SpaceClipEditorMaskOverlayMode {

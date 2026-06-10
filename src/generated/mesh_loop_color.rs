@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetMeshLoopColorTarget {
     }
 }
 
+/// Vertex loop colors in a Mesh.
 #[derive(Clone, Debug)]
 pub struct MeshLoopColor<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -119,10 +120,12 @@ impl<'py> MeshLoopColor<'py> {
   pub fn unbind(self) -> MeshLoopColorPy {
      MeshLoopColorPy(self.0.unbind())
   }
+    /// Color in sRGB color space.
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
+    /// Color in sRGB color space.
     pub fn set_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }

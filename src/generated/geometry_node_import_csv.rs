@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Import geometry from an CSV file.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeImportCSV<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

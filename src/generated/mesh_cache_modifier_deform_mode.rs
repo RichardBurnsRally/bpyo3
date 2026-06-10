@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MeshCacheModifierDeformMode {
+    /// Replace vertex coordinates with cached values.
     Overwrite,
+    /// Integrate deformation from this modifier's input with the mesh-cache coordinates (useful for shape keys).
     Integrate,
 }
 impl MeshCacheModifierDeformMode {

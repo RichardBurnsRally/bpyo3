@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Driver for the value of a setting based on an external value.
 #[derive(Clone, Debug)]
 pub struct Driver<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,38 +63,48 @@ impl<'py> Driver<'py> {
   pub fn unbind(self) -> DriverPy {
      DriverPy(self.0.unbind())
   }
+    /// Driver type.
     pub fn get_type(&self) -> PyResult<DriverType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Driver type.
     pub fn set_type(&self, v: DriverType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
+    /// Expression to use for Scripted Expression.
     pub fn get_expression(&self) -> PyResult<String> {
         let x = self.bound().getattr("expression")?;
         x.extract()
     }
+    /// Expression to use for Scripted Expression.
     pub fn set_expression(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("expression", v)
     }
+    /// Properties acting as inputs for this driver.
     pub fn get_variables(&self) -> PyResult<ChannelDriverVariables<'py>> {
         let x = self.bound().getattr("variables")?;
         x.extract()
     }
+    /// Include a 'self' variable in the name-space, so drivers can easily reference the data being modified (object, bone, etc...).
     pub fn get_use_self(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_self")?;
         x.extract()
     }
+    /// Include a 'self' variable in the name-space, so drivers can easily reference the data being modified (object, bone, etc...).
     pub fn set_use_self(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_self", v)
     }
+    /// Driver could not be evaluated in past, so should be skipped.
     pub fn get_is_valid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_valid")?;
         x.extract()
     }
+    /// Driver could not be evaluated in past, so should be skipped.
     pub fn set_is_valid(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_valid", v)
     }
+    /// The scripted expression can be evaluated without using the full Python interpreter.
     pub fn get_is_simple_expression(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_simple_expression")?;
         x.extract()

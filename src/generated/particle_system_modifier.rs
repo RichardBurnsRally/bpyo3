@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Particle system simulation modifier.
 #[derive(Clone, Debug)]
 pub struct ParticleSystemModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,6 +64,7 @@ impl<'py> ParticleSystemModifier<'py> {
   pub fn unbind(self) -> ParticleSystemModifierPy {
      ParticleSystemModifierPy(self.0.unbind())
   }
+    /// Particle System that this modifier controls.
     pub fn get_particle_system(&self) -> PyResult<ParticleSystem<'py>> {
         let x = self.bound().getattr("particle_system")?;
         if x.is_none() {

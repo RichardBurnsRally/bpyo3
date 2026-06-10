@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Offset a signed distance field surface by a world-space distance. Dilates (positive) or erodes (negative) while maintaining the signed distance property.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSDFGridOffset<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum WorkSpaceAssetLibraryReference {
+    /// Show assets from all of the listed asset libraries.
     All,
+    /// Show the assets currently available in this Blender session.
     Local,
+    /// Show the basic building blocks and utilities coming with Blender.
     Essentials,
+    /// Show assets from the asset libraries configured in the Preferences.
     Custom,
 }
 impl WorkSpaceAssetLibraryReference {

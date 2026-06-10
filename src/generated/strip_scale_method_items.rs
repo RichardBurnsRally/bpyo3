@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum StripScaleMethodItems {
+    /// Fits the image bounds inside the canvas, avoiding crops while maintaining aspect ratio.
     Fit,
+    /// Fills the canvas edge-to-edge, cropping if needed, while maintaining aspect ratio.
     Fill,
+    /// Stretches image bounds to the canvas without preserving aspect ratio.
     Stretch,
+    /// Display image at its original size.
     Original,
 }
 impl StripScaleMethodItems {

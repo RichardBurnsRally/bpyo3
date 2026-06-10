@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of Grease Pencil frames.
 #[derive(Clone, Debug)]
 pub struct GreasePencilFrames<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> GreasePencilFrames<'py> {
   pub fn unbind(self) -> GreasePencilFramesPy {
      GreasePencilFramesPy(self.0.unbind())
   }
+    /// Add a new Grease Pencil frame.
     pub fn new(
         &self,
         frame_number: i64,
@@ -74,6 +76,7 @@ impl<'py> GreasePencilFrames<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a Grease Pencil frame.
     pub fn remove(
         &self,
         frame_number: i64,
@@ -86,6 +89,7 @@ impl<'py> GreasePencilFrames<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Copy a Grease Pencil frame.
     pub fn copy(
         &self,
         from_frame_number: i64,
@@ -105,6 +109,7 @@ impl<'py> GreasePencilFrames<'py> {
         let result = self.bound().call_method("copy", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Move a Grease Pencil frame.
     pub fn move_(
         &self,
         from_frame_number: i64,

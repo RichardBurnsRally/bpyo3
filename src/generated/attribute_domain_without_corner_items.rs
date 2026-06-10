@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum AttributeDomainWithoutCornerItems {
+    /// Attribute on point.
     Point,
+    /// Attribute on mesh edge.
     Edge,
+    /// Attribute on mesh faces.
     Face,
+    /// Attribute on spline.
     Curve,
+    /// Attribute on instance.
     Instance,
+    /// Attribute on Grease Pencil layer.
     Layer,
 }
 impl AttributeDomainWithoutCornerItems {

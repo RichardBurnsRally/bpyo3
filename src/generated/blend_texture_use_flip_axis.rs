@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BlendTextureUseFlipAxis {
+    /// No flipping.
     Horizontal,
+    /// Flip the texture's X and Y axis.
     Vertical,
 }
 impl BlendTextureUseFlipAxis {

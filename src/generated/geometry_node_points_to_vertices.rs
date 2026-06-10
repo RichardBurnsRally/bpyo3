@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a mesh vertex for each point cloud point.
 #[derive(Clone, Debug)]
 pub struct GeometryNodePointsToVertices<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

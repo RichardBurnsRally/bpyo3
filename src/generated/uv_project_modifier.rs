@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// UV projection modifier to set UVs from a projector.
 #[derive(Clone, Debug)]
 pub struct UVProjectModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,17 +64,21 @@ impl<'py> UVProjectModifier<'py> {
   pub fn unbind(self) -> UVProjectModifierPy {
      UVProjectModifierPy(self.0.unbind())
   }
+    /// UV map name.
     pub fn get_uv_layer(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_layer")?;
         x.extract()
     }
+    /// UV map name.
     pub fn set_uv_layer(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("uv_layer", v)
     }
+    /// Number of projectors to use.
     pub fn get_projector_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("projector_count")?;
         x.extract()
     }
+    /// Number of projectors to use.
     pub fn set_projector_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("projector_count", v)
     }
@@ -81,31 +86,39 @@ impl<'py> UVProjectModifier<'py> {
         let x = self.bound().getattr("projectors")?;
         x.extract()
     }
+    /// Horizontal aspect ratio (only used for camera projectors).
     pub fn get_aspect_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("aspect_x")?;
         x.extract()
     }
+    /// Horizontal aspect ratio (only used for camera projectors).
     pub fn set_aspect_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("aspect_x", v)
     }
+    /// Vertical aspect ratio (only used for camera projectors).
     pub fn get_aspect_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("aspect_y")?;
         x.extract()
     }
+    /// Vertical aspect ratio (only used for camera projectors).
     pub fn set_aspect_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("aspect_y", v)
     }
+    /// Horizontal scale (only used for camera projectors).
     pub fn get_scale_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale_x")?;
         x.extract()
     }
+    /// Horizontal scale (only used for camera projectors).
     pub fn set_scale_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale_x", v)
     }
+    /// Vertical scale (only used for camera projectors).
     pub fn get_scale_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale_y")?;
         x.extract()
     }
+    /// Vertical scale (only used for camera projectors).
     pub fn set_scale_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale_y", v)
     }

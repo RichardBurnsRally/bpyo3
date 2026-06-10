@@ -250,6 +250,7 @@ impl BpyPropCollectionTarget for SetBezierSplinePointTarget {
     }
 }
 
+/// Bézier curve point with two handles.
 #[derive(Clone, Debug)]
 pub struct BezierSplinePoint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -299,87 +300,111 @@ impl<'py> BezierSplinePoint<'py> {
   pub fn unbind(self) -> BezierSplinePointPy {
      BezierSplinePointPy(self.0.unbind())
   }
+    /// Handle 1 selection status.
     pub fn get_select_left_handle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_left_handle")?;
         x.extract()
     }
+    /// Handle 1 selection status.
     pub fn set_select_left_handle(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_left_handle", v)
     }
+    /// Handle 2 selection status.
     pub fn get_select_right_handle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_right_handle")?;
         x.extract()
     }
+    /// Handle 2 selection status.
     pub fn set_select_right_handle(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_right_handle", v)
     }
+    /// Control point selection status.
     pub fn get_select_control_point(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select_control_point")?;
         x.extract()
     }
+    /// Control point selection status.
     pub fn set_select_control_point(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_control_point", v)
     }
+    /// Visibility status.
     pub fn get_hide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("hide")?;
         x.extract()
     }
+    /// Visibility status.
     pub fn set_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("hide", v)
     }
+    /// Handle types.
     pub fn get_handle_left_type(&self) -> PyResult<BezierSplinePointHandleLeftType> {
         let x = self.bound().getattr("handle_left_type")?;
         x.extract()
     }
+    /// Handle types.
     pub fn set_handle_left_type(&self, v: BezierSplinePointHandleLeftType) -> PyResult<()> {
         self.bound().setattr("handle_left_type", v)
     }
+    /// Handle types.
     pub fn get_handle_right_type(&self) -> PyResult<BezierSplinePointHandleRightType> {
         let x = self.bound().getattr("handle_right_type")?;
         x.extract()
     }
+    /// Handle types.
     pub fn set_handle_right_type(&self, v: BezierSplinePointHandleRightType) -> PyResult<()> {
         self.bound().setattr("handle_right_type", v)
     }
+    /// Coordinates of the first handle.
     pub fn get_handle_left(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("handle_left")?;
         x.extract()
     }
+    /// Coordinates of the first handle.
     pub fn set_handle_left(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("handle_left", v)
     }
+    /// Coordinates of the control point.
     pub fn get_co(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("co")?;
         x.extract()
     }
+    /// Coordinates of the control point.
     pub fn set_co(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("co", v)
     }
+    /// Coordinates of the second handle.
     pub fn get_handle_right(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("handle_right")?;
         x.extract()
     }
+    /// Coordinates of the second handle.
     pub fn set_handle_right(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("handle_right", v)
     }
+    /// Tilt in 3D View.
     pub fn get_tilt(&self) -> PyResult<f32> {
         let x = self.bound().getattr("tilt")?;
         x.extract()
     }
+    /// Tilt in 3D View.
     pub fn set_tilt(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("tilt", v)
     }
+    /// Softbody goal weight.
     pub fn get_weight_softbody(&self) -> PyResult<f32> {
         let x = self.bound().getattr("weight_softbody")?;
         x.extract()
     }
+    /// Softbody goal weight.
     pub fn set_weight_softbody(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("weight_softbody", v)
     }
+    /// Radius for beveling.
     pub fn get_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("radius")?;
         x.extract()
     }
+    /// Radius for beveling.
     pub fn set_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("radius", v)
     }

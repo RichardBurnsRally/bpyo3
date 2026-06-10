@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Constrain an object's location to the nearest point along the target path.
 #[derive(Clone, Debug)]
 pub struct ClampToConstraint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,24 +64,30 @@ impl<'py> ClampToConstraint<'py> {
   pub fn unbind(self) -> ClampToConstraintPy {
      ClampToConstraintPy(self.0.unbind())
   }
+    /// Target Object (Curves only).
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
+    /// Target Object (Curves only).
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
+    /// Main axis of movement.
     pub fn get_main_axis(&self) -> PyResult<ClampToConstraintMainAxis> {
         let x = self.bound().getattr("main_axis")?;
         x.extract()
     }
+    /// Main axis of movement.
     pub fn set_main_axis(&self, v: ClampToConstraintMainAxis) -> PyResult<()> {
         self.bound().setattr("main_axis", v)
     }
+    /// Treat curve as cyclic curve (no clamping to curve bounding box).
     pub fn get_use_cyclic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cyclic")?;
         x.extract()
     }
+    /// Treat curve as cyclic curve (no clamping to curve bounding box).
     pub fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cyclic", v)
     }

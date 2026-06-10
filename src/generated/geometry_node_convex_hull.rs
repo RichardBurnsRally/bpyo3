@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create a mesh that encloses all points in the input geometry with the smallest number of points.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeConvexHull<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

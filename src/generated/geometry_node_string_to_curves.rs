@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a paragraph of text with a specific font, using a curve instance to store each character.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeStringToCurves<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,38 +66,48 @@ impl<'py> GeometryNodeStringToCurves<'py> {
   pub fn unbind(self) -> GeometryNodeStringToCurvesPy {
      GeometryNodeStringToCurvesPy(self.0.unbind())
   }
+    /// Font of the text. Falls back to the UI font by default..
     pub fn get_font(&self) -> PyResult<Option<VectorFont<'py>>> {
         let x = self.bound().getattr("font")?;
         x.extract()
     }
+    /// Font of the text. Falls back to the UI font by default..
     pub fn set_font(&self, v: Option<&VectorFont<'py>>) -> PyResult<()> {
         self.bound().setattr("font", v)
     }
+    /// Handle the text behavior when it does not fit in the text boxes.
     pub fn get_overflow(&self) -> PyResult<GeometryNodeStringToCurvesOverflow> {
         let x = self.bound().getattr("overflow")?;
         x.extract()
     }
+    /// Handle the text behavior when it does not fit in the text boxes.
     pub fn set_overflow(&self, v: GeometryNodeStringToCurvesOverflow) -> PyResult<()> {
         self.bound().setattr("overflow", v)
     }
+    /// Text horizontal alignment from the object or text box center.
     pub fn get_align_x(&self) -> PyResult<GeometryNodeStringToCurvesAlignX> {
         let x = self.bound().getattr("align_x")?;
         x.extract()
     }
+    /// Text horizontal alignment from the object or text box center.
     pub fn set_align_x(&self, v: GeometryNodeStringToCurvesAlignX) -> PyResult<()> {
         self.bound().setattr("align_x", v)
     }
+    /// Text vertical alignment from the object center.
     pub fn get_align_y(&self) -> PyResult<GeometryNodeStringToCurvesAlignY> {
         let x = self.bound().getattr("align_y")?;
         x.extract()
     }
+    /// Text vertical alignment from the object center.
     pub fn set_align_y(&self, v: GeometryNodeStringToCurvesAlignY) -> PyResult<()> {
         self.bound().setattr("align_y", v)
     }
+    /// Pivot point position relative to character.
     pub fn get_pivot_mode(&self) -> PyResult<GeometryNodeStringToCurvesPivotMode> {
         let x = self.bound().getattr("pivot_mode")?;
         x.extract()
     }
+    /// Pivot point position relative to character.
     pub fn set_pivot_mode(&self, v: GeometryNodeStringToCurvesPivotMode) -> PyResult<()> {
         self.bound().setattr("pivot_mode", v)
     }

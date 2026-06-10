@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Convert curves into a mesh, optionally with a custom profile shape defined by curves.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCurveToMesh<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

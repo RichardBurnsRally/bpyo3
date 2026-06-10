@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Smoke collision settings.
 #[derive(Clone, Debug)]
 pub struct FluidEffectorSettings<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,52 +63,66 @@ impl<'py> FluidEffectorSettings<'py> {
   pub fn unbind(self) -> FluidEffectorSettingsPy {
      FluidEffectorSettingsPy(self.0.unbind())
   }
+    /// Change type of effector in the simulation.
     pub fn get_effector_type(&self) -> PyResult<FluidEffectorSettingsEffectorType> {
         let x = self.bound().getattr("effector_type")?;
         x.extract()
     }
+    /// Change type of effector in the simulation.
     pub fn set_effector_type(&self, v: FluidEffectorSettingsEffectorType) -> PyResult<()> {
         self.bound().setattr("effector_type", v)
     }
+    /// Additional distance around mesh surface to consider as effector.
     pub fn get_surface_distance(&self) -> PyResult<f32> {
         let x = self.bound().getattr("surface_distance")?;
         x.extract()
     }
+    /// Additional distance around mesh surface to consider as effector.
     pub fn set_surface_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("surface_distance", v)
     }
+    /// Treat this object as a planar, unclosed mesh.
     pub fn get_use_plane_init(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_plane_init")?;
         x.extract()
     }
+    /// Treat this object as a planar, unclosed mesh.
     pub fn set_use_plane_init(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_plane_init", v)
     }
+    /// Multiplier of obstacle velocity.
     pub fn get_velocity_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("velocity_factor")?;
         x.extract()
     }
+    /// Multiplier of obstacle velocity.
     pub fn set_velocity_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("velocity_factor", v)
     }
+    /// How to create guiding velocities.
     pub fn get_guide_mode(&self) -> PyResult<FluidEffectorSettingsGuideMode> {
         let x = self.bound().getattr("guide_mode")?;
         x.extract()
     }
+    /// How to create guiding velocities.
     pub fn set_guide_mode(&self, v: FluidEffectorSettingsGuideMode) -> PyResult<()> {
         self.bound().setattr("guide_mode", v)
     }
+    /// Control when to apply the effector.
     pub fn get_use_effector(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_effector")?;
         x.extract()
     }
+    /// Control when to apply the effector.
     pub fn set_use_effector(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_effector", v)
     }
+    /// Number of additional samples to take between frames to improve quality of fast moving effector objects.
     pub fn get_subframes(&self) -> PyResult<i64> {
         let x = self.bound().getattr("subframes")?;
         x.extract()
     }
+    /// Number of additional samples to take between frames to improve quality of fast moving effector objects.
     pub fn set_subframes(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("subframes", v)
     }

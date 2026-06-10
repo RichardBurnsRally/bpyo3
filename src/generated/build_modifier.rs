@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Build effect modifier.
 #[derive(Clone, Debug)]
 pub struct BuildModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,38 +64,48 @@ impl<'py> BuildModifier<'py> {
   pub fn unbind(self) -> BuildModifierPy {
      BuildModifierPy(self.0.unbind())
   }
+    /// Start frame of the effect.
     pub fn get_frame_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
+    /// Start frame of the effect.
     pub fn set_frame_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
+    /// Total time the build effect requires.
     pub fn get_frame_duration(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_duration")?;
         x.extract()
     }
+    /// Total time the build effect requires.
     pub fn set_frame_duration(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_duration", v)
     }
+    /// Deconstruct the mesh instead of building it.
     pub fn get_use_reverse(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_reverse")?;
         x.extract()
     }
+    /// Deconstruct the mesh instead of building it.
     pub fn set_use_reverse(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_reverse", v)
     }
+    /// Randomize the faces or edges during build.
     pub fn get_use_random_order(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_random_order")?;
         x.extract()
     }
+    /// Randomize the faces or edges during build.
     pub fn set_use_random_order(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_random_order", v)
     }
+    /// Seed for random if used.
     pub fn get_seed(&self) -> PyResult<i64> {
         let x = self.bound().getattr("seed")?;
         x.extract()
     }
+    /// Seed for random if used.
     pub fn set_seed(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("seed", v)
     }

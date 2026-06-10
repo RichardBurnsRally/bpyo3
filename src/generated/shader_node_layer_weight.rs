@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Produce a blending factor depending on the angle between the surface normal and the view direction. Typically used for layering shaders with the Mix Shader node.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeLayerWeight<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

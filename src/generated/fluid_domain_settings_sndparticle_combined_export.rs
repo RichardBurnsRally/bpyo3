@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FluidDomainSettingsSndparticleCombinedExport {
+    /// Create a separate particle system for every secondary particle type.
     Off,
+    /// Spray and foam particles are saved in the same particle system.
     SprayFoam,
+    /// Spray and bubble particles are saved in the same particle system.
     SprayBubbles,
+    /// Foam and bubbles particles are saved in the same particle system.
     FoamBubbles,
+    /// Create one particle system that contains all three secondary particle types.
     SprayFoamBubbles,
 }
 impl FluidDomainSettingsSndparticleCombinedExport {

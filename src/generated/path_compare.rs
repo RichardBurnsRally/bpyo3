@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetPathCompareTarget {
     }
 }
 
+/// Match paths against this value.
 #[derive(Clone, Debug)]
 pub struct PathCompare<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -126,10 +127,12 @@ impl<'py> PathCompare<'py> {
     pub fn set_path(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("path", v)
     }
+    /// Enable wildcard globbing.
     pub fn get_use_glob(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_glob")?;
         x.extract()
     }
+    /// Enable wildcard globbing.
     pub fn set_use_glob(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_glob", v)
     }

@@ -16,26 +16,45 @@ use super::*;
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum EventTypeItems {
     None,
+    /// LMB.
     Leftmouse,
+    /// MMB.
     Middlemouse,
+    /// RMB.
     Rightmouse,
+    /// MB4.
     Button4Mouse,
+    /// MB5.
     Button5Mouse,
+    /// MB6.
     Button6Mouse,
+    /// MB7.
     Button7Mouse,
     Pen,
     Eraser,
+    /// MsMov.
     Mousemove,
+    /// MsSubMov.
     InbetweenMousemove,
+    /// MsPan.
     Trackpadpan,
+    /// MsZoom.
     Trackpadzoom,
+    /// MsRot.
     Mouserotate,
+    /// MsSmartZoom.
     Mousesmartzoom,
+    /// WhUp.
     Wheelupmouse,
+    /// WhDown.
     Wheeldownmouse,
+    /// WhIn.
     Wheelinmouse,
+    /// WhOut.
     Wheeloutmouse,
+    /// WhLeft.
     Wheelleftmouse,
+    /// WhRight.
     Wheelrightmouse,
     A,
     B,
@@ -73,22 +92,35 @@ pub enum EventTypeItems {
     Seven,
     Eight,
     Nine,
+    /// CtrlL.
     LeftCtrl,
+    /// AltL.
     LeftAlt,
+    /// ShiftL.
     LeftShift,
+    /// AltR.
     RightAlt,
+    /// CtrlR.
     RightCtrl,
+    /// ShiftR.
     RightShift,
+    /// Cmd.
     Oskey,
+    /// Hyp.
     Hyper,
+    /// App.
     App,
     Grless,
     Esc,
     Tab,
+    /// Enter.
     Ret,
+    /// Spacebar.
     Space,
     LineFeed,
+    /// BkSpace.
     BackSpace,
+    /// Del.
     Del,
     SemiColon,
     Period,
@@ -102,25 +134,45 @@ pub enum EventTypeItems {
     Equal,
     LeftBracket,
     RightBracket,
+    /// ←.
     LeftArrow,
+    /// ↓.
     DownArrow,
+    /// →.
     RightArrow,
+    /// ↑.
     UpArrow,
+    /// Pad2.
     Numpad2,
+    /// Pad4.
     Numpad4,
+    /// Pad6.
     Numpad6,
+    /// Pad8.
     Numpad8,
+    /// Pad1.
     Numpad1,
+    /// Pad3.
     Numpad3,
+    /// Pad5.
     Numpad5,
+    /// Pad7.
     Numpad7,
+    /// Pad9.
     Numpad9,
+    /// Pad..
     NumpadPeriod,
+    /// Pad/.
     NumpadSlash,
+    /// Pad*.
     NumpadAsterix,
+    /// Pad0.
     Numpad0,
+    /// Pad-.
     NumpadMinus,
+    /// PadEnter.
     NumpadEnter,
+    /// Pad+.
     NumpadPlus,
     F1,
     F2,
@@ -147,67 +199,126 @@ pub enum EventTypeItems {
     F23,
     F24,
     Pause,
+    /// Ins.
     Insert,
     Home,
+    /// PgUp.
     PageUp,
+    /// PgDown.
     PageDown,
     End,
+    /// ⏯.
     MediaPlay,
+    /// ⏹.
     MediaStop,
+    /// ⏮.
     MediaFirst,
+    /// ⏭.
     MediaLast,
+    /// TxtIn.
     Textinput,
     WindowDeactivate,
+    /// Tmr.
     Timer,
+    /// Tmr0.
     Timer0,
+    /// Tmr1.
     Timer1,
+    /// Tmr2.
     Timer2,
+    /// TmrJob.
     TimerJobs,
+    /// TmrSave.
     TimerAutosave,
+    /// TmrReport.
     TimerReport,
+    /// TmrReg.
     Timerregion,
+    /// NdofMov.
     NdofMotion,
+    /// NdofMenu.
     NdofButtonMenu,
+    /// NdofFit.
     NdofButtonFit,
+    /// Ndof↑.
     NdofButtonTop,
+    /// Ndof↓.
     NdofButtonBottom,
+    /// Ndof←.
     NdofButtonLeft,
+    /// Ndof→.
     NdofButtonRight,
+    /// NdofFront.
     NdofButtonFront,
+    /// NdofBack.
     NdofButtonBack,
+    /// NdofIso1.
     NdofButtonIso1,
+    /// NdofIso2.
     NdofButtonIso2,
+    /// NdofRCW.
     NdofButtonRollCw,
+    /// NdofRCCW.
     NdofButtonRollCcw,
+    /// NdofSCW.
     NdofButtonSpinCw,
+    /// NdofSCCW.
     NdofButtonSpinCcw,
+    /// NdofTCW.
     NdofButtonTiltCw,
+    /// NdofTCCW.
     NdofButtonTiltCcw,
+    /// NdofRot.
     NdofButtonRotate,
+    /// NdofPanZoom.
     NdofButtonPanzoom,
+    /// NdofDom.
     NdofButtonDominant,
+    /// Ndof+.
     NdofButtonPlus,
+    /// Ndof-.
     NdofButtonMinus,
+    /// NdofView1.
     NdofButtonV1,
+    /// NdofView2.
     NdofButtonV2,
+    /// NdofView3.
     NdofButtonV3,
+    /// NdofSaveView1.
     NdofButtonSaveV1,
+    /// NdofSaveView2.
     NdofButtonSaveV2,
+    /// NdofSaveView3.
     NdofButtonSaveV3,
+    /// NdofB1.
     NdofButton1,
+    /// NdofB2.
     NdofButton2,
+    /// NdofB3.
     NdofButton3,
+    /// NdofB4.
     NdofButton4,
+    /// NdofB5.
     NdofButton5,
+    /// NdofB6.
     NdofButton6,
+    /// NdofB7.
     NdofButton7,
+    /// NdofB8.
     NdofButton8,
+    /// NdofB9.
     NdofButton9,
+    /// NdofB10.
     NdofButton10,
+    /// NdofB11.
     NdofButton11,
+    /// NdofB12.
     NdofButton12,
+    /// AZone Area.
     ActionzoneArea,
+    /// AZone Region.
     ActionzoneRegion,
+    /// AZone FullScr.
     ActionzoneFullscreen,
     XrAction,
 }

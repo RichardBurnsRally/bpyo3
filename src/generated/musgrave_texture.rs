@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Procedural musgrave texture.
 #[derive(Clone, Debug)]
 pub struct MusgraveTexture<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,73 +65,93 @@ impl<'py> MusgraveTexture<'py> {
   pub fn unbind(self) -> MusgraveTexturePy {
      MusgraveTexturePy(self.0.unbind())
   }
+    /// Fractal noise algorithm.
     pub fn get_musgrave_type(&self) -> PyResult<MusgraveTextureMusgraveType> {
         let x = self.bound().getattr("musgrave_type")?;
         x.extract()
     }
+    /// Fractal noise algorithm.
     pub fn set_musgrave_type(&self, v: MusgraveTextureMusgraveType) -> PyResult<()> {
         self.bound().setattr("musgrave_type", v)
     }
+    /// Highest fractal dimension.
     pub fn get_dimension_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("dimension_max")?;
         x.extract()
     }
+    /// Highest fractal dimension.
     pub fn set_dimension_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("dimension_max", v)
     }
+    /// Gap between successive frequencies.
     pub fn get_lacunarity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("lacunarity")?;
         x.extract()
     }
+    /// Gap between successive frequencies.
     pub fn set_lacunarity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("lacunarity", v)
     }
+    /// Number of frequencies used.
     pub fn get_octaves(&self) -> PyResult<f32> {
         let x = self.bound().getattr("octaves")?;
         x.extract()
     }
+    /// Number of frequencies used.
     pub fn set_octaves(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("octaves", v)
     }
+    /// The fractal offset.
     pub fn get_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
+    /// The fractal offset.
     pub fn set_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
+    /// The gain multiplier.
     pub fn get_gain(&self) -> PyResult<f32> {
         let x = self.bound().getattr("gain")?;
         x.extract()
     }
+    /// The gain multiplier.
     pub fn set_gain(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("gain", v)
     }
+    /// Intensity of the noise.
     pub fn get_noise_intensity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("noise_intensity")?;
         x.extract()
     }
+    /// Intensity of the noise.
     pub fn set_noise_intensity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("noise_intensity", v)
     }
+    /// Scaling for noise input.
     pub fn get_noise_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("noise_scale")?;
         x.extract()
     }
+    /// Scaling for noise input.
     pub fn set_noise_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("noise_scale", v)
     }
+    /// Noise basis used for turbulence.
     pub fn get_noise_basis(&self) -> PyResult<MusgraveTextureNoiseBasis> {
         let x = self.bound().getattr("noise_basis")?;
         x.extract()
     }
+    /// Noise basis used for turbulence.
     pub fn set_noise_basis(&self, v: MusgraveTextureNoiseBasis) -> PyResult<()> {
         self.bound().setattr("noise_basis", v)
     }
+    /// Size of derivative offset used for calculating normal.
     pub fn get_nabla(&self) -> PyResult<f32> {
         let x = self.bound().getattr("nabla")?;
         x.extract()
     }
+    /// Size of derivative offset used for calculating normal.
     pub fn set_nabla(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("nabla", v)
     }

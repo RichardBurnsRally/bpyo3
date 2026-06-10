@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BakeSettingsType {
+    /// Bake normals.
     Normals,
+    /// Bake displacement.
     Displacement,
+    /// Bake vector displacement.
     VectorDisplacement,
 }
 impl BakeSettingsType {

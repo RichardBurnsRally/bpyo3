@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ParticleBrushLengthMode {
+    /// Make hairs longer.
     Grow,
+    /// Make hairs shorter.
     Shrink,
 }
 impl ParticleBrushLengthMode {

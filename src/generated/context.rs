@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Current windowmanager and data context.
 #[derive(Clone, Debug)]
 pub struct Context<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -97,6 +98,7 @@ impl<'py> Context<'py> {
         }
         x.extract()
     }
+    /// The current space, may be None in background-mode, when the cursor is outside the window or when using menu-search.
     pub fn get_space_data(&self) -> PyResult<SomeSpace<'py>> {
         let x = self.bound().getattr("space_data")?;
         if x.is_none() {
@@ -111,6 +113,7 @@ impl<'py> Context<'py> {
         }
         x.extract()
     }
+    /// The temporary region for pop-ups (including menus and pop-overs).
     pub fn get_region_popup(&self) -> PyResult<Region<'py>> {
         let x = self.bound().getattr("region_popup")?;
         if x.is_none() {
@@ -196,6 +199,7 @@ impl<'py> Context<'py> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Get the dependency graph for the current scene and view layer, to access to data-blocks with animation and modifiers applied. If any data-blocks have been edited, the dependency graph will be updated. This invalidates all references to evaluated data-blocks from the dependency graph..
     pub fn evaluated_depsgraph_get(
         &self,
     ) -> PyResult<(Depsgraph<'py>)>

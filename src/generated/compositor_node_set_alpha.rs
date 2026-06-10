@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Add an alpha channel to an image.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeSetAlpha<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

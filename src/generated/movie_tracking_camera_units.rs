@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MovieTrackingCameraUnits {
+    /// Use pixels for units of focal length.
     Pixels,
+    /// Use millimeters for units of focal length.
     Millimeters,
 }
 impl MovieTrackingCameraUnits {

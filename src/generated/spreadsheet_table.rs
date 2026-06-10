@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetSpreadsheetTableTarget {
     }
 }
 
+/// Persistent data associated with a table.
 #[derive(Clone, Debug)]
 pub struct SpreadsheetTable<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -93,6 +94,7 @@ impl<'py> SpreadsheetTable<'py> {
   pub fn unbind(self) -> SpreadsheetTablePy {
      SpreadsheetTablePy(self.0.unbind())
   }
+    /// Data used to identify the table.
     pub fn get_id(&self) -> PyResult<SpreadsheetTableID<'py>> {
         let x = self.bound().getattr("id")?;
         if x.is_none() {
@@ -100,6 +102,7 @@ impl<'py> SpreadsheetTable<'py> {
         }
         x.extract()
     }
+    /// Columns within the table.
     pub fn get_columns(&self) -> PyResult<BpyPropCollection<'py, SpreadsheetColumn<'py>>> {
         let x = self.bound().getattr("columns")?;
         x.extract()

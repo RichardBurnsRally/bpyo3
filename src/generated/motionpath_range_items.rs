@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MotionpathRangeItems {
+    /// From the first keyframe to the last.
     KeysAll,
+    /// From the first selected keyframe to the last.
     KeysSelected,
+    /// The entire Scene / Preview range.
     Scene,
+    /// Manually determined frame range.
     Manual,
 }
 impl MotionpathRangeItems {

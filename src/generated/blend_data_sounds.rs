@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of sounds.
 #[derive(Clone, Debug)]
 pub struct BlendDataSounds<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataSounds<'py> {
   pub fn unbind(self) -> BlendDataSoundsPy {
      BlendDataSoundsPy(self.0.unbind())
   }
+    /// Add a new sound to the main database from a file.
     pub fn load(
         &self,
         filepath: &str,
@@ -79,6 +81,7 @@ impl<'py> BlendDataSounds<'py> {
         let result = self.bound().call_method("load", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove a sound from the current blendfile.
     pub fn remove(
         &self,
         sound: &Sound<'py>,
@@ -104,6 +107,7 @@ impl<'py> BlendDataSounds<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

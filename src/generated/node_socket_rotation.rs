@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Rotation value socket of a node.
 #[derive(Clone, Debug)]
 pub struct NodeSocketRotation<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,10 +65,12 @@ impl<'py> NodeSocketRotation<'py> {
   pub fn unbind(self) -> NodeSocketRotationPy {
      NodeSocketRotationPy(self.0.unbind())
   }
+    /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
+    /// Input value used for unconnected socket.
     pub fn set_default_value(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }

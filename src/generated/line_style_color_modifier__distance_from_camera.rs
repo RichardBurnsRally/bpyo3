@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Change line color based on the distance from the camera.
 #[derive(Clone, Debug)]
 pub struct LineStyleColorModifier_DistanceFromCamera<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,38 +65,48 @@ impl<'py> LineStyleColorModifier_DistanceFromCamera<'py> {
   pub fn unbind(self) -> LineStyleColorModifier_DistanceFromCameraPy {
      LineStyleColorModifier_DistanceFromCameraPy(self.0.unbind())
   }
+    /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleColorModifierTypeItems> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Specify how the modifier value is blended into the base value.
     pub fn get_blend(&self) -> PyResult<RampBlendItems> {
         let x = self.bound().getattr("blend")?;
         x.extract()
     }
+    /// Specify how the modifier value is blended into the base value.
     pub fn set_blend(&self, v: RampBlendItems) -> PyResult<()> {
         self.bound().setattr("blend", v)
     }
+    /// Influence factor by which the modifier changes the property.
     pub fn get_influence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("influence")?;
         x.extract()
     }
+    /// Influence factor by which the modifier changes the property.
     pub fn set_influence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("influence", v)
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
+    /// Enable or disable this modifier during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
+    /// True if the modifier tab is expanded.
     pub fn get_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("expanded")?;
         x.extract()
     }
+    /// True if the modifier tab is expanded.
     pub fn set_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("expanded", v)
     }
+    /// Color ramp used to change line color.
     pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
         let x = self.bound().getattr("color_ramp")?;
         if x.is_none() {
@@ -103,17 +114,21 @@ impl<'py> LineStyleColorModifier_DistanceFromCamera<'py> {
         }
         x.extract()
     }
+    /// Lower bound of the input range the mapping is applied.
     pub fn get_range_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("range_min")?;
         x.extract()
     }
+    /// Lower bound of the input range the mapping is applied.
     pub fn set_range_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("range_min", v)
     }
+    /// Upper bound of the input range the mapping is applied.
     pub fn get_range_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("range_max")?;
         x.extract()
     }
+    /// Upper bound of the input range the mapping is applied.
     pub fn set_range_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("range_max", v)
     }

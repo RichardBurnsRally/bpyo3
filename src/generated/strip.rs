@@ -400,6 +400,7 @@ impl BpyPropCollectionTarget for SetStripTarget {
     }
 }
 
+/// Sequence strip in the sequence editor.
 #[derive(Clone, Debug)]
 pub struct Strip<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -451,6 +452,7 @@ impl<'py> Strip<'py> {
      StripPy(self.0.unbind())
   }
 }
+/// Sequence strip in the sequence editor.
 pub trait IsStrip<'py>: BpyStruct<'py> {
     fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
@@ -484,49 +486,62 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
     fn set_select_right_handle(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select_right_handle", v)
     }
+    /// Disable strip so that it cannot be viewed in the output.
     fn get_mute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mute")?;
         x.extract()
     }
+    /// Disable strip so that it cannot be viewed in the output.
     fn set_mute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mute", v)
     }
+    /// Lock strip so that it cannot be transformed.
     fn get_lock(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock")?;
         x.extract()
     }
+    /// Lock strip so that it cannot be transformed.
     fn set_lock(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock", v)
     }
+    /// The length of the contents of this strip after the handles are applied.
     fn get_frame_final_duration(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_final_duration")?;
         x.extract()
     }
+    /// The length of the contents of this strip after the handles are applied.
     fn set_frame_final_duration(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_final_duration", v)
     }
+    /// The length of the contents of this strip before the handles are applied.
     fn get_frame_duration(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_duration")?;
         x.extract()
     }
+    /// X position where the strip begins.
     fn get_frame_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
+    /// X position where the strip begins.
     fn set_frame_start(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
+    /// Start frame displayed in the sequence editor after offsets are applied, setting this is equivalent to moving the handle, not the actual start frame.
     fn get_frame_final_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_final_start")?;
         x.extract()
     }
+    /// Start frame displayed in the sequence editor after offsets are applied, setting this is equivalent to moving the handle, not the actual start frame.
     fn set_frame_final_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_final_start", v)
     }
+    /// End frame displayed in the sequence editor after offsets are applied.
     fn get_frame_final_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_final_end")?;
         x.extract()
     }
+    /// End frame displayed in the sequence editor after offsets are applied.
     fn set_frame_final_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_final_end", v)
     }
@@ -544,66 +559,84 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
     fn set_frame_offset_end(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("frame_offset_end", v)
     }
+    /// Y position of the sequence strip.
     fn get_channel(&self) -> PyResult<i64> {
         let x = self.bound().getattr("channel")?;
         x.extract()
     }
+    /// Y position of the sequence strip.
     fn set_channel(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("channel", v)
     }
+    /// Calculate modifiers in linear space instead of sequencer's space.
     fn get_use_linear_modifiers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_linear_modifiers")?;
         x.extract()
     }
+    /// Calculate modifiers in linear space instead of sequencer's space.
     fn set_use_linear_modifiers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_linear_modifiers", v)
     }
+    /// Method for controlling how the strip combines with other strips.
     fn get_blend_type(&self) -> PyResult<StripBlendType> {
         let x = self.bound().getattr("blend_type")?;
         x.extract()
     }
+    /// Method for controlling how the strip combines with other strips.
     fn set_blend_type(&self, v: StripBlendType) -> PyResult<()> {
         self.bound().setattr("blend_type", v)
     }
+    /// Percentage of how much the strip's colors affect other strips.
     fn get_blend_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("blend_alpha")?;
         x.extract()
     }
+    /// Percentage of how much the strip's colors affect other strips.
     fn set_blend_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("blend_alpha", v)
     }
+    /// Custom fade value.
     fn get_effect_fader(&self) -> PyResult<f32> {
         let x = self.bound().getattr("effect_fader")?;
         x.extract()
     }
+    /// Custom fade value.
     fn set_effect_fader(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("effect_fader", v)
     }
+    /// Fade effect using the built-in default (usually makes the transition as long as the effect strip).
     fn get_use_default_fade(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_default_fade")?;
         x.extract()
     }
+    /// Fade effect using the built-in default (usually makes the transition as long as the effect strip).
     fn set_use_default_fade(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_default_fade", v)
     }
+    /// Color tag for a strip.
     fn get_color_tag(&self) -> PyResult<StripColorItems> {
         let x = self.bound().getattr("color_tag")?;
         x.extract()
     }
+    /// Color tag for a strip.
     fn set_color_tag(&self, v: StripColorItems) -> PyResult<()> {
         self.bound().setattr("color_tag", v)
     }
+    /// Modifiers affecting this strip.
     fn get_modifiers(&self) -> PyResult<StripModifiers<'py>> {
         let x = self.bound().getattr("modifiers")?;
         x.extract()
     }
+    /// Show retiming keys, so they can be moved.
     fn get_show_retiming_keys(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_retiming_keys")?;
         x.extract()
     }
+    /// Show retiming keys, so they can be moved.
     fn set_show_retiming_keys(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_retiming_keys", v)
     }
+    /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.
     fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
@@ -619,6 +652,7 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("bl_system_properties_get", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Return the strip element from a given frame or None.
     fn strip_elem_from_frame(
         &self,
         frame: i64,
@@ -631,6 +665,7 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("strip_elem_from_frame", args, None)?;
         Ok(result.extract()?)
     }
+    /// swap.
     fn swap<T0>(
         &self,
         other: &T0,
@@ -645,6 +680,7 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("swap", args, None)?;
         Ok(())
     }
+    /// move_to_meta.
     fn move_to_meta<T0>(
         &self,
         meta_sequence: &T0,
@@ -659,6 +695,7 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("move_to_meta", args, None)?;
         Ok(())
     }
+    /// Parent meta.
     fn parent_meta(
         &self,
     ) -> PyResult<(SomeStrip<'py>)>
@@ -669,6 +706,7 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("parent_meta", args, None)?;
         Ok(result.extract()?)
     }
+    /// Invalidate cached images for strip and all dependent strips.
     fn invalidate_cache(
         &self,
         type_: StripInvalidateCacheType,
@@ -681,6 +719,7 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("invalidate_cache", args, None)?;
         Ok(())
     }
+    /// Split Strip.
     fn split(
         &self,
         frame: i64,

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Sequence strip to perform filter adjustments to layers below.
 #[derive(Clone, Debug)]
 pub struct AdjustmentStrip<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -68,17 +69,21 @@ impl<'py> AdjustmentStrip<'py> {
         let x = self.bound().getattr("input_count")?;
         x.extract()
     }
+    /// Animation start offset (trim start).
     pub fn get_animation_offset_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("animation_offset_start")?;
         x.extract()
     }
+    /// Animation start offset (trim start).
     pub fn set_animation_offset_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("animation_offset_start", v)
     }
+    /// Animation end offset (trim end).
     pub fn get_animation_offset_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("animation_offset_end")?;
         x.extract()
     }
+    /// Animation end offset (trim end).
     pub fn set_animation_offset_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("animation_offset_end", v)
     }

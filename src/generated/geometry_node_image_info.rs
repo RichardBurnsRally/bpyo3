@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve information about an image.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeImageInfo<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

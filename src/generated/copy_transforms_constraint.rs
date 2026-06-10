@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Copy all the transforms of the target.
 #[derive(Clone, Debug)]
 pub struct CopyTransformsConstraint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,45 +64,57 @@ impl<'py> CopyTransformsConstraint<'py> {
   pub fn unbind(self) -> CopyTransformsConstraintPy {
      CopyTransformsConstraintPy(self.0.unbind())
   }
+    /// Target along length of bone: Head is 0, Tail is 1.
     pub fn get_head_tail(&self) -> PyResult<f32> {
         let x = self.bound().getattr("head_tail")?;
         x.extract()
     }
+    /// Target along length of bone: Head is 0, Tail is 1.
     pub fn set_head_tail(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("head_tail", v)
     }
+    /// Follow shape of B-Bone segments when calculating Head/Tail position.
     pub fn get_use_bbone_shape(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bbone_shape")?;
         x.extract()
     }
+    /// Follow shape of B-Bone segments when calculating Head/Tail position.
     pub fn set_use_bbone_shape(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bbone_shape", v)
     }
+    /// Target object.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
+    /// Target object.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
+    /// Armature bone, mesh or lattice vertex group, ....
     pub fn get_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("subtarget")?;
         x.extract()
     }
+    /// Armature bone, mesh or lattice vertex group, ....
     pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("subtarget", v)
     }
+    /// Remove shear from the target transformation before combining.
     pub fn get_remove_target_shear(&self) -> PyResult<bool> {
         let x = self.bound().getattr("remove_target_shear")?;
         x.extract()
     }
+    /// Remove shear from the target transformation before combining.
     pub fn set_remove_target_shear(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("remove_target_shear", v)
     }
+    /// Specify how the copied and existing transformations are combined.
     pub fn get_mix_mode(&self) -> PyResult<CopyTransformsConstraintMixMode> {
         let x = self.bound().getattr("mix_mode")?;
         x.extract()
     }
+    /// Specify how the copied and existing transformations are combined.
     pub fn set_mix_mode(&self, v: CopyTransformsConstraintMixMode) -> PyResult<()> {
         self.bound().setattr("mix_mode", v)
     }

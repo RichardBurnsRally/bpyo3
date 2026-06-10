@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum VertexGroupAddType {
+    /// Replace.
     Replace,
+    /// Add.
     Add,
+    /// Subtract.
     Subtract,
 }
 impl VertexGroupAddType {

@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CompositorNodeCombineColorMode {
+    /// Use RGB (Red, Green, Blue) color processing.
     Rgb,
+    /// Use HSV (Hue, Saturation, Value) color processing.
     Hsv,
+    /// Use HSL (Hue, Saturation, Lightness) color processing.
     Hsl,
+    /// Use YCbCr (Y - luma, Cb - blue-difference chroma, Cr - red-difference chroma) color processing.
     Ycc,
+    /// Use YUV (Y - luma, U V - chroma) color processing.
     Yuv,
 }
 impl CompositorNodeCombineColorMode {

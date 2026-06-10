@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Control points defining the shape of the envelope.
 #[derive(Clone, Debug)]
 pub struct FModifierEnvelopeControlPoints<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> FModifierEnvelopeControlPoints<'py> {
   pub fn unbind(self) -> FModifierEnvelopeControlPointsPy {
      FModifierEnvelopeControlPointsPy(self.0.unbind())
   }
+    /// Add a control point to a FModifierEnvelope.
     pub fn add(
         &self,
         frame: f32,
@@ -74,6 +76,7 @@ impl<'py> FModifierEnvelopeControlPoints<'py> {
         let result = self.bound().call_method("add", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a control-point from an FModifierEnvelope.
     pub fn remove(
         &self,
         point: &FModifierEnvelopeControlPoint<'py>,

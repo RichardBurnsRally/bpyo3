@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum VolumeToMeshModifierResolutionMode {
+    /// Use resolution of the volume grid.
     Grid,
+    /// Desired number of voxels along one axis.
     VoxelAmount,
+    /// Desired voxel side length.
     VoxelSize,
 }
 impl VolumeToMeshModifierResolutionMode {

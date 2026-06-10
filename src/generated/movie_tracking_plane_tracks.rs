@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of movie tracking plane tracks.
 #[derive(Clone, Debug)]
 pub struct MovieTrackingPlaneTracks<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,10 +63,12 @@ impl<'py> MovieTrackingPlaneTracks<'py> {
   pub fn unbind(self) -> MovieTrackingPlaneTracksPy {
      MovieTrackingPlaneTracksPy(self.0.unbind())
   }
+    /// Active plane track in this tracking data object. Deprecated, use objects[name].plane_tracks.active.
     pub fn get_active(&self) -> PyResult<Option<MovieTrackingPlaneTrack<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active plane track in this tracking data object. Deprecated, use objects[name].plane_tracks.active.
     pub fn set_active(&self, v: Option<&MovieTrackingPlaneTrack<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }

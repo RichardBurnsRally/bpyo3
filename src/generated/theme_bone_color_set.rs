@@ -130,6 +130,7 @@ impl BpyPropCollectionTarget for SetThemeBoneColorSetTarget {
     }
 }
 
+/// Theme settings for bone color sets.
 #[derive(Clone, Debug)]
 pub struct ThemeBoneColorSet<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -179,31 +180,39 @@ impl<'py> ThemeBoneColorSet<'py> {
   pub fn unbind(self) -> ThemeBoneColorSetPy {
      ThemeBoneColorSetPy(self.0.unbind())
   }
+    /// Color used for the surface of bones.
     pub fn get_normal(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("normal")?;
         x.extract()
     }
+    /// Color used for the surface of bones.
     pub fn set_normal(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("normal", v)
     }
+    /// Color used for selected bones.
     pub fn get_select(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
+    /// Color used for selected bones.
     pub fn set_select(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
+    /// Color used for active bones.
     pub fn get_active(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Color used for active bones.
     pub fn set_active(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Allow the use of colors indicating constraints/keyed status.
     pub fn get_show_colored_constraints(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_colored_constraints")?;
         x.extract()
     }
+    /// Allow the use of colors indicating constraints/keyed status.
     pub fn set_show_colored_constraints(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_colored_constraints", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Mouse path values for operators that record such paths.
 #[derive(Clone, Debug)]
 pub struct OperatorMousePath<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,17 +64,21 @@ impl<'py> OperatorMousePath<'py> {
   pub fn unbind(self) -> OperatorMousePathPy {
      OperatorMousePathPy(self.0.unbind())
   }
+    /// Mouse location.
     pub fn get_loc(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("loc")?;
         x.extract()
     }
+    /// Mouse location.
     pub fn set_loc(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("loc", v)
     }
+    /// Time of mouse location.
     pub fn get_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time")?;
         x.extract()
     }
+    /// Time of mouse location.
     pub fn set_time(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("time", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve information about the object instance.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeObjectInfo<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

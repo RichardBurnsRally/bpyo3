@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Adaptively blur image, while retaining sharp edges.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeBilateralblur<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

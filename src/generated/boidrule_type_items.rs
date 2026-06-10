@@ -15,13 +15,21 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BoidruleTypeItems {
+    /// Go to assigned object or loudest assigned signal source.
     Goal,
+    /// Get away from assigned object or loudest assigned signal source.
     Avoid,
+    /// Maneuver to avoid collisions with other boids and deflector objects in near future.
     AvoidCollision,
+    /// Keep from going through other boids.
     Separate,
+    /// Move to center of neighbors and match their velocity.
     Flock,
+    /// Follow a boid or assigned object.
     FollowLeader,
+    /// Maintain speed, flight level or wander.
     AverageSpeed,
+    /// Go to closest enemy and attack when in range.
     Fight,
 }
 impl BoidruleTypeItems {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of materials.
 #[derive(Clone, Debug)]
 pub struct BlendDataMaterials<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataMaterials<'py> {
   pub fn unbind(self) -> BlendDataMaterialsPy {
      BlendDataMaterialsPy(self.0.unbind())
   }
+    /// Add a new material to the main database.
     pub fn new(
         &self,
         name: &str,
@@ -74,6 +76,7 @@ impl<'py> BlendDataMaterials<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Add Grease Pencil material settings.
     pub fn create_gpencil_data(
         &self,
         material: &Material<'py>,
@@ -86,6 +89,7 @@ impl<'py> BlendDataMaterials<'py> {
         let result = self.bound().call_method("create_gpencil_data", args, None)?;
         Ok(())
     }
+    /// Remove Grease Pencil material settings.
     pub fn remove_gpencil_data(
         &self,
         material: &Material<'py>,
@@ -98,6 +102,7 @@ impl<'py> BlendDataMaterials<'py> {
         let result = self.bound().call_method("remove_gpencil_data", args, None)?;
         Ok(())
     }
+    /// Remove a material from the current blendfile.
     pub fn remove(
         &self,
         material: &Material<'py>,
@@ -123,6 +128,7 @@ impl<'py> BlendDataMaterials<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

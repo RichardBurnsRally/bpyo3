@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Cache Mesh.
 #[derive(Clone, Debug)]
 pub struct MeshSequenceCacheModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -70,31 +71,39 @@ impl<'py> MeshSequenceCacheModifier<'py> {
     pub fn set_cache_file(&self, v: Option<&CacheFile<'py>>) -> PyResult<()> {
         self.bound().setattr("cache_file", v)
     }
+    /// Path to the object in the Alembic archive used to lookup geometric data.
     pub fn get_object_path(&self) -> PyResult<String> {
         let x = self.bound().getattr("object_path")?;
         x.extract()
     }
+    /// Path to the object in the Alembic archive used to lookup geometric data.
     pub fn set_object_path(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("object_path", v)
     }
+    /// Data to read from the cache.
     pub fn get_read_data(&self) -> PyResult<HashSet<MeshSequenceCacheModifierReadData>> {
         let x = self.bound().getattr("read_data")?;
         x.extract()
     }
+    /// Data to read from the cache.
     pub fn set_read_data(&self, v: HashSet<MeshSequenceCacheModifierReadData>) -> PyResult<()> {
         self.bound().setattr("read_data", v)
     }
+    /// Allow interpolation of vertex positions.
     pub fn get_use_vertex_interpolation(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_vertex_interpolation")?;
         x.extract()
     }
+    /// Allow interpolation of vertex positions.
     pub fn set_use_vertex_interpolation(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_vertex_interpolation", v)
     }
+    /// Multiplier used to control the magnitude of the velocity vectors for time effects.
     pub fn get_velocity_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("velocity_scale")?;
         x.extract()
     }
+    /// Multiplier used to control the magnitude of the velocity vectors for time effects.
     pub fn set_velocity_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("velocity_scale", v)
     }

@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryAttributeConstraintMixMode {
+    /// Replace the original transformation with the transform from the attribute.
     Replace,
+    /// Apply copied transformation before original, using simple matrix multiplication as if the constraint target is a parent in Full Inherit Scale mode. Will create shear when combining rotation and non-uniform scale..
     BeforeFull,
+    /// Apply copied transformation before original, handling location, rotation and scale separately, similar to a sequence of three Copy constraints.
     BeforeSplit,
+    /// Apply copied transformation after original, using simple matrix multiplication as if the constraint target is a child in Full Inherit Scale mode. Will create shear when combining rotation and non-uniform scale..
     AfterFull,
+    /// Apply copied transformation after original, handling location, rotation and scale separately, similar to a sequence of three Copy constraints.
     AfterSplit,
 }
 impl GeometryAttributeConstraintMixMode {

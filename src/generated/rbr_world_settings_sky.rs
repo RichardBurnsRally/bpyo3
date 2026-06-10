@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RBRWorldSettingsSky {
+    /// Clear.
     Clear,
+    /// Part Cloud.
     PartCloud,
+    /// Light Cloud.
     LightCloud,
+    /// Heavy Cloud.
     HeavyCloud,
 }
 impl RBRWorldSettingsSky {

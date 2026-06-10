@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum DriverTargetTransformSpace {
+    /// Transforms include effects of parenting/restpose and constraints.
     WorldSpace,
+    /// Transforms don't include parenting/restpose or constraints.
     TransformSpace,
+    /// Transforms include effects of constraints but not parenting/restpose.
     LocalSpace,
 }
 impl DriverTargetTransformSpace {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Profile Path editor used to build a profile path.
 #[derive(Clone, Debug)]
 pub struct CurveProfile<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -69,35 +70,44 @@ impl<'py> CurveProfile<'py> {
     pub fn set_preset(&self, v: CurveProfilePreset) -> PyResult<()> {
         self.bound().setattr("preset", v)
     }
+    /// Force the path view to fit a defined boundary.
     pub fn get_use_clip(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_clip")?;
         x.extract()
     }
+    /// Force the path view to fit a defined boundary.
     pub fn set_use_clip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_clip", v)
     }
+    /// Sample edges with vector handles.
     pub fn get_use_sample_straight_edges(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sample_straight_edges")?;
         x.extract()
     }
+    /// Sample edges with vector handles.
     pub fn set_use_sample_straight_edges(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sample_straight_edges", v)
     }
+    /// Sample edges with even lengths.
     pub fn get_use_sample_even_lengths(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sample_even_lengths")?;
         x.extract()
     }
+    /// Sample edges with even lengths.
     pub fn set_use_sample_even_lengths(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sample_even_lengths", v)
     }
+    /// Profile control points.
     pub fn get_points(&self) -> PyResult<CurveProfilePoints<'py>> {
         let x = self.bound().getattr("points")?;
         x.extract()
     }
+    /// Segments sampled from control points.
     pub fn get_segments(&self) -> PyResult<BpyPropCollection<'py, CurveProfilePoint<'py>>> {
         let x = self.bound().getattr("segments")?;
         x.extract()
     }
+    /// Refresh internal data, remove doubles and clip points.
     pub fn update(
         &self,
     ) -> PyResult<()>
@@ -108,6 +118,7 @@ impl<'py> CurveProfile<'py> {
         let result = self.bound().call_method("update", args, None)?;
         Ok(())
     }
+    /// Reset the curve profile grid to its clipping size.
     pub fn reset_view(
         &self,
     ) -> PyResult<()>
@@ -118,6 +129,7 @@ impl<'py> CurveProfile<'py> {
         let result = self.bound().call_method("reset_view", args, None)?;
         Ok(())
     }
+    /// Set the number of display segments and fill tables.
     pub fn initialize(
         &self,
         totsegments: i64,
@@ -130,6 +142,7 @@ impl<'py> CurveProfile<'py> {
         let result = self.bound().call_method("initialize", args, None)?;
         Ok(())
     }
+    /// Evaluate the at the given portion of the path length.
     pub fn evaluate(
         &self,
         length_portion: f32,

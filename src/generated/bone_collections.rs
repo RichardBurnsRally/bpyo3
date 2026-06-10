@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// The Bone Collections of this Armature.
 #[derive(Clone, Debug)]
 pub struct BoneCollections<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,31 +63,39 @@ impl<'py> BoneCollections<'py> {
   pub fn unbind(self) -> BoneCollectionsPy {
      BoneCollectionsPy(self.0.unbind())
   }
+    /// Armature's active bone collection.
     pub fn get_active(&self) -> PyResult<Option<BoneCollection<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Armature's active bone collection.
     pub fn set_active(&self, v: Option<&BoneCollection<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// The index of the Armature's active bone collection; -1 when there is no active collection. Note that this is indexing the underlying array of bone collections, which may not be in the order you expect. Root collections are listed first, and siblings are always sequential. Apart from that, bone collections can be in any order, and thus incrementing or decrementing this index can make the active bone collection jump around in unexpected ways. For a more predictable interface, use ``active`` or ``active_name``..
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// The index of the Armature's active bone collection; -1 when there is no active collection. Note that this is indexing the underlying array of bone collections, which may not be in the order you expect. Root collections are listed first, and siblings are always sequential. Apart from that, bone collections can be in any order, and thus incrementing or decrementing this index can make the active bone collection jump around in unexpected ways. For a more predictable interface, use ``active`` or ``active_name``..
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
+    /// The name of the Armature's active bone collection; empty when there is no active collection.
     pub fn get_active_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("active_name")?;
         x.extract()
     }
+    /// The name of the Armature's active bone collection; empty when there is no active collection.
     pub fn set_active_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("active_name", v)
     }
+    /// Read-only flag that indicates there is at least one bone collection marked as 'solo'.
     pub fn get_is_solo_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_solo_active")?;
         x.extract()
     }
+    /// Add a new empty bone collection to the armature.
     pub fn new(
         &self,
         name: &str,
@@ -104,6 +113,7 @@ impl<'py> BoneCollections<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove the bone collection from the armature. If this bone collection has any children, they will be reassigned to their grandparent; in other words, the children will take the place of the removed bone collection..
     pub fn remove(
         &self,
         bone_collection: &BoneCollection<'py>,
@@ -116,6 +126,7 @@ impl<'py> BoneCollections<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Move a bone collection to a different position in the collection list. This can only be used to reorder siblings, and not to change parent-child relationships..
     pub fn move_(
         &self,
         from_index: i64,

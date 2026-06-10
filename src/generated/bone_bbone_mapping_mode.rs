@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BoneBboneMappingMode {
+    /// Fast mapping that is good for most situations, but ignores the rest pose curvature of the B-Bone.
     Straight,
+    /// Slower mapping that gives better deformation for B-Bones that are sharply curved in rest pose.
     Curved,
 }
 impl BoneBboneMappingMode {

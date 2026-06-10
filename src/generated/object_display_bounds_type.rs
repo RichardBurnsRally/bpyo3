@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ObjectDisplayBoundsType {
+    /// Display bounds as box.
     Box,
+    /// Display bounds as sphere.
     Sphere,
+    /// Display bounds as cylinder.
     Cylinder,
+    /// Display bounds as cone.
     Cone,
+    /// Display bounds as capsule.
     Capsule,
 }
 impl ObjectDisplayBoundsType {

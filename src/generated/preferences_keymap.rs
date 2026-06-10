@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Shortcut setup for keyboards and other input devices.
 #[derive(Clone, Debug)]
 pub struct PreferencesKeymap<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -69,10 +70,12 @@ impl<'py> PreferencesKeymap<'py> {
     pub fn set_show_ui_keyconfig(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_ui_keyconfig", v)
     }
+    /// The name of the active key configuration.
     pub fn get_active_keyconfig(&self) -> PyResult<String> {
         let x = self.bound().getattr("active_keyconfig")?;
         x.extract()
     }
+    /// The name of the active key configuration.
     pub fn set_active_keyconfig(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("active_keyconfig", v)
     }

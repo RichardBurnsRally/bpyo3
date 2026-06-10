@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum View3DShadingCavityType {
+    /// Cavity shading computed in world space, useful for larger-scale occlusion.
     World,
+    /// Curvature-based shading, useful for making fine details more visible.
     Screen,
+    /// Use both effects simultaneously.
     Both,
 }
 impl View3DShadingCavityType {

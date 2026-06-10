@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Convert Faces into vertices and vertices into faces.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeDualMesh<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of Node Sockets.
 #[derive(Clone, Debug)]
 pub struct NodeOutputs<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> NodeOutputs<'py> {
   pub fn unbind(self) -> NodeOutputsPy {
      NodeOutputsPy(self.0.unbind())
   }
+    /// Add a socket to this node.
     pub fn new(
         &self,
         type_: &str,
@@ -85,6 +87,7 @@ impl<'py> NodeOutputs<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove a socket from this node.
     pub fn remove<T0>(
         &self,
         socket: &T0,
@@ -99,6 +102,7 @@ impl<'py> NodeOutputs<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Remove all sockets from this node.
     pub fn clear(
         &self,
     ) -> PyResult<()>
@@ -109,6 +113,7 @@ impl<'py> NodeOutputs<'py> {
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
+    /// Move a socket to another position.
     pub fn move_(
         &self,
         from_index: i64,

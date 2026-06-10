@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SequenceEditorProxyStorage {
+    /// Store proxies using per strip settings.
     PerStrip,
+    /// Store proxies using project directory.
     Project,
 }
 impl SequenceEditorProxyStorage {

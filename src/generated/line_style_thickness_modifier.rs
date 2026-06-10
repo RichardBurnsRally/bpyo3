@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetLineStyleThicknessModifierTarget {
     }
 }
 
+/// Base type to define line thickness modifiers.
 #[derive(Clone, Debug)]
 pub struct LineStyleThicknessModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -96,11 +97,14 @@ impl<'py> LineStyleThicknessModifier<'py> {
      LineStyleThicknessModifierPy(self.0.unbind())
   }
 }
+/// Base type to define line thickness modifiers.
 pub trait IsLineStyleThicknessModifier<'py>: IsLineStyleModifier<'py> {
+    /// Name of the modifier.
     fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Name of the modifier.
     fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }

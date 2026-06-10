@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Interactive Python console.
 #[derive(Clone, Debug)]
 pub struct SpaceConsole<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,10 +64,12 @@ impl<'py> SpaceConsole<'py> {
   pub fn unbind(self) -> SpaceConsolePy {
      SpaceConsolePy(self.0.unbind())
   }
+    /// Font size to use for displaying the text.
     pub fn get_font_size(&self) -> PyResult<i64> {
         let x = self.bound().getattr("font_size")?;
         x.extract()
     }
+    /// Font size to use for displaying the text.
     pub fn set_font_size(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("font_size", v)
     }
@@ -84,24 +87,30 @@ impl<'py> SpaceConsole<'py> {
     pub fn set_select_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("select_end", v)
     }
+    /// Command line prompt.
     pub fn get_prompt(&self) -> PyResult<String> {
         let x = self.bound().getattr("prompt")?;
         x.extract()
     }
+    /// Command line prompt.
     pub fn set_prompt(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("prompt", v)
     }
+    /// Command line prompt language.
     pub fn get_language(&self) -> PyResult<String> {
         let x = self.bound().getattr("language")?;
         x.extract()
     }
+    /// Command line prompt language.
     pub fn set_language(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("language", v)
     }
+    /// Command history.
     pub fn get_history(&self) -> PyResult<BpyPropCollection<'py, ConsoleLine<'py>>> {
         let x = self.bound().getattr("history")?;
         x.extract()
     }
+    /// Command output.
     pub fn get_scrollback(&self) -> PyResult<BpyPropCollection<'py, ConsoleLine<'py>>> {
         let x = self.bound().getattr("scrollback")?;
         x.extract()

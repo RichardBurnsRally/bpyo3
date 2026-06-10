@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Map an action to the transform axes of a bone.
 #[derive(Clone, Debug)]
 pub struct ActionConstraint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,112 +64,143 @@ impl<'py> ActionConstraint<'py> {
   pub fn unbind(self) -> ActionConstraintPy {
      ActionConstraintPy(self.0.unbind())
   }
+    /// Target object.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
+    /// Target object.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
+    /// Armature bone, mesh or lattice vertex group, ....
     pub fn get_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("subtarget")?;
         x.extract()
     }
+    /// Armature bone, mesh or lattice vertex group, ....
     pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("subtarget", v)
     }
+    /// Specify how existing transformations and the action channels are combined.
     pub fn get_mix_mode(&self) -> PyResult<ActionConstraintMixMode> {
         let x = self.bound().getattr("mix_mode")?;
         x.extract()
     }
+    /// Specify how existing transformations and the action channels are combined.
     pub fn set_mix_mode(&self, v: ActionConstraintMixMode) -> PyResult<()> {
         self.bound().setattr("mix_mode", v)
     }
+    /// Transformation channel from the target that is used to key the Action.
     pub fn get_transform_channel(&self) -> PyResult<ActionConstraintTransformChannel> {
         let x = self.bound().getattr("transform_channel")?;
         x.extract()
     }
+    /// Transformation channel from the target that is used to key the Action.
     pub fn set_transform_channel(&self, v: ActionConstraintTransformChannel) -> PyResult<()> {
         self.bound().setattr("transform_channel", v)
     }
+    /// The constraining action.
     pub fn get_action(&self) -> PyResult<Option<Action<'py>>> {
         let x = self.bound().getattr("action")?;
         x.extract()
     }
+    /// The constraining action.
     pub fn set_action(&self, v: Option<&Action<'py>>) -> PyResult<()> {
         self.bound().setattr("action", v)
     }
+    /// A number that identifies which sub-set of the Action is considered to be for this Action Constraint.
     pub fn get_action_slot_handle(&self) -> PyResult<i64> {
         let x = self.bound().getattr("action_slot_handle")?;
         x.extract()
     }
+    /// A number that identifies which sub-set of the Action is considered to be for this Action Constraint.
     pub fn set_action_slot_handle(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("action_slot_handle", v)
     }
+    /// The identifier of the most recently assigned action slot. The slot identifies which sub-set of the Action is considered to be for this constraint, and its identifier is used to find the right slot when assigning an Action..
     pub fn get_last_slot_identifier(&self) -> PyResult<String> {
         let x = self.bound().getattr("last_slot_identifier")?;
         x.extract()
     }
+    /// The identifier of the most recently assigned action slot. The slot identifies which sub-set of the Action is considered to be for this constraint, and its identifier is used to find the right slot when assigning an Action..
     pub fn set_last_slot_identifier(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("last_slot_identifier", v)
     }
+    /// The slot identifies which sub-set of the Action is considered to be for this strip, and its name is used to find the right slot when assigning another Action.
     pub fn get_action_slot(&self) -> PyResult<Option<ActionSlot<'py>>> {
         let x = self.bound().getattr("action_slot")?;
         x.extract()
     }
+    /// The slot identifies which sub-set of the Action is considered to be for this strip, and its name is used to find the right slot when assigning another Action.
     pub fn set_action_slot(&self, v: Option<&ActionSlot<'py>>) -> PyResult<()> {
         self.bound().setattr("action_slot", v)
     }
+    /// The list of action slots suitable for this NLA strip.
     pub fn get_action_suitable_slots(&self) -> PyResult<BpyPropCollection<'py, ActionSlot<'py>>> {
         let x = self.bound().getattr("action_suitable_slots")?;
         x.extract()
     }
+    /// Bones only: apply the object's transformation channels of the action to the constrained bone, instead of bone's channels.
     pub fn get_use_bone_object_action(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bone_object_action")?;
         x.extract()
     }
+    /// Bones only: apply the object's transformation channels of the action to the constrained bone, instead of bone's channels.
     pub fn set_use_bone_object_action(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bone_object_action", v)
     }
+    /// First frame of the Action to use.
     pub fn get_frame_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
+    /// First frame of the Action to use.
     pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
+    /// Last frame of the Action to use.
     pub fn get_frame_end(&self) -> PyResult<i64> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
+    /// Last frame of the Action to use.
     pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
+    /// Maximum value for target channel range.
     pub fn get_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("max")?;
         x.extract()
     }
+    /// Maximum value for target channel range.
     pub fn set_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("max", v)
     }
+    /// Minimum value for target channel range.
     pub fn get_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("min")?;
         x.extract()
     }
+    /// Minimum value for target channel range.
     pub fn set_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("min", v)
     }
+    /// Interpolates between Action Start and End frames.
     pub fn get_eval_time(&self) -> PyResult<f32> {
         let x = self.bound().getattr("eval_time")?;
         x.extract()
     }
+    /// Interpolates between Action Start and End frames.
     pub fn set_eval_time(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("eval_time", v)
     }
+    /// Interpolate between Action Start and End frames, with the Evaluation Time slider instead of the Target object/bone.
     pub fn get_use_eval_time(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_eval_time")?;
         x.extract()
     }
+    /// Interpolate between Action Start and End frames, with the Evaluation Time slider instead of the Target object/bone.
     pub fn set_use_eval_time(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_eval_time", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the data of the particle that spawned the object instance, for example to give variation to multiple instances of an object.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeParticleInfo<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

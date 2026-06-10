@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a poly spline circle.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCurvePrimitiveCircle<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeCurvePrimitiveCircle<'py> {
   pub fn unbind(self) -> GeometryNodeCurvePrimitiveCirclePy {
      GeometryNodeCurvePrimitiveCirclePy(self.0.unbind())
   }
+    /// Method used to determine radius and placement.
     pub fn get_mode(&self) -> PyResult<GeometryNodeCurvePrimitiveCircleMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Method used to determine radius and placement.
     pub fn set_mode(&self, v: GeometryNodeCurvePrimitiveCircleMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }

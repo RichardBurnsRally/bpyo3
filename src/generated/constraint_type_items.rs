@@ -18,31 +18,57 @@ pub enum ConstraintTypeItems {
     CameraSolver,
     FollowTrack,
     ObjectSolver,
+    /// Copy the location of a target (with an optional offset), so that they move together.
     CopyLocation,
+    /// Copy the rotation of a target (with an optional offset), so that they rotate together.
     CopyRotation,
+    /// Copy the scale factors of a target (with an optional offset), so that they are scaled by the same amount.
     CopyScale,
+    /// Copy all the transformations of a target, so that they move together.
     CopyTransforms,
+    /// Restrict movements to within a certain distance of a target (at the time of constraint evaluation only).
     LimitDistance,
+    /// Restrict movement along each axis within given ranges.
     LimitLocation,
+    /// Restrict rotation along each axis within given ranges.
     LimitRotation,
+    /// Restrict scaling along each axis with given ranges.
     LimitScale,
+    /// Compensate for scaling one axis by applying suitable scaling to the other two axes.
     MaintainVolume,
+    /// Use one transform property from target to control another (or same) property on owner.
     Transform,
+    /// Look up the transformation matrix from an external file.
     TransformCache,
+    /// Restrict movements to lie along a curve by remapping location along curve's longest axis.
     ClampTo,
+    /// Point towards a target by performing the smallest rotation necessary.
     DampedTrack,
+    /// Control a chain of bones by specifying the endpoint target (Bones only).
     Ik,
+    /// Rotate around the specified ('locked') axis to point towards a target.
     LockedTrack,
+    /// Align chain of bones along a curve (Bones only).
     SplineIk,
+    /// Stretch along Y-Axis to point towards a target.
     StretchTo,
+    /// Legacy tracking constraint prone to twisting artifacts.
     TrackTo,
+    /// Use transform property of target to look up pose for owner from an Action.
     Action,
+    /// Apply weight-blended transformation from multiple bones like the Armature modifier.
     Armature,
+    /// Make target the 'detachable' parent of owner.
     ChildOf,
+    /// Use position (and optionally rotation) of target to define a 'wall' or 'floor' that the owner cannot cross.
     Floor,
+    /// Use to animate an object/bone following a path.
     FollowPath,
+    /// Retrieve transform from target geometry attribute data.
     GeometryAttribute,
+    /// Change pivot point for transforms (buggy).
     Pivot,
+    /// Restrict movements to surface of target mesh.
     Shrinkwrap,
 }
 impl ConstraintTypeItems {

@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum OperatorReturnItems {
+    /// Keep the operator running with blender.
     RunningModal,
+    /// The operator exited without doing anything, so no undo entry should be pushed.
     Cancelled,
+    /// The operator exited after completing its action.
     Finished,
+    /// Do nothing and pass the event on.
     PassThrough,
+    /// Handled but not executed (popup menus).
     Interface,
 }
 impl OperatorReturnItems {

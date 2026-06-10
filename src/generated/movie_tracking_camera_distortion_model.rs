@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MovieTrackingCameraDistortionModel {
+    /// Radial distortion model which fits common cameras.
     Polynomial,
+    /// Division distortion model which better represents wide-angle cameras.
     Division,
+    /// Nuke distortion model.
     Nuke,
+    /// Brown-Conrady distortion model.
     Brown,
 }
 impl MovieTrackingCameraDistortionModel {

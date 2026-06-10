@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Mesh deformation modifier to deform with other meshes.
 #[derive(Clone, Debug)]
 pub struct MeshDeformModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,42 +64,53 @@ impl<'py> MeshDeformModifier<'py> {
   pub fn unbind(self) -> MeshDeformModifierPy {
      MeshDeformModifierPy(self.0.unbind())
   }
+    /// Mesh object to deform with.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
+    /// Mesh object to deform with.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
+    /// Whether geometry has been bound to control cage.
     pub fn get_is_bound(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_bound")?;
         x.extract()
     }
+    /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
+    /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }
+    /// Vertex group name.
     pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
+    /// Vertex group name.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
+    /// The grid size for binding.
     pub fn get_precision(&self) -> PyResult<i64> {
         let x = self.bound().getattr("precision")?;
         x.extract()
     }
+    /// The grid size for binding.
     pub fn set_precision(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("precision", v)
     }
+    /// Recompute binding dynamically on top of other deformers (slower and more memory consuming).
     pub fn get_use_dynamic_bind(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_dynamic_bind")?;
         x.extract()
     }
+    /// Recompute binding dynamically on top of other deformers (slower and more memory consuming).
     pub fn set_use_dynamic_bind(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_dynamic_bind", v)
     }

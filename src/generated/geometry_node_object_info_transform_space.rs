@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeObjectInfoTransformSpace {
+    /// Output the geometry relative to the input object transform, and the location, rotation and scale relative to the world origin.
     Original,
+    /// Bring the input object geometry, location, rotation and scale into the modified object, maintaining the relative position between the two objects in the scene.
     Relative,
 }
 impl GeometryNodeObjectInfoTransformSpace {

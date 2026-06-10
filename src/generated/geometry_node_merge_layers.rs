@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Join groups of Grease Pencil layers into one.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeMergeLayers<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeMergeLayers<'py> {
   pub fn unbind(self) -> GeometryNodeMergeLayersPy {
      GeometryNodeMergeLayersPy(self.0.unbind())
   }
+    /// Determines how to choose which layers are merged.
     pub fn get_mode(&self) -> PyResult<GeometryNodeMergeLayersMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Determines how to choose which layers are merged.
     pub fn set_mode(&self, v: GeometryNodeMergeLayersMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum VertexWeightProximityModifierProximityGeometry {
+    /// Compute distance to nearest vertex.
     Vertex,
+    /// Compute distance to nearest edge.
     Edge,
+    /// Compute distance to nearest face.
     Face,
 }
 impl VertexWeightProximityModifierProximityGeometry {

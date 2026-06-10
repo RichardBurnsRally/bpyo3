@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GreasePencilEnvelopeModifierMode {
+    /// Deform the stroke to best match the envelope shape.
     Deform,
+    /// Add segments to create the envelope. Keep the original stroke..
     Segments,
+    /// Add fill segments to create the envelope. Don't keep the original stroke..
     Fills,
 }
 impl GreasePencilEnvelopeModifierMode {

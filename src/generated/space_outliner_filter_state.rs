@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceOutlinerFilterState {
+    /// Show all objects in the view layer.
     All,
+    /// Show visible objects.
     Visible,
+    /// Show selected objects.
     Selected,
+    /// Show only the active object.
     Active,
+    /// Show only selectable objects.
     Selectable,
 }
 impl SpaceOutlinerFilterState {

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NodeClampItems {
+    /// Constrain value between min and max.
     Minmax,
+    /// Constrain value between min and max, swapping arguments when min > max.
     Range,
 }
 impl NodeClampItems {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of user asset libraries.
 #[derive(Clone, Debug)]
 pub struct AssetLibraryCollection<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

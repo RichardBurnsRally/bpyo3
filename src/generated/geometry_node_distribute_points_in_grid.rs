@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate points inside a volume grid.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeDistributePointsInGrid<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeDistributePointsInGrid<'py> {
   pub fn unbind(self) -> GeometryNodeDistributePointsInGridPy {
      GeometryNodeDistributePointsInGridPy(self.0.unbind())
   }
+    /// Method to use for scattering points.
     pub fn get_mode(&self) -> PyResult<GeometryNodeDistributePointsInGridMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Method to use for scattering points.
     pub fn set_mode(&self, v: GeometryNodeDistributePointsInGridMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }

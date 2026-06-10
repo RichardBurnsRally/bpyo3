@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of armatures.
 #[derive(Clone, Debug)]
 pub struct BlendDataArmatures<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataArmatures<'py> {
   pub fn unbind(self) -> BlendDataArmaturesPy {
      BlendDataArmaturesPy(self.0.unbind())
   }
+    /// Add a new armature to the main database.
     pub fn new(
         &self,
         name: &str,
@@ -74,6 +76,7 @@ impl<'py> BlendDataArmatures<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove an armature from the current blendfile.
     pub fn remove(
         &self,
         armature: &Armature<'py>,
@@ -99,6 +102,7 @@ impl<'py> BlendDataArmatures<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

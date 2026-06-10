@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// 3D vector socket of a node.
 #[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketVectorEuler4D<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,41 +65,52 @@ impl<'py> NodeTreeInterfaceSocketVectorEuler4D<'py> {
   pub fn unbind(self) -> NodeTreeInterfaceSocketVectorEuler4DPy {
      NodeTreeInterfaceSocketVectorEuler4DPy(self.0.unbind())
   }
+    /// Subtype of the default value.
     pub fn get_subtype(&self) -> PyResult<AnnotationLayersActiveNote> {
         let x = self.bound().getattr("subtype")?;
         x.extract()
     }
+    /// Subtype of the default value.
     pub fn set_subtype(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
         self.bound().setattr("subtype", v)
     }
+    /// Dimensions of the vector socket.
     pub fn get_dimensions(&self) -> PyResult<i64> {
         let x = self.bound().getattr("dimensions")?;
         x.extract()
     }
+    /// Dimensions of the vector socket.
     pub fn set_dimensions(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("dimensions", v)
     }
+    /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
+    /// Input value used for unconnected socket.
     pub fn set_default_value(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }
+    /// Minimum value.
     pub fn get_min_value(&self) -> PyResult<f32> {
         let x = self.bound().getattr("min_value")?;
         x.extract()
     }
+    /// Minimum value.
     pub fn set_min_value(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("min_value", v)
     }
+    /// Maximum value.
     pub fn get_max_value(&self) -> PyResult<f32> {
         let x = self.bound().getattr("max_value")?;
         x.extract()
     }
+    /// Maximum value.
     pub fn set_max_value(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("max_value", v)
     }
+    /// Draw interface socket settings.
     pub fn draw(
         &self,
         context: &Context<'py>,
@@ -113,6 +125,7 @@ impl<'py> NodeTreeInterfaceSocketVectorEuler4D<'py> {
         let result = self.bound().call_method("draw", args, None)?;
         Ok(())
     }
+    /// Initialize a node socket instance.
     pub fn init_socket<T0, T1>(
         &self,
         node: &T0,
@@ -132,6 +145,7 @@ impl<'py> NodeTreeInterfaceSocketVectorEuler4D<'py> {
         let result = self.bound().call_method("init_socket", args, None)?;
         Ok(())
     }
+    /// Setup template parameters from an existing socket.
     pub fn from_socket<T0, T1>(
         &self,
         node: &T0,

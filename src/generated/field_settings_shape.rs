@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FieldSettingsShape {
+    /// Field originates from the object center.
     Point,
+    /// Field originates from the local Z axis of the object.
     Line,
+    /// Field originates from the local XY plane of the object.
     Plane,
+    /// Field originates from the surface of the object.
     Surface,
+    /// Field originates from all of the vertices of the object.
     Points,
 }
 impl FieldSettingsShape {

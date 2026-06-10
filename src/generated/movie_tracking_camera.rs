@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Match-moving camera data for tracking.
 #[derive(Clone, Debug)]
 pub struct MovieTrackingCamera<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,150 +63,192 @@ impl<'py> MovieTrackingCamera<'py> {
   pub fn unbind(self) -> MovieTrackingCameraPy {
      MovieTrackingCameraPy(self.0.unbind())
   }
+    /// Distortion model used for camera lenses.
     pub fn get_distortion_model(&self) -> PyResult<MovieTrackingCameraDistortionModel> {
         let x = self.bound().getattr("distortion_model")?;
         x.extract()
     }
+    /// Distortion model used for camera lenses.
     pub fn set_distortion_model(&self, v: MovieTrackingCameraDistortionModel) -> PyResult<()> {
         self.bound().setattr("distortion_model", v)
     }
+    /// Width of CCD sensor in millimeters.
     pub fn get_sensor_width(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sensor_width")?;
         x.extract()
     }
+    /// Width of CCD sensor in millimeters.
     pub fn set_sensor_width(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sensor_width", v)
     }
+    /// Camera's focal length.
     pub fn get_focal_length(&self) -> PyResult<f32> {
         let x = self.bound().getattr("focal_length")?;
         x.extract()
     }
+    /// Camera's focal length.
     pub fn set_focal_length(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("focal_length", v)
     }
+    /// Camera's focal length.
     pub fn get_focal_length_pixels(&self) -> PyResult<f32> {
         let x = self.bound().getattr("focal_length_pixels")?;
         x.extract()
     }
+    /// Camera's focal length.
     pub fn set_focal_length_pixels(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("focal_length_pixels", v)
     }
+    /// Units used for camera focal length.
     pub fn get_units(&self) -> PyResult<MovieTrackingCameraUnits> {
         let x = self.bound().getattr("units")?;
         x.extract()
     }
+    /// Units used for camera focal length.
     pub fn set_units(&self, v: MovieTrackingCameraUnits) -> PyResult<()> {
         self.bound().setattr("units", v)
     }
+    /// Optical center of lens.
     pub fn get_principal_point(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("principal_point")?;
         x.extract()
     }
+    /// Optical center of lens.
     pub fn set_principal_point(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("principal_point", v)
     }
+    /// Optical center of lens in pixels.
     pub fn get_principal_point_pixels(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("principal_point_pixels")?;
         x.extract()
     }
+    /// Optical center of lens in pixels.
     pub fn set_principal_point_pixels(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("principal_point_pixels", v)
     }
+    /// First coefficient of third order polynomial radial distortion.
     pub fn get_k1(&self) -> PyResult<f32> {
         let x = self.bound().getattr("k1")?;
         x.extract()
     }
+    /// First coefficient of third order polynomial radial distortion.
     pub fn set_k1(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("k1", v)
     }
+    /// Second coefficient of third order polynomial radial distortion.
     pub fn get_k2(&self) -> PyResult<f32> {
         let x = self.bound().getattr("k2")?;
         x.extract()
     }
+    /// Second coefficient of third order polynomial radial distortion.
     pub fn set_k2(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("k2", v)
     }
+    /// Third coefficient of third order polynomial radial distortion.
     pub fn get_k3(&self) -> PyResult<f32> {
         let x = self.bound().getattr("k3")?;
         x.extract()
     }
+    /// Third coefficient of third order polynomial radial distortion.
     pub fn set_k3(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("k3", v)
     }
+    /// First coefficient of second order division distortion.
     pub fn get_division_k1(&self) -> PyResult<f32> {
         let x = self.bound().getattr("division_k1")?;
         x.extract()
     }
+    /// First coefficient of second order division distortion.
     pub fn set_division_k1(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("division_k1", v)
     }
+    /// Second coefficient of second order division distortion.
     pub fn get_division_k2(&self) -> PyResult<f32> {
         let x = self.bound().getattr("division_k2")?;
         x.extract()
     }
+    /// Second coefficient of second order division distortion.
     pub fn set_division_k2(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("division_k2", v)
     }
+    /// First coefficient of second order Nuke distortion.
     pub fn get_nuke_k1(&self) -> PyResult<f32> {
         let x = self.bound().getattr("nuke_k1")?;
         x.extract()
     }
+    /// First coefficient of second order Nuke distortion.
     pub fn set_nuke_k1(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("nuke_k1", v)
     }
+    /// Second coefficient of second order Nuke distortion.
     pub fn get_nuke_k2(&self) -> PyResult<f32> {
         let x = self.bound().getattr("nuke_k2")?;
         x.extract()
     }
+    /// Second coefficient of second order Nuke distortion.
     pub fn set_nuke_k2(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("nuke_k2", v)
     }
+    /// First coefficient of fourth order Brown-Conrady radial distortion.
     pub fn get_brown_k1(&self) -> PyResult<f32> {
         let x = self.bound().getattr("brown_k1")?;
         x.extract()
     }
+    /// First coefficient of fourth order Brown-Conrady radial distortion.
     pub fn set_brown_k1(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("brown_k1", v)
     }
+    /// Second coefficient of fourth order Brown-Conrady radial distortion.
     pub fn get_brown_k2(&self) -> PyResult<f32> {
         let x = self.bound().getattr("brown_k2")?;
         x.extract()
     }
+    /// Second coefficient of fourth order Brown-Conrady radial distortion.
     pub fn set_brown_k2(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("brown_k2", v)
     }
+    /// Third coefficient of fourth order Brown-Conrady radial distortion.
     pub fn get_brown_k3(&self) -> PyResult<f32> {
         let x = self.bound().getattr("brown_k3")?;
         x.extract()
     }
+    /// Third coefficient of fourth order Brown-Conrady radial distortion.
     pub fn set_brown_k3(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("brown_k3", v)
     }
+    /// Fourth coefficient of fourth order Brown-Conrady radial distortion.
     pub fn get_brown_k4(&self) -> PyResult<f32> {
         let x = self.bound().getattr("brown_k4")?;
         x.extract()
     }
+    /// Fourth coefficient of fourth order Brown-Conrady radial distortion.
     pub fn set_brown_k4(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("brown_k4", v)
     }
+    /// First coefficient of second order Brown-Conrady tangential distortion.
     pub fn get_brown_p1(&self) -> PyResult<f32> {
         let x = self.bound().getattr("brown_p1")?;
         x.extract()
     }
+    /// First coefficient of second order Brown-Conrady tangential distortion.
     pub fn set_brown_p1(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("brown_p1", v)
     }
+    /// Second coefficient of second order Brown-Conrady tangential distortion.
     pub fn get_brown_p2(&self) -> PyResult<f32> {
         let x = self.bound().getattr("brown_p2")?;
         x.extract()
     }
+    /// Second coefficient of second order Brown-Conrady tangential distortion.
     pub fn set_brown_p2(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("brown_p2", v)
     }
+    /// Pixel aspect ratio.
     pub fn get_pixel_aspect(&self) -> PyResult<f32> {
         let x = self.bound().getattr("pixel_aspect")?;
         x.extract()
     }
+    /// Pixel aspect ratio.
     pub fn set_pixel_aspect(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("pixel_aspect", v)
     }

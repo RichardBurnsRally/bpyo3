@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FileselectParamsSortItems {
+    /// Sort the file list alphabetically.
     FileSortAlpha,
+    /// Sort the file list by extension/type.
     FileSortExtension,
+    /// Sort files by modification time.
     FileSortTime,
+    /// Sort files by size.
     FileSortSize,
+    /// Sort the asset list so that assets in the same catalog are kept together. Within a single catalog, assets are ordered by name. The catalogs are in order of the flattened catalog hierarchy..
     AssetCatalog,
 }
 impl FileselectParamsSortItems {

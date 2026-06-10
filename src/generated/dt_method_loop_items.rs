@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum DtMethodLoopItems {
+    /// Copy from identical topology meshes.
     Topology,
+    /// Copy from nearest corner which has the best matching normal.
     NearestNormal,
+    /// Copy from nearest corner which has the face with the best matching normal to destination corner's face one.
     NearestPolynor,
+    /// Copy from nearest corner of nearest face.
     NearestPoly,
+    /// Copy from interpolated corners of the nearest source face.
     PolyinterpNearest,
+    /// Copy from interpolated corners of the source face hit by corner normal projection.
     PolyinterpLnorproj,
 }
 impl DtMethodLoopItems {

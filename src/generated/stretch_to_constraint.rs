@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Stretch to meet the target object.
 #[derive(Clone, Debug)]
 pub struct StretchToConstraint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,94 +64,120 @@ impl<'py> StretchToConstraint<'py> {
   pub fn unbind(self) -> StretchToConstraintPy {
      StretchToConstraintPy(self.0.unbind())
   }
+    /// Target along length of bone: Head is 0, Tail is 1.
     pub fn get_head_tail(&self) -> PyResult<f32> {
         let x = self.bound().getattr("head_tail")?;
         x.extract()
     }
+    /// Target along length of bone: Head is 0, Tail is 1.
     pub fn set_head_tail(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("head_tail", v)
     }
+    /// Follow shape of B-Bone segments when calculating Head/Tail position.
     pub fn get_use_bbone_shape(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bbone_shape")?;
         x.extract()
     }
+    /// Follow shape of B-Bone segments when calculating Head/Tail position.
     pub fn set_use_bbone_shape(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bbone_shape", v)
     }
+    /// Target object.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
+    /// Target object.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
+    /// Armature bone, mesh or lattice vertex group, ....
     pub fn get_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("subtarget")?;
         x.extract()
     }
+    /// Armature bone, mesh or lattice vertex group, ....
     pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("subtarget", v)
     }
+    /// Maintain the object's volume as it stretches.
     pub fn get_volume(&self) -> PyResult<StretchToConstraintVolume> {
         let x = self.bound().getattr("volume")?;
         x.extract()
     }
+    /// Maintain the object's volume as it stretches.
     pub fn set_volume(&self, v: StretchToConstraintVolume) -> PyResult<()> {
         self.bound().setattr("volume", v)
     }
+    /// The rotation type and axis order to use.
     pub fn get_keep_axis(&self) -> PyResult<StretchToConstraintKeepAxis> {
         let x = self.bound().getattr("keep_axis")?;
         x.extract()
     }
+    /// The rotation type and axis order to use.
     pub fn set_keep_axis(&self, v: StretchToConstraintKeepAxis) -> PyResult<()> {
         self.bound().setattr("keep_axis", v)
     }
+    /// Length at rest position.
     pub fn get_rest_length(&self) -> PyResult<f32> {
         let x = self.bound().getattr("rest_length")?;
         x.extract()
     }
+    /// Length at rest position.
     pub fn set_rest_length(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("rest_length", v)
     }
+    /// Factor between volume variation and stretching.
     pub fn get_bulge(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bulge")?;
         x.extract()
     }
+    /// Factor between volume variation and stretching.
     pub fn set_bulge(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bulge", v)
     }
+    /// Use lower limit for volume variation.
     pub fn get_use_bulge_min(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bulge_min")?;
         x.extract()
     }
+    /// Use lower limit for volume variation.
     pub fn set_use_bulge_min(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bulge_min", v)
     }
+    /// Use upper limit for volume variation.
     pub fn get_use_bulge_max(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_bulge_max")?;
         x.extract()
     }
+    /// Use upper limit for volume variation.
     pub fn set_use_bulge_max(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_bulge_max", v)
     }
+    /// Minimum volume stretching factor.
     pub fn get_bulge_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bulge_min")?;
         x.extract()
     }
+    /// Minimum volume stretching factor.
     pub fn set_bulge_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bulge_min", v)
     }
+    /// Maximum volume stretching factor.
     pub fn get_bulge_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bulge_max")?;
         x.extract()
     }
+    /// Maximum volume stretching factor.
     pub fn set_bulge_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bulge_max", v)
     }
+    /// Strength of volume stretching clamping.
     pub fn get_bulge_smooth(&self) -> PyResult<f32> {
         let x = self.bound().getattr("bulge_smooth")?;
         x.extract()
     }
+    /// Strength of volume stretching clamping.
     pub fn set_bulge_smooth(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bulge_smooth", v)
     }

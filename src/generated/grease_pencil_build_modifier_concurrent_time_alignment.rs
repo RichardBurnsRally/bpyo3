@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GreasePencilBuildModifierConcurrentTimeAlignment {
+    /// All strokes start at same time (i.e. short strokes finish earlier).
     Start,
+    /// All strokes end at same time (i.e. short strokes start later).
     End,
 }
 impl GreasePencilBuildModifierConcurrentTimeAlignment {

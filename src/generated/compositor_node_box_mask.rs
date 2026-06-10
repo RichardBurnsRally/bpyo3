@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create rectangular mask suitable for use as a simple matte.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeBoxMask<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

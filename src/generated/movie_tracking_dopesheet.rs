@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Match-moving dopesheet data.
 #[derive(Clone, Debug)]
 pub struct MovieTrackingDopesheet<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,31 +63,39 @@ impl<'py> MovieTrackingDopesheet<'py> {
   pub fn unbind(self) -> MovieTrackingDopesheetPy {
      MovieTrackingDopesheetPy(self.0.unbind())
   }
+    /// Method to be used to sort channels in dopesheet view.
     pub fn get_sort_method(&self) -> PyResult<MovieTrackingDopesheetSortMethod> {
         let x = self.bound().getattr("sort_method")?;
         x.extract()
     }
+    /// Method to be used to sort channels in dopesheet view.
     pub fn set_sort_method(&self, v: MovieTrackingDopesheetSortMethod) -> PyResult<()> {
         self.bound().setattr("sort_method", v)
     }
+    /// Invert sort order of dopesheet channels.
     pub fn get_use_invert_sort(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_invert_sort")?;
         x.extract()
     }
+    /// Invert sort order of dopesheet channels.
     pub fn set_use_invert_sort(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_invert_sort", v)
     }
+    /// Only include channels relating to selected objects and data.
     pub fn get_show_only_selected(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_only_selected")?;
         x.extract()
     }
+    /// Only include channels relating to selected objects and data.
     pub fn set_show_only_selected(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_only_selected", v)
     }
+    /// Include channels from objects/bone that are not visible.
     pub fn get_show_hidden(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_hidden")?;
         x.extract()
     }
+    /// Include channels from objects/bone that are not visible.
     pub fn set_show_hidden(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_hidden", v)
     }

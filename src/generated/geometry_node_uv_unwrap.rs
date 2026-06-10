@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a UV map based on seam edges.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeUVUnwrap<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of mesh vertices.
 #[derive(Clone, Debug)]
 pub struct MeshVertices<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> MeshVertices<'py> {
   pub fn unbind(self) -> MeshVerticesPy {
      MeshVerticesPy(self.0.unbind())
   }
+    /// add.
     pub fn add(
         &self,
         count: i64,

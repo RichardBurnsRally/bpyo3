@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Dynamic Paint modifier.
 #[derive(Clone, Debug)]
 pub struct DynamicPaintModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

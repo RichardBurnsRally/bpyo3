@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeMapRangeDataType {
+    /// Floating-point value.
     Float,
+    /// 3D vector with floating-point values.
     FloatVector,
 }
 impl ShaderNodeMapRangeDataType {

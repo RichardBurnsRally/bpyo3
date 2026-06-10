@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ItascReiterationMethod {
+    /// The solver does not reiterate, not even on first frame (starts from rest pose).
     Never,
+    /// The solver reiterates (converges) on the first frame but not on subsequent frame.
     Initial,
+    /// The solver reiterates (converges) on all frames.
     Always,
 }
 impl ItascReiterationMethod {

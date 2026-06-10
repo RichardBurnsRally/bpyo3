@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Select from multiple inputs by name.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeMenuSwitch<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -69,20 +70,25 @@ impl<'py> GeometryNodeMenuSwitch<'py> {
         let x = self.bound().getattr("enum_items")?;
         x.extract()
     }
+    /// Index of the active item.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Index of the active item.
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
+    /// Active item.
     pub fn get_active_item(&self) -> PyResult<Option<NodeEnumItem<'py>>> {
         let x = self.bound().getattr("active_item")?;
         x.extract()
     }
+    /// Active item.
     pub fn set_active_item(&self, v: Option<&NodeEnumItem<'py>>) -> PyResult<()> {
         self.bound().setattr("active_item", v)
     }
+    /// The enum definition can now be accessed directly on the node. This exists for backward compatibility..
     pub fn get_enum_definition(&self) -> PyResult<SomeNode<'py>> {
         let x = self.bound().getattr("enum_definition")?;
         if x.is_none() {

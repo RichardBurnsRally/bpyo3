@@ -15,14 +15,23 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushGpencilSculptTypesItems {
+    /// Smooth stroke points.
     Smooth,
+    /// Adjust thickness of strokes.
     Thickness,
+    /// Adjust color strength of strokes.
     Strength,
+    /// Introduce jitter/randomness into strokes.
     Randomize,
+    /// Translate the set of points initially within the brush circle.
     Grab,
+    /// Move points out of the way, as if combing them.
     Push,
+    /// Rotate points around the midpoint of the brush.
     Twist,
+    /// Pull points towards the midpoint of the brush.
     Pinch,
+    /// Paste copies of the strokes stored on the internal clipboard.
     Clone,
 }
 impl BrushGpencilSculptTypesItems {

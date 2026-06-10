@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Input image or movie from a movie clip data-block, typically used for motion tracking.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeMovieClip<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

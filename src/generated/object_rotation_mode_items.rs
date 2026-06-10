@@ -15,13 +15,21 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ObjectRotationModeItems {
+    /// No Gimbal Lock.
     Quaternion,
+    /// XYZ Rotation Order - prone to Gimbal Lock (default).
     Xyz,
+    /// XZY Rotation Order - prone to Gimbal Lock.
     Xzy,
+    /// YXZ Rotation Order - prone to Gimbal Lock.
     Yxz,
+    /// YZX Rotation Order - prone to Gimbal Lock.
     Yzx,
+    /// ZXY Rotation Order - prone to Gimbal Lock.
     Zxy,
+    /// ZYX Rotation Order - prone to Gimbal Lock.
     Zyx,
+    /// Axis Angle (W+XYZ), defines a rotation around some axis defined by 3D-Vector.
     AxisAngle,
 }
 impl ObjectRotationModeItems {

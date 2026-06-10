@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetFloatVectorAttributeValueTarget {
     }
 }
 
+/// Vector value in geometry attribute.
 #[derive(Clone, Debug)]
 pub struct FloatVectorAttributeValue<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -119,10 +120,12 @@ impl<'py> FloatVectorAttributeValue<'py> {
   pub fn unbind(self) -> FloatVectorAttributeValuePy {
      FloatVectorAttributeValuePy(self.0.unbind())
   }
+    /// 3D vector.
     pub fn get_vector(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("vector")?;
         x.extract()
     }
+    /// 3D vector.
     pub fn set_vector(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("vector", v)
     }

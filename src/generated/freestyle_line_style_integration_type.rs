@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FreestyleLineStyleIntegrationType {
+    /// The value computed for the chain is the mean of the values obtained for chain vertices.
     Mean,
+    /// The value computed for the chain is the minimum of the values obtained for chain vertices.
     Min,
+    /// The value computed for the chain is the maximum of the values obtained for chain vertices.
     Max,
+    /// The value computed for the chain is the value obtained for the first chain vertex.
     First,
+    /// The value computed for the chain is the value obtained for the last chain vertex.
     Last,
 }
 impl FreestyleLineStyleIntegrationType {

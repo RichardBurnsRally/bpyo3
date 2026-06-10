@@ -220,6 +220,7 @@ impl BpyPropCollectionTarget for SetMeshPolygonTarget {
     }
 }
 
+/// Polygon in a Mesh data-block.
 #[derive(Clone, Debug)]
 pub struct MeshPolygon<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -269,28 +270,35 @@ impl<'py> MeshPolygon<'py> {
   pub fn unbind(self) -> MeshPolygonPy {
      MeshPolygonPy(self.0.unbind())
   }
+    /// Vertex indices.
     pub fn get_vertices(&self) -> PyResult<Vec<i64>> {
         let x = self.bound().getattr("vertices")?;
         x.extract()
     }
+    /// Vertex indices.
     pub fn set_vertices(&self, v: Vec<i64>) -> PyResult<()> {
         self.bound().setattr("vertices", v)
     }
+    /// Index of the first loop of this face.
     pub fn get_loop_start(&self) -> PyResult<i64> {
         let x = self.bound().getattr("loop_start")?;
         x.extract()
     }
+    /// Index of the first loop of this face.
     pub fn set_loop_start(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("loop_start", v)
     }
+    /// Number of loops used by this face.
     pub fn get_loop_total(&self) -> PyResult<i64> {
         let x = self.bound().getattr("loop_total")?;
         x.extract()
     }
+    /// Material slot index of this face.
     pub fn get_material_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("material_index")?;
         x.extract()
     }
+    /// Material slot index of this face.
     pub fn set_material_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("material_index", v)
     }
@@ -315,22 +323,27 @@ impl<'py> MeshPolygon<'py> {
     pub fn set_use_smooth(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_smooth", v)
     }
+    /// Local space unit length normal vector for this face.
     pub fn get_normal(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("normal")?;
         x.extract()
     }
+    /// Center of this face.
     pub fn get_center(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("center")?;
         x.extract()
     }
+    /// Read only area of this face.
     pub fn get_area(&self) -> PyResult<f32> {
         let x = self.bound().getattr("area")?;
         x.extract()
     }
+    /// Index of this face.
     pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }
+    /// Invert winding of this face (flip its normal).
     pub fn flip(
         &self,
     ) -> PyResult<()>

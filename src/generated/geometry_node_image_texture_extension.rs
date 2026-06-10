@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeImageTextureExtension {
+    /// Cause the image to repeat horizontally and vertically.
     Repeat,
+    /// Extend by repeating edge pixels of the image.
     Extend,
+    /// Clip to image size and set exterior pixels as transparent.
     Clip,
+    /// Repeatedly flip the image horizontally and vertically.
     Mirror,
 }
 impl GeometryNodeImageTextureExtension {

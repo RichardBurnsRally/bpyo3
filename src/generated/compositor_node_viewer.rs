@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Visualize data from inside a node graph, in the image editor or as a backdrop.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeViewer<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

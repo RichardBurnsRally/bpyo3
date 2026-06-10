@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve data from a point on a curve at a certain distance from its start.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSampleCurve<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,17 +66,21 @@ impl<'py> GeometryNodeSampleCurve<'py> {
   pub fn unbind(self) -> GeometryNodeSampleCurvePy {
      GeometryNodeSampleCurvePy(self.0.unbind())
   }
+    /// Method for sampling input.
     pub fn get_mode(&self) -> PyResult<GeometryNodeSampleCurveMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Method for sampling input.
     pub fn set_mode(&self, v: GeometryNodeSampleCurveMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
+    /// Sample lengths based on the total length of all curves, rather than using a length inside each selected curve.
     pub fn get_use_all_curves(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_all_curves")?;
         x.extract()
     }
+    /// Sample lengths based on the total length of all curves, rather than using a length inside each selected curve.
     pub fn set_use_all_curves(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_all_curves", v)
     }

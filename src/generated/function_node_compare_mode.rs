@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FunctionNodeCompareMode {
+    /// Compare each element of the input vectors.
     Element,
+    /// Compare the length of the input vectors.
     Length,
+    /// Compare the average of the input vectors elements.
     Average,
+    /// Compare the dot products of the input vectors.
     DotProduct,
+    /// Compare the direction of the input vectors.
     Direction,
 }
 impl FunctionNodeCompareMode {

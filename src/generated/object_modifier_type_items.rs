@@ -15,87 +15,166 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ObjectModifierTypeItems {
+    /// Generate vertex weights based on distance to object.
     GreasePencilVertexWeightProximity,
+    /// Transfer several types of data (vertex groups, UV maps, vertex colors, custom normals) from one mesh to another.
     DataTransfer,
+    /// Deform the mesh using an external frame-by-frame vertex transform cache.
     MeshCache,
+    /// Deform the mesh or curve using an external mesh cache in Alembic format.
     MeshSequenceCache,
+    /// Modify the direction of the surface normals.
     NormalEdit,
+    /// Modify the direction of the surface normals using a weighting method.
     WeightedNormal,
+    /// Project the UV map coordinates from the negative Z axis of another object.
     UvProject,
+    /// Transform the UV map using the difference between two objects.
     UvWarp,
+    /// Modify of the weights of a vertex group.
     VertexWeightEdit,
+    /// Mix the weights of two vertex groups.
     VertexWeightMix,
+    /// Set the vertex group weights based on the distance to another target object.
     VertexWeightProximity,
+    /// Change hue/saturation/value of the strokes.
     GreasePencilColor,
+    /// Tint the color of the strokes.
     GreasePencilTint,
+    /// Change the opacity of the strokes.
     GreasePencilOpacity,
+    /// Generate vertex weights based on stroke angle.
     GreasePencilVertexWeightAngle,
+    /// Offset keyframes.
     GreasePencilTime,
+    /// Change stroke UV texture values.
     GreasePencilTexture,
+    /// Create copies of the shape with offsets.
     Array,
+    /// Generate sloped corners by adding geometry to the mesh's edges or vertices.
     Bevel,
+    /// Use another shape to cut, combine or perform a difference operation.
     Boolean,
+    /// Cause the faces of the mesh object to appear or disappear one after the other over time.
     Build,
+    /// Reduce the geometry density.
     Decimate,
+    /// Split away joined faces at the edges.
     EdgeSplit,
     Nodes,
+    /// Dynamically hide vertices based on a vertex group or armature.
     Mask,
+    /// Mirror along the local X, Y and/or Z axes, over the object origin.
     Mirror,
     MeshToVolume,
+    /// Subdivide the mesh in a way that allows editing the higher subdivision levels.
     Multires,
+    /// Generate new mesh topology based on the current shape.
     Remesh,
+    /// Lathe around an axis, treating the input mesh as a profile.
     Screw,
+    /// Create a solid shape from vertices and edges, using the vertex radius to define the thickness.
     Skin,
+    /// Make the surface thick.
     Solidify,
+    /// Split the faces into smaller parts, giving it a smoother appearance.
     Subsurf,
+    /// Convert all polygons to triangles.
     Triangulate,
     VolumeToMesh,
+    /// Find groups of vertices closer than dist and merge them together.
     Weld,
+    /// Convert faces into thickened edges.
     Wireframe,
+    /// Duplicate strokes into an array.
     GreasePencilArray,
+    /// Grease Pencil build modifier.
     GreasePencilBuild,
+    /// Grease Pencil length modifier.
     GreasePencilLength,
+    /// Generate Line Art from scene geometries.
     Lineart,
+    /// Duplicate strokes like a mirror.
     GreasePencilMirror,
+    /// Generate multiple strokes around original strokes.
     GreasePencilMultiply,
+    /// Simplify stroke reducing number of points.
     GreasePencilSimplify,
+    /// Grease Pencil subdivide modifier.
     GreasePencilSubdiv,
+    /// Create an envelope shape.
     GreasePencilEnvelope,
+    /// Convert stroke to outline.
     GreasePencilOutline,
+    /// Deform the shape using an armature object.
     Armature,
+    /// Shift the shape towards a predefined primitive.
     Cast,
+    /// Bend the mesh using a curve object.
     Curve,
+    /// Offset vertices based on a texture.
     Displace,
+    /// Deform specific points using another object.
     Hook,
+    /// Deform based a series of anchor points.
     Laplaciandeform,
+    /// Deform using the shape of a lattice object.
     Lattice,
+    /// Deform using a different mesh, which acts as a deformation cage.
     MeshDeform,
+    /// Project the shape onto another object.
     Shrinkwrap,
+    /// Deform the shape by twisting, bending, tapering or stretching.
     SimpleDeform,
+    /// Smooth the mesh by flattening the angles between adjacent faces.
     Smooth,
+    /// Smooth the mesh while still preserving the volume.
     CorrectiveSmooth,
+    /// Reduce the noise on a mesh surface with minimal changes to its shape.
     Laplaciansmooth,
+    /// Transfer motion from another mesh.
     SurfaceDeform,
+    /// Warp parts of a mesh to a new location in a very flexible way thanks to 2 specified objects.
     Warp,
+    /// Adds a ripple-like motion to an object's geometry.
     Wave,
+    /// Deform volume based on noise or other vector fields.
     VolumeDisplace,
+    /// Deform stroke points using objects.
     GreasePencilHook,
+    /// Generate noise wobble in Grease Pencil strokes.
     GreasePencilNoise,
+    /// Change stroke location, rotation, or scale.
     GreasePencilOffset,
+    /// Smooth Grease Pencil strokes.
     GreasePencilSmooth,
+    /// Change stroke thickness.
     GreasePencilThickness,
+    /// Deform strokes using a lattice object.
     GreasePencilLattice,
+    /// Generate dot-dash styled strokes.
     GreasePencilDash,
+    /// Deform stroke points using armature object.
     GreasePencilArmature,
+    /// Project the shape onto another object.
     GreasePencilShrinkwrap,
+    /// Physic simulation for cloth.
     Cloth,
+    /// For colliders participating in physics simulation, control which level in the modifier stack is used as the collision surface.
     Collision,
+    /// Turn objects into paint canvases and brushes, creating color attributes, image sequences, or displacement.
     DynamicPaint,
+    /// Break apart the mesh faces and let them follow particles.
     Explode,
+    /// Physics simulation for fluids, like water, oil and smoke.
     Fluid,
+    /// Generate a moving ocean surface.
     Ocean,
+    /// Duplicate mesh at the location of particles.
     ParticleInstance,
+    /// Spawn particles from the shape.
     ParticleSystem,
+    /// Simulate soft deformable objects.
     SoftBody,
     Surface,
 }

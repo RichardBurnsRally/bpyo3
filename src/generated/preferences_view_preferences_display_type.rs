@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesViewPreferencesDisplayType {
+    /// Open the temporary editor in a maximized screen.
     Screen,
+    /// Open the temporary editor in a new window.
     Window,
 }
 impl PreferencesViewPreferencesDisplayType {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Texture socket of a node.
 #[derive(Clone, Debug)]
 pub struct NodeSocketTexture<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,10 +65,12 @@ impl<'py> NodeSocketTexture<'py> {
   pub fn unbind(self) -> NodeSocketTexturePy {
      NodeSocketTexturePy(self.0.unbind())
   }
+    /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<Option<SomeTexture<'py>>> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
+    /// Input value used for unconnected socket.
     pub fn set_default_value<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,

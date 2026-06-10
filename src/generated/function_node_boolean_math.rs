@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Perform a logical operation on the given boolean inputs.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeBooleanMath<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

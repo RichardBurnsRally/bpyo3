@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Store a normal vector for each mesh element.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetMeshNormal<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,17 +66,21 @@ impl<'py> GeometryNodeSetMeshNormal<'py> {
   pub fn unbind(self) -> GeometryNodeSetMeshNormalPy {
      GeometryNodeSetMeshNormalPy(self.0.unbind())
   }
+    /// Storage mode for custom normal data.
     pub fn get_mode(&self) -> PyResult<GeometryNodeSetMeshNormalMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Storage mode for custom normal data.
     pub fn set_mode(&self, v: GeometryNodeSetMeshNormalMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
+    /// Attribute domain to store free custom normals.
     pub fn get_domain(&self) -> PyResult<AttributeDomainOnlyMeshNoEdgeItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
+    /// Attribute domain to store free custom normals.
     pub fn set_domain(&self, v: AttributeDomainOnlyMeshNoEdgeItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }

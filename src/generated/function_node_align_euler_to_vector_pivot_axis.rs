@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FunctionNodeAlignEulerToVectorPivotAxis {
+    /// Automatically detect the best rotation axis to rotate towards the vector.
     Auto,
+    /// Rotate around the local X axis.
     X,
+    /// Rotate around the local Y axis.
     Y,
+    /// Rotate around the local Z axis.
     Z,
 }
 impl FunctionNodeAlignEulerToVectorPivotAxis {

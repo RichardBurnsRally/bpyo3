@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Join multiple bundles together.
 #[derive(Clone, Debug)]
 pub struct NodeJoinBundle<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

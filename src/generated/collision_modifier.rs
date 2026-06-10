@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collision modifier defining modifier stack position used for collision.
 #[derive(Clone, Debug)]
 pub struct CollisionModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Equalize audio.
 #[derive(Clone, Debug)]
 pub struct SoundEqualizerModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,10 +64,12 @@ impl<'py> SoundEqualizerModifier<'py> {
   pub fn unbind(self) -> SoundEqualizerModifierPy {
      SoundEqualizerModifierPy(self.0.unbind())
   }
+    /// Graphical definition equalization.
     pub fn get_graphics(&self) -> PyResult<BpyPropCollection<'py, EQCurveMappingData<'py>>> {
         let x = self.bound().getattr("graphics")?;
         x.extract()
     }
+    /// Add a new EQ band.
     pub fn new_graphic(
         &self,
         min_freq: f32,
@@ -81,6 +84,7 @@ impl<'py> SoundEqualizerModifier<'py> {
         let result = self.bound().call_method("new_graphic", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove all graphical equalizers from the Equalizer modifier.
     pub fn clear_soundeqs(
         &self,
     ) -> PyResult<()>

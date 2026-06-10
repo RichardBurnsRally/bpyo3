@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// All available keying sets.
 #[derive(Clone, Debug)]
 pub struct KeyingSetsAll<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,17 +63,21 @@ impl<'py> KeyingSetsAll<'py> {
   pub fn unbind(self) -> KeyingSetsAllPy {
      KeyingSetsAllPy(self.0.unbind())
   }
+    /// Active Keying Set used to insert/delete keyframes.
     pub fn get_active(&self) -> PyResult<Option<KeyingSet<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active Keying Set used to insert/delete keyframes.
     pub fn set_active(&self, v: Option<&KeyingSet<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Current Keying Set index (negative for 'builtin' and positive for 'absolute').
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Current Keying Set index (negative for 'builtin' and positive for 'absolute').
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }

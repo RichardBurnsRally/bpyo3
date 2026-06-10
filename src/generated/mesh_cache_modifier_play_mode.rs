@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MeshCacheModifierPlayMode {
+    /// Use the time from the scene.
     Scene,
+    /// Use the modifier's own time evaluation.
     Custom,
 }
 impl MeshCacheModifierPlayMode {

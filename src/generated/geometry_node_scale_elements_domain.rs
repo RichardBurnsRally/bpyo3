@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeScaleElementsDomain {
+    /// Scale individual faces or neighboring face islands.
     Face,
+    /// Scale individual edges or neighboring edge islands.
     Edge,
 }
 impl GeometryNodeScaleElementsDomain {

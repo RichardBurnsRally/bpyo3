@@ -67,6 +67,7 @@ impl BpyPropCollectionTarget for SetIDOverrideLibraryPropertyOperationTarget {
     }
 }
 
+/// Description of an override operation over an overridden property.
 #[derive(Clone, Debug)]
 pub struct IDOverrideLibraryPropertyOperation<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -116,22 +117,27 @@ impl<'py> IDOverrideLibraryPropertyOperation<'py> {
   pub fn unbind(self) -> IDOverrideLibraryPropertyOperationPy {
      IDOverrideLibraryPropertyOperationPy(self.0.unbind())
   }
+    /// What override operation is performed.
     pub fn get_operation(&self) -> PyResult<IDOverrideLibraryPropertyOperationOperation> {
         let x = self.bound().getattr("operation")?;
         x.extract()
     }
+    /// Status flags.
     pub fn get_flag(&self) -> PyResult<HashSet<IDOverrideLibraryPropertyOperationFlag>> {
         let x = self.bound().getattr("flag")?;
         x.extract()
     }
+    /// Used to handle changes into collection.
     pub fn get_subitem_reference_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("subitem_reference_name")?;
         x.extract()
     }
+    /// Used to handle changes into collection.
     pub fn get_subitem_local_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("subitem_local_name")?;
         x.extract()
     }
+    /// Collection of IDs only, used to disambiguate between potential IDs with same name from different libraries.
     pub fn get_subitem_reference_id(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("subitem_reference_id")?;
         if x.is_none() {
@@ -139,6 +145,7 @@ impl<'py> IDOverrideLibraryPropertyOperation<'py> {
         }
         x.extract()
     }
+    /// Collection of IDs only, used to disambiguate between potential IDs with same name from different libraries.
     pub fn get_subitem_local_id(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("subitem_local_id")?;
         if x.is_none() {
@@ -146,10 +153,12 @@ impl<'py> IDOverrideLibraryPropertyOperation<'py> {
         }
         x.extract()
     }
+    /// Used to handle changes into collection.
     pub fn get_subitem_reference_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("subitem_reference_index")?;
         x.extract()
     }
+    /// Used to handle changes into collection.
     pub fn get_subitem_local_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("subitem_local_index")?;
         x.extract()

@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceClipEditorPivotPoint {
+    /// Pivot around bounding box center of selected object(s).
     BoundingBoxCenter,
+    /// Pivot around the 2D cursor.
     Cursor,
+    /// Pivot around each object's own origin.
     IndividualOrigins,
+    /// Pivot around the median point of selected objects.
     MedianPoint,
 }
 impl SpaceClipEditorPivotPoint {

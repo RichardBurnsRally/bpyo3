@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MeshDelimitModeItems {
+    /// Delimit by face directions.
     Normal,
+    /// Delimit by face material.
     Material,
+    /// Delimit by edge seams.
     Seam,
+    /// Delimit by sharp edges.
     Sharp,
+    /// Delimit by UV coordinates.
     Uv,
 }
 impl MeshDelimitModeItems {

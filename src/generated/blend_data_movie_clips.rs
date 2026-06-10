@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of movie clips.
 #[derive(Clone, Debug)]
 pub struct BlendDataMovieClips<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataMovieClips<'py> {
   pub fn unbind(self) -> BlendDataMovieClipsPy {
      BlendDataMovieClipsPy(self.0.unbind())
   }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,
@@ -74,6 +76,7 @@ impl<'py> BlendDataMovieClips<'py> {
         let result = self.bound().call_method("tag", args, None)?;
         Ok(())
     }
+    /// Remove a movie clip from the current blendfile..
     pub fn remove(
         &self,
         clip: &MovieClip<'py>,
@@ -99,6 +102,7 @@ impl<'py> BlendDataMovieClips<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Add a new movie clip to the main database from a file (while ``check_existing`` is disabled for consistency with other load functions, behavior with multiple movie-clips using the same file may incorrectly generate proxies).
     pub fn load(
         &self,
         filepath: &str,

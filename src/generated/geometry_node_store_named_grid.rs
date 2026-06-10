@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Store grid data in a volume geometry with the specified name.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeStoreNamedGrid<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeStoreNamedGrid<'py> {
   pub fn unbind(self) -> GeometryNodeStoreNamedGridPy {
      GeometryNodeStoreNamedGridPy(self.0.unbind())
   }
+    /// Type of grid data.
     pub fn get_data_type(&self) -> PyResult<VolumeGridDataTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
+    /// Type of grid data.
     pub fn set_data_type(&self, v: VolumeGridDataTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }

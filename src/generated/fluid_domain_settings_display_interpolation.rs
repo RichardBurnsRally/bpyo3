@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FluidDomainSettingsDisplayInterpolation {
+    /// Good smoothness and speed.
     Linear,
+    /// Smoothed high quality interpolation, but slower.
     Cubic,
+    /// No interpolation.
     Closest,
 }
 impl FluidDomainSettingsDisplayInterpolation {

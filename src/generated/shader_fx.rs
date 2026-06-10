@@ -130,6 +130,7 @@ impl BpyPropCollectionTarget for SetShaderFxTarget {
     }
 }
 
+/// Effect affecting the Grease Pencil object.
 #[derive(Clone, Debug)]
 pub struct ShaderFx<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -181,11 +182,14 @@ impl<'py> ShaderFx<'py> {
      ShaderFxPy(self.0.unbind())
   }
 }
+/// Effect affecting the Grease Pencil object.
 pub trait IsShaderFx<'py>: BpyStruct<'py> {
+    /// Effect name.
     fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Effect name.
     fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
@@ -193,31 +197,39 @@ pub trait IsShaderFx<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Display effect in viewport.
     fn get_show_viewport(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_viewport")?;
         x.extract()
     }
+    /// Display effect in viewport.
     fn set_show_viewport(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_viewport", v)
     }
+    /// Use effect during render.
     fn get_show_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_render")?;
         x.extract()
     }
+    /// Use effect during render.
     fn set_show_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_render", v)
     }
+    /// Display effect in Edit mode.
     fn get_show_in_editmode(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_in_editmode")?;
         x.extract()
     }
+    /// Display effect in Edit mode.
     fn set_show_in_editmode(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_in_editmode", v)
     }
+    /// Set effect expansion in the user interface.
     fn get_show_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_expanded")?;
         x.extract()
     }
+    /// Set effect expansion in the user interface.
     fn set_show_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_expanded", v)
     }

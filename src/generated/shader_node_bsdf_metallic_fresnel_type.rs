@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeBsdfMetallicFresnelType {
+    /// Fresnel conductor based on the complex refractive index per color channel.
     PhysicalConductor,
+    /// An approximation of the Fresnel conductor curve based on the colors at perpendicular and near-grazing (roughly 82°) angles.
     F82,
 }
 impl ShaderNodeBsdfMetallicFresnelType {

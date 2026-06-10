@@ -15,12 +15,19 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ActionConstraintMixMode {
+    /// Replace the original transformation with the action channels.
     Replace,
+    /// Apply the action channels before the original transformation, as if applied to an imaginary parent in Full Inherit Scale mode. Will create shear when combining rotation and non-uniform scale..
     BeforeFull,
+    /// Apply the action channels before the original transformation, as if applied to an imaginary parent in Aligned Inherit Scale mode. This effectively uses Full for location and Split Channels for rotation and scale..
     Before,
+    /// Apply the action channels before the original transformation, handling location, rotation and scale separately.
     BeforeSplit,
+    /// Apply the action channels after the original transformation, as if applied to an imaginary child in Full Inherit Scale mode. Will create shear when combining rotation and non-uniform scale..
     AfterFull,
+    /// Apply the action channels after the original transformation, as if applied to an imaginary child in Aligned Inherit Scale mode. This effectively uses Full for location and Split Channels for rotation and scale..
     After,
+    /// Apply the action channels after the original transformation, handling location, rotation and scale separately.
     AfterSplit,
 }
 impl ActionConstraintMixMode {

@@ -15,6 +15,7 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum UnitSettingsSystemRotation {
+    /// Use degrees for measuring angles and rotations.
     Degrees,
     Radians,
 }

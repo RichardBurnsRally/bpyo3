@@ -260,6 +260,7 @@ impl BpyPropCollectionTarget for SetCameraBackgroundImageTarget {
     }
 }
 
+/// Image and settings for display in the 3D View background.
 #[derive(Clone, Debug)]
 pub struct CameraBackgroundImage<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -309,31 +310,39 @@ impl<'py> CameraBackgroundImage<'py> {
   pub fn unbind(self) -> CameraBackgroundImagePy {
      CameraBackgroundImagePy(self.0.unbind())
   }
+    /// In a local override camera, whether this background image comes from the linked reference camera, or is local to the override.
     pub fn get_is_override_data(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_override_data")?;
         x.extract()
     }
+    /// Data source used for background.
     pub fn get_source(&self) -> PyResult<CameraBackgroundImageSource> {
         let x = self.bound().getattr("source")?;
         x.extract()
     }
+    /// Data source used for background.
     pub fn set_source(&self, v: CameraBackgroundImageSource) -> PyResult<()> {
         self.bound().setattr("source", v)
     }
+    /// Image displayed and edited in this space.
     pub fn get_image(&self) -> PyResult<Option<Image<'py>>> {
         let x = self.bound().getattr("image")?;
         x.extract()
     }
+    /// Image displayed and edited in this space.
     pub fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
         self.bound().setattr("image", v)
     }
+    /// Movie clip displayed and edited in this space.
     pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
         let x = self.bound().getattr("clip")?;
         x.extract()
     }
+    /// Movie clip displayed and edited in this space.
     pub fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
         self.bound().setattr("clip", v)
     }
+    /// Parameters defining which layer, pass and frame of the image is displayed.
     pub fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
         let x = self.bound().getattr("image_user")?;
         if x.is_none() {
@@ -341,6 +350,7 @@ impl<'py> CameraBackgroundImage<'py> {
         }
         x.extract()
     }
+    /// Parameters defining which frame of the movie clip is displayed.
     pub fn get_clip_user(&self) -> PyResult<MovieClipUser<'py>> {
         let x = self.bound().getattr("clip_user")?;
         if x.is_none() {
@@ -355,80 +365,102 @@ impl<'py> CameraBackgroundImage<'py> {
     pub fn set_offset(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
+    /// Scale the background image.
     pub fn get_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale")?;
         x.extract()
     }
+    /// Scale the background image.
     pub fn set_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale", v)
     }
+    /// Rotation for the background image (ortho view only).
     pub fn get_rotation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("rotation")?;
         x.extract()
     }
+    /// Rotation for the background image (ortho view only).
     pub fn set_rotation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("rotation", v)
     }
+    /// Flip the background image horizontally.
     pub fn get_use_flip_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_flip_x")?;
         x.extract()
     }
+    /// Flip the background image horizontally.
     pub fn set_use_flip_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_flip_x", v)
     }
+    /// Flip the background image vertically.
     pub fn get_use_flip_y(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_flip_y")?;
         x.extract()
     }
+    /// Flip the background image vertically.
     pub fn set_use_flip_y(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_flip_y", v)
     }
+    /// Image opacity to blend the image against the background color.
     pub fn get_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("alpha")?;
         x.extract()
     }
+    /// Image opacity to blend the image against the background color.
     pub fn set_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("alpha", v)
     }
+    /// Show the details in the user interface.
     pub fn get_show_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_expanded")?;
         x.extract()
     }
+    /// Show the details in the user interface.
     pub fn set_show_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_expanded", v)
     }
+    /// Use movie clip from active scene camera.
     pub fn get_use_camera_clip(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_camera_clip")?;
         x.extract()
     }
+    /// Use movie clip from active scene camera.
     pub fn set_use_camera_clip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_camera_clip", v)
     }
+    /// Show this image as background.
     pub fn get_show_background_image(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_background_image")?;
         x.extract()
     }
+    /// Show this image as background.
     pub fn set_show_background_image(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_background_image", v)
     }
+    /// Show this image in front of objects in viewport.
     pub fn get_show_on_foreground(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_on_foreground")?;
         x.extract()
     }
+    /// Show this image in front of objects in viewport.
     pub fn set_show_on_foreground(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_on_foreground", v)
     }
+    /// Display under or over everything.
     pub fn get_display_depth(&self) -> PyResult<CameraBackgroundImageDisplayDepth> {
         let x = self.bound().getattr("display_depth")?;
         x.extract()
     }
+    /// Display under or over everything.
     pub fn set_display_depth(&self, v: CameraBackgroundImageDisplayDepth) -> PyResult<()> {
         self.bound().setattr("display_depth", v)
     }
+    /// How the image fits in the camera frame.
     pub fn get_frame_method(&self) -> PyResult<CameraBackgroundImageFrameMethod> {
         let x = self.bound().getattr("frame_method")?;
         x.extract()
     }
+    /// How the image fits in the camera frame.
     pub fn set_frame_method(&self, v: CameraBackgroundImageFrameMethod) -> PyResult<()> {
         self.bound().setattr("frame_method", v)
     }

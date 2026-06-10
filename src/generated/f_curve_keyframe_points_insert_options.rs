@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FCurveKeyframePointsInsertOptions {
+    /// Don't add any new keyframes, but just replace existing ones.
     Replace,
+    /// Only adds keyframes that are needed.
     Needed,
+    /// Fast keyframe insertion to avoid recalculating the curve each time.
     Fast,
 }
 impl FCurveKeyframePointsInsertOptions {

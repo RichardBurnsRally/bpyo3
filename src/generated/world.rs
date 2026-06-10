@@ -250,6 +250,7 @@ impl BpyPropCollectionTarget for SetWorldTarget {
     }
 }
 
+/// World data-block describing the environment and ambient lighting of a scene.
 #[derive(Clone, Debug)]
 pub struct World<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -300,6 +301,7 @@ impl<'py> World<'py> {
   pub fn unbind(self) -> WorldPy {
      WorldPy(self.0.unbind())
   }
+    /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         if x.is_none() {
@@ -307,20 +309,25 @@ impl<'py> World<'py> {
         }
         x.extract()
     }
+    /// The world's volume used to be rendered by EEVEE Legacy. Conversion is needed for it to render properly..
     pub fn get_use_eevee_finite_volume(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_eevee_finite_volume")?;
         x.extract()
     }
+    /// The world's volume used to be rendered by EEVEE Legacy. Conversion is needed for it to render properly..
     pub fn set_use_eevee_finite_volume(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_eevee_finite_volume", v)
     }
+    /// Color of the background.
     pub fn get_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
+    /// Color of the background.
     pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
+    /// World lighting settings.
     pub fn get_light_settings(&self) -> PyResult<WorldLighting<'py>> {
         let x = self.bound().getattr("light_settings")?;
         if x.is_none() {
@@ -328,6 +335,7 @@ impl<'py> World<'py> {
         }
         x.extract()
     }
+    /// World mist settings.
     pub fn get_mist_settings(&self) -> PyResult<WorldMistSettings<'py>> {
         let x = self.bound().getattr("mist_settings")?;
         if x.is_none() {
@@ -335,6 +343,7 @@ impl<'py> World<'py> {
         }
         x.extract()
     }
+    /// Node tree for node based worlds.
     pub fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("node_tree")?;
         if x.is_none() {
@@ -342,76 +351,97 @@ impl<'py> World<'py> {
         }
         x.extract()
     }
+    /// Use shader nodes to render the world.
     pub fn get_use_nodes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_nodes")?;
         x.extract()
     }
+    /// Use shader nodes to render the world.
     pub fn set_use_nodes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_nodes", v)
     }
+    /// Lightgroup that the world belongs to.
     pub fn get_lightgroup(&self) -> PyResult<String> {
         let x = self.bound().getattr("lightgroup")?;
         x.extract()
     }
+    /// Lightgroup that the world belongs to.
     pub fn set_lightgroup(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("lightgroup", v)
     }
+    /// Resolution when baked to a texture.
     pub fn get_probe_resolution(&self) -> PyResult<WorldProbeResolution> {
         let x = self.bound().getattr("probe_resolution")?;
         x.extract()
     }
+    /// Resolution when baked to a texture.
     pub fn set_probe_resolution(&self, v: WorldProbeResolution) -> PyResult<()> {
         self.bound().setattr("probe_resolution", v)
     }
+    /// If non-zero, the maximum value for world contribution that will be recorded inside the world light probe. The excess contribution is converted to a sun light. This reduces the light bleeding caused by very bright light sources..
     pub fn get_sun_threshold(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sun_threshold")?;
         x.extract()
     }
+    /// If non-zero, the maximum value for world contribution that will be recorded inside the world light probe. The excess contribution is converted to a sun light. This reduces the light bleeding caused by very bright light sources..
     pub fn set_sun_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sun_threshold", v)
     }
+    /// Angular diameter of the Sun as seen from the Earth.
     pub fn get_sun_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sun_angle")?;
         x.extract()
     }
+    /// Angular diameter of the Sun as seen from the Earth.
     pub fn set_sun_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sun_angle", v)
     }
+    /// Enable sun shadow casting.
     pub fn get_use_sun_shadow(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sun_shadow")?;
         x.extract()
     }
+    /// Enable sun shadow casting.
     pub fn set_use_sun_shadow(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sun_shadow", v)
     }
+    /// Maximum size of a shadow map pixel. Higher values use less memory at the cost of shadow quality..
     pub fn get_sun_shadow_maximum_resolution(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sun_shadow_maximum_resolution")?;
         x.extract()
     }
+    /// Maximum size of a shadow map pixel. Higher values use less memory at the cost of shadow quality..
     pub fn set_sun_shadow_maximum_resolution(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sun_shadow_maximum_resolution", v)
     }
+    /// Blur shadow aliasing using Percentage Closer Filtering.
     pub fn get_sun_shadow_filter_radius(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sun_shadow_filter_radius")?;
         x.extract()
     }
+    /// Blur shadow aliasing using Percentage Closer Filtering.
     pub fn set_sun_shadow_filter_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sun_shadow_filter_radius", v)
     }
+    /// Enable jittered soft shadows to increase shadow precision (disabled in viewport unless enabled in the render settings). Has a high performance impact..
     pub fn get_use_sun_shadow_jitter(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_sun_shadow_jitter")?;
         x.extract()
     }
+    /// Enable jittered soft shadows to increase shadow precision (disabled in viewport unless enabled in the render settings). Has a high performance impact..
     pub fn set_use_sun_shadow_jitter(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sun_shadow_jitter", v)
     }
+    /// Apply shadow tracing to each jittered sample to reduce under-sampling artifacts.
     pub fn get_sun_shadow_jitter_overblur(&self) -> PyResult<f32> {
         let x = self.bound().getattr("sun_shadow_jitter_overblur")?;
         x.extract()
     }
+    /// Apply shadow tracing to each jittered sample to reduce under-sampling artifacts.
     pub fn set_sun_shadow_jitter_overblur(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("sun_shadow_jitter_overblur", v)
     }
+    /// Cycles world settings.
     pub fn get_cycles(&self) -> PyResult<CyclesWorldSettings<'py>> {
         let x = self.bound().getattr("cycles")?;
         if x.is_none() {
@@ -419,6 +449,7 @@ impl<'py> World<'py> {
         }
         x.extract()
     }
+    /// Cycles visibility settings.
     pub fn get_cycles_visibility(&self) -> PyResult<CyclesVisibilitySettings<'py>> {
         let x = self.bound().getattr("cycles_visibility")?;
         if x.is_none() {

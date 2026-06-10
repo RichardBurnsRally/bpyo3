@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ModifierTriangulateNgonMethodItems {
+    /// Arrange the new triangles evenly (slow).
     Beauty,
+    /// Split the polygons with an ear clipping algorithm.
     Clip,
 }
 impl ModifierTriangulateNgonMethodItems {

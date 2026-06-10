@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// User interface layout in a panel or header.
 #[derive(Clone, Debug)]
 pub struct UILayout<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -69,31 +70,39 @@ impl<'py> UILayout<'py> {
     pub fn set_active(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// When true, an operator button defined after this will be activated when pressing return(use with popup dialogs).
     pub fn get_active_default(&self) -> PyResult<bool> {
         let x = self.bound().getattr("active_default")?;
         x.extract()
     }
+    /// When true, an operator button defined after this will be activated when pressing return(use with popup dialogs).
     pub fn set_active_default(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("active_default", v)
     }
+    /// When true, buttons defined in popups will be activated on first display (use so you can type into a field without having to click on it first).
     pub fn get_activate_init(&self) -> PyResult<bool> {
         let x = self.bound().getattr("activate_init")?;
         x.extract()
     }
+    /// When true, buttons defined in popups will be activated on first display (use so you can type into a field without having to click on it first).
     pub fn set_activate_init(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("activate_init", v)
     }
+    /// Typically set to 'INVOKE_REGION_WIN', except some cases in :class:`bpy.types.Menu` when it's set to 'EXEC_REGION_WIN'..
     pub fn get_operator_context(&self) -> PyResult<OperatorContextItems> {
         let x = self.bound().getattr("operator_context")?;
         x.extract()
     }
+    /// Typically set to 'INVOKE_REGION_WIN', except some cases in :class:`bpy.types.Menu` when it's set to 'EXEC_REGION_WIN'..
     pub fn set_operator_context(&self, v: OperatorContextItems) -> PyResult<()> {
         self.bound().setattr("operator_context", v)
     }
+    /// When false, this (sub)layout is grayed out.
     pub fn get_enabled(&self) -> PyResult<bool> {
         let x = self.bound().getattr("enabled")?;
         x.extract()
     }
+    /// When false, this (sub)layout is grayed out.
     pub fn set_enabled(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("enabled", v)
     }
@@ -115,31 +124,39 @@ impl<'py> UILayout<'py> {
         let x = self.bound().getattr("direction")?;
         x.extract()
     }
+    /// Scale factor along the X for items in this (sub)layout.
     pub fn get_scale_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale_x")?;
         x.extract()
     }
+    /// Scale factor along the X for items in this (sub)layout.
     pub fn set_scale_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale_x", v)
     }
+    /// Scale factor along the Y for items in this (sub)layout.
     pub fn get_scale_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("scale_y")?;
         x.extract()
     }
+    /// Scale factor along the Y for items in this (sub)layout.
     pub fn set_scale_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("scale_y", v)
     }
+    /// Fixed size along the X for items in this (sub)layout.
     pub fn get_ui_units_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ui_units_x")?;
         x.extract()
     }
+    /// Fixed size along the X for items in this (sub)layout.
     pub fn set_ui_units_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ui_units_x", v)
     }
+    /// Fixed size along the Y for items in this (sub)layout.
     pub fn get_ui_units_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("ui_units_y")?;
         x.extract()
     }
+    /// Fixed size along the Y for items in this (sub)layout.
     pub fn set_ui_units_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("ui_units_y", v)
     }
@@ -164,6 +181,7 @@ impl<'py> UILayout<'py> {
     pub fn set_use_property_decorate(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_property_decorate", v)
     }
+    /// Sub-layout. Items placed in this sublayout are placed next to each other in a row..
     pub fn row(
         &self,
         align: Option<bool>,
@@ -191,6 +209,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("row", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Sub-layout. Items placed in this sublayout are placed under each other in a column..
     pub fn column(
         &self,
         align: Option<bool>,
@@ -218,6 +237,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("column", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Creates a collapsible panel. Whether it is open or closed is stored in the region using the given idname. This can only be used when the panel has the full width of the panel region available to it. So it can't be used in e.g. in a box or columns..
     pub fn panel(
         &self,
         idname: &str,
@@ -235,6 +255,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("panel", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Similar to ``.panel(...)`` but instead of storing whether it is open or closed in the region, it is stored in the provided boolean property. This should be used when multiple instances of the same panel can exist. For example one for every item in a collection property or list. This can only be used when the panel has the full width of the panel region available to it. So it can't be used in e.g. in a box or columns..
     pub fn panel_prop(
         &self,
         data: &AnyType<'py>,
@@ -249,6 +270,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("panel_prop", args, None)?;
         Ok(result.extract()?)
     }
+    /// column_flow.
     pub fn column_flow(
         &self,
         columns: Option<i64>,
@@ -268,6 +290,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("column_flow", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// grid_flow.
     pub fn grid_flow(
         &self,
         row_major: Option<bool>,
@@ -299,6 +322,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("grid_flow", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Sublayout (items placed in this sublayout are placed under each other in a column and are surrounded by a box).
     pub fn box_(
         &self,
     ) -> PyResult<(UILayout<'py>)>
@@ -309,6 +333,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("box", args, None)?;
         Ok(result.extract()?)
     }
+    /// split.
     pub fn split(
         &self,
         factor: Option<f32>,
@@ -328,6 +353,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("split", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Sublayout. Items placed in this sublayout are placed in a radial fashion around the menu center)..
     pub fn menu_pie(
         &self,
     ) -> PyResult<(UILayout<'py>)>
@@ -338,6 +364,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("menu_pie", args, None)?;
         Ok(result.extract()?)
     }
+    /// Item. Exposes an RNA item and places it into the layout..
     pub fn prop(
         &self,
         data: &AnyType<'py>,
@@ -413,6 +440,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("prop", args, Some(&kwargs))?;
         Ok(())
     }
+    /// props_enum.
     pub fn props_enum(
         &self,
         data: &AnyType<'py>,
@@ -427,6 +455,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("props_enum", args, None)?;
         Ok(())
     }
+    /// prop_menu_enum.
     pub fn prop_menu_enum(
         &self,
         data: &AnyType<'py>,
@@ -458,6 +487,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("prop_menu_enum", args, Some(&kwargs))?;
         Ok(())
     }
+    /// prop_with_popover.
     pub fn prop_with_popover(
         &self,
         data: &AnyType<'py>,
@@ -495,6 +525,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("prop_with_popover", args, Some(&kwargs))?;
         Ok(())
     }
+    /// prop_with_menu.
     pub fn prop_with_menu(
         &self,
         data: &AnyType<'py>,
@@ -532,6 +563,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("prop_with_menu", args, Some(&kwargs))?;
         Ok(())
     }
+    /// prop_tabs_enum.
     pub fn prop_tabs_enum(
         &self,
         data: &AnyType<'py>,
@@ -559,6 +591,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("prop_tabs_enum", args, Some(&kwargs))?;
         Ok(())
     }
+    /// prop_enum.
     pub fn prop_enum(
         &self,
         data: &AnyType<'py>,
@@ -592,6 +625,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("prop_enum", args, Some(&kwargs))?;
         Ok(())
     }
+    /// prop_search.
     pub fn prop_search(
         &self,
         data: &AnyType<'py>,
@@ -635,6 +669,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("prop_search", args, Some(&kwargs))?;
         Ok(())
     }
+    /// prop_decorator.
     pub fn prop_decorator(
         &self,
         data: &AnyType<'py>,
@@ -654,6 +689,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("prop_decorator", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Item. Places a button into the layout to call an Operator..
     pub fn operator(
         &self,
         operator: &str,
@@ -699,6 +735,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("operator", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Item. Places a button into the layout to call an Operator..
     pub fn operator_menu_hold(
         &self,
         operator: &str,
@@ -742,6 +779,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("operator_menu_hold", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// operator_enum.
     pub fn operator_enum(
         &self,
         operator: &str,
@@ -761,6 +799,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("operator_enum", args, Some(&kwargs))?;
         Ok(())
     }
+    /// operator_menu_enum.
     pub fn operator_menu_enum(
         &self,
         operator: &str,
@@ -792,6 +831,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("operator_menu_enum", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Item. Displays text and/or icon in the layout..
     pub fn label(
         &self,
         text: Option<&str>,
@@ -823,6 +863,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("label", args, Some(&kwargs))?;
         Ok(())
     }
+    /// menu.
     pub fn menu(
         &self,
         menu: &str,
@@ -856,6 +897,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("menu", args, Some(&kwargs))?;
         Ok(())
     }
+    /// menu_contents.
     pub fn menu_contents(
         &self,
         menu: &str,
@@ -868,6 +910,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("menu_contents", args, None)?;
         Ok(())
     }
+    /// popover.
     pub fn popover(
         &self,
         panel: &str,
@@ -901,6 +944,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("popover", args, Some(&kwargs))?;
         Ok(())
     }
+    /// popover_group.
     pub fn popover_group(
         &self,
         space_type: SpaceTypeItems,
@@ -919,6 +963,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("popover_group", args, None)?;
         Ok(())
     }
+    /// Item. Inserts empty space into the layout between items..
     pub fn separator(
         &self,
         factor: Option<f32>,
@@ -938,6 +983,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("separator", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Item. Inserts horizontal spacing empty space into the layout between items..
     pub fn separator_spacer(
         &self,
     ) -> PyResult<()>
@@ -948,6 +994,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("separator_spacer", args, None)?;
         Ok(())
     }
+    /// Progress indicator.
     pub fn progress(
         &self,
         text: Option<&str>,
@@ -979,6 +1026,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("progress", args, Some(&kwargs))?;
         Ok(())
     }
+    /// context_pointer_set.
     pub fn context_pointer_set(
         &self,
         name: &str,
@@ -993,6 +1041,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("context_pointer_set", args, None)?;
         Ok(())
     }
+    /// context_string_set.
     pub fn context_string_set(
         &self,
         name: &str,
@@ -1007,6 +1056,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("context_string_set", args, None)?;
         Ok(())
     }
+    /// Inserts common Space header UI (editor type selector).
     pub fn template_header(
         &self,
     ) -> PyResult<()>
@@ -1017,6 +1067,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_header", args, None)?;
         Ok(())
     }
+    /// template_ID.
     pub fn template_ID(
         &self,
         data: &AnyType<'py>,
@@ -1064,6 +1115,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_ID", args, Some(&kwargs))?;
         Ok(())
     }
+    /// template_ID_preview.
     pub fn template_ID_preview(
         &self,
         data: &AnyType<'py>,
@@ -1107,6 +1159,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_ID_preview", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Insert a readonly Matrix UI. The UI displays the matrix components - translation, rotation and scale. The **property** argument must be the identifier of an existing 4x4 float vector property of subtype 'MATRIX'..
     pub fn template_matrix(
         &self,
         data: &AnyType<'py>,
@@ -1121,6 +1174,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_matrix", args, None)?;
         Ok(())
     }
+    /// template_any_ID.
     pub fn template_any_ID(
         &self,
         data: &AnyType<'py>,
@@ -1150,6 +1204,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_any_ID", args, Some(&kwargs))?;
         Ok(())
     }
+    /// template_ID_tabs.
     pub fn template_ID_tabs(
         &self,
         data: &AnyType<'py>,
@@ -1177,6 +1232,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_ID_tabs", args, Some(&kwargs))?;
         Ok(())
     }
+    /// template_action.
     pub fn template_action<T0>(
         &self,
         id: &T0,
@@ -1212,6 +1268,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_action", args, Some(&kwargs))?;
         Ok(())
     }
+    /// template_search.
     pub fn template_search(
         &self,
         data: &AnyType<'py>,
@@ -1251,6 +1308,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_search", args, Some(&kwargs))?;
         Ok(())
     }
+    /// template_search_preview.
     pub fn template_search_preview(
         &self,
         data: &AnyType<'py>,
@@ -1298,6 +1356,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_search_preview", args, Some(&kwargs))?;
         Ok(())
     }
+    /// template_path_builder.
     pub fn template_path_builder<T0>(
         &self,
         data: &AnyType<'py>,
@@ -1329,6 +1388,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_path_builder", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Generates the UI layout for the modifier stack.
     pub fn template_modifiers(
         &self,
     ) -> PyResult<()>
@@ -1339,6 +1399,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_modifiers", args, None)?;
         Ok(())
     }
+    /// Generates the UI layout for the strip modifier stack.
     pub fn template_strip_modifiers(
         &self,
     ) -> PyResult<()>
@@ -1349,6 +1410,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_strip_modifiers", args, None)?;
         Ok(())
     }
+    /// Generates the UI layout for collection exporters.
     pub fn template_collection_exporters(
         &self,
     ) -> PyResult<()>
@@ -1359,6 +1421,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_collection_exporters", args, None)?;
         Ok(())
     }
+    /// Generates the panels for the constraint stack.
     pub fn template_constraints(
         &self,
         use_bone_constraints: Option<bool>,
@@ -1374,6 +1437,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_constraints", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Generates the panels for the shader effect stack.
     pub fn template_shaderfx(
         &self,
     ) -> PyResult<()>
@@ -1384,6 +1448,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_shaderfx", args, None)?;
         Ok(())
     }
+    /// template_greasepencil_color.
     pub fn template_greasepencil_color(
         &self,
         data: &AnyType<'py>,
@@ -1415,6 +1480,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_greasepencil_color", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Generates the header for constraint panels.
     pub fn template_constraint_header<T0>(
         &self,
         data: &T0,
@@ -1429,6 +1495,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_constraint_header", args, None)?;
         Ok(())
     }
+    /// Item. A preview window for materials, textures, lights or worlds..
     pub fn template_preview<T0, T1, T2>(
         &self,
         id: &T0,
@@ -1462,6 +1529,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_preview", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Item. A curve mapping widget used for e.g falloff curves for lights..
     pub fn template_curve_mapping(
         &self,
         data: &AnyType<'py>,
@@ -1501,6 +1569,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_curve_mapping", args, Some(&kwargs))?;
         Ok(())
     }
+    /// A profile path editor used for custom profiles.
     pub fn template_curveprofile(
         &self,
         data: &AnyType<'py>,
@@ -1515,6 +1584,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_curveprofile", args, None)?;
         Ok(())
     }
+    /// Item. A color ramp widget..
     pub fn template_color_ramp(
         &self,
         data: &AnyType<'py>,
@@ -1534,6 +1604,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_color_ramp", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Display a large icon.
     pub fn template_icon(
         &self,
         icon_value: i64,
@@ -1551,6 +1622,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_icon", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Enum. Large widget showing Icon previews..
     pub fn template_icon_view(
         &self,
         data: &AnyType<'py>,
@@ -1578,6 +1650,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_icon_view", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Item. A histogramm widget to analyze imaga data..
     pub fn template_histogram(
         &self,
         data: &AnyType<'py>,
@@ -1592,6 +1665,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_histogram", args, None)?;
         Ok(())
     }
+    /// Item. A waveform widget to analyze imaga data..
     pub fn template_waveform(
         &self,
         data: &AnyType<'py>,
@@ -1606,6 +1680,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_waveform", args, None)?;
         Ok(())
     }
+    /// Item. A vectorscope widget to analyze imaga data..
     pub fn template_vectorscope(
         &self,
         data: &AnyType<'py>,
@@ -1620,6 +1695,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_vectorscope", args, None)?;
         Ok(())
     }
+    /// template_layers.
     pub fn template_layers(
         &self,
         data: &AnyType<'py>,
@@ -1640,6 +1716,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_layers", args, None)?;
         Ok(())
     }
+    /// Item. A color wheel widget to pick colors..
     pub fn template_color_picker(
         &self,
         data: &AnyType<'py>,
@@ -1671,6 +1748,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_color_picker", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Item. A palette used to pick colors..
     pub fn template_palette(
         &self,
         data: &AnyType<'py>,
@@ -1690,6 +1768,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_palette", args, Some(&kwargs))?;
         Ok(())
     }
+    /// template_image_layers.
     pub fn template_image_layers(
         &self,
         image: &Image<'py>,
@@ -1704,6 +1783,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_image_layers", args, None)?;
         Ok(())
     }
+    /// Item(s). User interface for selecting images and their source paths..
     pub fn template_image(
         &self,
         data: &AnyType<'py>,
@@ -1729,6 +1809,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_image", args, Some(&kwargs))?;
         Ok(())
     }
+    /// User interface for setting image format options.
     pub fn template_image_settings(
         &self,
         image_settings: &ImageFormatSettings<'py>,
@@ -1746,6 +1827,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_image_settings", args, Some(&kwargs))?;
         Ok(())
     }
+    /// User interface for setting image stereo 3d options.
     pub fn template_image_stereo_3d(
         &self,
         stereo_3d_format: &Stereo3dFormat<'py>,
@@ -1758,6 +1840,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_image_stereo_3d", args, None)?;
         Ok(())
     }
+    /// User interface for setting image views output options.
     pub fn template_image_views(
         &self,
         image_settings: &ImageFormatSettings<'py>,
@@ -1770,6 +1853,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_image_views", args, None)?;
         Ok(())
     }
+    /// Item(s). User interface for selecting movie clips and their source paths..
     pub fn template_movieclip(
         &self,
         data: &AnyType<'py>,
@@ -1789,6 +1873,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_movieclip", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Item. A movie-track widget to preview tracking image..
     pub fn template_track(
         &self,
         data: &AnyType<'py>,
@@ -1803,6 +1888,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_track", args, None)?;
         Ok(())
     }
+    /// Item. A widget to control single marker settings..
     pub fn template_marker(
         &self,
         data: &AnyType<'py>,
@@ -1826,6 +1912,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_marker", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Item. Movie clip information data..
     pub fn template_movieclip_information(
         &self,
         data: &AnyType<'py>,
@@ -1842,6 +1929,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_movieclip_information", args, None)?;
         Ok(())
     }
+    /// Item. A list widget to display data, e.g. vertexgroups..
     pub fn template_list(
         &self,
         listtype_name: &str,
@@ -1893,6 +1981,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_list", args, Some(&kwargs))?;
         Ok(())
     }
+    /// template_running_jobs.
     pub fn template_running_jobs(
         &self,
     ) -> PyResult<()>
@@ -1903,6 +1992,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_running_jobs", args, None)?;
         Ok(())
     }
+    /// template_operator_search.
     pub fn template_operator_search(
         &self,
     ) -> PyResult<()>
@@ -1913,6 +2003,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_operator_search", args, None)?;
         Ok(())
     }
+    /// template_menu_search.
     pub fn template_menu_search(
         &self,
     ) -> PyResult<()>
@@ -1933,6 +2024,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_header_3D_mode", args, None)?;
         Ok(())
     }
+    /// Inserts common 3DView Edit modes header UI (selector for selection mode).
     pub fn template_edit_mode_selection(
         &self,
     ) -> PyResult<()>
@@ -1943,6 +2035,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_edit_mode_selection", args, None)?;
         Ok(())
     }
+    /// template_reports_banner.
     pub fn template_reports_banner(
         &self,
     ) -> PyResult<()>
@@ -1953,6 +2046,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_reports_banner", args, None)?;
         Ok(())
     }
+    /// template_input_status.
     pub fn template_input_status(
         &self,
     ) -> PyResult<()>
@@ -1963,6 +2057,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_input_status", args, None)?;
         Ok(())
     }
+    /// template_status_info.
     pub fn template_status_info(
         &self,
     ) -> PyResult<()>
@@ -1973,6 +2068,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_status_info", args, None)?;
         Ok(())
     }
+    /// template_node_link.
     pub fn template_node_link<T0, T1, T2>(
         &self,
         ntree: &T0,
@@ -1993,6 +2089,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_node_link", args, None)?;
         Ok(())
     }
+    /// template_node_view.
     pub fn template_node_view<T0, T1, T2>(
         &self,
         ntree: &T0,
@@ -2013,6 +2110,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_node_view", args, None)?;
         Ok(())
     }
+    /// template_node_asset_menu_items.
     pub fn template_node_asset_menu_items(
         &self,
         catalog_path: Option<&str>,
@@ -2032,6 +2130,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_node_asset_menu_items", args, Some(&kwargs))?;
         Ok(())
     }
+    /// template_modifier_asset_menu_items.
     pub fn template_modifier_asset_menu_items(
         &self,
         catalog_path: Option<&str>,
@@ -2051,6 +2150,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_modifier_asset_menu_items", args, Some(&kwargs))?;
         Ok(())
     }
+    /// template_node_operator_asset_menu_items.
     pub fn template_node_operator_asset_menu_items(
         &self,
         catalog_path: Option<&str>,
@@ -2066,6 +2166,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_node_operator_asset_menu_items", args, Some(&kwargs))?;
         Ok(())
     }
+    /// template_node_operator_asset_root_items.
     pub fn template_node_operator_asset_root_items(
         &self,
     ) -> PyResult<()>
@@ -2076,6 +2177,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_node_operator_asset_root_items", args, None)?;
         Ok(())
     }
+    /// template_texture_user.
     pub fn template_texture_user(
         &self,
     ) -> PyResult<()>
@@ -2086,6 +2188,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_texture_user", args, None)?;
         Ok(())
     }
+    /// template_keymap_item_properties.
     pub fn template_keymap_item_properties(
         &self,
         item: &KeyMapItem<'py>,
@@ -2098,6 +2201,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_keymap_item_properties", args, None)?;
         Ok(())
     }
+    /// Item. Display expanded property in a popup menu.
     pub fn template_component_menu(
         &self,
         data: &AnyType<'py>,
@@ -2117,6 +2221,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_component_menu", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Item. A widget to control input color space settings..
     pub fn template_colorspace_settings(
         &self,
         data: &AnyType<'py>,
@@ -2131,6 +2236,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_colorspace_settings", args, None)?;
         Ok(())
     }
+    /// Item. A widget to control color managed view settings..
     pub fn template_colormanaged_view_settings(
         &self,
         data: &AnyType<'py>,
@@ -2145,6 +2251,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_colormanaged_view_settings", args, None)?;
         Ok(())
     }
+    /// Node Socket Icon.
     pub fn template_node_socket(
         &self,
         color: Option<[f32; 4]>,
@@ -2160,6 +2267,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_node_socket", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Item(s). User interface for selecting cache files and their source paths.
     pub fn template_cache_file(
         &self,
         data: &AnyType<'py>,
@@ -2174,6 +2282,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_cache_file", args, None)?;
         Ok(())
     }
+    /// Show cache files velocity properties.
     pub fn template_cache_file_velocity(
         &self,
         data: &AnyType<'py>,
@@ -2188,6 +2297,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_cache_file_velocity", args, None)?;
         Ok(())
     }
+    /// Show cache files time settings.
     pub fn template_cache_file_time_settings(
         &self,
         data: &AnyType<'py>,
@@ -2202,6 +2312,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_cache_file_time_settings", args, None)?;
         Ok(())
     }
+    /// Show cache files override layers properties.
     pub fn template_cache_file_layers(
         &self,
         data: &AnyType<'py>,
@@ -2216,6 +2327,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_cache_file_layers", args, None)?;
         Ok(())
     }
+    /// Show list of recently saved .blend files.
     pub fn template_recent_files(
         &self,
         rows: Option<i64>,
@@ -2231,6 +2343,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_recent_files", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Item. A text button to set the active file browser path..
     pub fn template_file_select_path(
         &self,
         params: &FileSelectParams<'py>,
@@ -2243,6 +2356,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_file_select_path", args, None)?;
         Ok(())
     }
+    /// Display keymap item as icons/text.
     pub fn template_event_from_keymap_item(
         &self,
         item: &KeyMapItem<'py>,
@@ -2268,6 +2382,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_event_from_keymap_item", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Visualization of a content of a light linking collection.
     pub fn template_light_linking_collection(
         &self,
         context_layout: &UILayout<'py>,
@@ -2284,6 +2399,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_light_linking_collection", args, None)?;
         Ok(())
     }
+    /// Show bone collections tree.
     pub fn template_bone_collection_tree(
         &self,
     ) -> PyResult<()>
@@ -2294,6 +2410,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_bone_collection_tree", args, None)?;
         Ok(())
     }
+    /// View of the active Grease Pencil layer tree.
     pub fn template_grease_pencil_layer_tree(
         &self,
     ) -> PyResult<()>
@@ -2304,6 +2421,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_grease_pencil_layer_tree", args, None)?;
         Ok(())
     }
+    /// Show a node tree interface.
     pub fn template_node_tree_interface(
         &self,
         interface: &NodeTreeInterface<'py>,
@@ -2316,6 +2434,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_node_tree_interface", args, None)?;
         Ok(())
     }
+    /// Show a node settings and input socket values.
     pub fn template_node_inputs<T0>(
         &self,
         node: &T0,
@@ -2330,6 +2449,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_node_inputs", args, None)?;
         Ok(())
     }
+    /// Create a button to open an asset shelf in a popover.
     pub fn template_asset_shelf_popover(
         &self,
         asset_shelf: &str,
@@ -2355,6 +2475,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_asset_shelf_popover", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Add confirm & cancel buttons into a popup which will close the popup when pressed.
     pub fn template_popup_confirm(
         &self,
         operator: &str,
@@ -2392,6 +2513,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_popup_confirm", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Shape Key tree view.
     pub fn template_shape_key_tree(
         &self,
     ) -> PyResult<()>

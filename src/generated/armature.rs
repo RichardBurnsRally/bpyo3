@@ -180,6 +180,7 @@ impl BpyPropCollectionTarget for SetArmatureTarget {
     }
 }
 
+/// Armature data-block containing a hierarchy of bones, usually used for rigging characters.
 #[derive(Clone, Debug)]
 pub struct Armature<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -230,6 +231,7 @@ impl<'py> Armature<'py> {
   pub fn unbind(self) -> ArmaturePy {
      ArmaturePy(self.0.unbind())
   }
+    /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         if x.is_none() {
@@ -252,14 +254,17 @@ impl<'py> Armature<'py> {
     pub fn set_collections(&self, v: Option<&BoneCollections<'py>>) -> PyResult<()> {
         self.bound().setattr("collections", v)
     }
+    /// List of all bone collections of the armature.
     pub fn get_collections_all(&self) -> PyResult<BpyPropCollection<'py, BoneCollection<'py>>> {
         let x = self.bound().getattr("collections_all")?;
         x.extract()
     }
+    /// Show armature in binding pose or final posed state.
     pub fn get_pose_position(&self) -> PyResult<ArmaturePosePosition> {
         let x = self.bound().getattr("pose_position")?;
         x.extract()
     }
+    /// Show armature in binding pose or final posed state.
     pub fn set_pose_position(&self, v: ArmaturePosePosition) -> PyResult<()> {
         self.bound().setattr("pose_position", v)
     }
@@ -270,59 +275,75 @@ impl<'py> Armature<'py> {
     pub fn set_display_type(&self, v: ArmatureDisplayType) -> PyResult<()> {
         self.bound().setattr("display_type", v)
     }
+    /// Display bone axes.
     pub fn get_show_axes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_axes")?;
         x.extract()
     }
+    /// Display bone axes.
     pub fn set_show_axes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_axes", v)
     }
+    /// The position for the axes on the bone. Increasing the value moves it closer to the tip; decreasing moves it closer to the root..
     pub fn get_axes_position(&self) -> PyResult<f32> {
         let x = self.bound().getattr("axes_position")?;
         x.extract()
     }
+    /// The position for the axes on the bone. Increasing the value moves it closer to the tip; decreasing moves it closer to the root..
     pub fn set_axes_position(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("axes_position", v)
     }
+    /// The start position of the relation lines from parent to child bones.
     pub fn get_relation_line_position(&self) -> PyResult<ArmatureRelationLinePosition> {
         let x = self.bound().getattr("relation_line_position")?;
         x.extract()
     }
+    /// The start position of the relation lines from parent to child bones.
     pub fn set_relation_line_position(&self, v: ArmatureRelationLinePosition) -> PyResult<()> {
         self.bound().setattr("relation_line_position", v)
     }
+    /// Display bone names.
     pub fn get_show_names(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_names")?;
         x.extract()
     }
+    /// Display bone names.
     pub fn set_show_names(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_names", v)
     }
+    /// Apply changes to matching bone on opposite side of X-Axis.
     pub fn get_use_mirror_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_mirror_x")?;
         x.extract()
     }
+    /// Apply changes to matching bone on opposite side of X-Axis.
     pub fn set_use_mirror_x(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_mirror_x", v)
     }
+    /// Display bones with their custom shapes.
     pub fn get_show_bone_custom_shapes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_bone_custom_shapes")?;
         x.extract()
     }
+    /// Display bones with their custom shapes.
     pub fn set_show_bone_custom_shapes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_bone_custom_shapes", v)
     }
+    /// Display bone colors.
     pub fn get_show_bone_colors(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_bone_colors")?;
         x.extract()
     }
+    /// Display bone colors.
     pub fn set_show_bone_colors(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_bone_colors", v)
     }
+    /// True when used in editmode.
     pub fn get_is_editmode(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_editmode")?;
         x.extract()
     }
+    /// Transform armature bones by a matrix.
     pub fn transform(
         &self,
         matrix: [[f32; 4]; 4],

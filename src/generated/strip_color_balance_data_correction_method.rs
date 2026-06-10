@@ -16,6 +16,7 @@ use super::*;
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum StripColorBalanceDataCorrectionMethod {
     LiftGammaGain,
+    /// ASC-CDL standard color correction.
     OffsetPowerSlope,
 }
 impl StripColorBalanceDataCorrectionMethod {

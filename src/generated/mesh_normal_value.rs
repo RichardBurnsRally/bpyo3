@@ -57,6 +57,7 @@ impl BpyPropCollectionTarget for SetMeshNormalValueTarget {
     }
 }
 
+/// Vector in a mesh normal array.
 #[derive(Clone, Debug)]
 pub struct MeshNormalValue<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -106,6 +107,7 @@ impl<'py> MeshNormalValue<'py> {
   pub fn unbind(self) -> MeshNormalValuePy {
      MeshNormalValuePy(self.0.unbind())
   }
+    /// 3D vector.
     pub fn get_vector(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("vector")?;
         x.extract()

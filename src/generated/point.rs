@@ -100,6 +100,7 @@ impl BpyPropCollectionTarget for SetPointTarget {
     }
 }
 
+/// Point in a point cloud.
 #[derive(Clone, Debug)]
 pub struct Point<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -163,6 +164,7 @@ impl<'py> Point<'py> {
     pub fn set_radius(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("radius", v)
     }
+    /// Index of this point.
     pub fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()

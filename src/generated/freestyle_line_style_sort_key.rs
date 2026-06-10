@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FreestyleLineStyleSortKey {
+    /// Sort by distance from camera (closer lines lie on top of further lines).
     DistanceFromCamera,
+    /// Sort by curvilinear 2D length (longer lines lie on top of shorter lines).
     N2DLength,
+    /// Sort by the projected X value in the image coordinate system.
     ProjectedX,
+    /// Sort by the projected Y value in the image coordinate system.
     ProjectedY,
 }
 impl FreestyleLineStyleSortKey {

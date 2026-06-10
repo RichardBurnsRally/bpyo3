@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MaterialThicknessMode {
+    /// Approximate the object as a sphere whose diameter is equal to the thickness defined by the node tree.
     Sphere,
+    /// Approximate the object as an infinite slab of thickness defined by the node tree.
     Slab,
 }
 impl MaterialThicknessMode {

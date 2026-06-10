@@ -250,6 +250,7 @@ impl BpyPropCollectionTarget for SetTextureTarget {
     }
 }
 
+/// Texture data-block used by materials, lights, worlds and brushes.
 #[derive(Clone, Debug)]
 pub struct Texture<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -302,6 +303,7 @@ impl<'py> Texture<'py> {
      TexturePy(self.0.unbind())
   }
 }
+/// Texture data-block used by materials, lights, worlds and brushes.
 pub trait IsTexture<'py>: IsID<'py> {
     fn get_type(&self) -> PyResult<TextureTypeItems> {
         let x = self.bound().getattr("type")?;
@@ -310,17 +312,21 @@ pub trait IsTexture<'py>: IsID<'py> {
     fn set_type(&self, v: TextureTypeItems) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
+    /// Set negative texture RGB and intensity values to zero, for some uses like displacement this option can be disabled to get the full range.
     fn get_use_clamp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_clamp")?;
         x.extract()
     }
+    /// Set negative texture RGB and intensity values to zero, for some uses like displacement this option can be disabled to get the full range.
     fn set_use_clamp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_clamp", v)
     }
+    /// Map the texture intensity to the color ramp. Note that the alpha value is used for image textures, enable "Calculate Alpha" for images without an alpha channel..
     fn get_use_color_ramp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_color_ramp")?;
         x.extract()
     }
+    /// Map the texture intensity to the color ramp. Note that the alpha value is used for image textures, enable "Calculate Alpha" for images without an alpha channel..
     fn set_use_color_ramp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_color_ramp", v)
     }
@@ -331,24 +337,30 @@ pub trait IsTexture<'py>: IsID<'py> {
         }
         x.extract()
     }
+    /// Adjust the brightness of the texture.
     fn get_intensity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("intensity")?;
         x.extract()
     }
+    /// Adjust the brightness of the texture.
     fn set_intensity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("intensity", v)
     }
+    /// Adjust the contrast of the texture.
     fn get_contrast(&self) -> PyResult<f32> {
         let x = self.bound().getattr("contrast")?;
         x.extract()
     }
+    /// Adjust the contrast of the texture.
     fn set_contrast(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("contrast", v)
     }
+    /// Adjust the saturation of colors in the texture.
     fn get_saturation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("saturation")?;
         x.extract()
     }
+    /// Adjust the saturation of colors in the texture.
     fn set_saturation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("saturation", v)
     }
@@ -373,20 +385,25 @@ pub trait IsTexture<'py>: IsID<'py> {
     fn set_factor_blue(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("factor_blue", v)
     }
+    /// Show Alpha in Preview Render.
     fn get_use_preview_alpha(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_preview_alpha")?;
         x.extract()
     }
+    /// Show Alpha in Preview Render.
     fn set_use_preview_alpha(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_preview_alpha", v)
     }
+    /// Make this a node-based texture.
     fn get_use_nodes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_nodes")?;
         x.extract()
     }
+    /// Make this a node-based texture.
     fn set_use_nodes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_nodes", v)
     }
+    /// Node tree for node-based textures.
     fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
         let x = self.bound().getattr("node_tree")?;
         if x.is_none() {
@@ -394,6 +411,7 @@ pub trait IsTexture<'py>: IsID<'py> {
         }
         x.extract()
     }
+    /// Animation data for this data-block.
     fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr("animation_data")?;
         if x.is_none() {
@@ -401,6 +419,7 @@ pub trait IsTexture<'py>: IsID<'py> {
         }
         x.extract()
     }
+    /// Evaluate the texture at the given coordinate and returns the result.
     fn evaluate(
         &self,
         value: [f32; 3],

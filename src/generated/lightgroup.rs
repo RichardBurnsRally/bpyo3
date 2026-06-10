@@ -93,10 +93,12 @@ impl<'py> Lightgroup<'py> {
   pub fn unbind(self) -> LightgroupPy {
      LightgroupPy(self.0.unbind())
   }
+    /// Name of the Lightgroup.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Name of the Lightgroup.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }

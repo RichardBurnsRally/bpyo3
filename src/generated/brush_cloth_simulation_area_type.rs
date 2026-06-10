@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushClothSimulationAreaType {
+    /// Simulates only a specific area around the brush limited by a fixed radius.
     Local,
+    /// Simulates the entire mesh.
     Global,
+    /// The active simulation area moves with the brush.
     Dynamic,
 }
 impl BrushClothSimulationAreaType {

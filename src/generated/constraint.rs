@@ -190,6 +190,7 @@ impl BpyPropCollectionTarget for SetSomeConstraintTarget {
     }
 }
 
+/// Constraint modifying the transformation of objects and bones.
 #[derive(Clone, Debug)]
 pub struct Constraint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -241,11 +242,14 @@ impl<'py> Constraint<'py> {
      ConstraintPy(self.0.unbind())
   }
 }
+/// Constraint modifying the transformation of objects and bones.
 pub trait IsConstraint<'py>: BpyStruct<'py> {
+    /// Constraint name.
     fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Constraint name.
     fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
@@ -253,81 +257,103 @@ pub trait IsConstraint<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// In a local override object, whether this constraint comes from the linked reference object, or is local to the override.
     fn get_is_override_data(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_override_data")?;
         x.extract()
     }
+    /// Space that owner is evaluated in.
     fn get_owner_space(&self) -> PyResult<ConstraintOwnerSpace> {
         let x = self.bound().getattr("owner_space")?;
         x.extract()
     }
+    /// Space that owner is evaluated in.
     fn set_owner_space(&self, v: ConstraintOwnerSpace) -> PyResult<()> {
         self.bound().setattr("owner_space", v)
     }
+    /// Space that target is evaluated in.
     fn get_target_space(&self) -> PyResult<ConstraintTargetSpace> {
         let x = self.bound().getattr("target_space")?;
         x.extract()
     }
+    /// Space that target is evaluated in.
     fn set_target_space(&self, v: ConstraintTargetSpace) -> PyResult<()> {
         self.bound().setattr("target_space", v)
     }
+    /// Object for Custom Space.
     fn get_space_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("space_object")?;
         x.extract()
     }
+    /// Object for Custom Space.
     fn set_space_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("space_object", v)
     }
+    /// Armature bone, mesh or lattice vertex group, ....
     fn get_space_subtarget(&self) -> PyResult<String> {
         let x = self.bound().getattr("space_subtarget")?;
         x.extract()
     }
+    /// Armature bone, mesh or lattice vertex group, ....
     fn set_space_subtarget(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("space_subtarget", v)
     }
+    /// Enable/Disable Constraint.
     fn get_mute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mute")?;
         x.extract()
     }
+    /// Enable/Disable Constraint.
     fn set_mute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mute", v)
     }
+    /// Use the results of this constraint.
     fn get_enabled(&self) -> PyResult<bool> {
         let x = self.bound().getattr("enabled")?;
         x.extract()
     }
+    /// Use the results of this constraint.
     fn set_enabled(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("enabled", v)
     }
+    /// Constraint's panel is expanded in UI.
     fn get_show_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_expanded")?;
         x.extract()
     }
+    /// Constraint's panel is expanded in UI.
     fn set_show_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_expanded", v)
     }
+    /// Constraint has valid settings and can be evaluated.
     fn get_is_valid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_valid")?;
         x.extract()
     }
+    /// Constraint is the one being edited.
     fn get_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Constraint is the one being edited.
     fn set_active(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Amount of influence constraint will have on the final solution.
     fn get_influence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("influence")?;
         x.extract()
     }
+    /// Amount of influence constraint will have on the final solution.
     fn set_influence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("influence", v)
     }
+    /// Amount of residual error in Blender space unit for constraints that work on position.
     fn get_error_location(&self) -> PyResult<f32> {
         let x = self.bound().getattr("error_location")?;
         x.extract()
     }
+    /// Amount of residual error in radians for constraints that work on orientation.
     fn get_error_rotation(&self) -> PyResult<f32> {
         let x = self.bound().getattr("error_rotation")?;
         x.extract()

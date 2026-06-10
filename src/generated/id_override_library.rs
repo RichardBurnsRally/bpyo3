@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Struct gathering all data needed by overridden linked IDs.
 #[derive(Clone, Debug)]
 pub struct IDOverrideLibrary<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> IDOverrideLibrary<'py> {
   pub fn unbind(self) -> IDOverrideLibraryPy {
      IDOverrideLibraryPy(self.0.unbind())
   }
+    /// Linked ID used as reference by this override.
     pub fn get_reference(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("reference")?;
         if x.is_none() {
@@ -69,6 +71,7 @@ impl<'py> IDOverrideLibrary<'py> {
         }
         x.extract()
     }
+    /// Library override ID used as root of the override hierarchy this ID is a member of.
     pub fn get_hierarchy_root(&self) -> PyResult<SomeID<'py>> {
         let x = self.bound().getattr("hierarchy_root")?;
         if x.is_none() {
@@ -76,24 +79,30 @@ impl<'py> IDOverrideLibrary<'py> {
         }
         x.extract()
     }
+    /// Whether this library override is defined as part of a library hierarchy, or as a single, isolated and autonomous override.
     pub fn get_is_in_hierarchy(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_in_hierarchy")?;
         x.extract()
     }
+    /// Whether this library override is defined as part of a library hierarchy, or as a single, isolated and autonomous override.
     pub fn set_is_in_hierarchy(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_in_hierarchy", v)
     }
+    /// Whether this library override exists only for the override hierarchy, or if it is actually editable by the user.
     pub fn get_is_system_override(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_system_override")?;
         x.extract()
     }
+    /// Whether this library override exists only for the override hierarchy, or if it is actually editable by the user.
     pub fn set_is_system_override(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_system_override", v)
     }
+    /// List of overridden properties.
     pub fn get_properties(&self) -> PyResult<IDOverrideLibraryProperties<'py>> {
         let x = self.bound().getattr("properties")?;
         x.extract()
     }
+    /// Update the library override operations based on the differences between this override ID and its reference.
     pub fn operations_update(
         &self,
     ) -> PyResult<()>
@@ -104,6 +113,7 @@ impl<'py> IDOverrideLibrary<'py> {
         let result = self.bound().call_method("operations_update", args, None)?;
         Ok(())
     }
+    /// Reset this override to match again its linked reference ID.
     pub fn reset(
         &self,
         do_hierarchy: Option<bool>,
@@ -123,6 +133,7 @@ impl<'py> IDOverrideLibrary<'py> {
         let result = self.bound().call_method("reset", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Delete this override ID and remap its usages to its linked reference ID instead.
     pub fn destroy(
         &self,
         do_hierarchy: Option<bool>,
@@ -138,6 +149,7 @@ impl<'py> IDOverrideLibrary<'py> {
         let result = self.bound().call_method("destroy", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Resync the data-block and its sub-hierarchy, or the whole hierarchy if requested.
     pub fn resync(
         &self,
         scene: &Scene<'py>,

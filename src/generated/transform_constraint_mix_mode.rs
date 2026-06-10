@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum TransformConstraintMixMode {
+    /// Replace component values.
     Replace,
+    /// Add component values together.
     Add,
 }
 impl TransformConstraintMixMode {

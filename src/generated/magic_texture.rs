@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Procedural noise texture.
 #[derive(Clone, Debug)]
 pub struct MagicTexture<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,17 +65,21 @@ impl<'py> MagicTexture<'py> {
   pub fn unbind(self) -> MagicTexturePy {
      MagicTexturePy(self.0.unbind())
   }
+    /// Turbulence of the noise.
     pub fn get_turbulence(&self) -> PyResult<f32> {
         let x = self.bound().getattr("turbulence")?;
         x.extract()
     }
+    /// Turbulence of the noise.
     pub fn set_turbulence(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("turbulence", v)
     }
+    /// Depth of the noise.
     pub fn get_noise_depth(&self) -> PyResult<i64> {
         let x = self.bound().getattr("noise_depth")?;
         x.extract()
     }
+    /// Depth of the noise.
     pub fn set_noise_depth(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("noise_depth", v)
     }

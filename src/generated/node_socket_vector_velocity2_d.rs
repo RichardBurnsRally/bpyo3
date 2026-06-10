@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// 3D vector socket of a node.
 #[derive(Clone, Debug)]
 pub struct NodeSocketVectorVelocity2D<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,10 +65,12 @@ impl<'py> NodeSocketVectorVelocity2D<'py> {
   pub fn unbind(self) -> NodeSocketVectorVelocity2DPy {
      NodeSocketVectorVelocity2DPy(self.0.unbind())
   }
+    /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
+    /// Input value used for unconnected socket.
     pub fn set_default_value(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }

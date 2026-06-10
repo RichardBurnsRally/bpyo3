@@ -150,6 +150,7 @@ impl BpyPropCollectionTarget for SetNlaTrackTarget {
     }
 }
 
+/// An animation layer containing Actions referenced as NLA strips.
 #[derive(Clone, Debug)]
 pub struct NlaTrack<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -199,10 +200,12 @@ impl<'py> NlaTrack<'py> {
   pub fn unbind(self) -> NlaTrackPy {
      NlaTrackPy(self.0.unbind())
   }
+    /// NLA Strips on this NLA-track.
     pub fn get_strips(&self) -> PyResult<NlaStrips<'py>> {
         let x = self.bound().getattr("strips")?;
         x.extract()
     }
+    /// In a local override data, whether this NLA track comes from the linked reference data, or is local to the override.
     pub fn get_is_override_data(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_override_data")?;
         x.extract()
@@ -214,35 +217,44 @@ impl<'py> NlaTrack<'py> {
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// NLA Track is active.
     pub fn get_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// NLA Track is evaluated itself (i.e. active Action and all other NLA Tracks in the same AnimData block are disabled).
     pub fn get_is_solo(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_solo")?;
         x.extract()
     }
+    /// NLA Track is evaluated itself (i.e. active Action and all other NLA Tracks in the same AnimData block are disabled).
     pub fn set_is_solo(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_solo", v)
     }
+    /// NLA Track is selected.
     pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
+    /// NLA Track is selected.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
+    /// Disable NLA Track evaluation.
     pub fn get_mute(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mute")?;
         x.extract()
     }
+    /// Disable NLA Track evaluation.
     pub fn set_mute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mute", v)
     }
+    /// NLA Track is locked.
     pub fn get_lock(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock")?;
         x.extract()
     }
+    /// NLA Track is locked.
     pub fn set_lock(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock", v)
     }

@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum MovieTrackingDopesheetSortMethod {
+    /// Sort channels by their names.
     Name,
+    /// Sort channels by longest tracked segment.
     Longest,
+    /// Sort channels by overall amount of tracked segments.
     Total,
+    /// Sort channels by average reprojection error of tracks after solve.
     AverageError,
+    /// Sort channels by first frame number.
     Start,
+    /// Sort channels by last frame number.
     End,
 }
 impl MovieTrackingDopesheetSortMethod {

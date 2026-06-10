@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeMixFactorMode {
+    /// Use a single factor for all components.
     Uniform,
+    /// Per component factor.
     NonUniform,
 }
 impl ShaderNodeMixFactorMode {

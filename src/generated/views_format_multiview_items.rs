@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ViewsFormatMultiviewItems {
+    /// Individual files for each view with the prefix as defined by the scene views.
     Individual,
+    /// Single file with an encoded stereo pair.
     Stereo3D,
+    /// Single file with all the views.
     Multiview,
 }
 impl ViewsFormatMultiviewItems {

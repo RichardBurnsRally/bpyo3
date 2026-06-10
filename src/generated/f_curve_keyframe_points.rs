@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of keyframe points.
 #[derive(Clone, Debug)]
 pub struct FCurveKeyframePoints<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> FCurveKeyframePoints<'py> {
   pub fn unbind(self) -> FCurveKeyframePointsPy {
      FCurveKeyframePointsPy(self.0.unbind())
   }
+    /// Add a keyframe point to a F-Curve.
     pub fn insert(
         &self,
         frame: f32,
@@ -85,6 +87,7 @@ impl<'py> FCurveKeyframePoints<'py> {
         let result = self.bound().call_method("insert", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Add a keyframe point to a F-Curve.
     pub fn add(
         &self,
         count: i64,
@@ -97,6 +100,7 @@ impl<'py> FCurveKeyframePoints<'py> {
         let result = self.bound().call_method("add", args, None)?;
         Ok(())
     }
+    /// Remove keyframe from an F-Curve.
     pub fn remove(
         &self,
         keyframe: &Keyframe<'py>,
@@ -114,6 +118,7 @@ impl<'py> FCurveKeyframePoints<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// Remove all keyframes from an F-Curve.
     pub fn clear(
         &self,
     ) -> PyResult<()>
@@ -124,6 +129,7 @@ impl<'py> FCurveKeyframePoints<'py> {
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
+    /// Ensure all keyframe points are chronologically sorted.
     pub fn sort(
         &self,
     ) -> PyResult<()>
@@ -134,6 +140,7 @@ impl<'py> FCurveKeyframePoints<'py> {
         let result = self.bound().call_method("sort", args, None)?;
         Ok(())
     }
+    /// Ensure there are no duplicate keys. Assumes that the points have already been sorted.
     pub fn deduplicate(
         &self,
     ) -> PyResult<()>
@@ -144,6 +151,7 @@ impl<'py> FCurveKeyframePoints<'py> {
         let result = self.bound().call_method("deduplicate", args, None)?;
         Ok(())
     }
+    /// Update handles after modifications to the keyframe points, to update things like auto-clamping.
     pub fn handles_recalc(
         &self,
     ) -> PyResult<()>

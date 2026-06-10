@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BakeSettingsViewFrom {
+    /// Cast rays from above the surface.
     AboveSurface,
+    /// Use the active camera's position to cast rays.
     ActiveCamera,
 }
 impl BakeSettingsViewFrom {

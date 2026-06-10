@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Node tree consisting of linked nodes used for textures.
 #[derive(Clone, Debug)]
 pub struct TextureNodeTree<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

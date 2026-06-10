@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve the edges connected to each vertex.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeEdgesOfVertex<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -62,108 +62,138 @@ impl<'py> SequencerToolSettings<'py> {
   pub fn unbind(self) -> SequencerToolSettingsPy {
      SequencerToolSettingsPy(self.0.unbind())
   }
+    /// Scale fit method.
     pub fn get_fit_method(&self) -> PyResult<StripScaleMethodItems> {
         let x = self.bound().getattr("fit_method")?;
         x.extract()
     }
+    /// Scale fit method.
     pub fn set_fit_method(&self, v: StripScaleMethodItems) -> PyResult<()> {
         self.bound().setattr("fit_method", v)
     }
+    /// Snap to current frame.
     pub fn get_snap_to_current_frame(&self) -> PyResult<bool> {
         let x = self.bound().getattr("snap_to_current_frame")?;
         x.extract()
     }
+    /// Snap to current frame.
     pub fn set_snap_to_current_frame(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("snap_to_current_frame", v)
     }
+    /// Snap to strip hold offsets.
     pub fn get_snap_to_hold_offset(&self) -> PyResult<bool> {
         let x = self.bound().getattr("snap_to_hold_offset")?;
         x.extract()
     }
+    /// Snap to strip hold offsets.
     pub fn set_snap_to_hold_offset(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("snap_to_hold_offset", v)
     }
+    /// Snap to markers.
     pub fn get_snap_to_markers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("snap_to_markers")?;
         x.extract()
     }
+    /// Snap to markers.
     pub fn set_snap_to_markers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("snap_to_markers", v)
     }
+    /// Snap to retiming keys.
     pub fn get_snap_to_retiming_keys(&self) -> PyResult<bool> {
         let x = self.bound().getattr("snap_to_retiming_keys")?;
         x.extract()
     }
+    /// Snap to retiming keys.
     pub fn set_snap_to_retiming_keys(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("snap_to_retiming_keys", v)
     }
+    /// Snap to preview or scene start and end frame.
     pub fn get_snap_to_frame_range(&self) -> PyResult<bool> {
         let x = self.bound().getattr("snap_to_frame_range")?;
         x.extract()
     }
+    /// Snap to preview or scene start and end frame.
     pub fn set_snap_to_frame_range(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("snap_to_frame_range", v)
     }
+    /// Snap to preview borders.
     pub fn get_snap_to_borders(&self) -> PyResult<bool> {
         let x = self.bound().getattr("snap_to_borders")?;
         x.extract()
     }
+    /// Snap to preview borders.
     pub fn set_snap_to_borders(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("snap_to_borders", v)
     }
+    /// Snap to preview center.
     pub fn get_snap_to_center(&self) -> PyResult<bool> {
         let x = self.bound().getattr("snap_to_center")?;
         x.extract()
     }
+    /// Snap to preview center.
     pub fn set_snap_to_center(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("snap_to_center", v)
     }
+    /// Snap to borders and origins of deselected, visible strips.
     pub fn get_snap_to_strips_preview(&self) -> PyResult<bool> {
         let x = self.bound().getattr("snap_to_strips_preview")?;
         x.extract()
     }
+    /// Snap to borders and origins of deselected, visible strips.
     pub fn set_snap_to_strips_preview(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("snap_to_strips_preview", v)
     }
+    /// Don't snap to hidden strips.
     pub fn get_snap_ignore_muted(&self) -> PyResult<bool> {
         let x = self.bound().getattr("snap_ignore_muted")?;
         x.extract()
     }
+    /// Don't snap to hidden strips.
     pub fn set_snap_ignore_muted(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("snap_ignore_muted", v)
     }
+    /// Don't snap to sound strips.
     pub fn get_snap_ignore_sound(&self) -> PyResult<bool> {
         let x = self.bound().getattr("snap_ignore_sound")?;
         x.extract()
     }
+    /// Don't snap to sound strips.
     pub fn set_snap_ignore_sound(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("snap_ignore_sound", v)
     }
+    /// Snap current frame to strip start or end.
     pub fn get_use_snap_current_frame_to_strips(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_snap_current_frame_to_strips")?;
         x.extract()
     }
+    /// Snap current frame to strip start or end.
     pub fn set_use_snap_current_frame_to_strips(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_snap_current_frame_to_strips", v)
     }
+    /// Maximum distance for snapping in pixels.
     pub fn get_snap_distance(&self) -> PyResult<i64> {
         let x = self.bound().getattr("snap_distance")?;
         x.extract()
     }
+    /// Maximum distance for snapping in pixels.
     pub fn set_snap_distance(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("snap_distance", v)
     }
+    /// How to resolve overlap after transformation.
     pub fn get_overlap_mode(&self) -> PyResult<SequencerToolSettingsOverlapMode> {
         let x = self.bound().getattr("overlap_mode")?;
         x.extract()
     }
+    /// How to resolve overlap after transformation.
     pub fn set_overlap_mode(&self, v: SequencerToolSettingsOverlapMode) -> PyResult<()> {
         self.bound().setattr("overlap_mode", v)
     }
+    /// Rotation or scaling pivot point.
     pub fn get_pivot_point(&self) -> PyResult<SequencerToolSettingsPivotPoint> {
         let x = self.bound().getattr("pivot_point")?;
         x.extract()
     }
+    /// Rotation or scaling pivot point.
     pub fn set_pivot_point(&self, v: SequencerToolSettingsPivotPoint) -> PyResult<()> {
         self.bound().setattr("pivot_point", v)
     }

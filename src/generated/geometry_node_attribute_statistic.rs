@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Calculate statistics about a data set from a field evaluated on a geometry.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeAttributeStatistic<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,17 +66,21 @@ impl<'py> GeometryNodeAttributeStatistic<'py> {
   pub fn unbind(self) -> GeometryNodeAttributeStatisticPy {
      GeometryNodeAttributeStatisticPy(self.0.unbind())
   }
+    /// The data type the attribute is converted to before calculating the results.
     pub fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
+    /// The data type the attribute is converted to before calculating the results.
     pub fn set_data_type(&self, v: AttributeTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
+    /// Which domain to read the data from.
     pub fn get_domain(&self) -> PyResult<AttributeDomainItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
+    /// Which domain to read the data from.
     pub fn set_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }

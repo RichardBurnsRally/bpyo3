@@ -340,6 +340,7 @@ impl BpyPropCollectionTarget for SetAnnotationLayerTarget {
     }
 }
 
+/// Collection of related sketches.
 #[derive(Clone, Debug)]
 pub struct AnnotationLayer<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -389,17 +390,21 @@ impl<'py> AnnotationLayer<'py> {
   pub fn unbind(self) -> AnnotationLayerPy {
      AnnotationLayerPy(self.0.unbind())
   }
+    /// Layer name.
     pub fn get_info(&self) -> PyResult<String> {
         let x = self.bound().getattr("info")?;
         x.extract()
     }
+    /// Layer name.
     pub fn set_info(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("info", v)
     }
+    /// Sketches for this layer on different frames.
     pub fn get_frames(&self) -> PyResult<AnnotationFrames<'py>> {
         let x = self.bound().getattr("frames")?;
         x.extract()
     }
+    /// Frame currently being displayed for this layer.
     pub fn get_active_frame(&self) -> PyResult<AnnotationFrame<'py>> {
         let x = self.bound().getattr("active_frame")?;
         if x.is_none() {
@@ -407,105 +412,134 @@ impl<'py> AnnotationLayer<'py> {
         }
         x.extract()
     }
+    /// Annotation Layer Opacity.
     pub fn get_annotation_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr("annotation_opacity")?;
         x.extract()
     }
+    /// Annotation Layer Opacity.
     pub fn set_annotation_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("annotation_opacity", v)
     }
+    /// Color for all strokes in this layer.
     pub fn get_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
+    /// Color for all strokes in this layer.
     pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
+    /// Thickness of annotation strokes.
     pub fn get_thickness(&self) -> PyResult<i64> {
         let x = self.bound().getattr("thickness")?;
         x.extract()
     }
+    /// Thickness of annotation strokes.
     pub fn set_thickness(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("thickness", v)
     }
+    /// Display annotation onion skins before and after the current frame.
     pub fn get_use_annotation_onion_skinning(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_annotation_onion_skinning")?;
         x.extract()
     }
+    /// Display annotation onion skins before and after the current frame.
     pub fn set_use_annotation_onion_skinning(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_annotation_onion_skinning", v)
     }
+    /// Maximum number of frames to show before current frame.
     pub fn get_annotation_onion_before_range(&self) -> PyResult<i64> {
         let x = self.bound().getattr("annotation_onion_before_range")?;
         x.extract()
     }
+    /// Maximum number of frames to show before current frame.
     pub fn set_annotation_onion_before_range(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("annotation_onion_before_range", v)
     }
+    /// Maximum number of frames to show after current frame.
     pub fn get_annotation_onion_after_range(&self) -> PyResult<i64> {
         let x = self.bound().getattr("annotation_onion_after_range")?;
         x.extract()
     }
+    /// Maximum number of frames to show after current frame.
     pub fn set_annotation_onion_after_range(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("annotation_onion_after_range", v)
     }
+    /// Base color for ghosts before the active frame.
     pub fn get_annotation_onion_before_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("annotation_onion_before_color")?;
         x.extract()
     }
+    /// Base color for ghosts before the active frame.
     pub fn set_annotation_onion_before_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("annotation_onion_before_color", v)
     }
+    /// Base color for ghosts after the active frame.
     pub fn get_annotation_onion_after_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("annotation_onion_after_color")?;
         x.extract()
     }
+    /// Base color for ghosts after the active frame.
     pub fn set_annotation_onion_after_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("annotation_onion_after_color", v)
     }
+    /// Use custom colors for onion skinning instead of the theme.
     pub fn get_annotation_onion_use_custom_color(&self) -> PyResult<bool> {
         let x = self.bound().getattr("annotation_onion_use_custom_color")?;
         x.extract()
     }
+    /// Use custom colors for onion skinning instead of the theme.
     pub fn set_annotation_onion_use_custom_color(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("annotation_onion_use_custom_color", v)
     }
+    /// Set annotation Visibility.
     pub fn get_annotation_hide(&self) -> PyResult<bool> {
         let x = self.bound().getattr("annotation_hide")?;
         x.extract()
     }
+    /// Set annotation Visibility.
     pub fn set_annotation_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("annotation_hide", v)
     }
+    /// Protect layer from further editing and/or frame changes.
     pub fn get_lock(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock")?;
         x.extract()
     }
+    /// Protect layer from further editing and/or frame changes.
     pub fn set_lock(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock", v)
     }
+    /// Lock current frame displayed by layer.
     pub fn get_lock_frame(&self) -> PyResult<bool> {
         let x = self.bound().getattr("lock_frame")?;
         x.extract()
     }
+    /// Lock current frame displayed by layer.
     pub fn set_lock_frame(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("lock_frame", v)
     }
+    /// This is a special ruler layer.
     pub fn get_is_ruler(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_ruler")?;
         x.extract()
     }
+    /// Layer is selected for editing in the Dope Sheet.
     pub fn get_select(&self) -> PyResult<bool> {
         let x = self.bound().getattr("select")?;
         x.extract()
     }
+    /// Layer is selected for editing in the Dope Sheet.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("select", v)
     }
+    /// Make the layer display in front of objects.
     pub fn get_show_in_front(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_in_front")?;
         x.extract()
     }
+    /// Make the layer display in front of objects.
     pub fn set_show_in_front(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_in_front", v)
     }

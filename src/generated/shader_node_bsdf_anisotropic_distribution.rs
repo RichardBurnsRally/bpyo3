@@ -18,6 +18,7 @@ pub enum ShaderNodeBsdfAnisotropicDistribution {
     Beckmann,
     Ggx,
     AshikhminShirley,
+    /// GGX with additional correction to account for multiple scattering, preserve energy and prevent unexpected darkening at high roughness.
     MultiGgx,
 }
 impl ShaderNodeBsdfAnisotropicDistribution {

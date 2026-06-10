@@ -84,10 +84,12 @@ impl<'py> RBRMeshSettings<'py> {
     pub fn set_interactive_object_physics(&self, v: RBRMeshSettingsInteractiveObjectPhysics) -> PyResult<()> {
         self.bound().setattr("interactive_object_physics", v)
     }
+    /// The exporter will make this mesh 'single user' and apply modifiers prior to export.
     pub fn get_interactive_object_apply_modifiers(&self) -> PyResult<bool> {
         let x = self.bound().getattr("interactive_object_apply_modifiers")?;
         x.extract()
     }
+    /// The exporter will make this mesh 'single user' and apply modifiers prior to export.
     pub fn set_interactive_object_apply_modifiers(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("interactive_object_apply_modifiers", v)
     }

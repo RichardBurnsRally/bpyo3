@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Triangulate Mesh.
 #[derive(Clone, Debug)]
 pub struct TriangulateModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,31 +64,39 @@ impl<'py> TriangulateModifier<'py> {
   pub fn unbind(self) -> TriangulateModifierPy {
      TriangulateModifierPy(self.0.unbind())
   }
+    /// Method for splitting the quads into triangles.
     pub fn get_quad_method(&self) -> PyResult<ModifierTriangulateQuadMethodItems> {
         let x = self.bound().getattr("quad_method")?;
         x.extract()
     }
+    /// Method for splitting the quads into triangles.
     pub fn set_quad_method(&self, v: ModifierTriangulateQuadMethodItems) -> PyResult<()> {
         self.bound().setattr("quad_method", v)
     }
+    /// Method for splitting the n-gons into triangles.
     pub fn get_ngon_method(&self) -> PyResult<ModifierTriangulateNgonMethodItems> {
         let x = self.bound().getattr("ngon_method")?;
         x.extract()
     }
+    /// Method for splitting the n-gons into triangles.
     pub fn set_ngon_method(&self, v: ModifierTriangulateNgonMethodItems) -> PyResult<()> {
         self.bound().setattr("ngon_method", v)
     }
+    /// Triangulate only polygons with vertex count greater than or equal to this number.
     pub fn get_min_vertices(&self) -> PyResult<i64> {
         let x = self.bound().getattr("min_vertices")?;
         x.extract()
     }
+    /// Triangulate only polygons with vertex count greater than or equal to this number.
     pub fn set_min_vertices(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("min_vertices", v)
     }
+    /// Try to preserve custom normals. Warning: Depending on chosen triangulation method, shading may not be fully preserved, "Fixed" method usually gives the best result here.
     pub fn get_keep_custom_normals(&self) -> PyResult<bool> {
         let x = self.bound().getattr("keep_custom_normals")?;
         x.extract()
     }
+    /// Try to preserve custom normals. Warning: Depending on chosen triangulation method, shading may not be fully preserved, "Fixed" method usually gives the best result here.
     pub fn set_keep_custom_normals(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("keep_custom_normals", v)
     }

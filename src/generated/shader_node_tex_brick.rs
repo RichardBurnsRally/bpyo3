@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a procedural texture producing bricks.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeTexBrick<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,6 +66,7 @@ impl<'py> ShaderNodeTexBrick<'py> {
   pub fn unbind(self) -> ShaderNodeTexBrickPy {
      ShaderNodeTexBrickPy(self.0.unbind())
   }
+    /// Texture coordinate mapping settings.
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
         let x = self.bound().getattr("texture_mapping")?;
         if x.is_none() {
@@ -72,6 +74,7 @@ impl<'py> ShaderNodeTexBrick<'py> {
         }
         x.extract()
     }
+    /// Color mapping settings.
     pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
         let x = self.bound().getattr("color_mapping")?;
         if x.is_none() {
@@ -79,31 +82,39 @@ impl<'py> ShaderNodeTexBrick<'py> {
         }
         x.extract()
     }
+    /// How often rows are offset. A value of 2 gives an even/uneven pattern of rows..
     pub fn get_offset_frequency(&self) -> PyResult<i64> {
         let x = self.bound().getattr("offset_frequency")?;
         x.extract()
     }
+    /// How often rows are offset. A value of 2 gives an even/uneven pattern of rows..
     pub fn set_offset_frequency(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("offset_frequency", v)
     }
+    /// How often rows consist of "squished" bricks.
     pub fn get_squash_frequency(&self) -> PyResult<i64> {
         let x = self.bound().getattr("squash_frequency")?;
         x.extract()
     }
+    /// How often rows consist of "squished" bricks.
     pub fn set_squash_frequency(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("squash_frequency", v)
     }
+    /// Determines the brick offset of the various rows.
     pub fn get_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
+    /// Determines the brick offset of the various rows.
     pub fn set_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
+    /// Factor to adjust the brick's width for particular rows determined by the Offset Frequency.
     pub fn get_squash(&self) -> PyResult<f32> {
         let x = self.bound().getattr("squash")?;
         x.extract()
     }
+    /// Factor to adjust the brick's width for particular rows determined by the Offset Frequency.
     pub fn set_squash(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("squash", v)
     }

@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetMeshSkinVertexLayerTarget {
     }
 }
 
+/// Per-vertex skin data for use with the Skin modifier.
 #[derive(Clone, Debug)]
 pub struct MeshSkinVertexLayer<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -93,10 +94,12 @@ impl<'py> MeshSkinVertexLayer<'py> {
   pub fn unbind(self) -> MeshSkinVertexLayerPy {
      MeshSkinVertexLayerPy(self.0.unbind())
   }
+    /// Name of skin layer.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Name of skin layer.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }

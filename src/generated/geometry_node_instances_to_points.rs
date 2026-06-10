@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate points at the origins of instances. Note: Nested instances are not affected by this node.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInstancesToPoints<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

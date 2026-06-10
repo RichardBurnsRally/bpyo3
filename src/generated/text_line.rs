@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetTextLineTarget {
     }
 }
 
+/// Line of text in a Text data-block.
 #[derive(Clone, Debug)]
 pub struct TextLine<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -93,10 +94,12 @@ impl<'py> TextLine<'py> {
   pub fn unbind(self) -> TextLinePy {
      TextLinePy(self.0.unbind())
   }
+    /// Text in the line.
     pub fn get_body(&self) -> PyResult<String> {
         let x = self.bound().getattr("body")?;
         x.extract()
     }
+    /// Text in the line.
     pub fn set_body(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("body", v)
     }

@@ -119,17 +119,21 @@ impl<'py> BatchRenameAction<'py> {
     pub fn set_replace_match_case(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("replace_match_case", v)
     }
+    /// Use regular expressions to match text in the 'Find' field.
     pub fn get_use_replace_regex_src(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_replace_regex_src")?;
         x.extract()
     }
+    /// Use regular expressions to match text in the 'Find' field.
     pub fn set_use_replace_regex_src(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_replace_regex_src", v)
     }
+    /// Use regular expression for the replacement text (supporting groups).
     pub fn get_use_replace_regex_dst(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_replace_regex_dst")?;
         x.extract()
     }
+    /// Use regular expression for the replacement text (supporting groups).
     pub fn set_use_replace_regex_dst(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_replace_regex_dst", v)
     }

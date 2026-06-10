@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Settings for display of overlays in the UV/Image editor.
 #[derive(Clone, Debug)]
 pub struct SpaceImageOverlay<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,38 +63,48 @@ impl<'py> SpaceImageOverlay<'py> {
   pub fn unbind(self) -> SpaceImageOverlayPy {
      SpaceImageOverlayPy(self.0.unbind())
   }
+    /// Display overlays like UV Maps and Metadata.
     pub fn get_show_overlays(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_overlays")?;
         x.extract()
     }
+    /// Display overlays like UV Maps and Metadata.
     pub fn set_show_overlays(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_overlays", v)
     }
+    /// Show the grid background and borders.
     pub fn get_show_grid_background(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_grid_background")?;
         x.extract()
     }
+    /// Show the grid background and borders.
     pub fn set_show_grid_background(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_grid_background", v)
     }
+    /// Display the region of the final render.
     pub fn get_show_render_size(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_render_size")?;
         x.extract()
     }
+    /// Display the region of the final render.
     pub fn set_show_render_size(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_render_size", v)
     }
+    /// Display overlay text.
     pub fn get_show_text_info(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_text_info")?;
         x.extract()
     }
+    /// Display overlay text.
     pub fn set_show_text_info(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_text_info", v)
     }
+    /// Opacity of the darkened overlay outside the render region.
     pub fn get_passepartout_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr("passepartout_alpha")?;
         x.extract()
     }
+    /// Opacity of the darkened overlay outside the render region.
     pub fn set_passepartout_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("passepartout_alpha", v)
     }

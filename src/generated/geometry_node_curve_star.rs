@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a poly spline in a star pattern by connecting alternating points of two circles.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCurveStar<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

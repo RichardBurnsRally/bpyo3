@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Duplicate mesh edges and break connections with the surrounding faces.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSplitEdges<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

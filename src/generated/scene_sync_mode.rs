@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SceneSyncMode {
+    /// Do not sync, play every frame.
     None,
+    /// Drop frames if playback is too slow.
     FrameDrop,
+    /// Sync to audio playback, dropping frames.
     AudioSync,
 }
 impl SceneSyncMode {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Calculate position bounds of each instance's geometry set.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputInstanceBounds<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

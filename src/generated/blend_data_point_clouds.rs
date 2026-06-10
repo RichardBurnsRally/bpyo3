@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of point clouds.
 #[derive(Clone, Debug)]
 pub struct BlendDataPointClouds<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataPointClouds<'py> {
   pub fn unbind(self) -> BlendDataPointCloudsPy {
      BlendDataPointCloudsPy(self.0.unbind())
   }
+    /// Add a new point cloud to the main database.
     pub fn new(
         &self,
         name: &str,
@@ -74,6 +76,7 @@ impl<'py> BlendDataPointClouds<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a point cloud from the current blendfile.
     pub fn remove(
         &self,
         pointcloud: &PointCloud<'py>,
@@ -99,6 +102,7 @@ impl<'py> BlendDataPointClouds<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a spherical mesh with quads, except for triangles at the top and bottom.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeMeshUVSphere<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

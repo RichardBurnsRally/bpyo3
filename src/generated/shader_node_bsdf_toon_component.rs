@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeBsdfToonComponent {
+    /// Use diffuse BSDF.
     Diffuse,
+    /// Use glossy BSDF.
     Glossy,
 }
 impl ShaderNodeBsdfToonComponent {

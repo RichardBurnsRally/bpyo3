@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GPencilSculptGuideReferencePoint {
+    /// Use cursor as reference point.
     Cursor,
+    /// Use custom reference point.
     Custom,
+    /// Use object as reference point.
     Object,
 }
 impl GPencilSculptGuideReferencePoint {

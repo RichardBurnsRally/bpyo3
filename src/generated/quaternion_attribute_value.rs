@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetQuaternionAttributeValueTarget {
     }
 }
 
+/// Rotation value in geometry attribute.
 #[derive(Clone, Debug)]
 pub struct QuaternionAttributeValue<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -119,10 +120,12 @@ impl<'py> QuaternionAttributeValue<'py> {
   pub fn unbind(self) -> QuaternionAttributeValuePy {
      QuaternionAttributeValuePy(self.0.unbind())
   }
+    /// Quaternion.
     pub fn get_value(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }
+    /// Quaternion.
     pub fn set_value(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("value", v)
     }

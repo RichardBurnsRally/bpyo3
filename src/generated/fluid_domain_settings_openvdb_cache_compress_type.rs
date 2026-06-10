@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FluidDomainSettingsOpenvdbCacheCompressType {
+    /// Effective but slow compression.
     Zip,
+    /// Do not use any compression.
     None,
 }
 impl FluidDomainSettingsOpenvdbCacheCompressType {

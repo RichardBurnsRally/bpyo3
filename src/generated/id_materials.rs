@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of materials.
 #[derive(Clone, Debug)]
 pub struct IDMaterials<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> IDMaterials<'py> {
   pub fn unbind(self) -> IDMaterialsPy {
      IDMaterialsPy(self.0.unbind())
   }
+    /// Add a new material to the data-block.
     pub fn append(
         &self,
         material: &Material<'py>,
@@ -74,6 +76,7 @@ impl<'py> IDMaterials<'py> {
         let result = self.bound().call_method("append", args, None)?;
         Ok(())
     }
+    /// Remove a material from the data-block.
     pub fn pop(
         &self,
         index: Option<i64>,
@@ -89,6 +92,7 @@ impl<'py> IDMaterials<'py> {
         let result = self.bound().call_method("pop", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove all materials from the data-block.
     pub fn clear(
         &self,
     ) -> PyResult<()>

@@ -16,18 +16,31 @@ use super::*;
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FieldSettingsType {
     None,
+    /// Create a force that acts as a boid's predators or target.
     Boid,
+    /// Spherical forcefield based on the charge of particles, only influences other charge force fields.
     Charge,
+    /// Create a force along a curve object.
     Guide,
+    /// Create a force that dampens motion.
     Drag,
+    /// Create a force based on fluid simulation velocities.
     FluidFlow,
+    /// Radial field toward the center of object.
     Force,
+    /// The source of this force field is the zero point of a harmonic oscillator.
     Harmonic,
+    /// Forcefield based on the Lennard-Jones potential.
     Lennardj,
+    /// Forcefield depends on the speed of the particles.
     Magnet,
+    /// Force field based on a texture.
     Texture,
+    /// Create turbulence with a noise field.
     Turbulence,
+    /// Spiraling force that twists the force object's local Z axis.
     Vortex,
+    /// Constant force along the force object's local Z axis.
     Wind,
 }
 impl FieldSettingsType {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of window managers.
 #[derive(Clone, Debug)]
 pub struct BlendDataWindowManagers<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataWindowManagers<'py> {
   pub fn unbind(self) -> BlendDataWindowManagersPy {
      BlendDataWindowManagersPy(self.0.unbind())
   }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

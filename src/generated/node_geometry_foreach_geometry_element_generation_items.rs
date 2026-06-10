@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of generation items.
 #[derive(Clone, Debug)]
 pub struct NodeGeometryForeachGeometryElementGenerationItems<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> NodeGeometryForeachGeometryElementGenerationItems<'py> {
   pub fn unbind(self) -> NodeGeometryForeachGeometryElementGenerationItemsPy {
      NodeGeometryForeachGeometryElementGenerationItemsPy(self.0.unbind())
   }
+    /// Add an item at the end.
     pub fn new(
         &self,
         socket_type: NodeSocketDataTypeItems,
@@ -76,6 +78,7 @@ impl<'py> NodeGeometryForeachGeometryElementGenerationItems<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove an item.
     pub fn remove(
         &self,
         item: &ForeachGeometryElementGenerationItem<'py>,
@@ -88,6 +91,7 @@ impl<'py> NodeGeometryForeachGeometryElementGenerationItems<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Remove all items.
     pub fn clear(
         &self,
     ) -> PyResult<()>
@@ -98,6 +102,7 @@ impl<'py> NodeGeometryForeachGeometryElementGenerationItems<'py> {
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
+    /// Move an item to another position.
     pub fn move_(
         &self,
         from_index: i64,

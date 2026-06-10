@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Make the storage of a volume grid more efficient by collapsing data into tiles or inner nodes.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeGridPrune<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> GeometryNodeGridPrune<'py> {
   pub fn unbind(self) -> GeometryNodeGridPrunePy {
      GeometryNodeGridPrunePy(self.0.unbind())
   }
+    /// Node socket data type.
     pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
+    /// Node socket data type.
     pub fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }

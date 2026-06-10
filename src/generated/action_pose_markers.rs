@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of timeline markers.
 #[derive(Clone, Debug)]
 pub struct ActionPoseMarkers<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,20 +63,25 @@ impl<'py> ActionPoseMarkers<'py> {
   pub fn unbind(self) -> ActionPoseMarkersPy {
      ActionPoseMarkersPy(self.0.unbind())
   }
+    /// Active pose marker for this action.
     pub fn get_active(&self) -> PyResult<Option<TimelineMarker<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active pose marker for this action.
     pub fn set_active(&self, v: Option<&TimelineMarker<'py>>) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
+    /// Index of active pose marker.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Index of active pose marker.
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
+    /// Add a pose marker to the action.
     pub fn new(
         &self,
         name: &str,
@@ -88,6 +94,7 @@ impl<'py> ActionPoseMarkers<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a timeline marker.
     pub fn remove(
         &self,
         marker: &TimelineMarker<'py>,

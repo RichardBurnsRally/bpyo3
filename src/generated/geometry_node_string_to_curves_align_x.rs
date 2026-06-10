@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeStringToCurvesAlignX {
+    /// Align text to the left.
     Left,
+    /// Align text to the center.
     Center,
+    /// Align text to the right.
     Right,
+    /// Align text to the left and the right.
     Justify,
+    /// Align text to the left and the right, with equal character spacing.
     Flush,
 }
 impl GeometryNodeStringToCurvesAlignX {

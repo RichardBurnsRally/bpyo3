@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Shrink wrapping modifier to shrink wrap and object to a target.
 #[derive(Clone, Debug)]
 pub struct ShrinkwrapModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -70,52 +71,66 @@ impl<'py> ShrinkwrapModifier<'py> {
     pub fn set_wrap_method(&self, v: ShrinkwrapTypeItems) -> PyResult<()> {
         self.bound().setattr("wrap_method", v)
     }
+    /// Select how vertices are constrained to the target surface.
     pub fn get_wrap_mode(&self) -> PyResult<ModifierShrinkwrapModeItems> {
         let x = self.bound().getattr("wrap_mode")?;
         x.extract()
     }
+    /// Select how vertices are constrained to the target surface.
     pub fn set_wrap_mode(&self, v: ModifierShrinkwrapModeItems) -> PyResult<()> {
         self.bound().setattr("wrap_mode", v)
     }
+    /// Stop vertices from projecting to a face on the target when facing towards/away.
     pub fn get_cull_face(&self) -> PyResult<ShrinkwrapFaceCullItems> {
         let x = self.bound().getattr("cull_face")?;
         x.extract()
     }
+    /// Stop vertices from projecting to a face on the target when facing towards/away.
     pub fn set_cull_face(&self, v: ShrinkwrapFaceCullItems) -> PyResult<()> {
         self.bound().setattr("cull_face", v)
     }
+    /// Mesh target to shrink to.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
+    /// Mesh target to shrink to.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
+    /// Additional mesh target to shrink to.
     pub fn get_auxiliary_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("auxiliary_target")?;
         x.extract()
     }
+    /// Additional mesh target to shrink to.
     pub fn set_auxiliary_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("auxiliary_target", v)
     }
+    /// Vertex group name.
     pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
+    /// Vertex group name.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
+    /// Distance to keep from the target.
     pub fn get_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
+    /// Distance to keep from the target.
     pub fn set_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
+    /// Limit the distance used for projection (zero disables).
     pub fn get_project_limit(&self) -> PyResult<f32> {
         let x = self.bound().getattr("project_limit")?;
         x.extract()
     }
+    /// Limit the distance used for projection (zero disables).
     pub fn set_project_limit(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("project_limit", v)
     }
@@ -140,38 +155,48 @@ impl<'py> ShrinkwrapModifier<'py> {
     pub fn set_use_project_z(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_project_z", v)
     }
+    /// Number of subdivisions that must be performed before extracting vertices' positions and normals.
     pub fn get_subsurf_levels(&self) -> PyResult<i64> {
         let x = self.bound().getattr("subsurf_levels")?;
         x.extract()
     }
+    /// Number of subdivisions that must be performed before extracting vertices' positions and normals.
     pub fn set_subsurf_levels(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("subsurf_levels", v)
     }
+    /// Allow vertices to move in the negative direction of axis.
     pub fn get_use_negative_direction(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_negative_direction")?;
         x.extract()
     }
+    /// Allow vertices to move in the negative direction of axis.
     pub fn set_use_negative_direction(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_negative_direction", v)
     }
+    /// Allow vertices to move in the positive direction of axis.
     pub fn get_use_positive_direction(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_positive_direction")?;
         x.extract()
     }
+    /// Allow vertices to move in the positive direction of axis.
     pub fn set_use_positive_direction(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_positive_direction", v)
     }
+    /// When projecting in the negative direction invert the face cull mode.
     pub fn get_use_invert_cull(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_invert_cull")?;
         x.extract()
     }
+    /// When projecting in the negative direction invert the face cull mode.
     pub fn set_use_invert_cull(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_invert_cull", v)
     }
+    /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
+    /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }

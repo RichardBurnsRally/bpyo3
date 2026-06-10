@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of Curve Map Points.
 #[derive(Clone, Debug)]
 pub struct CurveMapPoints<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> CurveMapPoints<'py> {
   pub fn unbind(self) -> CurveMapPointsPy {
      CurveMapPointsPy(self.0.unbind())
   }
+    /// Add point to CurveMap.
     pub fn new(
         &self,
         position: f32,
@@ -76,6 +78,7 @@ impl<'py> CurveMapPoints<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Delete point from CurveMap.
     pub fn remove(
         &self,
         point: &CurveMapPoint<'py>,

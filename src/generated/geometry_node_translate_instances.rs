@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Move top-level geometry instances in local or global space.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeTranslateInstances<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

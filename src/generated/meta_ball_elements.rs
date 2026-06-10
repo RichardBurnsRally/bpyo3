@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of metaball elements.
 #[derive(Clone, Debug)]
 pub struct MetaBallElements<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> MetaBallElements<'py> {
   pub fn unbind(self) -> MetaBallElementsPy {
      MetaBallElementsPy(self.0.unbind())
   }
+    /// Last selected element.
     pub fn get_active(&self) -> PyResult<MetaElement<'py>> {
         let x = self.bound().getattr("active")?;
         if x.is_none() {
@@ -69,6 +71,7 @@ impl<'py> MetaBallElements<'py> {
         }
         x.extract()
     }
+    /// Add a new element to the metaball.
     pub fn new(
         &self,
         type_: Option<MetaelemTypeItems>,
@@ -84,6 +87,7 @@ impl<'py> MetaBallElements<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Remove an element from the metaball.
     pub fn remove(
         &self,
         element: &MetaElement<'py>,
@@ -96,6 +100,7 @@ impl<'py> MetaBallElements<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Remove all elements from the metaball.
     pub fn clear(
         &self,
     ) -> PyResult<()>

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Divide mesh faces into smaller ones without changing the shape or volume, using linear interpolation to place the new vertices.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSubdivideMesh<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

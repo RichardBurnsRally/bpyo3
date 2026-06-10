@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create plates for use as a color reference for keying nodes.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeKeyingScreen<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

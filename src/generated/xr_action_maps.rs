@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of XR action maps.
 #[derive(Clone, Debug)]
 pub struct XrActionMaps<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

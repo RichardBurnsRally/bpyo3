@@ -15,10 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ToolSettingsSnapPlayheadElement {
+    /// Snap to frame increments.
     Frame,
+    /// Snap to second increments.
     Second,
+    /// Snap to markers.
     Marker,
+    /// Snap to keyframes.
     Key,
+    /// Snap to Strips.
     Strip,
 }
 impl ToolSettingsSnapPlayheadElement {

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NodeCombsepColorItems {
+    /// Use RGB (Red, Green, Blue) color processing.
     Rgb,
+    /// Use HSV (Hue, Saturation, Value) color processing.
     Hsv,
+    /// Use HSL (Hue, Saturation, Lightness) color processing.
     Hsl,
 }
 impl NodeCombsepColorItems {

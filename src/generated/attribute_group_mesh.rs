@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Group of geometry attributes.
 #[derive(Clone, Debug)]
 pub struct AttributeGroupMesh<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,61 +63,76 @@ impl<'py> AttributeGroupMesh<'py> {
   pub fn unbind(self) -> AttributeGroupMeshPy {
      AttributeGroupMeshPy(self.0.unbind())
   }
+    /// Active attribute.
     pub fn get_active(&self) -> PyResult<Option<SomeAttribute<'py>>> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
+    /// Active attribute.
     pub fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsAttribute<'py>,
     {
         self.bound().setattr("active", v.map(|x| x.bound()))
     }
+    /// Active attribute index or -1 when none are active.
     pub fn get_active_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
+    /// Active attribute index or -1 when none are active.
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
+    /// Active color attribute for display and editing.
     pub fn get_active_color(&self) -> PyResult<Option<SomeAttribute<'py>>> {
         let x = self.bound().getattr("active_color")?;
         x.extract()
     }
+    /// Active color attribute for display and editing.
     pub fn set_active_color<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsAttribute<'py>,
     {
         self.bound().setattr("active_color", v.map(|x| x.bound()))
     }
+    /// Active color attribute index.
     pub fn get_active_color_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_color_index")?;
         x.extract()
     }
+    /// Active color attribute index.
     pub fn set_active_color_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_color_index", v)
     }
+    /// The index of the color attribute used as a fallback for rendering.
     pub fn get_render_color_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("render_color_index")?;
         x.extract()
     }
+    /// The index of the color attribute used as a fallback for rendering.
     pub fn set_render_color_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("render_color_index", v)
     }
+    /// The name of the default color attribute used as a fallback for rendering.
     pub fn get_default_color_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("default_color_name")?;
         x.extract()
     }
+    /// The name of the default color attribute used as a fallback for rendering.
     pub fn set_default_color_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("default_color_name", v)
     }
+    /// The name of the active color attribute for display and editing.
     pub fn get_active_color_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("active_color_name")?;
         x.extract()
     }
+    /// The name of the active color attribute for display and editing.
     pub fn set_active_color_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("active_color_name", v)
     }
+    /// Add attribute to geometry.
     pub fn new<A>(
         &self,
         name: &str,
@@ -134,6 +150,7 @@ impl<'py> AttributeGroupMesh<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(A::unchecked_from_bound(result))
     }
+    /// Remove attribute from geometry.
     pub fn remove<T0>(
         &self,
         attribute: &T0,
@@ -148,6 +165,7 @@ impl<'py> AttributeGroupMesh<'py> {
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())
     }
+    /// Get the size of a given domain.
     pub fn domain_size(
         &self,
         domain: AttributeDomainItems,

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesRenderSettingsDenoisingPrefilter {
+    /// No prefiltering, use when guiding passes are noise-free.
     None,
+    /// Denoise color and guiding passes together. Improves quality when guiding passes are noisy using least amount of extra processing time.
     Fast,
+    /// Prefilter noisy guiding passes before denoising color. Improves quality when guiding passes are noisy using extra processing time.
     Accurate,
 }
 impl CyclesRenderSettingsDenoisingPrefilter {

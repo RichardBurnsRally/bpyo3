@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of Grease Pencil masking layers.
 #[derive(Clone, Debug)]
 pub struct GreasePencilLayerMasks<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,10 +63,12 @@ impl<'py> GreasePencilLayerMasks<'py> {
   pub fn unbind(self) -> GreasePencilLayerMasksPy {
      GreasePencilLayerMasksPy(self.0.unbind())
   }
+    /// Active index in layer mask array.
     pub fn get_active_mask_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_mask_index")?;
         x.extract()
     }
+    /// Active index in layer mask array.
     pub fn set_active_mask_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_mask_index", v)
     }

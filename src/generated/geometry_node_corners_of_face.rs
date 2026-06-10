@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve corners that make up a face.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeCornersOfFace<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

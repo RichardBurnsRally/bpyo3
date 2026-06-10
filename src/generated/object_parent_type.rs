@@ -15,11 +15,15 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ObjectParentType {
+    /// The object is parented to an object.
     Object,
     Armature,
+    /// The object is parented to a lattice.
     Lattice,
+    /// The object is parented to a vertex.
     Vertex,
     Vertex3,
+    /// The object is parented to a bone.
     Bone,
 }
 impl ObjectParentType {

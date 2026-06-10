@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Curve data-block used for storing text.
 #[derive(Clone, Debug)]
 pub struct TextCurve<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,24 +65,30 @@ impl<'py> TextCurve<'py> {
   pub fn unbind(self) -> TextCurvePy {
      TextCurvePy(self.0.unbind())
   }
+    /// Text horizontal alignment from the object or text box center.
     pub fn get_align_x(&self) -> PyResult<TextCurveAlignX> {
         let x = self.bound().getattr("align_x")?;
         x.extract()
     }
+    /// Text horizontal alignment from the object or text box center.
     pub fn set_align_x(&self, v: TextCurveAlignX) -> PyResult<()> {
         self.bound().setattr("align_x", v)
     }
+    /// Text vertical alignment from the object center.
     pub fn get_align_y(&self) -> PyResult<TextCurveAlignY> {
         let x = self.bound().getattr("align_y")?;
         x.extract()
     }
+    /// Text vertical alignment from the object center.
     pub fn set_align_y(&self, v: TextCurveAlignY) -> PyResult<()> {
         self.bound().setattr("align_y", v)
     }
+    /// Handle the text behavior when it does not fit in the text boxes.
     pub fn get_overflow(&self) -> PyResult<TextCurveOverflow> {
         let x = self.bound().getattr("overflow")?;
         x.extract()
     }
+    /// Handle the text behavior when it does not fit in the text boxes.
     pub fn set_overflow(&self, v: TextCurveOverflow) -> PyResult<()> {
         self.bound().setattr("overflow", v)
     }
@@ -92,10 +99,12 @@ impl<'py> TextCurve<'py> {
     pub fn set_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
+    /// Scale of small capitals.
     pub fn get_small_caps_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("small_caps_scale")?;
         x.extract()
     }
+    /// Scale of small capitals.
     pub fn set_small_caps_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("small_caps_scale", v)
     }
@@ -120,31 +129,39 @@ impl<'py> TextCurve<'py> {
     pub fn set_space_character(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("space_character", v)
     }
+    /// Italic angle of the characters.
     pub fn get_shear(&self) -> PyResult<f32> {
         let x = self.bound().getattr("shear")?;
         x.extract()
     }
+    /// Italic angle of the characters.
     pub fn set_shear(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("shear", v)
     }
+    /// Horizontal offset from the object origin.
     pub fn get_offset_x(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset_x")?;
         x.extract()
     }
+    /// Horizontal offset from the object origin.
     pub fn set_offset_x(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset_x", v)
     }
+    /// Vertical offset from the object origin.
     pub fn get_offset_y(&self) -> PyResult<f32> {
         let x = self.bound().getattr("offset_y")?;
         x.extract()
     }
+    /// Vertical offset from the object origin.
     pub fn set_offset_y(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("offset_y", v)
     }
+    /// Vertical position of underline.
     pub fn get_underline_position(&self) -> PyResult<f32> {
         let x = self.bound().getattr("underline_position")?;
         x.extract()
     }
+    /// Vertical position of underline.
     pub fn set_underline_position(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("underline_position", v)
     }
@@ -166,28 +183,35 @@ impl<'py> TextCurve<'py> {
     pub fn set_active_textbox(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_textbox", v)
     }
+    /// Use objects as font characters (give font objects a common name followed by the character they represent, eg. 'family-a', 'family-b', etc, set this setting to 'family-', and turn on Vertex Instancing).
     pub fn get_family(&self) -> PyResult<String> {
         let x = self.bound().getattr("family")?;
         x.extract()
     }
+    /// Use objects as font characters (give font objects a common name followed by the character they represent, eg. 'family-a', 'family-b', etc, set this setting to 'family-', and turn on Vertex Instancing).
     pub fn set_family(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("family", v)
     }
+    /// Content of this text object.
     pub fn get_body(&self) -> PyResult<String> {
         let x = self.bound().getattr("body")?;
         x.extract()
     }
+    /// Content of this text object.
     pub fn set_body(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("body", v)
     }
+    /// Stores the style of each character.
     pub fn get_body_format(&self) -> PyResult<BpyPropCollection<'py, TextCharacterFormat<'py>>> {
         let x = self.bound().getattr("body_format")?;
         x.extract()
     }
+    /// Curve deforming text object.
     pub fn get_follow_curve(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("follow_curve")?;
         x.extract()
     }
+    /// Curve deforming text object.
     pub fn set_follow_curve(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("follow_curve", v)
     }
@@ -219,6 +243,7 @@ impl<'py> TextCurve<'py> {
     pub fn set_font_bold_italic(&self, v: Option<&VectorFont<'py>>) -> PyResult<()> {
         self.bound().setattr("font_bold_italic", v)
     }
+    /// Editing settings character formatting.
     pub fn get_edit_format(&self) -> PyResult<TextCharacterFormat<'py>> {
         let x = self.bound().getattr("edit_format")?;
         if x.is_none() {
@@ -226,29 +251,36 @@ impl<'py> TextCurve<'py> {
         }
         x.extract()
     }
+    /// Don't fill polygons while editing.
     pub fn get_use_fast_edit(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_fast_edit")?;
         x.extract()
     }
+    /// Don't fill polygons while editing.
     pub fn set_use_fast_edit(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_fast_edit", v)
     }
+    /// Whether the selected text is bold.
     pub fn get_is_select_bold(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_select_bold")?;
         x.extract()
     }
+    /// Whether the selected text is italics.
     pub fn get_is_select_italic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_select_italic")?;
         x.extract()
     }
+    /// Whether the selected text is underlined.
     pub fn get_is_select_underline(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_select_underline")?;
         x.extract()
     }
+    /// Whether the selected text is small caps.
     pub fn get_is_select_smallcaps(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_select_smallcaps")?;
         x.extract()
     }
+    /// Whether there is any text selected.
     pub fn get_has_selection(&self) -> PyResult<bool> {
         let x = self.bound().getattr("has_selection")?;
         x.extract()

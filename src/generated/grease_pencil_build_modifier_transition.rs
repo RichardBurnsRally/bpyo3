@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GreasePencilBuildModifierTransition {
+    /// Show points in the order they occur in each stroke (e.g. for animating lines being drawn).
     Grow,
+    /// Hide points from the end of each stroke to the start (e.g. for animating lines being erased).
     Shrink,
+    /// Hide points in the order they occur in each stroke (e.g. for animating ink fading or vanishing after getting drawn).
     Fade,
 }
 impl GreasePencilBuildModifierTransition {

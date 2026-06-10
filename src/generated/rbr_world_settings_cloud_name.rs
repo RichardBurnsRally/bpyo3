@@ -15,16 +15,27 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum RBRWorldSettingsCloudName {
+    /// Clear.
     Clear,
+    /// Clear02.
     Clear02,
+    /// Clouded.
     Clouded,
+    /// Clouded02.
     Clouded02,
+    /// Overcast.
     Overcast,
+    /// Overcast02.
     Overcast02,
+    /// Partly Clouded.
     PartlyClouded,
+    /// Partly Clouded02.
     PartlyClouded02,
+    /// Precipitation.
     Precipitation,
+    /// Precipitation Pc.
     PrecipitationPc,
+    /// Precipitation02 Pc.
     Precipitation02Pc,
 }
 impl RBRWorldSettingsCloudName {

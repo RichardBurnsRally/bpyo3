@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Reflection with microfacet distribution, used for materials such as metal or mirrors.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeBsdfAnisotropic<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeBsdfAnisotropic<'py> {
   pub fn unbind(self) -> ShaderNodeBsdfAnisotropicPy {
      ShaderNodeBsdfAnisotropicPy(self.0.unbind())
   }
+    /// Light scattering distribution on rough surface.
     pub fn get_distribution(&self) -> PyResult<ShaderNodeBsdfAnisotropicDistribution> {
         let x = self.bound().getattr("distribution")?;
         x.extract()
     }
+    /// Light scattering distribution on rough surface.
     pub fn set_distribution(&self, v: ShaderNodeBsdfAnisotropicDistribution) -> PyResult<()> {
         self.bound().setattr("distribution", v)
     }

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShrinkwrapFaceCullItems {
+    /// No culling.
     Off,
+    /// No projection when in front of the face.
     Front,
+    /// No projection when behind the face.
     Back,
 }
 impl ShrinkwrapFaceCullItems {

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Simulate distortion and dispersion from camera lenses.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeLensdist<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

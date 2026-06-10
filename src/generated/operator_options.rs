@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Runtime options.
 #[derive(Clone, Debug)]
 pub struct OperatorOptions<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,26 +63,32 @@ impl<'py> OperatorOptions<'py> {
   pub fn unbind(self) -> OperatorOptionsPy {
      OperatorOptionsPy(self.0.unbind())
   }
+    /// True when the cursor is grabbed.
     pub fn get_is_grab_cursor(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_grab_cursor")?;
         x.extract()
     }
+    /// True when invoked (even if only the execute callbacks available).
     pub fn get_is_invoke(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_invoke")?;
         x.extract()
     }
+    /// True when run from the 'Adjust Last Operation' panel.
     pub fn get_is_repeat(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_repeat")?;
         x.extract()
     }
+    /// True when run from the operator 'Repeat Last'.
     pub fn get_is_repeat_last(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_repeat_last")?;
         x.extract()
     }
+    /// Enable to use the region under the cursor for modal execution.
     pub fn get_use_cursor_region(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cursor_region")?;
         x.extract()
     }
+    /// Enable to use the region under the cursor for modal execution.
     pub fn set_use_cursor_region(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cursor_region", v)
     }

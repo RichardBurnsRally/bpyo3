@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesViewHeaderAlign {
+    /// Keep existing header alignment.
     None,
+    /// Top aligned on load.
     Top,
+    /// Bottom align on load (except for property editors).
     Bottom,
 }
 impl PreferencesViewHeaderAlign {

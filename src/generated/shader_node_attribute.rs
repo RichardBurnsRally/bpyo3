@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve attributes attached to objects or geometry.
 #[derive(Clone, Debug)]
 pub struct ShaderNodeAttribute<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> ShaderNodeAttribute<'py> {
   pub fn unbind(self) -> ShaderNodeAttributePy {
      ShaderNodeAttributePy(self.0.unbind())
   }
+    /// General type of the attribute.
     pub fn get_attribute_type(&self) -> PyResult<ShaderNodeAttributeAttributeType> {
         let x = self.bound().getattr("attribute_type")?;
         x.extract()
     }
+    /// General type of the attribute.
     pub fn set_attribute_type(&self, v: ShaderNodeAttributeAttributeType) -> PyResult<()> {
         self.bound().setattr("attribute_type", v)
     }

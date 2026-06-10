@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FCurveColorMode {
+    /// Cycle through the rainbow, trying to give each curve a unique color.
     AutoRainbow,
+    /// Use axis colors for transform and color properties, and auto-rainbow for the rest.
     AutoRgb,
+    /// Use WXYZ axis colors for quaternion/axis-angle rotations, XYZ axis colors for other transform and color properties, and auto-rainbow for the rest.
     AutoYrgb,
+    /// Use custom hand-picked color for F-Curve.
     Custom,
 }
 impl FCurveColorMode {

@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeTangentDirectionType {
+    /// Radial tangent around the X, Y or Z axis.
     Radial,
+    /// Tangent from UV map.
     UvMap,
 }
 impl ShaderNodeTangentDirectionType {

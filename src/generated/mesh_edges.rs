@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of mesh edges.
 #[derive(Clone, Debug)]
 pub struct MeshEdges<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> MeshEdges<'py> {
   pub fn unbind(self) -> MeshEdgesPy {
      MeshEdgesPy(self.0.unbind())
   }
+    /// add.
     pub fn add(
         &self,
         count: i64,

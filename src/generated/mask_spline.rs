@@ -110,6 +110,7 @@ impl BpyPropCollectionTarget for SetMaskSplineTarget {
     }
 }
 
+/// Single spline used for defining mask shape.
 #[derive(Clone, Debug)]
 pub struct MaskSpline<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -159,41 +160,52 @@ impl<'py> MaskSpline<'py> {
   pub fn unbind(self) -> MaskSplinePy {
      MaskSplinePy(self.0.unbind())
   }
+    /// The method used for calculating the feather offset.
     pub fn get_offset_mode(&self) -> PyResult<MaskSplineOffsetMode> {
         let x = self.bound().getattr("offset_mode")?;
         x.extract()
     }
+    /// The method used for calculating the feather offset.
     pub fn set_offset_mode(&self, v: MaskSplineOffsetMode) -> PyResult<()> {
         self.bound().setattr("offset_mode", v)
     }
+    /// The type of weight interpolation for spline.
     pub fn get_weight_interpolation(&self) -> PyResult<MaskSplineWeightInterpolation> {
         let x = self.bound().getattr("weight_interpolation")?;
         x.extract()
     }
+    /// The type of weight interpolation for spline.
     pub fn set_weight_interpolation(&self, v: MaskSplineWeightInterpolation) -> PyResult<()> {
         self.bound().setattr("weight_interpolation", v)
     }
+    /// Make this spline a closed loop.
     pub fn get_use_cyclic(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_cyclic")?;
         x.extract()
     }
+    /// Make this spline a closed loop.
     pub fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_cyclic", v)
     }
+    /// Make this spline filled.
     pub fn get_use_fill(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_fill")?;
         x.extract()
     }
+    /// Make this spline filled.
     pub fn set_use_fill(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_fill", v)
     }
+    /// Prevent feather from self-intersections.
     pub fn get_use_self_intersection_check(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_self_intersection_check")?;
         x.extract()
     }
+    /// Prevent feather from self-intersections.
     pub fn set_use_self_intersection_check(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_self_intersection_check", v)
     }
+    /// Collection of points.
     pub fn get_points(&self) -> PyResult<MaskSplinePoints<'py>> {
         let x = self.bound().getattr("points")?;
         x.extract()

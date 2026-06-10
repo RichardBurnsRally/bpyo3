@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Bundle socket of a node.
 #[derive(Clone, Debug)]
 pub struct NodeSocketBundle<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

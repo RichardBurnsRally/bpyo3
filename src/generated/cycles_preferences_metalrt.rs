@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesPreferencesMetalrt {
+    /// Disable MetalRT (uses BVH2 layout for intersection queries).
     Off,
+    /// Enable MetalRT for intersection queries.
     On,
+    /// Automatically pick the fastest intersection method.
     Auto,
 }
 impl CyclesPreferencesMetalrt {

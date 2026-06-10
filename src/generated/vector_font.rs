@@ -44,6 +44,7 @@ impl BpyPropCollectionTarget for SetVectorFontTarget {
     }
 }
 
+/// Vector font for Text objects.
 #[derive(Clone, Debug)]
 pub struct VectorFont<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -108,6 +109,7 @@ impl<'py> VectorFont<'py> {
         }
         x.extract()
     }
+    /// Pack the font into the current blend file.
     pub fn pack(
         &self,
     ) -> PyResult<()>
@@ -118,6 +120,7 @@ impl<'py> VectorFont<'py> {
         let result = self.bound().call_method("pack", args, None)?;
         Ok(())
     }
+    /// Unpack the font to the samples filename.
     pub fn unpack(
         &self,
         method: Option<UnpackMethodItems>,

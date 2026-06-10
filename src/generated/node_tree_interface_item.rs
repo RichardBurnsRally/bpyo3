@@ -67,6 +67,7 @@ impl BpyPropCollectionTarget for SetNodeTreeInterfaceItemTarget {
     }
 }
 
+/// Item in a node tree interface.
 #[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceItem<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -118,11 +119,14 @@ impl<'py> NodeTreeInterfaceItem<'py> {
      NodeTreeInterfaceItemPy(self.0.unbind())
   }
 }
+/// Item in a node tree interface.
 pub trait IsNodeTreeInterfaceItem<'py>: BpyStruct<'py> {
+    /// Type of interface item.
     fn get_item_type(&self) -> PyResult<NodeTreeInterfaceItemTypeItems> {
         let x = self.bound().getattr("item_type")?;
         x.extract()
     }
+    /// Panel that contains the item.
     fn get_parent(&self) -> PyResult<NodeTreeInterfacePanel<'py>> {
         let x = self.bound().getattr("parent")?;
         if x.is_none() {
@@ -130,10 +134,12 @@ pub trait IsNodeTreeInterfaceItem<'py>: BpyStruct<'py> {
         }
         x.extract()
     }
+    /// Position of the item in its parent panel.
     fn get_position(&self) -> PyResult<i64> {
         let x = self.bound().getattr("position")?;
         x.extract()
     }
+    /// Global index of the item among all items in the interface.
     fn get_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("index")?;
         x.extract()

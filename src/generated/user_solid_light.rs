@@ -150,6 +150,7 @@ impl BpyPropCollectionTarget for SetUserSolidLightTarget {
     }
 }
 
+/// Light used for Studio lighting in solid shading mode.
 #[derive(Clone, Debug)]
 pub struct UserSolidLight<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -199,38 +200,48 @@ impl<'py> UserSolidLight<'py> {
   pub fn unbind(self) -> UserSolidLightPy {
      UserSolidLightPy(self.0.unbind())
   }
+    /// Enable this light in solid shading mode.
     pub fn get_use(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use")?;
         x.extract()
     }
+    /// Enable this light in solid shading mode.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
+    /// Smooth the lighting from this light.
     pub fn get_smooth(&self) -> PyResult<f32> {
         let x = self.bound().getattr("smooth")?;
         x.extract()
     }
+    /// Smooth the lighting from this light.
     pub fn set_smooth(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("smooth", v)
     }
+    /// Direction that the light is shining.
     pub fn get_direction(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("direction")?;
         x.extract()
     }
+    /// Direction that the light is shining.
     pub fn set_direction(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("direction", v)
     }
+    /// Color of the light's specular highlight.
     pub fn get_specular_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("specular_color")?;
         x.extract()
     }
+    /// Color of the light's specular highlight.
     pub fn set_specular_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("specular_color", v)
     }
+    /// Color of the light's diffuse highlight.
     pub fn get_diffuse_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("diffuse_color")?;
         x.extract()
     }
+    /// Color of the light's diffuse highlight.
     pub fn set_diffuse_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("diffuse_color", v)
     }

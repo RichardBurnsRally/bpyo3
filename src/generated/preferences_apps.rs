@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Preferences that work only for apps.
 #[derive(Clone, Debug)]
 pub struct PreferencesApps<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,24 +63,30 @@ impl<'py> PreferencesApps<'py> {
   pub fn unbind(self) -> PreferencesAppsPy {
      PreferencesAppsPy(self.0.unbind())
   }
+    /// Split and join editors by dragging from corners.
     pub fn get_show_corner_split(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_corner_split")?;
         x.extract()
     }
+    /// Split and join editors by dragging from corners.
     pub fn set_show_corner_split(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_corner_split", v)
     }
+    /// Resize editors by dragging from the edges.
     pub fn get_show_edge_resize(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_edge_resize")?;
         x.extract()
     }
+    /// Resize editors by dragging from the edges.
     pub fn set_show_edge_resize(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_edge_resize", v)
     }
+    /// Header and side bars visibility toggles.
     pub fn get_show_regions_visibility_toggle(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_regions_visibility_toggle")?;
         x.extract()
     }
+    /// Header and side bars visibility toggles.
     pub fn set_show_regions_visibility_toggle(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_regions_visibility_toggle", v)
     }

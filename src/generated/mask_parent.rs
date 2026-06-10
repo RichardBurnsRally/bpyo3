@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Parenting settings for masking element.
 #[derive(Clone, Debug)]
 pub struct MaskParent<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,41 +63,51 @@ impl<'py> MaskParent<'py> {
   pub fn unbind(self) -> MaskParentPy {
      MaskParentPy(self.0.unbind())
   }
+    /// ID-block to which masking element would be parented to or to its property.
     pub fn get_id(&self) -> PyResult<Option<SomeID<'py>>> {
         let x = self.bound().getattr("id")?;
         x.extract()
     }
+    /// ID-block to which masking element would be parented to or to its property.
     pub fn set_id<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsID<'py>,
     {
         self.bound().setattr("id", v.map(|x| x.bound()))
     }
+    /// Type of ID-block that can be used.
     pub fn get_id_type(&self) -> PyResult<MaskParentIdType> {
         let x = self.bound().getattr("id_type")?;
         x.extract()
     }
+    /// Type of ID-block that can be used.
     pub fn set_id_type(&self, v: MaskParentIdType) -> PyResult<()> {
         self.bound().setattr("id_type", v)
     }
+    /// Parent Type.
     pub fn get_type(&self) -> PyResult<MaskParentType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Parent Type.
     pub fn set_type(&self, v: MaskParentType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
+    /// Name of parent object in specified data-block to which parenting happens.
     pub fn get_parent(&self) -> PyResult<String> {
         let x = self.bound().getattr("parent")?;
         x.extract()
     }
+    /// Name of parent object in specified data-block to which parenting happens.
     pub fn set_parent(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("parent", v)
     }
+    /// Name of parent sub-object in specified data-block to which parenting happens.
     pub fn get_sub_parent(&self) -> PyResult<String> {
         let x = self.bound().getattr("sub_parent")?;
         x.extract()
     }
+    /// Name of parent sub-object in specified data-block to which parenting happens.
     pub fn set_sub_parent(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("sub_parent", v)
     }

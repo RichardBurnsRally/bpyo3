@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Mesh deform modifier.
 #[derive(Clone, Debug)]
 pub struct LaplacianDeformModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,10 +64,12 @@ impl<'py> LaplacianDeformModifier<'py> {
   pub fn unbind(self) -> LaplacianDeformModifierPy {
      LaplacianDeformModifierPy(self.0.unbind())
   }
+    /// Name of Vertex Group which determines Anchors.
     pub fn get_vertex_group(&self) -> PyResult<String> {
         let x = self.bound().getattr("vertex_group")?;
         x.extract()
     }
+    /// Name of Vertex Group which determines Anchors.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
@@ -77,14 +80,17 @@ impl<'py> LaplacianDeformModifier<'py> {
     pub fn set_iterations(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("iterations", v)
     }
+    /// Whether geometry has been bound to anchors.
     pub fn get_is_bind(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_bind")?;
         x.extract()
     }
+    /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
         let x = self.bound().getattr("invert_vertex_group")?;
         x.extract()
     }
+    /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("invert_vertex_group", v)
     }

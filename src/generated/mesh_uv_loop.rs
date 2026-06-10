@@ -90,6 +90,7 @@ impl BpyPropCollectionTarget for SetMeshUVLoopTarget {
     }
 }
 
+/// (Deprecated) Layer of UV coordinates in a Mesh data-block.
 #[derive(Clone, Debug)]
 pub struct MeshUVLoop<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Provide a rotation value that can be connected to other nodes in the tree.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeInputRotation<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -66,10 +67,12 @@ impl<'py> FunctionNodeInputRotation<'py> {
   pub fn unbind(self) -> FunctionNodeInputRotationPy {
      FunctionNodeInputRotationPy(self.0.unbind())
   }
+    /// Input value used for unconnected socket.
     pub fn get_rotation_euler(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("rotation_euler")?;
         x.extract()
     }
+    /// Input value used for unconnected socket.
     pub fn set_rotation_euler(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("rotation_euler", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Generate a randomized integer using the given input value as a seed.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeHashValue<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Input the current scene time in seconds or frames.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeSceneTime<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

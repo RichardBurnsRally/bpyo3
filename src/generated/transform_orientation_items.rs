@@ -15,12 +15,19 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum TransformOrientationItems {
+    /// Align the transformation axes to world space.
     Global,
+    /// Align the transformation axes to the selected objects' local space.
     Local,
+    /// Align the transformation axes to average normal of selected elements (bone Y axis for pose mode).
     Normal,
+    /// Align each axis to the Euler rotation axis as used for input.
     Gimbal,
+    /// Align the transformation axes to the window.
     View,
+    /// Align the transformation axes to the 3D cursor.
     Cursor,
+    /// Align the transformation axes to the object's parent space.
     Parent,
 }
 impl TransformOrientationItems {

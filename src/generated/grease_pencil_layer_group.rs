@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetGreasePencilLayerGroupTarget {
     }
 }
 
+/// Group of Grease Pencil layers.
 #[derive(Clone, Debug)]
 pub struct GreasePencilLayerGroup<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -120,10 +121,12 @@ impl<'py> GreasePencilLayerGroup<'py> {
   pub fn unbind(self) -> GreasePencilLayerGroupPy {
      GreasePencilLayerGroupPy(self.0.unbind())
   }
+    /// The layer group is expanded in the UI.
     pub fn get_is_expanded(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_expanded")?;
         x.extract()
     }
+    /// The layer group is expanded in the UI.
     pub fn set_is_expanded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_expanded", v)
     }

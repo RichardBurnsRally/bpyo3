@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FreestyleLineSetEdgeTypeNegation {
+    /// Select feature edges satisfying the given edge type conditions.
     Inclusive,
+    /// Select feature edges not satisfying the given edge type conditions.
     Exclusive,
 }
 impl FreestyleLineSetEdgeTypeNegation {

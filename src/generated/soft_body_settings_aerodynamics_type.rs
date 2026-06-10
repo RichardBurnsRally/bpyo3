@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SoftBodySettingsAerodynamicsType {
+    /// Edges receive a drag force from surrounding media.
     Simple,
+    /// Edges receive a lift force when passing through surrounding media.
     LiftForce,
 }
 impl SoftBodySettingsAerodynamicsType {

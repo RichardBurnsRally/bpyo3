@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Reduce detail in an image by making individual pixels more prominent, for a blocky or mosaic-like appearance.
 #[derive(Clone, Debug)]
 pub struct CompositorNodePixelate<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

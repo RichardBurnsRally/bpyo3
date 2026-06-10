@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Retrieve an integer value indicating the position of each element in the list, starting at zero.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputIndex<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

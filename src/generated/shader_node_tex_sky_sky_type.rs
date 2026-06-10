@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeTexSkySkyType {
+    /// Single scattering sky model.
     SingleScattering,
+    /// Multiple scattering sky model (more accurate).
     MultipleScattering,
+    /// Preetham 1999 (Legacy).
     Preetham,
+    /// Hosek / Wilkie 2012 (Legacy).
     HosekWilkie,
 }
 impl ShaderNodeTexSkySkyType {

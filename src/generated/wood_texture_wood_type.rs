@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum WoodTextureWoodType {
+    /// Use standard wood texture in bands.
     Bands,
+    /// Use wood texture in rings.
     Rings,
+    /// Add noise to standard wood.
     Bandnoise,
+    /// Add noise to rings.
     Ringnoise,
 }
 impl WoodTextureWoodType {

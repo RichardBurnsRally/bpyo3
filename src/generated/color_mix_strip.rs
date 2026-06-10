@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Color Mix Strip.
 #[derive(Clone, Debug)]
 pub struct ColorMixStrip<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -68,6 +69,7 @@ impl<'py> ColorMixStrip<'py> {
         let x = self.bound().getattr("input_count")?;
         x.extract()
     }
+    /// First input for the effect strip.
     pub fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
         let x = self.bound().getattr("input_1")?;
         if x.is_none() {
@@ -75,12 +77,14 @@ impl<'py> ColorMixStrip<'py> {
         }
         x.extract()
     }
+    /// First input for the effect strip.
     pub fn set_input_1<T>(&self, v: &T) -> PyResult<()>
     where
         T: IsStrip<'py>,
     {
         self.bound().setattr("input_1", v.bound())
     }
+    /// Second input for the effect strip.
     pub fn get_input_2(&self) -> PyResult<SomeStrip<'py>> {
         let x = self.bound().getattr("input_2")?;
         if x.is_none() {
@@ -88,23 +92,28 @@ impl<'py> ColorMixStrip<'py> {
         }
         x.extract()
     }
+    /// Second input for the effect strip.
     pub fn set_input_2<T>(&self, v: &T) -> PyResult<()>
     where
         T: IsStrip<'py>,
     {
         self.bound().setattr("input_2", v.bound())
     }
+    /// Method for controlling how the strip combines with other strips.
     pub fn get_blend_effect(&self) -> PyResult<ColorMixStripBlendEffect> {
         let x = self.bound().getattr("blend_effect")?;
         x.extract()
     }
+    /// Method for controlling how the strip combines with other strips.
     pub fn set_blend_effect(&self, v: ColorMixStripBlendEffect) -> PyResult<()> {
         self.bound().setattr("blend_effect", v)
     }
+    /// Percentage of how much the strip's colors affect other strips.
     pub fn get_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("factor")?;
         x.extract()
     }
+    /// Percentage of how much the strip's colors affect other strips.
     pub fn set_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("factor", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Input normalized normal values to other nodes in the tree.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeNormal<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

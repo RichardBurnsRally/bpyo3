@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of mesh loops.
 #[derive(Clone, Debug)]
 pub struct MeshLoops<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> MeshLoops<'py> {
   pub fn unbind(self) -> MeshLoopsPy {
      MeshLoopsPy(self.0.unbind())
   }
+    /// add.
     pub fn add(
         &self,
         count: i64,

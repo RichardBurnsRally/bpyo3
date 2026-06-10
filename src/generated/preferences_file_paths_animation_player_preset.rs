@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesFilePathsAnimationPlayerPreset {
+    /// Built-in animation player.
     Internal,
+    /// Open source frame player.
     Djv,
+    /// Frame player from IRIDAS.
     Framecycler,
+    /// Frame player from Tweak Software.
     Rv,
+    /// Media player for video and PNG/JPEG/SGI image sequences.
     Mplayer,
+    /// Custom animation player executable path.
     Custom,
 }
 impl PreferencesFilePathsAnimationPlayerPreset {

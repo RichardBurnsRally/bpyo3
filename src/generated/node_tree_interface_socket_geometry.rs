@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Geometry socket of a node.
 #[derive(Clone, Debug)]
 pub struct NodeTreeInterfaceSocketGeometry<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -64,6 +65,7 @@ impl<'py> NodeTreeInterfaceSocketGeometry<'py> {
   pub fn unbind(self) -> NodeTreeInterfaceSocketGeometryPy {
      NodeTreeInterfaceSocketGeometryPy(self.0.unbind())
   }
+    /// Draw interface socket settings.
     pub fn draw(
         &self,
         context: &Context<'py>,
@@ -78,6 +80,7 @@ impl<'py> NodeTreeInterfaceSocketGeometry<'py> {
         let result = self.bound().call_method("draw", args, None)?;
         Ok(())
     }
+    /// Initialize a node socket instance.
     pub fn init_socket<T0, T1>(
         &self,
         node: &T0,
@@ -97,6 +100,7 @@ impl<'py> NodeTreeInterfaceSocketGeometry<'py> {
         let result = self.bound().call_method("init_socket", args, None)?;
         Ok(())
     }
+    /// Setup template parameters from an existing socket.
     pub fn from_socket<T0, T1>(
         &self,
         node: &T0,

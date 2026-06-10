@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create a constraint-based relationship with an attribute from geometry.
 #[derive(Clone, Debug)]
 pub struct GeometryAttributeConstraint<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,73 +64,93 @@ impl<'py> GeometryAttributeConstraint<'py> {
   pub fn unbind(self) -> GeometryAttributeConstraintPy {
      GeometryAttributeConstraintPy(self.0.unbind())
   }
+    /// Target geometry object.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("target")?;
         x.extract()
     }
+    /// Target geometry object.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("target", v)
     }
+    /// Name of the attribute to retrieve the transform from.
     pub fn get_attribute_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("attribute_name")?;
         x.extract()
     }
+    /// Name of the attribute to retrieve the transform from.
     pub fn set_attribute_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("attribute_name", v)
     }
+    /// Attribute domain.
     pub fn get_domain(&self) -> PyResult<GeometryAttributeConstraintDomain> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
+    /// Attribute domain.
     pub fn set_domain(&self, v: GeometryAttributeConstraintDomain) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }
+    /// Apply the target object's world transform on top of the attribute's transform.
     pub fn get_apply_target_transform(&self) -> PyResult<bool> {
         let x = self.bound().getattr("apply_target_transform")?;
         x.extract()
     }
+    /// Apply the target object's world transform on top of the attribute's transform.
     pub fn set_apply_target_transform(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("apply_target_transform", v)
     }
+    /// Select data type of attribute.
     pub fn get_data_type(&self) -> PyResult<GeometryAttributeConstraintDataType> {
         let x = self.bound().getattr("data_type")?;
         x.extract()
     }
+    /// Select data type of attribute.
     pub fn set_data_type(&self, v: GeometryAttributeConstraintDataType) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
+    /// Sample Index.
     pub fn get_sample_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("sample_index")?;
         x.extract()
     }
+    /// Sample Index.
     pub fn set_sample_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("sample_index", v)
     }
+    /// Mix Location.
     pub fn get_mix_loc(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mix_loc")?;
         x.extract()
     }
+    /// Mix Location.
     pub fn set_mix_loc(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mix_loc", v)
     }
+    /// Mix Rotation.
     pub fn get_mix_rot(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mix_rot")?;
         x.extract()
     }
+    /// Mix Rotation.
     pub fn set_mix_rot(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mix_rot", v)
     }
+    /// Mix Scale.
     pub fn get_mix_scl(&self) -> PyResult<bool> {
         let x = self.bound().getattr("mix_scl")?;
         x.extract()
     }
+    /// Mix Scale.
     pub fn set_mix_scl(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mix_scl", v)
     }
+    /// Specify how the copied and existing transformations are combined.
     pub fn get_mix_mode(&self) -> PyResult<GeometryAttributeConstraintMixMode> {
         let x = self.bound().getattr("mix_mode")?;
         x.extract()
     }
+    /// Specify how the copied and existing transformations are combined.
     pub fn set_mix_mode(&self, v: GeometryAttributeConstraintMixMode) -> PyResult<()> {
         self.bound().setattr("mix_mode", v)
     }

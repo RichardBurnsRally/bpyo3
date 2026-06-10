@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Apply depth of field in 2D, using a Z depth map or mask.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeDefocus<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,10 +66,12 @@ impl<'py> CompositorNodeDefocus<'py> {
   pub fn unbind(self) -> CompositorNodeDefocusPy {
      CompositorNodeDefocusPy(self.0.unbind())
   }
+    /// Scene from which to select the active camera (render scene if undefined).
     pub fn get_scene(&self) -> PyResult<Option<Scene<'py>>> {
         let x = self.bound().getattr("scene")?;
         x.extract()
     }
+    /// Scene from which to select the active camera (render scene if undefined).
     pub fn set_scene(&self, v: Option<&Scene<'py>>) -> PyResult<()> {
         self.bound().setattr("scene", v)
     }
@@ -79,38 +82,48 @@ impl<'py> CompositorNodeDefocus<'py> {
     pub fn set_bokeh(&self, v: CompositorNodeDefocusBokeh) -> PyResult<()> {
         self.bound().setattr("bokeh", v)
     }
+    /// Bokeh shape rotation offset.
     pub fn get_angle(&self) -> PyResult<f32> {
         let x = self.bound().getattr("angle")?;
         x.extract()
     }
+    /// Bokeh shape rotation offset.
     pub fn set_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("angle", v)
     }
+    /// Amount of focal blur, 128 (infinity) is perfect focus, half the value doubles the blur radius.
     pub fn get_f_stop(&self) -> PyResult<f32> {
         let x = self.bound().getattr("f_stop")?;
         x.extract()
     }
+    /// Amount of focal blur, 128 (infinity) is perfect focus, half the value doubles the blur radius.
     pub fn set_f_stop(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("f_stop", v)
     }
+    /// Blur limit, maximum CoC radius.
     pub fn get_blur_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr("blur_max")?;
         x.extract()
     }
+    /// Blur limit, maximum CoC radius.
     pub fn set_blur_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("blur_max", v)
     }
+    /// Disable when using an image as input instead of actual z-buffer (auto enabled if node not image based, eg. time node).
     pub fn get_use_zbuffer(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_zbuffer")?;
         x.extract()
     }
+    /// Disable when using an image as input instead of actual z-buffer (auto enabled if node not image based, eg. time node).
     pub fn set_use_zbuffer(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_zbuffer", v)
     }
+    /// Scale the Z input when not using a z-buffer, controls maximum blur designated by the color white or input value 1.
     pub fn get_z_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr("z_scale")?;
         x.extract()
     }
+    /// Scale the Z input when not using a z-buffer, controls maximum blur designated by the color white or input value 1.
     pub fn set_z_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("z_scale", v)
     }

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Apply a color transformation in the HSV color model.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeHueSat<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

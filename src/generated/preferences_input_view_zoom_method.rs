@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesInputViewZoomMethod {
+    /// Continuous zooming. The zoom direction and speed depends on how far along the set Zoom Axis the mouse has moved..
     Continue,
+    /// Zoom in and out based on mouse movement along the set Zoom Axis.
     Dolly,
+    /// Zoom in and out as if you are scaling the view, mouse movements relative to center.
     Scale,
 }
 impl PreferencesInputViewZoomMethod {

@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NodeMapRangeItems {
+    /// Linear interpolation between From Min and From Max values.
     Linear,
+    /// Stepped linear interpolation between From Min and From Max values.
     Stepped,
+    /// Smooth Hermite edge interpolation between From Min and From Max values.
     Smoothstep,
+    /// Smoother Hermite edge interpolation between From Min and From Max values.
     Smootherstep,
 }
 impl NodeMapRangeItems {

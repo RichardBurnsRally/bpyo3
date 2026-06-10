@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Create a list of values.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeList<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Returns information about an image.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeImageInfo<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SpaceUVEditorGridShapeSource {
+    /// Dynamic grid.
     Dynamic,
+    /// Manually set grid divisions.
     Fixed,
+    /// Grid aligns with pixels from image.
     Pixel,
 }
 impl SpaceUVEditorGridShapeSource {

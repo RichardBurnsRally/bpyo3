@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeTexWaveRingsDirection {
+    /// Rings along X axis.
     X,
+    /// Rings along Y axis.
     Y,
+    /// Rings along Z axis.
     Z,
+    /// Rings along spherical distance.
     Spherical,
 }
 impl ShaderNodeTexWaveRingsDirection {

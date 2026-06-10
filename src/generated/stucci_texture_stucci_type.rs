@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum StucciTextureStucciType {
+    /// Use standard stucci.
     Plastic,
+    /// Create Dimples.
     WallIn,
+    /// Create Ridges.
     WallOut,
 }
 impl StucciTextureStucciType {

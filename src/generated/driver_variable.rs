@@ -57,6 +57,7 @@ impl BpyPropCollectionTarget for SetDriverVariableTarget {
     }
 }
 
+/// Variable from some source/target for driver relationship.
 #[derive(Clone, Debug)]
 pub struct DriverVariable<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -106,24 +107,30 @@ impl<'py> DriverVariable<'py> {
   pub fn unbind(self) -> DriverVariablePy {
      DriverVariablePy(self.0.unbind())
   }
+    /// Name to use in scripted expressions/functions (no spaces or dots are allowed, and must start with a letter).
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Name to use in scripted expressions/functions (no spaces or dots are allowed, and must start with a letter).
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Driver variable type.
     pub fn get_type(&self) -> PyResult<DriverVariableType> {
         let x = self.bound().getattr("type")?;
         x.extract()
     }
+    /// Driver variable type.
     pub fn set_type(&self, v: DriverVariableType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
+    /// Sources of input data for evaluating this variable.
     pub fn get_targets(&self) -> PyResult<BpyPropCollection<'py, DriverTarget<'py>>> {
         let x = self.bound().getattr("targets")?;
         x.extract()
     }
+    /// Is this a valid name for a driver variable.
     pub fn get_is_name_valid(&self) -> PyResult<bool> {
         let x = self.bound().getattr("is_name_valid")?;
         x.extract()

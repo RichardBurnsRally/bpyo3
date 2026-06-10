@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Output a single material.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeInputMaterial<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

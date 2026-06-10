@@ -15,12 +15,19 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum DtMixModeItems {
+    /// Overwrite all elements' data.
     Replace,
+    /// Only replace destination elements where data is above given threshold (exact behavior depends on data type).
     AboveThreshold,
+    /// Only replace destination elements where data is below given threshold (exact behavior depends on data type).
     BelowThreshold,
+    /// Mix source value into destination one, using given threshold as factor.
     Mix,
+    /// Add source value to destination one, using given threshold as factor.
     Add,
+    /// Subtract source value to destination one, using given threshold as factor.
     Sub,
+    /// Multiply source value to destination one, using given threshold as factor.
     Mul,
 }
 impl DtMixModeItems {

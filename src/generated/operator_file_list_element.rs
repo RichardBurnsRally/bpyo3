@@ -63,10 +63,12 @@ impl<'py> OperatorFileListElement<'py> {
   pub fn unbind(self) -> OperatorFileListElementPy {
      OperatorFileListElementPy(self.0.unbind())
   }
+    /// Name of a file or directory within a file list.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Name of a file or directory within a file list.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }

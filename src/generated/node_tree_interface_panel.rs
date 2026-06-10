@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Declaration of a node panel.
 #[derive(Clone, Debug)]
 pub struct NodeTreeInterfacePanel<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -63,31 +64,39 @@ impl<'py> NodeTreeInterfacePanel<'py> {
   pub fn unbind(self) -> NodeTreeInterfacePanelPy {
      NodeTreeInterfacePanelPy(self.0.unbind())
   }
+    /// Panel name.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// Panel name.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
+    /// Panel description.
     pub fn get_description(&self) -> PyResult<String> {
         let x = self.bound().getattr("description")?;
         x.extract()
     }
+    /// Panel description.
     pub fn set_description(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("description", v)
     }
+    /// Panel is closed by default on new nodes.
     pub fn get_default_closed(&self) -> PyResult<bool> {
         let x = self.bound().getattr("default_closed")?;
         x.extract()
     }
+    /// Panel is closed by default on new nodes.
     pub fn set_default_closed(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("default_closed", v)
     }
+    /// Items in the node panel.
     pub fn get_interface_items(&self) -> PyResult<BpyPropCollection<'py, SomeNodeTreeInterfaceItem<'py>>> {
         let x = self.bound().getattr("interface_items")?;
         x.extract()
     }
+    /// Unique identifier for this panel within this node tree.
     pub fn get_persistent_uid(&self) -> PyResult<i64> {
         let x = self.bound().getattr("persistent_uid")?;
         x.extract()

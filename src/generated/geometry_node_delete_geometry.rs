@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Remove selected elements of a geometry.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeDeleteGeometry<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -65,17 +66,21 @@ impl<'py> GeometryNodeDeleteGeometry<'py> {
   pub fn unbind(self) -> GeometryNodeDeleteGeometryPy {
      GeometryNodeDeleteGeometryPy(self.0.unbind())
   }
+    /// Which parts of the mesh component to delete.
     pub fn get_mode(&self) -> PyResult<GeometryNodeDeleteGeometryMode> {
         let x = self.bound().getattr("mode")?;
         x.extract()
     }
+    /// Which parts of the mesh component to delete.
     pub fn set_mode(&self, v: GeometryNodeDeleteGeometryMode) -> PyResult<()> {
         self.bound().setattr("mode", v)
     }
+    /// Which domain to delete in.
     pub fn get_domain(&self) -> PyResult<AttributeDomainWithoutCornerItems> {
         let x = self.bound().getattr("domain")?;
         x.extract()
     }
+    /// Which domain to delete in.
     pub fn set_domain(&self, v: AttributeDomainWithoutCornerItems) -> PyResult<()> {
         self.bound().setattr("domain", v)
     }

@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum FluidDomainSettingsSliceAxis {
+    /// Adjust slice direction according to the view direction.
     Auto,
+    /// Slice along the X axis.
     X,
+    /// Slice along the Y axis.
     Y,
+    /// Slice along the Z axis.
     Z,
 }
 impl FluidDomainSettingsSliceAxis {

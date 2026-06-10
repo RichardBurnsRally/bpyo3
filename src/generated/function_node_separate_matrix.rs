@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Split a 4x4 matrix into its individual values.
 #[derive(Clone, Debug)]
 pub struct FunctionNodeSeparateMatrix<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

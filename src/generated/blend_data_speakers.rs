@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Collection of speakers.
 #[derive(Clone, Debug)]
 pub struct BlendDataSpeakers<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,6 +63,7 @@ impl<'py> BlendDataSpeakers<'py> {
   pub fn unbind(self) -> BlendDataSpeakersPy {
      BlendDataSpeakersPy(self.0.unbind())
   }
+    /// Add a new speaker to the main database.
     pub fn new(
         &self,
         name: &str,
@@ -74,6 +76,7 @@ impl<'py> BlendDataSpeakers<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
+    /// Remove a speaker from the current blendfile.
     pub fn remove(
         &self,
         speaker: &Speaker<'py>,
@@ -99,6 +102,7 @@ impl<'py> BlendDataSpeakers<'py> {
         let result = self.bound().call_method("remove", args, Some(&kwargs))?;
         Ok(())
     }
+    /// tag.
     pub fn tag(
         &self,
         value: bool,

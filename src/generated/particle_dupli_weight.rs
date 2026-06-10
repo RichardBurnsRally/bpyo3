@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetParticleDupliWeightTarget {
     }
 }
 
+/// Weight of a particle instance object in a collection.
 #[derive(Clone, Debug)]
 pub struct ParticleDupliWeight<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -119,14 +120,17 @@ impl<'py> ParticleDupliWeight<'py> {
   pub fn unbind(self) -> ParticleDupliWeightPy {
      ParticleDupliWeightPy(self.0.unbind())
   }
+    /// Particle instance object name.
     pub fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
+    /// The number of times this object is repeated with respect to other objects.
     pub fn get_count(&self) -> PyResult<i64> {
         let x = self.bound().getattr("count")?;
         x.extract()
     }
+    /// The number of times this object is repeated with respect to other objects.
     pub fn set_count(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("count", v)
     }

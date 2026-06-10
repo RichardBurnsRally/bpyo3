@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Find edges on the boundaries between groups of faces with the same ID value.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeMeshFaceSetBoundaries<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

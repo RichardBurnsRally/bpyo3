@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Control the smoothness of mesh normals around each face by changing the "shade smooth" attribute.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeSetShadeSmooth<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

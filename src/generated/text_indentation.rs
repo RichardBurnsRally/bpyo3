@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum TextIndentation {
+    /// Indent using tabs.
     Tabs,
+    /// Indent using spaces.
     Spaces,
 }
 impl TextIndentation {

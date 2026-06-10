@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesInputViewRotateMethod {
+    /// Turntable keeps the Z-axis upright while orbiting.
     Turntable,
+    /// Trackball allows you to tumble your view at any angle.
     Trackball,
 }
 impl PreferencesInputViewRotateMethod {

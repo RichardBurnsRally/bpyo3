@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Settings for display of overlays in the Movie Clip editor.
 #[derive(Clone, Debug)]
 pub struct SpaceClipOverlay<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -62,17 +63,21 @@ impl<'py> SpaceClipOverlay<'py> {
   pub fn unbind(self) -> SpaceClipOverlayPy {
      SpaceClipOverlayPy(self.0.unbind())
   }
+    /// Display overlays like cursor and annotations.
     pub fn get_show_overlays(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_overlays")?;
         x.extract()
     }
+    /// Display overlays like cursor and annotations.
     pub fn set_show_overlays(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_overlays", v)
     }
+    /// Display 2D cursor.
     pub fn get_show_cursor(&self) -> PyResult<bool> {
         let x = self.bound().getattr("show_cursor")?;
         x.extract()
     }
+    /// Display 2D cursor.
     pub fn set_show_cursor(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_cursor", v)
     }

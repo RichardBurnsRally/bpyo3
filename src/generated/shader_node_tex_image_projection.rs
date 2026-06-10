@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ShaderNodeTexImageProjection {
+    /// Image is projected flat using the X and Y coordinates of the texture vector.
     Flat,
+    /// Image is projected using different components for each side of the object space bounding box.
     Box,
+    /// Image is projected spherically using the Z axis as central.
     Sphere,
+    /// Image is projected from the tube using the Z axis as central.
     Tube,
 }
 impl ShaderNodeTexImageProjection {

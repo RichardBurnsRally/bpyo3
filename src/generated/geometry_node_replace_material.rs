@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Swap one material with another.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeReplaceMaterial<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

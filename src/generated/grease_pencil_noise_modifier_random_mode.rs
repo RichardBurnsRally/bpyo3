@@ -15,7 +15,9 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GreasePencilNoiseModifierRandomMode {
+    /// Randomize every number of frames.
     Step,
+    /// Randomize on keyframes only.
     Keyframe,
 }
 impl GreasePencilNoiseModifierRandomMode {

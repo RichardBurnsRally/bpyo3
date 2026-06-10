@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Sequence strip creating an image filled with a single color.
 #[derive(Clone, Debug)]
 pub struct ColorStrip<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -68,10 +69,12 @@ impl<'py> ColorStrip<'py> {
         let x = self.bound().getattr("input_count")?;
         x.extract()
     }
+    /// Effect Strip color.
     pub fn get_color(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr("color")?;
         x.extract()
     }
+    /// Effect Strip color.
     pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }

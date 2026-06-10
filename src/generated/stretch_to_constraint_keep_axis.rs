@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum StretchToConstraintKeepAxis {
+    /// Rotate around local X, then Z.
     PlaneX,
+    /// Rotate around local Z, then X.
     PlaneZ,
+    /// Use the smallest single axis rotation, similar to Damped Track.
     SwingY,
 }
 impl StretchToConstraintKeepAxis {

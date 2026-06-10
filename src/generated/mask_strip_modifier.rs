@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Mask modifier for sequence strip.
 #[derive(Clone, Debug)]
 pub struct MaskStripModifier<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Calculate the limits of a geometry's positions and generate a box mesh with those dimensions.
 #[derive(Clone, Debug)]
 pub struct GeometryNodeBoundBox<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

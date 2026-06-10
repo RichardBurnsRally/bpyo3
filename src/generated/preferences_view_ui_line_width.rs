@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum PreferencesViewUiLineWidth {
+    /// Thinner lines than the default.
     Thin,
+    /// Automatic line width based on UI scale.
     Auto,
+    /// Thicker lines than the default.
     Thick,
 }
 impl PreferencesViewUiLineWidth {

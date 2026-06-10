@@ -15,11 +15,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NodeSocketStructureTypeItems {
+    /// Automatically detect a good structure type based on how the socket is used.
     Auto,
+    /// Socket can work with different kinds of structures.
     Dynamic,
+    /// Socket expects a field.
     Field,
+    /// Socket expects a grid.
     Grid,
+    /// Socket expects a list.
     List,
+    /// Socket expects a single value.
     Single,
 }
 impl NodeSocketStructureTypeItems {

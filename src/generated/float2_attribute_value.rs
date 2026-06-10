@@ -70,6 +70,7 @@ impl BpyPropCollectionTarget for SetFloat2AttributeValueTarget {
     }
 }
 
+/// 2D Vector value in geometry attribute.
 #[derive(Clone, Debug)]
 pub struct Float2AttributeValue<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -119,10 +120,12 @@ impl<'py> Float2AttributeValue<'py> {
   pub fn unbind(self) -> Float2AttributeValuePy {
      Float2AttributeValuePy(self.0.unbind())
   }
+    /// 2D vector.
     pub fn get_vector(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr("vector")?;
         x.extract()
     }
+    /// 2D vector.
     pub fn set_vector(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("vector", v)
     }

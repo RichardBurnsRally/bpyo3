@@ -610,6 +610,7 @@ impl BpyPropCollectionTarget for SetParticleSettingsTextureSlotTarget {
     }
 }
 
+/// Texture slot for textures in a Particle Settings data-block.
 #[derive(Clone, Debug)]
 pub struct ParticleSettingsTextureSlot<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
@@ -660,24 +661,30 @@ impl<'py> ParticleSettingsTextureSlot<'py> {
   pub fn unbind(self) -> ParticleSettingsTextureSlotPy {
      ParticleSettingsTextureSlotPy(self.0.unbind())
   }
+    /// Texture coordinates used to map the texture onto the background.
     pub fn get_texture_coords(&self) -> PyResult<ParticleSettingsTextureSlotTextureCoords> {
         let x = self.bound().getattr("texture_coords")?;
         x.extract()
     }
+    /// Texture coordinates used to map the texture onto the background.
     pub fn set_texture_coords(&self, v: ParticleSettingsTextureSlotTextureCoords) -> PyResult<()> {
         self.bound().setattr("texture_coords", v)
     }
+    /// Object to use for mapping with Object texture coordinates.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
         let x = self.bound().getattr("object")?;
         x.extract()
     }
+    /// Object to use for mapping with Object texture coordinates.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
+    /// UV map to use for mapping with UV texture coordinates.
     pub fn get_uv_layer(&self) -> PyResult<String> {
         let x = self.bound().getattr("uv_layer")?;
         x.extract()
     }
+    /// UV map to use for mapping with UV texture coordinates.
     pub fn set_uv_layer(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("uv_layer", v)
     }
@@ -709,199 +716,255 @@ impl<'py> ParticleSettingsTextureSlot<'py> {
     pub fn set_mapping(&self, v: ParticleSettingsTextureSlotMapping) -> PyResult<()> {
         self.bound().setattr("mapping", v)
     }
+    /// Affect the emission time of the particles.
     pub fn get_use_map_time(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_time")?;
         x.extract()
     }
+    /// Affect the emission time of the particles.
     pub fn set_use_map_time(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_time", v)
     }
+    /// Affect the life time of the particles.
     pub fn get_use_map_life(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_life")?;
         x.extract()
     }
+    /// Affect the life time of the particles.
     pub fn set_use_map_life(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_life", v)
     }
+    /// Affect the density of the particles.
     pub fn get_use_map_density(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_density")?;
         x.extract()
     }
+    /// Affect the density of the particles.
     pub fn set_use_map_density(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_density", v)
     }
+    /// Affect the particle size.
     pub fn get_use_map_size(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_size")?;
         x.extract()
     }
+    /// Affect the particle size.
     pub fn set_use_map_size(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_size", v)
     }
+    /// Affect the particle initial velocity.
     pub fn get_use_map_velocity(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_velocity")?;
         x.extract()
     }
+    /// Affect the particle initial velocity.
     pub fn set_use_map_velocity(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_velocity", v)
     }
+    /// Affect the particle force fields.
     pub fn get_use_map_field(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_field")?;
         x.extract()
     }
+    /// Affect the particle force fields.
     pub fn set_use_map_field(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_field", v)
     }
+    /// Affect the particle gravity.
     pub fn get_use_map_gravity(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_gravity")?;
         x.extract()
     }
+    /// Affect the particle gravity.
     pub fn set_use_map_gravity(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_gravity", v)
     }
+    /// Affect the particle velocity damping.
     pub fn get_use_map_damp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_damp")?;
         x.extract()
     }
+    /// Affect the particle velocity damping.
     pub fn set_use_map_damp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_damp", v)
     }
+    /// Affect the child clumping.
     pub fn get_use_map_clump(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_clump")?;
         x.extract()
     }
+    /// Affect the child clumping.
     pub fn set_use_map_clump(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_clump", v)
     }
+    /// Affect the child kink amplitude.
     pub fn get_use_map_kink_amp(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_kink_amp")?;
         x.extract()
     }
+    /// Affect the child kink amplitude.
     pub fn set_use_map_kink_amp(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_kink_amp", v)
     }
+    /// Affect the child kink frequency.
     pub fn get_use_map_kink_freq(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_kink_freq")?;
         x.extract()
     }
+    /// Affect the child kink frequency.
     pub fn set_use_map_kink_freq(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_kink_freq", v)
     }
+    /// Affect the child rough.
     pub fn get_use_map_rough(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_rough")?;
         x.extract()
     }
+    /// Affect the child rough.
     pub fn set_use_map_rough(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_rough", v)
     }
+    /// Affect the child hair length.
     pub fn get_use_map_length(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_length")?;
         x.extract()
     }
+    /// Affect the child hair length.
     pub fn set_use_map_length(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_length", v)
     }
+    /// Affect the child twist.
     pub fn get_use_map_twist(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_map_twist")?;
         x.extract()
     }
+    /// Affect the child twist.
     pub fn set_use_map_twist(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_map_twist", v)
     }
+    /// Amount texture affects particle emission time.
     pub fn get_time_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("time_factor")?;
         x.extract()
     }
+    /// Amount texture affects particle emission time.
     pub fn set_time_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("time_factor", v)
     }
+    /// Amount texture affects particle life time.
     pub fn get_life_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("life_factor")?;
         x.extract()
     }
+    /// Amount texture affects particle life time.
     pub fn set_life_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("life_factor", v)
     }
+    /// Amount texture affects particle density.
     pub fn get_density_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("density_factor")?;
         x.extract()
     }
+    /// Amount texture affects particle density.
     pub fn set_density_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("density_factor", v)
     }
+    /// Amount texture affects physical particle size.
     pub fn get_size_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("size_factor")?;
         x.extract()
     }
+    /// Amount texture affects physical particle size.
     pub fn set_size_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("size_factor", v)
     }
+    /// Amount texture affects particle initial velocity.
     pub fn get_velocity_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("velocity_factor")?;
         x.extract()
     }
+    /// Amount texture affects particle initial velocity.
     pub fn set_velocity_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("velocity_factor", v)
     }
+    /// Amount texture affects particle force fields.
     pub fn get_field_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("field_factor")?;
         x.extract()
     }
+    /// Amount texture affects particle force fields.
     pub fn set_field_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("field_factor", v)
     }
+    /// Amount texture affects particle gravity.
     pub fn get_gravity_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("gravity_factor")?;
         x.extract()
     }
+    /// Amount texture affects particle gravity.
     pub fn set_gravity_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("gravity_factor", v)
     }
+    /// Amount texture affects particle damping.
     pub fn get_damp_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("damp_factor")?;
         x.extract()
     }
+    /// Amount texture affects particle damping.
     pub fn set_damp_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("damp_factor", v)
     }
+    /// Amount texture affects child hair length.
     pub fn get_length_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("length_factor")?;
         x.extract()
     }
+    /// Amount texture affects child hair length.
     pub fn set_length_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("length_factor", v)
     }
+    /// Amount texture affects child clump.
     pub fn get_clump_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("clump_factor")?;
         x.extract()
     }
+    /// Amount texture affects child clump.
     pub fn set_clump_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("clump_factor", v)
     }
+    /// Amount texture affects child kink amplitude.
     pub fn get_kink_amp_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("kink_amp_factor")?;
         x.extract()
     }
+    /// Amount texture affects child kink amplitude.
     pub fn set_kink_amp_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("kink_amp_factor", v)
     }
+    /// Amount texture affects child kink frequency.
     pub fn get_kink_freq_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("kink_freq_factor")?;
         x.extract()
     }
+    /// Amount texture affects child kink frequency.
     pub fn set_kink_freq_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("kink_freq_factor", v)
     }
+    /// Amount texture affects child roughness.
     pub fn get_rough_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("rough_factor")?;
         x.extract()
     }
+    /// Amount texture affects child roughness.
     pub fn set_rough_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("rough_factor", v)
     }
+    /// Amount texture affects child twist.
     pub fn get_twist_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr("twist_factor")?;
         x.extract()
     }
+    /// Amount texture affects child twist.
     pub fn set_twist_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("twist_factor", v)
     }

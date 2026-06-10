@@ -15,9 +15,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum LightTypeItems {
+    /// Omnidirectional point light source.
     Point,
+    /// Constant direction parallel ray light source.
     Sun,
+    /// Directional cone light source.
     Spot,
+    /// Directional area light source.
     Area,
 }
 impl LightTypeItems {

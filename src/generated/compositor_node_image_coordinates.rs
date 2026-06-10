@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Returns the coordinates of the pixels of an image.
 #[derive(Clone, Debug)]
 pub struct CompositorNodeImageCoordinates<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]

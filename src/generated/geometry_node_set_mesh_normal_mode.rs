@@ -15,8 +15,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeSetMeshNormalMode {
+    /// Store the sharpness of each face or edge. Similar to the "Shade Smooth" and "Shade Flat" operators..
     Sharpness,
+    /// Store custom normals as simple vectors in the local space of the mesh. Values are not necessarily updated automatically later on as the mesh is deformed..
     Free,
+    /// Store normals in a deformation dependent custom transformation space. This method is slower, but can be better when subsequent operations change the mesh without handling normals specifically..
     TangentSpace,
 }
 impl GeometryNodeSetMeshNormalMode {

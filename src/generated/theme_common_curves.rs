@@ -13,6 +13,7 @@ use bytemuck;
 use crate::traits::*;
 use super::*;
 
+/// Shared curve theme properties.
 #[derive(Clone, Debug)]
 pub struct ThemeCommonCurves<'py>(pub Bound<'py, PyAny>);
 #[derive(Debug)]
