@@ -57,7 +57,7 @@ impl<'py> ShaderNodes<'py> {
   pub fn unbind(self) -> ShaderNodesPy {
      ShaderNodesPy(self.0.unbind())
   }
-    pub fn new<A>(
+    pub fn new<'a, A>(
         &self,
     ) -> PyResult<(A)>
     where

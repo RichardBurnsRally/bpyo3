@@ -61,16 +61,16 @@ impl<'py> NodeSocketStandard<'py> {
   }
 }
 pub trait IsNodeSocketStandard<'py>: IsNodeSocket<'py> {
-    fn draw<T0>(
+    fn draw<'a, T0>(
         &self,
         context: &Context<'py>,
         layout: &UILayout<'py>,
-        node: &T0,
+        node: &'a T0,
         text: &str,
     ) -> PyResult<()>
     where
         T0: IsNode<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
@@ -82,14 +82,14 @@ pub trait IsNodeSocketStandard<'py>: IsNodeSocket<'py> {
         let result = self.bound().call_method("draw", args, None)?;
         Ok(())
     }
-    fn draw_color<T0>(
+    fn draw_color<'a, T0>(
         &self,
         context: &Context<'py>,
-        node: &T0,
+        node: &'a T0,
     ) -> PyResult<([f32; 4])>
     where
         T0: IsNode<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (

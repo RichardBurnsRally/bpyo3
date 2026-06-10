@@ -1201,10 +1201,10 @@ impl<'py> Object<'py> {
         let x = self.bound().getattr("data")?;
         x.extract()
     }
-    pub fn set_data<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_data<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
     where
         T: IsID<'py>,
-        for<'a> &'a T: IntoPyObject<'py>,
+        &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("data", v)
     }

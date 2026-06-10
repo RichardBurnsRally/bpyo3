@@ -64,13 +64,13 @@ impl<'py> GeometryNodeForeachGeometryElementInput<'py> {
         let x = self.bound().getattr("paired_output")?;
         x.extract()
     }
-    pub fn pair_with_output<T0>(
+    pub fn pair_with_output<'a, T0>(
         &self,
-        output_node: &T0,
+        output_node: &'a T0,
     ) -> PyResult<(bool)>
     where
         T0: IsNodeInternal<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (

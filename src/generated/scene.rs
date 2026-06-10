@@ -635,10 +635,10 @@ impl<'py> Scene<'py> {
         let x = self.bound().getattr("compositing_node_group")?;
         x.extract()
     }
-    pub fn set_compositing_node_group<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_compositing_node_group<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
     where
         T: IsNodeTree<'py>,
-        for<'a> &'a T: IntoPyObject<'py>,
+        &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("compositing_node_group", v)
     }

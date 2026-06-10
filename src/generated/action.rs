@@ -269,16 +269,16 @@ impl<'py> Action<'py> {
         let result = self.bound().call_method("deselect_keys", args, None)?;
         Ok(())
     }
-    pub fn fcurve_ensure_for_datablock<T0>(
+    pub fn fcurve_ensure_for_datablock<'a, T0>(
         &self,
-        datablock: &T0,
+        datablock: &'a T0,
         data_path: &str,
         index: Option<i64>,
         group_name: Option<&str>,
     ) -> PyResult<(FCurve<'py>)>
     where
         T0: IsID<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (

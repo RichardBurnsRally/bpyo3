@@ -191,21 +191,21 @@ impl<'py> StripsTopLevel<'py> {
         let result = self.bound().call_method("new_meta", args, None)?;
         Ok(result.extract()?)
     }
-    pub fn new_effect<T0, T1>(
+    pub fn new_effect<'a, T0, T1>(
         &self,
         name: &str,
         type_: StripsTopLevelNewEffectType,
         channel: i64,
         frame_start: i64,
         length: Option<i64>,
-        input1: Option<&T0>,
-        input2: Option<&T1>,
+        input1: Option<&'a T0>,
+        input2: Option<&'a T1>,
     ) -> PyResult<(SomeStrip<'py>)>
     where
         T0: IsStrip<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
         T1: IsStrip<'py>,
-        for<'a> &'a T1: IntoPyObject<'py>,
+        &'a T1: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
@@ -227,13 +227,13 @@ impl<'py> StripsTopLevel<'py> {
         let result = self.bound().call_method("new_effect", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    pub fn remove<T0>(
+    pub fn remove<'a, T0>(
         &self,
-        sequence: &T0,
+        sequence: &'a T0,
     ) -> PyResult<()>
     where
         T0: IsStrip<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (

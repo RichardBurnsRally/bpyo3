@@ -69,10 +69,10 @@ impl<'py> VolumeDisplaceModifier<'py> {
         let x = self.bound().getattr("texture")?;
         x.extract()
     }
-    pub fn set_texture<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_texture<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
-        for<'a> &'a T: IntoPyObject<'py>,
+        &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("texture", v)
     }

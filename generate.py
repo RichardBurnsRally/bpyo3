@@ -391,12 +391,13 @@ class Prop:
             if isinstance(self.prop_type, Trait) and len(self.prop_type.concrete_impl_pyids) > 1:
                 # Use generic parameter for trait types (passed by reference to avoid clone)
                 # IntoPyObject is implemented on the reference, not the type itself
-                generic = "<T>"
-                param_type = "&T" if not self.nullable else "Option<&T>"
+                generic = "<'a, T>"
+                param_type = "&'a T" if not self.nullable else "Option<&'a T>"
                 writer.write(f"    {pub}fn set_{self.pyid}{generic}(&self, v: {param_type}) -> PyResult<()>")
                 writer.write(f"    where")
                 writer.write(f"        T: Is{self.prop_type.pyid}<'py>,")
-                writer.write(f"        for<'a> &'a T: IntoPyObject<'py>,")
+                writer.write(f"        &'a T: IntoPyObject<'py>,")
+                # writer.write(f"        for<'a: 'py> &'a T: IntoPyObject<'py>,")
                 writer.write(f"    {{")
             else:
                 param_type = self.arg_type()
@@ -486,9 +487,9 @@ class Function:
             generic_param_names.append(generic_name)
             where_clauses.append(f"{generic_name}: {trait_bound}")
             # Add IntoPyObject bound for references to enable passing &T to Python
-            where_clauses.append(f"for<'a> &'a {generic_name}: IntoPyObject<'py>")
+            where_clauses.append(f"&'a {generic_name}: IntoPyObject<'py>")
 
-        generic = f"<{', '.join(generic_param_names)}>" if generic_param_names else ""
+        generic = f"<'a, {', '.join(generic_param_names)}>" if generic_param_names else ""
 
         writer.write(f"    {pub}fn {self.rs_name()}{generic}(")
         writer.write(f"        &self,")
@@ -497,7 +498,7 @@ class Function:
                 continue
             if i in trait_generics:
                 generic_name, _ = trait_generics[i]
-                arg_type = f"&{generic_name}" if arg.is_required and arg.is_never_none else f"Option<&{generic_name}>"
+                arg_type = f"&'a {generic_name}" if arg.is_required and arg.is_never_none else f"Option<&'a {generic_name}>"
             else:
                 arg_type = arg.arg_type()
             writer.write(f"        {sanitise_rs_arg(arg.pyid)}: {arg_type},")

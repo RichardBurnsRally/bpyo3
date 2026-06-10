@@ -236,10 +236,10 @@ impl<'py> FluidFlowSettings<'py> {
         let x = self.bound().getattr("noise_texture")?;
         x.extract()
     }
-    pub fn set_noise_texture<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_noise_texture<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
-        for<'a> &'a T: IntoPyObject<'py>,
+        &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("noise_texture", v)
     }

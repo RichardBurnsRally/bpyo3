@@ -71,13 +71,13 @@ impl<'py> LineStyleThicknessModifiers<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    pub fn remove<T0>(
+    pub fn remove<'a, T0>(
         &self,
-        modifier: &T0,
+        modifier: &'a T0,
     ) -> PyResult<()>
     where
         T0: IsLineStyleThicknessModifier<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (

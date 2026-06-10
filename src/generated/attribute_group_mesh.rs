@@ -61,10 +61,10 @@ impl<'py> AttributeGroupMesh<'py> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    pub fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_active<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
     where
         T: IsAttribute<'py>,
-        for<'a> &'a T: IntoPyObject<'py>,
+        &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("active", v)
     }
@@ -79,10 +79,10 @@ impl<'py> AttributeGroupMesh<'py> {
         let x = self.bound().getattr("active_color")?;
         x.extract()
     }
-    pub fn set_active_color<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_active_color<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
     where
         T: IsAttribute<'py>,
-        for<'a> &'a T: IntoPyObject<'py>,
+        &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("active_color", v)
     }
@@ -114,7 +114,7 @@ impl<'py> AttributeGroupMesh<'py> {
     pub fn set_active_color_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("active_color_name", v)
     }
-    pub fn new<A>(
+    pub fn new<'a, A>(
         &self,
         name: &str,
         domain: AttributeDomainItems,
@@ -131,13 +131,13 @@ impl<'py> AttributeGroupMesh<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(A::unchecked_from_bound(result))
     }
-    pub fn remove<T0>(
+    pub fn remove<'a, T0>(
         &self,
-        attribute: &T0,
+        attribute: &'a T0,
     ) -> PyResult<()>
     where
         T0: IsAttribute<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (

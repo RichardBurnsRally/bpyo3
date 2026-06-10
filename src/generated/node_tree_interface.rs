@@ -72,10 +72,10 @@ impl<'py> NodeTreeInterface<'py> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    pub fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_active<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
     where
         T: IsNodeTreeInterfaceItem<'py>,
-        for<'a> &'a T: IntoPyObject<'py>,
+        &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("active", v)
     }
@@ -129,13 +129,13 @@ impl<'py> NodeTreeInterface<'py> {
         let result = self.bound().call_method("new_panel", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    pub fn copy<T0>(
+    pub fn copy<'a, T0>(
         &self,
-        item: &T0,
+        item: &'a T0,
     ) -> PyResult<(SomeNodeTreeInterfaceItem<'py>)>
     where
         T0: IsNodeTreeInterfaceItem<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
@@ -144,14 +144,14 @@ impl<'py> NodeTreeInterface<'py> {
         let result = self.bound().call_method("copy", args, None)?;
         Ok(result.extract()?)
     }
-    pub fn remove<T0>(
+    pub fn remove<'a, T0>(
         &self,
-        item: &T0,
+        item: &'a T0,
         move_content_to_parent: Option<bool>,
     ) -> PyResult<()>
     where
         T0: IsNodeTreeInterfaceItem<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
@@ -174,14 +174,14 @@ impl<'py> NodeTreeInterface<'py> {
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
-    pub fn move_<T0>(
+    pub fn move_<'a, T0>(
         &self,
-        item: &T0,
+        item: &'a T0,
         to_position: i64,
     ) -> PyResult<()>
     where
         T0: IsNodeTreeInterfaceItem<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
@@ -191,15 +191,15 @@ impl<'py> NodeTreeInterface<'py> {
         let result = self.bound().call_method("move", args, None)?;
         Ok(())
     }
-    pub fn move_to_parent<T0>(
+    pub fn move_to_parent<'a, T0>(
         &self,
-        item: &T0,
+        item: &'a T0,
         parent: &NodeTreeInterfacePanel<'py>,
         to_position: i64,
     ) -> PyResult<()>
     where
         T0: IsNodeTreeInterfaceItem<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (

@@ -429,10 +429,10 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("parent")?;
         x.extract()
     }
-    fn set_parent<T>(&self, v: Option<&T>) -> PyResult<()>
+    fn set_parent<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
     where
         T: IsNode<'py>,
-        for<'a> &'a T: IntoPyObject<'py>,
+        &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("parent", v)
     }
@@ -604,13 +604,13 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("socket_value_update", args, None)?;
         Ok(())
     }
-    fn poll_instance<T0>(
+    fn poll_instance<'a, T0>(
         &self,
-        node_tree: &T0,
+        node_tree: &'a T0,
     ) -> PyResult<(bool)>
     where
         T0: IsNodeTree<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
@@ -653,13 +653,13 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("init", args, None)?;
         Ok(())
     }
-    fn copy<T0>(
+    fn copy<'a, T0>(
         &self,
-        node: &T0,
+        node: &'a T0,
     ) -> PyResult<()>
     where
         T0: IsNode<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (

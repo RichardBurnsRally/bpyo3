@@ -57,18 +57,18 @@ impl<'py> NodeLinks<'py> {
   pub fn unbind(self) -> NodeLinksPy {
      NodeLinksPy(self.0.unbind())
   }
-    pub fn new<T0, T1>(
+    pub fn new<'a, T0, T1>(
         &self,
-        input: &T0,
-        output: &T1,
+        input: &'a T0,
+        output: &'a T1,
         verify_limits: Option<bool>,
         handle_dynamic_sockets: Option<bool>,
     ) -> PyResult<(NodeLink<'py>)>
     where
         T0: IsNodeSocket<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
         T1: IsNodeSocket<'py>,
-        for<'a> &'a T1: IntoPyObject<'py>,
+        &'a T1: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (

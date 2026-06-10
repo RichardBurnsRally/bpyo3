@@ -77,10 +77,10 @@ impl<'py> SequenceEditor<'py> {
         let x = self.bound().getattr("active_strip")?;
         x.extract()
     }
-    pub fn set_active_strip<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_active_strip<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
     where
         T: IsStrip<'py>,
-        for<'a> &'a T: IntoPyObject<'py>,
+        &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("active_strip", v)
     }
@@ -159,13 +159,13 @@ impl<'py> SequenceEditor<'py> {
         let x = self.bound().getattr("cache_final_size")?;
         x.extract()
     }
-    pub fn display_stack<T0>(
+    pub fn display_stack<'a, T0>(
         &self,
-        meta_sequence: &T0,
+        meta_sequence: &'a T0,
     ) -> PyResult<()>
     where
         T0: IsStrip<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (

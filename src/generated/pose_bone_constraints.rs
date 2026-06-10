@@ -61,14 +61,14 @@ impl<'py> PoseBoneConstraints<'py> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    pub fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_active<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
     where
         T: IsConstraint<'py>,
-        for<'a> &'a T: IntoPyObject<'py>,
+        &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("active", v)
     }
-    pub fn new<A>(
+    pub fn new<'a, A>(
         &self,
     ) -> PyResult<(A)>
     where
@@ -81,13 +81,13 @@ impl<'py> PoseBoneConstraints<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(A::unchecked_from_bound(result))
     }
-    pub fn remove<T0>(
+    pub fn remove<'a, T0>(
         &self,
-        constraint: &T0,
+        constraint: &'a T0,
     ) -> PyResult<()>
     where
         T0: IsConstraint<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
@@ -110,13 +110,13 @@ impl<'py> PoseBoneConstraints<'py> {
         let result = self.bound().call_method("move", args, None)?;
         Ok(())
     }
-    pub fn copy<T0>(
+    pub fn copy<'a, T0>(
         &self,
-        constraint: &T0,
+        constraint: &'a T0,
     ) -> PyResult<(SomeConstraint<'py>)>
     where
         T0: IsConstraint<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (

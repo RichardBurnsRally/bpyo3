@@ -62,10 +62,10 @@ impl<'py> NodesModifier<'py> {
         let x = self.bound().getattr("node_group")?;
         x.extract()
     }
-    pub fn set_node_group<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_node_group<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
     where
         T: IsNodeTree<'py>,
-        for<'a> &'a T: IntoPyObject<'py>,
+        &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("node_group", v)
     }

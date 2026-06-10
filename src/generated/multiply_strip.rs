@@ -67,10 +67,10 @@ impl<'py> MultiplyStrip<'py> {
         let x = self.bound().getattr("input_1")?;
         x.extract()
     }
-    pub fn set_input_1<T>(&self, v: &T) -> PyResult<()>
+    pub fn set_input_1<'a, T>(&self, v: &'a T) -> PyResult<()>
     where
         T: IsStrip<'py>,
-        for<'a> &'a T: IntoPyObject<'py>,
+        &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("input_1", v)
     }
@@ -78,10 +78,10 @@ impl<'py> MultiplyStrip<'py> {
         let x = self.bound().getattr("input_2")?;
         x.extract()
     }
-    pub fn set_input_2<T>(&self, v: &T) -> PyResult<()>
+    pub fn set_input_2<'a, T>(&self, v: &'a T) -> PyResult<()>
     where
         T: IsStrip<'py>,
-        for<'a> &'a T: IntoPyObject<'py>,
+        &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("input_2", v)
     }

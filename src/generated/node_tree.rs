@@ -229,13 +229,13 @@ pub trait IsNodeTree<'py>: IsID<'py> {
         let result = self.bound().call_method("interface_update", args, None)?;
         Ok(())
     }
-    fn contains_tree<T0>(
+    fn contains_tree<'a, T0>(
         &self,
-        sub_tree: &T0,
+        sub_tree: &'a T0,
     ) -> PyResult<(bool)>
     where
         T0: IsNodeTree<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (

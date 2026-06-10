@@ -148,14 +148,14 @@ impl<'py> SpaceFileBrowser<'py> {
     pub fn set_recent_folders_active(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("recent_folders_active", v)
     }
-    pub fn activate_asset_by_id<T0>(
+    pub fn activate_asset_by_id<'a, T0>(
         &self,
-        id_to_activate: &T0,
+        id_to_activate: &'a T0,
         deferred: Option<bool>,
     ) -> PyResult<()>
     where
         T0: IsID<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (

@@ -133,10 +133,10 @@ impl<'py> DriverTarget<'py> {
         let x = self.bound().getattr("id")?;
         x.extract()
     }
-    pub fn set_id<T>(&self, v: Option<&T>) -> PyResult<()>
+    pub fn set_id<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
     where
         T: IsID<'py>,
-        for<'a> &'a T: IntoPyObject<'py>,
+        &'a T: IntoPyObject<'py>,
     {
         self.bound().setattr("id", v)
     }

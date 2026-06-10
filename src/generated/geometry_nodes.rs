@@ -57,7 +57,7 @@ impl<'py> GeometryNodes<'py> {
   pub fn unbind(self) -> GeometryNodesPy {
      GeometryNodesPy(self.0.unbind())
   }
-    pub fn new<A>(
+    pub fn new<'a, A>(
         &self,
     ) -> PyResult<(A)>
     where

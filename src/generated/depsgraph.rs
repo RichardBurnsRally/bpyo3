@@ -152,13 +152,13 @@ impl<'py> Depsgraph<'py> {
         let result = self.bound().call_method("update", args, None)?;
         Ok(())
     }
-    pub fn id_eval_get<T0>(
+    pub fn id_eval_get<'a, T0>(
         &self,
-        id: &T0,
+        id: &'a T0,
     ) -> PyResult<(SomeID<'py>)>
     where
         T0: IsID<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (

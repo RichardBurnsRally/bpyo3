@@ -410,16 +410,16 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("override_create", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn override_hierarchy_create<T0>(
+    fn override_hierarchy_create<'a, T0>(
         &self,
         scene: &Scene<'py>,
         view_layer: &ViewLayer<'py>,
-        reference: Option<&T0>,
+        reference: Option<&'a T0>,
         do_fully_editable: Option<bool>,
     ) -> PyResult<(SomeID<'py>)>
     where
         T0: IsID<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
@@ -446,13 +446,13 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("user_clear", args, None)?;
         Ok(())
     }
-    fn user_remap<T0>(
+    fn user_remap<'a, T0>(
         &self,
-        new_id: &T0,
+        new_id: &'a T0,
     ) -> PyResult<()>
     where
         T0: IsID<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
@@ -484,13 +484,13 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("make_local", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn user_of_id<T0>(
+    fn user_of_id<'a, T0>(
         &self,
-        id: &T0,
+        id: &'a T0,
     ) -> PyResult<(i64)>
     where
         T0: IsID<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (

@@ -57,14 +57,14 @@ impl<'py> BlendDataObjects<'py> {
   pub fn unbind(self) -> BlendDataObjectsPy {
      BlendDataObjectsPy(self.0.unbind())
   }
-    pub fn new<T0>(
+    pub fn new<'a: 'py, T0>(
         &self,
         name: &str,
-        object_data: Option<&T0>,
+        object_data: Option<&'a T0>,
     ) -> PyResult<(Object<'py>)>
     where
         T0: IsID<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (

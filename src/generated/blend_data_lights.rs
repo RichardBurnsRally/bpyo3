@@ -57,7 +57,7 @@ impl<'py> BlendDataLights<'py> {
   pub fn unbind(self) -> BlendDataLightsPy {
      BlendDataLightsPy(self.0.unbind())
   }
-    pub fn new<A>(
+    pub fn new<'a, A>(
         &self,
         name: &str,
     ) -> PyResult<(A)>
@@ -72,16 +72,16 @@ impl<'py> BlendDataLights<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(A::unchecked_from_bound(result))
     }
-    pub fn remove<T0>(
+    pub fn remove<'a, T0>(
         &self,
-        light: &T0,
+        light: &'a T0,
         do_unlink: Option<bool>,
         do_id_user: Option<bool>,
         do_ui_user: Option<bool>,
     ) -> PyResult<()>
     where
         T0: IsLight<'py>,
-        for<'a> &'a T0: IntoPyObject<'py>,
+        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
