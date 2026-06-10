@@ -1172,9 +1172,9 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_ID_tabs", args, Some(&kwargs))?;
         Ok(())
     }
-    pub fn template_action<'a, T0>(
+    pub fn template_action<T0>(
         &self,
-        id: &'a T0,
+        id: &T0,
         new: Option<&str>,
         unlink: Option<&str>,
         text: Option<&str>,
@@ -1183,11 +1183,10 @@ impl<'py> UILayout<'py> {
     ) -> PyResult<()>
     where
         T0: IsID<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            id,
+            id.bound(),
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = new {
@@ -1294,24 +1293,23 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_search_preview", args, Some(&kwargs))?;
         Ok(())
     }
-    pub fn template_path_builder<'a, T0>(
+    pub fn template_path_builder<T0>(
         &self,
         data: &AnyType<'py>,
         property: &str,
-        root: &'a T0,
+        root: &T0,
         text: Option<&str>,
         text_ctxt: Option<&str>,
         translate: Option<bool>,
     ) -> PyResult<()>
     where
         T0: IsID<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
             data,
             property,
-            root,
+            root.bound(),
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = text {
@@ -1412,50 +1410,46 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_greasepencil_color", args, Some(&kwargs))?;
         Ok(())
     }
-    pub fn template_constraint_header<'a, T0>(
+    pub fn template_constraint_header<T0>(
         &self,
-        data: &'a T0,
+        data: &T0,
     ) -> PyResult<()>
     where
         T0: IsConstraint<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            data,
+            data.bound(),
         );
         let result = self.bound().call_method("template_constraint_header", args, None)?;
         Ok(())
     }
-    pub fn template_preview<'a, T0, T1, T2>(
+    pub fn template_preview<T0, T1, T2>(
         &self,
-        id: &'a T0,
+        id: &T0,
         show_buttons: Option<bool>,
-        parent: Option<&'a T1>,
-        slot: Option<&'a T2>,
+        parent: Option<&T1>,
+        slot: Option<&T2>,
         preview_id: Option<&str>,
     ) -> PyResult<()>
     where
         T0: IsID<'py>,
-        &'a T0: IntoPyObject<'py>,
         T1: IsID<'py>,
-        &'a T1: IntoPyObject<'py>,
         T2: IsTextureSlot<'py>,
-        &'a T2: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            id,
+            id.bound(),
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = show_buttons {
             kwargs.set_item("show_buttons", v)?;
         }
         if let Some(v) = parent {
-            kwargs.set_item("parent", v)?;
+            kwargs.set_item("parent", v.bound())?;
         }
         if let Some(v) = slot {
-            kwargs.set_item("slot", v)?;
+            kwargs.set_item("slot", v.bound())?;
         }
         if let Some(v) = preview_id {
             kwargs.set_item("preview_id", v)?;
@@ -1974,48 +1968,42 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_status_info", args, None)?;
         Ok(())
     }
-    pub fn template_node_link<'a, T0, T1, T2>(
+    pub fn template_node_link<T0, T1, T2>(
         &self,
-        ntree: &'a T0,
-        node: &'a T1,
-        socket: &'a T2,
+        ntree: &T0,
+        node: &T1,
+        socket: &T2,
     ) -> PyResult<()>
     where
         T0: IsNodeTree<'py>,
-        &'a T0: IntoPyObject<'py>,
         T1: IsNode<'py>,
-        &'a T1: IntoPyObject<'py>,
         T2: IsNodeSocket<'py>,
-        &'a T2: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            ntree,
-            node,
-            socket,
+            ntree.bound(),
+            node.bound(),
+            socket.bound(),
         );
         let result = self.bound().call_method("template_node_link", args, None)?;
         Ok(())
     }
-    pub fn template_node_view<'a, T0, T1, T2>(
+    pub fn template_node_view<T0, T1, T2>(
         &self,
-        ntree: &'a T0,
-        node: &'a T1,
-        socket: &'a T2,
+        ntree: &T0,
+        node: &T1,
+        socket: &T2,
     ) -> PyResult<()>
     where
         T0: IsNodeTree<'py>,
-        &'a T0: IntoPyObject<'py>,
         T1: IsNode<'py>,
-        &'a T1: IntoPyObject<'py>,
         T2: IsNodeSocket<'py>,
-        &'a T2: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            ntree,
-            node,
-            socket,
+            ntree.bound(),
+            node.bound(),
+            socket.bound(),
         );
         let result = self.bound().call_method("template_node_view", args, None)?;
         Ok(())
@@ -2323,17 +2311,16 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method("template_node_tree_interface", args, None)?;
         Ok(())
     }
-    pub fn template_node_inputs<'a, T0>(
+    pub fn template_node_inputs<T0>(
         &self,
-        node: &'a T0,
+        node: &T0,
     ) -> PyResult<()>
     where
         T0: IsNode<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            node,
+            node.bound(),
         );
         let result = self.bound().call_method("template_node_inputs", args, None)?;
         Ok(())

@@ -21,6 +21,9 @@ pub enum NodeSocketDisplayShape {
     CircleDot,
     SquareDot,
     DiamondDot,
+    Line,
+    VolumeGrid,
+    List,
 }
 impl NodeSocketDisplayShape {
     fn to_py_name(self) -> &'static str {
@@ -31,6 +34,9 @@ impl NodeSocketDisplayShape {
             Self::CircleDot => "CIRCLE_DOT",
             Self::SquareDot => "SQUARE_DOT",
             Self::DiamondDot => "DIAMOND_DOT",
+            Self::Line => "LINE",
+            Self::VolumeGrid => "VOLUME_GRID",
+            Self::List => "LIST",
         }
     }
 }
@@ -45,6 +51,9 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeSocketDisplayShape {
             "CIRCLE_DOT" => Ok(Self::CircleDot),
             "SQUARE_DOT" => Ok(Self::SquareDot),
             "DIAMOND_DOT" => Ok(Self::DiamondDot),
+            "LINE" => Ok(Self::Line),
+            "VOLUME_GRID" => Ok(Self::VolumeGrid),
+            "LIST" => Ok(Self::List),
             _ => Err(PyValueError::new_err("invalid NodeSocketDisplayShape")),
         }
     }

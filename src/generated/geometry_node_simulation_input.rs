@@ -64,17 +64,16 @@ impl<'py> GeometryNodeSimulationInput<'py> {
         let x = self.bound().getattr("paired_output")?;
         x.extract()
     }
-    pub fn pair_with_output<'a, T0>(
+    pub fn pair_with_output<T0>(
         &self,
-        output_node: &'a T0,
+        output_node: &T0,
     ) -> PyResult<(bool)>
     where
         T0: IsNodeInternal<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            output_node,
+            output_node.bound(),
         );
         let result = self.bound().call_method("pair_with_output", args, None)?;
         Ok(result.extract()?)

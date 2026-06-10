@@ -57,7 +57,7 @@ impl<'py> CompositorNodes<'py> {
   pub fn unbind(self) -> CompositorNodesPy {
      CompositorNodesPy(self.0.unbind())
   }
-    pub fn new<'a, A>(
+    pub fn new<A>(
         &self,
     ) -> PyResult<(A)>
     where

@@ -61,12 +61,11 @@ impl<'py> MaskParent<'py> {
         let x = self.bound().getattr("id")?;
         x.extract()
     }
-    pub fn set_id<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
+    pub fn set_id<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsID<'py>,
-        &'a T: IntoPyObject<'py>,
     {
-        self.bound().setattr("id", v)
+        self.bound().setattr("id", v.map(|x| x.bound()))
     }
     pub fn get_id_type(&self) -> PyResult<MaskParentIdType> {
         let x = self.bound().getattr("id_type")?;

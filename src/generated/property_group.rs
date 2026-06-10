@@ -130,7 +130,6 @@ pub enum SomePropertyGroup<'py> {
     CyclesVisibilitySettings(CyclesVisibilitySettings<'py>),
     CyclesWorldSettings(CyclesWorldSettings<'py>),
     GLTF2_filter_action(GLTF2_filter_action<'py>),
-    NWPrincipledPreferences(NWPrincipledPreferences<'py>),
     NodeSetting(NodeSetting<'py>),
     OperatorFileListElement(OperatorFileListElement<'py>),
     OperatorMousePath(OperatorMousePath<'py>),
@@ -207,9 +206,6 @@ impl<'py> BpyStruct<'py> for SomePropertyGroup<'py> {
         }
         if typ == GLTF2_filter_action::PYTHON_TYPE {
             return Self::GLTF2_filter_action(GLTF2_filter_action::unchecked_from_bound(raw));
-        }
-        if typ == NWPrincipledPreferences::PYTHON_TYPE {
-            return Self::NWPrincipledPreferences(NWPrincipledPreferences::unchecked_from_bound(raw));
         }
         if typ == NodeSetting::PYTHON_TYPE {
             return Self::NodeSetting(NodeSetting::unchecked_from_bound(raw));
@@ -308,7 +304,6 @@ impl<'py> BpyStruct<'py> for SomePropertyGroup<'py> {
             Self::CyclesVisibilitySettings(x) => x.bound(),
             Self::CyclesWorldSettings(x) => x.bound(),
             Self::GLTF2_filter_action(x) => x.bound(),
-            Self::NWPrincipledPreferences(x) => x.bound(),
             Self::NodeSetting(x) => x.bound(),
             Self::OperatorFileListElement(x) => x.bound(),
             Self::OperatorMousePath(x) => x.bound(),
@@ -359,7 +354,6 @@ impl<'py> IntoPyObject<'py> for SomePropertyGroup<'py> {
             Self::CyclesVisibilitySettings(x) => x.into_pyobject(py),
             Self::CyclesWorldSettings(x) => x.into_pyobject(py),
             Self::GLTF2_filter_action(x) => x.into_pyobject(py),
-            Self::NWPrincipledPreferences(x) => x.into_pyobject(py),
             Self::NodeSetting(x) => x.into_pyobject(py),
             Self::OperatorFileListElement(x) => x.into_pyobject(py),
             Self::OperatorMousePath(x) => x.into_pyobject(py),
@@ -409,7 +403,6 @@ impl<'py> FromPyObject<'_, 'py> for SomePropertyGroup<'py> {
             "CyclesVisibilitySettings" => Ok(Self::CyclesVisibilitySettings(ob.extract()?)),
             "CyclesWorldSettings" => Ok(Self::CyclesWorldSettings(ob.extract()?)),
             "GLTF2_filter_action" => Ok(Self::GLTF2_filter_action(ob.extract()?)),
-            "NWPrincipledPreferences" => Ok(Self::NWPrincipledPreferences(ob.extract()?)),
             "NodeSetting" => Ok(Self::NodeSetting(ob.extract()?)),
             "OperatorFileListElement" => Ok(Self::OperatorFileListElement(ob.extract()?)),
             "OperatorMousePath" => Ok(Self::OperatorMousePath(ob.extract()?)),

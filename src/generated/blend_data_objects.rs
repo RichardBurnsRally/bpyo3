@@ -57,19 +57,18 @@ impl<'py> BlendDataObjects<'py> {
   pub fn unbind(self) -> BlendDataObjectsPy {
      BlendDataObjectsPy(self.0.unbind())
   }
-    pub fn new<'a: 'py, T0>(
+    pub fn new<T0>(
         &self,
         name: &str,
-        object_data: Option<&'a T0>,
+        object_data: Option<&T0>,
     ) -> PyResult<(Object<'py>)>
     where
         T0: IsID<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
             name,
-            object_data,
+            object_data.map(|x| x.bound()),
         );
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)

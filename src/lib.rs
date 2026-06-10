@@ -19,11 +19,11 @@ impl<'py> Bpy<'py> {
         let bpy = PyModule::import(py, "bpy")?;
         Ok(Bpy(bpy))
     }
-    pub fn data(&self) -> PyResult<BlendData> {
+    pub fn data(&self) -> PyResult<BlendData<'py>> {
         let data = self.0.getattr("data")?;
         Ok(BlendData(data))
     }
-    pub fn context(&self) -> PyResult<Context> {
+    pub fn context(&self) -> PyResult<Context<'py>> {
         let context = self.0.getattr("context")?;
         Ok(Context(context))
     }

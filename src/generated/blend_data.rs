@@ -240,17 +240,16 @@ impl<'py> BlendData<'py> {
         let x = self.bound().getattr("colorspace")?;
         x.extract()
     }
-    pub fn pack_linked_ids_hierarchy<'a, T0>(
+    pub fn pack_linked_ids_hierarchy<T0>(
         &self,
-        root_id: &'a T0,
+        root_id: &T0,
     ) -> PyResult<(SomeID<'py>)>
     where
         T0: IsID<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            root_id,
+            root_id.bound(),
         );
         let result = self.bound().call_method("pack_linked_ids_hierarchy", args, None)?;
         Ok(result.extract()?)

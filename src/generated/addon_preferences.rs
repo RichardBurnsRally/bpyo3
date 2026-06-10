@@ -86,8 +86,6 @@ pub trait IsAddonPreferences<'py>: BpyStruct<'py> {
 pub enum SomeAddonPreferences<'py> {
     CyclesPreferences(CyclesPreferences<'py>),
     GLTF_AddonPreferences(GLTF_AddonPreferences<'py>),
-    IV_Preferences(IV_Preferences<'py>),
-    NWNodeWrangler(NWNodeWrangler<'py>),
     RBRAddonPreferences(RBRAddonPreferences<'py>),
 }
 impl<'py> IsAddonPreferences<'py> for SomeAddonPreferences<'py> {}
@@ -101,12 +99,6 @@ impl<'py> BpyStruct<'py> for SomeAddonPreferences<'py> {
         if typ == GLTF_AddonPreferences::PYTHON_TYPE {
             return Self::GLTF_AddonPreferences(GLTF_AddonPreferences::unchecked_from_bound(raw));
         }
-        if typ == IV_Preferences::PYTHON_TYPE {
-            return Self::IV_Preferences(IV_Preferences::unchecked_from_bound(raw));
-        }
-        if typ == NWNodeWrangler::PYTHON_TYPE {
-            return Self::NWNodeWrangler(NWNodeWrangler::unchecked_from_bound(raw));
-        }
         if typ == RBRAddonPreferences::PYTHON_TYPE {
             return Self::RBRAddonPreferences(RBRAddonPreferences::unchecked_from_bound(raw));
         }
@@ -116,8 +108,6 @@ impl<'py> BpyStruct<'py> for SomeAddonPreferences<'py> {
         match self {
             Self::CyclesPreferences(x) => x.bound(),
             Self::GLTF_AddonPreferences(x) => x.bound(),
-            Self::IV_Preferences(x) => x.bound(),
-            Self::NWNodeWrangler(x) => x.bound(),
             Self::RBRAddonPreferences(x) => x.bound(),
         }
     }
@@ -130,8 +120,6 @@ impl<'py> IntoPyObject<'py> for SomeAddonPreferences<'py> {
         match self {
             Self::CyclesPreferences(x) => x.into_pyobject(py),
             Self::GLTF_AddonPreferences(x) => x.into_pyobject(py),
-            Self::IV_Preferences(x) => x.into_pyobject(py),
-            Self::NWNodeWrangler(x) => x.into_pyobject(py),
             Self::RBRAddonPreferences(x) => x.into_pyobject(py),
         }
     }
@@ -143,8 +131,6 @@ impl<'py> FromPyObject<'_, 'py> for SomeAddonPreferences<'py> {
         match ty.name()?.extract::<String>()?.as_ref() {
             "CyclesPreferences" => Ok(Self::CyclesPreferences(ob.extract()?)),
             "GLTF_AddonPreferences" => Ok(Self::GLTF_AddonPreferences(ob.extract()?)),
-            "IV_Preferences" => Ok(Self::IV_Preferences(ob.extract()?)),
-            "NWNodeWrangler" => Ok(Self::NWNodeWrangler(ob.extract()?)),
             "RBRAddonPreferences" => Ok(Self::RBRAddonPreferences(ob.extract()?)),
             _ => Err(PyValueError::new_err("invalid AddonPreferences")),
         }

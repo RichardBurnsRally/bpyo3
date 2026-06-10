@@ -80,17 +80,16 @@ impl<'py> NodeOutputs<'py> {
         let result = self.bound().call_method("new", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    pub fn remove<'a, T0>(
+    pub fn remove<T0>(
         &self,
-        socket: &'a T0,
+        socket: &T0,
     ) -> PyResult<()>
     where
         T0: IsNodeSocket<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            socket,
+            socket.bound(),
         );
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())

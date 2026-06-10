@@ -410,16 +410,15 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("override_create", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn override_hierarchy_create<'a, T0>(
+    fn override_hierarchy_create<T0>(
         &self,
         scene: &Scene<'py>,
         view_layer: &ViewLayer<'py>,
-        reference: Option<&'a T0>,
+        reference: Option<&T0>,
         do_fully_editable: Option<bool>,
     ) -> PyResult<(SomeID<'py>)>
     where
         T0: IsID<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
@@ -428,7 +427,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = reference {
-            kwargs.set_item("reference", v)?;
+            kwargs.set_item("reference", v.bound())?;
         }
         if let Some(v) = do_fully_editable {
             kwargs.set_item("do_fully_editable", v)?;
@@ -446,17 +445,16 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("user_clear", args, None)?;
         Ok(())
     }
-    fn user_remap<'a, T0>(
+    fn user_remap<T0>(
         &self,
-        new_id: &'a T0,
+        new_id: &T0,
     ) -> PyResult<()>
     where
         T0: IsID<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            new_id,
+            new_id.bound(),
         );
         let result = self.bound().call_method("user_remap", args, None)?;
         Ok(())
@@ -484,17 +482,16 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("make_local", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn user_of_id<'a, T0>(
+    fn user_of_id<T0>(
         &self,
-        id: &'a T0,
+        id: &T0,
     ) -> PyResult<(i64)>
     where
         T0: IsID<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            id,
+            id.bound(),
         );
         let result = self.bound().call_method("user_of_id", args, None)?;
         Ok(result.extract()?)

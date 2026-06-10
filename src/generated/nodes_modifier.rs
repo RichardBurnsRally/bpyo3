@@ -62,12 +62,11 @@ impl<'py> NodesModifier<'py> {
         let x = self.bound().getattr("node_group")?;
         x.extract()
     }
-    pub fn set_node_group<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
+    pub fn set_node_group<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNodeTree<'py>,
-        &'a T: IntoPyObject<'py>,
     {
-        self.bound().setattr("node_group", v)
+        self.bound().setattr("node_group", v.map(|x| x.bound()))
     }
     pub fn get_bake_directory(&self) -> PyResult<String> {
         let x = self.bound().getattr("bake_directory")?;

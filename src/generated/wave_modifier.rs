@@ -202,12 +202,11 @@ impl<'py> WaveModifier<'py> {
         let x = self.bound().getattr("texture")?;
         x.extract()
     }
-    pub fn set_texture<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
+    pub fn set_texture<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
-        &'a T: IntoPyObject<'py>,
     {
-        self.bound().setattr("texture", v)
+        self.bound().setattr("texture", v.map(|x| x.bound()))
     }
     pub fn get_texture_coords(&self) -> PyResult<WaveModifierTextureCoords> {
         let x = self.bound().getattr("texture_coords")?;

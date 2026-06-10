@@ -60,5 +60,5 @@ impl<'py> SurfaceModifier<'py> {
   }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for SurfaceModifier<'py> {
-    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::SurfaceDeform;
+    const INTO_ITEMS: ObjectModifierTypeItems = ObjectModifierTypeItems::Surface;
 }

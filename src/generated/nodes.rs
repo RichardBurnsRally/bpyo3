@@ -61,24 +61,22 @@ impl<'py> Nodes<'py> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
-    pub fn set_active<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
+    pub fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNode<'py>,
-        &'a T: IntoPyObject<'py>,
     {
-        self.bound().setattr("active", v)
+        self.bound().setattr("active", v.map(|x| x.bound()))
     }
-    pub fn remove<'a, T0>(
+    pub fn remove<T0>(
         &self,
-        node: &'a T0,
+        node: &T0,
     ) -> PyResult<()>
     where
         T0: IsNode<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            node,
+            node.bound(),
         );
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())

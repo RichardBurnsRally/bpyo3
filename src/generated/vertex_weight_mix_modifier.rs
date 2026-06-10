@@ -146,12 +146,11 @@ impl<'py> VertexWeightMixModifier<'py> {
         let x = self.bound().getattr("mask_texture")?;
         x.extract()
     }
-    pub fn set_mask_texture<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
+    pub fn set_mask_texture<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
-        &'a T: IntoPyObject<'py>,
     {
-        self.bound().setattr("mask_texture", v)
+        self.bound().setattr("mask_texture", v.map(|x| x.bound()))
     }
     pub fn get_mask_tex_use_channel(&self) -> PyResult<VertexWeightMixModifierMaskTexUseChannel> {
         let x = self.bound().getattr("mask_tex_use_channel")?;

@@ -67,22 +67,20 @@ impl<'py> AlphaOverStrip<'py> {
         let x = self.bound().getattr("input_1")?;
         x.extract()
     }
-    pub fn set_input_1<'a, T>(&self, v: &'a T) -> PyResult<()>
+    pub fn set_input_1<T>(&self, v: &T) -> PyResult<()>
     where
         T: IsStrip<'py>,
-        &'a T: IntoPyObject<'py>,
     {
-        self.bound().setattr("input_1", v)
+        self.bound().setattr("input_1", v.bound())
     }
     pub fn get_input_2(&self) -> PyResult<SomeStrip<'py>> {
         let x = self.bound().getattr("input_2")?;
         x.extract()
     }
-    pub fn set_input_2<'a, T>(&self, v: &'a T) -> PyResult<()>
+    pub fn set_input_2<T>(&self, v: &T) -> PyResult<()>
     where
         T: IsStrip<'py>,
-        &'a T: IntoPyObject<'py>,
     {
-        self.bound().setattr("input_2", v)
+        self.bound().setattr("input_2", v.bound())
     }
 }

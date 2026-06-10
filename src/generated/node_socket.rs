@@ -380,40 +380,38 @@ pub trait IsNodeSocket<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("bl_system_properties_get", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-    fn draw<'a, T0>(
+    fn draw<T0>(
         &self,
         context: &Context<'py>,
         layout: &UILayout<'py>,
-        node: &'a T0,
+        node: &T0,
         text: &str,
     ) -> PyResult<()>
     where
         T0: IsNode<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
             context,
             layout,
-            node,
+            node.bound(),
             text,
         );
         let result = self.bound().call_method("draw", args, None)?;
         Ok(())
     }
-    fn draw_color<'a, T0>(
+    fn draw_color<T0>(
         &self,
         context: &Context<'py>,
-        node: &'a T0,
+        node: &T0,
     ) -> PyResult<([f32; 4])>
     where
         T0: IsNode<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
             context,
-            node,
+            node.bound(),
         );
         let result = self.bound().call_method("draw_color", args, None)?;
         Ok(result.extract()?)

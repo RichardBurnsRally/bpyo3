@@ -71,9 +71,9 @@ impl<'py> KeyingSetPaths<'py> {
     pub fn set_active_index(&self, v: i64) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
-    pub fn add<'a, T0>(
+    pub fn add<T0>(
         &self,
-        target_id: &'a T0,
+        target_id: &T0,
         data_path: &str,
         index: Option<i64>,
         group_method: Option<KeyingsetPathGroupingItems>,
@@ -81,11 +81,10 @@ impl<'py> KeyingSetPaths<'py> {
     ) -> PyResult<(KeyingSetPath<'py>)>
     where
         T0: IsID<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            target_id,
+            target_id.bound(),
             data_path,
         );
         let kwargs = PyDict::new(py);

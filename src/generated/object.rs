@@ -1201,12 +1201,11 @@ impl<'py> Object<'py> {
         let x = self.bound().getattr("data")?;
         x.extract()
     }
-    pub fn set_data<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
+    pub fn set_data<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsID<'py>,
-        &'a T: IntoPyObject<'py>,
     {
-        self.bound().setattr("data", v)
+        self.bound().setattr("data", v.map(|x| x.bound()))
     }
     pub fn get_type(&self) -> PyResult<ObjectTypeItems> {
         let x = self.bound().getattr("type")?;

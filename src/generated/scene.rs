@@ -40,7 +40,6 @@ pub enum GetSceneTarget {
     AudioDopplerSpeed(Vec<f32>),
     AudioDopplerFactor(Vec<f32>),
     AudioVolume(Vec<f32>),
-    Nwsourcesocket(Vec<i64>),
 }
 pub enum SetSceneTarget {
     FrameCurrent(Vec<i64>),
@@ -67,7 +66,6 @@ pub enum SetSceneTarget {
     AudioDopplerSpeed(Vec<f32>),
     AudioDopplerFactor(Vec<f32>),
     AudioVolume(Vec<f32>),
-    Nwsourcesocket(Vec<i64>),
 }
 impl<'py> HasBpyPropCollectionTargets for Scene<'py> {
     type GetTarget = GetSceneTarget;
@@ -102,7 +100,6 @@ impl BpyPropCollectionTarget for GetSceneTarget {
             Self::AudioDopplerSpeed(_) => "audio_doppler_speed".into(),
             Self::AudioDopplerFactor(_) => "audio_doppler_factor".into(),
             Self::AudioVolume(_) => "audio_volume".into(),
-            Self::Nwsourcesocket(_) => "NWSourceSocket".into(),
         }
     }
     fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
@@ -133,7 +130,6 @@ impl BpyPropCollectionTarget for GetSceneTarget {
             Self::AudioDopplerSpeed(v) => PyList::new(py, v),
             Self::AudioDopplerFactor(v) => PyList::new(py, v),
             Self::AudioVolume(v) => PyList::new(py, v),
-            Self::Nwsourcesocket(v) => PyList::new(py, v),
         }
     }
     fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
@@ -243,10 +239,6 @@ impl BpyPropCollectionTarget for GetSceneTarget {
                 *v = py.extract()?;
                 Ok(())
             },
-            Self::Nwsourcesocket(v) => {
-                *v = py.extract()?;
-                Ok(())
-            },
         }
     }
 }
@@ -277,7 +269,6 @@ impl BpyPropCollectionTarget for SetSceneTarget {
             Self::AudioDopplerSpeed(_) => "audio_doppler_speed".into(),
             Self::AudioDopplerFactor(_) => "audio_doppler_factor".into(),
             Self::AudioVolume(_) => "audio_volume".into(),
-            Self::Nwsourcesocket(_) => "NWSourceSocket".into(),
         }
     }
     fn to_pylist<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
@@ -306,7 +297,6 @@ impl BpyPropCollectionTarget for SetSceneTarget {
             Self::AudioDopplerSpeed(v) => PyList::new(py, v),
             Self::AudioDopplerFactor(v) => PyList::new(py, v),
             Self::AudioVolume(v) => PyList::new(py, v),
-            Self::Nwsourcesocket(v) => PyList::new(py, v),
         }
     }
     fn set_from_pylist<'py>(&mut self, py: Bound<'py, PyList>) -> PyResult<()> {
@@ -405,10 +395,6 @@ impl BpyPropCollectionTarget for SetSceneTarget {
                 Ok(())
             },
             Self::AudioVolume(v) => {
-                *v = py.extract()?;
-                Ok(())
-            },
-            Self::Nwsourcesocket(v) => {
                 *v = py.extract()?;
                 Ok(())
             },
@@ -635,12 +621,11 @@ impl<'py> Scene<'py> {
         let x = self.bound().getattr("compositing_node_group")?;
         x.extract()
     }
-    pub fn set_compositing_node_group<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
+    pub fn set_compositing_node_group<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNodeTree<'py>,
-        &'a T: IntoPyObject<'py>,
     {
-        self.bound().setattr("compositing_node_group", v)
+        self.bound().setattr("compositing_node_group", v.map(|x| x.bound()))
     }
     pub fn get_use_nodes(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_nodes")?;
@@ -817,34 +802,6 @@ impl<'py> Scene<'py> {
     }
     pub fn set_rbr_addon_version(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("rbr_addon_version", v)
-    }
-    pub fn get_NWBusyDrawing(&self) -> PyResult<String> {
-        let x = self.bound().getattr("NWBusyDrawing")?;
-        x.extract()
-    }
-    pub fn set_NWBusyDrawing(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("NWBusyDrawing", v)
-    }
-    pub fn get_NWLazySource(&self) -> PyResult<String> {
-        let x = self.bound().getattr("NWLazySource")?;
-        x.extract()
-    }
-    pub fn set_NWLazySource(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("NWLazySource", v)
-    }
-    pub fn get_NWLazyTarget(&self) -> PyResult<String> {
-        let x = self.bound().getattr("NWLazyTarget")?;
-        x.extract()
-    }
-    pub fn set_NWLazyTarget(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("NWLazyTarget", v)
-    }
-    pub fn get_NWSourceSocket(&self) -> PyResult<i64> {
-        let x = self.bound().getattr("NWSourceSocket")?;
-        x.extract()
-    }
-    pub fn set_NWSourceSocket(&self, v: i64) -> PyResult<()> {
-        self.bound().setattr("NWSourceSocket", v)
     }
     pub fn statistics(
         &self,

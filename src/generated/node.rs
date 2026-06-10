@@ -429,12 +429,11 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("parent")?;
         x.extract()
     }
-    fn set_parent<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
+    fn set_parent<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNode<'py>,
-        &'a T: IntoPyObject<'py>,
     {
-        self.bound().setattr("parent", v)
+        self.bound().setattr("parent", v.map(|x| x.bound()))
     }
     fn get_warning_propagation(&self) -> PyResult<NodeWarningPropagation> {
         let x = self.bound().getattr("warning_propagation")?;
@@ -604,17 +603,16 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("socket_value_update", args, None)?;
         Ok(())
     }
-    fn poll_instance<'a, T0>(
+    fn poll_instance<T0>(
         &self,
-        node_tree: &'a T0,
+        node_tree: &T0,
     ) -> PyResult<(bool)>
     where
         T0: IsNodeTree<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            node_tree,
+            node_tree.bound(),
         );
         let result = self.bound().call_method("poll_instance", args, None)?;
         Ok(result.extract()?)
@@ -653,17 +651,16 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("init", args, None)?;
         Ok(())
     }
-    fn copy<'a, T0>(
+    fn copy<T0>(
         &self,
-        node: &'a T0,
+        node: &T0,
     ) -> PyResult<()>
     where
         T0: IsNode<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            node,
+            node.bound(),
         );
         let result = self.bound().call_method("copy", args, None)?;
         Ok(())

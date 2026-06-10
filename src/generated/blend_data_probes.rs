@@ -71,20 +71,19 @@ impl<'py> BlendDataProbes<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    pub fn remove<'a, T0>(
+    pub fn remove<T0>(
         &self,
-        lightprobe: &'a T0,
+        lightprobe: &T0,
         do_unlink: Option<bool>,
         do_id_user: Option<bool>,
         do_ui_user: Option<bool>,
     ) -> PyResult<()>
     where
         T0: IsLightProbe<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            lightprobe,
+            lightprobe.bound(),
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = do_unlink {

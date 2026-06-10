@@ -1,0 +1,118 @@
+//! Smoke test against a real blender, via the `bpy` pip module in .venv.
+//! Run with ./test.sh (needs PYO3_PYTHON and a target matching the wheel's
+//! architecture). Runs as a plain main() because bpy must stay on the main
+//! thread and blender only initializes once per process.
+
+use bpyo3::*;
+use pyo3::prelude::*;
+
+fn main() {
+    Python::initialize();
+    let code = match Python::attach(run) {
+        Ok(()) => {
+            println!("smoke test passed");
+            0
+        }
+        Err(e) => {
+            eprintln!("smoke test FAILED: {e}");
+            1
+        }
+    };
+    // Skip atexit handlers: blender does not tear down cleanly when
+    // embedded (it segfaults after the test has already finished).
+    unsafe { libc::_exit(code) }
+}
+
+fn run(py: Python<'_>) -> PyResult<()> {
+    // Make the venv (which holds the bpy wheel) importable from the
+    // embedded interpreter.
+    let site_packages = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/.venv/lib/python3.11/site-packages"
+    );
+    py.import("sys")?
+        .getattr("path")?
+        .call_method1("insert", (0, site_packages))?;
+
+    let bpy = Bpy::import(py)?;
+
+    // The bindings are generated against a pinned blender version
+    // (requirements.txt / generate.py); fail loudly on drift.
+    let version: (i64, i64, i64) = py
+        .import("bpy")?
+        .getattr("app")?
+        .getattr("version")?
+        .extract()?;
+    assert_eq!(version, (5, 0, 1), "bpy wheel drifted from the bindings pin");
+
+    let data = bpy.data()?;
+
+    // Collection access over the factory startup scene.
+    let objects = data.get_objects()?;
+    assert!(objects.len()? >= 1);
+    let cube = objects.get("Cube")?.expect("factory scene has a Cube");
+    assert_eq!(cube.get_name()?, "Cube");
+    let names: Vec<String> = objects
+        .iter()?
+        .map(|o| o.get_name().unwrap())
+        .collect();
+    assert!(names.contains(&"Cube".to_string()));
+    assert!(objects.get("NoSuchObject")?.is_none());
+    assert!(objects.get_index(0)?.is_some());
+    assert!(objects.get_index(999)?.is_none());
+
+    // Primitive property roundtrip.
+    cube.set_location([1.0, 2.0, 3.0])?;
+    assert_eq!(cube.get_location()?, [1.0, 2.0, 3.0]);
+
+    // Enum roundtrip.
+    cube.set_rotation_mode(ObjectRotationModeItems::AxisAngle)?;
+    assert_eq!(
+        cube.get_rotation_mode()?,
+        ObjectRotationModeItems::AxisAngle
+    );
+
+    // Pointer property returning a trait object.
+    let Some(SomeID::Mesh(mesh)) = cube.get_data()? else {
+        panic!("Cube data should be a Mesh");
+    };
+
+    // foreach_get / foreach_set roundtrip on vertex coordinates.
+    let mut vertices = mesh.get_vertices()?;
+    let n = vertices.len()?;
+    assert_eq!(n, 8, "default cube has 8 vertices");
+    let mut target = GetMeshVertexTarget::Co(vec![[0.0; 3]; n]);
+    vertices.foreach_get(&mut target)?;
+    let GetMeshVertexTarget::Co(mut coords) = target else {
+        unreachable!()
+    };
+    assert!(coords.iter().flatten().all(|v| v.abs() == 1.0));
+    for co in coords.iter_mut() {
+        co[2] *= 2.0;
+    }
+    vertices.foreach_set(SetMeshVertexTarget::Co(coords))?;
+    let mut target = GetMeshVertexTarget::Co(vec![[0.0; 3]; n]);
+    vertices.foreach_get(&mut target)?;
+    let GetMeshVertexTarget::Co(coords) = target else {
+        unreachable!()
+    };
+    assert!(coords.iter().all(|co| co[2].abs() == 2.0));
+
+    // Type-directed modifier creation; also pins the Surface/SurfaceDeform
+    // mapping which was once swapped in the generator.
+    let modifiers = cube.get_modifiers()?;
+    let subsurf: SubsurfModifier = modifiers.new("smoke-subsurf")?;
+    assert_eq!(subsurf.get_type()?, ObjectModifierTypeItems::Subsurf);
+    let surface_deform: SurfaceDeformModifier = modifiers.new("smoke-sd")?;
+    assert_eq!(
+        surface_deform.get_type()?,
+        ObjectModifierTypeItems::SurfaceDeform
+    );
+
+    // Creating data: generic object_data argument (the .bound() design).
+    let new_mesh = data.get_meshes()?.new("smoke-mesh")?;
+    let new_obj = data.get_objects()?.new("smoke-object", Some(&new_mesh))?;
+    assert_eq!(new_obj.get_name()?, "smoke-object");
+
+    Ok(())
+}

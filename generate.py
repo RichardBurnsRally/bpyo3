@@ -10,7 +10,19 @@ import shutil
 
 import bpy  # type: ignore
 import _bpy  # type: ignore
-import _rna_info  # type: ignore
+try:
+    import _rna_info  # type: ignore
+except ModuleNotFoundError:
+    # renamed to _rna_info in blender 5.0
+    import rna_info as _rna_info  # type: ignore
+
+# Bindings are version-specific; keep in sync with requirements.txt.
+EXPECTED_BLENDER_VERSION = (5, 0, 1)
+if tuple(bpy.app.version) != EXPECTED_BLENDER_VERSION:
+    raise RuntimeError(
+        f"generate.py must run under Blender {EXPECTED_BLENDER_VERSION}, "
+        f"got {tuple(bpy.app.version)}"
+    )
 
 RUST_KEYWORDS: Set[str] = set([
     "as",
@@ -209,8 +221,8 @@ OBJECT_MODIFIER_PAIR = TypeDirectedPair(
         TypeDirectedItem("SoftBodyModifier", "SoftBody"), 
         TypeDirectedItem("SolidifyModifier", "Solidify"), 
         TypeDirectedItem("SubsurfModifier", "Subsurf"), 
-        TypeDirectedItem("SurfaceDeformModifier", "Surface"), 
-        TypeDirectedItem("SurfaceModifier", "SurfaceDeform"), 
+        TypeDirectedItem("SurfaceDeformModifier", "SurfaceDeform"),
+        TypeDirectedItem("SurfaceModifier", "Surface"),
         TypeDirectedItem("TriangulateModifier", "Triangulate"), 
         TypeDirectedItem("UVProjectModifier", "UvProject"), 
         TypeDirectedItem("UVWarpModifier", "UvWarp"), 
@@ -389,20 +401,23 @@ class Prop:
         if not self.read_only:
             # Check if property type is a Trait with multiple concrete implementations
             if isinstance(self.prop_type, Trait) and len(self.prop_type.concrete_impl_pyids) > 1:
-                # Use generic parameter for trait types (passed by reference to avoid clone)
-                # IntoPyObject is implemented on the reference, not the type itself
-                generic = "<'a, T>"
-                param_type = "&'a T" if not self.nullable else "Option<&'a T>"
+                # Use a generic parameter for trait types (passed by reference to
+                # avoid clone). The value is passed to python via BpyStruct::bound
+                # so no IntoPyObject bound is needed.
+                generic = "<T>"
+                param_type = "&T" if not self.nullable else "Option<&T>"
                 writer.write(f"    {pub}fn set_{self.pyid}{generic}(&self, v: {param_type}) -> PyResult<()>")
                 writer.write(f"    where")
                 writer.write(f"        T: Is{self.prop_type.pyid}<'py>,")
-                writer.write(f"        &'a T: IntoPyObject<'py>,")
-                # writer.write(f"        for<'a: 'py> &'a T: IntoPyObject<'py>,")
                 writer.write(f"    {{")
+                if self.nullable:
+                    writer.write(f"        self.bound().setattr(\"{self.pyid}\", v.map(|x| x.bound()))")
+                else:
+                    writer.write(f"        self.bound().setattr(\"{self.pyid}\", v.bound())")
             else:
                 param_type = self.arg_type()
                 writer.write(f"    {pub}fn set_{self.pyid}(&self, v: {param_type}) -> PyResult<()> {{")
-            writer.write(f"        self.bound().setattr(\"{self.pyid}\", v)")
+                writer.write(f"        self.bound().setattr(\"{self.pyid}\", v)")
             writer.write(f"    }}")
 
 @dataclass
@@ -485,11 +500,11 @@ class Function:
 
         for generic_name, trait_bound in trait_generics.values():
             generic_param_names.append(generic_name)
+            # The value is passed to python via BpyStruct::bound so no
+            # IntoPyObject bound is needed.
             where_clauses.append(f"{generic_name}: {trait_bound}")
-            # Add IntoPyObject bound for references to enable passing &T to Python
-            where_clauses.append(f"&'a {generic_name}: IntoPyObject<'py>")
 
-        generic = f"<'a, {', '.join(generic_param_names)}>" if generic_param_names else ""
+        generic = f"<{', '.join(generic_param_names)}>" if generic_param_names else ""
 
         writer.write(f"    {pub}fn {self.rs_name()}{generic}(")
         writer.write(f"        &self,")
@@ -498,7 +513,7 @@ class Function:
                 continue
             if i in trait_generics:
                 generic_name, _ = trait_generics[i]
-                arg_type = f"&'a {generic_name}" if arg.is_required and arg.is_never_none else f"Option<&'a {generic_name}>"
+                arg_type = f"&{generic_name}" if arg.is_required and arg.is_never_none else f"Option<&{generic_name}>"
             else:
                 arg_type = arg.arg_type()
             writer.write(f"        {sanitise_rs_arg(arg.pyid)}: {arg_type},")
@@ -518,7 +533,13 @@ class Function:
                     else:
                         writer.write(f"            A::PYTHON_TYPE,")
                     continue
-                writer.write(f"            {sanitise_rs_arg(arg.pyid)},")
+                if i in trait_generics:
+                    if arg.is_never_none:
+                        writer.write(f"            {sanitise_rs_arg(arg.pyid)}.bound(),")
+                    else:
+                        writer.write(f"            {sanitise_rs_arg(arg.pyid)}.map(|x| x.bound()),")
+                else:
+                    writer.write(f"            {sanitise_rs_arg(arg.pyid)},")
         writer.write(f"        );")
 
         # Check if there are any optional arguments
@@ -531,7 +552,10 @@ class Function:
                     if tdo is not None and tdo.arg_index == i:
                         raise NotImplementedError(self)
                     writer.write(f"        if let Some(v) = {sanitise_rs_arg(arg.pyid)} {{")
-                    writer.write(f"            kwargs.set_item(\"{arg.pyid}\", v)?;")
+                    if i in trait_generics:
+                        writer.write(f"            kwargs.set_item(\"{arg.pyid}\", v.bound())?;")
+                    else:
+                        writer.write(f"            kwargs.set_item(\"{arg.pyid}\", v)?;")
                     writer.write(f"        }}")
             writer.write(f"        let result = self.bound().call_method(\"{self.pyid}\", args, Some(&kwargs))?;")
         else:

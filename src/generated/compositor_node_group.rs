@@ -64,12 +64,11 @@ impl<'py> CompositorNodeGroup<'py> {
         let x = self.bound().getattr("node_tree")?;
         x.extract()
     }
-    pub fn set_node_tree<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
+    pub fn set_node_tree<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNodeTree<'py>,
-        &'a T: IntoPyObject<'py>,
     {
-        self.bound().setattr("node_tree", v)
+        self.bound().setattr("node_tree", v.map(|x| x.bound()))
     }
     pub fn update(
         &self,

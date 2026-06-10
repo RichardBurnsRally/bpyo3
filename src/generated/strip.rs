@@ -521,32 +521,30 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         let result = self.bound().call_method("strip_elem_from_frame", args, None)?;
         Ok(result.extract()?)
     }
-    fn swap<'a, T0>(
+    fn swap<T0>(
         &self,
-        other: &'a T0,
+        other: &T0,
     ) -> PyResult<()>
     where
         T0: IsStrip<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            other,
+            other.bound(),
         );
         let result = self.bound().call_method("swap", args, None)?;
         Ok(())
     }
-    fn move_to_meta<'a, T0>(
+    fn move_to_meta<T0>(
         &self,
-        meta_sequence: &'a T0,
+        meta_sequence: &T0,
     ) -> PyResult<()>
     where
         T0: IsStrip<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            meta_sequence,
+            meta_sequence.bound(),
         );
         let result = self.bound().call_method("move_to_meta", args, None)?;
         Ok(())

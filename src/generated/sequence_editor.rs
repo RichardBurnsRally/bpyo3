@@ -77,12 +77,11 @@ impl<'py> SequenceEditor<'py> {
         let x = self.bound().getattr("active_strip")?;
         x.extract()
     }
-    pub fn set_active_strip<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
+    pub fn set_active_strip<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsStrip<'py>,
-        &'a T: IntoPyObject<'py>,
     {
-        self.bound().setattr("active_strip", v)
+        self.bound().setattr("active_strip", v.map(|x| x.bound()))
     }
     pub fn get_selected_retiming_keys(&self) -> PyResult<bool> {
         let x = self.bound().getattr("selected_retiming_keys")?;
@@ -159,17 +158,16 @@ impl<'py> SequenceEditor<'py> {
         let x = self.bound().getattr("cache_final_size")?;
         x.extract()
     }
-    pub fn display_stack<'a, T0>(
+    pub fn display_stack<T0>(
         &self,
-        meta_sequence: &'a T0,
+        meta_sequence: &T0,
     ) -> PyResult<()>
     where
         T0: IsStrip<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            meta_sequence,
+            meta_sequence.bound(),
         );
         let result = self.bound().call_method("display_stack", args, None)?;
         Ok(())

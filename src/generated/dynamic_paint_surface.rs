@@ -744,12 +744,11 @@ impl<'py> DynamicPaintSurface<'py> {
         let x = self.bound().getattr("init_texture")?;
         x.extract()
     }
-    pub fn set_init_texture<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
+    pub fn set_init_texture<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
-        &'a T: IntoPyObject<'py>,
     {
-        self.bound().setattr("init_texture", v)
+        self.bound().setattr("init_texture", v.map(|x| x.bound()))
     }
     pub fn get_init_layername(&self) -> PyResult<String> {
         let x = self.bound().getattr("init_layername")?;

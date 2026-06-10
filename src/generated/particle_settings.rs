@@ -2002,12 +2002,11 @@ impl<'py> ParticleSettings<'py> {
         let x = self.bound().getattr("active_texture")?;
         x.extract()
     }
-    pub fn set_active_texture<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
+    pub fn set_active_texture<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
-        &'a T: IntoPyObject<'py>,
     {
-        self.bound().setattr("active_texture", v)
+        self.bound().setattr("active_texture", v.map(|x| x.bound()))
     }
     pub fn get_active_texture_index(&self) -> PyResult<i64> {
         let x = self.bound().getattr("active_texture_index")?;

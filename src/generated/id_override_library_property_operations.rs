@@ -57,22 +57,20 @@ impl<'py> IDOverrideLibraryPropertyOperations<'py> {
   pub fn unbind(self) -> IDOverrideLibraryPropertyOperationsPy {
      IDOverrideLibraryPropertyOperationsPy(self.0.unbind())
   }
-    pub fn add<'a, T0, T1>(
+    pub fn add<T0, T1>(
         &self,
         operation: IDOverrideLibraryPropertyOperationsAddOperation,
         use_id: Option<bool>,
         subitem_reference_name: Option<&str>,
         subitem_local_name: Option<&str>,
-        subitem_reference_id: Option<&'a T0>,
-        subitem_local_id: Option<&'a T1>,
+        subitem_reference_id: Option<&T0>,
+        subitem_local_id: Option<&T1>,
         subitem_reference_index: Option<i64>,
         subitem_local_index: Option<i64>,
     ) -> PyResult<(IDOverrideLibraryPropertyOperation<'py>)>
     where
         T0: IsID<'py>,
-        &'a T0: IntoPyObject<'py>,
         T1: IsID<'py>,
-        &'a T1: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
@@ -89,10 +87,10 @@ impl<'py> IDOverrideLibraryPropertyOperations<'py> {
             kwargs.set_item("subitem_local_name", v)?;
         }
         if let Some(v) = subitem_reference_id {
-            kwargs.set_item("subitem_reference_id", v)?;
+            kwargs.set_item("subitem_reference_id", v.bound())?;
         }
         if let Some(v) = subitem_local_id {
-            kwargs.set_item("subitem_local_id", v)?;
+            kwargs.set_item("subitem_local_id", v.bound())?;
         }
         if let Some(v) = subitem_reference_index {
             kwargs.set_item("subitem_reference_index", v)?;

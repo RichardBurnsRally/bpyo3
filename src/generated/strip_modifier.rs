@@ -203,12 +203,11 @@ pub trait IsStripModifier<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("input_mask_strip")?;
         x.extract()
     }
-    fn set_input_mask_strip<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
+    fn set_input_mask_strip<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsStrip<'py>,
-        &'a T: IntoPyObject<'py>,
     {
-        self.bound().setattr("input_mask_strip", v)
+        self.bound().setattr("input_mask_strip", v.map(|x| x.bound()))
     }
     fn get_input_mask_id(&self) -> PyResult<Option<Mask<'py>>> {
         let x = self.bound().getattr("input_mask_id")?;

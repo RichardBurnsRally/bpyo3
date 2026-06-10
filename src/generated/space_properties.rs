@@ -209,12 +209,11 @@ impl<'py> SpaceProperties<'py> {
         let x = self.bound().getattr("pin_id")?;
         x.extract()
     }
-    pub fn set_pin_id<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
+    pub fn set_pin_id<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsID<'py>,
-        &'a T: IntoPyObject<'py>,
     {
-        self.bound().setattr("pin_id", v)
+        self.bound().setattr("pin_id", v.map(|x| x.bound()))
     }
     pub fn get_use_pin_id(&self) -> PyResult<bool> {
         let x = self.bound().getattr("use_pin_id")?;

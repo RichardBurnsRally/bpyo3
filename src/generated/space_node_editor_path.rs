@@ -71,39 +71,36 @@ impl<'py> SpaceNodeEditorPath<'py> {
         let result = self.bound().call_method("clear", args, None)?;
         Ok(())
     }
-    pub fn start<'a, T0>(
+    pub fn start<T0>(
         &self,
-        node_tree: &'a T0,
+        node_tree: &T0,
     ) -> PyResult<()>
     where
         T0: IsNodeTree<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            node_tree,
+            node_tree.bound(),
         );
         let result = self.bound().call_method("start", args, None)?;
         Ok(())
     }
-    pub fn append<'a, T0, T1>(
+    pub fn append<T0, T1>(
         &self,
-        node_tree: &'a T0,
-        node: Option<&'a T1>,
+        node_tree: &T0,
+        node: Option<&T1>,
     ) -> PyResult<()>
     where
         T0: IsNodeTree<'py>,
-        &'a T0: IntoPyObject<'py>,
         T1: IsNode<'py>,
-        &'a T1: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            node_tree,
+            node_tree.bound(),
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = node {
-            kwargs.set_item("node", v)?;
+            kwargs.set_item("node", v.bound())?;
         }
         let result = self.bound().call_method("append", args, Some(&kwargs))?;
         Ok(())

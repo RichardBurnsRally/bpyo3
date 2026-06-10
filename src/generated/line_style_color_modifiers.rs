@@ -71,17 +71,16 @@ impl<'py> LineStyleColorModifiers<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    pub fn remove<'a, T0>(
+    pub fn remove<T0>(
         &self,
-        modifier: &'a T0,
+        modifier: &T0,
     ) -> PyResult<()>
     where
         T0: IsLineStyleColorModifier<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            modifier,
+            modifier.bound(),
         );
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())

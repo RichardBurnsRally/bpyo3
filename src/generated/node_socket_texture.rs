@@ -63,11 +63,10 @@ impl<'py> NodeSocketTexture<'py> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
-    pub fn set_default_value<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
+    pub fn set_default_value<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
-        &'a T: IntoPyObject<'py>,
     {
-        self.bound().setattr("default_value", v)
+        self.bound().setattr("default_value", v.map(|x| x.bound()))
     }
 }

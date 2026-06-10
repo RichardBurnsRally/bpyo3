@@ -64,12 +64,11 @@ pub trait IsTextureSlot<'py>: BpyStruct<'py> {
         let x = self.bound().getattr("texture")?;
         x.extract()
     }
-    fn set_texture<'a, T>(&self, v: Option<&'a T>) -> PyResult<()>
+    fn set_texture<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
-        &'a T: IntoPyObject<'py>,
     {
-        self.bound().setattr("texture", v)
+        self.bound().setattr("texture", v.map(|x| x.bound()))
     }
     fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr("name")?;

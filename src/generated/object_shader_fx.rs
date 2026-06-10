@@ -71,17 +71,16 @@ impl<'py> ObjectShaderFx<'py> {
         let result = self.bound().call_method("new", args, None)?;
         Ok(result.extract()?)
     }
-    pub fn remove<'a, T0>(
+    pub fn remove<T0>(
         &self,
-        shader_fx: &'a T0,
+        shader_fx: &T0,
     ) -> PyResult<()>
     where
         T0: IsShaderFx<'py>,
-        &'a T0: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            shader_fx,
+            shader_fx.bound(),
         );
         let result = self.bound().call_method("remove", args, None)?;
         Ok(())

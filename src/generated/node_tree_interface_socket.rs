@@ -210,42 +210,38 @@ pub trait IsNodeTreeInterfaceSocket<'py>: IsNodeTreeInterfaceItem<'py> {
         let result = self.bound().call_method("draw", args, None)?;
         Ok(())
     }
-    fn init_socket<'a, T0, T1>(
+    fn init_socket<T0, T1>(
         &self,
-        node: &'a T0,
-        socket: &'a T1,
+        node: &T0,
+        socket: &T1,
         data_path: &str,
     ) -> PyResult<()>
     where
         T0: IsNode<'py>,
-        &'a T0: IntoPyObject<'py>,
         T1: IsNodeSocket<'py>,
-        &'a T1: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            node,
-            socket,
+            node.bound(),
+            socket.bound(),
             data_path,
         );
         let result = self.bound().call_method("init_socket", args, None)?;
         Ok(())
     }
-    fn from_socket<'a, T0, T1>(
+    fn from_socket<T0, T1>(
         &self,
-        node: &'a T0,
-        socket: &'a T1,
+        node: &T0,
+        socket: &T1,
     ) -> PyResult<()>
     where
         T0: IsNode<'py>,
-        &'a T0: IntoPyObject<'py>,
         T1: IsNodeSocket<'py>,
-        &'a T1: IntoPyObject<'py>,
     {
         let py = self.bound().py();
         let args = (
-            node,
-            socket,
+            node.bound(),
+            socket.bound(),
         );
         let result = self.bound().call_method("from_socket", args, None)?;
         Ok(())
