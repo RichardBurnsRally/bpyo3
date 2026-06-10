@@ -1,6 +1,7 @@
 from __future__ import annotations
 import dataclasses
 from dataclasses import dataclass
+import inspect
 from typing import Dict, List, Optional, Set, TextIO, Tuple, Union
 from types import MethodType
 from collections import OrderedDict
@@ -1026,7 +1027,7 @@ for ptr in extra_enums:
     items = list(OrderedDict.fromkeys(items))
     enum_by_ptr[ptr] = Enum(ptr, rs_name, items)
 
-# hack some 'DUMMY' enums into useful ones
+# MANUAL PATCH: hack some 'DUMMY' enums into useful ones
 for ptr in enum_by_ptr:
     enum = enum_by_ptr[ptr]
     if enum.rs_name == "ColorManagedViewSettingsViewTransform":
@@ -1261,7 +1262,6 @@ def fill_functions(trait: Trait) -> None:
             if pyfunc_is_inherited_method(py_func, identifier):
                 continue
 
-        import inspect
         signature = inspect.signature(py_func)
         arg_str = str(signature)
 
@@ -1291,7 +1291,13 @@ def fill_functions(trait: Trait) -> None:
 for trait in class_by_pyid.values():
     fill_functions(trait)
 
-# Hacks to improve usability
+################################################################################
+# MANUAL PATCHES
+#
+# Everything from here to the socket-information section is a hand-maintained
+# fixup layered over the RNA data: knowledge that is not derivable from
+# BuildRNAInfo. Review these when bumping EXPECTED_BLENDER_VERSION.
+################################################################################
 
 class_by_pyid["ID"].concrete_impl_pyids.append("Curve")
 class_by_pyid["Curve"].concrete_impl_pyids.append("Curve")
@@ -1589,6 +1595,8 @@ def file_header() -> str:
 def type_file_path(type_name: str, output_dir: str, module_names: List[str]) -> Tuple[str, str]:
     """Returns (file_path, module_name) for a type."""
     module_name = type_to_module(type_name)
+    # Two type names mapping to one module would silently overwrite a file.
+    assert module_name not in module_names, f"module name collision: {module_name} (from {type_name})"
     module_names.append(module_name)
     file_path = os.path.join(output_dir, f"{module_name}.rs")
     return file_path, module_name
@@ -1782,9 +1790,10 @@ def generate(output_dir: str) -> None:
         for module in sorted(set(module_names)):
             f.write(f"pub use {module}::*;\n")
 
-# Generate files to directory
-cwd = bpy.path.abspath("//")
-if not cwd:
-    raise RuntimeError("Could not determine working directory")
-output_dir = os.path.join(cwd, "src", "generated")
-generate(output_dir)
+if __name__ == "__main__":
+    # Generate files to the directory of the open .blend file
+    cwd = bpy.path.abspath("//")
+    if not cwd:
+        raise RuntimeError("Could not determine working directory")
+    output_dir = os.path.join(cwd, "src", "generated")
+    generate(output_dir)
