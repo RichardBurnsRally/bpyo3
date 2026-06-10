@@ -19,7 +19,10 @@ pub trait BpyStruct<'py>: IntoPyObject<'py>
     fn bound(&self) -> &Bound<'py, PyAny>;
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self;
 
-    fn set_prop<V: IntoPyObject<'py>>(&self, key: &str, value: V) -> PyResult<()> {
+    /// Python item assignment (`obj[key] = value`). On bpy structs this
+    /// writes custom/ID properties and geometry-nodes modifier socket
+    /// values — NOT regular RNA properties (use the generated setters).
+    fn set_item<V: IntoPyObject<'py>>(&self, key: &str, value: V) -> PyResult<()> {
         self.bound().set_item(key, value)
     }
 
