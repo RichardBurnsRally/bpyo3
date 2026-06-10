@@ -26,12 +26,3 @@ impl<'py> Bpy<'py> {
         Ok(Context(context))
     }
 }
-
-fn test() -> PyResult<()> {
-    Python::attach(|py| {
-        let bpy = Bpy::import(py)?;
-        let mesh = bpy.data()?.get_meshes()?.new("CubeMesh")?;
-        let obj = bpy.data()?.get_objects()?.new("Cube", Some(&mesh))?;
-        Ok(())
-    })
-}
