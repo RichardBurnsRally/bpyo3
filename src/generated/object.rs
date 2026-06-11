@@ -1550,6 +1550,22 @@ impl BpyPropCollectionTarget for SetObjectTarget {
     }
 }
 
+/// Optional arguments for [`Object::convert_space`].
+#[derive(Default)]
+pub struct ObjectConvertSpaceArgs<'a, 'py> {
+    pub pose_bone: Option<&'a PoseBone<'py>>,
+    pub matrix: Option<[[f32; 4]; 4]>,
+    pub from_space: Option<ObjectConvertSpaceFromSpace>,
+    pub to_space: Option<ObjectConvertSpaceToSpace>,
+}
+/// Optional arguments for [`Object::calc_matrix_camera`].
+#[derive(Default)]
+pub struct ObjectCalcMatrixCameraArgs {
+    pub x: Option<i32>,
+    pub y: Option<i32>,
+    pub scale_x: Option<f32>,
+    pub scale_y: Option<f32>,
+}
 bpy_struct!(
     /// Object data-block defining an object in a scene.
     Object, ObjectPy, "Object"
@@ -2703,59 +2719,53 @@ impl<'py> Object<'py> {
     /// Convert (transform) the given matrix from one space to another.
     pub fn convert_space(
         &self,
-        pose_bone: Option<&PoseBone<'py>>,
-        matrix: Option<[[f32; 4]; 4]>,
-        from_space: Option<ObjectConvertSpaceFromSpace>,
-        to_space: Option<ObjectConvertSpaceToSpace>,
+        args: ObjectConvertSpaceArgs,
     ) -> PyResult<[[f32; 4]; 4]>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = pose_bone {
+        if let Some(v) = args.pose_bone {
             kwargs.set_item("pose_bone", v)?;
         }
-        if let Some(v) = matrix {
+        if let Some(v) = args.matrix {
             kwargs.set_item("matrix", v)?;
         }
-        if let Some(v) = from_space {
+        if let Some(v) = args.from_space {
             kwargs.set_item("from_space", v)?;
         }
-        if let Some(v) = to_space {
+        if let Some(v) = args.to_space {
             kwargs.set_item("to_space", v)?;
         }
-        let result = self.bound().call_method("convert_space", args, Some(&kwargs))?;
+        let result = self.bound().call_method("convert_space", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Generate the camera projection matrix of this object (mostly useful for Camera and Light types).
     pub fn calc_matrix_camera(
         &self,
         depsgraph: &Depsgraph<'py>,
-        x: Option<i32>,
-        y: Option<i32>,
-        scale_x: Option<f32>,
-        scale_y: Option<f32>,
+        args: ObjectCalcMatrixCameraArgs,
     ) -> PyResult<[[f32; 4]; 4]>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             depsgraph,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = x {
+        if let Some(v) = args.x {
             kwargs.set_item("x", v)?;
         }
-        if let Some(v) = y {
+        if let Some(v) = args.y {
             kwargs.set_item("y", v)?;
         }
-        if let Some(v) = scale_x {
+        if let Some(v) = args.scale_x {
             kwargs.set_item("scale_x", v)?;
         }
-        if let Some(v) = scale_y {
+        if let Some(v) = args.scale_y {
             kwargs.set_item("scale_y", v)?;
         }
-        let result = self.bound().call_method("calc_matrix_camera", args, Some(&kwargs))?;
+        let result = self.bound().call_method("calc_matrix_camera", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Compute the coordinate (and scale for ortho cameras) given object should be to 'see' all given coordinates.

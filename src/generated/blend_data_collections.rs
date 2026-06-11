@@ -14,6 +14,13 @@ use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
+/// Optional arguments for [`BlendDataCollections::remove`].
+#[derive(Default)]
+pub struct BlendDataCollectionsRemoveArgs {
+    pub do_unlink: Option<bool>,
+    pub do_id_user: Option<bool>,
+    pub do_ui_user: Option<bool>,
+}
 bpy_struct!(
     /// Collection of collections.
     BlendDataCollections, BlendDataCollectionsPy, "BlendDataCollections"
@@ -36,26 +43,24 @@ impl<'py> BlendDataCollections<'py> {
     pub fn remove(
         &self,
         collection: &Collection<'py>,
-        do_unlink: Option<bool>,
-        do_id_user: Option<bool>,
-        do_ui_user: Option<bool>,
+        args: BlendDataCollectionsRemoveArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             collection,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = do_unlink {
+        if let Some(v) = args.do_unlink {
             kwargs.set_item("do_unlink", v)?;
         }
-        if let Some(v) = do_id_user {
+        if let Some(v) = args.do_id_user {
             kwargs.set_item("do_id_user", v)?;
         }
-        if let Some(v) = do_ui_user {
+        if let Some(v) = args.do_ui_user {
             kwargs.set_item("do_ui_user", v)?;
         }
-        let result = self.bound().call_method("remove", args, Some(&kwargs))?;
+        let result = self.bound().call_method("remove", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// tag.

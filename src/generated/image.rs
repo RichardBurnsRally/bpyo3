@@ -381,6 +381,27 @@ impl BpyPropCollectionTarget for SetImageTarget {
     }
 }
 
+/// Optional arguments for [`Image::save`].
+#[derive(Default)]
+pub struct ImageSaveArgs<'a> {
+    pub filepath: Option<&'a str>,
+    pub quality: Option<i32>,
+    pub save_copy: Option<bool>,
+}
+/// Optional arguments for [`Image::gl_touch`].
+#[derive(Default)]
+pub struct ImageGlTouchArgs {
+    pub frame: Option<i32>,
+    pub layer_index: Option<i32>,
+    pub pass_index: Option<i32>,
+}
+/// Optional arguments for [`Image::gl_load`].
+#[derive(Default)]
+pub struct ImageGlLoadArgs {
+    pub frame: Option<i32>,
+    pub layer_index: Option<i32>,
+    pub pass_index: Option<i32>,
+}
 bpy_struct!(
     /// Image data-block referencing an external or packed image.
     Image, ImagePy, "Image"
@@ -672,25 +693,23 @@ impl<'py> Image<'py> {
     /// Save image.
     pub fn save(
         &self,
-        filepath: Option<&str>,
-        quality: Option<i32>,
-        save_copy: Option<bool>,
+        args: ImageSaveArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = filepath {
+        if let Some(v) = args.filepath {
             kwargs.set_item("filepath", v)?;
         }
-        if let Some(v) = quality {
+        if let Some(v) = args.quality {
             kwargs.set_item("quality", v)?;
         }
-        if let Some(v) = save_copy {
+        if let Some(v) = args.save_copy {
             kwargs.set_item("save_copy", v)?;
         }
-        let result = self.bound().call_method("save", args, Some(&kwargs))?;
+        let result = self.bound().call_method("save", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// Pack an image as embedded data into the .blend file.
@@ -778,49 +797,45 @@ impl<'py> Image<'py> {
     /// Delay the image from being cleaned from the cache due inactivity.
     pub fn gl_touch(
         &self,
-        frame: Option<i32>,
-        layer_index: Option<i32>,
-        pass_index: Option<i32>,
+        args: ImageGlTouchArgs,
     ) -> PyResult<i32>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = frame {
+        if let Some(v) = args.frame {
             kwargs.set_item("frame", v)?;
         }
-        if let Some(v) = layer_index {
+        if let Some(v) = args.layer_index {
             kwargs.set_item("layer_index", v)?;
         }
-        if let Some(v) = pass_index {
+        if let Some(v) = args.pass_index {
             kwargs.set_item("pass_index", v)?;
         }
-        let result = self.bound().call_method("gl_touch", args, Some(&kwargs))?;
+        let result = self.bound().call_method("gl_touch", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Load the image into an OpenGL texture. On success, image.bindcode will contain the OpenGL texture bindcode. Colors read from the texture will be in scene linear color space and have premultiplied or straight alpha matching the image alpha mode..
     pub fn gl_load(
         &self,
-        frame: Option<i32>,
-        layer_index: Option<i32>,
-        pass_index: Option<i32>,
+        args: ImageGlLoadArgs,
     ) -> PyResult<i32>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = frame {
+        if let Some(v) = args.frame {
             kwargs.set_item("frame", v)?;
         }
-        if let Some(v) = layer_index {
+        if let Some(v) = args.layer_index {
             kwargs.set_item("layer_index", v)?;
         }
-        if let Some(v) = pass_index {
+        if let Some(v) = args.pass_index {
             kwargs.set_item("pass_index", v)?;
         }
-        let result = self.bound().call_method("gl_load", args, Some(&kwargs))?;
+        let result = self.bound().call_method("gl_load", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Free the image from OpenGL graphics memory.

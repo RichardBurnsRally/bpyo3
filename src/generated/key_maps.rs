@@ -14,6 +14,14 @@ use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
+/// Optional arguments for [`KeyMaps::new`].
+#[derive(Default)]
+pub struct KeyMapsNewArgs {
+    pub space_type: Option<SpaceTypeItems>,
+    pub region_type: Option<RegionTypeItems>,
+    pub modal: Option<bool>,
+    pub tool: Option<bool>,
+}
 bpy_struct!(
     /// Collection of keymaps.
     KeyMaps, KeyMapsPy, "KeyMaps"
@@ -23,30 +31,27 @@ impl<'py> KeyMaps<'py> {
     pub fn new(
         &self,
         name: &str,
-        space_type: Option<SpaceTypeItems>,
-        region_type: Option<RegionTypeItems>,
-        modal: Option<bool>,
-        tool: Option<bool>,
+        args: KeyMapsNewArgs,
     ) -> PyResult<KeyMap<'py>>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             name,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = space_type {
+        if let Some(v) = args.space_type {
             kwargs.set_item("space_type", v)?;
         }
-        if let Some(v) = region_type {
+        if let Some(v) = args.region_type {
             kwargs.set_item("region_type", v)?;
         }
-        if let Some(v) = modal {
+        if let Some(v) = args.modal {
             kwargs.set_item("modal", v)?;
         }
-        if let Some(v) = tool {
+        if let Some(v) = args.tool {
             kwargs.set_item("tool", v)?;
         }
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method("new", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// remove.

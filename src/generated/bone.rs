@@ -773,6 +773,13 @@ impl BpyPropCollectionTarget for SetBoneTarget {
     }
 }
 
+/// Optional arguments for [`Bone::convert_local_to_pose`].
+#[derive(Default)]
+pub struct BoneConvertLocalToPoseArgs {
+    pub parent_matrix: Option<[[f32; 4]; 4]>,
+    pub parent_matrix_local: Option<[[f32; 4]; 4]>,
+    pub invert: Option<bool>,
+}
 bpy_struct!(
     /// Bone in an Armature data-block.
     Bone, BonePy, "Bone"
@@ -1233,27 +1240,25 @@ impl<'py> Bone<'py> {
         &self,
         matrix: [[f32; 4]; 4],
         matrix_local: [[f32; 4]; 4],
-        parent_matrix: Option<[[f32; 4]; 4]>,
-        parent_matrix_local: Option<[[f32; 4]; 4]>,
-        invert: Option<bool>,
+        args: BoneConvertLocalToPoseArgs,
     ) -> PyResult<[[f32; 4]; 4]>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             matrix,
             matrix_local,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = parent_matrix {
+        if let Some(v) = args.parent_matrix {
             kwargs.set_item("parent_matrix", v)?;
         }
-        if let Some(v) = parent_matrix_local {
+        if let Some(v) = args.parent_matrix_local {
             kwargs.set_item("parent_matrix_local", v)?;
         }
-        if let Some(v) = invert {
+        if let Some(v) = args.invert {
             kwargs.set_item("invert", v)?;
         }
-        let result = self.bound().call_method("convert_local_to_pose", args, Some(&kwargs))?;
+        let result = self.bound().call_method("convert_local_to_pose", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

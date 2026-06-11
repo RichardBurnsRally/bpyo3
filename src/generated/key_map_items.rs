@@ -14,6 +14,40 @@ use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
+/// Optional arguments for [`KeyMapItems::new`].
+#[derive(Default)]
+pub struct KeyMapItemsNewArgs {
+    pub any: Option<bool>,
+    pub shift: Option<i32>,
+    pub ctrl: Option<i32>,
+    pub alt: Option<i32>,
+    pub oskey: Option<i32>,
+    pub hyper: Option<i32>,
+    pub key_modifier: Option<EventTypeItems>,
+    pub direction: Option<EventDirectionItems>,
+    pub repeat: Option<bool>,
+    pub head: Option<bool>,
+}
+/// Optional arguments for [`KeyMapItems::new_modal`].
+#[derive(Default)]
+pub struct KeyMapItemsNewModalArgs {
+    pub any: Option<bool>,
+    pub shift: Option<i32>,
+    pub ctrl: Option<i32>,
+    pub alt: Option<i32>,
+    pub oskey: Option<i32>,
+    pub hyper: Option<i32>,
+    pub key_modifier: Option<EventTypeItems>,
+    pub direction: Option<EventDirectionItems>,
+    pub repeat: Option<bool>,
+}
+/// Optional arguments for [`KeyMapItems::find_from_operator`].
+#[derive(Default)]
+pub struct KeyMapItemsFindFromOperatorArgs<'a, 'py> {
+    pub properties: Option<&'a OperatorProperties<'py>>,
+    pub include: Option<HashSet<EventTypeMaskItems>>,
+    pub exclude: Option<HashSet<EventTypeMaskItems>>,
+}
 bpy_struct!(
     /// Collection of keymap items.
     KeyMapItems, KeyMapItemsPy, "KeyMapItems"
@@ -25,56 +59,47 @@ impl<'py> KeyMapItems<'py> {
         idname: &str,
         type_: EventTypeItems,
         value: EventValueItems,
-        any: Option<bool>,
-        shift: Option<i32>,
-        ctrl: Option<i32>,
-        alt: Option<i32>,
-        oskey: Option<i32>,
-        hyper: Option<i32>,
-        key_modifier: Option<EventTypeItems>,
-        direction: Option<EventDirectionItems>,
-        repeat: Option<bool>,
-        head: Option<bool>,
+        args: KeyMapItemsNewArgs,
     ) -> PyResult<KeyMapItem<'py>>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             idname,
             type_,
             value,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = any {
+        if let Some(v) = args.any {
             kwargs.set_item("any", v)?;
         }
-        if let Some(v) = shift {
+        if let Some(v) = args.shift {
             kwargs.set_item("shift", v)?;
         }
-        if let Some(v) = ctrl {
+        if let Some(v) = args.ctrl {
             kwargs.set_item("ctrl", v)?;
         }
-        if let Some(v) = alt {
+        if let Some(v) = args.alt {
             kwargs.set_item("alt", v)?;
         }
-        if let Some(v) = oskey {
+        if let Some(v) = args.oskey {
             kwargs.set_item("oskey", v)?;
         }
-        if let Some(v) = hyper {
+        if let Some(v) = args.hyper {
             kwargs.set_item("hyper", v)?;
         }
-        if let Some(v) = key_modifier {
+        if let Some(v) = args.key_modifier {
             kwargs.set_item("key_modifier", v)?;
         }
-        if let Some(v) = direction {
+        if let Some(v) = args.direction {
             kwargs.set_item("direction", v)?;
         }
-        if let Some(v) = repeat {
+        if let Some(v) = args.repeat {
             kwargs.set_item("repeat", v)?;
         }
-        if let Some(v) = head {
+        if let Some(v) = args.head {
             kwargs.set_item("head", v)?;
         }
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method("new", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// new_modal.
@@ -83,52 +108,44 @@ impl<'py> KeyMapItems<'py> {
         propvalue: &str,
         type_: EventTypeItems,
         value: EventValueItems,
-        any: Option<bool>,
-        shift: Option<i32>,
-        ctrl: Option<i32>,
-        alt: Option<i32>,
-        oskey: Option<i32>,
-        hyper: Option<i32>,
-        key_modifier: Option<EventTypeItems>,
-        direction: Option<EventDirectionItems>,
-        repeat: Option<bool>,
+        args: KeyMapItemsNewModalArgs,
     ) -> PyResult<KeyMapItem<'py>>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             propvalue,
             type_,
             value,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = any {
+        if let Some(v) = args.any {
             kwargs.set_item("any", v)?;
         }
-        if let Some(v) = shift {
+        if let Some(v) = args.shift {
             kwargs.set_item("shift", v)?;
         }
-        if let Some(v) = ctrl {
+        if let Some(v) = args.ctrl {
             kwargs.set_item("ctrl", v)?;
         }
-        if let Some(v) = alt {
+        if let Some(v) = args.alt {
             kwargs.set_item("alt", v)?;
         }
-        if let Some(v) = oskey {
+        if let Some(v) = args.oskey {
             kwargs.set_item("oskey", v)?;
         }
-        if let Some(v) = hyper {
+        if let Some(v) = args.hyper {
             kwargs.set_item("hyper", v)?;
         }
-        if let Some(v) = key_modifier {
+        if let Some(v) = args.key_modifier {
             kwargs.set_item("key_modifier", v)?;
         }
-        if let Some(v) = direction {
+        if let Some(v) = args.direction {
             kwargs.set_item("direction", v)?;
         }
-        if let Some(v) = repeat {
+        if let Some(v) = args.repeat {
             kwargs.set_item("repeat", v)?;
         }
-        let result = self.bound().call_method("new_modal", args, Some(&kwargs))?;
+        let result = self.bound().call_method("new_modal", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// new_from_item.
@@ -179,26 +196,24 @@ impl<'py> KeyMapItems<'py> {
     pub fn find_from_operator(
         &self,
         idname: &str,
-        properties: Option<&OperatorProperties<'py>>,
-        include: Option<HashSet<EventTypeMaskItems>>,
-        exclude: Option<HashSet<EventTypeMaskItems>>,
+        args: KeyMapItemsFindFromOperatorArgs,
     ) -> PyResult<KeyMapItem<'py>>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             idname,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = properties {
+        if let Some(v) = args.properties {
             kwargs.set_item("properties", v)?;
         }
-        if let Some(v) = include {
+        if let Some(v) = args.include {
             kwargs.set_item("include", v)?;
         }
-        if let Some(v) = exclude {
+        if let Some(v) = args.exclude {
             kwargs.set_item("exclude", v)?;
         }
-        let result = self.bound().call_method("find_from_operator", args, Some(&kwargs))?;
+        let result = self.bound().call_method("find_from_operator", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// find_match.

@@ -211,6 +211,13 @@ impl BpyPropCollectionTarget for SetIDTarget {
     }
 }
 
+/// Optional arguments for [`ID::make_local`].
+#[derive(Default)]
+pub struct IDMakeLocalArgs {
+    pub clear_proxy: Option<bool>,
+    pub clear_liboverride: Option<bool>,
+    pub clear_asset_data: Option<bool>,
+}
 bpy_struct!(
     /// Base type for data-blocks, defining a unique name, linking from other libraries and garbage collection.
     ID, IDPy, "ID"
@@ -524,25 +531,23 @@ pub trait IsID<'py>: BpyStruct<'py> {
     /// Make this data-block local, return local one (may be a copy of the original, in case it is also indirectly used).
     fn make_local(
         &self,
-        clear_proxy: Option<bool>,
-        clear_liboverride: Option<bool>,
-        clear_asset_data: Option<bool>,
+        args: IDMakeLocalArgs,
     ) -> PyResult<SomeID<'py>>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = clear_proxy {
+        if let Some(v) = args.clear_proxy {
             kwargs.set_item("clear_proxy", v)?;
         }
-        if let Some(v) = clear_liboverride {
+        if let Some(v) = args.clear_liboverride {
             kwargs.set_item("clear_liboverride", v)?;
         }
-        if let Some(v) = clear_asset_data {
+        if let Some(v) = args.clear_asset_data {
             kwargs.set_item("clear_asset_data", v)?;
         }
-        let result = self.bound().call_method("make_local", args, Some(&kwargs))?;
+        let result = self.bound().call_method("make_local", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Count the number of times that ID uses/references given one.

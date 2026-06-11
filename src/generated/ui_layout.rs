@@ -14,6 +14,309 @@ use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
+/// Optional arguments for [`UILayout::row`].
+#[derive(Default)]
+pub struct UILayoutRowArgs<'a> {
+    pub align: Option<bool>,
+    pub heading: Option<&'a str>,
+    pub heading_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+}
+/// Optional arguments for [`UILayout::column`].
+#[derive(Default)]
+pub struct UILayoutColumnArgs<'a> {
+    pub align: Option<bool>,
+    pub heading: Option<&'a str>,
+    pub heading_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+}
+/// Optional arguments for [`UILayout::grid_flow`].
+#[derive(Default)]
+pub struct UILayoutGridFlowArgs {
+    pub row_major: Option<bool>,
+    pub columns: Option<i32>,
+    pub even_columns: Option<bool>,
+    pub even_rows: Option<bool>,
+    pub align: Option<bool>,
+}
+/// Optional arguments for [`UILayout::prop`].
+#[derive(Default)]
+pub struct UILayoutPropArgs<'a> {
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+    pub icon: Option<IconItems>,
+    pub placeholder: Option<&'a str>,
+    pub expand: Option<bool>,
+    pub slider: Option<bool>,
+    pub toggle: Option<i32>,
+    pub icon_only: Option<bool>,
+    pub event: Option<bool>,
+    pub full_event: Option<bool>,
+    pub emboss: Option<bool>,
+    pub index: Option<i32>,
+    pub icon_value: Option<i32>,
+    pub invert_checkbox: Option<bool>,
+}
+/// Optional arguments for [`UILayout::prop_menu_enum`].
+#[derive(Default)]
+pub struct UILayoutPropMenuEnumArgs<'a> {
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+    pub icon: Option<IconItems>,
+}
+/// Optional arguments for [`UILayout::prop_with_popover`].
+#[derive(Default)]
+pub struct UILayoutPropWithPopoverArgs<'a> {
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+    pub icon: Option<IconItems>,
+    pub icon_only: Option<bool>,
+}
+/// Optional arguments for [`UILayout::prop_with_menu`].
+#[derive(Default)]
+pub struct UILayoutPropWithMenuArgs<'a> {
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+    pub icon: Option<IconItems>,
+    pub icon_only: Option<bool>,
+}
+/// Optional arguments for [`UILayout::prop_tabs_enum`].
+#[derive(Default)]
+pub struct UILayoutPropTabsEnumArgs<'a, 'py> {
+    pub data_highlight: Option<&'a AnyType<'py>>,
+    pub property_highlight: Option<&'a str>,
+    pub icon_only: Option<bool>,
+}
+/// Optional arguments for [`UILayout::prop_enum`].
+#[derive(Default)]
+pub struct UILayoutPropEnumArgs<'a> {
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+    pub icon: Option<IconItems>,
+}
+/// Optional arguments for [`UILayout::prop_search`].
+#[derive(Default)]
+pub struct UILayoutPropSearchArgs<'a> {
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+    pub icon: Option<IconItems>,
+    pub results_are_suggestions: Option<bool>,
+    pub item_search_property: Option<&'a str>,
+}
+/// Optional arguments for [`UILayout::operator`].
+#[derive(Default)]
+pub struct UILayoutOperatorArgs<'a> {
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+    pub icon: Option<IconItems>,
+    pub emboss: Option<bool>,
+    pub depress: Option<bool>,
+    pub icon_value: Option<i32>,
+    pub search_weight: Option<f32>,
+}
+/// Optional arguments for [`UILayout::operator_menu_hold`].
+#[derive(Default)]
+pub struct UILayoutOperatorMenuHoldArgs<'a> {
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+    pub icon: Option<IconItems>,
+    pub emboss: Option<bool>,
+    pub depress: Option<bool>,
+    pub icon_value: Option<i32>,
+}
+/// Optional arguments for [`UILayout::operator_menu_enum`].
+#[derive(Default)]
+pub struct UILayoutOperatorMenuEnumArgs<'a> {
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+    pub icon: Option<IconItems>,
+}
+/// Optional arguments for [`UILayout::label`].
+#[derive(Default)]
+pub struct UILayoutLabelArgs<'a> {
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+    pub icon: Option<IconItems>,
+    pub icon_value: Option<i32>,
+}
+/// Optional arguments for [`UILayout::menu`].
+#[derive(Default)]
+pub struct UILayoutMenuArgs<'a> {
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+    pub icon: Option<IconItems>,
+    pub icon_value: Option<i32>,
+}
+/// Optional arguments for [`UILayout::popover`].
+#[derive(Default)]
+pub struct UILayoutPopoverArgs<'a> {
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+    pub icon: Option<IconItems>,
+    pub icon_value: Option<i32>,
+}
+/// Optional arguments for [`UILayout::progress`].
+#[derive(Default)]
+pub struct UILayoutProgressArgs<'a> {
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+    pub factor: Option<f32>,
+    pub type_: Option<UILayoutProgressType>,
+}
+/// Optional arguments for [`UILayout::template_ID`].
+#[derive(Default)]
+pub struct UILayoutTemplateIdArgs<'a> {
+    pub new: Option<&'a str>,
+    pub open: Option<&'a str>,
+    pub unlink: Option<&'a str>,
+    pub filter: Option<UILayoutTemplateIdFilter>,
+    pub live_icon: Option<bool>,
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+}
+/// Optional arguments for [`UILayout::template_ID_preview`].
+#[derive(Default)]
+pub struct UILayoutTemplateIdPreviewArgs<'a> {
+    pub new: Option<&'a str>,
+    pub open: Option<&'a str>,
+    pub unlink: Option<&'a str>,
+    pub rows: Option<i32>,
+    pub cols: Option<i32>,
+    pub filter: Option<UILayoutTemplateIdPreviewFilter>,
+    pub hide_buttons: Option<bool>,
+}
+/// Optional arguments for [`UILayout::template_any_ID`].
+#[derive(Default)]
+pub struct UILayoutTemplateAnyIdArgs<'a> {
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+}
+/// Optional arguments for [`UILayout::template_ID_tabs`].
+#[derive(Default)]
+pub struct UILayoutTemplateIdTabsArgs<'a> {
+    pub new: Option<&'a str>,
+    pub menu: Option<&'a str>,
+    pub filter: Option<UILayoutTemplateIdTabsFilter>,
+}
+/// Optional arguments for [`UILayout::template_action`].
+#[derive(Default)]
+pub struct UILayoutTemplateActionArgs<'a> {
+    pub new: Option<&'a str>,
+    pub unlink: Option<&'a str>,
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+}
+/// Optional arguments for [`UILayout::template_search`].
+#[derive(Default)]
+pub struct UILayoutTemplateSearchArgs<'a> {
+    pub new: Option<&'a str>,
+    pub unlink: Option<&'a str>,
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+}
+/// Optional arguments for [`UILayout::template_search_preview`].
+#[derive(Default)]
+pub struct UILayoutTemplateSearchPreviewArgs<'a> {
+    pub new: Option<&'a str>,
+    pub unlink: Option<&'a str>,
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+    pub rows: Option<i32>,
+    pub cols: Option<i32>,
+}
+/// Optional arguments for [`UILayout::template_path_builder`].
+#[derive(Default)]
+pub struct UILayoutTemplatePathBuilderArgs<'a> {
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+}
+/// Optional arguments for [`UILayout::template_greasepencil_color`].
+#[derive(Default)]
+pub struct UILayoutTemplateGreasepencilColorArgs {
+    pub rows: Option<i32>,
+    pub cols: Option<i32>,
+    pub scale: Option<f32>,
+    pub filter: Option<UILayoutTemplateGreasepencilColorFilter>,
+}
+/// Optional arguments for [`UILayout::template_curve_mapping`].
+#[derive(Default)]
+pub struct UILayoutTemplateCurveMappingArgs {
+    pub type_: Option<UILayoutTemplateCurveMappingType>,
+    pub levels: Option<bool>,
+    pub brush: Option<bool>,
+    pub use_negative_slope: Option<bool>,
+    pub show_tone: Option<bool>,
+    pub show_presets: Option<bool>,
+}
+/// Optional arguments for [`UILayout::template_icon_view`].
+#[derive(Default)]
+pub struct UILayoutTemplateIconViewArgs {
+    pub show_labels: Option<bool>,
+    pub scale: Option<f32>,
+    pub scale_popup: Option<f32>,
+}
+/// Optional arguments for [`UILayout::template_color_picker`].
+#[derive(Default)]
+pub struct UILayoutTemplateColorPickerArgs {
+    pub value_slider: Option<bool>,
+    pub lock: Option<bool>,
+    pub lock_luminosity: Option<bool>,
+    pub cubic: Option<bool>,
+}
+/// Optional arguments for [`UILayout::template_list`].
+#[derive(Default)]
+pub struct UILayoutTemplateListArgs<'a> {
+    pub item_dyntip_propname: Option<&'a str>,
+    pub rows: Option<i32>,
+    pub maxrows: Option<i32>,
+    pub type_: Option<UilistLayoutTypeItems>,
+    pub columns: Option<i32>,
+    pub sort_reverse: Option<bool>,
+    pub sort_lock: Option<bool>,
+}
+/// Optional arguments for [`UILayout::template_event_from_keymap_item`].
+#[derive(Default)]
+pub struct UILayoutTemplateEventFromKeymapItemArgs<'a> {
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+}
+/// Optional arguments for [`UILayout::template_asset_shelf_popover`].
+#[derive(Default)]
+pub struct UILayoutTemplateAssetShelfPopoverArgs<'a> {
+    pub name: Option<&'a str>,
+    pub icon: Option<IconItems>,
+    pub icon_value: Option<i32>,
+}
+/// Optional arguments for [`UILayout::template_popup_confirm`].
+#[derive(Default)]
+pub struct UILayoutTemplatePopupConfirmArgs<'a> {
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+    pub icon: Option<IconItems>,
+    pub cancel_text: Option<&'a str>,
+    pub cancel_default: Option<bool>,
+}
 bpy_struct!(
     /// User interface layout in a panel or header.
     UILayout, UILayoutPy, "UILayout"
@@ -140,57 +443,51 @@ impl<'py> UILayout<'py> {
     /// Sub-layout. Items placed in this sublayout are placed next to each other in a row..
     pub fn row(
         &self,
-        align: Option<bool>,
-        heading: Option<&str>,
-        heading_ctxt: Option<&str>,
-        translate: Option<bool>,
+        args: UILayoutRowArgs,
     ) -> PyResult<UILayout<'py>>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = align {
+        if let Some(v) = args.align {
             kwargs.set_item("align", v)?;
         }
-        if let Some(v) = heading {
+        if let Some(v) = args.heading {
             kwargs.set_item("heading", v)?;
         }
-        if let Some(v) = heading_ctxt {
+        if let Some(v) = args.heading_ctxt {
             kwargs.set_item("heading_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        let result = self.bound().call_method("row", args, Some(&kwargs))?;
+        let result = self.bound().call_method("row", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Sub-layout. Items placed in this sublayout are placed under each other in a column..
     pub fn column(
         &self,
-        align: Option<bool>,
-        heading: Option<&str>,
-        heading_ctxt: Option<&str>,
-        translate: Option<bool>,
+        args: UILayoutColumnArgs,
     ) -> PyResult<UILayout<'py>>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = align {
+        if let Some(v) = args.align {
             kwargs.set_item("align", v)?;
         }
-        if let Some(v) = heading {
+        if let Some(v) = args.heading {
             kwargs.set_item("heading", v)?;
         }
-        if let Some(v) = heading_ctxt {
+        if let Some(v) = args.heading_ctxt {
             kwargs.set_item("heading_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        let result = self.bound().call_method("column", args, Some(&kwargs))?;
+        let result = self.bound().call_method("column", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Creates a collapsible panel. Whether it is open or closed is stored in the region using the given idname. This can only be used when the panel has the full width of the panel region available to it. So it can't be used in e.g. in a box or columns..
@@ -249,33 +546,29 @@ impl<'py> UILayout<'py> {
     /// grid_flow.
     pub fn grid_flow(
         &self,
-        row_major: Option<bool>,
-        columns: Option<i32>,
-        even_columns: Option<bool>,
-        even_rows: Option<bool>,
-        align: Option<bool>,
+        args: UILayoutGridFlowArgs,
     ) -> PyResult<UILayout<'py>>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = row_major {
+        if let Some(v) = args.row_major {
             kwargs.set_item("row_major", v)?;
         }
-        if let Some(v) = columns {
+        if let Some(v) = args.columns {
             kwargs.set_item("columns", v)?;
         }
-        if let Some(v) = even_columns {
+        if let Some(v) = args.even_columns {
             kwargs.set_item("even_columns", v)?;
         }
-        if let Some(v) = even_rows {
+        if let Some(v) = args.even_rows {
             kwargs.set_item("even_rows", v)?;
         }
-        if let Some(v) = align {
+        if let Some(v) = args.align {
             kwargs.set_item("align", v)?;
         }
-        let result = self.bound().call_method("grid_flow", args, Some(&kwargs))?;
+        let result = self.bound().call_method("grid_flow", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Sublayout (items placed in this sublayout are placed under each other in a column and are surrounded by a box).
@@ -325,75 +618,61 @@ impl<'py> UILayout<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-        text: Option<&str>,
-        text_ctxt: Option<&str>,
-        translate: Option<bool>,
-        icon: Option<IconItems>,
-        placeholder: Option<&str>,
-        expand: Option<bool>,
-        slider: Option<bool>,
-        toggle: Option<i32>,
-        icon_only: Option<bool>,
-        event: Option<bool>,
-        full_event: Option<bool>,
-        emboss: Option<bool>,
-        index: Option<i32>,
-        icon_value: Option<i32>,
-        invert_checkbox: Option<bool>,
+        args: UILayoutPropArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             data,
             property,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = text {
+        if let Some(v) = args.text {
             kwargs.set_item("text", v)?;
         }
-        if let Some(v) = text_ctxt {
+        if let Some(v) = args.text_ctxt {
             kwargs.set_item("text_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        if let Some(v) = icon {
+        if let Some(v) = args.icon {
             kwargs.set_item("icon", v)?;
         }
-        if let Some(v) = placeholder {
+        if let Some(v) = args.placeholder {
             kwargs.set_item("placeholder", v)?;
         }
-        if let Some(v) = expand {
+        if let Some(v) = args.expand {
             kwargs.set_item("expand", v)?;
         }
-        if let Some(v) = slider {
+        if let Some(v) = args.slider {
             kwargs.set_item("slider", v)?;
         }
-        if let Some(v) = toggle {
+        if let Some(v) = args.toggle {
             kwargs.set_item("toggle", v)?;
         }
-        if let Some(v) = icon_only {
+        if let Some(v) = args.icon_only {
             kwargs.set_item("icon_only", v)?;
         }
-        if let Some(v) = event {
+        if let Some(v) = args.event {
             kwargs.set_item("event", v)?;
         }
-        if let Some(v) = full_event {
+        if let Some(v) = args.full_event {
             kwargs.set_item("full_event", v)?;
         }
-        if let Some(v) = emboss {
+        if let Some(v) = args.emboss {
             kwargs.set_item("emboss", v)?;
         }
-        if let Some(v) = index {
+        if let Some(v) = args.index {
             kwargs.set_item("index", v)?;
         }
-        if let Some(v) = icon_value {
+        if let Some(v) = args.icon_value {
             kwargs.set_item("icon_value", v)?;
         }
-        if let Some(v) = invert_checkbox {
+        if let Some(v) = args.invert_checkbox {
             kwargs.set_item("invert_checkbox", v)?;
         }
-        let result = self.bound().call_method("prop", args, Some(&kwargs))?;
+        let result = self.bound().call_method("prop", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// props_enum.
@@ -416,31 +695,28 @@ impl<'py> UILayout<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-        text: Option<&str>,
-        text_ctxt: Option<&str>,
-        translate: Option<bool>,
-        icon: Option<IconItems>,
+        args: UILayoutPropMenuEnumArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             data,
             property,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = text {
+        if let Some(v) = args.text {
             kwargs.set_item("text", v)?;
         }
-        if let Some(v) = text_ctxt {
+        if let Some(v) = args.text_ctxt {
             kwargs.set_item("text_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        if let Some(v) = icon {
+        if let Some(v) = args.icon {
             kwargs.set_item("icon", v)?;
         }
-        let result = self.bound().call_method("prop_menu_enum", args, Some(&kwargs))?;
+        let result = self.bound().call_method("prop_menu_enum", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// prop_with_popover.
@@ -448,37 +724,33 @@ impl<'py> UILayout<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-        text: Option<&str>,
-        text_ctxt: Option<&str>,
-        translate: Option<bool>,
-        icon: Option<IconItems>,
-        icon_only: Option<bool>,
         panel: &str,
+        args: UILayoutPropWithPopoverArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             data,
             property,
             panel,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = text {
+        if let Some(v) = args.text {
             kwargs.set_item("text", v)?;
         }
-        if let Some(v) = text_ctxt {
+        if let Some(v) = args.text_ctxt {
             kwargs.set_item("text_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        if let Some(v) = icon {
+        if let Some(v) = args.icon {
             kwargs.set_item("icon", v)?;
         }
-        if let Some(v) = icon_only {
+        if let Some(v) = args.icon_only {
             kwargs.set_item("icon_only", v)?;
         }
-        let result = self.bound().call_method("prop_with_popover", args, Some(&kwargs))?;
+        let result = self.bound().call_method("prop_with_popover", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// prop_with_menu.
@@ -486,37 +758,33 @@ impl<'py> UILayout<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-        text: Option<&str>,
-        text_ctxt: Option<&str>,
-        translate: Option<bool>,
-        icon: Option<IconItems>,
-        icon_only: Option<bool>,
         menu: &str,
+        args: UILayoutPropWithMenuArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             data,
             property,
             menu,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = text {
+        if let Some(v) = args.text {
             kwargs.set_item("text", v)?;
         }
-        if let Some(v) = text_ctxt {
+        if let Some(v) = args.text_ctxt {
             kwargs.set_item("text_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        if let Some(v) = icon {
+        if let Some(v) = args.icon {
             kwargs.set_item("icon", v)?;
         }
-        if let Some(v) = icon_only {
+        if let Some(v) = args.icon_only {
             kwargs.set_item("icon_only", v)?;
         }
-        let result = self.bound().call_method("prop_with_menu", args, Some(&kwargs))?;
+        let result = self.bound().call_method("prop_with_menu", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// prop_tabs_enum.
@@ -524,27 +792,25 @@ impl<'py> UILayout<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-        data_highlight: Option<&AnyType<'py>>,
-        property_highlight: Option<&str>,
-        icon_only: Option<bool>,
+        args: UILayoutPropTabsEnumArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             data,
             property,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = data_highlight {
+        if let Some(v) = args.data_highlight {
             kwargs.set_item("data_highlight", v)?;
         }
-        if let Some(v) = property_highlight {
+        if let Some(v) = args.property_highlight {
             kwargs.set_item("property_highlight", v)?;
         }
-        if let Some(v) = icon_only {
+        if let Some(v) = args.icon_only {
             kwargs.set_item("icon_only", v)?;
         }
-        let result = self.bound().call_method("prop_tabs_enum", args, Some(&kwargs))?;
+        let result = self.bound().call_method("prop_tabs_enum", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// prop_enum.
@@ -553,32 +819,29 @@ impl<'py> UILayout<'py> {
         data: &AnyType<'py>,
         property: &str,
         value: &str,
-        text: Option<&str>,
-        text_ctxt: Option<&str>,
-        translate: Option<bool>,
-        icon: Option<IconItems>,
+        args: UILayoutPropEnumArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             data,
             property,
             value,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = text {
+        if let Some(v) = args.text {
             kwargs.set_item("text", v)?;
         }
-        if let Some(v) = text_ctxt {
+        if let Some(v) = args.text_ctxt {
             kwargs.set_item("text_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        if let Some(v) = icon {
+        if let Some(v) = args.icon {
             kwargs.set_item("icon", v)?;
         }
-        let result = self.bound().call_method("prop_enum", args, Some(&kwargs))?;
+        let result = self.bound().call_method("prop_enum", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// prop_search.
@@ -588,41 +851,36 @@ impl<'py> UILayout<'py> {
         property: &str,
         search_data: &AnyType<'py>,
         search_property: &str,
-        text: Option<&str>,
-        text_ctxt: Option<&str>,
-        translate: Option<bool>,
-        icon: Option<IconItems>,
-        results_are_suggestions: Option<bool>,
-        item_search_property: Option<&str>,
+        args: UILayoutPropSearchArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             data,
             property,
             search_data,
             search_property,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = text {
+        if let Some(v) = args.text {
             kwargs.set_item("text", v)?;
         }
-        if let Some(v) = text_ctxt {
+        if let Some(v) = args.text_ctxt {
             kwargs.set_item("text_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        if let Some(v) = icon {
+        if let Some(v) = args.icon {
             kwargs.set_item("icon", v)?;
         }
-        if let Some(v) = results_are_suggestions {
+        if let Some(v) = args.results_are_suggestions {
             kwargs.set_item("results_are_suggestions", v)?;
         }
-        if let Some(v) = item_search_property {
+        if let Some(v) = args.item_search_property {
             kwargs.set_item("item_search_property", v)?;
         }
-        let result = self.bound().call_method("prop_search", args, Some(&kwargs))?;
+        let result = self.bound().call_method("prop_search", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// prop_decorator.
@@ -649,90 +907,77 @@ impl<'py> UILayout<'py> {
     pub fn operator(
         &self,
         operator: &str,
-        text: Option<&str>,
-        text_ctxt: Option<&str>,
-        translate: Option<bool>,
-        icon: Option<IconItems>,
-        emboss: Option<bool>,
-        depress: Option<bool>,
-        icon_value: Option<i32>,
-        search_weight: Option<f32>,
+        args: UILayoutOperatorArgs,
     ) -> PyResult<OperatorProperties<'py>>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             operator,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = text {
+        if let Some(v) = args.text {
             kwargs.set_item("text", v)?;
         }
-        if let Some(v) = text_ctxt {
+        if let Some(v) = args.text_ctxt {
             kwargs.set_item("text_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        if let Some(v) = icon {
+        if let Some(v) = args.icon {
             kwargs.set_item("icon", v)?;
         }
-        if let Some(v) = emboss {
+        if let Some(v) = args.emboss {
             kwargs.set_item("emboss", v)?;
         }
-        if let Some(v) = depress {
+        if let Some(v) = args.depress {
             kwargs.set_item("depress", v)?;
         }
-        if let Some(v) = icon_value {
+        if let Some(v) = args.icon_value {
             kwargs.set_item("icon_value", v)?;
         }
-        if let Some(v) = search_weight {
+        if let Some(v) = args.search_weight {
             kwargs.set_item("search_weight", v)?;
         }
-        let result = self.bound().call_method("operator", args, Some(&kwargs))?;
+        let result = self.bound().call_method("operator", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Item. Places a button into the layout to call an Operator..
     pub fn operator_menu_hold(
         &self,
         operator: &str,
-        text: Option<&str>,
-        text_ctxt: Option<&str>,
-        translate: Option<bool>,
-        icon: Option<IconItems>,
-        emboss: Option<bool>,
-        depress: Option<bool>,
-        icon_value: Option<i32>,
         menu: &str,
+        args: UILayoutOperatorMenuHoldArgs,
     ) -> PyResult<OperatorProperties<'py>>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             operator,
             menu,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = text {
+        if let Some(v) = args.text {
             kwargs.set_item("text", v)?;
         }
-        if let Some(v) = text_ctxt {
+        if let Some(v) = args.text_ctxt {
             kwargs.set_item("text_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        if let Some(v) = icon {
+        if let Some(v) = args.icon {
             kwargs.set_item("icon", v)?;
         }
-        if let Some(v) = emboss {
+        if let Some(v) = args.emboss {
             kwargs.set_item("emboss", v)?;
         }
-        if let Some(v) = depress {
+        if let Some(v) = args.depress {
             kwargs.set_item("depress", v)?;
         }
-        if let Some(v) = icon_value {
+        if let Some(v) = args.icon_value {
             kwargs.set_item("icon_value", v)?;
         }
-        let result = self.bound().call_method("operator_menu_hold", args, Some(&kwargs))?;
+        let result = self.bound().call_method("operator_menu_hold", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// operator_enum.
@@ -760,97 +1005,86 @@ impl<'py> UILayout<'py> {
         &self,
         operator: &str,
         property: &str,
-        text: Option<&str>,
-        text_ctxt: Option<&str>,
-        translate: Option<bool>,
-        icon: Option<IconItems>,
+        args: UILayoutOperatorMenuEnumArgs,
     ) -> PyResult<OperatorProperties<'py>>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             operator,
             property,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = text {
+        if let Some(v) = args.text {
             kwargs.set_item("text", v)?;
         }
-        if let Some(v) = text_ctxt {
+        if let Some(v) = args.text_ctxt {
             kwargs.set_item("text_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        if let Some(v) = icon {
+        if let Some(v) = args.icon {
             kwargs.set_item("icon", v)?;
         }
-        let result = self.bound().call_method("operator_menu_enum", args, Some(&kwargs))?;
+        let result = self.bound().call_method("operator_menu_enum", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Item. Displays text and/or icon in the layout..
     pub fn label(
         &self,
-        text: Option<&str>,
-        text_ctxt: Option<&str>,
-        translate: Option<bool>,
-        icon: Option<IconItems>,
-        icon_value: Option<i32>,
+        args: UILayoutLabelArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = text {
+        if let Some(v) = args.text {
             kwargs.set_item("text", v)?;
         }
-        if let Some(v) = text_ctxt {
+        if let Some(v) = args.text_ctxt {
             kwargs.set_item("text_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        if let Some(v) = icon {
+        if let Some(v) = args.icon {
             kwargs.set_item("icon", v)?;
         }
-        if let Some(v) = icon_value {
+        if let Some(v) = args.icon_value {
             kwargs.set_item("icon_value", v)?;
         }
-        let result = self.bound().call_method("label", args, Some(&kwargs))?;
+        let result = self.bound().call_method("label", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// menu.
     pub fn menu(
         &self,
         menu: &str,
-        text: Option<&str>,
-        text_ctxt: Option<&str>,
-        translate: Option<bool>,
-        icon: Option<IconItems>,
-        icon_value: Option<i32>,
+        args: UILayoutMenuArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             menu,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = text {
+        if let Some(v) = args.text {
             kwargs.set_item("text", v)?;
         }
-        if let Some(v) = text_ctxt {
+        if let Some(v) = args.text_ctxt {
             kwargs.set_item("text_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        if let Some(v) = icon {
+        if let Some(v) = args.icon {
             kwargs.set_item("icon", v)?;
         }
-        if let Some(v) = icon_value {
+        if let Some(v) = args.icon_value {
             kwargs.set_item("icon_value", v)?;
         }
-        let result = self.bound().call_method("menu", args, Some(&kwargs))?;
+        let result = self.bound().call_method("menu", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// menu_contents.
@@ -870,34 +1104,30 @@ impl<'py> UILayout<'py> {
     pub fn popover(
         &self,
         panel: &str,
-        text: Option<&str>,
-        text_ctxt: Option<&str>,
-        translate: Option<bool>,
-        icon: Option<IconItems>,
-        icon_value: Option<i32>,
+        args: UILayoutPopoverArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             panel,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = text {
+        if let Some(v) = args.text {
             kwargs.set_item("text", v)?;
         }
-        if let Some(v) = text_ctxt {
+        if let Some(v) = args.text_ctxt {
             kwargs.set_item("text_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        if let Some(v) = icon {
+        if let Some(v) = args.icon {
             kwargs.set_item("icon", v)?;
         }
-        if let Some(v) = icon_value {
+        if let Some(v) = args.icon_value {
             kwargs.set_item("icon_value", v)?;
         }
-        let result = self.bound().call_method("popover", args, Some(&kwargs))?;
+        let result = self.bound().call_method("popover", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// popover_group.
@@ -953,33 +1183,29 @@ impl<'py> UILayout<'py> {
     /// Progress indicator.
     pub fn progress(
         &self,
-        text: Option<&str>,
-        text_ctxt: Option<&str>,
-        translate: Option<bool>,
-        factor: Option<f32>,
-        type_: Option<UILayoutProgressType>,
+        args: UILayoutProgressArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = text {
+        if let Some(v) = args.text {
             kwargs.set_item("text", v)?;
         }
-        if let Some(v) = text_ctxt {
+        if let Some(v) = args.text_ctxt {
             kwargs.set_item("text_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        if let Some(v) = factor {
+        if let Some(v) = args.factor {
             kwargs.set_item("factor", v)?;
         }
-        if let Some(v) = type_ {
+        if let Some(v) = args.type_ {
             kwargs.set_item("type", v)?;
         }
-        let result = self.bound().call_method("progress", args, Some(&kwargs))?;
+        let result = self.bound().call_method("progress", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// context_pointer_set.
@@ -1028,47 +1254,40 @@ impl<'py> UILayout<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-        new: Option<&str>,
-        open: Option<&str>,
-        unlink: Option<&str>,
-        filter: Option<UILayoutTemplateIdFilter>,
-        live_icon: Option<bool>,
-        text: Option<&str>,
-        text_ctxt: Option<&str>,
-        translate: Option<bool>,
+        args: UILayoutTemplateIdArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             data,
             property,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = new {
+        if let Some(v) = args.new {
             kwargs.set_item("new", v)?;
         }
-        if let Some(v) = open {
+        if let Some(v) = args.open {
             kwargs.set_item("open", v)?;
         }
-        if let Some(v) = unlink {
+        if let Some(v) = args.unlink {
             kwargs.set_item("unlink", v)?;
         }
-        if let Some(v) = filter {
+        if let Some(v) = args.filter {
             kwargs.set_item("filter", v)?;
         }
-        if let Some(v) = live_icon {
+        if let Some(v) = args.live_icon {
             kwargs.set_item("live_icon", v)?;
         }
-        if let Some(v) = text {
+        if let Some(v) = args.text {
             kwargs.set_item("text", v)?;
         }
-        if let Some(v) = text_ctxt {
+        if let Some(v) = args.text_ctxt {
             kwargs.set_item("text_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        let result = self.bound().call_method("template_ID", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_ID", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// template_ID_preview.
@@ -1076,43 +1295,37 @@ impl<'py> UILayout<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-        new: Option<&str>,
-        open: Option<&str>,
-        unlink: Option<&str>,
-        rows: Option<i32>,
-        cols: Option<i32>,
-        filter: Option<UILayoutTemplateIdPreviewFilter>,
-        hide_buttons: Option<bool>,
+        args: UILayoutTemplateIdPreviewArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             data,
             property,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = new {
+        if let Some(v) = args.new {
             kwargs.set_item("new", v)?;
         }
-        if let Some(v) = open {
+        if let Some(v) = args.open {
             kwargs.set_item("open", v)?;
         }
-        if let Some(v) = unlink {
+        if let Some(v) = args.unlink {
             kwargs.set_item("unlink", v)?;
         }
-        if let Some(v) = rows {
+        if let Some(v) = args.rows {
             kwargs.set_item("rows", v)?;
         }
-        if let Some(v) = cols {
+        if let Some(v) = args.cols {
             kwargs.set_item("cols", v)?;
         }
-        if let Some(v) = filter {
+        if let Some(v) = args.filter {
             kwargs.set_item("filter", v)?;
         }
-        if let Some(v) = hide_buttons {
+        if let Some(v) = args.hide_buttons {
             kwargs.set_item("hide_buttons", v)?;
         }
-        let result = self.bound().call_method("template_ID_preview", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_ID_preview", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// Insert a readonly Matrix UI. The UI displays the matrix components - translation, rotation and scale. The **property** argument must be the identifier of an existing 4x4 float vector property of subtype 'MATRIX'..
@@ -1136,28 +1349,26 @@ impl<'py> UILayout<'py> {
         data: &AnyType<'py>,
         property: &str,
         type_property: &str,
-        text: Option<&str>,
-        text_ctxt: Option<&str>,
-        translate: Option<bool>,
+        args: UILayoutTemplateAnyIdArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             data,
             property,
             type_property,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = text {
+        if let Some(v) = args.text {
             kwargs.set_item("text", v)?;
         }
-        if let Some(v) = text_ctxt {
+        if let Some(v) = args.text_ctxt {
             kwargs.set_item("text_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        let result = self.bound().call_method("template_any_ID", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_any_ID", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// template_ID_tabs.
@@ -1165,63 +1376,57 @@ impl<'py> UILayout<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-        new: Option<&str>,
-        menu: Option<&str>,
-        filter: Option<UILayoutTemplateIdTabsFilter>,
+        args: UILayoutTemplateIdTabsArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             data,
             property,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = new {
+        if let Some(v) = args.new {
             kwargs.set_item("new", v)?;
         }
-        if let Some(v) = menu {
+        if let Some(v) = args.menu {
             kwargs.set_item("menu", v)?;
         }
-        if let Some(v) = filter {
+        if let Some(v) = args.filter {
             kwargs.set_item("filter", v)?;
         }
-        let result = self.bound().call_method("template_ID_tabs", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_ID_tabs", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// template_action.
     pub fn template_action<T0>(
         &self,
         id: &T0,
-        new: Option<&str>,
-        unlink: Option<&str>,
-        text: Option<&str>,
-        text_ctxt: Option<&str>,
-        translate: Option<bool>,
+        args: UILayoutTemplateActionArgs,
     ) -> PyResult<()>
     where
         T0: IsID<'py>,
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             id.bound(),
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = new {
+        if let Some(v) = args.new {
             kwargs.set_item("new", v)?;
         }
-        if let Some(v) = unlink {
+        if let Some(v) = args.unlink {
             kwargs.set_item("unlink", v)?;
         }
-        if let Some(v) = text {
+        if let Some(v) = args.text {
             kwargs.set_item("text", v)?;
         }
-        if let Some(v) = text_ctxt {
+        if let Some(v) = args.text_ctxt {
             kwargs.set_item("text_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        let result = self.bound().call_method("template_action", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_action", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// template_search.
@@ -1231,37 +1436,33 @@ impl<'py> UILayout<'py> {
         property: &str,
         search_data: &AnyType<'py>,
         search_property: &str,
-        new: Option<&str>,
-        unlink: Option<&str>,
-        text: Option<&str>,
-        text_ctxt: Option<&str>,
-        translate: Option<bool>,
+        args: UILayoutTemplateSearchArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             data,
             property,
             search_data,
             search_property,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = new {
+        if let Some(v) = args.new {
             kwargs.set_item("new", v)?;
         }
-        if let Some(v) = unlink {
+        if let Some(v) = args.unlink {
             kwargs.set_item("unlink", v)?;
         }
-        if let Some(v) = text {
+        if let Some(v) = args.text {
             kwargs.set_item("text", v)?;
         }
-        if let Some(v) = text_ctxt {
+        if let Some(v) = args.text_ctxt {
             kwargs.set_item("text_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        let result = self.bound().call_method("template_search", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_search", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// template_search_preview.
@@ -1271,45 +1472,39 @@ impl<'py> UILayout<'py> {
         property: &str,
         search_data: &AnyType<'py>,
         search_property: &str,
-        new: Option<&str>,
-        unlink: Option<&str>,
-        text: Option<&str>,
-        text_ctxt: Option<&str>,
-        translate: Option<bool>,
-        rows: Option<i32>,
-        cols: Option<i32>,
+        args: UILayoutTemplateSearchPreviewArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             data,
             property,
             search_data,
             search_property,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = new {
+        if let Some(v) = args.new {
             kwargs.set_item("new", v)?;
         }
-        if let Some(v) = unlink {
+        if let Some(v) = args.unlink {
             kwargs.set_item("unlink", v)?;
         }
-        if let Some(v) = text {
+        if let Some(v) = args.text {
             kwargs.set_item("text", v)?;
         }
-        if let Some(v) = text_ctxt {
+        if let Some(v) = args.text_ctxt {
             kwargs.set_item("text_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        if let Some(v) = rows {
+        if let Some(v) = args.rows {
             kwargs.set_item("rows", v)?;
         }
-        if let Some(v) = cols {
+        if let Some(v) = args.cols {
             kwargs.set_item("cols", v)?;
         }
-        let result = self.bound().call_method("template_search_preview", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_search_preview", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// template_path_builder.
@@ -1318,30 +1513,28 @@ impl<'py> UILayout<'py> {
         data: &AnyType<'py>,
         property: &str,
         root: &T0,
-        text: Option<&str>,
-        text_ctxt: Option<&str>,
-        translate: Option<bool>,
+        args: UILayoutTemplatePathBuilderArgs,
     ) -> PyResult<()>
     where
         T0: IsID<'py>,
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             data,
             property,
             root.bound(),
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = text {
+        if let Some(v) = args.text {
             kwargs.set_item("text", v)?;
         }
-        if let Some(v) = text_ctxt {
+        if let Some(v) = args.text_ctxt {
             kwargs.set_item("text_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        let result = self.bound().call_method("template_path_builder", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_path_builder", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// Generates the UI layout for the modifier stack.
@@ -1409,31 +1602,28 @@ impl<'py> UILayout<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-        rows: Option<i32>,
-        cols: Option<i32>,
-        scale: Option<f32>,
-        filter: Option<UILayoutTemplateGreasepencilColorFilter>,
+        args: UILayoutTemplateGreasepencilColorArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             data,
             property,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = rows {
+        if let Some(v) = args.rows {
             kwargs.set_item("rows", v)?;
         }
-        if let Some(v) = cols {
+        if let Some(v) = args.cols {
             kwargs.set_item("cols", v)?;
         }
-        if let Some(v) = scale {
+        if let Some(v) = args.scale {
             kwargs.set_item("scale", v)?;
         }
-        if let Some(v) = filter {
+        if let Some(v) = args.filter {
             kwargs.set_item("filter", v)?;
         }
-        let result = self.bound().call_method("template_greasepencil_color", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_greasepencil_color", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// Generates the header for constraint panels.
@@ -1490,39 +1680,34 @@ impl<'py> UILayout<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-        type_: Option<UILayoutTemplateCurveMappingType>,
-        levels: Option<bool>,
-        brush: Option<bool>,
-        use_negative_slope: Option<bool>,
-        show_tone: Option<bool>,
-        show_presets: Option<bool>,
+        args: UILayoutTemplateCurveMappingArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             data,
             property,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = type_ {
+        if let Some(v) = args.type_ {
             kwargs.set_item("type", v)?;
         }
-        if let Some(v) = levels {
+        if let Some(v) = args.levels {
             kwargs.set_item("levels", v)?;
         }
-        if let Some(v) = brush {
+        if let Some(v) = args.brush {
             kwargs.set_item("brush", v)?;
         }
-        if let Some(v) = use_negative_slope {
+        if let Some(v) = args.use_negative_slope {
             kwargs.set_item("use_negative_slope", v)?;
         }
-        if let Some(v) = show_tone {
+        if let Some(v) = args.show_tone {
             kwargs.set_item("show_tone", v)?;
         }
-        if let Some(v) = show_presets {
+        if let Some(v) = args.show_presets {
             kwargs.set_item("show_presets", v)?;
         }
-        let result = self.bound().call_method("template_curve_mapping", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_curve_mapping", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// A profile path editor used for custom profiles.
@@ -1583,27 +1768,25 @@ impl<'py> UILayout<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-        show_labels: Option<bool>,
-        scale: Option<f32>,
-        scale_popup: Option<f32>,
+        args: UILayoutTemplateIconViewArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             data,
             property,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = show_labels {
+        if let Some(v) = args.show_labels {
             kwargs.set_item("show_labels", v)?;
         }
-        if let Some(v) = scale {
+        if let Some(v) = args.scale {
             kwargs.set_item("scale", v)?;
         }
-        if let Some(v) = scale_popup {
+        if let Some(v) = args.scale_popup {
             kwargs.set_item("scale_popup", v)?;
         }
-        let result = self.bound().call_method("template_icon_view", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_icon_view", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// Item. A histogramm widget to analyze imaga data..
@@ -1677,31 +1860,28 @@ impl<'py> UILayout<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-        value_slider: Option<bool>,
-        lock: Option<bool>,
-        lock_luminosity: Option<bool>,
-        cubic: Option<bool>,
+        args: UILayoutTemplateColorPickerArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             data,
             property,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = value_slider {
+        if let Some(v) = args.value_slider {
             kwargs.set_item("value_slider", v)?;
         }
-        if let Some(v) = lock {
+        if let Some(v) = args.lock {
             kwargs.set_item("lock", v)?;
         }
-        if let Some(v) = lock_luminosity {
+        if let Some(v) = args.lock_luminosity {
             kwargs.set_item("lock_luminosity", v)?;
         }
-        if let Some(v) = cubic {
+        if let Some(v) = args.cubic {
             kwargs.set_item("cubic", v)?;
         }
-        let result = self.bound().call_method("template_color_picker", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_color_picker", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// Item. A palette used to pick colors..
@@ -1894,17 +2074,11 @@ impl<'py> UILayout<'py> {
         propname: &str,
         active_dataptr: &AnyType<'py>,
         active_propname: &str,
-        item_dyntip_propname: Option<&str>,
-        rows: Option<i32>,
-        maxrows: Option<i32>,
-        type_: Option<UilistLayoutTypeItems>,
-        columns: Option<i32>,
-        sort_reverse: Option<bool>,
-        sort_lock: Option<bool>,
+        args: UILayoutTemplateListArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             listtype_name,
             list_id,
             dataptr,
@@ -1913,28 +2087,28 @@ impl<'py> UILayout<'py> {
             active_propname,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = item_dyntip_propname {
+        if let Some(v) = args.item_dyntip_propname {
             kwargs.set_item("item_dyntip_propname", v)?;
         }
-        if let Some(v) = rows {
+        if let Some(v) = args.rows {
             kwargs.set_item("rows", v)?;
         }
-        if let Some(v) = maxrows {
+        if let Some(v) = args.maxrows {
             kwargs.set_item("maxrows", v)?;
         }
-        if let Some(v) = type_ {
+        if let Some(v) = args.type_ {
             kwargs.set_item("type", v)?;
         }
-        if let Some(v) = columns {
+        if let Some(v) = args.columns {
             kwargs.set_item("columns", v)?;
         }
-        if let Some(v) = sort_reverse {
+        if let Some(v) = args.sort_reverse {
             kwargs.set_item("sort_reverse", v)?;
         }
-        if let Some(v) = sort_lock {
+        if let Some(v) = args.sort_lock {
             kwargs.set_item("sort_lock", v)?;
         }
-        let result = self.bound().call_method("template_list", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_list", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// template_running_jobs.
@@ -2316,26 +2490,24 @@ impl<'py> UILayout<'py> {
     pub fn template_event_from_keymap_item(
         &self,
         item: &KeyMapItem<'py>,
-        text: Option<&str>,
-        text_ctxt: Option<&str>,
-        translate: Option<bool>,
+        args: UILayoutTemplateEventFromKeymapItemArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             item,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = text {
+        if let Some(v) = args.text {
             kwargs.set_item("text", v)?;
         }
-        if let Some(v) = text_ctxt {
+        if let Some(v) = args.text_ctxt {
             kwargs.set_item("text_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        let result = self.bound().call_method("template_event_from_keymap_item", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_event_from_keymap_item", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// Visualization of a content of a light linking collection.
@@ -2409,64 +2581,57 @@ impl<'py> UILayout<'py> {
     pub fn template_asset_shelf_popover(
         &self,
         asset_shelf: &str,
-        name: Option<&str>,
-        icon: Option<IconItems>,
-        icon_value: Option<i32>,
+        args: UILayoutTemplateAssetShelfPopoverArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             asset_shelf,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = name {
+        if let Some(v) = args.name {
             kwargs.set_item("name", v)?;
         }
-        if let Some(v) = icon {
+        if let Some(v) = args.icon {
             kwargs.set_item("icon", v)?;
         }
-        if let Some(v) = icon_value {
+        if let Some(v) = args.icon_value {
             kwargs.set_item("icon_value", v)?;
         }
-        let result = self.bound().call_method("template_asset_shelf_popover", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_asset_shelf_popover", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// Add confirm & cancel buttons into a popup which will close the popup when pressed.
     pub fn template_popup_confirm(
         &self,
         operator: &str,
-        text: Option<&str>,
-        text_ctxt: Option<&str>,
-        translate: Option<bool>,
-        icon: Option<IconItems>,
-        cancel_text: Option<&str>,
-        cancel_default: Option<bool>,
+        args: UILayoutTemplatePopupConfirmArgs,
     ) -> PyResult<OperatorProperties<'py>>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             operator,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = text {
+        if let Some(v) = args.text {
             kwargs.set_item("text", v)?;
         }
-        if let Some(v) = text_ctxt {
+        if let Some(v) = args.text_ctxt {
             kwargs.set_item("text_ctxt", v)?;
         }
-        if let Some(v) = translate {
+        if let Some(v) = args.translate {
             kwargs.set_item("translate", v)?;
         }
-        if let Some(v) = icon {
+        if let Some(v) = args.icon {
             kwargs.set_item("icon", v)?;
         }
-        if let Some(v) = cancel_text {
+        if let Some(v) = args.cancel_text {
             kwargs.set_item("cancel_text", v)?;
         }
-        if let Some(v) = cancel_default {
+        if let Some(v) = args.cancel_default {
             kwargs.set_item("cancel_default", v)?;
         }
-        let result = self.bound().call_method("template_popup_confirm", args, Some(&kwargs))?;
+        let result = self.bound().call_method("template_popup_confirm", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Shape Key tree view.

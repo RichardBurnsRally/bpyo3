@@ -14,6 +14,13 @@ use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
+/// Optional arguments for [`KeyingSetPaths::add`].
+#[derive(Default)]
+pub struct KeyingSetPathsAddArgs<'a> {
+    pub index: Option<i32>,
+    pub group_method: Option<KeyingsetPathGroupingItems>,
+    pub group_name: Option<&'a str>,
+}
 bpy_struct!(
     /// Collection of keying set paths.
     KeyingSetPaths, KeyingSetPathsPy, "KeyingSetPaths"
@@ -42,29 +49,27 @@ impl<'py> KeyingSetPaths<'py> {
         &self,
         target_id: &T0,
         data_path: &str,
-        index: Option<i32>,
-        group_method: Option<KeyingsetPathGroupingItems>,
-        group_name: Option<&str>,
+        args: KeyingSetPathsAddArgs,
     ) -> PyResult<KeyingSetPath<'py>>
     where
         T0: IsID<'py>,
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             target_id.bound(),
             data_path,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = index {
+        if let Some(v) = args.index {
             kwargs.set_item("index", v)?;
         }
-        if let Some(v) = group_method {
+        if let Some(v) = args.group_method {
             kwargs.set_item("group_method", v)?;
         }
-        if let Some(v) = group_name {
+        if let Some(v) = args.group_name {
             kwargs.set_item("group_name", v)?;
         }
-        let result = self.bound().call_method("add", args, Some(&kwargs))?;
+        let result = self.bound().call_method("add", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Remove the given path from the Keying Set.

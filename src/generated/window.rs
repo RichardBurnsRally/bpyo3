@@ -98,6 +98,18 @@ impl BpyPropCollectionTarget for SetWindowTarget {
     }
 }
 
+/// Optional arguments for [`Window::event_simulate`].
+#[derive(Default)]
+pub struct WindowEventSimulateArgs<'a> {
+    pub unicode: Option<&'a str>,
+    pub x: Option<i32>,
+    pub y: Option<i32>,
+    pub shift: Option<bool>,
+    pub ctrl: Option<bool>,
+    pub alt: Option<bool>,
+    pub oskey: Option<bool>,
+    pub hyper: Option<bool>,
+}
 bpy_struct!(
     /// Open window.
     Window, WindowPy, "Window"
@@ -254,47 +266,40 @@ impl<'py> Window<'py> {
         &self,
         type_: EventTypeItems,
         value: EventValueItems,
-        unicode: Option<&str>,
-        x: Option<i32>,
-        y: Option<i32>,
-        shift: Option<bool>,
-        ctrl: Option<bool>,
-        alt: Option<bool>,
-        oskey: Option<bool>,
-        hyper: Option<bool>,
+        args: WindowEventSimulateArgs,
     ) -> PyResult<Event<'py>>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             type_,
             value,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = unicode {
+        if let Some(v) = args.unicode {
             kwargs.set_item("unicode", v)?;
         }
-        if let Some(v) = x {
+        if let Some(v) = args.x {
             kwargs.set_item("x", v)?;
         }
-        if let Some(v) = y {
+        if let Some(v) = args.y {
             kwargs.set_item("y", v)?;
         }
-        if let Some(v) = shift {
+        if let Some(v) = args.shift {
             kwargs.set_item("shift", v)?;
         }
-        if let Some(v) = ctrl {
+        if let Some(v) = args.ctrl {
             kwargs.set_item("ctrl", v)?;
         }
-        if let Some(v) = alt {
+        if let Some(v) = args.alt {
             kwargs.set_item("alt", v)?;
         }
-        if let Some(v) = oskey {
+        if let Some(v) = args.oskey {
             kwargs.set_item("oskey", v)?;
         }
-        if let Some(v) = hyper {
+        if let Some(v) = args.hyper {
             kwargs.set_item("hyper", v)?;
         }
-        let result = self.bound().call_method("event_simulate", args, Some(&kwargs))?;
+        let result = self.bound().call_method("event_simulate", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

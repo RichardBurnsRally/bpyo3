@@ -14,6 +14,13 @@ use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
+/// Optional arguments for [`AnimData::fix_paths_rename_all`].
+#[derive(Default)]
+pub struct AnimDataFixPathsRenameAllArgs<'a> {
+    pub prefix: Option<&'a str>,
+    pub old_name: Option<&'a str>,
+    pub new_name: Option<&'a str>,
+}
 bpy_struct!(
     /// Animation data for data-block.
     AnimData, AnimDataPy, "AnimData"
@@ -161,25 +168,23 @@ impl<'py> AnimData<'py> {
     /// Rename the property paths in the animation system, since properties are animated via string paths, it's needed to keep them valid after properties has been renamed.
     pub fn fix_paths_rename_all(
         &self,
-        prefix: Option<&str>,
-        old_name: Option<&str>,
-        new_name: Option<&str>,
+        args: AnimDataFixPathsRenameAllArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = prefix {
+        if let Some(v) = args.prefix {
             kwargs.set_item("prefix", v)?;
         }
-        if let Some(v) = old_name {
+        if let Some(v) = args.old_name {
             kwargs.set_item("old_name", v)?;
         }
-        if let Some(v) = new_name {
+        if let Some(v) = args.new_name {
             kwargs.set_item("new_name", v)?;
         }
-        let result = self.bound().call_method("fix_paths_rename_all", args, Some(&kwargs))?;
+        let result = self.bound().call_method("fix_paths_rename_all", call_args, Some(&kwargs))?;
         Ok(())
     }
 }

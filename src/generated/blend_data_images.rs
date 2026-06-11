@@ -14,6 +14,22 @@ use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
+/// Optional arguments for [`BlendDataImages::new`].
+#[derive(Default)]
+pub struct BlendDataImagesNewArgs {
+    pub alpha: Option<bool>,
+    pub float_buffer: Option<bool>,
+    pub stereo3d: Option<bool>,
+    pub is_data: Option<bool>,
+    pub tiled: Option<bool>,
+}
+/// Optional arguments for [`BlendDataImages::remove`].
+#[derive(Default)]
+pub struct BlendDataImagesRemoveArgs {
+    pub do_unlink: Option<bool>,
+    pub do_id_user: Option<bool>,
+    pub do_ui_user: Option<bool>,
+}
 bpy_struct!(
     /// Collection of images.
     BlendDataImages, BlendDataImagesPy, "BlendDataImages"
@@ -25,36 +41,32 @@ impl<'py> BlendDataImages<'py> {
         name: &str,
         width: i32,
         height: i32,
-        alpha: Option<bool>,
-        float_buffer: Option<bool>,
-        stereo3d: Option<bool>,
-        is_data: Option<bool>,
-        tiled: Option<bool>,
+        args: BlendDataImagesNewArgs,
     ) -> PyResult<Image<'py>>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             name,
             width,
             height,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = alpha {
+        if let Some(v) = args.alpha {
             kwargs.set_item("alpha", v)?;
         }
-        if let Some(v) = float_buffer {
+        if let Some(v) = args.float_buffer {
             kwargs.set_item("float_buffer", v)?;
         }
-        if let Some(v) = stereo3d {
+        if let Some(v) = args.stereo3d {
             kwargs.set_item("stereo3d", v)?;
         }
-        if let Some(v) = is_data {
+        if let Some(v) = args.is_data {
             kwargs.set_item("is_data", v)?;
         }
-        if let Some(v) = tiled {
+        if let Some(v) = args.tiled {
             kwargs.set_item("tiled", v)?;
         }
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method("new", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Load a new image into the main database.
@@ -79,26 +91,24 @@ impl<'py> BlendDataImages<'py> {
     pub fn remove(
         &self,
         image: &Image<'py>,
-        do_unlink: Option<bool>,
-        do_id_user: Option<bool>,
-        do_ui_user: Option<bool>,
+        args: BlendDataImagesRemoveArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             image,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = do_unlink {
+        if let Some(v) = args.do_unlink {
             kwargs.set_item("do_unlink", v)?;
         }
-        if let Some(v) = do_id_user {
+        if let Some(v) = args.do_id_user {
             kwargs.set_item("do_id_user", v)?;
         }
-        if let Some(v) = do_ui_user {
+        if let Some(v) = args.do_ui_user {
             kwargs.set_item("do_ui_user", v)?;
         }
-        let result = self.bound().call_method("remove", args, Some(&kwargs))?;
+        let result = self.bound().call_method("remove", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// tag.

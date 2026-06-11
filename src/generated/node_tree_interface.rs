@@ -14,6 +14,14 @@ use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
+/// Optional arguments for [`NodeTreeInterface::new_socket`].
+#[derive(Default)]
+pub struct NodeTreeInterfaceNewSocketArgs<'a, 'py> {
+    pub description: Option<&'a str>,
+    pub in_out: Option<NodeTreeInterfaceNewSocketInOut>,
+    pub socket_type: Option<AnnotationLayersActiveNote>,
+    pub parent: Option<&'a NodeTreeInterfacePanel<'py>>,
+}
 bpy_struct!(
     /// Declaration of sockets and ui panels of a node group.
     NodeTreeInterface, NodeTreeInterfacePy, "NodeTreeInterface"
@@ -49,30 +57,27 @@ impl<'py> NodeTreeInterface<'py> {
     pub fn new_socket(
         &self,
         name: &str,
-        description: Option<&str>,
-        in_out: Option<NodeTreeInterfaceNewSocketInOut>,
-        socket_type: Option<AnnotationLayersActiveNote>,
-        parent: Option<&NodeTreeInterfacePanel<'py>>,
+        args: NodeTreeInterfaceNewSocketArgs,
     ) -> PyResult<SomeNodeTreeInterfaceSocket<'py>>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             name,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = description {
+        if let Some(v) = args.description {
             kwargs.set_item("description", v)?;
         }
-        if let Some(v) = in_out {
+        if let Some(v) = args.in_out {
             kwargs.set_item("in_out", v)?;
         }
-        if let Some(v) = socket_type {
+        if let Some(v) = args.socket_type {
             kwargs.set_item("socket_type", v)?;
         }
-        if let Some(v) = parent {
+        if let Some(v) = args.parent {
             kwargs.set_item("parent", v)?;
         }
-        let result = self.bound().call_method("new_socket", args, Some(&kwargs))?;
+        let result = self.bound().call_method("new_socket", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Add a new panel to the interface.

@@ -189,3 +189,30 @@ def test_foreach_targets() -> None:
     )
     rendered = render(lambda w: emit.write_targets(w, trait, "Elem"))
     check_golden("targets.rs", rendered)
+
+
+def test_args_struct() -> None:
+    gadget = single_impl_trait()
+    enum = Enum(rs_name="WidgetKind", items=[EnumItem("PLAIN")])
+    func = Function(
+        pyid="configure",
+        description="Configure the widget",
+        args=[
+            Arg("name", is_required=True, is_never_none=True, typ=String()),
+            Arg("active", is_required=False, is_never_none=True, typ=Prim(PrimBool(), (0, 0, 0))),
+            Arg("label", is_required=False, is_never_none=True, typ=String()),
+            Arg("kind", is_required=False, is_never_none=True, typ=enum),
+            Arg("target", is_required=False, is_never_none=True, typ=gadget),
+        ],
+        return_types=[],
+        type_directed_override=None,
+    )
+    spec = emit.args_struct_spec("Widget", func)
+    assert spec is not None
+    assert spec.needs_a and spec.needs_py
+
+    def write(w: RustWriter) -> None:
+        emit.write_args_struct(w, spec)
+        emit.write_function(w, func, owner_pyid="Widget")
+
+    check_golden("args_struct.rs", render(write))

@@ -88,6 +88,20 @@ impl BpyPropCollectionTarget for SetWorkSpaceToolTarget {
     }
 }
 
+/// Optional arguments for [`WorkSpaceTool::setup`].
+#[derive(Default)]
+pub struct WorkSpaceToolSetupArgs<'a> {
+    pub cursor: Option<WindowCursorItems>,
+    pub keymap: Option<&'a str>,
+    pub gizmo_group: Option<&'a str>,
+    pub brush_type: Option<DummyNullItems>,
+    pub data_block: Option<&'a str>,
+    pub operator: Option<&'a str>,
+    pub index: Option<i32>,
+    pub options: Option<HashSet<WorkSpaceToolSetupOptions>>,
+    pub idname_fallback: Option<&'a str>,
+    pub keymap_fallback: Option<&'a str>,
+}
 bpy_struct!(
     WorkSpaceTool, WorkSpaceToolPy, "WorkSpaceTool"
 );
@@ -144,54 +158,45 @@ impl<'py> WorkSpaceTool<'py> {
     pub fn setup(
         &self,
         idname: &str,
-        cursor: Option<WindowCursorItems>,
-        keymap: Option<&str>,
-        gizmo_group: Option<&str>,
-        brush_type: Option<DummyNullItems>,
-        data_block: Option<&str>,
-        operator: Option<&str>,
-        index: Option<i32>,
-        options: Option<HashSet<WorkSpaceToolSetupOptions>>,
-        idname_fallback: Option<&str>,
-        keymap_fallback: Option<&str>,
+        args: WorkSpaceToolSetupArgs,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             idname,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = cursor {
+        if let Some(v) = args.cursor {
             kwargs.set_item("cursor", v)?;
         }
-        if let Some(v) = keymap {
+        if let Some(v) = args.keymap {
             kwargs.set_item("keymap", v)?;
         }
-        if let Some(v) = gizmo_group {
+        if let Some(v) = args.gizmo_group {
             kwargs.set_item("gizmo_group", v)?;
         }
-        if let Some(v) = brush_type {
+        if let Some(v) = args.brush_type {
             kwargs.set_item("brush_type", v)?;
         }
-        if let Some(v) = data_block {
+        if let Some(v) = args.data_block {
             kwargs.set_item("data_block", v)?;
         }
-        if let Some(v) = operator {
+        if let Some(v) = args.operator {
             kwargs.set_item("operator", v)?;
         }
-        if let Some(v) = index {
+        if let Some(v) = args.index {
             kwargs.set_item("index", v)?;
         }
-        if let Some(v) = options {
+        if let Some(v) = args.options {
             kwargs.set_item("options", v)?;
         }
-        if let Some(v) = idname_fallback {
+        if let Some(v) = args.idname_fallback {
             kwargs.set_item("idname_fallback", v)?;
         }
-        if let Some(v) = keymap_fallback {
+        if let Some(v) = args.keymap_fallback {
             kwargs.set_item("keymap_fallback", v)?;
         }
-        let result = self.bound().call_method("setup", args, Some(&kwargs))?;
+        let result = self.bound().call_method("setup", call_args, Some(&kwargs))?;
         Ok(())
     }
     /// operator_properties.

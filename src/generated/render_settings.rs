@@ -14,6 +14,13 @@ use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
+/// Optional arguments for [`RenderSettings::frame_path`].
+#[derive(Default)]
+pub struct RenderSettingsFramePathArgs<'a> {
+    pub frame: Option<i32>,
+    pub preview: Option<bool>,
+    pub view: Option<&'a str>,
+}
 bpy_struct!(
     /// Rendering settings for a Scene data-block.
     RenderSettings, RenderSettingsPy, "RenderSettings"
@@ -861,25 +868,23 @@ impl<'py> RenderSettings<'py> {
     /// Return the absolute path to the filename to be written for a given frame.
     pub fn frame_path(
         &self,
-        frame: Option<i32>,
-        preview: Option<bool>,
-        view: Option<&str>,
+        args: RenderSettingsFramePathArgs,
     ) -> PyResult<String>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = frame {
+        if let Some(v) = args.frame {
             kwargs.set_item("frame", v)?;
         }
-        if let Some(v) = preview {
+        if let Some(v) = args.preview {
             kwargs.set_item("preview", v)?;
         }
-        if let Some(v) = view {
+        if let Some(v) = args.view {
             kwargs.set_item("view", v)?;
         }
-        let result = self.bound().call_method("frame_path", args, Some(&kwargs))?;
+        let result = self.bound().call_method("frame_path", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

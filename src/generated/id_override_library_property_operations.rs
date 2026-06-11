@@ -14,6 +14,15 @@ use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
+/// Optional arguments for [`IDOverrideLibraryPropertyOperations::add`].
+#[derive(Default)]
+pub struct IDOverrideLibraryPropertyOperationsAddArgs<'a> {
+    pub use_id: Option<bool>,
+    pub subitem_reference_name: Option<&'a str>,
+    pub subitem_local_name: Option<&'a str>,
+    pub subitem_reference_index: Option<i32>,
+    pub subitem_local_index: Option<i32>,
+}
 bpy_struct!(
     /// Collection of override operations.
     IDOverrideLibraryPropertyOperations, IDOverrideLibraryPropertyOperationsPy, "IDOverrideLibraryPropertyOperations"
@@ -23,30 +32,26 @@ impl<'py> IDOverrideLibraryPropertyOperations<'py> {
     pub fn add<T0, T1>(
         &self,
         operation: IDOverrideLibraryPropertyOperationsAddOperation,
-        use_id: Option<bool>,
-        subitem_reference_name: Option<&str>,
-        subitem_local_name: Option<&str>,
         subitem_reference_id: Option<&T0>,
         subitem_local_id: Option<&T1>,
-        subitem_reference_index: Option<i32>,
-        subitem_local_index: Option<i32>,
+        args: IDOverrideLibraryPropertyOperationsAddArgs,
     ) -> PyResult<IDOverrideLibraryPropertyOperation<'py>>
     where
         T0: IsID<'py>,
         T1: IsID<'py>,
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             operation,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = use_id {
+        if let Some(v) = args.use_id {
             kwargs.set_item("use_id", v)?;
         }
-        if let Some(v) = subitem_reference_name {
+        if let Some(v) = args.subitem_reference_name {
             kwargs.set_item("subitem_reference_name", v)?;
         }
-        if let Some(v) = subitem_local_name {
+        if let Some(v) = args.subitem_local_name {
             kwargs.set_item("subitem_local_name", v)?;
         }
         if let Some(v) = subitem_reference_id {
@@ -55,13 +60,13 @@ impl<'py> IDOverrideLibraryPropertyOperations<'py> {
         if let Some(v) = subitem_local_id {
             kwargs.set_item("subitem_local_id", v.bound())?;
         }
-        if let Some(v) = subitem_reference_index {
+        if let Some(v) = args.subitem_reference_index {
             kwargs.set_item("subitem_reference_index", v)?;
         }
-        if let Some(v) = subitem_local_index {
+        if let Some(v) = args.subitem_local_index {
             kwargs.set_item("subitem_local_index", v)?;
         }
-        let result = self.bound().call_method("add", args, Some(&kwargs))?;
+        let result = self.bound().call_method("add", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Remove and delete an operation.

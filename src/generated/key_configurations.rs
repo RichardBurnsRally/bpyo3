@@ -14,6 +14,14 @@ use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
+/// Optional arguments for [`KeyConfigurations::find_item_from_operator`].
+#[derive(Default)]
+pub struct KeyConfigurationsFindItemFromOperatorArgs<'a, 'py> {
+    pub context: Option<OperatorContextItems>,
+    pub properties: Option<&'a OperatorProperties<'py>>,
+    pub include: Option<HashSet<EventTypeMaskItems>>,
+    pub exclude: Option<HashSet<EventTypeMaskItems>>,
+}
 bpy_struct!(
     /// Collection of KeyConfigs.
     KeyConfigurations, KeyConfigurationsPy, "KeyConfigurations"
@@ -82,30 +90,27 @@ impl<'py> KeyConfigurations<'py> {
     pub fn find_item_from_operator(
         &self,
         idname: &str,
-        context: Option<OperatorContextItems>,
-        properties: Option<&OperatorProperties<'py>>,
-        include: Option<HashSet<EventTypeMaskItems>>,
-        exclude: Option<HashSet<EventTypeMaskItems>>,
+        args: KeyConfigurationsFindItemFromOperatorArgs,
     ) -> PyResult<(KeyMap<'py>, KeyMapItem<'py>)>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             idname,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = context {
+        if let Some(v) = args.context {
             kwargs.set_item("context", v)?;
         }
-        if let Some(v) = properties {
+        if let Some(v) = args.properties {
             kwargs.set_item("properties", v)?;
         }
-        if let Some(v) = include {
+        if let Some(v) = args.include {
             kwargs.set_item("include", v)?;
         }
-        if let Some(v) = exclude {
+        if let Some(v) = args.exclude {
             kwargs.set_item("exclude", v)?;
         }
-        let result = self.bound().call_method("find_item_from_operator", args, Some(&kwargs))?;
+        let result = self.bound().call_method("find_item_from_operator", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// update.

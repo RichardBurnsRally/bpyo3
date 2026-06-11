@@ -14,6 +14,14 @@ use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
+/// Optional arguments for [`IDOverrideLibrary::resync`].
+#[derive(Default)]
+pub struct IDOverrideLibraryResyncArgs<'a, 'py> {
+    pub view_layer: Option<&'a ViewLayer<'py>>,
+    pub residual_storage: Option<&'a Collection<'py>>,
+    pub do_hierarchy_enforce: Option<bool>,
+    pub do_whole_hierarchy: Option<bool>,
+}
 bpy_struct!(
     /// Struct gathering all data needed by overridden linked IDs.
     IDOverrideLibrary, IDOverrideLibraryPy, "IDOverrideLibrary"
@@ -109,30 +117,27 @@ impl<'py> IDOverrideLibrary<'py> {
     pub fn resync(
         &self,
         scene: &Scene<'py>,
-        view_layer: Option<&ViewLayer<'py>>,
-        residual_storage: Option<&Collection<'py>>,
-        do_hierarchy_enforce: Option<bool>,
-        do_whole_hierarchy: Option<bool>,
+        args: IDOverrideLibraryResyncArgs,
     ) -> PyResult<bool>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
             scene,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = view_layer {
+        if let Some(v) = args.view_layer {
             kwargs.set_item("view_layer", v)?;
         }
-        if let Some(v) = residual_storage {
+        if let Some(v) = args.residual_storage {
             kwargs.set_item("residual_storage", v)?;
         }
-        if let Some(v) = do_hierarchy_enforce {
+        if let Some(v) = args.do_hierarchy_enforce {
             kwargs.set_item("do_hierarchy_enforce", v)?;
         }
-        if let Some(v) = do_whole_hierarchy {
+        if let Some(v) = args.do_whole_hierarchy {
             kwargs.set_item("do_whole_hierarchy", v)?;
         }
-        let result = self.bound().call_method("resync", args, Some(&kwargs))?;
+        let result = self.bound().call_method("resync", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

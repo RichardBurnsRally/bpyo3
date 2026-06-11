@@ -1126,6 +1126,13 @@ impl BpyPropCollectionTarget for SetPoseBoneTarget {
     }
 }
 
+/// Optional arguments for [`PoseBone::compute_bbone_handles`].
+#[derive(Default)]
+pub struct PoseBoneComputeBboneHandlesArgs {
+    pub rest: Option<bool>,
+    pub ease: Option<bool>,
+    pub offsets: Option<bool>,
+}
 bpy_struct!(
     /// Channel defining pose data for a bone in a Pose.
     PoseBone, PoseBonePy, "PoseBone"
@@ -1768,25 +1775,23 @@ impl<'py> PoseBone<'py> {
     /// Retrieve the vectors and rolls coming from B-Bone custom handles.
     pub fn compute_bbone_handles(
         &self,
-        rest: Option<bool>,
-        ease: Option<bool>,
-        offsets: Option<bool>,
+        args: PoseBoneComputeBboneHandlesArgs,
     ) -> PyResult<([f32; 3], f32, [f32; 3], f32)>
     {
         let py = self.bound().py();
-        let args = (
+        let call_args = (
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = rest {
+        if let Some(v) = args.rest {
             kwargs.set_item("rest", v)?;
         }
-        if let Some(v) = ease {
+        if let Some(v) = args.ease {
             kwargs.set_item("ease", v)?;
         }
-        if let Some(v) = offsets {
+        if let Some(v) = args.offsets {
             kwargs.set_item("offsets", v)?;
         }
-        let result = self.bound().call_method("compute_bbone_handles", args, Some(&kwargs))?;
+        let result = self.bound().call_method("compute_bbone_handles", call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

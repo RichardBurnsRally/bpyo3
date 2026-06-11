@@ -11,6 +11,7 @@ import os
 
 from gen.extension import ExtensionState, InjectedMembers
 from gen.ir import (
+    Arg,
     Collection,
     Enum,
     Function,
@@ -198,14 +199,11 @@ def write_getter_setter(writer: RustWriter, prop: Prop, visibility: bool = True)
                 writer.write(f"self.bound().setattr(\"{prop.pyid}\", v)")
         writer.write("}")
 
-def write_function(writer: RustWriter, func: Function, visibility: bool = True) -> None:
-    """Generate a function implementation."""
-    pub = "pub " if visibility else ""
-    write_doc(writer, func.description)
+def collect_trait_generics(func: Function) -> Dict[int, Tuple[str, str]]:
+    """arg_index -> (generic_name, trait_bound) for args of multi-impl trait
+    type, which become generic parameters (passed via BpyStruct::bound)."""
     tdo = func.type_directed_override
-
-    # Collect trait arguments and assign generic parameter names
-    trait_generics: Dict[int, Tuple[str, str]] = {}  # arg_index -> (generic_name, trait_bound)
+    trait_generics: Dict[int, Tuple[str, str]] = {}
     generic_counter = 0
     for (i, arg) in enumerate(func.args):
         if tdo is not None and tdo.arg_index == i:
@@ -213,9 +211,72 @@ def write_function(writer: RustWriter, func: Function, visibility: bool = True) 
         if isinstance(arg.typ, Trait) and len(arg.typ.concrete_impl_pyids) > 1:
             generic_name = f"T{generic_counter}"
             generic_counter += 1
-            # IntoPyObject is implemented on the reference, not the type itself
             trait_bound = f"Is{arg.typ.pyid}<'py>"
             trait_generics[i] = (generic_name, trait_bound)
+    return trait_generics
+
+
+# Functions with this many plain optional args get a generated args struct
+# instead of a pile of positional Options.
+ARGS_STRUCT_THRESHOLD = 3
+
+
+@dataclass
+class ArgsStructSpec:
+    """A generated `{Owner}{Fn}Args` struct of a function's optional args."""
+    name: str
+    func_path: str
+    fields: List[Arg]
+    needs_a: bool
+    needs_py: bool
+
+    def decl_name(self) -> str:
+        params = [p for p, needed in (("'a", self.needs_a), ("'py", self.needs_py)) if needed]
+        return self.name + (f"<{', '.join(params)}>" if params else "")
+
+
+def args_struct_spec(owner_pyid: Optional[str], func: Function) -> Optional[ArgsStructSpec]:
+    if owner_pyid is None:
+        return None
+    tdo = func.type_directed_override
+    trait_generics = collect_trait_generics(func)
+    fields = [
+        arg
+        for (i, arg) in enumerate(func.args)
+        if not arg.is_required
+        and i not in trait_generics
+        and not (tdo is not None and tdo.arg_index == i)
+    ]
+    if len(fields) < ARGS_STRUCT_THRESHOLD:
+        return None
+    field_types = [arg.typ.arg_type() for arg in fields]
+    return ArgsStructSpec(
+        name=f"{owner_pyid}{snake_case_to_camel_case(func.pyid)}Args",
+        func_path=f"{owner_pyid}::{func.rs_name()}",
+        fields=fields,
+        needs_a=any("&" in t for t in field_types),
+        needs_py=any("'py" in t for t in field_types),
+    )
+
+
+def write_args_struct(writer: RustWriter, spec: ArgsStructSpec) -> None:
+    writer.write(f"/// Optional arguments for [`{spec.func_path}`].")
+    writer.write("#[derive(Default)]")
+    with writer.block(f"pub struct {spec.decl_name()} {{"):
+        for arg in spec.fields:
+            field_ty = "Option<" + arg.typ.arg_type().replace("&", "&'a ", 1) + ">"
+            writer.write(f"pub {sanitise_rs_arg(arg.pyid)}: {field_ty},")
+
+
+def write_function(writer: RustWriter, func: Function, visibility: bool = True, owner_pyid: Optional[str] = None) -> None:
+    """Generate a function implementation."""
+    pub = "pub " if visibility else ""
+    write_doc(writer, func.description)
+    tdo = func.type_directed_override
+
+    trait_generics = collect_trait_generics(func)
+    spec = args_struct_spec(owner_pyid, func)
+    spec_fields = {id(arg) for arg in spec.fields} if spec is not None else set()
 
     # Build generic parameters and where clauses
     generic_param_names = []
@@ -242,12 +303,16 @@ def write_function(writer: RustWriter, func: Function, visibility: bool = True) 
         for (i, arg) in enumerate(func.args):
             if tdo is not None and tdo.arg_index == i:
                 continue
+            if id(arg) in spec_fields:
+                continue
             if i in trait_generics:
                 generic_name, _ = trait_generics[i]
                 arg_type = f"&{generic_name}" if arg.is_required and arg.is_never_none else f"Option<&{generic_name}>"
             else:
                 arg_type = arg.arg_type()
             writer.write(f"{sanitise_rs_arg(arg.pyid)}: {arg_type},")
+        if spec is not None:
+            writer.write(f"args: {spec.name},")
     writer.write(f") -> PyResult<{func.return_type()}>")
     if where_clauses:
         writer.write("where")
@@ -256,7 +321,8 @@ def write_function(writer: RustWriter, func: Function, visibility: bool = True) 
                 writer.write(f"{clause},")
     with writer.block("{"):
         writer.write("let py = self.bound().py();")
-        with writer.block("let args = (", close=");"):
+        call_args = "call_args" if spec is not None else "args"
+        with writer.block(f"let {call_args} = (", close=");"):
             for (i, arg) in enumerate(func.args):
                 if arg.is_required:
                     if tdo is not None and tdo.arg_index == i:
@@ -282,14 +348,15 @@ def write_function(writer: RustWriter, func: Function, visibility: bool = True) 
                 if not arg.is_required:
                     if tdo is not None and tdo.arg_index == i:
                         raise NotImplementedError(func)
-                    with writer.block(f"if let Some(v) = {sanitise_rs_arg(arg.pyid)} {{"):
+                    holder = f"args.{sanitise_rs_arg(arg.pyid)}" if id(arg) in spec_fields else sanitise_rs_arg(arg.pyid)
+                    with writer.block(f"if let Some(v) = {holder} {{"):
                         if i in trait_generics:
                             writer.write(f"kwargs.set_item(\"{arg.pyid}\", v.bound())?;")
                         else:
                             writer.write(f"kwargs.set_item(\"{arg.pyid}\", v)?;")
-            writer.write(f"let result = self.bound().call_method(\"{func.pyid}\", args, Some(&kwargs))?;")
+            writer.write(f"let result = self.bound().call_method(\"{func.pyid}\", {call_args}, Some(&kwargs))?;")
         else:
-            writer.write(f"let result = self.bound().call_method(\"{func.pyid}\", args, None)?;")
+            writer.write(f"let result = self.bound().call_method(\"{func.pyid}\", {call_args}, None)?;")
         if func.return_type() == "()":
             writer.write("Ok(())")
         elif tdo is not None:
@@ -316,7 +383,7 @@ def write_struct_definition(writer: RustWriter, trait: Trait, reachable_types: D
             for prop in trait.props:
                 write_getter_setter(writer, prop, visibility=True)
             for func in trait.functions:
-                write_function(writer, func, visibility=True)
+                write_function(writer, func, visibility=True, owner_pyid=trait.pyid)
 
 def write_indexed_node(writer: RustWriter, trait: Trait) -> None:
     """Generate indexed node socket implementations."""
@@ -607,6 +674,10 @@ def generate(output_dir: str, state: GenState) -> None:
                         supertrait = f"Is{supertrait_type.pyid}<'py>"
                     else:
                         supertrait = "BpyStruct<'py>"
+                for func in trait.functions:
+                    func_spec = args_struct_spec(trait.pyid, func)
+                    if func_spec is not None:
+                        write_args_struct(writer, func_spec)
                 write_struct_definition(writer, trait, state.reachable_types)
                 # Only generate IsX trait if there are multiple concrete implementations
                 if len(trait.concrete_impl_pyids) > 1:
@@ -615,7 +686,7 @@ def generate(output_dir: str, state: GenState) -> None:
                         for prop in trait.props:
                             write_getter_setter(writer, prop, visibility=False)
                         for func in trait.functions:
-                            write_function(writer, func, visibility=False)
+                            write_function(writer, func, visibility=False, owner_pyid=trait.pyid)
                 # Sockets
                 write_socket_enums(writer, trait, "Input", trait.node_socket_inputs)
                 write_socket_enums(writer, trait, "Output", trait.node_socket_outputs)
@@ -696,7 +767,7 @@ def write_extension_trait(writer: RustWriter, inj: InjectedMembers, ext_name: st
         for prop in inj.props:
             write_getter_setter(writer, prop, visibility=False)
         for func in inj.functions:
-            write_function(writer, func, visibility=False)
+            write_function(writer, func, visibility=False, owner_pyid=inj.core_pyid)
     if inj.core_has_is_trait:
         writer.write(f"impl<'py, T: Is{inj.core_pyid}<'py>> {trait_name}<'py> for T {{}}")
     else:
@@ -757,6 +828,10 @@ def generate_extension(output_dir: str, ext: ExtensionState, state: GenState) ->
             writer.write(extension_file_header())
             if trait.pyid in state.collection_target_pyids:
                 write_targets(writer, trait, trait.pyid)
+            for func in trait.functions:
+                func_spec = args_struct_spec(trait.pyid, func)
+                if func_spec is not None:
+                    write_args_struct(writer, func_spec)
             write_struct_definition(writer, trait, state.reachable_types)
             if trait.pyid in state.traits_reached_by_prop and len(trait.concrete_impl_pyids) > 1:
                 write_doc(writer, trait.description)
@@ -764,7 +839,7 @@ def generate_extension(output_dir: str, ext: ExtensionState, state: GenState) ->
                     for prop in trait.props:
                         write_getter_setter(writer, prop, visibility=False)
                     for func in trait.functions:
-                        write_function(writer, func, visibility=False)
+                        write_function(writer, func, visibility=False, owner_pyid=trait.pyid)
                 write_some_enum(writer, trait, state.reachable_types)
 
     # Extension traits and downcast enums, grouped per extended core struct.
@@ -782,6 +857,10 @@ def generate_extension(output_dir: str, ext: ExtensionState, state: GenState) ->
             writer = RustWriter(f)
             writer.write(extension_file_header())
             if maybe_inj is not None:
+                for func in maybe_inj.functions:
+                    func_spec = args_struct_spec(maybe_inj.core_pyid, func)
+                    if func_spec is not None:
+                        write_args_struct(writer, func_spec)
                 write_extension_trait(writer, maybe_inj, ext.ext_name)
             if added:
                 write_downcast_enum(writer, core_pyid, added, ext.ext_name)
