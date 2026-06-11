@@ -16,64 +16,45 @@ use crate::traits::*;
 use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
-pub enum GeometryNodeStringToCurvesPivotMode {
-    /// Midpoint.
-    Midpoint,
-    /// Top Left.
-    TopLeft,
-    /// Top Center.
-    TopCenter,
-    /// Top Right.
-    TopRight,
-    /// Bottom Left.
-    BottomLeft,
-    /// Bottom Center.
-    BottomCenter,
-    /// Bottom Right.
-    BottomRight,
+pub enum BrushGpencilSettingsStrokeType {
+    Stroke,
+    Fill,
+    Both,
 }
-impl GeometryNodeStringToCurvesPivotMode {
+impl BrushGpencilSettingsStrokeType {
     /// The python identifier for this enum value.
     pub fn to_py_name(self) -> &'static str {
         match self {
-            Self::Midpoint => "MIDPOINT",
-            Self::TopLeft => "TOP_LEFT",
-            Self::TopCenter => "TOP_CENTER",
-            Self::TopRight => "TOP_RIGHT",
-            Self::BottomLeft => "BOTTOM_LEFT",
-            Self::BottomCenter => "BOTTOM_CENTER",
-            Self::BottomRight => "BOTTOM_RIGHT",
+            Self::Stroke => "STROKE",
+            Self::Fill => "FILL",
+            Self::Both => "BOTH",
         }
     }
 }
-impl std::fmt::Display for GeometryNodeStringToCurvesPivotMode {
+impl std::fmt::Display for BrushGpencilSettingsStrokeType {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.to_py_name())
     }
 }
-impl std::str::FromStr for GeometryNodeStringToCurvesPivotMode {
+impl std::str::FromStr for BrushGpencilSettingsStrokeType {
     type Err = PyErr;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "MIDPOINT" => Ok(Self::Midpoint),
-            "TOP_LEFT" => Ok(Self::TopLeft),
-            "TOP_CENTER" => Ok(Self::TopCenter),
-            "TOP_RIGHT" => Ok(Self::TopRight),
-            "BOTTOM_LEFT" => Ok(Self::BottomLeft),
-            "BOTTOM_CENTER" => Ok(Self::BottomCenter),
-            "BOTTOM_RIGHT" => Ok(Self::BottomRight),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeStringToCurvesPivotMode: '{s}'"))),
+            "STROKE" => Ok(Self::Stroke),
+            "FILL" => Ok(Self::Fill),
+            "BOTH" => Ok(Self::Both),
+            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilSettingsStrokeType: '{s}'"))),
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeStringToCurvesPivotMode {
+impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilSettingsStrokeType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
         str.parse()
     }
 }
-impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeStringToCurvesPivotMode {
+impl<'a, 'py> IntoPyObject<'py> for &'a BrushGpencilSettingsStrokeType {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;
@@ -81,7 +62,7 @@ impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeStringToCurvesPivotMode {
         Ok(PyString::new(py, self.to_py_name()))
     }
 }
-impl<'py> IntoPyObject<'py> for GeometryNodeStringToCurvesPivotMode {
+impl<'py> IntoPyObject<'py> for BrushGpencilSettingsStrokeType {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;

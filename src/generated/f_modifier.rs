@@ -415,6 +415,7 @@ pub enum SomeFModifier<'py> {
     FModifierGenerator(FModifierGenerator<'py>),
     FModifierLimits(FModifierLimits<'py>),
     FModifierNoise(FModifierNoise<'py>),
+    FModifierSmooth(FModifierSmooth<'py>),
     FModifierStepped(FModifierStepped<'py>),
     /// A subtype these bindings don't know (e.g. from an addon).
     Unknown(Bound<'py, PyAny>),
@@ -429,6 +430,7 @@ impl<'py> SomeFModifier<'py> {
             ("FModifierGenerator", |b| Self::FModifierGenerator(FModifierGenerator::unchecked_from_bound(b))),
             ("FModifierLimits", |b| Self::FModifierLimits(FModifierLimits::unchecked_from_bound(b))),
             ("FModifierNoise", |b| Self::FModifierNoise(FModifierNoise::unchecked_from_bound(b))),
+            ("FModifierSmooth", |b| Self::FModifierSmooth(FModifierSmooth::unchecked_from_bound(b))),
             ("FModifierStepped", |b| Self::FModifierStepped(FModifierStepped::unchecked_from_bound(b))),
         ];
         let typ: String = raw.get_type().name()?.extract()?;
@@ -464,6 +466,7 @@ impl<'py> BpyStruct<'py> for SomeFModifier<'py> {
             Self::FModifierGenerator(x) => x.bound(),
             Self::FModifierLimits(x) => x.bound(),
             Self::FModifierNoise(x) => x.bound(),
+            Self::FModifierSmooth(x) => x.bound(),
             Self::FModifierStepped(x) => x.bound(),
             Self::Unknown(b) => b,
         }
@@ -481,6 +484,7 @@ impl<'py> IntoPyObject<'py> for SomeFModifier<'py> {
             Self::FModifierGenerator(x) => x.into_pyobject(py),
             Self::FModifierLimits(x) => x.into_pyobject(py),
             Self::FModifierNoise(x) => x.into_pyobject(py),
+            Self::FModifierSmooth(x) => x.into_pyobject(py),
             Self::FModifierStepped(x) => x.into_pyobject(py),
             Self::Unknown(b) => Ok(b),
         }

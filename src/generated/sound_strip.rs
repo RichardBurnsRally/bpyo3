@@ -48,12 +48,12 @@ impl<'py> SoundStrip<'py> {
     pub fn set_pan(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "pan"), v)
     }
-    /// Offset of the sound from the beginning of the strip, expressed in seconds.
+    /// Subframe offset of the sound source start expressed in seconds.
     pub fn get_sound_offset(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "sound_offset"))?;
         x.extract()
     }
-    /// Offset of the sound from the beginning of the strip, expressed in seconds.
+    /// Subframe offset of the sound source start expressed in seconds.
     pub fn set_sound_offset(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "sound_offset"), v)
     }
@@ -88,6 +88,15 @@ impl<'py> SoundStrip<'py> {
     pub fn set_animation_offset_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "animation_offset_start"), v)
     }
+    /// Number of frames to ignore from the start of the underlying source. The source content is trimmed, and previous frames are turned into holds.
+    pub fn get_content_trim_start(&self) -> PyResult<i32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "content_trim_start"))?;
+        x.extract()
+    }
+    /// Number of frames to ignore from the start of the underlying source. The source content is trimmed, and previous frames are turned into holds.
+    pub fn set_content_trim_start(&self, v: i32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "content_trim_start"), v)
+    }
     /// Animation end offset (trim end).
     pub fn get_animation_offset_end(&self) -> PyResult<i32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "animation_offset_end"))?;
@@ -96,5 +105,14 @@ impl<'py> SoundStrip<'py> {
     /// Animation end offset (trim end).
     pub fn set_animation_offset_end(&self, v: i32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "animation_offset_end"), v)
+    }
+    /// Number of frames to ignore from the end of the underlying source. The source content is trimmed, and future frames are turned into holds.
+    pub fn get_content_trim_end(&self) -> PyResult<i32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "content_trim_end"))?;
+        x.extract()
+    }
+    /// Number of frames to ignore from the end of the underlying source. The source content is trimmed, and future frames are turned into holds.
+    pub fn set_content_trim_end(&self, v: i32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "content_trim_end"), v)
     }
 }

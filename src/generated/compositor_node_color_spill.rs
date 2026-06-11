@@ -23,16 +23,6 @@ impl<'py> IsCompositorNode<'py> for CompositorNodeColorSpill<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeColorSpill<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeColorSpill<'py> {}
 impl<'py> CompositorNodeColorSpill<'py> {
-    pub fn update(
-        &self,
-    ) -> PyResult<()>
-    {
-        let py = self.bound().py();
-        let args = (
-        );
-        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
-        Ok(())
-    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeColorSpillInputNodeSocketColor {

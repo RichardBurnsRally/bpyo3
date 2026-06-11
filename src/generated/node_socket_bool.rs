@@ -22,12 +22,10 @@ bpy_struct!(
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketBool<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketBool<'py> {}
 impl<'py> NodeSocketBool<'py> {
-    /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "default_value"))?;
         x.extract()
     }
-    /// Input value used for unconnected socket.
     pub fn set_default_value(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "default_value"), v)
     }

@@ -37,109 +37,30 @@ impl<'py> CompositorNodeRLayers<'py> {
     pub fn set_layer(&self, v: CompositorNodeRLayersLayer) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "layer"), v)
     }
-    pub fn update(
-        &self,
-    ) -> PyResult<()>
-    {
-        let py = self.bound().py();
-        let args = (
-        );
-        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
-        Ok(())
-    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeRLayersOutputNodeSocketColor {
     Image,
-    Deprecated1,
-    Deprecated2,
-    Shadow,
-    AmbientOcclusion,
-    Deprecated3,
-    Deprecated4,
-    Deprecated5,
-    Emission,
-    Environment,
-    DiffuseDirect,
-    DiffuseIndirect,
-    DiffuseColor,
-    GlossyDirect,
-    GlossyIndirect,
-    GlossyColor,
-    TransmissionDirect,
-    TransmissionIndirect,
-    TransmissionColor,
-    SubsurfaceDirect,
-    SubsurfaceIndirect,
-    SubsurfaceColor,
 }
 impl<'py> IndexedNodeSocket<'py> for CompositorNodeRLayersOutputNodeSocketColor {
     type SocketType = NodeSocketColor<'py>;
     fn socket_index(self) -> usize {
         match self {
             Self::Image => 0,
-            Self::Deprecated1 => 7,
-            Self::Deprecated2 => 8,
-            Self::Shadow => 9,
-            Self::AmbientOcclusion => 10,
-            Self::Deprecated3 => 11,
-            Self::Deprecated4 => 12,
-            Self::Deprecated5 => 13,
-            Self::Emission => 17,
-            Self::Environment => 18,
-            Self::DiffuseDirect => 19,
-            Self::DiffuseIndirect => 20,
-            Self::DiffuseColor => 21,
-            Self::GlossyDirect => 22,
-            Self::GlossyIndirect => 23,
-            Self::GlossyColor => 24,
-            Self::TransmissionDirect => 25,
-            Self::TransmissionIndirect => 26,
-            Self::TransmissionColor => 27,
-            Self::SubsurfaceDirect => 28,
-            Self::SubsurfaceIndirect => 29,
-            Self::SubsurfaceColor => 30,
         }
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeRLayersOutputNodeSocketFloat {
     Alpha,
-    Depth,
-    ObjectIndex,
-    MaterialIndex,
-    Mist,
 }
 impl<'py> IndexedNodeSocket<'py> for CompositorNodeRLayersOutputNodeSocketFloat {
     type SocketType = NodeSocketFloat<'py>;
     fn socket_index(self) -> usize {
         match self {
             Self::Alpha => 1,
-            Self::Depth => 2,
-            Self::ObjectIndex => 14,
-            Self::MaterialIndex => 15,
-            Self::Mist => 16,
-        }
-    }
-}
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub enum CompositorNodeRLayersOutputNodeSocketVector {
-    Normal,
-    UV,
-    Vector,
-    Position,
-}
-impl<'py> IndexedNodeSocket<'py> for CompositorNodeRLayersOutputNodeSocketVector {
-    type SocketType = NodeSocketVector<'py>;
-    fn socket_index(self) -> usize {
-        match self {
-            Self::Normal => 3,
-            Self::UV => 4,
-            Self::Vector => 5,
-            Self::Position => 6,
         }
     }
 }
 impl<'py> HasOutputSocket<'py, CompositorNodeRLayersOutputNodeSocketColor> for CompositorNodeRLayers<'py> {}
 impl<'py> HasOutputSocket<'py, CompositorNodeRLayersOutputNodeSocketFloat> for CompositorNodeRLayers<'py> {}
-impl<'py> HasOutputSocket<'py, CompositorNodeRLayersOutputNodeSocketVector> for CompositorNodeRLayers<'py> {}

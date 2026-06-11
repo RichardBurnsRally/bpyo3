@@ -22,14 +22,4 @@ impl<'py> IsCompositorNode<'py> for CompositorNodeGamma<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeGamma<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeGamma<'py> {}
 impl<'py> CompositorNodeGamma<'py> {
-    pub fn update(
-        &self,
-    ) -> PyResult<()>
-    {
-        let py = self.bound().py();
-        let args = (
-        );
-        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
-        Ok(())
-    }
 }

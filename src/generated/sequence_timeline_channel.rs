@@ -16,6 +16,7 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetSequenceTimelineChannelTarget {
+    Number(Vec<i32>),
     Lock(Vec<bool>),
     Mute(Vec<bool>),
 }
@@ -30,24 +31,34 @@ impl<'py> HasBpyPropCollectionTargets for SequenceTimelineChannel<'py> {
 impl BpyPropCollectionTarget for GetSequenceTimelineChannelTarget {
     fn attribute_name(&self) -> String {
         match self {
+            Self::Number(_) => "number".into(),
             Self::Lock(_) => "lock".into(),
             Self::Mute(_) => "mute".into(),
         }
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
+            Self::Number(v) => TargetValues::I32(v.as_slice()),
             Self::Lock(v) => TargetValues::Bool(v.as_slice()),
             Self::Mute(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn values_mut(&mut self) -> TargetValuesMut<'_> {
         match self {
+            Self::Number(v) => TargetValuesMut::I32(v.as_mut_slice()),
             Self::Lock(_) => TargetValuesMut::Staged,
             Self::Mute(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
+            Self::Number(v) => {
+                let OwnedTargetValues::I32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSequenceTimelineChannelTarget::Number: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
             Self::Lock(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetSequenceTimelineChannelTarget::Lock: wrong value kind"));
@@ -114,6 +125,11 @@ impl<'py> SequenceTimelineChannel<'py> {
     }
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "name"), v)
+    }
+    /// Channel number.
+    pub fn get_number(&self) -> PyResult<i32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "number"))?;
+        x.extract()
     }
     pub fn get_lock(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "lock"))?;

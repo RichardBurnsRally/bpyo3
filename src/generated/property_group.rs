@@ -59,12 +59,12 @@ bpy_struct!(
 impl<'py> IsPropertyGroup<'py> for PropertyGroup<'py> {}
 /// Group of ID properties.
 pub trait IsPropertyGroup<'py>: BpyStruct<'py> {
-    /// Unique name used in the code and scripting.
+    /// Unique name used in the code and scripting, can be re-defined in Python sub-classes if needed.
     fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
-    /// Unique name used in the code and scripting.
+    /// Unique name used in the code and scripting, can be re-defined in Python sub-classes if needed.
     fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }

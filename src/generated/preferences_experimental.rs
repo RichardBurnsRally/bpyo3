@@ -155,6 +155,15 @@ impl<'py> PreferencesExperimental<'py> {
     pub fn set_use_geometry_nodes_lists(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_geometry_nodes_lists"), v)
     }
+    /// Support storing custom bundles in a geometry in Geometry Nodes.
+    pub fn get_use_geometry_bundle(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_geometry_bundle"))?;
+        x.extract()
+    }
+    /// Support storing custom bundles in a geometry in Geometry Nodes.
+    pub fn set_use_geometry_bundle(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_geometry_bundle"), v)
+    }
     /// Extra debugging information & developer support utilities for extensions.
     pub fn get_use_extensions_debug(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_extensions_debug"))?;
@@ -164,13 +173,22 @@ impl<'py> PreferencesExperimental<'py> {
     pub fn set_use_extensions_debug(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_extensions_debug"), v)
     }
-    /// Recompute all ID usercounts before saving to a blendfile. Allows to work around invalid usercount handling in code that may lead to loss of data due to wrongly detected unused data-blocks.
+    /// Recompute all ID user-counts before saving to a blend-file. Allows to work around invalid user-count handling in code that may lead to loss of data due to wrongly detected unused data-blocks.
     pub fn get_use_recompute_usercount_on_save_debug(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_recompute_usercount_on_save_debug"))?;
         x.extract()
     }
-    /// Recompute all ID usercounts before saving to a blendfile. Allows to work around invalid usercount handling in code that may lead to loss of data due to wrongly detected unused data-blocks.
+    /// Recompute all ID user-counts before saving to a blend-file. Allows to work around invalid user-count handling in code that may lead to loss of data due to wrongly detected unused data-blocks.
     pub fn set_use_recompute_usercount_on_save_debug(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_recompute_usercount_on_save_debug"), v)
+    }
+    /// Enable paint & sculpt debugging options for developers.
+    pub fn get_use_paint_debug(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_paint_debug"))?;
+        x.extract()
+    }
+    /// Enable paint & sculpt debugging options for developers.
+    pub fn set_use_paint_debug(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_paint_debug"), v)
     }
 }

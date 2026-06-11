@@ -91,6 +91,15 @@ impl<'py> SpaceSpreadsheet<'py> {
     pub fn set_show_only_selected(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_only_selected"), v)
     }
+    /// Item Type.
+    pub fn get_geometry_item_type(&self) -> PyResult<SpaceSpreadsheetGeometryItemType> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "geometry_item_type"))?;
+        x.extract()
+    }
+    /// Item Type.
+    pub fn set_geometry_item_type(&self, v: SpaceSpreadsheetGeometryItemType) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "geometry_item_type"), v)
+    }
     /// Part of the geometry to display data from.
     pub fn get_geometry_component_type(&self) -> PyResult<GeometryComponentTypeItems> {
         let x = self.bound().getattr(intern!(self.bound().py(), "geometry_component_type"))?;

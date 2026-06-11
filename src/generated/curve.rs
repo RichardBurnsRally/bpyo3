@@ -816,6 +816,24 @@ pub trait IsCurve<'py>: IsID<'py> {
     fn set_fill_mode(&self, v: CurveFillMode) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "fill_mode"), v)
     }
+    /// Triangulation solver for filling 2D curves.
+    fn get_fill_solver(&self) -> PyResult<CurveFillSolver> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "fill_solver"))?;
+        x.extract()
+    }
+    /// Triangulation solver for filling 2D curves.
+    fn set_fill_solver(&self, v: CurveFillSolver) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "fill_solver"), v)
+    }
+    /// Fill rule for Delaunay fill solver.
+    fn get_fill_rule(&self) -> PyResult<CurveFillRule> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "fill_rule"))?;
+        x.extract()
+    }
+    /// Fill rule for Delaunay fill solver.
+    fn set_fill_rule(&self, v: CurveFillRule) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "fill_rule"), v)
+    }
     /// The type of tilt calculation for 3D Curves.
     fn get_twist_mode(&self) -> PyResult<CurveTwistMode> {
         let x = self.bound().getattr(intern!(self.bound().py(), "twist_mode"))?;

@@ -22,12 +22,10 @@ bpy_struct!(
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketVectorAcceleration<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketVectorAcceleration<'py> {}
 impl<'py> NodeSocketVectorAcceleration<'py> {
-    /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr(intern!(self.bound().py(), "default_value"))?;
         x.extract()
     }
-    /// Input value used for unconnected socket.
     pub fn set_default_value(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "default_value"), v)
     }

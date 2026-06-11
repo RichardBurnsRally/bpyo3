@@ -16,56 +16,44 @@ use crate::traits::*;
 use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
-pub enum GeometryNodeStringToCurvesAlignY {
-    /// Align text to the top.
-    Top,
-    /// Align text to the top line's baseline.
-    TopBaseline,
-    /// Align text to the middle.
-    Middle,
-    /// Align text to the bottom line's baseline.
-    BottomBaseline,
-    /// Align text to the bottom.
-    Bottom,
+pub enum ShaderNodeNormalMapBase {
+    /// Apply normal map relative to the smooth undisplaced surface, for normal maps that match the displacement map.
+    Original,
+    /// Apply normal map relative to the displaced surface, for normal maps that are to be applied in addition to the displacement map.
+    Displaced,
 }
-impl GeometryNodeStringToCurvesAlignY {
+impl ShaderNodeNormalMapBase {
     /// The python identifier for this enum value.
     pub fn to_py_name(self) -> &'static str {
         match self {
-            Self::Top => "TOP",
-            Self::TopBaseline => "TOP_BASELINE",
-            Self::Middle => "MIDDLE",
-            Self::BottomBaseline => "BOTTOM_BASELINE",
-            Self::Bottom => "BOTTOM",
+            Self::Original => "ORIGINAL",
+            Self::Displaced => "DISPLACED",
         }
     }
 }
-impl std::fmt::Display for GeometryNodeStringToCurvesAlignY {
+impl std::fmt::Display for ShaderNodeNormalMapBase {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.to_py_name())
     }
 }
-impl std::str::FromStr for GeometryNodeStringToCurvesAlignY {
+impl std::str::FromStr for ShaderNodeNormalMapBase {
     type Err = PyErr;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "TOP" => Ok(Self::Top),
-            "TOP_BASELINE" => Ok(Self::TopBaseline),
-            "MIDDLE" => Ok(Self::Middle),
-            "BOTTOM_BASELINE" => Ok(Self::BottomBaseline),
-            "BOTTOM" => Ok(Self::Bottom),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeStringToCurvesAlignY: '{s}'"))),
+            "ORIGINAL" => Ok(Self::Original),
+            "DISPLACED" => Ok(Self::Displaced),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeNormalMapBase: '{s}'"))),
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeStringToCurvesAlignY {
+impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeNormalMapBase {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
         str.parse()
     }
 }
-impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeStringToCurvesAlignY {
+impl<'a, 'py> IntoPyObject<'py> for &'a ShaderNodeNormalMapBase {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;
@@ -73,7 +61,7 @@ impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeStringToCurvesAlignY {
         Ok(PyString::new(py, self.to_py_name()))
     }
 }
-impl<'py> IntoPyObject<'py> for GeometryNodeStringToCurvesAlignY {
+impl<'py> IntoPyObject<'py> for ShaderNodeNormalMapBase {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;

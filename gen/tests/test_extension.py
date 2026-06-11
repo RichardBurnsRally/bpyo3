@@ -8,7 +8,8 @@ from gen.ir import Enum, EnumItem, Prim, PrimFloat, Prop, SomeType, Trait
 
 from gen.tests.test_emit import check_golden, render
 
-BLENDER = (5, 0, 1)
+# Synthetic version: these tests exercise the machinery, not the real pin.
+BLENDER = (1, 2, 3)
 
 
 def core_manifest() -> dict:

@@ -41,16 +41,6 @@ impl<'py> CompositorNodeColorBalance<'py> {
     pub fn set_output_whitepoint(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "output_whitepoint"), v)
     }
-    pub fn update(
-        &self,
-    ) -> PyResult<()>
-    {
-        let py = self.bound().py();
-        let args = (
-        );
-        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
-        Ok(())
-    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeColorBalanceInputNodeSocketColor {

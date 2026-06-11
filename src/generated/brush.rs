@@ -102,7 +102,6 @@ pub enum GetBrushTarget {
     FillThreshold(Vec<f32>),
     BlurKernelRadius(Vec<i32>),
     FalloffAngle(Vec<f32>),
-    UseAirbrush(Vec<bool>),
     UseOriginalNormal(Vec<bool>),
     UseOriginalPlane(Vec<bool>),
     UseAutomaskingTopology(Vec<bool>),
@@ -142,17 +141,12 @@ pub enum GetBrushTarget {
     UsePlaneTrim(Vec<bool>),
     UseFrontface(Vec<bool>),
     UseFrontfaceFalloff(Vec<bool>),
-    UseAnchor(Vec<bool>),
-    UseSpace(Vec<bool>),
-    UseLine(Vec<bool>),
-    UseCurve(Vec<bool>),
     UseSmoothStroke(Vec<bool>),
     UsePersistent(Vec<bool>),
     UseAccumulate(Vec<bool>),
     UseSpaceAttenuation(Vec<bool>),
     UseAdaptiveSpace(Vec<bool>),
     UseEdgeToEdge(Vec<bool>),
-    UseRestoreMesh(Vec<bool>),
     UseAlpha(Vec<bool>),
     UsePrimaryOverlay(Vec<bool>),
     UseSecondaryOverlay(Vec<bool>),
@@ -260,7 +254,6 @@ pub enum SetBrushTarget {
     FillThreshold(Vec<f32>),
     BlurKernelRadius(Vec<i32>),
     FalloffAngle(Vec<f32>),
-    UseAirbrush(Vec<bool>),
     UseOriginalNormal(Vec<bool>),
     UseOriginalPlane(Vec<bool>),
     UseAutomaskingTopology(Vec<bool>),
@@ -300,17 +293,12 @@ pub enum SetBrushTarget {
     UsePlaneTrim(Vec<bool>),
     UseFrontface(Vec<bool>),
     UseFrontfaceFalloff(Vec<bool>),
-    UseAnchor(Vec<bool>),
-    UseSpace(Vec<bool>),
-    UseLine(Vec<bool>),
-    UseCurve(Vec<bool>),
     UseSmoothStroke(Vec<bool>),
     UsePersistent(Vec<bool>),
     UseAccumulate(Vec<bool>),
     UseSpaceAttenuation(Vec<bool>),
     UseAdaptiveSpace(Vec<bool>),
     UseEdgeToEdge(Vec<bool>),
-    UseRestoreMesh(Vec<bool>),
     UseAlpha(Vec<bool>),
     UsePrimaryOverlay(Vec<bool>),
     UseSecondaryOverlay(Vec<bool>),
@@ -425,7 +413,6 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::FillThreshold(_) => "fill_threshold".into(),
             Self::BlurKernelRadius(_) => "blur_kernel_radius".into(),
             Self::FalloffAngle(_) => "falloff_angle".into(),
-            Self::UseAirbrush(_) => "use_airbrush".into(),
             Self::UseOriginalNormal(_) => "use_original_normal".into(),
             Self::UseOriginalPlane(_) => "use_original_plane".into(),
             Self::UseAutomaskingTopology(_) => "use_automasking_topology".into(),
@@ -465,17 +452,12 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::UsePlaneTrim(_) => "use_plane_trim".into(),
             Self::UseFrontface(_) => "use_frontface".into(),
             Self::UseFrontfaceFalloff(_) => "use_frontface_falloff".into(),
-            Self::UseAnchor(_) => "use_anchor".into(),
-            Self::UseSpace(_) => "use_space".into(),
-            Self::UseLine(_) => "use_line".into(),
-            Self::UseCurve(_) => "use_curve".into(),
             Self::UseSmoothStroke(_) => "use_smooth_stroke".into(),
             Self::UsePersistent(_) => "use_persistent".into(),
             Self::UseAccumulate(_) => "use_accumulate".into(),
             Self::UseSpaceAttenuation(_) => "use_space_attenuation".into(),
             Self::UseAdaptiveSpace(_) => "use_adaptive_space".into(),
             Self::UseEdgeToEdge(_) => "use_edge_to_edge".into(),
-            Self::UseRestoreMesh(_) => "use_restore_mesh".into(),
             Self::UseAlpha(_) => "use_alpha".into(),
             Self::UsePrimaryOverlay(_) => "use_primary_overlay".into(),
             Self::UseSecondaryOverlay(_) => "use_secondary_overlay".into(),
@@ -586,7 +568,6 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::FillThreshold(v) => TargetValues::F32(v.as_slice()),
             Self::BlurKernelRadius(v) => TargetValues::I32(v.as_slice()),
             Self::FalloffAngle(v) => TargetValues::F32(v.as_slice()),
-            Self::UseAirbrush(v) => TargetValues::Bool(v.as_slice()),
             Self::UseOriginalNormal(v) => TargetValues::Bool(v.as_slice()),
             Self::UseOriginalPlane(v) => TargetValues::Bool(v.as_slice()),
             Self::UseAutomaskingTopology(v) => TargetValues::Bool(v.as_slice()),
@@ -626,17 +607,12 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::UsePlaneTrim(v) => TargetValues::Bool(v.as_slice()),
             Self::UseFrontface(v) => TargetValues::Bool(v.as_slice()),
             Self::UseFrontfaceFalloff(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseAnchor(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseSpace(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseLine(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseCurve(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSmoothStroke(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePersistent(v) => TargetValues::Bool(v.as_slice()),
             Self::UseAccumulate(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSpaceAttenuation(v) => TargetValues::Bool(v.as_slice()),
             Self::UseAdaptiveSpace(v) => TargetValues::Bool(v.as_slice()),
             Self::UseEdgeToEdge(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseRestoreMesh(v) => TargetValues::Bool(v.as_slice()),
             Self::UseAlpha(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePrimaryOverlay(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSecondaryOverlay(v) => TargetValues::Bool(v.as_slice()),
@@ -747,7 +723,6 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::FillThreshold(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::BlurKernelRadius(v) => TargetValuesMut::I32(v.as_mut_slice()),
             Self::FalloffAngle(v) => TargetValuesMut::F32(v.as_mut_slice()),
-            Self::UseAirbrush(_) => TargetValuesMut::Staged,
             Self::UseOriginalNormal(_) => TargetValuesMut::Staged,
             Self::UseOriginalPlane(_) => TargetValuesMut::Staged,
             Self::UseAutomaskingTopology(_) => TargetValuesMut::Staged,
@@ -787,17 +762,12 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::UsePlaneTrim(_) => TargetValuesMut::Staged,
             Self::UseFrontface(_) => TargetValuesMut::Staged,
             Self::UseFrontfaceFalloff(_) => TargetValuesMut::Staged,
-            Self::UseAnchor(_) => TargetValuesMut::Staged,
-            Self::UseSpace(_) => TargetValuesMut::Staged,
-            Self::UseLine(_) => TargetValuesMut::Staged,
-            Self::UseCurve(_) => TargetValuesMut::Staged,
             Self::UseSmoothStroke(_) => TargetValuesMut::Staged,
             Self::UsePersistent(_) => TargetValuesMut::Staged,
             Self::UseAccumulate(_) => TargetValuesMut::Staged,
             Self::UseSpaceAttenuation(_) => TargetValuesMut::Staged,
             Self::UseAdaptiveSpace(_) => TargetValuesMut::Staged,
             Self::UseEdgeToEdge(_) => TargetValuesMut::Staged,
-            Self::UseRestoreMesh(_) => TargetValuesMut::Staged,
             Self::UseAlpha(_) => TargetValuesMut::Staged,
             Self::UsePrimaryOverlay(_) => TargetValuesMut::Staged,
             Self::UseSecondaryOverlay(_) => TargetValuesMut::Staged,
@@ -1424,13 +1394,6 @@ impl BpyPropCollectionTarget for GetBrushTarget {
                 *v = raw;
                 Ok(())
             },
-            Self::UseAirbrush(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::UseAirbrush: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
             Self::UseOriginalNormal(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::UseOriginalNormal: wrong value kind"));
@@ -1704,34 +1667,6 @@ impl BpyPropCollectionTarget for GetBrushTarget {
                 *v = raw;
                 Ok(())
             },
-            Self::UseAnchor(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::UseAnchor: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseSpace(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::UseSpace: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseLine(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::UseLine: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseCurve(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::UseCurve: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
             Self::UseSmoothStroke(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::UseSmoothStroke: wrong value kind"));
@@ -1770,13 +1705,6 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::UseEdgeToEdge(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::UseEdgeToEdge: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseRestoreMesh(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::UseRestoreMesh: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
@@ -2012,7 +1940,6 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::FillThreshold(_) => "fill_threshold".into(),
             Self::BlurKernelRadius(_) => "blur_kernel_radius".into(),
             Self::FalloffAngle(_) => "falloff_angle".into(),
-            Self::UseAirbrush(_) => "use_airbrush".into(),
             Self::UseOriginalNormal(_) => "use_original_normal".into(),
             Self::UseOriginalPlane(_) => "use_original_plane".into(),
             Self::UseAutomaskingTopology(_) => "use_automasking_topology".into(),
@@ -2052,17 +1979,12 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::UsePlaneTrim(_) => "use_plane_trim".into(),
             Self::UseFrontface(_) => "use_frontface".into(),
             Self::UseFrontfaceFalloff(_) => "use_frontface_falloff".into(),
-            Self::UseAnchor(_) => "use_anchor".into(),
-            Self::UseSpace(_) => "use_space".into(),
-            Self::UseLine(_) => "use_line".into(),
-            Self::UseCurve(_) => "use_curve".into(),
             Self::UseSmoothStroke(_) => "use_smooth_stroke".into(),
             Self::UsePersistent(_) => "use_persistent".into(),
             Self::UseAccumulate(_) => "use_accumulate".into(),
             Self::UseSpaceAttenuation(_) => "use_space_attenuation".into(),
             Self::UseAdaptiveSpace(_) => "use_adaptive_space".into(),
             Self::UseEdgeToEdge(_) => "use_edge_to_edge".into(),
-            Self::UseRestoreMesh(_) => "use_restore_mesh".into(),
             Self::UseAlpha(_) => "use_alpha".into(),
             Self::UsePrimaryOverlay(_) => "use_primary_overlay".into(),
             Self::UseSecondaryOverlay(_) => "use_secondary_overlay".into(),
@@ -2172,7 +2094,6 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::FillThreshold(v) => TargetValues::F32(v.as_slice()),
             Self::BlurKernelRadius(v) => TargetValues::I32(v.as_slice()),
             Self::FalloffAngle(v) => TargetValues::F32(v.as_slice()),
-            Self::UseAirbrush(v) => TargetValues::Bool(v.as_slice()),
             Self::UseOriginalNormal(v) => TargetValues::Bool(v.as_slice()),
             Self::UseOriginalPlane(v) => TargetValues::Bool(v.as_slice()),
             Self::UseAutomaskingTopology(v) => TargetValues::Bool(v.as_slice()),
@@ -2212,17 +2133,12 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::UsePlaneTrim(v) => TargetValues::Bool(v.as_slice()),
             Self::UseFrontface(v) => TargetValues::Bool(v.as_slice()),
             Self::UseFrontfaceFalloff(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseAnchor(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseSpace(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseLine(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseCurve(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSmoothStroke(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePersistent(v) => TargetValues::Bool(v.as_slice()),
             Self::UseAccumulate(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSpaceAttenuation(v) => TargetValues::Bool(v.as_slice()),
             Self::UseAdaptiveSpace(v) => TargetValues::Bool(v.as_slice()),
             Self::UseEdgeToEdge(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseRestoreMesh(v) => TargetValues::Bool(v.as_slice()),
             Self::UseAlpha(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePrimaryOverlay(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSecondaryOverlay(v) => TargetValues::Bool(v.as_slice()),
@@ -2332,7 +2248,6 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::FillThreshold(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::BlurKernelRadius(v) => TargetValuesMut::I32(v.as_mut_slice()),
             Self::FalloffAngle(v) => TargetValuesMut::F32(v.as_mut_slice()),
-            Self::UseAirbrush(_) => TargetValuesMut::Staged,
             Self::UseOriginalNormal(_) => TargetValuesMut::Staged,
             Self::UseOriginalPlane(_) => TargetValuesMut::Staged,
             Self::UseAutomaskingTopology(_) => TargetValuesMut::Staged,
@@ -2372,17 +2287,12 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::UsePlaneTrim(_) => TargetValuesMut::Staged,
             Self::UseFrontface(_) => TargetValuesMut::Staged,
             Self::UseFrontfaceFalloff(_) => TargetValuesMut::Staged,
-            Self::UseAnchor(_) => TargetValuesMut::Staged,
-            Self::UseSpace(_) => TargetValuesMut::Staged,
-            Self::UseLine(_) => TargetValuesMut::Staged,
-            Self::UseCurve(_) => TargetValuesMut::Staged,
             Self::UseSmoothStroke(_) => TargetValuesMut::Staged,
             Self::UsePersistent(_) => TargetValuesMut::Staged,
             Self::UseAccumulate(_) => TargetValuesMut::Staged,
             Self::UseSpaceAttenuation(_) => TargetValuesMut::Staged,
             Self::UseAdaptiveSpace(_) => TargetValuesMut::Staged,
             Self::UseEdgeToEdge(_) => TargetValuesMut::Staged,
-            Self::UseRestoreMesh(_) => TargetValuesMut::Staged,
             Self::UseAlpha(_) => TargetValuesMut::Staged,
             Self::UsePrimaryOverlay(_) => TargetValuesMut::Staged,
             Self::UseSecondaryOverlay(_) => TargetValuesMut::Staged,
@@ -3002,13 +2912,6 @@ impl BpyPropCollectionTarget for SetBrushTarget {
                 *v = raw;
                 Ok(())
             },
-            Self::UseAirbrush(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::UseAirbrush: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
             Self::UseOriginalNormal(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::UseOriginalNormal: wrong value kind"));
@@ -3282,34 +3185,6 @@ impl BpyPropCollectionTarget for SetBrushTarget {
                 *v = raw;
                 Ok(())
             },
-            Self::UseAnchor(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::UseAnchor: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseSpace(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::UseSpace: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseLine(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::UseLine: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseCurve(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::UseCurve: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
             Self::UseSmoothStroke(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::UseSmoothStroke: wrong value kind"));
@@ -3348,13 +3223,6 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::UseEdgeToEdge(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::UseEdgeToEdge: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseRestoreMesh(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::UseRestoreMesh: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
@@ -4223,21 +4091,21 @@ impl<'py> Brush<'py> {
     pub fn set_plane_height(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "plane_height"), v)
     }
-    /// Stabilize the orientation of the brush plane..
+    /// How stable the plane normal is over the course of the stroke. A value of 0 corresponds to using the current normal, and a value of 1 corresponds to using the initial normal..
     pub fn get_stabilize_normal(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "stabilize_normal"))?;
         x.extract()
     }
-    /// Stabilize the orientation of the brush plane..
+    /// How stable the plane normal is over the course of the stroke. A value of 0 corresponds to using the current normal, and a value of 1 corresponds to using the initial normal..
     pub fn set_stabilize_normal(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "stabilize_normal"), v)
     }
-    /// Stabilize the center of the brush plane..
+    /// How stable the plane center is over the course of the stroke. A value of 0 corresponds to using the current center, and a value of 1 corresponds to using the initial center..
     pub fn get_stabilize_plane(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "stabilize_plane"))?;
         x.extract()
     }
-    /// Stabilize the center of the brush plane..
+    /// How stable the plane center is over the course of the stroke. A value of 0 corresponds to using the current center, and a value of 1 corresponds to using the initial center..
     pub fn set_stabilize_plane(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "stabilize_plane"), v)
     }
@@ -4581,15 +4449,6 @@ impl<'py> Brush<'py> {
     pub fn set_falloff_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "falloff_angle"), v)
     }
-    /// Keep applying paint effect while holding mouse (spray).
-    pub fn get_use_airbrush(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_airbrush"))?;
-        x.extract()
-    }
-    /// Keep applying paint effect while holding mouse (spray).
-    pub fn set_use_airbrush(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_airbrush"), v)
-    }
     /// When locked keep using normal of surface where stroke was initiated.
     pub fn get_use_original_normal(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_original_normal"))?;
@@ -4617,12 +4476,12 @@ impl<'py> Brush<'py> {
     pub fn set_use_automasking_topology(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_automasking_topology"), v)
     }
-    /// Affect only vertices that share Face Sets with the active vertex.
+    /// Affect only vertices that share face sets with the active vertex.
     pub fn get_use_automasking_face_sets(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_automasking_face_sets"))?;
         x.extract()
     }
-    /// Affect only vertices that share Face Sets with the active vertex.
+    /// Affect only vertices that share face sets with the active vertex.
     pub fn set_use_automasking_face_sets(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_automasking_face_sets"), v)
     }
@@ -4635,12 +4494,12 @@ impl<'py> Brush<'py> {
     pub fn set_use_automasking_boundary_edges(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_automasking_boundary_edges"), v)
     }
-    /// Do not affect vertices that belong to a Face Set boundary.
+    /// Do not affect vertices that belong to a face set boundary.
     pub fn get_use_automasking_boundary_face_sets(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_automasking_boundary_face_sets"))?;
         x.extract()
     }
-    /// Do not affect vertices that belong to a Face Set boundary.
+    /// Do not affect vertices that belong to a face set boundary.
     pub fn set_use_automasking_boundary_face_sets(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_automasking_boundary_face_sets"), v)
     }
@@ -4967,42 +4826,6 @@ impl<'py> Brush<'py> {
     pub fn set_use_frontface_falloff(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_frontface_falloff"), v)
     }
-    /// Keep the brush anchored to the initial location.
-    pub fn get_use_anchor(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_anchor"))?;
-        x.extract()
-    }
-    /// Keep the brush anchored to the initial location.
-    pub fn set_use_anchor(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_anchor"), v)
-    }
-    /// Limit brush application to the distance specified by spacing.
-    pub fn get_use_space(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_space"))?;
-        x.extract()
-    }
-    /// Limit brush application to the distance specified by spacing.
-    pub fn set_use_space(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_space"), v)
-    }
-    /// Draw a line with dabs separated according to spacing.
-    pub fn get_use_line(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_line"))?;
-        x.extract()
-    }
-    /// Draw a line with dabs separated according to spacing.
-    pub fn set_use_line(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_line"), v)
-    }
-    /// Define the stroke curve with a Bézier curve. Dabs are separated according to spacing..
-    pub fn get_use_curve(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_curve"))?;
-        x.extract()
-    }
-    /// Define the stroke curve with a Bézier curve. Dabs are separated according to spacing..
-    pub fn set_use_curve(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_curve"), v)
-    }
     /// Brush lags behind mouse and follows a smoother path.
     pub fn get_use_smooth_stroke(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_smooth_stroke"))?;
@@ -5074,15 +4897,6 @@ impl<'py> Brush<'py> {
     /// Drag anchor brush from edge-to-edge.
     pub fn set_use_edge_to_edge(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_edge_to_edge"), v)
-    }
-    /// Allow a single dot to be carefully positioned.
-    pub fn get_use_restore_mesh(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_restore_mesh"))?;
-        x.extract()
-    }
-    /// Allow a single dot to be carefully positioned.
-    pub fn set_use_restore_mesh(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_restore_mesh"), v)
     }
     /// When this is disabled, lock alpha while painting.
     pub fn get_use_alpha(&self) -> PyResult<bool> {

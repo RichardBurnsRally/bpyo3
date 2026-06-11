@@ -128,6 +128,15 @@ impl<'py> FFmpegSettings<'py> {
     pub fn set_constant_rate_factor(&self, v: FFmpegSettingsConstantRateFactor) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "constant_rate_factor"), v)
     }
+    /// A smaller Constant Rate Factor (CRF) results in better video quality but larger file size. The range of allowed CRF values is dependent on the codec..
+    pub fn get_custom_constant_rate_factor(&self) -> PyResult<i32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "custom_constant_rate_factor"))?;
+        x.extract()
+    }
+    /// A smaller Constant Rate Factor (CRF) results in better video quality but larger file size. The range of allowed CRF values is dependent on the codec..
+    pub fn set_custom_constant_rate_factor(&self, v: i32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "custom_constant_rate_factor"), v)
+    }
     /// Tradeoff between encoding speed and compression ratio.
     pub fn get_ffmpeg_preset(&self) -> PyResult<FFmpegSettingsFfmpegPreset> {
         let x = self.bound().getattr(intern!(self.bound().py(), "ffmpeg_preset"))?;

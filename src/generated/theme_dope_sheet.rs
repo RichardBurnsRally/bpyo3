@@ -71,14 +71,32 @@ impl<'py> ThemeDopeSheet<'py> {
     pub fn set_summary(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "summary"), v)
     }
-    /// Color of lines showing non-Bézier interpolation modes.
-    pub fn get_interpolation_line(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "interpolation_line"))?;
+    /// Color of lines showing linear interpolation mode.
+    pub fn get_anim_interpolation_linear(&self) -> PyResult<[f32; 4]> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "anim_interpolation_linear"))?;
         x.extract()
     }
-    /// Color of lines showing non-Bézier interpolation modes.
-    pub fn set_interpolation_line(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "interpolation_line"), v)
+    /// Color of lines showing linear interpolation mode.
+    pub fn set_anim_interpolation_linear(&self, v: [f32; 4]) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "anim_interpolation_linear"), v)
+    }
+    /// Color of lines showing constant interpolation mode.
+    pub fn get_anim_interpolation_constant(&self) -> PyResult<[f32; 4]> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "anim_interpolation_constant"))?;
+        x.extract()
+    }
+    /// Color of lines showing constant interpolation mode.
+    pub fn set_anim_interpolation_constant(&self, v: [f32; 4]) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "anim_interpolation_constant"), v)
+    }
+    /// Color of lines showing easings & dynamic interpolation mode.
+    pub fn get_anim_interpolation_other(&self) -> PyResult<[f32; 4]> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "anim_interpolation_other"))?;
+        x.extract()
+    }
+    /// Color of lines showing easings & dynamic interpolation mode.
+    pub fn set_anim_interpolation_other(&self, v: [f32; 4]) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "anim_interpolation_other"), v)
     }
     pub fn get_simulated_frames(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr(intern!(self.bound().py(), "simulated_frames"))?;

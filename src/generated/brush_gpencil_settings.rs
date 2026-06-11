@@ -495,6 +495,15 @@ impl<'py> BrushGpencilSettings<'py> {
     pub fn set_use_random_press_uv(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_random_press_uv"), v)
     }
+    /// Mode to use when creating strokes.
+    pub fn get_stroke_type(&self) -> PyResult<BrushGpencilSettingsStrokeType> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "stroke_type"))?;
+        x.extract()
+    }
+    /// Mode to use when creating strokes.
+    pub fn set_stroke_type(&self, v: BrushGpencilSettingsStrokeType) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "stroke_type"), v)
+    }
     /// Draw lines with a delay to allow smooth strokes (press Shift key to override while drawing).
     pub fn get_use_settings_stabilizer(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_settings_stabilizer"))?;

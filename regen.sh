@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 # The bpy wheel is built for a specific CPython version.
-PYTHON=python3.11
+PYTHON=python3.13
 
 if ! command -v "$PYTHON" >/dev/null; then
     echo "error: $PYTHON is required (the bpy wheel is built against it)" >&2

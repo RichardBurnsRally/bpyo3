@@ -1165,7 +1165,7 @@ impl<'py> Scene<'py> {
     /// Ensure sequence editor is valid in this scene.
     pub fn sequence_editor_create(
         &self,
-    ) -> PyResult<SequenceEditor<'py>>
+    ) -> PyResult<Option<SequenceEditor<'py>>>
     {
         let py = self.bound().py();
         let args = (

@@ -83,12 +83,12 @@ impl<'py> PreferencesInput<'py> {
     pub fn set_use_auto_perspective(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_auto_perspective"), v)
     }
-    /// Use selection as the pivot point.
+    /// Use the selection (or the last stroke center in Paint modes) as the pivot point for orbiting.
     pub fn get_use_rotate_around_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_rotate_around_active"))?;
         x.extract()
     }
-    /// Use selection as the pivot point.
+    /// Use the selection (or the last stroke center in Paint modes) as the pivot point for orbiting.
     pub fn set_use_rotate_around_active(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_rotate_around_active"), v)
     }
@@ -225,6 +225,15 @@ impl<'py> PreferencesInput<'py> {
     /// Select the tablet API to use for pressure sensitivity (may require restarting Blender for changes to take effect).
     pub fn set_tablet_api(&self, v: PreferencesInputTabletApi) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "tablet_api"), v)
+    }
+    /// Show pressure values when using a paint operator.
+    pub fn get_show_tablet_debug_values(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_tablet_debug_values"))?;
+        x.extract()
+    }
+    /// Show pressure values when using a paint operator.
+    pub fn set_show_tablet_debug_values(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_tablet_debug_values"), v)
     }
     /// Settings for navigation in XR.
     pub fn get_xr_navigation(&self) -> PyResult<XrNavigation<'py>> {

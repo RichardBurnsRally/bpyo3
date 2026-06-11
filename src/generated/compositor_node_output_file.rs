@@ -70,14 +70,4 @@ impl<'py> CompositorNodeOutputFile<'py> {
     pub fn set_save_as_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "save_as_render"), v)
     }
-    pub fn update(
-        &self,
-    ) -> PyResult<()>
-    {
-        let py = self.bound().py();
-        let args = (
-        );
-        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
-        Ok(())
-    }
 }

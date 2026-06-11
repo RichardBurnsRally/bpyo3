@@ -23,51 +23,6 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeStringToCurves<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeStringToCurves<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeStringToCurves<'py> {}
 impl<'py> GeometryNodeStringToCurves<'py> {
-    /// Font of the text. Falls back to the UI font by default..
-    pub fn get_font(&self) -> PyResult<Option<VectorFont<'py>>> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "font"))?;
-        x.extract()
-    }
-    /// Font of the text. Falls back to the UI font by default..
-    pub fn set_font(&self, v: Option<&VectorFont<'py>>) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "font"), v)
-    }
-    /// Handle the text behavior when it does not fit in the text boxes.
-    pub fn get_overflow(&self) -> PyResult<GeometryNodeStringToCurvesOverflow> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "overflow"))?;
-        x.extract()
-    }
-    /// Handle the text behavior when it does not fit in the text boxes.
-    pub fn set_overflow(&self, v: GeometryNodeStringToCurvesOverflow) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "overflow"), v)
-    }
-    /// Text horizontal alignment from the object or text box center.
-    pub fn get_align_x(&self) -> PyResult<GeometryNodeStringToCurvesAlignX> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "align_x"))?;
-        x.extract()
-    }
-    /// Text horizontal alignment from the object or text box center.
-    pub fn set_align_x(&self, v: GeometryNodeStringToCurvesAlignX) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "align_x"), v)
-    }
-    /// Text vertical alignment from the object center.
-    pub fn get_align_y(&self) -> PyResult<GeometryNodeStringToCurvesAlignY> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "align_y"))?;
-        x.extract()
-    }
-    /// Text vertical alignment from the object center.
-    pub fn set_align_y(&self, v: GeometryNodeStringToCurvesAlignY) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "align_y"), v)
-    }
-    /// Pivot point position relative to character.
-    pub fn get_pivot_mode(&self) -> PyResult<GeometryNodeStringToCurvesPivotMode> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "pivot_mode"))?;
-        x.extract()
-    }
-    /// Pivot point position relative to character.
-    pub fn set_pivot_mode(&self, v: GeometryNodeStringToCurvesPivotMode) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "pivot_mode"), v)
-    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeStringToCurvesInputNodeSocketString {
@@ -92,8 +47,38 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeStringToCurvesInputNodeSocketFl
     fn socket_index(self) -> usize {
         match self {
             Self::Size => 1,
-            Self::TextBoxWidth => 5,
-            Self::TextBoxHeight => 6,
+            Self::TextBoxWidth => 10,
+            Self::TextBoxHeight => 11,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum GeometryNodeStringToCurvesInputNodeSocketFont {
+    Font,
+}
+impl<'py> IndexedNodeSocket<'py> for GeometryNodeStringToCurvesInputNodeSocketFont {
+    type SocketType = NodeSocketFont<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::Font => 2,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum GeometryNodeStringToCurvesInputNodeSocketMenu {
+    AlignX,
+    AlignY,
+    PivotPoint,
+    Overflow,
+}
+impl<'py> IndexedNodeSocket<'py> for GeometryNodeStringToCurvesInputNodeSocketMenu {
+    type SocketType = NodeSocketMenu<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::AlignX => 3,
+            Self::AlignY => 4,
+            Self::PivotPoint => 5,
+            Self::Overflow => 9,
         }
     }
 }
@@ -107,9 +92,9 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeStringToCurvesInputNodeSocketFl
     type SocketType = NodeSocketFloat<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::CharacterSpacing => 2,
-            Self::WordSpacing => 3,
-            Self::LineSpacing => 4,
+            Self::CharacterSpacing => 6,
+            Self::WordSpacing => 7,
+            Self::LineSpacing => 8,
         }
     }
 }
@@ -140,12 +125,14 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeStringToCurvesOutputNodeSocketS
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeStringToCurvesOutputNodeSocketInt {
     Line,
+    Word,
 }
 impl<'py> IndexedNodeSocket<'py> for GeometryNodeStringToCurvesOutputNodeSocketInt {
     type SocketType = NodeSocketInt<'py>;
     fn socket_index(self) -> usize {
         match self {
             Self::Line => 2,
+            Self::Word => 3,
         }
     }
 }
@@ -157,12 +144,14 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeStringToCurvesOutputNodeSocketV
     type SocketType = NodeSocketVector<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::PivotPoint => 3,
+            Self::PivotPoint => 4,
         }
     }
 }
 impl<'py> HasInputSocket<'py, GeometryNodeStringToCurvesInputNodeSocketString> for GeometryNodeStringToCurves<'py> {}
 impl<'py> HasInputSocket<'py, GeometryNodeStringToCurvesInputNodeSocketFloatDistance> for GeometryNodeStringToCurves<'py> {}
+impl<'py> HasInputSocket<'py, GeometryNodeStringToCurvesInputNodeSocketFont> for GeometryNodeStringToCurves<'py> {}
+impl<'py> HasInputSocket<'py, GeometryNodeStringToCurvesInputNodeSocketMenu> for GeometryNodeStringToCurves<'py> {}
 impl<'py> HasInputSocket<'py, GeometryNodeStringToCurvesInputNodeSocketFloat> for GeometryNodeStringToCurves<'py> {}
 impl<'py> HasOutputSocket<'py, GeometryNodeStringToCurvesOutputNodeSocketGeometry> for GeometryNodeStringToCurves<'py> {}
 impl<'py> HasOutputSocket<'py, GeometryNodeStringToCurvesOutputNodeSocketString> for GeometryNodeStringToCurves<'py> {}

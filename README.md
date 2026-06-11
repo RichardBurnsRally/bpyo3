@@ -23,13 +23,11 @@ Generator layout:
 
 ## Version pin
 
-The bindings are specific to one Blender version: **5.0.1** (and a Python 3.11
-ABI, `abi3-py311`). The pin lives in two places:
-
-- `requirements.txt` — the `bpy` pip wheel used for regeneration and tests
-- `EXPECTED_BLENDER_VERSION` in `gen/patches.py` — generation refuses to
-  run under any other Blender, and `Bpy::import` checks it at runtime
-  (lenient: major.minor)
+The bindings are specific to one Blender version (and a Python 3.11+ stable
+ABI, `abi3-py311`). The pin lives in one place: the `bpy` wheel version in
+`requirements.txt`. `EXPECTED_BLENDER_VERSION` in `gen/patches.py` is parsed
+from it — generation refuses to run under any other Blender, and
+`Bpy::import` checks it at runtime (lenient: major.minor).
 
 When bumping the version, also review `gen/patches.py`: it encodes
 hand-maintained knowledge that is not derivable from the RNA data and can
@@ -41,7 +39,7 @@ rot across Blender releases.
 ./regen.sh
 ```
 
-This creates a python 3.11 venv with the pinned `bpy` wheel, opens
+This creates a python 3.13 venv with the pinned `bpy` wheel, opens
 `gen.blend`, and runs the `gen` package in core mode: no addons are
 registered, so the output is the stock Blender API only. It also records
 `manifest.json`, a description of the generated surface (structs, members,

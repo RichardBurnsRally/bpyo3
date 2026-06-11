@@ -31,6 +31,15 @@ impl<'py> GeometryNodeTree<'py> {
     pub fn set_is_tool(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "is_tool"), v)
     }
+    /// Unique operator identifier for the node tool.
+    pub fn get_node_tool_idname(&self) -> PyResult<String> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "node_tool_idname"))?;
+        x.extract()
+    }
+    /// Unique operator identifier for the node tool.
+    pub fn set_node_tool_idname(&self, v: &str) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "node_tool_idname"), v)
+    }
     /// The node group is used as a geometry modifier.
     pub fn get_is_modifier(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "is_modifier"))?;

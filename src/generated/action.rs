@@ -225,12 +225,12 @@ impl<'py> Action<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "is_empty"))?;
         x.extract()
     }
-    /// Return whether this is a legacy Action. Legacy Actions have no layers or slots. An empty Action is considered as both a 'legacy' and a 'layered' Action. Since Blender 4.4 actions are automatically updated to layered actions, and thus this will only return True when the action is empty.
+    /// Return whether this is a legacy Action. Legacy Actions have no layers or slots. Since Blender 4.4 actions are automatically updated to layered actions. This will only return true on empty actions.
     pub fn get_is_action_legacy(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "is_action_legacy"))?;
         x.extract()
     }
-    /// Return whether this is a layered Action. An empty Action is considered as both a 'legacy' and a 'layered' Action..
+    /// Return whether this is a layered Action. At this point all actions are layered through versioning and this function will always return true.
     pub fn get_is_action_layered(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "is_action_layered"))?;
         x.extract()

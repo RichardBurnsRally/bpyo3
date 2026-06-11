@@ -155,16 +155,6 @@ impl<'py> CompositorNodeCryptomatteV2<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "has_views"))?;
         x.extract()
     }
-    pub fn update(
-        &self,
-    ) -> PyResult<()>
-    {
-        let py = self.bound().py();
-        let args = (
-        );
-        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
-        Ok(())
-    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeCryptomatteV2InputNodeSocketColor {

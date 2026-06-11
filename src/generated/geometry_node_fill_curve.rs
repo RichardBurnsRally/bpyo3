@@ -51,12 +51,14 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeFillCurveInputNodeSocketInt {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeFillCurveInputNodeSocketMenu {
     Mode,
+    FillRule,
 }
 impl<'py> IndexedNodeSocket<'py> for GeometryNodeFillCurveInputNodeSocketMenu {
     type SocketType = NodeSocketMenu<'py>;
     fn socket_index(self) -> usize {
         match self {
             Self::Mode => 2,
+            Self::FillRule => 3,
         }
     }
 }

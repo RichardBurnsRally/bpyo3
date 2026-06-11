@@ -104,4 +104,9 @@ impl<'py> GreasePencilLayerGroup<'py> {
     pub fn set_color_tag(&self, v: GreasePencilLayerGroupColorTag) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "color_tag"), v)
     }
+    /// The direct children of this layer group. Ordered by stack order, meaning the first child is the bottom most child in the layer tree..
+    pub fn get_children(&self) -> PyResult<BpyPropCollection<'py, SomeGreasePencilTreeNode<'py>>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "children"))?;
+        x.extract()
+    }
 }

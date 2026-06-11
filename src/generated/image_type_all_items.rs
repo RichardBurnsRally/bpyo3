@@ -17,6 +17,8 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum ImageTypeAllItems {
+    /// Output image in AVIF format.
+    Avif,
     /// Output image in JPEG format.
     Jpeg,
     /// Output image in OpenEXR format.
@@ -51,6 +53,7 @@ impl ImageTypeAllItems {
     /// The python identifier for this enum value.
     pub fn to_py_name(self) -> &'static str {
         match self {
+            Self::Avif => "AVIF",
             Self::Jpeg => "JPEG",
             Self::OpenExr => "OPEN_EXR",
             Self::Png => "PNG",
@@ -78,6 +81,7 @@ impl std::str::FromStr for ImageTypeAllItems {
     type Err = PyErr;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
+            "AVIF" => Ok(Self::Avif),
             "JPEG" => Ok(Self::Jpeg),
             "OPEN_EXR" => Ok(Self::OpenExr),
             "PNG" => Ok(Self::Png),

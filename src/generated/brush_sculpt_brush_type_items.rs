@@ -47,6 +47,7 @@ pub enum BrushSculptBrushTypeItems {
     DisplacementSmear,
     Paint,
     Smear,
+    Blur,
 }
 impl BrushSculptBrushTypeItems {
     /// The python identifier for this enum value.
@@ -82,6 +83,7 @@ impl BrushSculptBrushTypeItems {
             Self::DisplacementSmear => "DISPLACEMENT_SMEAR",
             Self::Paint => "PAINT",
             Self::Smear => "SMEAR",
+            Self::Blur => "BLUR",
         }
     }
 }
@@ -124,6 +126,7 @@ impl std::str::FromStr for BrushSculptBrushTypeItems {
             "DISPLACEMENT_SMEAR" => Ok(Self::DisplacementSmear),
             "PAINT" => Ok(Self::Paint),
             "SMEAR" => Ok(Self::Smear),
+            "BLUR" => Ok(Self::Blur),
             _ => Err(PyValueError::new_err(format!("invalid BrushSculptBrushTypeItems: '{s}'"))),
         }
     }

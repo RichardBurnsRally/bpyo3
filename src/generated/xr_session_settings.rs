@@ -62,12 +62,12 @@ impl<'py> XrSessionSettings<'py> {
     pub fn set_base_pose_angle(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "base_pose_angle"), v)
     }
-    /// Uniform scale to apply to VR view.
+    /// Uniform base pose scale to apply to VR view.
     pub fn get_base_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "base_scale"))?;
         x.extract()
     }
-    /// Uniform scale to apply to VR view.
+    /// Uniform base pose scale to apply to VR view.
     pub fn set_base_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "base_scale"), v)
     }
@@ -169,6 +169,15 @@ impl<'py> XrSessionSettings<'py> {
     /// Fly speed in meters per second.
     pub fn set_fly_speed(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "fly_speed"), v)
+    }
+    /// Scaling factor applied to the VR view for fine adjustements. Modifying this value will keep the viewer at the same world relative position.
+    pub fn get_view_scale(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "view_scale"))?;
+        x.extract()
+    }
+    /// Scaling factor applied to the VR view for fine adjustements. Modifying this value will keep the viewer at the same world relative position.
+    pub fn set_view_scale(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "view_scale"), v)
     }
     /// Allow VR headsets to affect the location in virtual space, in addition to the rotation.
     pub fn get_use_positional_tracking(&self) -> PyResult<bool> {

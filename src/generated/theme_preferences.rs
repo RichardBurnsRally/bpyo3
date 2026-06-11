@@ -20,6 +20,13 @@ bpy_struct!(
     ThemePreferences, ThemePreferencesPy, "ThemePreferences"
 );
 impl<'py> ThemePreferences<'py> {
+    pub fn get_match(&self) -> PyResult<[f32; 3]> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "match"))?;
+        x.extract()
+    }
+    pub fn set_match(&self, v: [f32; 3]) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "match"), v)
+    }
     /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "space"))?;

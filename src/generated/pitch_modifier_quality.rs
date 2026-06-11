@@ -16,48 +16,48 @@ use crate::traits::*;
 use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
-pub enum GeometryNodeStringToCurvesOverflow {
-    /// Let the text use more space than the specified height.
-    Overflow,
-    /// Scale the text size to fit inside the width and height.
-    ScaleToFit,
-    /// Only output curves that fit within the width and height. Output the remainder to the "Remainder" output..
-    Truncate,
+pub enum PitchModifierQuality {
+    /// Prioritize high-quality pitch processing.
+    High,
+    /// Prioritize speed over audio quality.
+    Fast,
+    /// Prioritize consistency for dynamic pitch changes.
+    Consistent,
 }
-impl GeometryNodeStringToCurvesOverflow {
+impl PitchModifierQuality {
     /// The python identifier for this enum value.
     pub fn to_py_name(self) -> &'static str {
         match self {
-            Self::Overflow => "OVERFLOW",
-            Self::ScaleToFit => "SCALE_TO_FIT",
-            Self::Truncate => "TRUNCATE",
+            Self::High => "HIGH",
+            Self::Fast => "FAST",
+            Self::Consistent => "CONSISTENT",
         }
     }
 }
-impl std::fmt::Display for GeometryNodeStringToCurvesOverflow {
+impl std::fmt::Display for PitchModifierQuality {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.to_py_name())
     }
 }
-impl std::str::FromStr for GeometryNodeStringToCurvesOverflow {
+impl std::str::FromStr for PitchModifierQuality {
     type Err = PyErr;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "OVERFLOW" => Ok(Self::Overflow),
-            "SCALE_TO_FIT" => Ok(Self::ScaleToFit),
-            "TRUNCATE" => Ok(Self::Truncate),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeStringToCurvesOverflow: '{s}'"))),
+            "HIGH" => Ok(Self::High),
+            "FAST" => Ok(Self::Fast),
+            "CONSISTENT" => Ok(Self::Consistent),
+            _ => Err(PyValueError::new_err(format!("invalid PitchModifierQuality: '{s}'"))),
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeStringToCurvesOverflow {
+impl<'a, 'py> FromPyObject<'a, 'py> for PitchModifierQuality {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
         str.parse()
     }
 }
-impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeStringToCurvesOverflow {
+impl<'a, 'py> IntoPyObject<'py> for &'a PitchModifierQuality {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;
@@ -65,7 +65,7 @@ impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeStringToCurvesOverflow {
         Ok(PyString::new(py, self.to_py_name()))
     }
 }
-impl<'py> IntoPyObject<'py> for GeometryNodeStringToCurvesOverflow {
+impl<'py> IntoPyObject<'py> for PitchModifierQuality {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;

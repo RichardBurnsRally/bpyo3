@@ -22,12 +22,12 @@ bpy_struct!(
 impl<'py> IsNodeTree<'py> for CompositorNodeTree<'py> {}
 impl<'py> IsID<'py> for CompositorNodeTree<'py> {}
 impl<'py> CompositorNodeTree<'py> {
-    /// Use boundaries for viewer nodes and composite backdrop.
+    /// Unused but kept for compatibility reasons. Use boundaries for viewer nodes and composite backdrop.
     pub fn get_use_viewer_border(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_viewer_border"))?;
         x.extract()
     }
-    /// Use boundaries for viewer nodes and composite backdrop.
+    /// Unused but kept for compatibility reasons. Use boundaries for viewer nodes and composite backdrop.
     pub fn set_use_viewer_border(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_viewer_border"), v)
     }

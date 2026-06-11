@@ -61,6 +61,15 @@ impl<'py> Preferences<'py> {
     pub fn set_use_recent_searches(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_recent_searches"), v)
     }
+    /// Show data-blocks with dot-prefixed names in search menus.
+    pub fn get_show_hidden_ids(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_hidden_ids"))?;
+        x.extract()
+    }
+    /// Show data-blocks with dot-prefixed names in search menus.
+    pub fn set_show_hidden_ids(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_hidden_ids"), v)
+    }
     /// Preferences related to viewing data.
     pub fn get_view(&self) -> PyResult<PreferencesView<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "view"))?;

@@ -37,16 +37,6 @@ impl<'py> CompositorNodeKeyingScreen<'py> {
     pub fn set_tracking_object(&self, v: &str) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "tracking_object"), v)
     }
-    pub fn update(
-        &self,
-    ) -> PyResult<()>
-    {
-        let py = self.bound().py();
-        let args = (
-        );
-        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
-        Ok(())
-    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeKeyingScreenInputNodeSocketFloatFactor {

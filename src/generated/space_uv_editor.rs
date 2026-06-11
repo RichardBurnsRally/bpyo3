@@ -146,6 +146,15 @@ impl<'py> SpaceUVEditor<'py> {
     pub fn set_uv_face_opacity(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "uv_face_opacity"), v)
     }
+    /// Opacity of edges in UV overlays.
+    pub fn get_uv_edge_opacity(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "uv_edge_opacity"))?;
+        x.extract()
+    }
+    /// Opacity of edges in UV overlays.
+    pub fn set_uv_edge_opacity(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "uv_edge_opacity"), v)
+    }
     /// Opacity of the UV Stretch overlay.
     pub fn get_stretch_opacity(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "stretch_opacity"))?;

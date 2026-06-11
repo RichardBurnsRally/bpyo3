@@ -44,16 +44,6 @@ impl<'py> CompositorNodeTrackPos<'py> {
     pub fn set_track_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "track_name"), v)
     }
-    pub fn update(
-        &self,
-    ) -> PyResult<()>
-    {
-        let py = self.bound().py();
-        let args = (
-        );
-        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
-        Ok(())
-    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeTrackPosInputNodeSocketMenu {

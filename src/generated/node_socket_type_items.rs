@@ -36,6 +36,11 @@ pub enum NodeSocketTypeItems {
     Menu,
     Bundle,
     Closure,
+    Font,
+    Scene,
+    Text,
+    Mask,
+    Sound,
 }
 impl NodeSocketTypeItems {
     /// The python identifier for this enum value.
@@ -60,6 +65,11 @@ impl NodeSocketTypeItems {
             Self::Menu => "MENU",
             Self::Bundle => "BUNDLE",
             Self::Closure => "CLOSURE",
+            Self::Font => "FONT",
+            Self::Scene => "SCENE",
+            Self::Text => "TEXT",
+            Self::Mask => "MASK",
+            Self::Sound => "SOUND",
         }
     }
 }
@@ -91,6 +101,11 @@ impl std::str::FromStr for NodeSocketTypeItems {
             "MENU" => Ok(Self::Menu),
             "BUNDLE" => Ok(Self::Bundle),
             "CLOSURE" => Ok(Self::Closure),
+            "FONT" => Ok(Self::Font),
+            "SCENE" => Ok(Self::Scene),
+            "TEXT" => Ok(Self::Text),
+            "MASK" => Ok(Self::Mask),
+            "SOUND" => Ok(Self::Sound),
             _ => Err(PyValueError::new_err(format!("invalid NodeSocketTypeItems: '{s}'"))),
         }
     }

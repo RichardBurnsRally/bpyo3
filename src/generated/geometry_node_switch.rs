@@ -44,12 +44,12 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeSwitchInputNodeSocketBool {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum GeometryNodeSwitchInputNodeSocketGeometry {
+pub enum GeometryNodeSwitchInputNodeSocketFloat {
     False,
     True,
 }
-impl<'py> IndexedNodeSocket<'py> for GeometryNodeSwitchInputNodeSocketGeometry {
-    type SocketType = NodeSocketGeometry<'py>;
+impl<'py> IndexedNodeSocket<'py> for GeometryNodeSwitchInputNodeSocketFloat {
+    type SocketType = NodeSocketFloat<'py>;
     fn socket_index(self) -> usize {
         match self {
             Self::False => 1,
@@ -58,11 +58,11 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeSwitchInputNodeSocketGeometry {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum GeometryNodeSwitchOutputNodeSocketGeometry {
+pub enum GeometryNodeSwitchOutputNodeSocketFloat {
     Output,
 }
-impl<'py> IndexedNodeSocket<'py> for GeometryNodeSwitchOutputNodeSocketGeometry {
-    type SocketType = NodeSocketGeometry<'py>;
+impl<'py> IndexedNodeSocket<'py> for GeometryNodeSwitchOutputNodeSocketFloat {
+    type SocketType = NodeSocketFloat<'py>;
     fn socket_index(self) -> usize {
         match self {
             Self::Output => 0,
@@ -70,5 +70,5 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeSwitchOutputNodeSocketGeometry 
     }
 }
 impl<'py> HasInputSocket<'py, GeometryNodeSwitchInputNodeSocketBool> for GeometryNodeSwitch<'py> {}
-impl<'py> HasInputSocket<'py, GeometryNodeSwitchInputNodeSocketGeometry> for GeometryNodeSwitch<'py> {}
-impl<'py> HasOutputSocket<'py, GeometryNodeSwitchOutputNodeSocketGeometry> for GeometryNodeSwitch<'py> {}
+impl<'py> HasInputSocket<'py, GeometryNodeSwitchInputNodeSocketFloat> for GeometryNodeSwitch<'py> {}
+impl<'py> HasOutputSocket<'py, GeometryNodeSwitchOutputNodeSocketFloat> for GeometryNodeSwitch<'py> {}

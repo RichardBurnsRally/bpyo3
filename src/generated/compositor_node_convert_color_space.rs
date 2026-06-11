@@ -41,16 +41,6 @@ impl<'py> CompositorNodeConvertColorSpace<'py> {
     pub fn set_to_color_space(&self, v: ColorSpaceConvertDefaultItems) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "to_color_space"), v)
     }
-    pub fn update(
-        &self,
-    ) -> PyResult<()>
-    {
-        let py = self.bound().py();
-        let args = (
-        );
-        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
-        Ok(())
-    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeConvertColorSpaceInputNodeSocketColor {

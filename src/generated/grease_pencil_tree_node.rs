@@ -15,6 +15,183 @@ use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
+pub enum GetGreasePencilTreeNodeTarget {
+    Hide(Vec<bool>),
+    Lock(Vec<bool>),
+    Select(Vec<bool>),
+    UseOnionSkinning(Vec<bool>),
+    UseMasks(Vec<bool>),
+    ChannelColor(Vec<[f32; 3]>),
+}
+pub enum SetGreasePencilTreeNodeTarget {
+    Hide(Vec<bool>),
+    Lock(Vec<bool>),
+    Select(Vec<bool>),
+    UseOnionSkinning(Vec<bool>),
+    UseMasks(Vec<bool>),
+    ChannelColor(Vec<[f32; 3]>),
+}
+impl<'py> HasBpyPropCollectionTargets for GreasePencilTreeNode<'py> {
+    type GetTarget = GetGreasePencilTreeNodeTarget;
+    type SetTarget = SetGreasePencilTreeNodeTarget;
+}
+impl BpyPropCollectionTarget for GetGreasePencilTreeNodeTarget {
+    fn attribute_name(&self) -> String {
+        match self {
+            Self::Hide(_) => "hide".into(),
+            Self::Lock(_) => "lock".into(),
+            Self::Select(_) => "select".into(),
+            Self::UseOnionSkinning(_) => "use_onion_skinning".into(),
+            Self::UseMasks(_) => "use_masks".into(),
+            Self::ChannelColor(_) => "channel_color".into(),
+        }
+    }
+    fn values(&self) -> TargetValues<'_> {
+        match self {
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::Lock(v) => TargetValues::Bool(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseOnionSkinning(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMasks(v) => TargetValues::Bool(v.as_slice()),
+            Self::ChannelColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::Lock(_) => TargetValuesMut::Staged,
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::UseOnionSkinning(_) => TargetValuesMut::Staged,
+            Self::UseMasks(_) => TargetValuesMut::Staged,
+            Self::ChannelColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+        }
+    }
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
+        match self {
+            Self::Hide(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilTreeNodeTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::Lock(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilTreeNodeTarget::Lock: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::Select(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilTreeNodeTarget::Select: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::UseOnionSkinning(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilTreeNodeTarget::UseOnionSkinning: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::UseMasks(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilTreeNodeTarget::UseMasks: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::ChannelColor(v) => {
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetGreasePencilTreeNodeTarget::ChannelColor: wrong value kind"));
+                };
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
+                Ok(())
+            },
+        }
+    }
+}
+impl BpyPropCollectionTarget for SetGreasePencilTreeNodeTarget {
+    fn attribute_name(&self) -> String {
+        match self {
+            Self::Hide(_) => "hide".into(),
+            Self::Lock(_) => "lock".into(),
+            Self::Select(_) => "select".into(),
+            Self::UseOnionSkinning(_) => "use_onion_skinning".into(),
+            Self::UseMasks(_) => "use_masks".into(),
+            Self::ChannelColor(_) => "channel_color".into(),
+        }
+    }
+    fn values(&self) -> TargetValues<'_> {
+        match self {
+            Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+            Self::Lock(v) => TargetValues::Bool(v.as_slice()),
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseOnionSkinning(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseMasks(v) => TargetValues::Bool(v.as_slice()),
+            Self::ChannelColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::Lock(_) => TargetValuesMut::Staged,
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::UseOnionSkinning(_) => TargetValuesMut::Staged,
+            Self::UseMasks(_) => TargetValuesMut::Staged,
+            Self::ChannelColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+        }
+    }
+    fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
+        match self {
+            Self::Hide(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilTreeNodeTarget::Hide: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::Lock(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilTreeNodeTarget::Lock: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::Select(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilTreeNodeTarget::Select: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::UseOnionSkinning(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilTreeNodeTarget::UseOnionSkinning: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::UseMasks(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilTreeNodeTarget::UseMasks: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::ChannelColor(v) => {
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetGreasePencilTreeNodeTarget::ChannelColor: wrong value kind"));
+                };
+                *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
+                Ok(())
+            },
+        }
+    }
+}
+
 bpy_struct!(
     /// Grease Pencil node in the layer tree. Either a layer or a group.
     GreasePencilTreeNode, GreasePencilTreeNodePy, "GreasePencilTreeNode"

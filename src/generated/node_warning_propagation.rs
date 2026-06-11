@@ -17,19 +17,23 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum NodeWarningPropagation {
+    /// Propagate every info, error, and warning message upstream.
     All,
-    None,
-    Errors,
+    /// Propagate only error and warning messages upstream.
     ErrorsAndWarnings,
+    /// Propagate only error messages upstream.
+    Errors,
+    /// Do not propagate any messages upstream.
+    None,
 }
 impl NodeWarningPropagation {
     /// The python identifier for this enum value.
     pub fn to_py_name(self) -> &'static str {
         match self {
             Self::All => "ALL",
-            Self::None => "NONE",
-            Self::Errors => "ERRORS",
             Self::ErrorsAndWarnings => "ERRORS_AND_WARNINGS",
+            Self::Errors => "ERRORS",
+            Self::None => "NONE",
         }
     }
 }
@@ -43,9 +47,9 @@ impl std::str::FromStr for NodeWarningPropagation {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
             "ALL" => Ok(Self::All),
-            "NONE" => Ok(Self::None),
-            "ERRORS" => Ok(Self::Errors),
             "ERRORS_AND_WARNINGS" => Ok(Self::ErrorsAndWarnings),
+            "ERRORS" => Ok(Self::Errors),
+            "NONE" => Ok(Self::None),
             _ => Err(PyValueError::new_err(format!("invalid NodeWarningPropagation: '{s}'"))),
         }
     }

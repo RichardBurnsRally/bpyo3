@@ -84,4 +84,17 @@ impl<'py> PointCloud<'py> {
         }
         x.extract()
     }
+    /// resize.
+    pub fn resize(
+        &self,
+        size: i32,
+    ) -> PyResult<()>
+    {
+        let py = self.bound().py();
+        let args = (
+            size,
+        );
+        let result = self.bound().call_method(intern!(py, "resize"), args, None)?;
+        Ok(())
+    }
 }

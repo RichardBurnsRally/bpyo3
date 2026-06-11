@@ -46,4 +46,18 @@ impl<'py> SpacePreferences<'py> {
     pub fn set_filter_text(&self, v: &str) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "filter_text"), v)
     }
+    /// Whether or not each visible tab has a search result.
+    pub fn get_tab_search_results(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "tab_search_results"))?;
+        x.extract()
+    }
+    /// Live search filtering string.
+    pub fn get_search_filter(&self) -> PyResult<String> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "search_filter"))?;
+        x.extract()
+    }
+    /// Live search filtering string.
+    pub fn set_search_filter(&self, v: &str) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "search_filter"), v)
+    }
 }

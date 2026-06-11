@@ -33,6 +33,8 @@ pub enum SnapElementItems {
     EdgeMidpoint,
     /// Snap to the nearest point on an edge.
     EdgePerpendicular,
+    /// Snap to the middle of faces.
+    FaceMidpoint,
     /// Snap by projecting onto faces.
     FaceProject,
     /// Snap to nearest point on faces.
@@ -50,6 +52,7 @@ impl SnapElementItems {
             Self::Volume => "VOLUME",
             Self::EdgeMidpoint => "EDGE_MIDPOINT",
             Self::EdgePerpendicular => "EDGE_PERPENDICULAR",
+            Self::FaceMidpoint => "FACE_MIDPOINT",
             Self::FaceProject => "FACE_PROJECT",
             Self::FaceNearest => "FACE_NEAREST",
         }
@@ -72,6 +75,7 @@ impl std::str::FromStr for SnapElementItems {
             "VOLUME" => Ok(Self::Volume),
             "EDGE_MIDPOINT" => Ok(Self::EdgeMidpoint),
             "EDGE_PERPENDICULAR" => Ok(Self::EdgePerpendicular),
+            "FACE_MIDPOINT" => Ok(Self::FaceMidpoint),
             "FACE_PROJECT" => Ok(Self::FaceProject),
             "FACE_NEAREST" => Ok(Self::FaceNearest),
             _ => Err(PyValueError::new_err(format!("invalid SnapElementItems: '{s}'"))),

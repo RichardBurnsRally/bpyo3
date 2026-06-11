@@ -22,12 +22,10 @@ bpy_struct!(
 impl<'py> IsNodeSocketStandard<'py> for NodeSocketTexture<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketTexture<'py> {}
 impl<'py> NodeSocketTexture<'py> {
-    /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<Option<SomeTexture<'py>>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "default_value"))?;
         x.extract()
     }
-    /// Input value used for unconnected socket.
     pub fn set_default_value<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,

@@ -1,12 +1,14 @@
 """MANUAL PATCHES: hand-maintained fixups layered over the RNA data.
 
 Everything here is knowledge that is not derivable from BuildRNAInfo.
-Review these when bumping EXPECTED_BLENDER_VERSION.
+Review these when bumping the bpy pin in requirements.txt.
 
 This module must not import bpy at module level; patch functions receive the
 collected state they manipulate.
 """
 from __future__ import annotations
+import os
+import re
 from typing import Dict, List, Set, Tuple
 
 from gen.ir import (
@@ -25,8 +27,19 @@ from gen.ir import (
     TypeDirectedPair,
 )
 
-# Bindings are version-specific; keep in sync with requirements.txt.
-EXPECTED_BLENDER_VERSION = (5, 0, 1)
+# Bindings are version-specific. The pin lives in requirements.txt; parse it
+# from there so a version bump is a single-file change.
+def _pinned_blender_version() -> Tuple[int, int, int]:
+    requirements = os.path.join(os.path.dirname(__file__), "..", "requirements.txt")
+    with open(requirements) as f:
+        for line in f:
+            m = re.fullmatch(r"bpy==(\d+)\.(\d+)\.(\d+)", line.strip())
+            if m is not None:
+                return (int(m[1]), int(m[2]), int(m[3]))
+    raise RuntimeError(f"no bpy==X.Y.Z pin found in {requirements}")
+
+
+EXPECTED_BLENDER_VERSION = _pinned_blender_version()
 
 # Blender-specific constants
 DUMMY_ENUM_KEYS = ["rna_enum_dummy_NULL_items", "rna_enum_dummy_DEFAULT_items"]

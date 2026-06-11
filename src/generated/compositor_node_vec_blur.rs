@@ -23,16 +23,6 @@ impl<'py> IsCompositorNode<'py> for CompositorNodeVecBlur<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeVecBlur<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeVecBlur<'py> {}
 impl<'py> CompositorNodeVecBlur<'py> {
-    pub fn update(
-        &self,
-    ) -> PyResult<()>
-    {
-        let py = self.bound().py();
-        let args = (
-        );
-        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
-        Ok(())
-    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeVecBlurInputNodeSocketColor {
@@ -60,14 +50,14 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeVecBlurInputNodeSocketVectorV
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeVecBlurInputNodeSocketFloat {
-    Z,
+    Depth,
     Shutter,
 }
 impl<'py> IndexedNodeSocket<'py> for CompositorNodeVecBlurInputNodeSocketFloat {
     type SocketType = NodeSocketFloat<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::Z => 2,
+            Self::Depth => 2,
             Self::Shutter => 4,
         }
     }

@@ -100,7 +100,7 @@ pub trait IsAttribute<'py>: BpyStruct<'py> {
         x.extract()
     }
     /// Method used to store the data.
-    fn get_storage_type(&self) -> PyResult<AttributeStorageType> {
+    fn get_storage_type(&self) -> PyResult<AttrStorageTypeItems> {
         let x = self.bound().getattr(intern!(self.bound().py(), "storage_type"))?;
         x.extract()
     }

@@ -23,12 +23,23 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeListGetItem<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeListGetItem<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeListGetItem<'py> {}
 impl<'py> GeometryNodeListGetItem<'py> {
-    pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "data_type"))?;
+    /// Value may be implicitly converted if the type does not match.
+    pub fn get_socket_type(&self) -> PyResult<NodeSocketDataTypeItems> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "socket_type"))?;
         x.extract()
     }
-    pub fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "data_type"), v)
+    /// Value may be implicitly converted if the type does not match.
+    pub fn set_socket_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "socket_type"), v)
+    }
+    /// What kind of higher order types are expected to flow through this socket.
+    pub fn get_structure_type(&self) -> PyResult<NodeSocketStructureTypeItems> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "structure_type"))?;
+        x.extract()
+    }
+    /// What kind of higher order types are expected to flow through this socket.
+    pub fn set_structure_type(&self, v: NodeSocketStructureTypeItems) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "structure_type"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

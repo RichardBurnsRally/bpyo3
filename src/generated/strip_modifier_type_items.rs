@@ -26,6 +26,8 @@ pub enum StripModifierTypeItems {
     Tonemap,
     WhiteBalance,
     SoundEqualizer,
+    Pitch,
+    Echo,
 }
 impl StripModifierTypeItems {
     /// The python identifier for this enum value.
@@ -40,6 +42,8 @@ impl StripModifierTypeItems {
             Self::Tonemap => "TONEMAP",
             Self::WhiteBalance => "WHITE_BALANCE",
             Self::SoundEqualizer => "SOUND_EQUALIZER",
+            Self::Pitch => "PITCH",
+            Self::Echo => "ECHO",
         }
     }
 }
@@ -61,6 +65,8 @@ impl std::str::FromStr for StripModifierTypeItems {
             "TONEMAP" => Ok(Self::Tonemap),
             "WHITE_BALANCE" => Ok(Self::WhiteBalance),
             "SOUND_EQUALIZER" => Ok(Self::SoundEqualizer),
+            "PITCH" => Ok(Self::Pitch),
+            "ECHO" => Ok(Self::Echo),
             _ => Err(PyValueError::new_err(format!("invalid StripModifierTypeItems: '{s}'"))),
         }
     }

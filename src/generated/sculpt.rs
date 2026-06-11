@@ -92,12 +92,12 @@ impl<'py> Sculpt<'py> {
     pub fn set_use_automasking_topology(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_automasking_topology"), v)
     }
-    /// Affect only vertices that share Face Sets with the active vertex.
+    /// Affect only vertices that share face sets with the active vertex.
     pub fn get_use_automasking_face_sets(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_automasking_face_sets"))?;
         x.extract()
     }
-    /// Affect only vertices that share Face Sets with the active vertex.
+    /// Affect only vertices that share face sets with the active vertex.
     pub fn set_use_automasking_face_sets(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_automasking_face_sets"), v)
     }
@@ -110,12 +110,12 @@ impl<'py> Sculpt<'py> {
     pub fn set_use_automasking_boundary_edges(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_automasking_boundary_edges"), v)
     }
-    /// Do not affect vertices that belong to a Face Set boundary.
+    /// Do not affect vertices that belong to a face set boundary.
     pub fn get_use_automasking_boundary_face_sets(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_automasking_boundary_face_sets"))?;
         x.extract()
     }
-    /// Do not affect vertices that belong to a Face Set boundary.
+    /// Do not affect vertices that belong to a face set boundary.
     pub fn set_use_automasking_boundary_face_sets(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_automasking_boundary_face_sets"), v)
     }

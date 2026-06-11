@@ -37,12 +37,12 @@ impl<'py> SequencerToolSettings<'py> {
     pub fn set_snap_to_current_frame(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "snap_to_current_frame"), v)
     }
-    /// Snap to strip hold offsets.
+    /// Snap to underlying strip content start and end in cases where the strip length extends beyond this range, producing holds.
     pub fn get_snap_to_hold_offset(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "snap_to_hold_offset"))?;
         x.extract()
     }
-    /// Snap to strip hold offsets.
+    /// Snap to underlying strip content start and end in cases where the strip length extends beyond this range, producing holds.
     pub fn set_snap_to_hold_offset(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "snap_to_hold_offset"), v)
     }

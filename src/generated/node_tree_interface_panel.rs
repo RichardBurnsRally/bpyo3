@@ -48,6 +48,15 @@ impl<'py> NodeTreeInterfacePanel<'py> {
     pub fn set_default_closed(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "default_closed"), v)
     }
+    /// Panel is selected in the interface.
+    pub fn get_select(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
+        x.extract()
+    }
+    /// Panel is selected in the interface.
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
+    }
     /// Items in the node panel.
     pub fn get_interface_items(&self) -> PyResult<BpyPropCollection<'py, SomeNodeTreeInterfaceItem<'py>>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "interface_items"))?;

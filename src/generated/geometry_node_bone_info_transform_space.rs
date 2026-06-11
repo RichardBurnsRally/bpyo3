@@ -16,44 +16,44 @@ use crate::traits::*;
 use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
-pub enum AttributeStorageType {
-    /// Store a value for every element.
-    Array,
-    /// Store a single value for the entire domain.
-    Single,
+pub enum GeometryNodeBoneInfoTransformSpace {
+    /// Output the bone pose relative to the armature object transform.
+    Original,
+    /// Bring the bone pose into the modified object.
+    Relative,
 }
-impl AttributeStorageType {
+impl GeometryNodeBoneInfoTransformSpace {
     /// The python identifier for this enum value.
     pub fn to_py_name(self) -> &'static str {
         match self {
-            Self::Array => "ARRAY",
-            Self::Single => "SINGLE",
+            Self::Original => "ORIGINAL",
+            Self::Relative => "RELATIVE",
         }
     }
 }
-impl std::fmt::Display for AttributeStorageType {
+impl std::fmt::Display for GeometryNodeBoneInfoTransformSpace {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.to_py_name())
     }
 }
-impl std::str::FromStr for AttributeStorageType {
+impl std::str::FromStr for GeometryNodeBoneInfoTransformSpace {
     type Err = PyErr;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "ARRAY" => Ok(Self::Array),
-            "SINGLE" => Ok(Self::Single),
-            _ => Err(PyValueError::new_err(format!("invalid AttributeStorageType: '{s}'"))),
+            "ORIGINAL" => Ok(Self::Original),
+            "RELATIVE" => Ok(Self::Relative),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeBoneInfoTransformSpace: '{s}'"))),
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for AttributeStorageType {
+impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeBoneInfoTransformSpace {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
         str.parse()
     }
 }
-impl<'a, 'py> IntoPyObject<'py> for &'a AttributeStorageType {
+impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeBoneInfoTransformSpace {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;
@@ -61,7 +61,7 @@ impl<'a, 'py> IntoPyObject<'py> for &'a AttributeStorageType {
         Ok(PyString::new(py, self.to_py_name()))
     }
 }
-impl<'py> IntoPyObject<'py> for AttributeStorageType {
+impl<'py> IntoPyObject<'py> for GeometryNodeBoneInfoTransformSpace {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;

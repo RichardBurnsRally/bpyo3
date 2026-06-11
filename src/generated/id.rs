@@ -593,7 +593,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
     /// Create animation data to this ID, note that not all ID types support this.
     fn animation_data_create(
         &self,
-    ) -> PyResult<AnimData<'py>>
+    ) -> PyResult<Option<AnimData<'py>>>
     {
         let py = self.bound().py();
         let args = (

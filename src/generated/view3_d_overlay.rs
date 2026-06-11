@@ -169,6 +169,15 @@ impl<'py> View3DOverlay<'py> {
     pub fn set_show_stats(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_stats"), v)
     }
+    /// Display viewport performance timings: • Evaluation: Time to evaluate the dependency graph. • Synchronization: Time to build the GPU buffers..
+    pub fn get_show_performance(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_performance"))?;
+        x.extract()
+    }
+    /// Display viewport performance timings: • Evaluation: Time to evaluate the dependency graph. • Synchronization: Time to build the GPU buffers..
+    pub fn set_show_performance(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_performance"), v)
+    }
     /// Show camera composition guides.
     pub fn get_show_camera_guides(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "show_camera_guides"))?;
@@ -547,21 +556,21 @@ impl<'py> View3DOverlay<'py> {
     pub fn set_show_extra_indices(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_extra_indices"), v)
     }
-    /// Limit the display of curve handles in edit mode.
+    /// Limit the display of curve handles in Edit Mode.
     pub fn get_display_handle(&self) -> PyResult<View3DOverlayDisplayHandle> {
         let x = self.bound().getattr(intern!(self.bound().py(), "display_handle"))?;
         x.extract()
     }
-    /// Limit the display of curve handles in edit mode.
+    /// Limit the display of curve handles in Edit Mode.
     pub fn set_display_handle(&self, v: View3DOverlayDisplayHandle) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "display_handle"), v)
     }
-    /// Display 3D curve normals in editmode.
+    /// Display 3D curve normals in Edit Mode.
     pub fn get_show_curve_normals(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "show_curve_normals"))?;
         x.extract()
     }
-    /// Display 3D curve normals in editmode.
+    /// Display 3D curve normals in Edit Mode.
     pub fn set_show_curve_normals(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_curve_normals"), v)
     }

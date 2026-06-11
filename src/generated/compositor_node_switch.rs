@@ -23,16 +23,6 @@ impl<'py> IsCompositorNode<'py> for CompositorNodeSwitch<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeSwitch<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeSwitch<'py> {}
 impl<'py> CompositorNodeSwitch<'py> {
-    pub fn update(
-        &self,
-    ) -> PyResult<()>
-    {
-        let py = self.bound().py();
-        let args = (
-        );
-        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
-        Ok(())
-    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeSwitchInputNodeSocketBool {

@@ -16,6 +16,7 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetShapeKeyTarget {
+    Select(Vec<bool>),
     Frame(Vec<f32>),
     Value(Vec<f32>),
     Mute(Vec<bool>),
@@ -24,6 +25,7 @@ pub enum GetShapeKeyTarget {
     SliderMax(Vec<f32>),
 }
 pub enum SetShapeKeyTarget {
+    Select(Vec<bool>),
     Value(Vec<f32>),
     Mute(Vec<bool>),
     LockShape(Vec<bool>),
@@ -37,6 +39,7 @@ impl<'py> HasBpyPropCollectionTargets for ShapeKey<'py> {
 impl BpyPropCollectionTarget for GetShapeKeyTarget {
     fn attribute_name(&self) -> String {
         match self {
+            Self::Select(_) => "select".into(),
             Self::Frame(_) => "frame".into(),
             Self::Value(_) => "value".into(),
             Self::Mute(_) => "mute".into(),
@@ -47,6 +50,7 @@ impl BpyPropCollectionTarget for GetShapeKeyTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
             Self::Frame(v) => TargetValues::F32(v.as_slice()),
             Self::Value(v) => TargetValues::F32(v.as_slice()),
             Self::Mute(v) => TargetValues::Bool(v.as_slice()),
@@ -57,6 +61,7 @@ impl BpyPropCollectionTarget for GetShapeKeyTarget {
     }
     fn values_mut(&mut self) -> TargetValuesMut<'_> {
         match self {
+            Self::Select(_) => TargetValuesMut::Staged,
             Self::Frame(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::Value(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::Mute(_) => TargetValuesMut::Staged,
@@ -67,6 +72,13 @@ impl BpyPropCollectionTarget for GetShapeKeyTarget {
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
+            Self::Select(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetShapeKeyTarget::Select: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
             Self::Frame(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetShapeKeyTarget::Frame: wrong value kind"));
@@ -115,6 +127,7 @@ impl BpyPropCollectionTarget for GetShapeKeyTarget {
 impl BpyPropCollectionTarget for SetShapeKeyTarget {
     fn attribute_name(&self) -> String {
         match self {
+            Self::Select(_) => "select".into(),
             Self::Value(_) => "value".into(),
             Self::Mute(_) => "mute".into(),
             Self::LockShape(_) => "lock_shape".into(),
@@ -124,6 +137,7 @@ impl BpyPropCollectionTarget for SetShapeKeyTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
+            Self::Select(v) => TargetValues::Bool(v.as_slice()),
             Self::Value(v) => TargetValues::F32(v.as_slice()),
             Self::Mute(v) => TargetValues::Bool(v.as_slice()),
             Self::LockShape(v) => TargetValues::Bool(v.as_slice()),
@@ -133,6 +147,7 @@ impl BpyPropCollectionTarget for SetShapeKeyTarget {
     }
     fn values_mut(&mut self) -> TargetValuesMut<'_> {
         match self {
+            Self::Select(_) => TargetValuesMut::Staged,
             Self::Value(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::Mute(_) => TargetValuesMut::Staged,
             Self::LockShape(_) => TargetValuesMut::Staged,
@@ -142,6 +157,13 @@ impl BpyPropCollectionTarget for SetShapeKeyTarget {
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
+            Self::Select(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetShapeKeyTarget::Select: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
             Self::Value(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetShapeKeyTarget::Value: wrong value kind"));
@@ -194,6 +216,15 @@ impl<'py> ShapeKey<'py> {
     /// Name of Shape Key.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "name"), v)
+    }
+    /// Shape key selection state.
+    pub fn get_select(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
+        x.extract()
+    }
+    /// Shape key selection state.
+    pub fn set_select(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     /// Frame for absolute keys.
     pub fn get_frame(&self) -> PyResult<f32> {

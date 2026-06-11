@@ -48,6 +48,18 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeSetGridBackgroundInputNodeSocke
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
+pub enum GeometryNodeSetGridBackgroundInputNodeSocketBool {
+    UpdateInactive,
+}
+impl<'py> IndexedNodeSocket<'py> for GeometryNodeSetGridBackgroundInputNodeSocketBool {
+    type SocketType = NodeSocketBool<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::UpdateInactive => 2,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeSetGridBackgroundOutputNodeSocketFloat {
     Grid,
 }
@@ -60,4 +72,5 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeSetGridBackgroundOutputNodeSock
     }
 }
 impl<'py> HasInputSocket<'py, GeometryNodeSetGridBackgroundInputNodeSocketFloat> for GeometryNodeSetGridBackground<'py> {}
+impl<'py> HasInputSocket<'py, GeometryNodeSetGridBackgroundInputNodeSocketBool> for GeometryNodeSetGridBackground<'py> {}
 impl<'py> HasOutputSocket<'py, GeometryNodeSetGridBackgroundOutputNodeSocketFloat> for GeometryNodeSetGridBackground<'py> {}

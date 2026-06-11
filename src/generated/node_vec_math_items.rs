@@ -57,6 +57,8 @@ pub enum NodeVecMathItems {
     Minimum,
     /// Entry-wise maximum.
     Maximum,
+    /// Entry-wise round to the nearest integer. Round upward if the fraction part is 0.5.
+    Round,
     /// Entry-wise floor.
     Floor,
     /// Entry-wise ceil.
@@ -100,6 +102,7 @@ impl NodeVecMathItems {
             Self::Sign => "SIGN",
             Self::Minimum => "MINIMUM",
             Self::Maximum => "MAXIMUM",
+            Self::Round => "ROUND",
             Self::Floor => "FLOOR",
             Self::Ceil => "CEIL",
             Self::Fraction => "FRACTION",
@@ -141,6 +144,7 @@ impl std::str::FromStr for NodeVecMathItems {
             "SIGN" => Ok(Self::Sign),
             "MINIMUM" => Ok(Self::Minimum),
             "MAXIMUM" => Ok(Self::Maximum),
+            "ROUND" => Ok(Self::Round),
             "FLOOR" => Ok(Self::Floor),
             "CEIL" => Ok(Self::Ceil),
             "FRACTION" => Ok(Self::Fraction),

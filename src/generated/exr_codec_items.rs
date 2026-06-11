@@ -27,6 +27,8 @@ pub enum ExrCodecItems {
     Dwaa,
     /// JPEG-like lossy compression on 256 row image blocks.
     Dwab,
+    /// Lossless compression based on high throughput JPEG 2000 encoding. It produces smaller files, but it is new and not widely supported by other software yet..
+    Htj2K,
     /// Lossless zip compression, each image row compressed separately.
     Zips,
     /// Lossless run length encoding compression.
@@ -47,6 +49,7 @@ impl ExrCodecItems {
             Self::Piz => "PIZ",
             Self::Dwaa => "DWAA",
             Self::Dwab => "DWAB",
+            Self::Htj2K => "HTJ2K",
             Self::Zips => "ZIPS",
             Self::Rle => "RLE",
             Self::Pxr24 => "PXR24",
@@ -69,6 +72,7 @@ impl std::str::FromStr for ExrCodecItems {
             "PIZ" => Ok(Self::Piz),
             "DWAA" => Ok(Self::Dwaa),
             "DWAB" => Ok(Self::Dwab),
+            "HTJ2K" => Ok(Self::Htj2K),
             "ZIPS" => Ok(Self::Zips),
             "RLE" => Ok(Self::Rle),
             "PXR24" => Ok(Self::Pxr24),

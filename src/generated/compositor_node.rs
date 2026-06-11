@@ -22,25 +22,4 @@ impl<'py> IsNodeInternal<'py> for CompositorNode<'py> {}
 impl<'py> IsNode<'py> for CompositorNode<'py> {}
 impl<'py> IsCompositorNode<'py> for CompositorNode<'py> {}
 pub trait IsCompositorNode<'py>: IsNodeInternal<'py> {
-    /// Tag the node for compositor update.
-    fn tag_need_exec(
-        &self,
-    ) -> PyResult<()>
-    {
-        let py = self.bound().py();
-        let args = (
-        );
-        let result = self.bound().call_method(intern!(py, "tag_need_exec"), args, None)?;
-        Ok(())
-    }
-    fn update(
-        &self,
-    ) -> PyResult<()>
-    {
-        let py = self.bound().py();
-        let args = (
-        );
-        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
-        Ok(())
-    }
 }

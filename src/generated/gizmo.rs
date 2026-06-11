@@ -40,6 +40,7 @@ pub enum GetGizmoTarget {
     UseOperatorToolProperties(Vec<bool>),
     UseEventHandleAll(Vec<bool>),
     UseTooltip(Vec<bool>),
+    UseUndo(Vec<bool>),
     IsHighlight(Vec<bool>),
     IsModal(Vec<bool>),
     Select(Vec<bool>),
@@ -68,6 +69,7 @@ pub enum SetGizmoTarget {
     UseOperatorToolProperties(Vec<bool>),
     UseEventHandleAll(Vec<bool>),
     UseTooltip(Vec<bool>),
+    UseUndo(Vec<bool>),
     Select(Vec<bool>),
 }
 impl<'py> HasBpyPropCollectionTargets for Gizmo<'py> {
@@ -101,6 +103,7 @@ impl BpyPropCollectionTarget for GetGizmoTarget {
             Self::UseOperatorToolProperties(_) => "use_operator_tool_properties".into(),
             Self::UseEventHandleAll(_) => "use_event_handle_all".into(),
             Self::UseTooltip(_) => "use_tooltip".into(),
+            Self::UseUndo(_) => "use_undo".into(),
             Self::IsHighlight(_) => "is_highlight".into(),
             Self::IsModal(_) => "is_modal".into(),
             Self::Select(_) => "select".into(),
@@ -132,6 +135,7 @@ impl BpyPropCollectionTarget for GetGizmoTarget {
             Self::UseOperatorToolProperties(v) => TargetValues::Bool(v.as_slice()),
             Self::UseEventHandleAll(v) => TargetValues::Bool(v.as_slice()),
             Self::UseTooltip(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseUndo(v) => TargetValues::Bool(v.as_slice()),
             Self::IsHighlight(v) => TargetValues::Bool(v.as_slice()),
             Self::IsModal(v) => TargetValues::Bool(v.as_slice()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
@@ -163,6 +167,7 @@ impl BpyPropCollectionTarget for GetGizmoTarget {
             Self::UseOperatorToolProperties(_) => TargetValuesMut::Staged,
             Self::UseEventHandleAll(_) => TargetValuesMut::Staged,
             Self::UseTooltip(_) => TargetValuesMut::Staged,
+            Self::UseUndo(_) => TargetValuesMut::Staged,
             Self::IsHighlight(_) => TargetValuesMut::Staged,
             Self::IsModal(_) => TargetValuesMut::Staged,
             Self::Select(_) => TargetValuesMut::Staged,
@@ -342,6 +347,13 @@ impl BpyPropCollectionTarget for GetGizmoTarget {
                 *v = raw;
                 Ok(())
             },
+            Self::UseUndo(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetGizmoTarget::UseUndo: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
             Self::IsHighlight(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetGizmoTarget::IsHighlight: wrong value kind"));
@@ -392,6 +404,7 @@ impl BpyPropCollectionTarget for SetGizmoTarget {
             Self::UseOperatorToolProperties(_) => "use_operator_tool_properties".into(),
             Self::UseEventHandleAll(_) => "use_event_handle_all".into(),
             Self::UseTooltip(_) => "use_tooltip".into(),
+            Self::UseUndo(_) => "use_undo".into(),
             Self::Select(_) => "select".into(),
         }
     }
@@ -420,6 +433,7 @@ impl BpyPropCollectionTarget for SetGizmoTarget {
             Self::UseOperatorToolProperties(v) => TargetValues::Bool(v.as_slice()),
             Self::UseEventHandleAll(v) => TargetValues::Bool(v.as_slice()),
             Self::UseTooltip(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseUndo(v) => TargetValues::Bool(v.as_slice()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
         }
     }
@@ -448,6 +462,7 @@ impl BpyPropCollectionTarget for SetGizmoTarget {
             Self::UseOperatorToolProperties(_) => TargetValuesMut::Staged,
             Self::UseEventHandleAll(_) => TargetValuesMut::Staged,
             Self::UseTooltip(_) => TargetValuesMut::Staged,
+            Self::UseUndo(_) => TargetValuesMut::Staged,
             Self::Select(_) => TargetValuesMut::Staged,
         }
     }
@@ -613,6 +628,13 @@ impl BpyPropCollectionTarget for SetGizmoTarget {
             Self::UseTooltip(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("SetGizmoTarget::UseTooltip: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::UseUndo(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetGizmoTarget::UseUndo: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
@@ -839,6 +861,15 @@ impl<'py> Gizmo<'py> {
     /// Use tooltips when hovering over this gizmo.
     pub fn set_use_tooltip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_tooltip"), v)
+    }
+    /// Push an undo step after each use of the gizmo.
+    pub fn get_use_undo(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_undo"))?;
+        x.extract()
+    }
+    /// Push an undo step after each use of the gizmo.
+    pub fn set_use_undo(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_undo"), v)
     }
     pub fn get_is_highlight(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "is_highlight"))?;

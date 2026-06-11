@@ -315,4 +315,20 @@ impl<'py> Window<'py> {
         let result = self.bound().call_method(intern!(py, "event_simulate"), call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// find_playing_scene.
+    pub fn find_playing_scene(
+        &self,
+        scrub: Option<bool>,
+    ) -> PyResult<Scene<'py>>
+    {
+        let py = self.bound().py();
+        let args = (
+        );
+        let kwargs = PyDict::new(py);
+        if let Some(v) = scrub {
+            kwargs.set_item(intern!(py, "scrub"), v)?;
+        }
+        let result = self.bound().call_method(intern!(py, "find_playing_scene"), args, Some(&kwargs))?;
+        Ok(result.extract()?)
+    }
 }

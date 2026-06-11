@@ -91,6 +91,7 @@ pub struct UILayoutPropTabsEnumArgs<'a, 'py> {
     pub data_highlight: Option<&'a AnyType<'py>>,
     pub property_highlight: Option<&'a str>,
     pub icon_only: Option<bool>,
+    pub expand_as: Option<UILayoutPropTabsEnumExpandAs>,
 }
 /// Optional arguments for [`UILayout::prop_enum`].
 #[derive(Default)]
@@ -167,6 +168,7 @@ pub struct UILayoutPopoverArgs<'a> {
     pub translate: Option<bool>,
     pub icon: Option<IconItems>,
     pub icon_value: Option<i32>,
+    pub direction: Option<UILayoutPopoverDirection>,
 }
 /// Optional arguments for [`UILayout::progress`].
 #[derive(Default)]
@@ -811,6 +813,9 @@ impl<'py> UILayout<'py> {
         if let Some(v) = args.icon_only {
             kwargs.set_item(intern!(py, "icon_only"), v)?;
         }
+        if let Some(v) = args.expand_as {
+            kwargs.set_item(intern!(py, "expand_as"), v)?;
+        }
         let result = self.bound().call_method(intern!(py, "prop_tabs_enum"), call_args, Some(&kwargs))?;
         Ok(())
     }
@@ -1128,6 +1133,9 @@ impl<'py> UILayout<'py> {
         if let Some(v) = args.icon_value {
             kwargs.set_item(intern!(py, "icon_value"), v)?;
         }
+        if let Some(v) = args.direction {
+            kwargs.set_item(intern!(py, "direction"), v)?;
+        }
         let result = self.bound().call_method(intern!(py, "popover"), call_args, Some(&kwargs))?;
         Ok(())
     }
@@ -1289,6 +1297,23 @@ impl<'py> UILayout<'py> {
             kwargs.set_item(intern!(py, "translate"), v)?;
         }
         let result = self.bound().call_method(intern!(py, "template_ID"), call_args, Some(&kwargs))?;
+        Ok(())
+    }
+    /// Template ID search menu button for session_uid Int properties.
+    pub fn template_ID_session_uid(
+        &self,
+        data: &AnyType<'py>,
+        property: &str,
+        id_type: IdTypeItems,
+    ) -> PyResult<()>
+    {
+        let py = self.bound().py();
+        let args = (
+            data,
+            property,
+            id_type,
+        );
+        let result = self.bound().call_method(intern!(py, "template_ID_session_uid"), args, None)?;
         Ok(())
     }
     /// template_ID_preview.
@@ -2239,6 +2264,22 @@ impl<'py> UILayout<'py> {
             socket.bound(),
         );
         let result = self.bound().call_method(intern!(py, "template_node_view"), args, None)?;
+        Ok(())
+    }
+    /// template_node_operator_registration_errors.
+    pub fn template_node_operator_registration_errors(
+        &self,
+        idname: Option<&str>,
+    ) -> PyResult<()>
+    {
+        let py = self.bound().py();
+        let args = (
+        );
+        let kwargs = PyDict::new(py);
+        if let Some(v) = idname {
+            kwargs.set_item(intern!(py, "idname"), v)?;
+        }
+        let result = self.bound().call_method(intern!(py, "template_node_operator_registration_errors"), args, Some(&kwargs))?;
         Ok(())
     }
     /// template_node_asset_menu_items.

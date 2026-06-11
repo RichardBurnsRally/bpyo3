@@ -296,6 +296,11 @@ impl<'py> GreasePencil<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "layer_groups"))?;
         x.extract()
     }
+    /// The root nodes of the layer tree. Ordered by stack order, meaning the first node is the bottom most node in the layer tree..
+    pub fn get_root_nodes(&self) -> PyResult<BpyPropCollection<'py, SomeGreasePencilTreeNode<'py>>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "root_nodes"))?;
+        x.extract()
+    }
     /// Automatically lock all layers except the active one to avoid accidental changes.
     pub fn get_use_autolock_layers(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_autolock_layers"))?;

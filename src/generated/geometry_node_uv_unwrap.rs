@@ -29,6 +29,7 @@ pub enum GeometryNodeUVUnwrapInputNodeSocketBool {
     Selection,
     Seam,
     FillHoles,
+    NoFlip,
 }
 impl<'py> IndexedNodeSocket<'py> for GeometryNodeUVUnwrapInputNodeSocketBool {
     type SocketType = NodeSocketBool<'py>;
@@ -37,6 +38,7 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeUVUnwrapInputNodeSocketBool {
             Self::Selection => 0,
             Self::Seam => 1,
             Self::FillHoles => 3,
+            Self::NoFlip => 6,
         }
     }
 }
@@ -65,6 +67,18 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeUVUnwrapInputNodeSocketMenu {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
+pub enum GeometryNodeUVUnwrapInputNodeSocketInt {
+    Iterations,
+}
+impl<'py> IndexedNodeSocket<'py> for GeometryNodeUVUnwrapInputNodeSocketInt {
+    type SocketType = NodeSocketInt<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::Iterations => 5,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeUVUnwrapOutputNodeSocketVector {
     UV,
 }
@@ -79,4 +93,5 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeUVUnwrapOutputNodeSocketVector 
 impl<'py> HasInputSocket<'py, GeometryNodeUVUnwrapInputNodeSocketBool> for GeometryNodeUVUnwrap<'py> {}
 impl<'py> HasInputSocket<'py, GeometryNodeUVUnwrapInputNodeSocketFloat> for GeometryNodeUVUnwrap<'py> {}
 impl<'py> HasInputSocket<'py, GeometryNodeUVUnwrapInputNodeSocketMenu> for GeometryNodeUVUnwrap<'py> {}
+impl<'py> HasInputSocket<'py, GeometryNodeUVUnwrapInputNodeSocketInt> for GeometryNodeUVUnwrap<'py> {}
 impl<'py> HasOutputSocket<'py, GeometryNodeUVUnwrapOutputNodeSocketVector> for GeometryNodeUVUnwrap<'py> {}

@@ -33,6 +33,11 @@ impl<'py> SpreadsheetTableIDGeometry<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "attribute_domain"))?;
         x.extract()
     }
+    /// Item Type.
+    pub fn get_geometry_item_type(&self) -> PyResult<SpreadsheetTableIDGeometryGeometryItemType> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "geometry_item_type"))?;
+        x.extract()
+    }
     /// Path to the data that is displayed.
     pub fn get_viewer_path(&self) -> PyResult<ViewerPath<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "viewer_path"))?;

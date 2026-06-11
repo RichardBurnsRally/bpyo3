@@ -152,12 +152,12 @@ impl<'py> Region<'py> {
         x.extract()
     }
     /// The current active panel category, may be Null if the region does not support this feature (NOTE: these categories are generated at runtime, so list may be empty at initialization, before any drawing took place).
-    pub fn get_active_panel_category(&self) -> PyResult<RegionActivePanelCategory> {
+    pub fn get_active_panel_category(&self) -> PyResult<RegionPanelCategoryItems> {
         let x = self.bound().getattr(intern!(self.bound().py(), "active_panel_category"))?;
         x.extract()
     }
     /// The current active panel category, may be Null if the region does not support this feature (NOTE: these categories are generated at runtime, so list may be empty at initialization, before any drawing took place).
-    pub fn set_active_panel_category(&self, v: RegionActivePanelCategory) -> PyResult<()> {
+    pub fn set_active_panel_category(&self, v: RegionPanelCategoryItems) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "active_panel_category"), v)
     }
     /// tag_redraw.

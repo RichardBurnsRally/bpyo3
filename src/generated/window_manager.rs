@@ -19,12 +19,14 @@ pub enum GetWindowManagerTarget {
     ExtensionsUpdates(Vec<i32>),
     ExtensionsBlocked(Vec<i32>),
     IsInterfaceLocked(Vec<bool>),
+    ExtensionUseFilter(Vec<bool>),
     ExtensionShowPanelInstalled(Vec<bool>),
     ExtensionShowPanelAvailable(Vec<bool>),
 }
 pub enum SetWindowManagerTarget {
     ExtensionsUpdates(Vec<i32>),
     ExtensionsBlocked(Vec<i32>),
+    ExtensionUseFilter(Vec<bool>),
     ExtensionShowPanelInstalled(Vec<bool>),
     ExtensionShowPanelAvailable(Vec<bool>),
 }
@@ -38,6 +40,7 @@ impl BpyPropCollectionTarget for GetWindowManagerTarget {
             Self::ExtensionsUpdates(_) => "extensions_updates".into(),
             Self::ExtensionsBlocked(_) => "extensions_blocked".into(),
             Self::IsInterfaceLocked(_) => "is_interface_locked".into(),
+            Self::ExtensionUseFilter(_) => "extension_use_filter".into(),
             Self::ExtensionShowPanelInstalled(_) => "extension_show_panel_installed".into(),
             Self::ExtensionShowPanelAvailable(_) => "extension_show_panel_available".into(),
         }
@@ -47,6 +50,7 @@ impl BpyPropCollectionTarget for GetWindowManagerTarget {
             Self::ExtensionsUpdates(v) => TargetValues::I32(v.as_slice()),
             Self::ExtensionsBlocked(v) => TargetValues::I32(v.as_slice()),
             Self::IsInterfaceLocked(v) => TargetValues::Bool(v.as_slice()),
+            Self::ExtensionUseFilter(v) => TargetValues::Bool(v.as_slice()),
             Self::ExtensionShowPanelInstalled(v) => TargetValues::Bool(v.as_slice()),
             Self::ExtensionShowPanelAvailable(v) => TargetValues::Bool(v.as_slice()),
         }
@@ -56,6 +60,7 @@ impl BpyPropCollectionTarget for GetWindowManagerTarget {
             Self::ExtensionsUpdates(v) => TargetValuesMut::I32(v.as_mut_slice()),
             Self::ExtensionsBlocked(v) => TargetValuesMut::I32(v.as_mut_slice()),
             Self::IsInterfaceLocked(_) => TargetValuesMut::Staged,
+            Self::ExtensionUseFilter(_) => TargetValuesMut::Staged,
             Self::ExtensionShowPanelInstalled(_) => TargetValuesMut::Staged,
             Self::ExtensionShowPanelAvailable(_) => TargetValuesMut::Staged,
         }
@@ -83,6 +88,13 @@ impl BpyPropCollectionTarget for GetWindowManagerTarget {
                 *v = raw;
                 Ok(())
             },
+            Self::ExtensionUseFilter(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetWindowManagerTarget::ExtensionUseFilter: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
             Self::ExtensionShowPanelInstalled(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetWindowManagerTarget::ExtensionShowPanelInstalled: wrong value kind"));
@@ -105,6 +117,7 @@ impl BpyPropCollectionTarget for SetWindowManagerTarget {
         match self {
             Self::ExtensionsUpdates(_) => "extensions_updates".into(),
             Self::ExtensionsBlocked(_) => "extensions_blocked".into(),
+            Self::ExtensionUseFilter(_) => "extension_use_filter".into(),
             Self::ExtensionShowPanelInstalled(_) => "extension_show_panel_installed".into(),
             Self::ExtensionShowPanelAvailable(_) => "extension_show_panel_available".into(),
         }
@@ -113,6 +126,7 @@ impl BpyPropCollectionTarget for SetWindowManagerTarget {
         match self {
             Self::ExtensionsUpdates(v) => TargetValues::I32(v.as_slice()),
             Self::ExtensionsBlocked(v) => TargetValues::I32(v.as_slice()),
+            Self::ExtensionUseFilter(v) => TargetValues::Bool(v.as_slice()),
             Self::ExtensionShowPanelInstalled(v) => TargetValues::Bool(v.as_slice()),
             Self::ExtensionShowPanelAvailable(v) => TargetValues::Bool(v.as_slice()),
         }
@@ -121,6 +135,7 @@ impl BpyPropCollectionTarget for SetWindowManagerTarget {
         match self {
             Self::ExtensionsUpdates(v) => TargetValuesMut::I32(v.as_mut_slice()),
             Self::ExtensionsBlocked(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ExtensionUseFilter(_) => TargetValuesMut::Staged,
             Self::ExtensionShowPanelInstalled(_) => TargetValuesMut::Staged,
             Self::ExtensionShowPanelAvailable(_) => TargetValuesMut::Staged,
         }
@@ -137,6 +152,13 @@ impl BpyPropCollectionTarget for SetWindowManagerTarget {
             Self::ExtensionsBlocked(v) => {
                 let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetWindowManagerTarget::ExtensionsBlocked: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::ExtensionUseFilter(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetWindowManagerTarget::ExtensionUseFilter: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
@@ -171,7 +193,7 @@ impl<'py> WindowManager<'py> {
         x.extract()
     }
     /// Open windows.
-    pub fn get_windows(&self) -> PyResult<BpyPropCollection<'py, Window<'py>>> {
+    pub fn get_windows(&self) -> PyResult<Windows<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "windows"))?;
         x.extract()
     }
@@ -292,23 +314,41 @@ impl<'py> WindowManager<'py> {
     pub fn set_extension_type(&self, v: WindowManagerExtensionType) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "extension_type"), v)
     }
-    /// Only show installed extensions.
+    /// Filter Extensions by Tags & Repository.
+    pub fn get_extension_use_filter(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "extension_use_filter"))?;
+        x.extract()
+    }
+    /// Filter Extensions by Tags & Repository.
+    pub fn set_extension_use_filter(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "extension_use_filter"), v)
+    }
+    /// Show the installed extensions panel.
     pub fn get_extension_show_panel_installed(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "extension_show_panel_installed"))?;
         x.extract()
     }
-    /// Only show installed extensions.
+    /// Show the installed extensions panel.
     pub fn set_extension_show_panel_installed(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "extension_show_panel_installed"), v)
     }
-    /// Only show installed extensions.
+    /// Show the available extensions panel.
     pub fn get_extension_show_panel_available(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "extension_show_panel_available"))?;
         x.extract()
     }
-    /// Only show installed extensions.
+    /// Show the available extensions panel.
     pub fn set_extension_show_panel_available(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "extension_show_panel_available"), v)
+    }
+    /// Filter extensions by repository.
+    pub fn get_extension_repo_filter(&self) -> PyResult<DummyNullItems> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "extension_repo_filter"))?;
+        x.extract()
+    }
+    /// Filter extensions by repository.
+    pub fn set_extension_repo_filter(&self, v: DummyNullItems) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "extension_repo_filter"), v)
     }
     /// Add a timer to the given window, to generate periodic 'TIMER' events.
     pub fn event_timer_add(

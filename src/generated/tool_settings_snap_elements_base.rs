@@ -33,6 +33,8 @@ pub enum ToolSettingsSnapElementsBase {
     EdgeMidpoint,
     /// Snap to the nearest point on an edge.
     EdgePerpendicular,
+    /// Snap to the middle of faces.
+    FaceMidpoint,
 }
 impl ToolSettingsSnapElementsBase {
     /// The python identifier for this enum value.
@@ -46,6 +48,7 @@ impl ToolSettingsSnapElementsBase {
             Self::Volume => "VOLUME",
             Self::EdgeMidpoint => "EDGE_MIDPOINT",
             Self::EdgePerpendicular => "EDGE_PERPENDICULAR",
+            Self::FaceMidpoint => "FACE_MIDPOINT",
         }
     }
 }
@@ -66,6 +69,7 @@ impl std::str::FromStr for ToolSettingsSnapElementsBase {
             "VOLUME" => Ok(Self::Volume),
             "EDGE_MIDPOINT" => Ok(Self::EdgeMidpoint),
             "EDGE_PERPENDICULAR" => Ok(Self::EdgePerpendicular),
+            "FACE_MIDPOINT" => Ok(Self::FaceMidpoint),
             _ => Err(PyValueError::new_err(format!("invalid ToolSettingsSnapElementsBase: '{s}'"))),
         }
     }

@@ -41,6 +41,24 @@ impl<'py> ShaderNodeNormalMap<'py> {
     pub fn set_uv_map(&self, v: &str) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "uv_map"), v)
     }
+    /// OpenGL or DirectX.
+    pub fn get_convention(&self) -> PyResult<ShaderNodeNormalMapConvention> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "convention"))?;
+        x.extract()
+    }
+    /// OpenGL or DirectX.
+    pub fn set_convention(&self, v: ShaderNodeNormalMapConvention) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "convention"), v)
+    }
+    /// Base surface that the normal map is applied relative to, when displacement is used.
+    pub fn get_base(&self) -> PyResult<ShaderNodeNormalMapBase> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "base"))?;
+        x.extract()
+    }
+    /// Base surface that the normal map is applied relative to, when displacement is used.
+    pub fn set_base(&self, v: ShaderNodeNormalMapBase) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "base"), v)
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeNormalMapInputNodeSocketFloat {

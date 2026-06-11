@@ -26,6 +26,8 @@ pub enum FFmpegSettingsConstantRateFactor {
     Low,
     Verylow,
     Lowest,
+    /// Set a custom Constant Rate Factor (CRF)..
+    Custom,
 }
 impl FFmpegSettingsConstantRateFactor {
     /// The python identifier for this enum value.
@@ -39,6 +41,7 @@ impl FFmpegSettingsConstantRateFactor {
             Self::Low => "LOW",
             Self::Verylow => "VERYLOW",
             Self::Lowest => "LOWEST",
+            Self::Custom => "CUSTOM",
         }
     }
 }
@@ -59,6 +62,7 @@ impl std::str::FromStr for FFmpegSettingsConstantRateFactor {
             "LOW" => Ok(Self::Low),
             "VERYLOW" => Ok(Self::Verylow),
             "LOWEST" => Ok(Self::Lowest),
+            "CUSTOM" => Ok(Self::Custom),
             _ => Err(PyValueError::new_err(format!("invalid FFmpegSettingsConstantRateFactor: '{s}'"))),
         }
     }

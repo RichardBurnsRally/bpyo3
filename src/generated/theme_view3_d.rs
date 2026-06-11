@@ -35,6 +35,13 @@ impl<'py> ThemeView3D<'py> {
     pub fn set_grid(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "grid"), v)
     }
+    pub fn get_grid_major(&self) -> PyResult<[f32; 4]> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "grid_major"))?;
+        x.extract()
+    }
+    pub fn set_grid_major(&self, v: [f32; 4]) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "grid_major"), v)
+    }
     pub fn get_clipping_border_3d(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr(intern!(self.bound().py(), "clipping_border_3d"))?;
         x.extract()
@@ -64,6 +71,15 @@ impl<'py> ThemeView3D<'py> {
     }
     pub fn set_edge_width(&self, v: i32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "edge_width"), v)
+    }
+    /// Grease Pencil wireframe color when in edit mode.
+    pub fn get_gp_wire_edit(&self) -> PyResult<[f32; 4]> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "gp_wire_edit"))?;
+        x.extract()
+    }
+    /// Grease Pencil wireframe color when in edit mode.
+    pub fn set_gp_wire_edit(&self, v: [f32; 4]) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "gp_wire_edit"), v)
     }
     pub fn get_gp_vertex(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr(intern!(self.bound().py(), "gp_vertex"))?;

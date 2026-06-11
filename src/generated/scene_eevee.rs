@@ -146,6 +146,24 @@ impl<'py> SceneEEVEE<'py> {
     pub fn set_clamp_volume_indirect(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "clamp_volume_indirect"), v)
     }
+    /// Scale the contribution of direct lighting.
+    pub fn get_direct_light_intensity(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "direct_light_intensity"))?;
+        x.extract()
+    }
+    /// Scale the contribution of direct lighting.
+    pub fn set_direct_light_intensity(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "direct_light_intensity"), v)
+    }
+    /// Scale the contribution of indirect lighting.
+    pub fn get_indirect_light_intensity(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "indirect_light_intensity"))?;
+        x.extract()
+    }
+    /// Scale the contribution of indirect lighting.
+    pub fn set_indirect_light_intensity(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "indirect_light_intensity"), v)
+    }
     /// Start distance of the volumetric effect.
     pub fn get_volumetric_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "volumetric_start"))?;

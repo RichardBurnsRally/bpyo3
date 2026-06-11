@@ -59,6 +59,6 @@ def test_manifest() -> None:
             )
         ],
         all_structs=["Thing", "Gadget", "Gadgets", "AThing", "BThing", "PrunedType"],
-        blender_version=(5, 0, 1),
+        blender_version=(1, 2, 3),  # synthetic; not the real pin
     )
     check_golden("manifest.json", render_manifest(manifest))

@@ -32,6 +32,8 @@ pub enum FmodifierTypeItems {
     Limits,
     /// Snap values to nearest grid step, e.g. for a stop-motion look.
     Stepped,
+    /// Smooth curve using Gaussian smoothing.
+    Smooth,
 }
 impl FmodifierTypeItems {
     /// The python identifier for this enum value.
@@ -45,6 +47,7 @@ impl FmodifierTypeItems {
             Self::Noise => "NOISE",
             Self::Limits => "LIMITS",
             Self::Stepped => "STEPPED",
+            Self::Smooth => "SMOOTH",
         }
     }
 }
@@ -65,6 +68,7 @@ impl std::str::FromStr for FmodifierTypeItems {
             "NOISE" => Ok(Self::Noise),
             "LIMITS" => Ok(Self::Limits),
             "STEPPED" => Ok(Self::Stepped),
+            "SMOOTH" => Ok(Self::Smooth),
             _ => Err(PyValueError::new_err(format!("invalid FmodifierTypeItems: '{s}'"))),
         }
     }

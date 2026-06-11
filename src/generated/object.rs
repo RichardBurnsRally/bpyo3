@@ -3122,6 +3122,17 @@ impl<'py> Object<'py> {
         let result = self.bound().call_method(intern!(py, "shape_key_clear"), args, None)?;
         Ok(())
     }
+    /// Return selected shape keys.
+    pub fn shape_keys_selected(
+        &self,
+    ) -> PyResult<BpyPropCollection<'py, ShapeKey<'py>>>
+    {
+        let py = self.bound().py();
+        let args = (
+        );
+        let result = self.bound().call_method(intern!(py, "shape_keys_selected"), args, None)?;
+        Ok(result.extract()?)
+    }
     /// Cast a ray onto evaluated geometry, in object space (using context's or provided depsgraph to get evaluated mesh if needed).
     pub fn ray_cast(
         &self,

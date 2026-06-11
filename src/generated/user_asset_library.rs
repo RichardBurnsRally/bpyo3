@@ -16,9 +16,11 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetUserAssetLibraryTarget {
+    Enabled(Vec<bool>),
     UseRelativePath(Vec<bool>),
 }
 pub enum SetUserAssetLibraryTarget {
+    Enabled(Vec<bool>),
     UseRelativePath(Vec<bool>),
 }
 impl<'py> HasBpyPropCollectionTargets for UserAssetLibrary<'py> {
@@ -28,21 +30,31 @@ impl<'py> HasBpyPropCollectionTargets for UserAssetLibrary<'py> {
 impl BpyPropCollectionTarget for GetUserAssetLibraryTarget {
     fn attribute_name(&self) -> String {
         match self {
+            Self::Enabled(_) => "enabled".into(),
             Self::UseRelativePath(_) => "use_relative_path".into(),
         }
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
+            Self::Enabled(v) => TargetValues::Bool(v.as_slice()),
             Self::UseRelativePath(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn values_mut(&mut self) -> TargetValuesMut<'_> {
         match self {
+            Self::Enabled(_) => TargetValuesMut::Staged,
             Self::UseRelativePath(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
+            Self::Enabled(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetUserAssetLibraryTarget::Enabled: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
             Self::UseRelativePath(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetUserAssetLibraryTarget::UseRelativePath: wrong value kind"));
@@ -56,21 +68,31 @@ impl BpyPropCollectionTarget for GetUserAssetLibraryTarget {
 impl BpyPropCollectionTarget for SetUserAssetLibraryTarget {
     fn attribute_name(&self) -> String {
         match self {
+            Self::Enabled(_) => "enabled".into(),
             Self::UseRelativePath(_) => "use_relative_path".into(),
         }
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
+            Self::Enabled(v) => TargetValues::Bool(v.as_slice()),
             Self::UseRelativePath(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn values_mut(&mut self) -> TargetValuesMut<'_> {
         match self {
+            Self::Enabled(_) => TargetValuesMut::Staged,
             Self::UseRelativePath(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
+            Self::Enabled(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetUserAssetLibraryTarget::Enabled: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
             Self::UseRelativePath(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("SetUserAssetLibraryTarget::UseRelativePath: wrong value kind"));
@@ -104,6 +126,15 @@ impl<'py> UserAssetLibrary<'py> {
     /// Path to a directory with .blend files to use as an asset library.
     pub fn set_path(&self, v: &str) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "path"), v)
+    }
+    /// Enable the asset library.
+    pub fn get_enabled(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "enabled"))?;
+        x.extract()
+    }
+    /// Enable the asset library.
+    pub fn set_enabled(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "enabled"), v)
     }
     /// Determine how the asset will be imported, unless overridden by the Asset Browser.
     pub fn get_import_method(&self) -> PyResult<UserAssetLibraryImportMethod> {

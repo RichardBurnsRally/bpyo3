@@ -41,16 +41,6 @@ impl<'py> CompositorNodeSeparateColor<'py> {
     pub fn set_ycc_mode(&self, v: CompositorNodeSeparateColorYccMode) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "ycc_mode"), v)
     }
-    pub fn update(
-        &self,
-    ) -> PyResult<()>
-    {
-        let py = self.bound().py();
-        let args = (
-        );
-        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
-        Ok(())
-    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeSeparateColorInputNodeSocketColor {

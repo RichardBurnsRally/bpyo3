@@ -30,16 +30,6 @@ impl<'py> CompositorNodeViewer<'py> {
     pub fn set_ui_shortcut(&self, v: i32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "ui_shortcut"), v)
     }
-    pub fn update(
-        &self,
-    ) -> PyResult<()>
-    {
-        let py = self.bound().py();
-        let args = (
-        );
-        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
-        Ok(())
-    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeViewerInputNodeSocketColor {

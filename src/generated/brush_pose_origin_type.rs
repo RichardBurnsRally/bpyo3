@@ -19,9 +19,9 @@ use super::*;
 pub enum BrushPoseOriginType {
     /// Sets the rotation origin automatically using the topology and shape of the mesh as a guide.
     Topology,
-    /// Creates a pose segment per face sets, starting from the active face set.
+    /// Creates a pose segment per face set, starting from the active face set.
     FaceSets,
-    /// Simulates an FK deformation using the Face Set under the cursor as control.
+    /// Simulates an FK deformation using the face set under the cursor as control.
     FaceSetsFk,
 }
 impl BrushPoseOriginType {

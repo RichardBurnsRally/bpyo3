@@ -320,6 +320,8 @@ pub enum EventTypeItems {
     ActionzoneArea,
     /// AZone Region.
     ActionzoneRegion,
+    /// AZone Quad.
+    ActionzoneRegionQuad,
     /// AZone FullScr.
     ActionzoneFullscreen,
     XrAction,
@@ -521,6 +523,7 @@ impl EventTypeItems {
             Self::NdofButton12 => "NDOF_BUTTON_12",
             Self::ActionzoneArea => "ACTIONZONE_AREA",
             Self::ActionzoneRegion => "ACTIONZONE_REGION",
+            Self::ActionzoneRegionQuad => "ACTIONZONE_REGION_QUAD",
             Self::ActionzoneFullscreen => "ACTIONZONE_FULLSCREEN",
             Self::XrAction => "XR_ACTION",
         }
@@ -728,6 +731,7 @@ impl std::str::FromStr for EventTypeItems {
             "NDOF_BUTTON_12" => Ok(Self::NdofButton12),
             "ACTIONZONE_AREA" => Ok(Self::ActionzoneArea),
             "ACTIONZONE_REGION" => Ok(Self::ActionzoneRegion),
+            "ACTIONZONE_REGION_QUAD" => Ok(Self::ActionzoneRegionQuad),
             "ACTIONZONE_FULLSCREEN" => Ok(Self::ActionzoneFullscreen),
             "XR_ACTION" => Ok(Self::XrAction),
             _ => Err(PyValueError::new_err(format!("invalid EventTypeItems: '{s}'"))),

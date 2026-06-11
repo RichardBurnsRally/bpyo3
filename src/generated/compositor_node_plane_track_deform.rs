@@ -44,16 +44,6 @@ impl<'py> CompositorNodePlaneTrackDeform<'py> {
     pub fn set_plane_track_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "plane_track_name"), v)
     }
-    pub fn update(
-        &self,
-    ) -> PyResult<()>
-    {
-        let py = self.bound().py();
-        let args = (
-        );
-        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
-        Ok(())
-    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodePlaneTrackDeformInputNodeSocketColor {

@@ -258,6 +258,7 @@
     "CompositorNodeLumaMatte",
     "CompositorNodeMapUV",
     "CompositorNodeMask",
+    "CompositorNodeMaskToSDF",
     "CompositorNodeMovieClip",
     "CompositorNodeMovieDistortion",
     "CompositorNodeNormal",
@@ -275,6 +276,7 @@
     "CompositorNodeScale",
     "CompositorNodeSceneTime",
     "CompositorNodeSeparateColor",
+    "CompositorNodeSequencerStripInfo",
     "CompositorNodeSetAlpha",
     "CompositorNodeSplit",
     "CompositorNodeStabilize",
@@ -350,6 +352,7 @@
     "DynamicPaintSurface",
     "DynamicPaintSurfaces",
     "EQCurveMappingData",
+    "EchoModifier",
     "EdgeSplitModifier",
     "EditBone",
     "EffectStrip",
@@ -374,6 +377,7 @@
     "FModifierGenerator",
     "FModifierLimits",
     "FModifierNoise",
+    "FModifierSmooth",
     "FModifierStepped",
     "FieldSettings",
     "FileAssetSelectIDFilter",
@@ -441,6 +445,7 @@
     "FunctionNodeMatchString",
     "FunctionNodeMatrixDeterminant",
     "FunctionNodeMatrixMultiply",
+    "FunctionNodeMatrixSVD",
     "FunctionNodeProjectPoint",
     "FunctionNodeQuaternionToRotation",
     "FunctionNodeRandomValue",
@@ -484,6 +489,7 @@
     "GeometryNodeAttributeStatistic",
     "GeometryNodeBake",
     "GeometryNodeBlurAttribute",
+    "GeometryNodeBoneInfo",
     "GeometryNodeBoundBox",
     "GeometryNodeCameraInfo",
     "GeometryNodeCaptureAttribute",
@@ -492,6 +498,7 @@
     "GeometryNodeCornersOfEdge",
     "GeometryNodeCornersOfFace",
     "GeometryNodeCornersOfVertex",
+    "GeometryNodeCubeGridTopology",
     "GeometryNodeCurveArc",
     "GeometryNodeCurveEndpointSelection",
     "GeometryNodeCurveHandleTypeSelection",
@@ -531,6 +538,9 @@
     "GeometryNodeFieldToGrid",
     "GeometryNodeFieldToGridItem",
     "GeometryNodeFieldToGridItems",
+    "GeometryNodeFieldToList",
+    "GeometryNodeFieldToListItem",
+    "GeometryNodeFieldToListItems",
     "GeometryNodeFieldVariance",
     "GeometryNodeFillCurve",
     "GeometryNodeFilletCurve",
@@ -538,19 +548,25 @@
     "GeometryNodeForeachGeometryElementInput",
     "GeometryNodeForeachGeometryElementOutput",
     "GeometryNodeGeometryToInstance",
+    "GeometryNodeGetGeometryBundle",
     "GeometryNodeGetNamedGrid",
     "GeometryNodeGizmoDial",
     "GeometryNodeGizmoLinear",
     "GeometryNodeGizmoTransform",
     "GeometryNodeGreasePencilToCurves",
     "GeometryNodeGridAdvect",
+    "GeometryNodeGridClip",
     "GeometryNodeGridCurl",
+    "GeometryNodeGridDilateAndErode",
     "GeometryNodeGridDivergence",
     "GeometryNodeGridGradient",
     "GeometryNodeGridInfo",
     "GeometryNodeGridLaplacian",
+    "GeometryNodeGridMean",
+    "GeometryNodeGridMedian",
     "GeometryNodeGridPrune",
     "GeometryNodeGridToMesh",
+    "GeometryNodeGridToPoints",
     "GeometryNodeGridVoxelize",
     "GeometryNodeGroup",
     "GeometryNodeImageInfo",
@@ -603,7 +619,6 @@
     "GeometryNodeInterpolateCurves",
     "GeometryNodeIsViewport",
     "GeometryNodeJoinGeometry",
-    "GeometryNodeList",
     "GeometryNodeListGetItem",
     "GeometryNodeListLength",
     "GeometryNodeMaterialSelection",
@@ -667,6 +682,7 @@
     "GeometryNodeSetCurveNormal",
     "GeometryNodeSetCurveRadius",
     "GeometryNodeSetCurveTilt",
+    "GeometryNodeSetGeometryBundle",
     "GeometryNodeSetGeometryName",
     "GeometryNodeSetGreasePencilColor",
     "GeometryNodeSetGreasePencilDepth",
@@ -1011,6 +1027,8 @@
     "NODE_AST_compositor",
     "NODE_FH_image_node",
     "NODE_OT_attach",
+    "NODE_OT_clipboard_copy",
+    "NODE_OT_delete_reconnect",
     "NODE_OT_detach",
     "NODE_OT_duplicate",
     "NODE_OT_join",
@@ -1057,6 +1075,7 @@
     "NodeGeometrySimulationOutputItems",
     "NodeGeometryViewerItem",
     "NodeGeometryViewerItems",
+    "NodeGetBundleItem",
     "NodeGroup",
     "NodeGroupInput",
     "NodeGroupOutput",
@@ -1087,26 +1106,32 @@
     "NodeSocketFloatDistance",
     "NodeSocketFloatFactor",
     "NodeSocketFloatFrequency",
+    "NodeSocketFloatMass",
     "NodeSocketFloatPercentage",
     "NodeSocketFloatTime",
     "NodeSocketFloatTimeAbsolute",
     "NodeSocketFloatUnsigned",
     "NodeSocketFloatWavelength",
+    "NodeSocketFont",
     "NodeSocketGeometry",
     "NodeSocketImage",
     "NodeSocketInt",
     "NodeSocketIntFactor",
     "NodeSocketIntPercentage",
     "NodeSocketIntUnsigned",
+    "NodeSocketMask",
     "NodeSocketMaterial",
     "NodeSocketMatrix",
     "NodeSocketMenu",
     "NodeSocketObject",
     "NodeSocketRotation",
+    "NodeSocketScene",
     "NodeSocketShader",
+    "NodeSocketSound",
     "NodeSocketStandard",
     "NodeSocketString",
     "NodeSocketStringFilePath",
+    "NodeSocketText",
     "NodeSocketTexture",
     "NodeSocketVector",
     "NodeSocketVector2D",
@@ -1136,6 +1161,7 @@
     "NodeSocketVectorXYZ2D",
     "NodeSocketVectorXYZ4D",
     "NodeSocketVirtual",
+    "NodeStoreBundleItem",
     "NodeTree",
     "NodeTreeInterface",
     "NodeTreeInterfaceItem",
@@ -1152,25 +1178,31 @@
     "NodeTreeInterfaceSocketFloatDistance",
     "NodeTreeInterfaceSocketFloatFactor",
     "NodeTreeInterfaceSocketFloatFrequency",
+    "NodeTreeInterfaceSocketFloatMass",
     "NodeTreeInterfaceSocketFloatPercentage",
     "NodeTreeInterfaceSocketFloatTime",
     "NodeTreeInterfaceSocketFloatTimeAbsolute",
     "NodeTreeInterfaceSocketFloatUnsigned",
     "NodeTreeInterfaceSocketFloatWavelength",
+    "NodeTreeInterfaceSocketFont",
     "NodeTreeInterfaceSocketGeometry",
     "NodeTreeInterfaceSocketImage",
     "NodeTreeInterfaceSocketInt",
     "NodeTreeInterfaceSocketIntFactor",
     "NodeTreeInterfaceSocketIntPercentage",
     "NodeTreeInterfaceSocketIntUnsigned",
+    "NodeTreeInterfaceSocketMask",
     "NodeTreeInterfaceSocketMaterial",
     "NodeTreeInterfaceSocketMatrix",
     "NodeTreeInterfaceSocketMenu",
     "NodeTreeInterfaceSocketObject",
     "NodeTreeInterfaceSocketRotation",
+    "NodeTreeInterfaceSocketScene",
     "NodeTreeInterfaceSocketShader",
+    "NodeTreeInterfaceSocketSound",
     "NodeTreeInterfaceSocketString",
     "NodeTreeInterfaceSocketStringFilePath",
+    "NodeTreeInterfaceSocketText",
     "NodeTreeInterfaceSocketTexture",
     "NodeTreeInterfaceSocketVector",
     "NodeTreeInterfaceSocketVector2D",
@@ -1260,6 +1292,7 @@
     "ParticleTarget",
     "PathCompare",
     "PathCompareCollection",
+    "PitchModifier",
     "PivotConstraint",
     "Point",
     "PointCache",
@@ -1421,6 +1454,7 @@
     "ShaderNodeRGBCurve",
     "ShaderNodeRGBToBW",
     "ShaderNodeRadialTiling",
+    "ShaderNodeRaycast",
     "ShaderNodeScript",
     "ShaderNodeSeparateColor",
     "ShaderNodeSeparateXYZ",
@@ -1726,6 +1760,7 @@
     "WholeCharacterSelected",
     "Window",
     "WindowManager",
+    "Windows",
     "WipeStrip",
     "WireframeModifier",
     "WoodTexture",
@@ -1754,8 +1789,8 @@
   ],
   "blender_version": [
     5,
-    0,
-    1
+    1,
+    2
   ],
   "collection_targets": [
     "AOV",
@@ -1837,6 +1872,7 @@
     "FreestyleModuleSettings",
     "Function",
     "GeometryNodeFieldToGridItem",
+    "GeometryNodeFieldToListItem",
     "Gizmo",
     "GreasePencil",
     "GreasePencilDashModifierSegment",
@@ -1845,6 +1881,7 @@
     "GreasePencilLayerGroup",
     "GreasePencilLayerMask",
     "GreasePencilTimeModifierSegment",
+    "GreasePencilTreeNode",
     "ID",
     "IDOverrideLibraryProperty",
     "IDOverrideLibraryPropertyOperation",
@@ -2142,6 +2179,10 @@
       "ESSENTIALS",
       "CUSTOM"
     ],
+    "AttrStorageTypeItems": [
+      "ARRAY",
+      "SINGLE"
+    ],
     "AttributeCurvesDomainItems": [
       "POINT",
       "CURVE"
@@ -2193,10 +2234,6 @@
       "CURVE",
       "INSTANCE",
       "LAYER"
-    ],
-    "AttributeStorageType": [
-      "ARRAY",
-      "SINGLE"
     ],
     "AttributeTypeItems": [
       "FLOAT",
@@ -2633,6 +2670,11 @@
       "ALL_ABOVE",
       "ALL_BELOW"
     ],
+    "BrushGpencilSettingsStrokeType": [
+      "STROKE",
+      "FILL",
+      "BOTH"
+    ],
     "BrushGpencilSettingsVertexMode": [
       "STROKE",
       "FILL",
@@ -2726,7 +2768,8 @@
       "DISPLACEMENT_ERASER",
       "DISPLACEMENT_SMEAR",
       "PAINT",
-      "SMEAR"
+      "SMEAR",
+      "BLUR"
     ],
     "BrushSculptPlane": [
       "AREA",
@@ -3226,6 +3269,14 @@
       "BACK",
       "FRONT",
       "HALF"
+    ],
+    "CurveFillRule": [
+      "EVEN_ODD",
+      "NONZERO"
+    ],
+    "CurveFillSolver": [
+      "SWEEP_LINE",
+      "CDT"
     ],
     "CurveFitMethodItems": [
       "REFIT",
@@ -3962,6 +4013,7 @@
       "NDOF_BUTTON_12",
       "ACTIONZONE_AREA",
       "ACTIONZONE_REGION",
+      "ACTIONZONE_REGION_QUAD",
       "ACTIONZONE_FULLSCREEN",
       "XR_ACTION"
     ],
@@ -3990,6 +4042,7 @@
       "PIZ",
       "DWAA",
       "DWAB",
+      "HTJ2K",
       "ZIPS",
       "RLE",
       "PXR24",
@@ -4062,7 +4115,8 @@
       "MEDIUM",
       "LOW",
       "VERYLOW",
-      "LOWEST"
+      "LOWEST",
+      "CUSTOM"
     ],
     "FFmpegSettingsFfmpegPreset": [
       "BEST",
@@ -4360,7 +4414,8 @@
       "CYCLES",
       "NOISE",
       "LIMITS",
-      "STEPPED"
+      "STEPPED",
+      "SMOOTH"
     ],
     "FollowPathConstraintForwardAxis": [
       "FORWARD_X",
@@ -4563,6 +4618,10 @@
       "FLOAT_VECTOR",
       "TRANSFORM"
     ],
+    "GeometryNodeBoneInfoTransformSpace": [
+      "ORIGINAL",
+      "RELATIVE"
+    ],
     "GeometryNodeCollectionInfoTransformSpace": [
       "ORIGINAL",
       "RELATIVE"
@@ -4726,34 +4785,6 @@
       "FACE",
       "CURVE",
       "INSTANCE"
-    ],
-    "GeometryNodeStringToCurvesAlignX": [
-      "LEFT",
-      "CENTER",
-      "RIGHT",
-      "JUSTIFY",
-      "FLUSH"
-    ],
-    "GeometryNodeStringToCurvesAlignY": [
-      "TOP",
-      "TOP_BASELINE",
-      "MIDDLE",
-      "BOTTOM_BASELINE",
-      "BOTTOM"
-    ],
-    "GeometryNodeStringToCurvesOverflow": [
-      "OVERFLOW",
-      "SCALE_TO_FIT",
-      "TRUNCATE"
-    ],
-    "GeometryNodeStringToCurvesPivotMode": [
-      "MIDPOINT",
-      "TOP_LEFT",
-      "TOP_CENTER",
-      "TOP_RIGHT",
-      "BOTTOM_LEFT",
-      "BOTTOM_CENTER",
-      "BOTTOM_RIGHT"
     ],
     "GeometryNodeToolActiveElementDomain": [
       "POINT",
@@ -5145,6 +5176,7 @@
       "PLUGIN",
       "PLUS",
       "PRESET_NEW",
+      "PROJECT",
       "QUIT",
       "RECOVER_LAST",
       "REMOVE",
@@ -5711,6 +5743,7 @@
       "DOCUMENTS",
       "EXPORT",
       "EXTERNAL_DRIVE",
+      "USB_DRIVE",
       "FILE_3D",
       "FILE_ARCHIVE",
       "FILE_BACKUP",
@@ -5784,6 +5817,7 @@
       "DISC_LARGE",
       "DISK_DRIVE_LARGE",
       "EXTERNAL_DRIVE_LARGE",
+      "USB_DRIVE_LARGE",
       "FILE_FOLDER_LARGE",
       "FILE_LARGE",
       "FILE_PARENT_LARGE",
@@ -6062,7 +6096,12 @@
       "NODE_SOCKET_MENU",
       "NODE_SOCKET_MATRIX",
       "NODE_SOCKET_BUNDLE",
-      "NODE_SOCKET_CLOSURE"
+      "NODE_SOCKET_CLOSURE",
+      "NODE_SOCKET_FONT",
+      "NODE_SOCKET_SCENE",
+      "NODE_SOCKET_TEXT",
+      "NODE_SOCKET_MASK",
+      "NODE_SOCKET_SOUND"
     ],
     "IdTypeItems": [
       "ACTION",
@@ -6182,6 +6221,7 @@
       "COMPOSITING"
     ],
     "ImageTypeAllItems": [
+      "AVIF",
       "JPEG",
       "OPEN_EXR",
       "PNG",
@@ -7234,7 +7274,12 @@
       "TEXTURE",
       "MATERIAL",
       "BUNDLE",
-      "CLOSURE"
+      "CLOSURE",
+      "FONT",
+      "SCENE",
+      "TEXT",
+      "MASK",
+      "SOUND"
     ],
     "NodeSocketDisplayShape": [
       "CIRCLE",
@@ -7274,7 +7319,12 @@
       "MATERIAL",
       "MENU",
       "BUNDLE",
-      "CLOSURE"
+      "CLOSURE",
+      "FONT",
+      "SCENE",
+      "TEXT",
+      "MASK",
+      "SOUND"
     ],
     "NodeTreeColorTag": [
       "NONE",
@@ -7346,6 +7396,7 @@
       "SIGN",
       "MINIMUM",
       "MAXIMUM",
+      "ROUND",
       "FLOOR",
       "CEIL",
       "FRACTION",
@@ -7358,9 +7409,9 @@
     ],
     "NodeWarningPropagation": [
       "ALL",
-      "NONE",
+      "ERRORS_AND_WARNINGS",
       "ERRORS",
-      "ERRORS_AND_WARNINGS"
+      "NONE"
     ],
     "NodeWarningTypeItems": [
       "ERROR",
@@ -7848,6 +7899,15 @@
       "NEUTRAL",
       "ENEMY"
     ],
+    "PitchModifierMode": [
+      "SEMITONES",
+      "RATIO"
+    ],
+    "PitchModifierQuality": [
+      "HIGH",
+      "FAST",
+      "CONSISTENT"
+    ],
     "PivotConstraintRotationRange": [
       "ALWAYS_ACTIVE",
       "NX",
@@ -8131,9 +8191,6 @@
       "8",
       "16"
     ],
-    "RegionActivePanelCategory": [
-      "UNSUPPORTED"
-    ],
     "RegionAlignment": [
       "NONE",
       "TOP",
@@ -8144,6 +8201,9 @@
       "VERTICAL_SPLIT",
       "FLOAT",
       "QUAD_SPLIT"
+    ],
+    "RegionPanelCategoryItems": [
+      "UNSUPPORTED"
     ],
     "RegionTypeItems": [
       "WINDOW",
@@ -8539,6 +8599,14 @@
       "UNIFORM",
       "NON_UNIFORM"
     ],
+    "ShaderNodeNormalMapBase": [
+      "ORIGINAL",
+      "DISPLACED"
+    ],
+    "ShaderNodeNormalMapConvention": [
+      "OPENGL",
+      "DIRECTX"
+    ],
     "ShaderNodeNormalMapSpace": [
       "TANGENT",
       "OBJECT",
@@ -8809,6 +8877,7 @@
       "VOLUME",
       "EDGE_MIDPOINT",
       "EDGE_PERPENDICULAR",
+      "FACE_MIDPOINT",
       "FACE_PROJECT",
       "FACE_NEAREST"
     ],
@@ -9052,6 +9121,10 @@
       "PREVIEW",
       "SEQUENCER_PREVIEW"
     ],
+    "SpaceSpreadsheetGeometryItemType": [
+      "DOMAIN",
+      "BUNDLE"
+    ],
     "SpaceSpreadsheetObjectEvalState": [
       "EVALUATED",
       "ORIGINAL",
@@ -9161,6 +9234,10 @@
       "GREATER",
       "LESS"
     ],
+    "SpreadsheetTableIDGeometryGeometryItemType": [
+      "DOMAIN",
+      "BUNDLE"
+    ],
     "SpreadsheetTableIDGeometryObjectEvalState": [
       "EVALUATED",
       "ORIGINAL",
@@ -9268,7 +9345,9 @@
       "MASK",
       "TONEMAP",
       "WHITE_BALANCE",
-      "SOUND_EQUALIZER"
+      "SOUND_EQUALIZER",
+      "PITCH",
+      "ECHO"
     ],
     "StripProxyTimecode": [
       "NONE",
@@ -9582,7 +9661,8 @@
       "FACE",
       "VOLUME",
       "EDGE_MIDPOINT",
-      "EDGE_PERPENDICULAR"
+      "EDGE_PERPENDICULAR",
+      "FACE_MIDPOINT"
     ],
     "ToolSettingsSnapElementsIndividual": [
       "FACE_PROJECT",
@@ -9702,9 +9782,17 @@
       "PIE_MENU",
       "NONE_OR_STATUS"
     ],
+    "UILayoutPopoverDirection": [
+      "VERTICAL",
+      "HORIZONTAL"
+    ],
     "UILayoutProgressType": [
       "BAR",
       "RING"
+    ],
+    "UILayoutPropTabsEnumExpandAs": [
+      "DEFAULT",
+      "ROW"
     ],
     "UILayoutSeparatorType": [
       "AUTO",
@@ -10310,6 +10398,7 @@
     "FModifierEnvelopeControlPoints",
     "FreestyleModules",
     "GeometryNodeFieldToGridItems",
+    "GeometryNodeFieldToListItems",
     "Gizmos",
     "GreasePencilFrames",
     "GreasePencilLayerMasks",
@@ -10407,6 +10496,7 @@
     "VertexGroups",
     "ViewLayers",
     "VolumeGrids",
+    "Windows",
     "XrActionMapBindings",
     "XrActionMapItems",
     "XrActionMaps",
@@ -10742,7 +10832,9 @@
       "props": [
         "input_count",
         "animation_offset_start",
-        "animation_offset_end"
+        "content_trim_start",
+        "animation_offset_end",
+        "content_trim_end"
       ]
     },
     "AlphaOverStrip": {
@@ -12523,7 +12615,6 @@
         "blur_kernel_radius",
         "blur_mode",
         "falloff_angle",
-        "use_airbrush",
         "use_original_normal",
         "use_original_plane",
         "use_automasking_topology",
@@ -12566,10 +12657,6 @@
         "use_plane_trim",
         "use_frontface",
         "use_frontface_falloff",
-        "use_anchor",
-        "use_space",
-        "use_line",
-        "use_curve",
         "use_smooth_stroke",
         "use_persistent",
         "use_accumulate",
@@ -12578,7 +12665,6 @@
         "use_locked_size",
         "color_type",
         "use_edge_to_edge",
-        "use_restore_mesh",
         "use_alpha",
         "curve_distance_falloff",
         "paint_curve",
@@ -12655,6 +12741,8 @@
       "props": [
         "has_accumulate",
         "has_auto_smooth",
+        "has_normal_radius",
+        "has_hardness",
         "has_topology_rake",
         "has_height",
         "has_plane_depth",
@@ -12789,6 +12877,7 @@
         "use_random_press_radius",
         "use_random_press_strength",
         "use_random_press_uv",
+        "stroke_type",
         "use_settings_stabilizer",
         "eraser_mode",
         "caps_type",
@@ -13711,6 +13800,7 @@
         "CompositorNodeLumaMatte",
         "CompositorNodeMapUV",
         "CompositorNodeMask",
+        "CompositorNodeMaskToSDF",
         "CompositorNodeMovieClip",
         "CompositorNodeMovieDistortion",
         "CompositorNodeNormal",
@@ -13728,6 +13818,7 @@
         "CompositorNodeScale",
         "CompositorNodeSceneTime",
         "CompositorNodeSeparateColor",
+        "CompositorNodeSequencerStripInfo",
         "CompositorNodeSetAlpha",
         "CompositorNodeSplit",
         "CompositorNodeStabilize",
@@ -13744,10 +13835,7 @@
         "NodeGroupInput",
         "NodeGroupOutput"
       ],
-      "functions": [
-        "tag_need_exec",
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": true,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -13756,9 +13844,7 @@
     "CompositorNodeAlphaOver": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -13767,9 +13853,7 @@
     "CompositorNodeAntiAliasing": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -13778,9 +13862,7 @@
     "CompositorNodeBilateralblur": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -13789,9 +13871,7 @@
     "CompositorNodeBlur": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -13800,9 +13880,7 @@
     "CompositorNodeBokehBlur": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -13811,9 +13889,7 @@
     "CompositorNodeBokehImage": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -13822,9 +13898,7 @@
     "CompositorNodeBoxMask": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -13833,9 +13907,7 @@
     "CompositorNodeBrightContrast": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -13844,9 +13916,7 @@
     "CompositorNodeChannelMatte": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -13855,9 +13925,7 @@
     "CompositorNodeChromaMatte": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -13866,9 +13934,7 @@
     "CompositorNodeColorBalance": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -13880,9 +13946,7 @@
     "CompositorNodeColorCorrection": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -13891,9 +13955,7 @@
     "CompositorNodeColorMatte": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -13902,9 +13964,7 @@
     "CompositorNodeColorSpill": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -13913,9 +13973,7 @@
     "CompositorNodeCombineColor": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -13927,9 +13985,7 @@
     "CompositorNodeConvertColorSpace": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -13941,9 +13997,7 @@
     "CompositorNodeConvertToDisplay": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -13955,9 +14009,7 @@
     "CompositorNodeConvolve": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -13966,9 +14018,7 @@
     "CompositorNodeCornerPin": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -13977,9 +14027,7 @@
     "CompositorNodeCrop": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -13988,9 +14036,7 @@
     "CompositorNodeCryptomatte": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14003,9 +14049,7 @@
     "CompositorNodeCryptomatteV2": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14032,9 +14076,7 @@
     "CompositorNodeCurveRGB": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14045,9 +14087,7 @@
     "CompositorNodeCustomGroup": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14058,9 +14098,7 @@
     "CompositorNodeDBlur": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14069,9 +14107,7 @@
     "CompositorNodeDefocus": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14088,9 +14124,7 @@
     "CompositorNodeDenoise": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14099,9 +14133,7 @@
     "CompositorNodeDespeckle": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14110,9 +14142,7 @@
     "CompositorNodeDiffMatte": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14121,9 +14151,7 @@
     "CompositorNodeDilateErode": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14132,9 +14160,7 @@
     "CompositorNodeDisplace": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14143,9 +14169,7 @@
     "CompositorNodeDistanceMatte": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14154,9 +14178,7 @@
     "CompositorNodeDoubleEdgeMask": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14165,9 +14187,7 @@
     "CompositorNodeEllipseMask": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14176,9 +14196,7 @@
     "CompositorNodeExposure": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14187,9 +14205,7 @@
     "CompositorNodeFilter": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14198,9 +14214,7 @@
     "CompositorNodeFlip": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14209,9 +14223,7 @@
     "CompositorNodeGamma": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14220,9 +14232,7 @@
     "CompositorNodeGlare": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14231,9 +14241,7 @@
     "CompositorNodeGroup": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14244,9 +14252,7 @@
     "CompositorNodeHueCorrect": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14257,9 +14263,7 @@
     "CompositorNodeHueSat": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14268,9 +14272,7 @@
     "CompositorNodeIDMask": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14279,9 +14281,7 @@
     "CompositorNodeImage": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14301,9 +14301,7 @@
     "CompositorNodeImageCoordinates": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14312,9 +14310,7 @@
     "CompositorNodeImageInfo": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14323,9 +14319,7 @@
     "CompositorNodeInpaint": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14334,9 +14328,7 @@
     "CompositorNodeInvert": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14345,9 +14337,7 @@
     "CompositorNodeKeying": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14356,9 +14346,7 @@
     "CompositorNodeKeyingScreen": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14370,9 +14358,7 @@
     "CompositorNodeKuwahara": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14381,9 +14367,7 @@
     "CompositorNodeLensdist": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14392,9 +14376,7 @@
     "CompositorNodeLevels": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14403,9 +14385,7 @@
     "CompositorNodeLumaMatte": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14414,9 +14394,7 @@
     "CompositorNodeMapUV": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14425,9 +14403,7 @@
     "CompositorNodeMask": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14435,12 +14411,19 @@
         "mask"
       ]
     },
+    "CompositorNodeMaskToSDF": {
+      "base": "CompositorNode",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": []
+    },
     "CompositorNodeMovieClip": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14451,9 +14434,7 @@
     "CompositorNodeMovieDistortion": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14464,9 +14445,7 @@
     "CompositorNodeNormal": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14475,9 +14454,7 @@
     "CompositorNodeNormalize": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14486,9 +14463,7 @@
     "CompositorNodeOutputFile": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14504,9 +14479,7 @@
     "CompositorNodePixelate": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14515,9 +14488,7 @@
     "CompositorNodePlaneTrackDeform": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14530,9 +14501,7 @@
     "CompositorNodePosterize": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14541,9 +14510,7 @@
     "CompositorNodePremulKey": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14552,9 +14519,7 @@
     "CompositorNodeRGB": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14563,9 +14528,7 @@
     "CompositorNodeRGBToBW": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14574,9 +14537,7 @@
     "CompositorNodeRLayers": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14588,9 +14549,7 @@
     "CompositorNodeRelativeToPixel": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14602,9 +14561,7 @@
     "CompositorNodeRotate": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14613,9 +14570,7 @@
     "CompositorNodeScale": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14624,9 +14579,7 @@
     "CompositorNodeSceneTime": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14635,9 +14588,7 @@
     "CompositorNodeSeparateColor": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14646,12 +14597,19 @@
         "ycc_mode"
       ]
     },
+    "CompositorNodeSequencerStripInfo": {
+      "base": "CompositorNode",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": []
+    },
     "CompositorNodeSetAlpha": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14660,9 +14618,7 @@
     "CompositorNodeSplit": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14671,9 +14627,7 @@
     "CompositorNodeStabilize": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14684,9 +14638,7 @@
     "CompositorNodeSwitch": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14695,9 +14647,7 @@
     "CompositorNodeSwitchView": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14706,9 +14656,7 @@
     "CompositorNodeTime": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14719,9 +14667,7 @@
     "CompositorNodeTonemap": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14730,9 +14676,7 @@
     "CompositorNodeTrackPos": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14745,9 +14689,7 @@
     "CompositorNodeTransform": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14756,9 +14698,7 @@
     "CompositorNodeTranslate": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14779,9 +14719,7 @@
     "CompositorNodeVecBlur": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14790,9 +14728,7 @@
     "CompositorNodeViewer": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -14803,9 +14739,7 @@
     "CompositorNodeZcombine": {
       "base": "CompositorNode",
       "concrete_impls": [],
-      "functions": [
-        "update"
-      ],
+      "functions": [],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
@@ -15098,6 +15032,8 @@
         "taper_object",
         "dimensions",
         "fill_mode",
+        "fill_solver",
+        "fill_rule",
         "twist_mode",
         "taper_radius_mode",
         "bevel_factor_mapping_start",
@@ -16100,6 +16036,19 @@
         "curve_mapping"
       ]
     },
+    "EchoModifier": {
+      "base": "StripModifier",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "delay",
+        "feedback",
+        "mix"
+      ]
+    },
     "EdgeSplitModifier": {
       "base": "Modifier",
       "concrete_impls": [],
@@ -16430,6 +16379,7 @@
         "buffersize",
         "packetsize",
         "constant_rate_factor",
+        "custom_constant_rate_factor",
         "ffmpeg_preset",
         "ffmpeg_prores_profile",
         "use_autosplit",
@@ -16450,6 +16400,7 @@
         "FModifierGenerator",
         "FModifierLimits",
         "FModifierNoise",
+        "FModifierSmooth",
         "FModifierStepped"
       ],
       "functions": [],
@@ -16590,6 +16541,18 @@
         "roughness",
         "depth",
         "use_legacy_noise"
+      ]
+    },
+    "FModifierSmooth": {
+      "base": "FModifier",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "sigma",
+        "filter_width"
       ]
     },
     "FModifierStepped": {
@@ -17491,6 +17454,7 @@
         "FunctionNodeMatchString",
         "FunctionNodeMatrixDeterminant",
         "FunctionNodeMatrixMultiply",
+        "FunctionNodeMatrixSVD",
         "FunctionNodeProjectPoint",
         "FunctionNodeQuaternionToRotation",
         "FunctionNodeRandomValue",
@@ -17802,6 +17766,15 @@
       "props": []
     },
     "FunctionNodeMatrixMultiply": {
+      "base": "FunctionNode",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": []
+    },
+    "FunctionNodeMatrixSVD": {
       "base": "FunctionNode",
       "concrete_impls": [],
       "functions": [],
@@ -18161,6 +18134,7 @@
         "FunctionNodeMatchString",
         "FunctionNodeMatrixDeterminant",
         "FunctionNodeMatrixMultiply",
+        "FunctionNodeMatrixSVD",
         "FunctionNodeProjectPoint",
         "FunctionNodeQuaternionToRotation",
         "FunctionNodeRandomValue",
@@ -18186,6 +18160,7 @@
         "GeometryNodeAttributeStatistic",
         "GeometryNodeBake",
         "GeometryNodeBlurAttribute",
+        "GeometryNodeBoneInfo",
         "GeometryNodeBoundBox",
         "GeometryNodeCameraInfo",
         "GeometryNodeCaptureAttribute",
@@ -18194,6 +18169,7 @@
         "GeometryNodeCornersOfEdge",
         "GeometryNodeCornersOfFace",
         "GeometryNodeCornersOfVertex",
+        "GeometryNodeCubeGridTopology",
         "GeometryNodeCurveArc",
         "GeometryNodeCurveEndpointSelection",
         "GeometryNodeCurveHandleTypeSelection",
@@ -18231,6 +18207,7 @@
         "GeometryNodeFieldMinAndMax",
         "GeometryNodeFieldOnDomain",
         "GeometryNodeFieldToGrid",
+        "GeometryNodeFieldToList",
         "GeometryNodeFieldVariance",
         "GeometryNodeFillCurve",
         "GeometryNodeFilletCurve",
@@ -18238,19 +18215,25 @@
         "GeometryNodeForeachGeometryElementInput",
         "GeometryNodeForeachGeometryElementOutput",
         "GeometryNodeGeometryToInstance",
+        "GeometryNodeGetGeometryBundle",
         "GeometryNodeGetNamedGrid",
         "GeometryNodeGizmoDial",
         "GeometryNodeGizmoLinear",
         "GeometryNodeGizmoTransform",
         "GeometryNodeGreasePencilToCurves",
         "GeometryNodeGridAdvect",
+        "GeometryNodeGridClip",
         "GeometryNodeGridCurl",
+        "GeometryNodeGridDilateAndErode",
         "GeometryNodeGridDivergence",
         "GeometryNodeGridGradient",
         "GeometryNodeGridInfo",
         "GeometryNodeGridLaplacian",
+        "GeometryNodeGridMean",
+        "GeometryNodeGridMedian",
         "GeometryNodeGridPrune",
         "GeometryNodeGridToMesh",
+        "GeometryNodeGridToPoints",
         "GeometryNodeGridVoxelize",
         "GeometryNodeGroup",
         "GeometryNodeImageInfo",
@@ -18303,7 +18286,6 @@
         "GeometryNodeInterpolateCurves",
         "GeometryNodeIsViewport",
         "GeometryNodeJoinGeometry",
-        "GeometryNodeList",
         "GeometryNodeListGetItem",
         "GeometryNodeListLength",
         "GeometryNodeMaterialSelection",
@@ -18367,6 +18349,7 @@
         "GeometryNodeSetCurveNormal",
         "GeometryNodeSetCurveRadius",
         "GeometryNodeSetCurveTilt",
+        "GeometryNodeSetGeometryBundle",
         "GeometryNodeSetGeometryName",
         "GeometryNodeSetGreasePencilColor",
         "GeometryNodeSetGreasePencilDepth",
@@ -18486,6 +18469,17 @@
         "data_type"
       ]
     },
+    "GeometryNodeBoneInfo": {
+      "base": "GeometryNode",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "transform_space"
+      ]
+    },
     "GeometryNodeBoundBox": {
       "base": "GeometryNode",
       "concrete_impls": [],
@@ -18557,6 +18551,15 @@
       "props": []
     },
     "GeometryNodeCornersOfVertex": {
+      "base": "GeometryNode",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": []
+    },
+    "GeometryNodeCubeGridTopology": {
       "base": "GeometryNode",
       "concrete_impls": [],
       "functions": [],
@@ -18977,6 +18980,47 @@
       "is_collection_target": false,
       "props": []
     },
+    "GeometryNodeFieldToList": {
+      "base": "GeometryNode",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "list_items",
+        "active_index",
+        "active_item"
+      ]
+    },
+    "GeometryNodeFieldToListItem": {
+      "base": null,
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": true,
+      "props": [
+        "name",
+        "socket_type",
+        "color",
+        "identifier"
+      ]
+    },
+    "GeometryNodeFieldToListItems": {
+      "base": null,
+      "concrete_impls": [],
+      "functions": [
+        "new",
+        "remove",
+        "clear",
+        "move"
+      ],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": []
+    },
     "GeometryNodeFieldVariance": {
       "base": "GeometryNode",
       "concrete_impls": [],
@@ -19048,6 +19092,15 @@
       ]
     },
     "GeometryNodeGeometryToInstance": {
+      "base": "GeometryNode",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": []
+    },
+    "GeometryNodeGetGeometryBundle": {
       "base": "GeometryNode",
       "concrete_impls": [],
       "functions": [],
@@ -19129,6 +19182,17 @@
         "data_type"
       ]
     },
+    "GeometryNodeGridClip": {
+      "base": "GeometryNode",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "data_type"
+      ]
+    },
     "GeometryNodeGridCurl": {
       "base": "GeometryNode",
       "concrete_impls": [],
@@ -19137,6 +19201,17 @@
       "has_some_enum": false,
       "is_collection_target": false,
       "props": []
+    },
+    "GeometryNodeGridDilateAndErode": {
+      "base": "GeometryNode",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "data_type"
+      ]
     },
     "GeometryNodeGridDivergence": {
       "base": "GeometryNode",
@@ -19176,6 +19251,28 @@
       "is_collection_target": false,
       "props": []
     },
+    "GeometryNodeGridMean": {
+      "base": "GeometryNode",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "data_type"
+      ]
+    },
+    "GeometryNodeGridMedian": {
+      "base": "GeometryNode",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "data_type"
+      ]
+    },
     "GeometryNodeGridPrune": {
       "base": "GeometryNode",
       "concrete_impls": [],
@@ -19195,6 +19292,17 @@
       "has_some_enum": false,
       "is_collection_target": false,
       "props": []
+    },
+    "GeometryNodeGridToPoints": {
+      "base": "GeometryNode",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "data_type"
+      ]
     },
     "GeometryNodeGridVoxelize": {
       "base": "GeometryNode",
@@ -19686,17 +19794,6 @@
       "is_collection_target": false,
       "props": []
     },
-    "GeometryNodeList": {
-      "base": "GeometryNode",
-      "concrete_impls": [],
-      "functions": [],
-      "has_is_trait": false,
-      "has_some_enum": false,
-      "is_collection_target": false,
-      "props": [
-        "data_type"
-      ]
-    },
     "GeometryNodeListGetItem": {
       "base": "GeometryNode",
       "concrete_impls": [],
@@ -19705,7 +19802,8 @@
       "has_some_enum": false,
       "is_collection_target": false,
       "props": [
-        "data_type"
+        "socket_type",
+        "structure_type"
       ]
     },
     "GeometryNodeListLength": {
@@ -20026,7 +20124,9 @@
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
-      "props": []
+      "props": [
+        "realize_to_point_domain"
+      ]
     },
     "GeometryNodeRemoveAttribute": {
       "base": "GeometryNode",
@@ -20335,6 +20435,15 @@
       "is_collection_target": false,
       "props": []
     },
+    "GeometryNodeSetGeometryBundle": {
+      "base": "GeometryNode",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": []
+    },
     "GeometryNodeSetGeometryName": {
       "base": "GeometryNode",
       "concrete_impls": [],
@@ -20606,13 +20715,7 @@
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": false,
-      "props": [
-        "font",
-        "overflow",
-        "align_x",
-        "align_y",
-        "pivot_mode"
-      ]
+      "props": []
     },
     "GeometryNodeSubdivideCurve": {
       "base": "GeometryNode",
@@ -20747,6 +20850,7 @@
       "is_collection_target": false,
       "props": [
         "is_tool",
+        "node_tool_idname",
         "is_modifier",
         "is_mode_object",
         "is_mode_edit",
@@ -20931,6 +21035,7 @@
         "use_operator_tool_properties",
         "use_event_handle_all",
         "use_tooltip",
+        "use_undo",
         "is_highlight",
         "is_modal",
         "select"
@@ -21064,6 +21169,7 @@
         "materials",
         "layers",
         "layer_groups",
+        "root_nodes",
         "use_autolock_layers",
         "stroke_depth_order",
         "ghost_before_range",
@@ -21433,7 +21539,8 @@
       "is_collection_target": true,
       "props": [
         "is_expanded",
-        "color_tag"
+        "color_tag",
+        "children"
       ]
     },
     "GreasePencilLayerMask": {
@@ -22036,7 +22143,7 @@
       "functions": [],
       "has_is_trait": true,
       "has_some_enum": true,
-      "is_collection_target": false,
+      "is_collection_target": true,
       "props": [
         "name",
         "hide",
@@ -22631,7 +22738,9 @@
         "use_proxy",
         "proxy",
         "animation_offset_start",
+        "content_trim_start",
         "animation_offset_end",
+        "content_trim_end",
         "colorspace_settings"
       ]
     },
@@ -24735,7 +24844,9 @@
         "transform",
         "crop",
         "animation_offset_start",
-        "animation_offset_end"
+        "content_trim_start",
+        "animation_offset_end",
+        "content_trim_end"
       ]
     },
     "MaskStripModifier": {
@@ -25361,6 +25472,7 @@
       "props": [
         "strips",
         "channels",
+        "volume",
         "use_deinterlace",
         "alpha_mode",
         "use_flip_x",
@@ -25376,7 +25488,9 @@
         "use_proxy",
         "proxy",
         "animation_offset_start",
-        "animation_offset_end"
+        "content_trim_start",
+        "animation_offset_end",
+        "content_trim_end"
       ]
     },
     "MirrorModifier": {
@@ -25638,7 +25752,9 @@
         "transform",
         "crop",
         "animation_offset_start",
+        "content_trim_start",
         "animation_offset_end",
+        "content_trim_end",
         "fps"
       ]
     },
@@ -25701,7 +25817,9 @@
         "use_proxy",
         "proxy",
         "animation_offset_start",
+        "content_trim_start",
         "animation_offset_end",
+        "content_trim_end",
         "colorspace_settings",
         "fps"
       ]
@@ -25747,6 +25865,8 @@
         "division_k2",
         "nuke_k1",
         "nuke_k2",
+        "nuke_p1",
+        "nuke_p2",
         "brown_k1",
         "brown_k2",
         "brown_k3",
@@ -26063,7 +26183,9 @@
         "input_count",
         "multicam_source",
         "animation_offset_start",
-        "animation_offset_end"
+        "content_trim_start",
+        "animation_offset_end",
+        "content_trim_end"
       ]
     },
     "MultiplyStrip": {
@@ -26295,6 +26417,7 @@
         "CompositorNodeLumaMatte",
         "CompositorNodeMapUV",
         "CompositorNodeMask",
+        "CompositorNodeMaskToSDF",
         "CompositorNodeMovieClip",
         "CompositorNodeMovieDistortion",
         "CompositorNodeNormal",
@@ -26312,6 +26435,7 @@
         "CompositorNodeScale",
         "CompositorNodeSceneTime",
         "CompositorNodeSeparateColor",
+        "CompositorNodeSequencerStripInfo",
         "CompositorNodeSetAlpha",
         "CompositorNodeSplit",
         "CompositorNodeStabilize",
@@ -26353,6 +26477,7 @@
         "FunctionNodeMatchString",
         "FunctionNodeMatrixDeterminant",
         "FunctionNodeMatrixMultiply",
+        "FunctionNodeMatrixSVD",
         "FunctionNodeProjectPoint",
         "FunctionNodeQuaternionToRotation",
         "FunctionNodeRandomValue",
@@ -26378,6 +26503,7 @@
         "GeometryNodeAttributeStatistic",
         "GeometryNodeBake",
         "GeometryNodeBlurAttribute",
+        "GeometryNodeBoneInfo",
         "GeometryNodeBoundBox",
         "GeometryNodeCameraInfo",
         "GeometryNodeCaptureAttribute",
@@ -26386,6 +26512,7 @@
         "GeometryNodeCornersOfEdge",
         "GeometryNodeCornersOfFace",
         "GeometryNodeCornersOfVertex",
+        "GeometryNodeCubeGridTopology",
         "GeometryNodeCurveArc",
         "GeometryNodeCurveEndpointSelection",
         "GeometryNodeCurveHandleTypeSelection",
@@ -26423,6 +26550,7 @@
         "GeometryNodeFieldMinAndMax",
         "GeometryNodeFieldOnDomain",
         "GeometryNodeFieldToGrid",
+        "GeometryNodeFieldToList",
         "GeometryNodeFieldVariance",
         "GeometryNodeFillCurve",
         "GeometryNodeFilletCurve",
@@ -26430,19 +26558,25 @@
         "GeometryNodeForeachGeometryElementInput",
         "GeometryNodeForeachGeometryElementOutput",
         "GeometryNodeGeometryToInstance",
+        "GeometryNodeGetGeometryBundle",
         "GeometryNodeGetNamedGrid",
         "GeometryNodeGizmoDial",
         "GeometryNodeGizmoLinear",
         "GeometryNodeGizmoTransform",
         "GeometryNodeGreasePencilToCurves",
         "GeometryNodeGridAdvect",
+        "GeometryNodeGridClip",
         "GeometryNodeGridCurl",
+        "GeometryNodeGridDilateAndErode",
         "GeometryNodeGridDivergence",
         "GeometryNodeGridGradient",
         "GeometryNodeGridInfo",
         "GeometryNodeGridLaplacian",
+        "GeometryNodeGridMean",
+        "GeometryNodeGridMedian",
         "GeometryNodeGridPrune",
         "GeometryNodeGridToMesh",
+        "GeometryNodeGridToPoints",
         "GeometryNodeGridVoxelize",
         "GeometryNodeGroup",
         "GeometryNodeImageInfo",
@@ -26495,7 +26629,6 @@
         "GeometryNodeInterpolateCurves",
         "GeometryNodeIsViewport",
         "GeometryNodeJoinGeometry",
-        "GeometryNodeList",
         "GeometryNodeListGetItem",
         "GeometryNodeListLength",
         "GeometryNodeMaterialSelection",
@@ -26559,6 +26692,7 @@
         "GeometryNodeSetCurveNormal",
         "GeometryNodeSetCurveRadius",
         "GeometryNodeSetCurveTilt",
+        "GeometryNodeSetGeometryBundle",
         "GeometryNodeSetGeometryName",
         "GeometryNodeSetGreasePencilColor",
         "GeometryNodeSetGreasePencilDepth",
@@ -26617,12 +26751,14 @@
         "NodeEnableOutput",
         "NodeEvaluateClosure",
         "NodeFrame",
+        "NodeGetBundleItem",
         "NodeGroup",
         "NodeGroupInput",
         "NodeGroupOutput",
         "NodeJoinBundle",
         "NodeReroute",
         "NodeSeparateBundle",
+        "NodeStoreBundleItem",
         "ShaderNodeAddShader",
         "ShaderNodeAmbientOcclusion",
         "ShaderNodeAttribute",
@@ -26684,6 +26820,7 @@
         "ShaderNodeRGBCurve",
         "ShaderNodeRGBToBW",
         "ShaderNodeRadialTiling",
+        "ShaderNodeRaycast",
         "ShaderNodeScript",
         "ShaderNodeSeparateColor",
         "ShaderNodeSeparateXYZ",
@@ -27268,6 +27405,18 @@
       "is_collection_target": false,
       "props": []
     },
+    "NodeGetBundleItem": {
+      "base": "NodeInternal",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "socket_type",
+        "structure_type"
+      ]
+    },
     "NodeGroup": {
       "base": "NodeInternal",
       "concrete_impls": [],
@@ -27386,6 +27535,7 @@
         "CompositorNodeLumaMatte",
         "CompositorNodeMapUV",
         "CompositorNodeMask",
+        "CompositorNodeMaskToSDF",
         "CompositorNodeMovieClip",
         "CompositorNodeMovieDistortion",
         "CompositorNodeNormal",
@@ -27403,6 +27553,7 @@
         "CompositorNodeScale",
         "CompositorNodeSceneTime",
         "CompositorNodeSeparateColor",
+        "CompositorNodeSequencerStripInfo",
         "CompositorNodeSetAlpha",
         "CompositorNodeSplit",
         "CompositorNodeStabilize",
@@ -27444,6 +27595,7 @@
         "FunctionNodeMatchString",
         "FunctionNodeMatrixDeterminant",
         "FunctionNodeMatrixMultiply",
+        "FunctionNodeMatrixSVD",
         "FunctionNodeProjectPoint",
         "FunctionNodeQuaternionToRotation",
         "FunctionNodeRandomValue",
@@ -27469,6 +27621,7 @@
         "GeometryNodeAttributeStatistic",
         "GeometryNodeBake",
         "GeometryNodeBlurAttribute",
+        "GeometryNodeBoneInfo",
         "GeometryNodeBoundBox",
         "GeometryNodeCameraInfo",
         "GeometryNodeCaptureAttribute",
@@ -27477,6 +27630,7 @@
         "GeometryNodeCornersOfEdge",
         "GeometryNodeCornersOfFace",
         "GeometryNodeCornersOfVertex",
+        "GeometryNodeCubeGridTopology",
         "GeometryNodeCurveArc",
         "GeometryNodeCurveEndpointSelection",
         "GeometryNodeCurveHandleTypeSelection",
@@ -27514,6 +27668,7 @@
         "GeometryNodeFieldMinAndMax",
         "GeometryNodeFieldOnDomain",
         "GeometryNodeFieldToGrid",
+        "GeometryNodeFieldToList",
         "GeometryNodeFieldVariance",
         "GeometryNodeFillCurve",
         "GeometryNodeFilletCurve",
@@ -27521,19 +27676,25 @@
         "GeometryNodeForeachGeometryElementInput",
         "GeometryNodeForeachGeometryElementOutput",
         "GeometryNodeGeometryToInstance",
+        "GeometryNodeGetGeometryBundle",
         "GeometryNodeGetNamedGrid",
         "GeometryNodeGizmoDial",
         "GeometryNodeGizmoLinear",
         "GeometryNodeGizmoTransform",
         "GeometryNodeGreasePencilToCurves",
         "GeometryNodeGridAdvect",
+        "GeometryNodeGridClip",
         "GeometryNodeGridCurl",
+        "GeometryNodeGridDilateAndErode",
         "GeometryNodeGridDivergence",
         "GeometryNodeGridGradient",
         "GeometryNodeGridInfo",
         "GeometryNodeGridLaplacian",
+        "GeometryNodeGridMean",
+        "GeometryNodeGridMedian",
         "GeometryNodeGridPrune",
         "GeometryNodeGridToMesh",
+        "GeometryNodeGridToPoints",
         "GeometryNodeGridVoxelize",
         "GeometryNodeGroup",
         "GeometryNodeImageInfo",
@@ -27586,7 +27747,6 @@
         "GeometryNodeInterpolateCurves",
         "GeometryNodeIsViewport",
         "GeometryNodeJoinGeometry",
-        "GeometryNodeList",
         "GeometryNodeListGetItem",
         "GeometryNodeListLength",
         "GeometryNodeMaterialSelection",
@@ -27650,6 +27810,7 @@
         "GeometryNodeSetCurveNormal",
         "GeometryNodeSetCurveRadius",
         "GeometryNodeSetCurveTilt",
+        "GeometryNodeSetGeometryBundle",
         "GeometryNodeSetGeometryName",
         "GeometryNodeSetGreasePencilColor",
         "GeometryNodeSetGreasePencilDepth",
@@ -27707,12 +27868,14 @@
         "NodeEnableOutput",
         "NodeEvaluateClosure",
         "NodeFrame",
+        "NodeGetBundleItem",
         "NodeGroup",
         "NodeGroupInput",
         "NodeGroupOutput",
         "NodeJoinBundle",
         "NodeReroute",
         "NodeSeparateBundle",
+        "NodeStoreBundleItem",
         "ShaderNodeAddShader",
         "ShaderNodeAmbientOcclusion",
         "ShaderNodeAttribute",
@@ -27774,6 +27937,7 @@
         "ShaderNodeRGBCurve",
         "ShaderNodeRGBToBW",
         "ShaderNodeRadialTiling",
+        "ShaderNodeRaycast",
         "ShaderNodeScript",
         "ShaderNodeSeparateColor",
         "ShaderNodeSeparateXYZ",
@@ -28007,25 +28171,31 @@
         "NodeSocketFloatDistance",
         "NodeSocketFloatFactor",
         "NodeSocketFloatFrequency",
+        "NodeSocketFloatMass",
         "NodeSocketFloatPercentage",
         "NodeSocketFloatTime",
         "NodeSocketFloatTimeAbsolute",
         "NodeSocketFloatUnsigned",
         "NodeSocketFloatWavelength",
+        "NodeSocketFont",
         "NodeSocketGeometry",
         "NodeSocketImage",
         "NodeSocketInt",
         "NodeSocketIntFactor",
         "NodeSocketIntPercentage",
         "NodeSocketIntUnsigned",
+        "NodeSocketMask",
         "NodeSocketMaterial",
         "NodeSocketMatrix",
         "NodeSocketMenu",
         "NodeSocketObject",
         "NodeSocketRotation",
+        "NodeSocketScene",
         "NodeSocketShader",
+        "NodeSocketSound",
         "NodeSocketString",
         "NodeSocketStringFilePath",
+        "NodeSocketText",
         "NodeSocketTexture",
         "NodeSocketVector",
         "NodeSocketVector2D",
@@ -28208,6 +28378,17 @@
         "default_value"
       ]
     },
+    "NodeSocketFloatMass": {
+      "base": "NodeSocketStandard",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "default_value"
+      ]
+    },
     "NodeSocketFloatPercentage": {
       "base": "NodeSocketStandard",
       "concrete_impls": [],
@@ -28253,6 +28434,17 @@
       ]
     },
     "NodeSocketFloatWavelength": {
+      "base": "NodeSocketStandard",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "default_value"
+      ]
+    },
+    "NodeSocketFont": {
       "base": "NodeSocketStandard",
       "concrete_impls": [],
       "functions": [],
@@ -28327,6 +28519,17 @@
         "default_value"
       ]
     },
+    "NodeSocketMask": {
+      "base": "NodeSocketStandard",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "default_value"
+      ]
+    },
     "NodeSocketMaterial": {
       "base": "NodeSocketStandard",
       "concrete_impls": [],
@@ -28380,6 +28583,17 @@
         "default_value"
       ]
     },
+    "NodeSocketScene": {
+      "base": "NodeSocketStandard",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "default_value"
+      ]
+    },
     "NodeSocketShader": {
       "base": "NodeSocketStandard",
       "concrete_impls": [],
@@ -28388,6 +28602,17 @@
       "has_some_enum": false,
       "is_collection_target": false,
       "props": []
+    },
+    "NodeSocketSound": {
+      "base": "NodeSocketStandard",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "default_value"
+      ]
     },
     "NodeSocketStandard": {
       "base": "NodeSocket",
@@ -28403,25 +28628,31 @@
         "NodeSocketFloatDistance",
         "NodeSocketFloatFactor",
         "NodeSocketFloatFrequency",
+        "NodeSocketFloatMass",
         "NodeSocketFloatPercentage",
         "NodeSocketFloatTime",
         "NodeSocketFloatTimeAbsolute",
         "NodeSocketFloatUnsigned",
         "NodeSocketFloatWavelength",
+        "NodeSocketFont",
         "NodeSocketGeometry",
         "NodeSocketImage",
         "NodeSocketInt",
         "NodeSocketIntFactor",
         "NodeSocketIntPercentage",
         "NodeSocketIntUnsigned",
+        "NodeSocketMask",
         "NodeSocketMaterial",
         "NodeSocketMatrix",
         "NodeSocketMenu",
         "NodeSocketObject",
         "NodeSocketRotation",
+        "NodeSocketScene",
         "NodeSocketShader",
+        "NodeSocketSound",
         "NodeSocketString",
         "NodeSocketStringFilePath",
+        "NodeSocketText",
         "NodeSocketTexture",
         "NodeSocketVector",
         "NodeSocketVector2D",
@@ -28473,6 +28704,17 @@
       ]
     },
     "NodeSocketStringFilePath": {
+      "base": "NodeSocketStandard",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "default_value"
+      ]
+    },
+    "NodeSocketText": {
       "base": "NodeSocketStandard",
       "concrete_impls": [],
       "functions": [],
@@ -28800,6 +29042,18 @@
       "is_collection_target": false,
       "props": []
     },
+    "NodeStoreBundleItem": {
+      "base": "NodeInternal",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "socket_type",
+        "structure_type"
+      ]
+    },
     "NodeTree": {
       "base": "ID",
       "concrete_impls": [
@@ -28870,25 +29124,31 @@
         "NodeTreeInterfaceSocketFloatDistance",
         "NodeTreeInterfaceSocketFloatFactor",
         "NodeTreeInterfaceSocketFloatFrequency",
+        "NodeTreeInterfaceSocketFloatMass",
         "NodeTreeInterfaceSocketFloatPercentage",
         "NodeTreeInterfaceSocketFloatTime",
         "NodeTreeInterfaceSocketFloatTimeAbsolute",
         "NodeTreeInterfaceSocketFloatUnsigned",
         "NodeTreeInterfaceSocketFloatWavelength",
+        "NodeTreeInterfaceSocketFont",
         "NodeTreeInterfaceSocketGeometry",
         "NodeTreeInterfaceSocketImage",
         "NodeTreeInterfaceSocketInt",
         "NodeTreeInterfaceSocketIntFactor",
         "NodeTreeInterfaceSocketIntPercentage",
         "NodeTreeInterfaceSocketIntUnsigned",
+        "NodeTreeInterfaceSocketMask",
         "NodeTreeInterfaceSocketMaterial",
         "NodeTreeInterfaceSocketMatrix",
         "NodeTreeInterfaceSocketMenu",
         "NodeTreeInterfaceSocketObject",
         "NodeTreeInterfaceSocketRotation",
+        "NodeTreeInterfaceSocketScene",
         "NodeTreeInterfaceSocketShader",
+        "NodeTreeInterfaceSocketSound",
         "NodeTreeInterfaceSocketString",
         "NodeTreeInterfaceSocketStringFilePath",
+        "NodeTreeInterfaceSocketText",
         "NodeTreeInterfaceSocketTexture",
         "NodeTreeInterfaceSocketVector",
         "NodeTreeInterfaceSocketVector2D",
@@ -28940,6 +29200,7 @@
         "name",
         "description",
         "default_closed",
+        "select",
         "interface_items",
         "persistent_uid"
       ]
@@ -28958,25 +29219,31 @@
         "NodeTreeInterfaceSocketFloatDistance",
         "NodeTreeInterfaceSocketFloatFactor",
         "NodeTreeInterfaceSocketFloatFrequency",
+        "NodeTreeInterfaceSocketFloatMass",
         "NodeTreeInterfaceSocketFloatPercentage",
         "NodeTreeInterfaceSocketFloatTime",
         "NodeTreeInterfaceSocketFloatTimeAbsolute",
         "NodeTreeInterfaceSocketFloatUnsigned",
         "NodeTreeInterfaceSocketFloatWavelength",
+        "NodeTreeInterfaceSocketFont",
         "NodeTreeInterfaceSocketGeometry",
         "NodeTreeInterfaceSocketImage",
         "NodeTreeInterfaceSocketInt",
         "NodeTreeInterfaceSocketIntFactor",
         "NodeTreeInterfaceSocketIntPercentage",
         "NodeTreeInterfaceSocketIntUnsigned",
+        "NodeTreeInterfaceSocketMask",
         "NodeTreeInterfaceSocketMaterial",
         "NodeTreeInterfaceSocketMatrix",
         "NodeTreeInterfaceSocketMenu",
         "NodeTreeInterfaceSocketObject",
         "NodeTreeInterfaceSocketRotation",
+        "NodeTreeInterfaceSocketScene",
         "NodeTreeInterfaceSocketShader",
+        "NodeTreeInterfaceSocketSound",
         "NodeTreeInterfaceSocketString",
         "NodeTreeInterfaceSocketStringFilePath",
+        "NodeTreeInterfaceSocketText",
         "NodeTreeInterfaceSocketTexture",
         "NodeTreeInterfaceSocketVector",
         "NodeTreeInterfaceSocketVector2D",
@@ -29029,6 +29296,7 @@
         "layer_selection_field",
         "menu_expanded",
         "optional_label",
+        "select",
         "attribute_domain",
         "default_attribute_name",
         "structure_type",
@@ -29215,6 +29483,24 @@
         "max_value"
       ]
     },
+    "NodeTreeInterfaceSocketFloatMass": {
+      "base": "NodeTreeInterfaceSocket",
+      "concrete_impls": [],
+      "functions": [
+        "draw",
+        "init_socket",
+        "from_socket"
+      ],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "subtype",
+        "default_value",
+        "min_value",
+        "max_value"
+      ]
+    },
     "NodeTreeInterfaceSocketFloatPercentage": {
       "base": "NodeTreeInterfaceSocket",
       "concrete_impls": [],
@@ -29303,6 +29589,17 @@
         "default_value",
         "min_value",
         "max_value"
+      ]
+    },
+    "NodeTreeInterfaceSocketFont": {
+      "base": "NodeTreeInterfaceSocket",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "default_value"
       ]
     },
     "NodeTreeInterfaceSocketGeometry": {
@@ -29405,6 +29702,17 @@
         "max_value"
       ]
     },
+    "NodeTreeInterfaceSocketMask": {
+      "base": "NodeTreeInterfaceSocket",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "default_value"
+      ]
+    },
     "NodeTreeInterfaceSocketMaterial": {
       "base": "NodeTreeInterfaceSocket",
       "concrete_impls": [],
@@ -29478,6 +29786,17 @@
         "default_value"
       ]
     },
+    "NodeTreeInterfaceSocketScene": {
+      "base": "NodeTreeInterfaceSocket",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "default_value"
+      ]
+    },
     "NodeTreeInterfaceSocketShader": {
       "base": "NodeTreeInterfaceSocket",
       "concrete_impls": [],
@@ -29490,6 +29809,17 @@
       "has_some_enum": false,
       "is_collection_target": false,
       "props": []
+    },
+    "NodeTreeInterfaceSocketSound": {
+      "base": "NodeTreeInterfaceSocket",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "default_value"
+      ]
     },
     "NodeTreeInterfaceSocketString": {
       "base": "NodeTreeInterfaceSocket",
@@ -29520,6 +29850,17 @@
       "is_collection_target": false,
       "props": [
         "subtype",
+        "default_value"
+      ]
+    },
+    "NodeTreeInterfaceSocketText": {
+      "base": "NodeTreeInterfaceSocket",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
         "default_value"
       ]
     },
@@ -30246,6 +30587,7 @@
         "shape_key_add",
         "shape_key_remove",
         "shape_key_clear",
+        "shape_keys_selected",
         "ray_cast",
         "closest_point_on_mesh",
         "is_modified",
@@ -30656,6 +30998,7 @@
         "show_brush_on_surface",
         "show_low_resolution",
         "use_sculpt_delay_updates",
+        "show_bvh_nodes",
         "use_symmetry_x",
         "use_symmetry_y",
         "use_symmetry_z",
@@ -31236,6 +31579,22 @@
       "is_collection_target": false,
       "props": []
     },
+    "PitchModifier": {
+      "base": "StripModifier",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "mode",
+        "semitones",
+        "cents",
+        "ratio",
+        "preserve_formant",
+        "quality"
+      ]
+    },
     "PivotConstraint": {
       "base": "Constraint",
       "concrete_impls": [],
@@ -31329,7 +31688,9 @@
     "PointCloud": {
       "base": "ID",
       "concrete_impls": [],
-      "functions": [],
+      "functions": [
+        "resize"
+      ],
       "has_is_trait": false,
       "has_some_enum": false,
       "is_collection_target": true,
@@ -31494,6 +31855,7 @@
         "addons",
         "autoexec_paths",
         "use_recent_searches",
+        "show_hidden_ids",
         "view",
         "edit",
         "inputs",
@@ -31610,8 +31972,10 @@
         "use_all_linked_data_direct",
         "use_shader_node_previews",
         "use_geometry_nodes_lists",
+        "use_geometry_bundle",
         "use_extensions_debug",
-        "use_recompute_usercount_on_save_debug"
+        "use_recompute_usercount_on_save_debug",
+        "use_paint_debug"
       ]
     },
     "PreferencesExtensions": {
@@ -31698,6 +32062,7 @@
         "pressure_threshold_max",
         "pressure_softness",
         "tablet_api",
+        "show_tablet_debug_values",
         "xr_navigation",
         "mouse_double_click_time",
         "use_mouse_emulate_3_button",
@@ -32478,6 +32843,8 @@
         "clamp_surface_indirect",
         "clamp_volume_direct",
         "clamp_volume_indirect",
+        "direct_light_intensity",
+        "indirect_light_intensity",
         "volumetric_start",
         "volumetric_end",
         "volumetric_tile_size",
@@ -32595,7 +32962,9 @@
         "use_proxy",
         "proxy",
         "animation_offset_start",
+        "content_trim_start",
         "animation_offset_end",
+        "content_trim_end",
         "fps"
       ]
     },
@@ -32806,6 +33175,7 @@
       "is_collection_target": true,
       "props": [
         "name",
+        "number",
         "lock",
         "mute"
       ]
@@ -33147,6 +33517,7 @@
         "ShaderNodeRGBCurve",
         "ShaderNodeRGBToBW",
         "ShaderNodeRadialTiling",
+        "ShaderNodeRaycast",
         "ShaderNodeScript",
         "ShaderNodeSeparateColor",
         "ShaderNodeSeparateXYZ",
@@ -33696,7 +34067,9 @@
       "is_collection_target": false,
       "props": [
         "space",
-        "uv_map"
+        "uv_map",
+        "convention",
+        "base"
       ]
     },
     "ShaderNodeObjectInfo": {
@@ -33826,6 +34199,17 @@
       "is_collection_target": false,
       "props": [
         "normalize"
+      ]
+    },
+    "ShaderNodeRaycast": {
+      "base": "ShaderNode",
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": [
+        "only_local"
       ]
     },
     "ShaderNodeScript": {
@@ -34333,6 +34717,7 @@
       "is_collection_target": true,
       "props": [
         "name",
+        "select",
         "frame",
         "value",
         "interpolation",
@@ -34655,7 +35040,9 @@
         "pitch_correction",
         "retiming_keys",
         "animation_offset_start",
-        "animation_offset_end"
+        "content_trim_start",
+        "animation_offset_end",
+        "content_trim_end"
       ]
     },
     "Space": {
@@ -35104,7 +35491,9 @@
       "props": [
         "show_region_ui",
         "filter_type",
-        "filter_text"
+        "filter_text",
+        "tab_search_results",
+        "search_filter"
       ]
     },
     "SpaceProperties": {
@@ -35202,6 +35591,7 @@
         "use_filter",
         "viewer_path",
         "show_only_selected",
+        "geometry_item_type",
         "geometry_component_type",
         "attribute_domain",
         "object_eval_state",
@@ -35264,6 +35654,7 @@
         "custom_grid_subdivisions",
         "uv_opacity",
         "uv_face_opacity",
+        "uv_edge_opacity",
         "stretch_opacity",
         "pixel_round_mode",
         "lock_bounds",
@@ -35613,6 +36004,7 @@
         "object_eval_state",
         "geometry_component_type",
         "attribute_domain",
+        "geometry_item_type",
         "viewer_path",
         "layer_index"
       ]
@@ -35752,12 +36144,20 @@
         "mute",
         "lock",
         "frame_final_duration",
+        "duration",
         "frame_duration",
+        "content_duration",
         "frame_start",
+        "content_start",
+        "content_end",
         "frame_final_start",
+        "left_handle",
         "frame_final_end",
+        "right_handle",
         "frame_offset_start",
+        "left_handle_offset",
         "frame_offset_end",
+        "right_handle_offset",
         "channel",
         "use_linear_modifiers",
         "blend_type",
@@ -35849,8 +36249,10 @@
         "BrightContrastModifier",
         "ColorBalanceModifier",
         "CurvesModifier",
+        "EchoModifier",
         "HueCorrectModifier",
         "MaskStripModifier",
+        "PitchModifier",
         "SequencerCompositorModifierData",
         "SequencerTonemapModifierData",
         "SoundEqualizerModifier",
@@ -36949,7 +37351,9 @@
         "keyframe_border_selected",
         "keyframe_scale_factor",
         "summary",
-        "interpolation_line",
+        "anim_interpolation_linear",
+        "anim_interpolation_constant",
+        "anim_interpolation_other",
         "simulated_frames"
       ]
     },
@@ -37161,6 +37565,7 @@
       "has_some_enum": false,
       "is_collection_target": false,
       "props": [
+        "match",
         "space"
       ]
     },
@@ -37470,10 +37875,12 @@
       "props": [
         "space",
         "grid",
+        "grid_major",
         "clipping_border_3d",
         "wire",
         "wire_edit",
         "edge_width",
+        "gp_wire_edit",
         "gp_vertex",
         "gp_vertex_select",
         "gp_vertex_size",
@@ -37961,6 +38368,7 @@
         "context_string_set",
         "template_header",
         "template_ID",
+        "template_ID_session_uid",
         "template_ID_preview",
         "template_matrix",
         "template_any_ID",
@@ -38008,6 +38416,7 @@
         "template_status_info",
         "template_node_link",
         "template_node_view",
+        "template_node_operator_registration_errors",
         "template_node_asset_menu_items",
         "template_modifier_asset_menu_items",
         "template_node_operator_asset_menu_items",
@@ -38191,6 +38600,7 @@
       "props": [
         "name",
         "path",
+        "enabled",
         "import_method",
         "use_relative_path"
       ]
@@ -38466,6 +38876,7 @@
         "show_cursor",
         "show_text",
         "show_stats",
+        "show_performance",
         "show_camera_guides",
         "show_camera_passepartout",
         "show_extras",
@@ -39039,7 +39450,8 @@
         "cursor_set",
         "cursor_modal_set",
         "cursor_modal_restore",
-        "event_simulate"
+        "event_simulate",
+        "find_playing_scene"
       ],
       "has_is_trait": false,
       "has_some_enum": false,
@@ -39092,9 +39504,22 @@
         "extension_tags",
         "extension_search",
         "extension_type",
+        "extension_use_filter",
         "extension_show_panel_installed",
-        "extension_show_panel_available"
+        "extension_show_panel_available",
+        "extension_repo_filter"
       ]
+    },
+    "Windows": {
+      "base": null,
+      "concrete_impls": [],
+      "functions": [
+        "find_playing"
+      ],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": []
     },
     "WipeStrip": {
       "base": "EffectStrip",
@@ -39438,6 +39863,7 @@
         "clip_start",
         "clip_end",
         "fly_speed",
+        "view_scale",
         "use_positional_tracking",
         "use_absolute_tracking",
         "show_object_viewport_mesh",
@@ -39488,6 +39914,7 @@
         "navigation_location",
         "navigation_rotation",
         "navigation_scale",
+        "viewer_scale",
         "actionmaps",
         "active_actionmap",
         "selected_actionmap"

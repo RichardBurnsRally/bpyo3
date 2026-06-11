@@ -146,6 +146,24 @@ impl<'py> MovieTrackingCamera<'py> {
     pub fn set_nuke_k2(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "nuke_k2"), v)
     }
+    /// First coefficient of tangential Nuke distortion.
+    pub fn get_nuke_p1(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "nuke_p1"))?;
+        x.extract()
+    }
+    /// First coefficient of tangential Nuke distortion.
+    pub fn set_nuke_p1(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "nuke_p1"), v)
+    }
+    /// Second coefficient of tangential Nuke distortion.
+    pub fn get_nuke_p2(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "nuke_p2"))?;
+        x.extract()
+    }
+    /// Second coefficient of tangential Nuke distortion.
+    pub fn set_nuke_p2(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "nuke_p2"), v)
+    }
     /// First coefficient of fourth order Brown-Conrady radial distortion.
     pub fn get_brown_k1(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "brown_k1"))?;

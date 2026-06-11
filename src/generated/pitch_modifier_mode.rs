@@ -16,56 +16,44 @@ use crate::traits::*;
 use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
-pub enum GeometryNodeStringToCurvesAlignX {
-    /// Align text to the left.
-    Left,
-    /// Align text to the center.
-    Center,
-    /// Align text to the right.
-    Right,
-    /// Align text to the left and the right.
-    Justify,
-    /// Align text to the left and the right, with equal character spacing.
-    Flush,
+pub enum PitchModifierMode {
+    /// Shift pitch using semitones and cents.
+    Semitones,
+    /// Shift pitch using a direct ratio.
+    Ratio,
 }
-impl GeometryNodeStringToCurvesAlignX {
+impl PitchModifierMode {
     /// The python identifier for this enum value.
     pub fn to_py_name(self) -> &'static str {
         match self {
-            Self::Left => "LEFT",
-            Self::Center => "CENTER",
-            Self::Right => "RIGHT",
-            Self::Justify => "JUSTIFY",
-            Self::Flush => "FLUSH",
+            Self::Semitones => "SEMITONES",
+            Self::Ratio => "RATIO",
         }
     }
 }
-impl std::fmt::Display for GeometryNodeStringToCurvesAlignX {
+impl std::fmt::Display for PitchModifierMode {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.to_py_name())
     }
 }
-impl std::str::FromStr for GeometryNodeStringToCurvesAlignX {
+impl std::str::FromStr for PitchModifierMode {
     type Err = PyErr;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "LEFT" => Ok(Self::Left),
-            "CENTER" => Ok(Self::Center),
-            "RIGHT" => Ok(Self::Right),
-            "JUSTIFY" => Ok(Self::Justify),
-            "FLUSH" => Ok(Self::Flush),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeStringToCurvesAlignX: '{s}'"))),
+            "SEMITONES" => Ok(Self::Semitones),
+            "RATIO" => Ok(Self::Ratio),
+            _ => Err(PyValueError::new_err(format!("invalid PitchModifierMode: '{s}'"))),
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeStringToCurvesAlignX {
+impl<'a, 'py> FromPyObject<'a, 'py> for PitchModifierMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
         str.parse()
     }
 }
-impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeStringToCurvesAlignX {
+impl<'a, 'py> IntoPyObject<'py> for &'a PitchModifierMode {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;
@@ -73,7 +61,7 @@ impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeStringToCurvesAlignX {
         Ok(PyString::new(py, self.to_py_name()))
     }
 }
-impl<'py> IntoPyObject<'py> for GeometryNodeStringToCurvesAlignX {
+impl<'py> IntoPyObject<'py> for PitchModifierMode {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;

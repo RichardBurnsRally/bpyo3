@@ -23,6 +23,15 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeRealizeInstances<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeRealizeInstances<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeRealizeInstances<'py> {}
 impl<'py> GeometryNodeRealizeInstances<'py> {
+    /// Propagate instance attributes to the point domain rather than the curve domain. This property exists for compatibility with 5.0 and earlier..
+    pub fn get_realize_to_point_domain(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "realize_to_point_domain"))?;
+        x.extract()
+    }
+    /// Propagate instance attributes to the point domain rather than the curve domain. This property exists for compatibility with 5.0 and earlier..
+    pub fn set_realize_to_point_domain(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "realize_to_point_domain"), v)
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeRealizeInstancesInputNodeSocketGeometry {

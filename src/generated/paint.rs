@@ -94,6 +94,15 @@ pub trait IsPaint<'py>: BpyStruct<'py> {
     fn set_use_sculpt_delay_updates(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_sculpt_delay_updates"), v)
     }
+    /// Show the underlying BVH nodes as differently colored faces.
+    fn get_show_bvh_nodes(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_bvh_nodes"))?;
+        x.extract()
+    }
+    /// Show the underlying BVH nodes as differently colored faces.
+    fn set_show_bvh_nodes(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_bvh_nodes"), v)
+    }
     /// Mirror brush across the X axis.
     fn get_use_symmetry_x(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_symmetry_x"))?;

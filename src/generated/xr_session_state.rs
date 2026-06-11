@@ -48,14 +48,19 @@ impl<'py> XrSessionState<'py> {
     pub fn set_navigation_rotation(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "navigation_rotation"), v)
     }
-    /// Additional scale multiplier to apply to base scale when determining viewer scale.
+    /// Navigation scale multiplier applied when determining viewer scale.
     pub fn get_navigation_scale(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "navigation_scale"))?;
         x.extract()
     }
-    /// Additional scale multiplier to apply to base scale when determining viewer scale.
+    /// Navigation scale multiplier applied when determining viewer scale.
     pub fn set_navigation_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "navigation_scale"), v)
+    }
+    /// Viewer XR scale factor, computed from the navigation scale, view scale session setting, and active scene unit scale.
+    pub fn get_viewer_scale(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "viewer_scale"))?;
+        x.extract()
     }
     pub fn get_actionmaps(&self) -> PyResult<XrActionMaps<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "actionmaps"))?;

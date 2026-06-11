@@ -75,6 +75,20 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeUVPackIslandsInputNodeSocketMen
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
+pub enum GeometryNodeUVPackIslandsInputNodeSocketVectorXYZ2D {
+    BottomLeft,
+    TopRight,
+}
+impl<'py> IndexedNodeSocket<'py> for GeometryNodeUVPackIslandsInputNodeSocketVectorXYZ2D {
+    type SocketType = NodeSocketVectorXYZ2D<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::BottomLeft => 5,
+            Self::TopRight => 6,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeUVPackIslandsOutputNodeSocketVector {
     UV,
 }
@@ -90,4 +104,5 @@ impl<'py> HasInputSocket<'py, GeometryNodeUVPackIslandsInputNodeSocketVector> fo
 impl<'py> HasInputSocket<'py, GeometryNodeUVPackIslandsInputNodeSocketBool> for GeometryNodeUVPackIslands<'py> {}
 impl<'py> HasInputSocket<'py, GeometryNodeUVPackIslandsInputNodeSocketFloat> for GeometryNodeUVPackIslands<'py> {}
 impl<'py> HasInputSocket<'py, GeometryNodeUVPackIslandsInputNodeSocketMenu> for GeometryNodeUVPackIslands<'py> {}
+impl<'py> HasInputSocket<'py, GeometryNodeUVPackIslandsInputNodeSocketVectorXYZ2D> for GeometryNodeUVPackIslands<'py> {}
 impl<'py> HasOutputSocket<'py, GeometryNodeUVPackIslandsOutputNodeSocketVector> for GeometryNodeUVPackIslands<'py> {}

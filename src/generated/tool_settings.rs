@@ -939,21 +939,21 @@ impl<'py> ToolSettings<'py> {
     pub fn set_annotation_thickness(&self, v: i32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "annotation_thickness"), v)
     }
-    /// Automatic keyframe insertion for objects, bones and masks.
+    /// Automatically insert keyframes on modified properties.
     pub fn get_use_keyframe_insert_auto(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_keyframe_insert_auto"))?;
         x.extract()
     }
-    /// Automatic keyframe insertion for objects, bones and masks.
+    /// Automatically insert keyframes on modified properties.
     pub fn set_use_keyframe_insert_auto(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_keyframe_insert_auto"), v)
     }
-    /// Mode of automatic keyframe insertion for objects, bones and masks.
+    /// Can add additional constraints on when auto keying can insert keyframes.
     pub fn get_auto_keying_mode(&self) -> PyResult<ToolSettingsAutoKeyingMode> {
         let x = self.bound().getattr(intern!(self.bound().py(), "auto_keying_mode"))?;
         x.extract()
     }
-    /// Mode of automatic keyframe insertion for objects, bones and masks.
+    /// Can add additional constraints on when auto keying can insert keyframes.
     pub fn set_auto_keying_mode(&self, v: ToolSettingsAutoKeyingMode) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "auto_keying_mode"), v)
     }

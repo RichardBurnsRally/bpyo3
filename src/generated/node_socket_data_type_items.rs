@@ -35,6 +35,11 @@ pub enum NodeSocketDataTypeItems {
     Material,
     Bundle,
     Closure,
+    Font,
+    Scene,
+    Text,
+    Mask,
+    Sound,
 }
 impl NodeSocketDataTypeItems {
     /// The python identifier for this enum value.
@@ -58,6 +63,11 @@ impl NodeSocketDataTypeItems {
             Self::Material => "MATERIAL",
             Self::Bundle => "BUNDLE",
             Self::Closure => "CLOSURE",
+            Self::Font => "FONT",
+            Self::Scene => "SCENE",
+            Self::Text => "TEXT",
+            Self::Mask => "MASK",
+            Self::Sound => "SOUND",
         }
     }
 }
@@ -88,6 +98,11 @@ impl std::str::FromStr for NodeSocketDataTypeItems {
             "MATERIAL" => Ok(Self::Material),
             "BUNDLE" => Ok(Self::Bundle),
             "CLOSURE" => Ok(Self::Closure),
+            "FONT" => Ok(Self::Font),
+            "SCENE" => Ok(Self::Scene),
+            "TEXT" => Ok(Self::Text),
+            "MASK" => Ok(Self::Mask),
+            "SOUND" => Ok(Self::Sound),
             _ => Err(PyValueError::new_err(format!("invalid NodeSocketDataTypeItems: '{s}'"))),
         }
     }
