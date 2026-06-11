@@ -12,6 +12,13 @@ bytemuck = "1.18"
 [dev-dependencies]
 libc = "0.2"
 
+# All tests live in tests/smoke.rs; don't build the lib twice (unit-test
+# target) or scan the generated docs (doc-tests) — both are full extra
+# compiles of a very large crate.
+[lib]
+test = false
+doctest = false
+
 # bpy must run on the main thread and blender only initializes once per
 # process, so the smoke test is a single sequential binary (see test.sh).
 [[test]]
