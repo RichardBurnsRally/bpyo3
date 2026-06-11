@@ -1,0 +1,69 @@
+{
+  "all_structs": [
+    "AThing",
+    "BThing",
+    "Gadget",
+    "Gadgets",
+    "PrunedType",
+    "Thing"
+  ],
+  "blender_version": [
+    5,
+    0,
+    1
+  ],
+  "collection_targets": [
+    "Gadget"
+  ],
+  "enums": {
+    "WidgetKind": [
+      "PLAIN",
+      "FANCY"
+    ]
+  },
+  "named_collections": [
+    "Gadgets"
+  ],
+  "schema_version": 1,
+  "structs": {
+    "Gadget": {
+      "base": null,
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": true,
+      "props": []
+    },
+    "Gadgets": {
+      "base": null,
+      "concrete_impls": [],
+      "functions": [],
+      "has_is_trait": false,
+      "has_some_enum": false,
+      "is_collection_target": false,
+      "props": []
+    },
+    "Thing": {
+      "base": "ID",
+      "concrete_impls": [
+        "AThing",
+        "BThing"
+      ],
+      "functions": [],
+      "has_is_trait": true,
+      "has_some_enum": true,
+      "is_collection_target": false,
+      "props": []
+    }
+  },
+  "type_directed_items": {
+    "Thing": {
+      "impls": {
+        "AThing": "A",
+        "BThing": "B"
+      },
+      "items_type": "ThingTypeItems"
+    }
+  }
+}
