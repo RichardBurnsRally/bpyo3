@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -58,7 +59,4 @@ impl<'py> TextLine<'py> {
     pub fn set_body(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("body", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, TextLine<'py>> {
-    type Item = TextLine<'py>;
 }

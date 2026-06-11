@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -207,7 +208,4 @@ impl<'py> ParticleHairKey<'py> {
         let result = self.bound().call_method("co_object_set", args, None)?;
         Ok(())
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ParticleHairKey<'py>> {
-    type Item = ParticleHairKey<'py>;
 }

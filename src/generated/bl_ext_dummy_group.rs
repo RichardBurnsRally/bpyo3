@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -89,7 +90,4 @@ impl<'py> BlExtDummyGroup<'py> {
     pub fn set_show_tag(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_tag", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, BlExtDummyGroup<'py>> {
-    type Item = BlExtDummyGroup<'py>;
 }

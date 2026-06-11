@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -99,7 +100,4 @@ impl<'py> TransformOrientationSlot<'py> {
     pub fn set_use(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, TransformOrientationSlot<'py>> {
-    type Item = TransformOrientationSlot<'py>;
 }

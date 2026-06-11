@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -115,7 +116,4 @@ impl<'py> SequenceTimelineChannel<'py> {
     pub fn set_mute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("mute", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, SequenceTimelineChannel<'py>> {
-    type Item = SequenceTimelineChannel<'py>;
 }

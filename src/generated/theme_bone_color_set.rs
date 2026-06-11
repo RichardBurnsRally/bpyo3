@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -171,7 +172,4 @@ impl<'py> ThemeBoneColorSet<'py> {
     pub fn set_show_colored_constraints(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_colored_constraints", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ThemeBoneColorSet<'py>> {
-    type Item = ThemeBoneColorSet<'py>;
 }

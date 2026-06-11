@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -82,7 +83,4 @@ impl<'py> RBRMaterialId<'py> {
     pub fn set_material_id(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("material_id", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, RBRMaterialId<'py>> {
-    type Item = RBRMaterialId<'py>;
 }

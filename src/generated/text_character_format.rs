@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -221,7 +222,4 @@ impl<'py> TextCharacterFormat<'py> {
     pub fn set_kerning(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("kerning", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, TextCharacterFormat<'py>> {
-    type Item = TextCharacterFormat<'py>;
 }

@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -102,7 +103,4 @@ impl<'py> CurveSlice<'py> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, CurveSlice<'py>> {
-    type Item = CurveSlice<'py>;
 }

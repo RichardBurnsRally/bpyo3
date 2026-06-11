@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -49,7 +50,4 @@ bpy_struct!(
     ChildParticle, ChildParticlePy, "ChildParticle"
 );
 impl<'py> ChildParticle<'py> {
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ChildParticle<'py>> {
-    type Item = ChildParticle<'py>;
 }

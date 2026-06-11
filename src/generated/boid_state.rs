@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -192,7 +193,4 @@ impl<'py> BoidState<'py> {
     pub fn set_falloff(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("falloff", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, BoidState<'py>> {
-    type Item = BoidState<'py>;
 }

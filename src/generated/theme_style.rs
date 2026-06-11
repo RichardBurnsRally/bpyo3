@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -70,7 +71,4 @@ impl<'py> ThemeStyle<'py> {
         }
         x.extract()
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ThemeStyle<'py>> {
-    type Item = ThemeStyle<'py>;
 }

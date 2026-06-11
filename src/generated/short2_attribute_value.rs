@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -84,7 +85,4 @@ impl<'py> Short2AttributeValue<'py> {
     pub fn set_value(&self, v: [i32; 2]) -> PyResult<()> {
         self.bound().setattr("value", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Short2AttributeValue<'py>> {
-    type Item = Short2AttributeValue<'py>;
 }

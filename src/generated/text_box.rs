@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -163,7 +164,4 @@ impl<'py> TextBox<'py> {
     pub fn set_height(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("height", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, TextBox<'py>> {
-    type Item = TextBox<'py>;
 }

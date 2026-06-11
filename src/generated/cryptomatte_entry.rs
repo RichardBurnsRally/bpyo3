@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -69,7 +70,4 @@ impl<'py> CryptomatteEntry<'py> {
         let x = self.bound().getattr("name")?;
         x.extract()
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, CryptomatteEntry<'py>> {
-    type Item = CryptomatteEntry<'py>;
 }

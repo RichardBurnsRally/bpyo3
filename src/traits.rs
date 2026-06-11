@@ -34,6 +34,7 @@ pub trait BpyStruct<'py>: IntoPyObject<'py>
 /// Expands to the wrapper struct, its GIL-independent `*Py` companion, and
 /// the conversion impls shared by every generated bpy type. Names from the
 /// expansion site (pyo3 prelude + crate::traits) are assumed in scope.
+#[macro_export]
 macro_rules! bpy_struct {
     ($(#[$meta:meta])* $name:ident, $name_py:ident, $python_type:literal) => {
         $(#[$meta])*
@@ -107,7 +108,6 @@ macro_rules! bpy_struct {
         }
     };
 }
-pub(crate) use bpy_struct;
 
 pub struct BpyPropCollectionIterator<'py, A> {
     phantom: PhantomData<A>,
@@ -277,7 +277,7 @@ fn foreach_read_list(
 }
 
 pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
-    type Item: HasBpyPropCollectionTargets + BpyStruct<'py>;
+    type Item: BpyStruct<'py>;
 
     fn get(&self, key: &str) -> PyResult<Option<Self::Item>> {
         match self.bound().call_method1("get", (key,))?.extract()? {
@@ -303,7 +303,10 @@ pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
         Ok(BpyPropCollectionIterator { phantom: PhantomData, iterator })
     }
 
-    fn foreach_set(&mut self, target: <Self::Item as HasBpyPropCollectionTargets>::SetTarget) -> PyResult<()> {
+    fn foreach_set(&mut self, target: <Self::Item as HasBpyPropCollectionTargets>::SetTarget) -> PyResult<()>
+    where
+        Self::Item: HasBpyPropCollectionTargets,
+    {
         let py = self.bound().py();
         let attr = target.attribute_name();
         let values = target.values();
@@ -341,7 +344,10 @@ pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
         Ok(())
     }
 
-    fn foreach_get(&self, target: &mut <Self::Item as HasBpyPropCollectionTargets>::GetTarget) -> PyResult<()> {
+    fn foreach_get(&self, target: &mut <Self::Item as HasBpyPropCollectionTargets>::GetTarget) -> PyResult<()>
+    where
+        Self::Item: HasBpyPropCollectionTargets,
+    {
         let py = self.bound().py();
         let attr = target.attribute_name();
         // Zero-copy fast path: blender writes straight into rust memory.
@@ -420,6 +426,12 @@ impl<'py, A> BpyStruct<'py> for BpyPropCollection<'py, A> {
     fn unchecked_from_bound(bound: Bound<'py, PyAny>) -> Self {
         Self(PhantomData, bound)
     }
+}
+
+// Anonymous collections are all collections generically; named collection
+// structs (e.g. BlendDataObjects) get generated impls instead.
+impl<'py, A: BpyStruct<'py>> IsBpyPropCollection<'py> for BpyPropCollection<'py, A> {
+    type Item = A;
 }
 
 pub trait IndexedNodeSocket<'py> {

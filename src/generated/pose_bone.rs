@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -1788,7 +1789,4 @@ impl<'py> PoseBone<'py> {
         let result = self.bound().call_method("compute_bbone_handles", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, PoseBone<'py>> {
-    type Item = PoseBone<'py>;
 }

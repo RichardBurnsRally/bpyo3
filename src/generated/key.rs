@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -142,7 +143,4 @@ impl<'py> Key<'py> {
     pub fn set_eval_time(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("eval_time", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Key<'py>> {
-    type Item = Key<'py>;
 }

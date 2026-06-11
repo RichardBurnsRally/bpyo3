@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -124,7 +125,4 @@ impl<'py> Point<'py> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Point<'py>> {
-    type Item = Point<'py>;
 }

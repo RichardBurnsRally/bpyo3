@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -200,7 +201,4 @@ impl<'py> UserSolidLight<'py> {
     pub fn set_diffuse_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("diffuse_color", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, UserSolidLight<'py>> {
-    type Item = UserSolidLight<'py>;
 }

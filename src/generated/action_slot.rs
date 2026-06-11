@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -206,7 +207,4 @@ impl<'py> ActionSlot<'py> {
         let result = self.bound().call_method("duplicate", args, None)?;
         Ok(result.extract()?)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ActionSlot<'py>> {
-    type Item = ActionSlot<'py>;
 }

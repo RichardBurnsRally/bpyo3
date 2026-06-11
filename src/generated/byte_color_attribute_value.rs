@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -113,7 +114,4 @@ impl<'py> ByteColorAttributeValue<'py> {
     pub fn set_color_srgb(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("color_srgb", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ByteColorAttributeValue<'py>> {
-    type Item = ByteColorAttributeValue<'py>;
 }

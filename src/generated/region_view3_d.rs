@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -482,7 +483,4 @@ impl<'py> RegionView3D<'py> {
         let result = self.bound().call_method("update", args, None)?;
         Ok(())
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, RegionView3D<'py>> {
-    type Item = RegionView3D<'py>;
 }

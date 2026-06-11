@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -93,7 +94,4 @@ impl<'py> SelectionSet<'py> {
     pub fn set_is_selected(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("is_selected", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, SelectionSet<'py>> {
-    type Item = SelectionSet<'py>;
 }

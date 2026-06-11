@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -100,7 +101,4 @@ impl<'py> ConsoleLine<'py> {
     pub fn set_type(&self, v: ConsoleLineType) -> PyResult<()> {
         self.bound().setattr("type", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ConsoleLine<'py>> {
-    type Item = ConsoleLine<'py>;
 }

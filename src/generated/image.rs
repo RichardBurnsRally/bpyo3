@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -860,7 +861,4 @@ impl<'py> Image<'py> {
         let result = self.bound().call_method("buffers_free", args, None)?;
         Ok(())
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Image<'py>> {
-    type Item = Image<'py>;
 }

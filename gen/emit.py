@@ -39,6 +39,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 """
@@ -549,13 +550,12 @@ def generate(output_dir: str, state: GenState) -> None:
             collection = some_type
             item_name = substitute_item_type_directed_pair(collection.item_type.pyid, state.type_directed_pairs)
             if collection.collection_type is None:
-                # Write to item type's module
-                struct_name = f"BpyPropCollection<'py, {item_name}<'py>>"
-                target_pyid = collection.item_type.pyid
-            else:
-                # Write to collection type's module
-                struct_name = f"{collection.collection_type.pyid}<'py>"
-                target_pyid = collection.collection_type.pyid
+                # Anonymous collections are covered by the blanket
+                # IsBpyPropCollection impl in traits.rs.
+                continue
+            # Write to the named collection type's module
+            struct_name = f"{collection.collection_type.pyid}<'py>"
+            target_pyid = collection.collection_type.pyid
 
             if target_pyid not in collection_impls_by_type:
                 collection_impls_by_type[target_pyid] = []

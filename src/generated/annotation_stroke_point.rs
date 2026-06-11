@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -82,7 +83,4 @@ impl<'py> AnnotationStrokePoint<'py> {
     pub fn set_co(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("co", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, AnnotationStrokePoint<'py>> {
-    type Item = AnnotationStrokePoint<'py>;
 }

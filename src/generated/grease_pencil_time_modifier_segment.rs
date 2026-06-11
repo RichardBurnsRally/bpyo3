@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -158,7 +159,4 @@ impl<'py> GreasePencilTimeModifierSegment<'py> {
     pub fn set_segment_mode(&self, v: GreasePencilTimeModifierSegmentSegmentMode) -> PyResult<()> {
         self.bound().setattr("segment_mode", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, GreasePencilTimeModifierSegment<'py>> {
-    type Item = GreasePencilTimeModifierSegment<'py>;
 }

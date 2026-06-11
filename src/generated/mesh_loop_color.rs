@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -84,7 +85,4 @@ impl<'py> MeshLoopColor<'py> {
     pub fn set_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("color", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, MeshLoopColor<'py>> {
-    type Item = MeshLoopColor<'py>;
 }

@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -296,7 +297,4 @@ impl<'py> ShapeKey<'py> {
         let result = self.bound().call_method("normals_split_get", args, None)?;
         Ok(result.extract()?)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ShapeKey<'py>> {
-    type Item = ShapeKey<'py>;
 }

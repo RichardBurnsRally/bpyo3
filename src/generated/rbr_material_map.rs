@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -53,7 +54,4 @@ impl<'py> RBRMaterialMap<'py> {
         let x = self.bound().getattr("rows")?;
         x.extract()
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, RBRMaterialMap<'py>> {
-    type Item = RBRMaterialMap<'py>;
 }

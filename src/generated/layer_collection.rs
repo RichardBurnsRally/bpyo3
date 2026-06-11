@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -237,7 +238,4 @@ impl<'py> LayerCollection<'py> {
         let result = self.bound().call_method("has_selected_objects", args, None)?;
         Ok(result.extract()?)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, LayerCollection<'py>> {
-    type Item = LayerCollection<'py>;
 }

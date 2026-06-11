@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -143,7 +144,4 @@ impl<'py> RBRContainerObject<'py> {
     pub fn set_random_upper_bound(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("random_upper_bound", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, RBRContainerObject<'py>> {
-    type Item = RBRContainerObject<'py>;
 }

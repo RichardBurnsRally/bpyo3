@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -136,7 +137,4 @@ impl<'py> RBRPacenoteDefinition<'py> {
     pub fn set_pacenote_id(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("pacenote_id", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, RBRPacenoteDefinition<'py>> {
-    type Item = RBRPacenoteDefinition<'py>;
 }

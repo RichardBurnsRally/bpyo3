@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -89,7 +90,4 @@ impl<'py> ParticleDupliWeight<'py> {
     pub fn set_count(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("count", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ParticleDupliWeight<'py>> {
-    type Item = ParticleDupliWeight<'py>;
 }

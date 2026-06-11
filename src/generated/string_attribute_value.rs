@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -56,7 +57,4 @@ impl<'py> StringAttributeValue<'py> {
     pub fn set_value(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("value", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, StringAttributeValue<'py>> {
-    type Item = StringAttributeValue<'py>;
 }

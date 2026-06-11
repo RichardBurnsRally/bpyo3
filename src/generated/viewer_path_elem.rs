@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -149,7 +150,4 @@ impl<'py> FromPyObject<'_, 'py> for SomeViewerPathElem<'py> {
     fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
         Self::from_bound_checked(ob.to_owned())
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ViewerPathElem<'py>> {
-    type Item = ViewerPathElem<'py>;
 }

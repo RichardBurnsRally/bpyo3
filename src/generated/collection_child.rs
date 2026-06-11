@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -57,7 +58,4 @@ impl<'py> CollectionChild<'py> {
         }
         x.extract()
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, CollectionChild<'py>> {
-    type Item = CollectionChild<'py>;
 }

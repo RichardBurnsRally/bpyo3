@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -1255,7 +1256,4 @@ impl<'py> Bone<'py> {
         let result = self.bound().call_method("convert_local_to_pose", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Bone<'py>> {
-    type Item = Bone<'py>;
 }

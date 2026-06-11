@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -315,7 +316,4 @@ impl<'py> BoneCollection<'py> {
         let result = self.bound().call_method("unassign", args, None)?;
         Ok(result.extract()?)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, BoneCollection<'py>> {
-    type Item = BoneCollection<'py>;
 }

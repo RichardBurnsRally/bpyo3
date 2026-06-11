@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -169,7 +170,4 @@ impl<'py> Region<'py> {
         let result = self.bound().call_method("tag_refresh_ui", args, None)?;
         Ok(())
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Region<'py>> {
-    type Item = Region<'py>;
 }

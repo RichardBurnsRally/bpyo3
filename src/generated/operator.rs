@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -258,7 +259,4 @@ impl<'py> Operator<'py> {
         let result = self.bound().call_method("cancel", args, None)?;
         Ok(())
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Operator<'py>> {
-    type Item = Operator<'py>;
 }

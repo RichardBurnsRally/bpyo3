@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -106,7 +107,4 @@ impl<'py> StripElement<'py> {
         let x = self.bound().getattr("orig_fps")?;
         x.extract()
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, StripElement<'py>> {
-    type Item = StripElement<'py>;
 }

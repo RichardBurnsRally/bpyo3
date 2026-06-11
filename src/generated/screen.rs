@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -432,7 +433,4 @@ impl<'py> Screen<'py> {
         let result = self.bound().call_method("statusbar_info", args, None)?;
         Ok(result.extract()?)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Screen<'py>> {
-    type Item = Screen<'py>;
 }

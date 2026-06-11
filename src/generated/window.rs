@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -296,7 +297,4 @@ impl<'py> Window<'py> {
         let result = self.bound().call_method("event_simulate", args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Window<'py>> {
-    type Item = Window<'py>;
 }

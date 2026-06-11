@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -56,7 +57,4 @@ impl<'py> SelectionEntry<'py> {
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, SelectionEntry<'py>> {
-    type Item = SelectionEntry<'py>;
 }

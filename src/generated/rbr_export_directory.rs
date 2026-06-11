@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -63,7 +64,4 @@ impl<'py> RBRExportDirectory<'py> {
     pub fn set_directory(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("directory", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, RBRExportDirectory<'py>> {
-    type Item = RBRExportDirectory<'py>;
 }

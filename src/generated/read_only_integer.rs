@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -65,7 +66,4 @@ impl<'py> ReadOnlyInteger<'py> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ReadOnlyInteger<'py>> {
-    type Item = ReadOnlyInteger<'py>;
 }

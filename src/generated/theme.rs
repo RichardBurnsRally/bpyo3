@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -235,7 +236,4 @@ impl<'py> Theme<'py> {
         let x = self.bound().getattr("strip_color")?;
         x.extract()
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Theme<'py>> {
-    type Item = Theme<'py>;
 }

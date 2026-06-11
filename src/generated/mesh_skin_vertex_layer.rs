@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -62,7 +63,4 @@ impl<'py> MeshSkinVertexLayer<'py> {
         let x = self.bound().getattr("data")?;
         x.extract()
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, MeshSkinVertexLayer<'py>> {
-    type Item = MeshSkinVertexLayer<'py>;
 }

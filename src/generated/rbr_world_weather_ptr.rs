@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -65,7 +66,4 @@ impl<'py> RBRWorldWeatherPtr<'py> {
     pub fn set_overcast_time_of_day(&self, v: RBRWorldWeatherPtrOvercastTimeOfDay) -> PyResult<()> {
         self.bound().setattr("overcast_time_of_day", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, RBRWorldWeatherPtr<'py>> {
-    type Item = RBRWorldWeatherPtr<'py>;
 }

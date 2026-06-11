@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -84,7 +85,4 @@ impl<'py> Float2AttributeValue<'py> {
     pub fn set_vector(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("vector", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Float2AttributeValue<'py>> {
-    type Item = Float2AttributeValue<'py>;
 }

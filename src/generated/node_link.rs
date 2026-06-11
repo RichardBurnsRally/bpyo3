@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -184,7 +185,4 @@ impl<'py> NodeLink<'py> {
         let result = self.bound().call_method("swap_multi_input_sort_id", args, None)?;
         Ok(())
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, NodeLink<'py>> {
-    type Item = NodeLink<'py>;
 }

@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -58,7 +59,4 @@ impl<'py> UVProjector<'py> {
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, UVProjector<'py>> {
-    type Item = UVProjector<'py>;
 }

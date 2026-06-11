@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -779,7 +780,4 @@ impl<'py> MovieTrackingTrack<'py> {
     pub fn set_offset(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, MovieTrackingTrack<'py>> {
-    type Item = MovieTrackingTrack<'py>;
 }

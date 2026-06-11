@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -401,7 +402,4 @@ impl<'py> SpreadsheetRowFilter<'py> {
     pub fn set_value_boolean(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("value_boolean", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, SpreadsheetRowFilter<'py>> {
-    type Item = SpreadsheetRowFilter<'py>;
 }

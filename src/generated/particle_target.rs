@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -188,7 +189,4 @@ impl<'py> ParticleTarget<'py> {
     pub fn set_alliance(&self, v: ParticleTargetAlliance) -> PyResult<()> {
         self.bound().setattr("alliance", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, ParticleTarget<'py>> {
-    type Item = ParticleTarget<'py>;
 }

@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -77,7 +78,4 @@ impl<'py> RBRExportMessage<'py> {
     pub fn set_node_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("node_name", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, RBRExportMessage<'py>> {
-    type Item = RBRExportMessage<'py>;
 }

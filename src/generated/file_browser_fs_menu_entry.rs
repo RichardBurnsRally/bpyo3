@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -111,7 +112,4 @@ impl<'py> FileBrowserFSMenuEntry<'py> {
         let x = self.bound().getattr("use_save")?;
         x.extract()
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>> {
-    type Item = FileBrowserFSMenuEntry<'py>;
 }

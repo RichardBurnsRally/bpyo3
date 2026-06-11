@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -142,7 +143,4 @@ impl<'py> MeshSkinVertex<'py> {
     pub fn set_use_loose(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_loose", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, MeshSkinVertex<'py>> {
-    type Item = MeshSkinVertex<'py>;
 }

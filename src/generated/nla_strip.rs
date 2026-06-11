@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -808,7 +809,4 @@ impl<'py> NlaStrip<'py> {
     pub fn set_use_sync_length(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("use_sync_length", v)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, NlaStrip<'py>> {
-    type Item = NlaStrip<'py>;
 }

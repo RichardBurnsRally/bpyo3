@@ -10,6 +10,7 @@ use pyo3::types::PyString;
 use pyo3::pybacked::PyBackedStr;
 use bytemuck;
 
+use crate::bpy_struct;
 use crate::traits::*;
 use super::*;
 
@@ -435,7 +436,4 @@ impl<'py> Particle<'py> {
         let result = self.bound().call_method("uv_on_emitter", args, None)?;
         Ok(result.extract()?)
     }
-}
-impl<'py> IsBpyPropCollection<'py> for BpyPropCollection<'py, Particle<'py>> {
-    type Item = Particle<'py>;
 }
