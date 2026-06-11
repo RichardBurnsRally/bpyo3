@@ -1105,10 +1105,21 @@ def determine_prop_type(prop: _rna_info.InfoPropertyRNA) -> SomeType:
         raise NotImplementedError(f"can't convert type {prop.type}")
 
 # fill props
+# MANUAL PATCH: nullability overrides.
+#
+# Whether a property can be None is guessed from RNA flags, which are
+# sometimes wrong. Wrongly non-nullable pointer props now fail loudly at
+# runtime ("unexpected None for non-nullable property") -- add an entry
+# (struct, prop) -> nullable here when that happens.
+NULLABILITY_OVERRIDES: Dict[Tuple[str, str], bool] = {
+    ("DepsgraphObjectInstance", "instance_object"): True,
+}
+
 def fill_props(trait: Trait) -> None:
     py_struct = py_struct_by_identifier[trait.pyid]
     for prop in py_struct.properties:
         optional = not (prop.is_never_none or prop.default is not None or prop.is_readonly)
+        optional = NULLABILITY_OVERRIDES.get((trait.pyid, prop.identifier), optional)
         prop_type = determine_prop_type(prop)
         trait.props.append(Prop(
             pyid=prop.identifier,
@@ -1261,10 +1272,6 @@ for trait in class_by_pyid.values():
 class_by_pyid["ID"].concrete_impl_pyids.append("Curve")
 class_by_pyid["Curve"].concrete_impl_pyids.append("Curve")
 
-for prop in class_by_pyid["DepsgraphObjectInstance"].props:
-    if prop.pyid != "instance_object":
-        continue
-    prop.nullable = True
 
 # InlineShaderNodes is special for some reason: it doesn't appear in the bpy.types stuff
 # https://projects.blender.org/blender/blender/src/commit/4961ed3befbd723cfa8c5dbc1f0f18ba39a9be7b/doc/python_api/sphinx_doc_gen.py#L2192
