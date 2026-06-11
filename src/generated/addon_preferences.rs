@@ -46,7 +46,6 @@ pub trait IsAddonPreferences<'py>: BpyStruct<'py> {
 pub enum SomeAddonPreferences<'py> {
     CyclesPreferences(CyclesPreferences<'py>),
     GLTF_AddonPreferences(GLTF_AddonPreferences<'py>),
-    RBRAddonPreferences(RBRAddonPreferences<'py>),
     /// A subtype these bindings don't know (e.g. from an addon).
     Unknown(Bound<'py, PyAny>),
 }
@@ -56,7 +55,6 @@ impl<'py> SomeAddonPreferences<'py> {
         let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
             ("CyclesPreferences", |b| Self::CyclesPreferences(CyclesPreferences::unchecked_from_bound(b))),
             ("GLTF_AddonPreferences", |b| Self::GLTF_AddonPreferences(GLTF_AddonPreferences::unchecked_from_bound(b))),
-            ("RBRAddonPreferences", |b| Self::RBRAddonPreferences(RBRAddonPreferences::unchecked_from_bound(b))),
         ];
         let typ: String = raw.get_type().name()?.extract()?;
         for (name, ctor) in variants {
@@ -87,7 +85,6 @@ impl<'py> BpyStruct<'py> for SomeAddonPreferences<'py> {
         match self {
             Self::CyclesPreferences(x) => x.bound(),
             Self::GLTF_AddonPreferences(x) => x.bound(),
-            Self::RBRAddonPreferences(x) => x.bound(),
             Self::Unknown(b) => b,
         }
     }
@@ -100,7 +97,6 @@ impl<'py> IntoPyObject<'py> for SomeAddonPreferences<'py> {
         match self {
             Self::CyclesPreferences(x) => x.into_pyobject(py),
             Self::GLTF_AddonPreferences(x) => x.into_pyobject(py),
-            Self::RBRAddonPreferences(x) => x.into_pyobject(py),
             Self::Unknown(b) => Ok(b),
         }
     }

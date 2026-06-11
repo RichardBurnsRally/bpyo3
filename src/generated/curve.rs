@@ -887,13 +887,6 @@ pub trait IsCurve<'py>: IsID<'py> {
         }
         x.extract()
     }
-    fn get_rbr_curve_settings(&self) -> PyResult<RBRCurveSettings<'py>> {
-        let x = self.bound().getattr("rbr_curve_settings")?;
-        if x.is_none() {
-            return Err(PyValueError::new_err(format!("{}.rbr_curve_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
-        }
-        x.extract()
-    }
     /// Transform curve by a matrix.
     fn transform(
         &self,

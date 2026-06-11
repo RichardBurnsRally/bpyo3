@@ -2539,13 +2539,6 @@ impl<'py> Object<'py> {
         }
         x.extract()
     }
-    pub fn get_rbr_object_settings(&self) -> PyResult<RBRObjectSettings<'py>> {
-        let x = self.bound().getattr("rbr_object_settings")?;
-        if x.is_none() {
-            return Err(PyValueError::new_err(format!("{}.rbr_object_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
-        }
-        x.extract()
-    }
     /// Test if the object is selected. The selection state is per view layer..
     pub fn select_get(
         &self,

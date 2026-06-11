@@ -1037,20 +1037,6 @@ impl<'py> Scene<'py> {
         }
         x.extract()
     }
-    pub fn get_rbr_scene_settings(&self) -> PyResult<RBRSceneSettings<'py>> {
-        let x = self.bound().getattr("rbr_scene_settings")?;
-        if x.is_none() {
-            return Err(PyValueError::new_err(format!("{}.rbr_scene_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
-        }
-        x.extract()
-    }
-    pub fn get_rbr_addon_version(&self) -> PyResult<String> {
-        let x = self.bound().getattr("rbr_addon_version")?;
-        x.extract()
-    }
-    pub fn set_rbr_addon_version(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("rbr_addon_version", v)
-    }
     /// statistics.
     pub fn statistics(
         &self,

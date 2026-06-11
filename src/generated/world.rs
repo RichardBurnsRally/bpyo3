@@ -413,13 +413,6 @@ impl<'py> World<'py> {
         }
         x.extract()
     }
-    pub fn get_rbr_world_settings(&self) -> PyResult<RBRWorldSettings<'py>> {
-        let x = self.bound().getattr("rbr_world_settings")?;
-        if x.is_none() {
-            return Err(PyValueError::new_err(format!("{}.rbr_world_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
-        }
-        x.extract()
-    }
     pub fn inline_shader_nodes(
         &self,
     ) -> PyResult<()>

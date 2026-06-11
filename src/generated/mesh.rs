@@ -857,13 +857,6 @@ impl<'py> Mesh<'py> {
         }
         x.extract()
     }
-    pub fn get_rbr_mesh_settings(&self) -> PyResult<RBRMeshSettings<'py>> {
-        let x = self.bound().getattr("rbr_mesh_settings")?;
-        if x.is_none() {
-            return Err(PyValueError::new_err(format!("{}.rbr_mesh_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
-        }
-        x.extract()
-    }
     /// Transform mesh vertices by a matrix (Warning: inverts normals if matrix is negative).
     pub fn transform(
         &self,

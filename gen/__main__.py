@@ -49,8 +49,7 @@ def main() -> None:
         return
 
     if args.mode == "core":
-        # The core surface manifest. (Core generated output replaces the
-        # monolith output in a later step.)
+        # The core surface manifest, for extension crates to diff against.
         m = manifest.build_manifest(
             reachable_types=state.reachable_types,
             collection_target_pyids=state.collection_target_pyids,
@@ -62,7 +61,7 @@ def main() -> None:
         manifest_path = args.manifest_out or os.path.join(cwd, "manifest.json")
         with emit.changed_file(manifest_path) as f:
             f.write(manifest.render_manifest(m))
-        return
+        # fall through to generate the core bindings
 
     gen_state = emit.GenState(
         reachable_types=state.reachable_types,

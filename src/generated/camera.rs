@@ -1505,13 +1505,6 @@ impl<'py> Camera<'py> {
         }
         x.extract()
     }
-    pub fn get_rbr_camera_settings(&self) -> PyResult<RBRCameraSettings<'py>> {
-        let x = self.bound().getattr("rbr_camera_settings")?;
-        if x.is_none() {
-            return Err(PyValueError::new_err(format!("{}.rbr_camera_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
-        }
-        x.extract()
-    }
     /// Return 4 points for the cameras frame (before object transformation).
     pub fn view_frame(
         &self,
