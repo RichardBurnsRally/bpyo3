@@ -24,10 +24,12 @@ Generator layout:
 ## Version pin
 
 The bindings are specific to one Blender version (and a Python 3.11+ stable
-ABI, `abi3-py311`). The pin lives in one place: the `bpy` wheel version in
-`requirements.txt`. `EXPECTED_BLENDER_VERSION` in `gen/patches.py` is parsed
-from it — generation refuses to run under any other Blender, and
-`Bpy::import` checks it at runtime (lenient: major.minor).
+ABI, `abi3-py311`). The pin lives in one place: the `blender-version` file
+(with the wheel's CPython version in `.python-version`). Everything reads it
+from there: `ensure-venv.sh` installs that `bpy` wheel,
+`EXPECTED_BLENDER_VERSION` in `gen/patches.py` makes generation refuse to
+run under any other Blender, and `Bpy::import` checks it at runtime
+(lenient: major.minor).
 
 When bumping the version, also review `gen/patches.py`: it encodes
 hand-maintained knowledge that is not derivable from the RNA data and can

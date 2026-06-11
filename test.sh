@@ -1,12 +1,9 @@
 #!/usr/bin/env bash
-# Run the smoke test against the bpy wheel in .venv (see requirements.txt).
+# Run the smoke test against the pinned bpy wheel (see blender-version).
 set -euo pipefail
 cd "$(dirname "$0")"
 
-if [ ! -d .venv ]; then
-    python3.11 -m venv .venv
-fi
-.venv/bin/pip install --quiet -r requirements.txt
+./ensure-venv.sh
 
 # The test embeds the venv's python, so build for the wheel's architecture
 # (the rust host triple may differ, e.g. rosetta rustup on arm64). When the
