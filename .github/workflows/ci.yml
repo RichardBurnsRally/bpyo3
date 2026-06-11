@@ -16,13 +16,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Headroom for rustc's ~5GB peak on the 7GB runner.
+      # Headroom for rustc's ~5GB peak on the 7GB runner. The image already
+      # has a small /swapfile, so put ours on the /mnt scratch disk.
       - name: Add swap
         run: |
-          sudo fallocate -l 8G /swapfile
-          sudo chmod 600 /swapfile
-          sudo mkswap /swapfile
-          sudo swapon /swapfile
+          sudo fallocate -l 8G /mnt/swapfile
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
 
       - uses: actions/setup-python@v5
         with:
