@@ -43,6 +43,13 @@ jobs:
           # Seed the dependency cache even when the job dies (OOM debugging).
           cache-on-failure: true
 
+      # Fast, blender-free checks first: generator unit tests + types.
+      - name: Generator tests and mypy
+        run: |
+          pip install -r requirements-dev.txt
+          python -m pytest gen/tests -q
+          python -m mypy
+
       - name: System libraries for headless blender
         run: |
           sudo apt-get update

@@ -1,0 +1,3 @@
+# Generator test/lint tooling (no blender needed; see gen/tests).
+pytest
+mypy
