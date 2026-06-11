@@ -5,6 +5,12 @@ cd "$(dirname "$0")"
 
 ./ensure-venv.sh
 
+# PYO3_PYTHON is a stable path into .venv, so its value doesn't change when
+# the pinned python version does. pyo3 only regenerates its interpreter
+# config when a watched env var changes value, so carry the version in the
+# signature — otherwise a python bump links against a stale libpython.
+export PYO3_ENVIRONMENT_SIGNATURE="cpython-$(cat .python-version)"
+
 # The test embeds the venv's python, so build for the wheel's architecture
 # (the rust host triple may differ, e.g. rosetta rustup on arm64). When the
 # host already matches, skip --target so tests share artifacts with plain
