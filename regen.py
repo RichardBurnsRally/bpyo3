@@ -51,4 +51,6 @@ if addon_utils.enable("rbr_track_addon", default_set=False, persistent=False) is
     raise RuntimeError("failed to enable rbr_track_addon")
 
 bpy.ops.wm.open_mainfile(filepath=os.path.join(ROOT, "gen.blend"))
-runpy.run_path(os.path.join(ROOT, "generate.py"), run_name="__main__")
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+runpy.run_module("gen", run_name="__main__")
