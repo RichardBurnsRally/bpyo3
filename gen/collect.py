@@ -44,7 +44,6 @@ from gen.patches import (
     DUMMY_ENUM_KEYS,
     EXPECTED_BLENDER_VERSION,
     NODE_TYPES,
-    NULLABILITY_OVERRIDES,
     TYPE_DIRECTED_PAIRS,
 )
 
@@ -280,7 +279,7 @@ def fill_props(state: CollectedState, trait: Trait) -> None:
     py_struct = state.py_struct_by_identifier[trait.pyid]
     for prop in py_struct.properties:
         optional = not (prop.is_never_none or prop.default is not None or prop.is_readonly)
-        optional = NULLABILITY_OVERRIDES.get((trait.pyid, prop.identifier), optional)
+        optional = patches.nullability(trait.pyid, prop.identifier, optional)
         prop_type = determine_prop_type(state, prop)
         trait.props.append(Prop(
             pyid=prop.identifier,

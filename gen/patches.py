@@ -196,6 +196,12 @@ NULLABILITY_OVERRIDES: Dict[Tuple[str, str], bool] = {
     ("DepsgraphObjectInstance", "instance_object"): True,
 }
 
+def nullability(struct_pyid: str, prop_pyid: str, heuristic: bool) -> bool:
+    """The final nullability decision for a property: the RNA-derived
+    heuristic unless explicitly overridden."""
+    return NULLABILITY_OVERRIDES.get((struct_pyid, prop_pyid), heuristic)
+
+
 IGNORE_ARRAY_LENGTHS: Set[SomeProp] = set([
     SomeProp("MeshPolygon", "vertices"),
     SomeProp("Image", "pixels"),

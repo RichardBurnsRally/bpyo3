@@ -468,6 +468,60 @@ def type_file_path(type_name: str, output_dir: str, module_names: List[str]) -> 
     file_path = os.path.join(output_dir, f"{module_name}.rs")
     return file_path, module_name
 
+def write_some_enum(writer: RustWriter, trait: Trait, reachable_types: Dict[str, SomeType]) -> None:
+    """Generate the SomeX closed-subtype enum (plus Unknown) for a trait."""
+    with writer.block(f"pub enum Some{trait.pyid}<'py> {{"):
+        for impl_pyid in sorted(trait.concrete_impl_pyids):
+            writer.write(f"{impl_pyid}({impl_pyid}<'py>),")
+        writer.write("/// A subtype these bindings don't know (e.g. from an addon).")
+        writer.write("Unknown(Bound<'py, PyAny>),")
+    for trait_pyid in trait.trait_pyids:
+        other = reachable_types[trait_pyid]
+        assert isinstance(other, Trait)
+        # Only impl IsX trait if other has multiple concrete implementations
+        if len(other.concrete_impl_pyids) > 1:
+            writer.write(f"impl<'py> Is{other.pyid}<'py> for Some{trait.pyid}<'py> {{}}")
+    with writer.block(f"impl<'py> Some{trait.pyid}<'py> {{"):
+        with writer.block("fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {"):
+            with writer.block("let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[", close="];"):
+                for impl_pyid in sorted(trait.concrete_impl_pyids):
+                    writer.write(f"(\"{impl_pyid}\", |b| Self::{impl_pyid}({impl_pyid}::unchecked_from_bound(b))),")
+            writer.write("let typ: String = raw.get_type().name()?.extract()?;")
+            with writer.block("for (name, ctor) in variants {"):
+                with writer.block("if typ == *name {"):
+                    writer.write("return Ok(ctor(raw));")
+            writer.write("// Python-defined subclasses (e.g. addon types) don't match by")
+            writer.write("// exact name; fall back to isinstance against bpy.types.")
+            with writer.block("if let Ok(types) = raw.py().import(\"bpy\").and_then(|m| m.getattr(\"types\")) {"):
+                with writer.block("for (name, ctor) in variants {"):
+                    with writer.block("if let Ok(cls) = types.getattr(*name) {"):
+                        with writer.block("if raw.is_instance(&cls).unwrap_or(false) {"):
+                            writer.write("return Ok(ctor(raw));")
+            writer.write("Ok(Self::Unknown(raw))")
+    with writer.block(f"impl<'py> BpyStruct<'py> for Some{trait.pyid}<'py> {{"):
+        writer.write(f"const PYTHON_TYPE: &'static str = \"{trait.pyid}\";")
+        with writer.block("fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {"):
+            writer.write("Self::from_bound_checked(raw).unwrap()")
+        with writer.block("fn bound(&self) -> &Bound<'py, PyAny> {"):
+            with writer.block("match self {"):
+                for impl_pyid in sorted(trait.concrete_impl_pyids):
+                    writer.write(f"Self::{impl_pyid}(x) => x.bound(),")
+                writer.write("Self::Unknown(b) => b,")
+    with writer.block(f"impl<'py> IntoPyObject<'py> for Some{trait.pyid}<'py> {{"):
+        writer.write("type Target = PyAny;")
+        writer.write("type Output = Bound<'py, Self::Target>;")
+        writer.write("type Error = PyErr;")
+        with writer.block("fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {"):
+            with writer.block("match self {"):
+                for impl_pyid in sorted(trait.concrete_impl_pyids):
+                    writer.write(f"Self::{impl_pyid}(x) => x.into_pyobject(py),")
+                writer.write("Self::Unknown(b) => Ok(b),")
+    with writer.block(f"impl<'py> FromPyObject<'_, 'py> for Some{trait.pyid}<'py> {{"):
+        writer.write("type Error = PyErr;")
+        with writer.block("fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {"):
+            writer.write("Self::from_bound_checked(ob.to_owned())")
+
+
 @dataclass
 class GenState:
     """The collected (and patched) state that emission consumes."""
@@ -568,56 +622,7 @@ def generate(output_dir: str, state: GenState) -> None:
                     write_indexed_node(writer, trait)
                 # SomeX types - only generate when there are multiple concrete implementations
                 if trait.pyid in state.traits_reached_by_prop and len(trait.concrete_impl_pyids) > 1:
-                    with writer.block(f"pub enum Some{trait.pyid}<'py> {{"):
-                        for impl_pyid in sorted(trait.concrete_impl_pyids):
-                            writer.write(f"{impl_pyid}({impl_pyid}<'py>),")
-                        writer.write("/// A subtype these bindings don't know (e.g. from an addon).")
-                        writer.write("Unknown(Bound<'py, PyAny>),")
-                    for trait_pyid in trait.trait_pyids:
-                        other = state.reachable_types[trait_pyid]
-                        assert isinstance(other, Trait)
-                        # Only impl IsX trait if other has multiple concrete implementations
-                        if len(other.concrete_impl_pyids) > 1:
-                            writer.write(f"impl<'py> Is{other.pyid}<'py> for Some{trait.pyid}<'py> {{}}")
-                    with writer.block(f"impl<'py> Some{trait.pyid}<'py> {{"):
-                        with writer.block("fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {"):
-                            with writer.block("let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[", close="];"):
-                                for impl_pyid in sorted(trait.concrete_impl_pyids):
-                                    writer.write(f"(\"{impl_pyid}\", |b| Self::{impl_pyid}({impl_pyid}::unchecked_from_bound(b))),")
-                            writer.write("let typ: String = raw.get_type().name()?.extract()?;")
-                            with writer.block("for (name, ctor) in variants {"):
-                                with writer.block("if typ == *name {"):
-                                    writer.write("return Ok(ctor(raw));")
-                            writer.write("// Python-defined subclasses (e.g. addon types) don't match by")
-                            writer.write("// exact name; fall back to isinstance against bpy.types.")
-                            with writer.block("if let Ok(types) = raw.py().import(\"bpy\").and_then(|m| m.getattr(\"types\")) {"):
-                                with writer.block("for (name, ctor) in variants {"):
-                                    with writer.block("if let Ok(cls) = types.getattr(*name) {"):
-                                        with writer.block("if raw.is_instance(&cls).unwrap_or(false) {"):
-                                            writer.write("return Ok(ctor(raw));")
-                            writer.write("Ok(Self::Unknown(raw))")
-                    with writer.block(f"impl<'py> BpyStruct<'py> for Some{trait.pyid}<'py> {{"):
-                        writer.write(f"const PYTHON_TYPE: &'static str = \"{trait.pyid}\";")
-                        with writer.block("fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {"):
-                            writer.write("Self::from_bound_checked(raw).unwrap()")
-                        with writer.block("fn bound(&self) -> &Bound<'py, PyAny> {"):
-                            with writer.block("match self {"):
-                                for impl_pyid in sorted(trait.concrete_impl_pyids):
-                                    writer.write(f"Self::{impl_pyid}(x) => x.bound(),")
-                                writer.write("Self::Unknown(b) => b,")
-                    with writer.block(f"impl<'py> IntoPyObject<'py> for Some{trait.pyid}<'py> {{"):
-                        writer.write("type Target = PyAny;")
-                        writer.write("type Output = Bound<'py, Self::Target>;")
-                        writer.write("type Error = PyErr;")
-                        with writer.block("fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {"):
-                            with writer.block("match self {"):
-                                for impl_pyid in sorted(trait.concrete_impl_pyids):
-                                    writer.write(f"Self::{impl_pyid}(x) => x.into_pyobject(py),")
-                                writer.write("Self::Unknown(b) => Ok(b),")
-                    with writer.block(f"impl<'py> FromPyObject<'_, 'py> for Some{trait.pyid}<'py> {{"):
-                        writer.write("type Error = PyErr;")
-                        with writer.block("fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {"):
-                            writer.write("Self::from_bound_checked(ob.to_owned())")
+                    write_some_enum(writer, trait, state.reachable_types)
 
                 # Write IsBpyPropCollection impls for this type
                 if trait.pyid in collection_impls_by_type:
