@@ -184,6 +184,50 @@ impl BpyPropCollectionTarget for GetBoneTarget {
             Self::Length(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseConnect(_) => TargetValuesMut::Staged,
+            Self::UseInheritRotation(_) => TargetValuesMut::Staged,
+            Self::UseEnvelopeMultiply(_) => TargetValuesMut::Staged,
+            Self::UseDeform(_) => TargetValuesMut::Staged,
+            Self::UseLocalLocation(_) => TargetValuesMut::Staged,
+            Self::UseRelativeParent(_) => TargetValuesMut::Staged,
+            Self::ShowWire(_) => TargetValuesMut::Staged,
+            Self::UseCyclicOffset(_) => TargetValuesMut::Staged,
+            Self::HideSelect(_) => TargetValuesMut::Staged,
+            Self::EnvelopeDistance(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::EnvelopeWeight(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::HeadRadius(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::TailRadius(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BboneSegments(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::BboneX(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BboneZ(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BboneHandleUseScaleStart(_) => TargetValuesMut::Staged,
+            Self::BboneHandleUseEaseStart(_) => TargetValuesMut::Staged,
+            Self::BboneHandleUseScaleEnd(_) => TargetValuesMut::Staged,
+            Self::BboneHandleUseEaseEnd(_) => TargetValuesMut::Staged,
+            Self::BboneRollin(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BboneRollout(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseEndrollAsInroll(_) => TargetValuesMut::Staged,
+            Self::BboneCurveinx(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BboneCurveinz(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BboneCurveoutx(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BboneCurveoutz(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BboneEasein(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BboneEaseout(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseScaleEasing(_) => TargetValuesMut::Staged,
+            Self::BboneScalein(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::BboneScaleout(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::Matrix(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::MatrixLocal(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::Tail(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::TailLocal(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Head(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::HeadLocal(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Length(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseConnect(v) => {
@@ -542,6 +586,42 @@ impl BpyPropCollectionTarget for SetBoneTarget {
             Self::BboneScalein(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::BboneScaleout(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseInheritRotation(_) => TargetValuesMut::Staged,
+            Self::UseEnvelopeMultiply(_) => TargetValuesMut::Staged,
+            Self::UseDeform(_) => TargetValuesMut::Staged,
+            Self::UseLocalLocation(_) => TargetValuesMut::Staged,
+            Self::UseRelativeParent(_) => TargetValuesMut::Staged,
+            Self::ShowWire(_) => TargetValuesMut::Staged,
+            Self::UseCyclicOffset(_) => TargetValuesMut::Staged,
+            Self::HideSelect(_) => TargetValuesMut::Staged,
+            Self::EnvelopeDistance(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::EnvelopeWeight(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::HeadRadius(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::TailRadius(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BboneSegments(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::BboneX(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BboneZ(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BboneHandleUseScaleStart(_) => TargetValuesMut::Staged,
+            Self::BboneHandleUseEaseStart(_) => TargetValuesMut::Staged,
+            Self::BboneHandleUseScaleEnd(_) => TargetValuesMut::Staged,
+            Self::BboneHandleUseEaseEnd(_) => TargetValuesMut::Staged,
+            Self::BboneRollin(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BboneRollout(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseEndrollAsInroll(_) => TargetValuesMut::Staged,
+            Self::BboneCurveinx(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BboneCurveinz(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BboneCurveoutx(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BboneCurveoutz(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BboneEasein(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BboneEaseout(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseScaleEasing(_) => TargetValuesMut::Staged,
+            Self::BboneScalein(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::BboneScaleout(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Hide(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

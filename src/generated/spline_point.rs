@@ -60,6 +60,17 @@ impl BpyPropCollectionTarget for GetSplinePointTarget {
             Self::Radius(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::Co(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Weight(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Tilt(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::WeightSoftbody(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Radius(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Select(v) => {
@@ -135,6 +146,17 @@ impl BpyPropCollectionTarget for SetSplinePointTarget {
             Self::Tilt(v) => TargetValues::F32(v.as_slice()),
             Self::WeightSoftbody(v) => TargetValues::F32(v.as_slice()),
             Self::Radius(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::Co(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Weight(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Tilt(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::WeightSoftbody(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Radius(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

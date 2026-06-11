@@ -56,6 +56,18 @@ impl BpyPropCollectionTarget for GetDepsgraphObjectInstanceTarget {
             Self::Uv(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ShowSelf(_) => TargetValuesMut::Staged,
+            Self::ShowParticles(_) => TargetValuesMut::Staged,
+            Self::IsInstance(_) => TargetValuesMut::Staged,
+            Self::PersistentId(v) => TargetValuesMut::I32(v.as_mut_slice().as_flattened_mut()),
+            Self::RandomId(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::MatrixWorld(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::Orco(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Uv(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowSelf(v) => {
@@ -123,6 +135,9 @@ impl BpyPropCollectionTarget for SetDepsgraphObjectInstanceTarget {
         panic!("should be impossible")
     }
     fn values(&self) -> TargetValues<'_> {
+        panic!("should be impossible")
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
         panic!("should be impossible")
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

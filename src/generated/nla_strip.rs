@@ -127,6 +127,34 @@ impl BpyPropCollectionTarget for GetNlaStripTarget {
             Self::UseSyncLength(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::FrameStart(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameEnd(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameStartRaw(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameEndRaw(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameStartUi(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameEndUi(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BlendIn(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BlendOut(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseAutoBlend(_) => TargetValuesMut::Staged,
+            Self::ActionSlotHandle(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ActionFrameStart(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ActionFrameEnd(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Repeat(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Scale(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Influence(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::StripTime(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseAnimatedInfluence(_) => TargetValuesMut::Staged,
+            Self::UseAnimatedTime(_) => TargetValuesMut::Staged,
+            Self::UseAnimatedTimeCyclic(_) => TargetValuesMut::Staged,
+            Self::Active(_) => TargetValuesMut::Staged,
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::UseReverse(_) => TargetValuesMut::Staged,
+            Self::UseSyncLength(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameStart(v) => {
@@ -353,6 +381,33 @@ impl BpyPropCollectionTarget for SetNlaStripTarget {
             Self::Mute(v) => TargetValues::Bool(v.as_slice()),
             Self::UseReverse(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSyncLength(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::FrameStart(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameEnd(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameStartRaw(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameEndRaw(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameStartUi(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameEndUi(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BlendIn(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BlendOut(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseAutoBlend(_) => TargetValuesMut::Staged,
+            Self::ActionSlotHandle(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ActionFrameStart(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ActionFrameEnd(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Repeat(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Scale(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Influence(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::StripTime(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseAnimatedInfluence(_) => TargetValuesMut::Staged,
+            Self::UseAnimatedTime(_) => TargetValuesMut::Staged,
+            Self::UseAnimatedTimeCyclic(_) => TargetValuesMut::Staged,
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::UseReverse(_) => TargetValuesMut::Staged,
+            Self::UseSyncLength(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

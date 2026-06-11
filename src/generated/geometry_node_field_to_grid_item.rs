@@ -38,6 +38,12 @@ impl BpyPropCollectionTarget for GetGeometryNodeFieldToGridItemTarget {
             Self::Identifier(v) => TargetValues::I32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Color(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Identifier(v) => TargetValuesMut::I32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Color(v) => {
@@ -62,6 +68,9 @@ impl BpyPropCollectionTarget for SetGeometryNodeFieldToGridItemTarget {
         panic!("should be impossible")
     }
     fn values(&self) -> TargetValues<'_> {
+        panic!("should be impossible")
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
         panic!("should be impossible")
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

@@ -44,6 +44,13 @@ impl BpyPropCollectionTarget for GetMovieTrackingPlaneMarkerTarget {
             Self::Mute(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Frame(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Corners(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::Mute(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Frame(v) => {
@@ -84,6 +91,13 @@ impl BpyPropCollectionTarget for SetMovieTrackingPlaneMarkerTarget {
             Self::Frame(v) => TargetValues::I32(v.as_slice()),
             Self::Corners(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
             Self::Mute(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Frame(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Corners(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::Mute(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

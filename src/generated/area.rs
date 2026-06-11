@@ -48,6 +48,15 @@ impl BpyPropCollectionTarget for GetAreaTarget {
             Self::Height(v) => TargetValues::U32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ShowMenus(_) => TargetValuesMut::Staged,
+            Self::X(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Y(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Width(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::Height(v) => TargetValuesMut::U32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowMenus(v) => {
@@ -97,6 +106,11 @@ impl BpyPropCollectionTarget for SetAreaTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::ShowMenus(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ShowMenus(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

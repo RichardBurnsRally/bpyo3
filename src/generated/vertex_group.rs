@@ -39,6 +39,12 @@ impl BpyPropCollectionTarget for GetVertexGroupTarget {
             Self::Index(v) => TargetValues::U32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::LockWeight(_) => TargetValuesMut::Staged,
+            Self::Index(v) => TargetValuesMut::U32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::LockWeight(v) => {
@@ -67,6 +73,11 @@ impl BpyPropCollectionTarget for SetVertexGroupTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::LockWeight(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::LockWeight(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

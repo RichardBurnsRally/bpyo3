@@ -59,6 +59,19 @@ impl BpyPropCollectionTarget for GetMeshLoopTriangleTarget {
             Self::UseSmooth(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Vertices(v) => TargetValuesMut::U32(v.as_mut_slice().as_flattened_mut()),
+            Self::Loops(v) => TargetValuesMut::U32(v.as_mut_slice().as_flattened_mut()),
+            Self::PolygonIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::Normal(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::SplitNormals(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::Area(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Index(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::MaterialIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::UseSmooth(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Vertices(v) => {
@@ -133,6 +146,9 @@ impl BpyPropCollectionTarget for SetMeshLoopTriangleTarget {
         panic!("should be impossible")
     }
     fn values(&self) -> TargetValues<'_> {
+        panic!("should be impossible")
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
         panic!("should be impossible")
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

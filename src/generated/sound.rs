@@ -43,6 +43,13 @@ impl BpyPropCollectionTarget for GetSoundTarget {
             Self::Samplerate(v) => TargetValues::I32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseMemoryCache(_) => TargetValuesMut::Staged,
+            Self::UseMono(_) => TargetValuesMut::Staged,
+            Self::Samplerate(v) => TargetValuesMut::I32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseMemoryCache(v) => {
@@ -80,6 +87,12 @@ impl BpyPropCollectionTarget for SetSoundTarget {
         match self {
             Self::UseMemoryCache(v) => TargetValues::Bool(v.as_slice()),
             Self::UseMono(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseMemoryCache(_) => TargetValuesMut::Staged,
+            Self::UseMono(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

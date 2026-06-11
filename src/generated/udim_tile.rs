@@ -61,6 +61,18 @@ impl BpyPropCollectionTarget for GetUDIMTileTarget {
             Self::GeneratedColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Number(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Size(v) => TargetValuesMut::I32(v.as_mut_slice().as_flattened_mut()),
+            Self::Channels(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::GeneratedWidth(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::GeneratedHeight(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseGeneratedFloat(_) => TargetValuesMut::Staged,
+            Self::IsGeneratedTile(_) => TargetValuesMut::Staged,
+            Self::GeneratedColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Number(v) => {
@@ -139,6 +151,15 @@ impl BpyPropCollectionTarget for SetUDIMTileTarget {
             Self::GeneratedHeight(v) => TargetValues::I32(v.as_slice()),
             Self::UseGeneratedFloat(v) => TargetValues::Bool(v.as_slice()),
             Self::GeneratedColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Number(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::GeneratedWidth(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::GeneratedHeight(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseGeneratedFloat(_) => TargetValuesMut::Staged,
+            Self::GeneratedColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

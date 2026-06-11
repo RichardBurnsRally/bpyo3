@@ -48,6 +48,14 @@ impl BpyPropCollectionTarget for GetShaderFxTarget {
             Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ShowViewport(_) => TargetValuesMut::Staged,
+            Self::ShowRender(_) => TargetValuesMut::Staged,
+            Self::ShowInEditmode(_) => TargetValuesMut::Staged,
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowViewport(v) => {
@@ -96,6 +104,14 @@ impl BpyPropCollectionTarget for SetShaderFxTarget {
             Self::ShowRender(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowInEditmode(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ShowViewport(_) => TargetValuesMut::Staged,
+            Self::ShowRender(_) => TargetValuesMut::Staged,
+            Self::ShowInEditmode(_) => TargetValuesMut::Staged,
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

@@ -93,6 +93,26 @@ impl BpyPropCollectionTarget for GetSplineTarget {
             Self::CharacterIndex(v) => TargetValues::U32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::PointCountU(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::PointCountV(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::OrderU(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::OrderV(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ResolutionU(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ResolutionV(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseCyclicU(_) => TargetValuesMut::Staged,
+            Self::UseCyclicV(_) => TargetValuesMut::Staged,
+            Self::UseEndpointU(_) => TargetValuesMut::Staged,
+            Self::UseEndpointV(_) => TargetValuesMut::Staged,
+            Self::UseBezierU(_) => TargetValuesMut::Staged,
+            Self::UseBezierV(_) => TargetValuesMut::Staged,
+            Self::UseSmooth(_) => TargetValuesMut::Staged,
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::MaterialIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::CharacterIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::PointCountU(v) => {
@@ -243,6 +263,23 @@ impl BpyPropCollectionTarget for SetSplineTarget {
             Self::UseSmooth(v) => TargetValues::Bool(v.as_slice()),
             Self::Hide(v) => TargetValues::Bool(v.as_slice()),
             Self::MaterialIndex(v) => TargetValues::U32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::OrderU(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::OrderV(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ResolutionU(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ResolutionV(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseCyclicU(_) => TargetValuesMut::Staged,
+            Self::UseCyclicV(_) => TargetValuesMut::Staged,
+            Self::UseEndpointU(_) => TargetValuesMut::Staged,
+            Self::UseEndpointV(_) => TargetValuesMut::Staged,
+            Self::UseBezierU(_) => TargetValuesMut::Staged,
+            Self::UseBezierV(_) => TargetValuesMut::Staged,
+            Self::UseSmooth(_) => TargetValuesMut::Staged,
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::MaterialIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

@@ -68,6 +68,19 @@ impl BpyPropCollectionTarget for GetGreasePencilTarget {
             Self::OnionFactor(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseAutolockLayers(_) => TargetValuesMut::Staged,
+            Self::GhostBeforeRange(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::GhostAfterRange(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseGhostCustomColors(_) => TargetValuesMut::Staged,
+            Self::BeforeColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::AfterColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::UseOnionFade(_) => TargetValuesMut::Staged,
+            Self::UseOnionLoop(_) => TargetValuesMut::Staged,
+            Self::OnionFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseAutolockLayers(v) => {
@@ -161,6 +174,19 @@ impl BpyPropCollectionTarget for SetGreasePencilTarget {
             Self::UseOnionFade(v) => TargetValues::Bool(v.as_slice()),
             Self::UseOnionLoop(v) => TargetValues::Bool(v.as_slice()),
             Self::OnionFactor(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseAutolockLayers(_) => TargetValuesMut::Staged,
+            Self::GhostBeforeRange(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::GhostAfterRange(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseGhostCustomColors(_) => TargetValuesMut::Staged,
+            Self::BeforeColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::AfterColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::UseOnionFade(_) => TargetValuesMut::Staged,
+            Self::UseOnionLoop(_) => TargetValuesMut::Staged,
+            Self::OnionFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

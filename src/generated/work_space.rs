@@ -48,6 +48,14 @@ impl BpyPropCollectionTarget for GetWorkSpaceTarget {
             Self::ActiveAddon(v) => TargetValues::I32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UsePinScene(_) => TargetValuesMut::Staged,
+            Self::UseFilterByOwner(_) => TargetValuesMut::Staged,
+            Self::UseSceneTimeSync(_) => TargetValuesMut::Staged,
+            Self::ActiveAddon(v) => TargetValuesMut::I32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UsePinScene(v) => {
@@ -96,6 +104,14 @@ impl BpyPropCollectionTarget for SetWorkSpaceTarget {
             Self::UseFilterByOwner(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSceneTimeSync(v) => TargetValues::Bool(v.as_slice()),
             Self::ActiveAddon(v) => TargetValues::I32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UsePinScene(_) => TargetValuesMut::Staged,
+            Self::UseFilterByOwner(_) => TargetValuesMut::Staged,
+            Self::UseSceneTimeSync(_) => TargetValuesMut::Staged,
+            Self::ActiveAddon(v) => TargetValuesMut::I32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

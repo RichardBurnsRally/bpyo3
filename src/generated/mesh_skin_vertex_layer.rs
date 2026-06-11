@@ -30,6 +30,9 @@ impl BpyPropCollectionTarget for GetMeshSkinVertexLayerTarget {
     fn values(&self) -> TargetValues<'_> {
         panic!("should be impossible")
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        panic!("should be impossible")
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         panic!("should be impossible")
     }
@@ -39,6 +42,9 @@ impl BpyPropCollectionTarget for SetMeshSkinVertexLayerTarget {
         panic!("should be impossible")
     }
     fn values(&self) -> TargetValues<'_> {
+        panic!("should be impossible")
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
         panic!("should be impossible")
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

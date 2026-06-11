@@ -43,6 +43,13 @@ impl BpyPropCollectionTarget for GetCurvePointTarget {
             Self::Index(v) => TargetValues::U32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Position(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Radius(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Index(v) => TargetValuesMut::U32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Position(v) => {
@@ -80,6 +87,12 @@ impl BpyPropCollectionTarget for SetCurvePointTarget {
         match self {
             Self::Position(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Radius(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Position(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Radius(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

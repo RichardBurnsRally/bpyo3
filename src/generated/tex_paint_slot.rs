@@ -38,6 +38,12 @@ impl BpyPropCollectionTarget for GetTexPaintSlotTarget {
             Self::IsValid(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IconValue(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::IsValid(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IconValue(v) => {
@@ -62,6 +68,9 @@ impl BpyPropCollectionTarget for SetTexPaintSlotTarget {
         panic!("should be impossible")
     }
     fn values(&self) -> TargetValues<'_> {
+        panic!("should be impossible")
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
         panic!("should be impossible")
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

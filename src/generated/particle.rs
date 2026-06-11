@@ -86,6 +86,24 @@ impl BpyPropCollectionTarget for GetParticleTarget {
             Self::IsVisible(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Location(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Velocity(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::AngularVelocity(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Rotation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::PrevLocation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::PrevVelocity(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::PrevAngularVelocity(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::PrevRotation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::BirthTime(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Lifetime(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::DieTime(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Size(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::IsExist(_) => TargetValuesMut::Staged,
+            Self::IsVisible(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Location(v) => {
@@ -220,6 +238,22 @@ impl BpyPropCollectionTarget for SetParticleTarget {
             Self::Lifetime(v) => TargetValues::F32(v.as_slice()),
             Self::DieTime(v) => TargetValues::F32(v.as_slice()),
             Self::Size(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Location(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Velocity(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::AngularVelocity(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Rotation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::PrevLocation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::PrevVelocity(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::PrevAngularVelocity(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::PrevRotation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::BirthTime(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Lifetime(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::DieTime(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Size(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

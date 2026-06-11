@@ -52,6 +52,15 @@ impl BpyPropCollectionTarget for GetCurvesTarget {
             Self::SurfaceCollisionDistance(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseMirrorX(_) => TargetValuesMut::Staged,
+            Self::UseMirrorY(_) => TargetValuesMut::Staged,
+            Self::UseMirrorZ(_) => TargetValuesMut::Staged,
+            Self::UseSculptCollision(_) => TargetValuesMut::Staged,
+            Self::SurfaceCollisionDistance(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseMirrorX(v) => {
@@ -109,6 +118,15 @@ impl BpyPropCollectionTarget for SetCurvesTarget {
             Self::UseMirrorZ(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSculptCollision(v) => TargetValues::Bool(v.as_slice()),
             Self::SurfaceCollisionDistance(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseMirrorX(_) => TargetValuesMut::Staged,
+            Self::UseMirrorY(_) => TargetValuesMut::Staged,
+            Self::UseMirrorZ(_) => TargetValuesMut::Staged,
+            Self::UseSculptCollision(_) => TargetValuesMut::Staged,
+            Self::SurfaceCollisionDistance(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

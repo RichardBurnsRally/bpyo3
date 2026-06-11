@@ -107,6 +107,31 @@ impl BpyPropCollectionTarget for GetImageTarget {
             Self::SeamMargin(v) => TargetValues::I32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseViewAsRender(_) => TargetValuesMut::Staged,
+            Self::UseDeinterlace(_) => TargetValuesMut::Staged,
+            Self::UseMultiview(_) => TargetValuesMut::Staged,
+            Self::IsStereo3D(_) => TargetValuesMut::Staged,
+            Self::IsMultiview(_) => TargetValuesMut::Staged,
+            Self::IsDirty(_) => TargetValuesMut::Staged,
+            Self::GeneratedWidth(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::GeneratedHeight(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseGeneratedFloat(_) => TargetValuesMut::Staged,
+            Self::GeneratedColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::DisplayAspect(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::HasData(_) => TargetValuesMut::Staged,
+            Self::Depth(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::Size(v) => TargetValuesMut::I32(v.as_mut_slice().as_flattened_mut()),
+            Self::Resolution(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::FrameDuration(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::Pixels(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Channels(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::IsFloat(_) => TargetValuesMut::Staged,
+            Self::UseHalfPrecision(_) => TargetValuesMut::Staged,
+            Self::SeamMargin(v) => TargetValuesMut::I32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseViewAsRender(v) => {
@@ -290,6 +315,22 @@ impl BpyPropCollectionTarget for SetImageTarget {
             Self::Pixels(v) => TargetValues::F32(v.as_slice()),
             Self::UseHalfPrecision(v) => TargetValues::Bool(v.as_slice()),
             Self::SeamMargin(v) => TargetValues::I32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseViewAsRender(_) => TargetValuesMut::Staged,
+            Self::UseDeinterlace(_) => TargetValuesMut::Staged,
+            Self::UseMultiview(_) => TargetValuesMut::Staged,
+            Self::GeneratedWidth(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::GeneratedHeight(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseGeneratedFloat(_) => TargetValuesMut::Staged,
+            Self::GeneratedColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::DisplayAspect(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Resolution(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Pixels(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseHalfPrecision(_) => TargetValuesMut::Staged,
+            Self::SeamMargin(v) => TargetValuesMut::I32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

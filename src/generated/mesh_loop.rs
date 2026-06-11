@@ -55,6 +55,17 @@ impl BpyPropCollectionTarget for GetMeshLoopTarget {
             Self::Bitangent(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::VertexIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::EdgeIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::Index(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::Normal(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Tangent(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::BitangentSign(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Bitangent(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::VertexIndex(v) => {
@@ -120,6 +131,12 @@ impl BpyPropCollectionTarget for SetMeshLoopTarget {
         match self {
             Self::VertexIndex(v) => TargetValues::U32(v.as_slice()),
             Self::EdgeIndex(v) => TargetValues::U32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::VertexIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::EdgeIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

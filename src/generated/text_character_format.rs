@@ -56,6 +56,16 @@ impl BpyPropCollectionTarget for GetTextCharacterFormatTarget {
             Self::Kerning(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseBold(_) => TargetValuesMut::Staged,
+            Self::UseItalic(_) => TargetValuesMut::Staged,
+            Self::UseUnderline(_) => TargetValuesMut::Staged,
+            Self::UseSmallCaps(_) => TargetValuesMut::Staged,
+            Self::MaterialIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::Kerning(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseBold(v) => {
@@ -122,6 +132,16 @@ impl BpyPropCollectionTarget for SetTextCharacterFormatTarget {
             Self::UseSmallCaps(v) => TargetValues::Bool(v.as_slice()),
             Self::MaterialIndex(v) => TargetValues::U32(v.as_slice()),
             Self::Kerning(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseBold(_) => TargetValuesMut::Staged,
+            Self::UseItalic(_) => TargetValuesMut::Staged,
+            Self::UseUnderline(_) => TargetValuesMut::Staged,
+            Self::UseSmallCaps(_) => TargetValuesMut::Staged,
+            Self::MaterialIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::Kerning(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

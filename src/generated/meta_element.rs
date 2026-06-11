@@ -76,6 +76,21 @@ impl BpyPropCollectionTarget for GetMetaElementTarget {
             Self::Hide(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Co(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Rotation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Radius(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::SizeX(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::SizeY(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::SizeZ(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Stiffness(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseNegative(_) => TargetValuesMut::Staged,
+            Self::UseScaleStiffness(_) => TargetValuesMut::Staged,
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::Hide(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Co(v) => {
@@ -187,6 +202,21 @@ impl BpyPropCollectionTarget for SetMetaElementTarget {
             Self::UseScaleStiffness(v) => TargetValues::Bool(v.as_slice()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
             Self::Hide(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Co(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Rotation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Radius(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::SizeX(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::SizeY(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::SizeZ(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Stiffness(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseNegative(_) => TargetValuesMut::Staged,
+            Self::UseScaleStiffness(_) => TargetValuesMut::Staged,
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::Hide(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

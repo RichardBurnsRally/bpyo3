@@ -40,6 +40,12 @@ impl BpyPropCollectionTarget for GetAnnotationFrameTarget {
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::FrameNumber(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Select(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameNumber(v) => {
@@ -70,6 +76,12 @@ impl BpyPropCollectionTarget for SetAnnotationFrameTarget {
         match self {
             Self::FrameNumber(v) => TargetValues::I32(v.as_slice()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::FrameNumber(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Select(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

@@ -63,6 +63,18 @@ impl BpyPropCollectionTarget for GetMovieTrackingMarkerTarget {
             Self::IsKeyed(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Co(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Frame(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::PatternCorners(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::PatternBoundBox(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::SearchMin(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::SearchMax(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::IsKeyed(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Co(v) => {
@@ -147,6 +159,17 @@ impl BpyPropCollectionTarget for SetMovieTrackingMarkerTarget {
             Self::SearchMin(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::SearchMax(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::IsKeyed(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Co(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Frame(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::PatternCorners(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::SearchMin(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::SearchMax(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::IsKeyed(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

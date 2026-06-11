@@ -47,6 +47,15 @@ impl BpyPropCollectionTarget for GetWindowTarget {
             Self::SupportHdrColor(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::X(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Y(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Width(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::Height(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::SupportHdrColor(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::X(v) => {
@@ -92,6 +101,9 @@ impl BpyPropCollectionTarget for SetWindowTarget {
         panic!("should be impossible")
     }
     fn values(&self) -> TargetValues<'_> {
+        panic!("should be impossible")
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
         panic!("should be impossible")
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

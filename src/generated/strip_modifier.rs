@@ -48,6 +48,14 @@ impl BpyPropCollectionTarget for GetStripModifierTarget {
             Self::IsActive(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::Enable(_) => TargetValuesMut::Staged,
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
+            Self::IsActive(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Mute(v) => {
@@ -96,6 +104,14 @@ impl BpyPropCollectionTarget for SetStripModifierTarget {
             Self::Enable(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
             Self::IsActive(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::Enable(_) => TargetValuesMut::Staged,
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
+            Self::IsActive(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

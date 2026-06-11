@@ -72,6 +72,21 @@ impl BpyPropCollectionTarget for GetPointCacheItemTarget {
             Self::UseLibraryPath(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::FrameStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameEnd(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameStep(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Index(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::IsBaked(_) => TargetValuesMut::Staged,
+            Self::IsBaking(_) => TargetValuesMut::Staged,
+            Self::UseDiskCache(_) => TargetValuesMut::Staged,
+            Self::IsOutdated(_) => TargetValuesMut::Staged,
+            Self::IsFrameSkip(_) => TargetValuesMut::Staged,
+            Self::UseExternal(_) => TargetValuesMut::Staged,
+            Self::UseLibraryPath(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameStart(v) => {
@@ -175,6 +190,17 @@ impl BpyPropCollectionTarget for SetPointCacheItemTarget {
             Self::UseDiskCache(v) => TargetValues::Bool(v.as_slice()),
             Self::UseExternal(v) => TargetValues::Bool(v.as_slice()),
             Self::UseLibraryPath(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::FrameStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameEnd(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameStep(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Index(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseDiskCache(_) => TargetValuesMut::Staged,
+            Self::UseExternal(_) => TargetValuesMut::Staged,
+            Self::UseLibraryPath(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

@@ -41,6 +41,13 @@ impl BpyPropCollectionTarget for GetStripElementTarget {
             Self::OrigFps(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::OrigWidth(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::OrigHeight(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::OrigFps(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::OrigWidth(v) => {
@@ -72,6 +79,9 @@ impl BpyPropCollectionTarget for SetStripElementTarget {
         panic!("should be impossible")
     }
     fn values(&self) -> TargetValues<'_> {
+        panic!("should be impossible")
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
         panic!("should be impossible")
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

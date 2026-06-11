@@ -41,6 +41,13 @@ impl BpyPropCollectionTarget for GetDepsgraphUpdateTarget {
             Self::IsUpdatedShading(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsUpdatedTransform(_) => TargetValuesMut::Staged,
+            Self::IsUpdatedGeometry(_) => TargetValuesMut::Staged,
+            Self::IsUpdatedShading(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsUpdatedTransform(v) => {
@@ -72,6 +79,9 @@ impl BpyPropCollectionTarget for SetDepsgraphUpdateTarget {
         panic!("should be impossible")
     }
     fn values(&self) -> TargetValues<'_> {
+        panic!("should be impossible")
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
         panic!("should be impossible")
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

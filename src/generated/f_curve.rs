@@ -63,6 +63,18 @@ impl BpyPropCollectionTarget for GetFCurveTarget {
             Self::IsEmpty(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ArrayIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::Color(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::Lock(_) => TargetValuesMut::Staged,
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::IsValid(_) => TargetValuesMut::Staged,
+            Self::IsEmpty(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ArrayIndex(v) => {
@@ -145,6 +157,17 @@ impl BpyPropCollectionTarget for SetFCurveTarget {
             Self::Mute(v) => TargetValues::Bool(v.as_slice()),
             Self::Hide(v) => TargetValues::Bool(v.as_slice()),
             Self::IsValid(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ArrayIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::Color(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::Lock(_) => TargetValuesMut::Staged,
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::IsValid(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

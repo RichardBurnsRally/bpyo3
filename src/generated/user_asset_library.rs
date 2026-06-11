@@ -36,6 +36,11 @@ impl BpyPropCollectionTarget for GetUserAssetLibraryTarget {
             Self::UseRelativePath(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseRelativePath(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseRelativePath(v) => {
@@ -57,6 +62,11 @@ impl BpyPropCollectionTarget for SetUserAssetLibraryTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::UseRelativePath(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseRelativePath(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

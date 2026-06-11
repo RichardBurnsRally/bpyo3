@@ -36,6 +36,11 @@ impl BpyPropCollectionTarget for GetCyclesDeviceSettingsTarget {
             Self::Use(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Use(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Use(v) => {
@@ -57,6 +62,11 @@ impl BpyPropCollectionTarget for SetCyclesDeviceSettingsTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::Use(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Use(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

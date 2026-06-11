@@ -54,6 +54,16 @@ impl BpyPropCollectionTarget for GetNlaTrackTarget {
             Self::Lock(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsOverrideData(_) => TargetValuesMut::Staged,
+            Self::Active(_) => TargetValuesMut::Staged,
+            Self::IsSolo(_) => TargetValuesMut::Staged,
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::Lock(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsOverrideData(v) => {
@@ -116,6 +126,14 @@ impl BpyPropCollectionTarget for SetNlaTrackTarget {
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
             Self::Mute(v) => TargetValues::Bool(v.as_slice()),
             Self::Lock(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsSolo(_) => TargetValuesMut::Staged,
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::Lock(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

@@ -48,6 +48,14 @@ impl BpyPropCollectionTarget for GetParticleTargetTarget {
             Self::IsValid(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::System(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::Time(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Duration(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::IsValid(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::System(v) => {
@@ -96,6 +104,14 @@ impl BpyPropCollectionTarget for SetParticleTargetTarget {
             Self::Time(v) => TargetValues::F32(v.as_slice()),
             Self::Duration(v) => TargetValues::F32(v.as_slice()),
             Self::IsValid(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::System(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::Time(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Duration(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::IsValid(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

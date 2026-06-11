@@ -476,6 +476,27 @@ def _write_target_trait(writer: RustWriter, prefix: str, pyid: str, props: List[
                             expr += ".as_flattened()"
                         writer.write(f"Self::{rs_name}(v) => TargetValues::{kind}({expr}),")
 
+        with writer.block("fn values_mut(&mut self) -> TargetValuesMut<'_> {"):
+            if len(props) == 0:
+                writer.write("panic!(\"should be impossible\")")
+            else:
+                with writer.block("match self {"):
+                    for prop in props:
+                        rs_name = snake_case_to_camel_case(prop.pyid)
+                        prim_type = prop.prop_type
+                        assert isinstance(prim_type, Prim)
+                        kind = _target_values_kind(prim_type)
+                        if kind == "Bool":
+                            writer.write(f"Self::{rs_name}(_) => TargetValuesMut::Staged,")
+                            continue
+                        (x, y, _z) = prim_type.array_dimensions
+                        expr = "v.as_mut_slice()"
+                        if x > 0:
+                            expr += ".as_flattened_mut()"
+                        if y > 0:
+                            expr += ".as_flattened_mut()"
+                        writer.write(f"Self::{rs_name}(v) => TargetValuesMut::{kind}({expr}),")
+
         with writer.block("fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {"):
             if len(props) == 0:
                 writer.write("panic!(\"should be impossible\")")

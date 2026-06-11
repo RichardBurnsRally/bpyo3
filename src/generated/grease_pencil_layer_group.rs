@@ -36,6 +36,11 @@ impl BpyPropCollectionTarget for GetGreasePencilLayerGroupTarget {
             Self::IsExpanded(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsExpanded(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsExpanded(v) => {
@@ -57,6 +62,11 @@ impl BpyPropCollectionTarget for SetGreasePencilLayerGroupTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::IsExpanded(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsExpanded(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

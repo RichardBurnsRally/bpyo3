@@ -36,6 +36,11 @@ impl BpyPropCollectionTarget for GetAnnotationStrokePointTarget {
             Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Co(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Co(v) => {
@@ -57,6 +62,11 @@ impl BpyPropCollectionTarget for SetAnnotationStrokePointTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Co(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

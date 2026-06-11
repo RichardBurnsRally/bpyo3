@@ -87,6 +87,24 @@ impl BpyPropCollectionTarget for GetSomeLightTarget {
             Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseTemperature(_) => TargetValuesMut::Staged,
+            Self::Color(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Temperature(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::TemperatureColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::SpecularFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::DiffuseFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::TransmissionFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::VolumeFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseCustomDistance(_) => TargetValuesMut::Staged,
+            Self::CutoffDistance(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseShadow(_) => TargetValuesMut::Staged,
+            Self::Exposure(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Normalize(_) => TargetValuesMut::Staged,
+            Self::UseNodes(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseTemperature(v) => {
@@ -223,6 +241,23 @@ impl BpyPropCollectionTarget for SetSomeLightTarget {
             Self::Exposure(v) => TargetValues::F32(v.as_slice()),
             Self::Normalize(v) => TargetValues::Bool(v.as_slice()),
             Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseTemperature(_) => TargetValuesMut::Staged,
+            Self::Color(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Temperature(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::SpecularFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::DiffuseFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::TransmissionFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::VolumeFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseCustomDistance(_) => TargetValuesMut::Staged,
+            Self::CutoffDistance(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseShadow(_) => TargetValuesMut::Staged,
+            Self::Exposure(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Normalize(_) => TargetValuesMut::Staged,
+            Self::UseNodes(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

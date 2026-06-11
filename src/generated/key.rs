@@ -40,6 +40,12 @@ impl BpyPropCollectionTarget for GetKeyTarget {
             Self::EvalTime(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseRelative(_) => TargetValuesMut::Staged,
+            Self::EvalTime(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseRelative(v) => {
@@ -70,6 +76,12 @@ impl BpyPropCollectionTarget for SetKeyTarget {
         match self {
             Self::UseRelative(v) => TargetValues::Bool(v.as_slice()),
             Self::EvalTime(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseRelative(_) => TargetValuesMut::Staged,
+            Self::EvalTime(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

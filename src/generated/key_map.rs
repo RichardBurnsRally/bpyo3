@@ -47,6 +47,14 @@ impl BpyPropCollectionTarget for GetKeyMapTarget {
             Self::ShowExpandedChildren(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsUserModified(_) => TargetValuesMut::Staged,
+            Self::IsModal(_) => TargetValuesMut::Staged,
+            Self::ShowExpandedItems(_) => TargetValuesMut::Staged,
+            Self::ShowExpandedChildren(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsUserModified(v) => {
@@ -93,6 +101,13 @@ impl BpyPropCollectionTarget for SetKeyMapTarget {
             Self::IsUserModified(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowExpandedItems(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowExpandedChildren(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsUserModified(_) => TargetValuesMut::Staged,
+            Self::ShowExpandedItems(_) => TargetValuesMut::Staged,
+            Self::ShowExpandedChildren(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

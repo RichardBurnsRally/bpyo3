@@ -44,6 +44,13 @@ impl BpyPropCollectionTarget for GetMovieTrackingPlaneTrackTarget {
             Self::ImageOpacity(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::UseAutoKeying(_) => TargetValuesMut::Staged,
+            Self::ImageOpacity(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Select(v) => {
@@ -83,6 +90,13 @@ impl BpyPropCollectionTarget for SetMovieTrackingPlaneTrackTarget {
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
             Self::UseAutoKeying(v) => TargetValues::Bool(v.as_slice()),
             Self::ImageOpacity(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::UseAutoKeying(_) => TargetValuesMut::Staged,
+            Self::ImageOpacity(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

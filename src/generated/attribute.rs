@@ -38,6 +38,12 @@ impl BpyPropCollectionTarget for GetSomeAttributeTarget {
             Self::IsRequired(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsInternal(_) => TargetValuesMut::Staged,
+            Self::IsRequired(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsInternal(v) => {
@@ -62,6 +68,9 @@ impl BpyPropCollectionTarget for SetSomeAttributeTarget {
         panic!("should be impossible")
     }
     fn values(&self) -> TargetValues<'_> {
+        panic!("should be impossible")
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
         panic!("should be impossible")
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

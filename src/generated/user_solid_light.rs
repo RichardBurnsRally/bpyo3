@@ -52,6 +52,15 @@ impl BpyPropCollectionTarget for GetUserSolidLightTarget {
             Self::DiffuseColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Use(_) => TargetValuesMut::Staged,
+            Self::Smooth(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Direction(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::SpecularColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::DiffuseColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Use(v) => {
@@ -109,6 +118,15 @@ impl BpyPropCollectionTarget for SetUserSolidLightTarget {
             Self::Direction(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::SpecularColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::DiffuseColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Use(_) => TargetValuesMut::Staged,
+            Self::Smooth(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Direction(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::SpecularColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::DiffuseColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

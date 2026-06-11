@@ -39,6 +39,12 @@ impl BpyPropCollectionTarget for GetNodeGeometryBakeItemTarget {
             Self::IsAttribute(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Color(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::IsAttribute(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Color(v) => {
@@ -67,6 +73,11 @@ impl BpyPropCollectionTarget for SetNodeGeometryBakeItemTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::IsAttribute(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsAttribute(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

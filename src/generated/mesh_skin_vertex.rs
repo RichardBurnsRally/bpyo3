@@ -44,6 +44,13 @@ impl BpyPropCollectionTarget for GetMeshSkinVertexTarget {
             Self::UseLoose(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Radius(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::UseRoot(_) => TargetValuesMut::Staged,
+            Self::UseLoose(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Radius(v) => {
@@ -83,6 +90,13 @@ impl BpyPropCollectionTarget for SetMeshSkinVertexTarget {
             Self::Radius(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::UseRoot(v) => TargetValues::Bool(v.as_slice()),
             Self::UseLoose(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Radius(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::UseRoot(_) => TargetValuesMut::Staged,
+            Self::UseLoose(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

@@ -68,6 +68,19 @@ impl BpyPropCollectionTarget for GetMaskSplinePointTarget {
             Self::SelectSingleHandle(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::HandleLeft(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Co(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::HandleRight(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Weight(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::SelectLeftHandle(_) => TargetValuesMut::Staged,
+            Self::SelectControlPoint(_) => TargetValuesMut::Staged,
+            Self::SelectRightHandle(_) => TargetValuesMut::Staged,
+            Self::SelectSingleHandle(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::HandleLeft(v) => {
@@ -161,6 +174,19 @@ impl BpyPropCollectionTarget for SetMaskSplinePointTarget {
             Self::SelectControlPoint(v) => TargetValues::Bool(v.as_slice()),
             Self::SelectRightHandle(v) => TargetValues::Bool(v.as_slice()),
             Self::SelectSingleHandle(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::HandleLeft(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Co(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::HandleRight(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Weight(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::SelectLeftHandle(_) => TargetValuesMut::Staged,
+            Self::SelectControlPoint(_) => TargetValuesMut::Staged,
+            Self::SelectRightHandle(_) => TargetValuesMut::Staged,
+            Self::SelectSingleHandle(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

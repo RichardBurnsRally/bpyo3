@@ -51,6 +51,15 @@ impl BpyPropCollectionTarget for GetKeyingSetTarget {
             Self::UseInsertkeyVisual(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsPathAbsolute(_) => TargetValuesMut::Staged,
+            Self::UseInsertkeyOverrideNeeded(_) => TargetValuesMut::Staged,
+            Self::UseInsertkeyOverrideVisual(_) => TargetValuesMut::Staged,
+            Self::UseInsertkeyNeeded(_) => TargetValuesMut::Staged,
+            Self::UseInsertkeyVisual(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsPathAbsolute(v) => {
@@ -106,6 +115,14 @@ impl BpyPropCollectionTarget for SetKeyingSetTarget {
             Self::UseInsertkeyOverrideVisual(v) => TargetValues::Bool(v.as_slice()),
             Self::UseInsertkeyNeeded(v) => TargetValues::Bool(v.as_slice()),
             Self::UseInsertkeyVisual(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseInsertkeyOverrideNeeded(_) => TargetValuesMut::Staged,
+            Self::UseInsertkeyOverrideVisual(_) => TargetValuesMut::Staged,
+            Self::UseInsertkeyNeeded(_) => TargetValuesMut::Staged,
+            Self::UseInsertkeyVisual(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

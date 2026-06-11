@@ -44,6 +44,13 @@ impl BpyPropCollectionTarget for GetPaletteColorTarget {
             Self::Weight(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Color(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Strength(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Weight(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Color(v) => {
@@ -83,6 +90,13 @@ impl BpyPropCollectionTarget for SetPaletteColorTarget {
             Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Strength(v) => TargetValues::F32(v.as_slice()),
             Self::Weight(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Color(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Strength(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Weight(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

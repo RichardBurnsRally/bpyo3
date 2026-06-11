@@ -91,6 +91,25 @@ impl BpyPropCollectionTarget for GetAnnotationLayerTarget {
             Self::ShowInFront(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::AnnotationOpacity(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Color(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Thickness(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseAnnotationOnionSkinning(_) => TargetValuesMut::Staged,
+            Self::AnnotationOnionBeforeRange(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::AnnotationOnionAfterRange(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::AnnotationOnionBeforeColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::AnnotationOnionAfterColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::AnnotationOnionUseCustomColor(_) => TargetValuesMut::Staged,
+            Self::AnnotationHide(_) => TargetValuesMut::Staged,
+            Self::Lock(_) => TargetValuesMut::Staged,
+            Self::LockFrame(_) => TargetValuesMut::Staged,
+            Self::IsRuler(_) => TargetValuesMut::Staged,
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::ShowInFront(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::AnnotationOpacity(v) => {
@@ -236,6 +255,24 @@ impl BpyPropCollectionTarget for SetAnnotationLayerTarget {
             Self::LockFrame(v) => TargetValues::Bool(v.as_slice()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowInFront(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::AnnotationOpacity(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Color(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Thickness(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseAnnotationOnionSkinning(_) => TargetValuesMut::Staged,
+            Self::AnnotationOnionBeforeRange(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::AnnotationOnionAfterRange(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::AnnotationOnionBeforeColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::AnnotationOnionAfterColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::AnnotationOnionUseCustomColor(_) => TargetValuesMut::Staged,
+            Self::AnnotationHide(_) => TargetValuesMut::Staged,
+            Self::Lock(_) => TargetValuesMut::Staged,
+            Self::LockFrame(_) => TargetValuesMut::Staged,
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::ShowInFront(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

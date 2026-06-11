@@ -40,6 +40,12 @@ impl BpyPropCollectionTarget for GetSpaceTarget {
             Self::ShowRegionHeader(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ShowLockedTime(_) => TargetValuesMut::Staged,
+            Self::ShowRegionHeader(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowLockedTime(v) => {
@@ -70,6 +76,12 @@ impl BpyPropCollectionTarget for SetSpaceTarget {
         match self {
             Self::ShowLockedTime(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowRegionHeader(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ShowLockedTime(_) => TargetValuesMut::Staged,
+            Self::ShowRegionHeader(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

@@ -51,6 +51,15 @@ impl BpyPropCollectionTarget for GetLatticeTarget {
             Self::IsEditmode(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::PointsU(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::PointsV(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::PointsW(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseOutside(_) => TargetValuesMut::Staged,
+            Self::IsEditmode(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::PointsU(v) => {
@@ -106,6 +115,14 @@ impl BpyPropCollectionTarget for SetLatticeTarget {
             Self::PointsV(v) => TargetValues::I32(v.as_slice()),
             Self::PointsW(v) => TargetValues::I32(v.as_slice()),
             Self::UseOutside(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::PointsU(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::PointsV(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::PointsW(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseOutside(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

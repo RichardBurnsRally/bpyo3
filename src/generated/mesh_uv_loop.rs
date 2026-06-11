@@ -40,6 +40,12 @@ impl BpyPropCollectionTarget for GetMeshUVLoopTarget {
             Self::PinUv(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Uv(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::PinUv(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Uv(v) => {
@@ -70,6 +76,12 @@ impl BpyPropCollectionTarget for SetMeshUVLoopTarget {
         match self {
             Self::Uv(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::PinUv(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Uv(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::PinUv(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

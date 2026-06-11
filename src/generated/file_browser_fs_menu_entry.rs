@@ -39,6 +39,12 @@ impl BpyPropCollectionTarget for GetFileBrowserFSMenuEntryTarget {
             Self::UseSave(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Icon(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseSave(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Icon(v) => {
@@ -67,6 +73,11 @@ impl BpyPropCollectionTarget for SetFileBrowserFSMenuEntryTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::Icon(v) => TargetValues::I32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Icon(v) => TargetValuesMut::I32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

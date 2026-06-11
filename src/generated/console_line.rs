@@ -36,6 +36,11 @@ impl BpyPropCollectionTarget for GetConsoleLineTarget {
             Self::CurrentCharacter(v) => TargetValues::I32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::CurrentCharacter(v) => TargetValuesMut::I32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::CurrentCharacter(v) => {
@@ -57,6 +62,11 @@ impl BpyPropCollectionTarget for SetConsoleLineTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::CurrentCharacter(v) => TargetValues::I32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::CurrentCharacter(v) => TargetValuesMut::I32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

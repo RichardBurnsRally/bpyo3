@@ -52,6 +52,15 @@ impl BpyPropCollectionTarget for GetParticleKeyTarget {
             Self::Time(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Location(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Velocity(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Rotation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::AngularVelocity(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Time(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Location(v) => {
@@ -109,6 +118,15 @@ impl BpyPropCollectionTarget for SetParticleKeyTarget {
             Self::Rotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::AngularVelocity(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Time(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Location(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Velocity(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Rotation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::AngularVelocity(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Time(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

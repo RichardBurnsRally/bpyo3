@@ -97,6 +97,27 @@ impl BpyPropCollectionTarget for GetKeyMapItemTarget {
             Self::IsUserDefined(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Id(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Any(_) => TargetValuesMut::Staged,
+            Self::Shift(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Ctrl(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Alt(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Oskey(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Hyper(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ShiftUi(_) => TargetValuesMut::Staged,
+            Self::CtrlUi(_) => TargetValuesMut::Staged,
+            Self::AltUi(_) => TargetValuesMut::Staged,
+            Self::OskeyUi(_) => TargetValuesMut::Staged,
+            Self::HyperUi(_) => TargetValuesMut::Staged,
+            Self::Repeat(_) => TargetValuesMut::Staged,
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
+            Self::Active(_) => TargetValuesMut::Staged,
+            Self::IsUserModified(_) => TargetValuesMut::Staged,
+            Self::IsUserDefined(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Id(v) => {
@@ -256,6 +277,24 @@ impl BpyPropCollectionTarget for SetKeyMapItemTarget {
             Self::Repeat(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
             Self::Active(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Any(_) => TargetValuesMut::Staged,
+            Self::Shift(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Ctrl(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Alt(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Oskey(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Hyper(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ShiftUi(_) => TargetValuesMut::Staged,
+            Self::CtrlUi(_) => TargetValuesMut::Staged,
+            Self::AltUi(_) => TargetValuesMut::Staged,
+            Self::OskeyUi(_) => TargetValuesMut::Staged,
+            Self::HyperUi(_) => TargetValuesMut::Staged,
+            Self::Repeat(_) => TargetValuesMut::Staged,
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
+            Self::Active(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

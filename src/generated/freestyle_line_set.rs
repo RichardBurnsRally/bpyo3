@@ -136,6 +136,36 @@ impl BpyPropCollectionTarget for GetFreestyleLineSetTarget {
             Self::QiEnd(v) => TargetValues::U32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ShowRender(_) => TargetValuesMut::Staged,
+            Self::SelectByVisibility(_) => TargetValuesMut::Staged,
+            Self::SelectByEdgeTypes(_) => TargetValuesMut::Staged,
+            Self::SelectByCollection(_) => TargetValuesMut::Staged,
+            Self::SelectByImageBorder(_) => TargetValuesMut::Staged,
+            Self::SelectByFaceMarks(_) => TargetValuesMut::Staged,
+            Self::SelectSilhouette(_) => TargetValuesMut::Staged,
+            Self::SelectBorder(_) => TargetValuesMut::Staged,
+            Self::SelectCrease(_) => TargetValuesMut::Staged,
+            Self::SelectRidgeValley(_) => TargetValuesMut::Staged,
+            Self::SelectSuggestiveContour(_) => TargetValuesMut::Staged,
+            Self::SelectMaterialBoundary(_) => TargetValuesMut::Staged,
+            Self::SelectContour(_) => TargetValuesMut::Staged,
+            Self::SelectExternalContour(_) => TargetValuesMut::Staged,
+            Self::SelectEdgeMark(_) => TargetValuesMut::Staged,
+            Self::ExcludeSilhouette(_) => TargetValuesMut::Staged,
+            Self::ExcludeBorder(_) => TargetValuesMut::Staged,
+            Self::ExcludeCrease(_) => TargetValuesMut::Staged,
+            Self::ExcludeRidgeValley(_) => TargetValuesMut::Staged,
+            Self::ExcludeSuggestiveContour(_) => TargetValuesMut::Staged,
+            Self::ExcludeMaterialBoundary(_) => TargetValuesMut::Staged,
+            Self::ExcludeContour(_) => TargetValuesMut::Staged,
+            Self::ExcludeExternalContour(_) => TargetValuesMut::Staged,
+            Self::ExcludeEdgeMark(_) => TargetValuesMut::Staged,
+            Self::QiStart(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::QiEnd(v) => TargetValuesMut::U32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowRender(v) => {
@@ -382,6 +412,36 @@ impl BpyPropCollectionTarget for SetFreestyleLineSetTarget {
             Self::ExcludeEdgeMark(v) => TargetValues::Bool(v.as_slice()),
             Self::QiStart(v) => TargetValues::U32(v.as_slice()),
             Self::QiEnd(v) => TargetValues::U32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ShowRender(_) => TargetValuesMut::Staged,
+            Self::SelectByVisibility(_) => TargetValuesMut::Staged,
+            Self::SelectByEdgeTypes(_) => TargetValuesMut::Staged,
+            Self::SelectByCollection(_) => TargetValuesMut::Staged,
+            Self::SelectByImageBorder(_) => TargetValuesMut::Staged,
+            Self::SelectByFaceMarks(_) => TargetValuesMut::Staged,
+            Self::SelectSilhouette(_) => TargetValuesMut::Staged,
+            Self::SelectBorder(_) => TargetValuesMut::Staged,
+            Self::SelectCrease(_) => TargetValuesMut::Staged,
+            Self::SelectRidgeValley(_) => TargetValuesMut::Staged,
+            Self::SelectSuggestiveContour(_) => TargetValuesMut::Staged,
+            Self::SelectMaterialBoundary(_) => TargetValuesMut::Staged,
+            Self::SelectContour(_) => TargetValuesMut::Staged,
+            Self::SelectExternalContour(_) => TargetValuesMut::Staged,
+            Self::SelectEdgeMark(_) => TargetValuesMut::Staged,
+            Self::ExcludeSilhouette(_) => TargetValuesMut::Staged,
+            Self::ExcludeBorder(_) => TargetValuesMut::Staged,
+            Self::ExcludeCrease(_) => TargetValuesMut::Staged,
+            Self::ExcludeRidgeValley(_) => TargetValuesMut::Staged,
+            Self::ExcludeSuggestiveContour(_) => TargetValuesMut::Staged,
+            Self::ExcludeMaterialBoundary(_) => TargetValuesMut::Staged,
+            Self::ExcludeContour(_) => TargetValuesMut::Staged,
+            Self::ExcludeExternalContour(_) => TargetValuesMut::Staged,
+            Self::ExcludeEdgeMark(_) => TargetValuesMut::Staged,
+            Self::QiStart(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::QiEnd(v) => TargetValuesMut::U32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

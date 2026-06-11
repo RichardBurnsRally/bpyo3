@@ -36,6 +36,11 @@ impl BpyPropCollectionTarget for GetConstraintTargetBoneTarget {
             Self::Weight(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Weight(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Weight(v) => {
@@ -57,6 +62,11 @@ impl BpyPropCollectionTarget for SetConstraintTargetBoneTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::Weight(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Weight(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

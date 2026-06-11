@@ -88,6 +88,25 @@ impl BpyPropCollectionTarget for GetScreenTarget {
             Self::UsePlaySpreadsheetEditors(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsAnimationPlaying(_) => TargetValuesMut::Staged,
+            Self::IsScrubbing(_) => TargetValuesMut::Staged,
+            Self::IsTemporary(_) => TargetValuesMut::Staged,
+            Self::ShowFullscreen(_) => TargetValuesMut::Staged,
+            Self::ShowStatusbar(_) => TargetValuesMut::Staged,
+            Self::UsePlayTopLeft3DEditor(_) => TargetValuesMut::Staged,
+            Self::UsePlay3DEditors(_) => TargetValuesMut::Staged,
+            Self::UseFollow(_) => TargetValuesMut::Staged,
+            Self::UsePlayAnimationEditors(_) => TargetValuesMut::Staged,
+            Self::UsePlayPropertiesEditors(_) => TargetValuesMut::Staged,
+            Self::UsePlayImageEditors(_) => TargetValuesMut::Staged,
+            Self::UsePlaySequenceEditors(_) => TargetValuesMut::Staged,
+            Self::UsePlayNodeEditors(_) => TargetValuesMut::Staged,
+            Self::UsePlayClipEditors(_) => TargetValuesMut::Staged,
+            Self::UsePlaySpreadsheetEditors(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsAnimationPlaying(v) => {
@@ -227,6 +246,21 @@ impl BpyPropCollectionTarget for SetScreenTarget {
             Self::UsePlayNodeEditors(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePlayClipEditors(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePlaySpreadsheetEditors(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ShowStatusbar(_) => TargetValuesMut::Staged,
+            Self::UsePlayTopLeft3DEditor(_) => TargetValuesMut::Staged,
+            Self::UsePlay3DEditors(_) => TargetValuesMut::Staged,
+            Self::UseFollow(_) => TargetValuesMut::Staged,
+            Self::UsePlayAnimationEditors(_) => TargetValuesMut::Staged,
+            Self::UsePlayPropertiesEditors(_) => TargetValuesMut::Staged,
+            Self::UsePlayImageEditors(_) => TargetValuesMut::Staged,
+            Self::UsePlaySequenceEditors(_) => TargetValuesMut::Staged,
+            Self::UsePlayNodeEditors(_) => TargetValuesMut::Staged,
+            Self::UsePlayClipEditors(_) => TargetValuesMut::Staged,
+            Self::UsePlaySpreadsheetEditors(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

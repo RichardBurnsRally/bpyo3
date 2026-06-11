@@ -44,6 +44,13 @@ impl BpyPropCollectionTarget for GetColorRampElementTarget {
             Self::Position(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Color(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Alpha(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Position(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Color(v) => {
@@ -83,6 +90,13 @@ impl BpyPropCollectionTarget for SetColorRampElementTarget {
             Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Alpha(v) => TargetValues::F32(v.as_slice()),
             Self::Position(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Color(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Alpha(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Position(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

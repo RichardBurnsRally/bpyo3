@@ -43,6 +43,13 @@ impl BpyPropCollectionTarget for GetDriverTargetTarget {
             Self::IsFallbackUsed(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseFallbackValue(_) => TargetValuesMut::Staged,
+            Self::FallbackValue(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::IsFallbackUsed(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseFallbackValue(v) => {
@@ -80,6 +87,12 @@ impl BpyPropCollectionTarget for SetDriverTargetTarget {
         match self {
             Self::UseFallbackValue(v) => TargetValues::Bool(v.as_slice()),
             Self::FallbackValue(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseFallbackValue(_) => TargetValuesMut::Staged,
+            Self::FallbackValue(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

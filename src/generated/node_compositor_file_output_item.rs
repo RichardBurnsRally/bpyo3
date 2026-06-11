@@ -47,6 +47,14 @@ impl BpyPropCollectionTarget for GetNodeCompositorFileOutputItemTarget {
             Self::SaveAsRender(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::VectorSocketDimensions(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Color(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::OverrideNodeFormat(_) => TargetValuesMut::Staged,
+            Self::SaveAsRender(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::VectorSocketDimensions(v) => {
@@ -93,6 +101,13 @@ impl BpyPropCollectionTarget for SetNodeCompositorFileOutputItemTarget {
             Self::VectorSocketDimensions(v) => TargetValues::I32(v.as_slice()),
             Self::OverrideNodeFormat(v) => TargetValues::Bool(v.as_slice()),
             Self::SaveAsRender(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::VectorSocketDimensions(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::OverrideNodeFormat(_) => TargetValuesMut::Staged,
+            Self::SaveAsRender(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

@@ -76,6 +76,21 @@ impl BpyPropCollectionTarget for GetLightProbeTarget {
             Self::DataDisplaySize(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ClipStart(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ShowClip(_) => TargetValuesMut::Staged,
+            Self::ShowInfluence(_) => TargetValuesMut::Staged,
+            Self::InfluenceDistance(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::VisibilityBufferBias(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::VisibilityBleedBias(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::VisibilityBlur(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::InvertVisibilityCollection(_) => TargetValuesMut::Staged,
+            Self::ShowData(_) => TargetValuesMut::Staged,
+            Self::UseDataDisplay(_) => TargetValuesMut::Staged,
+            Self::DataDisplaySize(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ClipStart(v) => {
@@ -187,6 +202,21 @@ impl BpyPropCollectionTarget for SetLightProbeTarget {
             Self::ShowData(v) => TargetValues::Bool(v.as_slice()),
             Self::UseDataDisplay(v) => TargetValues::Bool(v.as_slice()),
             Self::DataDisplaySize(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ClipStart(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ShowClip(_) => TargetValuesMut::Staged,
+            Self::ShowInfluence(_) => TargetValuesMut::Staged,
+            Self::InfluenceDistance(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::VisibilityBufferBias(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::VisibilityBleedBias(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::VisibilityBlur(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::InvertVisibilityCollection(_) => TargetValuesMut::Staged,
+            Self::ShowData(_) => TargetValuesMut::Staged,
+            Self::UseDataDisplay(_) => TargetValuesMut::Staged,
+            Self::DataDisplaySize(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

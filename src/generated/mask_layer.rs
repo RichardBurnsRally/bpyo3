@@ -64,6 +64,18 @@ impl BpyPropCollectionTarget for GetMaskLayerTarget {
             Self::UseFillOverlap(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::HideSelect(_) => TargetValuesMut::Staged,
+            Self::HideRender(_) => TargetValuesMut::Staged,
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::Alpha(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Invert(_) => TargetValuesMut::Staged,
+            Self::UseFillHoles(_) => TargetValuesMut::Staged,
+            Self::UseFillOverlap(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Hide(v) => {
@@ -148,6 +160,18 @@ impl BpyPropCollectionTarget for SetMaskLayerTarget {
             Self::Invert(v) => TargetValues::Bool(v.as_slice()),
             Self::UseFillHoles(v) => TargetValues::Bool(v.as_slice()),
             Self::UseFillOverlap(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::HideSelect(_) => TargetValuesMut::Staged,
+            Self::HideRender(_) => TargetValuesMut::Staged,
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::Alpha(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Invert(_) => TargetValuesMut::Staged,
+            Self::UseFillHoles(_) => TargetValuesMut::Staged,
+            Self::UseFillOverlap(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

@@ -40,6 +40,12 @@ impl BpyPropCollectionTarget for GetBoidRuleTarget {
             Self::UseOnLand(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseInAir(_) => TargetValuesMut::Staged,
+            Self::UseOnLand(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseInAir(v) => {
@@ -70,6 +76,12 @@ impl BpyPropCollectionTarget for SetBoidRuleTarget {
         match self {
             Self::UseInAir(v) => TargetValues::Bool(v.as_slice()),
             Self::UseOnLand(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseInAir(_) => TargetValuesMut::Staged,
+            Self::UseOnLand(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

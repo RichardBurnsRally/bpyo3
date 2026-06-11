@@ -72,6 +72,22 @@ impl BpyPropCollectionTarget for GetIDTarget {
             Self::IsLibraryIndirect(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::SessionUid(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::IsEvaluated(_) => TargetValuesMut::Staged,
+            Self::Users(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::UseFakeUser(_) => TargetValuesMut::Staged,
+            Self::UseExtraUser(_) => TargetValuesMut::Staged,
+            Self::IsEmbeddedData(_) => TargetValuesMut::Staged,
+            Self::IsLinkedPacked(_) => TargetValuesMut::Staged,
+            Self::IsMissing(_) => TargetValuesMut::Staged,
+            Self::IsRuntimeData(_) => TargetValuesMut::Staged,
+            Self::IsEditable(_) => TargetValuesMut::Staged,
+            Self::Tag(_) => TargetValuesMut::Staged,
+            Self::IsLibraryIndirect(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::SessionUid(v) => {
@@ -176,6 +192,14 @@ impl BpyPropCollectionTarget for SetIDTarget {
             Self::UseExtraUser(v) => TargetValues::Bool(v.as_slice()),
             Self::IsRuntimeData(v) => TargetValues::Bool(v.as_slice()),
             Self::Tag(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseFakeUser(_) => TargetValuesMut::Staged,
+            Self::UseExtraUser(_) => TargetValuesMut::Staged,
+            Self::IsRuntimeData(_) => TargetValuesMut::Staged,
+            Self::Tag(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

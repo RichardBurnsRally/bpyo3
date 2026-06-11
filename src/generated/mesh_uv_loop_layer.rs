@@ -44,6 +44,13 @@ impl BpyPropCollectionTarget for GetMeshUVLoopLayerTarget {
             Self::ActiveClone(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Active(_) => TargetValuesMut::Staged,
+            Self::ActiveRender(_) => TargetValuesMut::Staged,
+            Self::ActiveClone(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Active(v) => {
@@ -83,6 +90,13 @@ impl BpyPropCollectionTarget for SetMeshUVLoopLayerTarget {
             Self::Active(v) => TargetValues::Bool(v.as_slice()),
             Self::ActiveRender(v) => TargetValues::Bool(v.as_slice()),
             Self::ActiveClone(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Active(_) => TargetValuesMut::Staged,
+            Self::ActiveRender(_) => TargetValuesMut::Staged,
+            Self::ActiveClone(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

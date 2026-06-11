@@ -63,6 +63,19 @@ impl BpyPropCollectionTarget for GetBoneCollectionTarget {
             Self::ChildNumber(v) => TargetValues::I32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsExpanded(_) => TargetValuesMut::Staged,
+            Self::IsVisible(_) => TargetValuesMut::Staged,
+            Self::IsVisibleAncestors(_) => TargetValuesMut::Staged,
+            Self::IsVisibleEffectively(_) => TargetValuesMut::Staged,
+            Self::IsSolo(_) => TargetValuesMut::Staged,
+            Self::IsLocalOverride(_) => TargetValuesMut::Staged,
+            Self::IsEditable(_) => TargetValuesMut::Staged,
+            Self::Index(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ChildNumber(v) => TargetValuesMut::I32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsExpanded(v) => {
@@ -146,6 +159,14 @@ impl BpyPropCollectionTarget for SetBoneCollectionTarget {
             Self::IsVisible(v) => TargetValues::Bool(v.as_slice()),
             Self::IsSolo(v) => TargetValues::Bool(v.as_slice()),
             Self::ChildNumber(v) => TargetValues::I32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsExpanded(_) => TargetValuesMut::Staged,
+            Self::IsVisible(_) => TargetValuesMut::Staged,
+            Self::IsSolo(_) => TargetValuesMut::Staged,
+            Self::ChildNumber(v) => TargetValuesMut::I32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

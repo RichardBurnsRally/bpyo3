@@ -36,6 +36,11 @@ impl BpyPropCollectionTarget for GetSelectionSetTarget {
             Self::IsSelected(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsSelected(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsSelected(v) => {
@@ -57,6 +62,11 @@ impl BpyPropCollectionTarget for SetSelectionSetTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::IsSelected(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsSelected(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

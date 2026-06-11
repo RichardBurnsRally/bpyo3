@@ -72,6 +72,20 @@ impl BpyPropCollectionTarget for GetBezierSplinePointTarget {
             Self::Radius(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::SelectLeftHandle(_) => TargetValuesMut::Staged,
+            Self::SelectRightHandle(_) => TargetValuesMut::Staged,
+            Self::SelectControlPoint(_) => TargetValuesMut::Staged,
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::HandleLeft(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Co(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::HandleRight(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Tilt(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::WeightSoftbody(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Radius(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::SelectLeftHandle(v) => {
@@ -174,6 +188,20 @@ impl BpyPropCollectionTarget for SetBezierSplinePointTarget {
             Self::Tilt(v) => TargetValues::F32(v.as_slice()),
             Self::WeightSoftbody(v) => TargetValues::F32(v.as_slice()),
             Self::Radius(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::SelectLeftHandle(_) => TargetValuesMut::Staged,
+            Self::SelectRightHandle(_) => TargetValuesMut::Staged,
+            Self::SelectControlPoint(_) => TargetValuesMut::Staged,
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::HandleLeft(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Co(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::HandleRight(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Tilt(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::WeightSoftbody(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Radius(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

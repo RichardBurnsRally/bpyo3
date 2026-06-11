@@ -72,6 +72,20 @@ impl BpyPropCollectionTarget for GetWorldTarget {
             Self::SunShadowJitterOverblur(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseEeveeFiniteVolume(_) => TargetValuesMut::Staged,
+            Self::Color(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::UseNodes(_) => TargetValuesMut::Staged,
+            Self::SunThreshold(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::SunAngle(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseSunShadow(_) => TargetValuesMut::Staged,
+            Self::SunShadowMaximumResolution(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::SunShadowFilterRadius(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseSunShadowJitter(_) => TargetValuesMut::Staged,
+            Self::SunShadowJitterOverblur(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseEeveeFiniteVolume(v) => {
@@ -174,6 +188,20 @@ impl BpyPropCollectionTarget for SetWorldTarget {
             Self::SunShadowFilterRadius(v) => TargetValues::F32(v.as_slice()),
             Self::UseSunShadowJitter(v) => TargetValues::Bool(v.as_slice()),
             Self::SunShadowJitterOverblur(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseEeveeFiniteVolume(_) => TargetValuesMut::Staged,
+            Self::Color(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::UseNodes(_) => TargetValuesMut::Staged,
+            Self::SunThreshold(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::SunAngle(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseSunShadow(_) => TargetValuesMut::Staged,
+            Self::SunShadowMaximumResolution(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::SunShadowFilterRadius(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseSunShadowJitter(_) => TargetValuesMut::Staged,
+            Self::SunShadowJitterOverblur(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

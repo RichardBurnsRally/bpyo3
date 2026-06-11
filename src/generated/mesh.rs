@@ -127,6 +127,35 @@ impl BpyPropCollectionTarget for GetMeshTarget {
             Self::TexspaceSize(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UvLayerCloneIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::UvLayerStencilIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::RemeshVoxelSize(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::RemeshVoxelAdaptivity(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseRemeshFixPoles(_) => TargetValuesMut::Staged,
+            Self::UseRemeshPreserveVolume(_) => TargetValuesMut::Staged,
+            Self::UseRemeshPreserveAttributes(_) => TargetValuesMut::Staged,
+            Self::UseMirrorX(_) => TargetValuesMut::Staged,
+            Self::UseMirrorY(_) => TargetValuesMut::Staged,
+            Self::UseMirrorZ(_) => TargetValuesMut::Staged,
+            Self::UseMirrorVertexGroups(_) => TargetValuesMut::Staged,
+            Self::RadialSymmetry(v) => TargetValuesMut::I32(v.as_mut_slice().as_flattened_mut()),
+            Self::HasCustomNormals(_) => TargetValuesMut::Staged,
+            Self::UseAutoTexspace(_) => TargetValuesMut::Staged,
+            Self::UseMirrorTopology(_) => TargetValuesMut::Staged,
+            Self::UsePaintBoneSelection(_) => TargetValuesMut::Staged,
+            Self::UsePaintMask(_) => TargetValuesMut::Staged,
+            Self::UsePaintMaskVertex(_) => TargetValuesMut::Staged,
+            Self::TotalVertSel(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::TotalEdgeSel(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::TotalFaceSel(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::IsEditmode(_) => TargetValuesMut::Staged,
+            Self::AutoTexspace(_) => TargetValuesMut::Staged,
+            Self::TexspaceLocation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::TexspaceSize(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UvLayerCloneIndex(v) => {
@@ -354,6 +383,30 @@ impl BpyPropCollectionTarget for SetMeshTarget {
             Self::AutoTexspace(v) => TargetValues::Bool(v.as_slice()),
             Self::TexspaceLocation(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::TexspaceSize(v) => TargetValues::F32(v.as_slice().as_flattened()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UvLayerCloneIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::UvLayerStencilIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::RemeshVoxelSize(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::RemeshVoxelAdaptivity(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseRemeshFixPoles(_) => TargetValuesMut::Staged,
+            Self::UseRemeshPreserveVolume(_) => TargetValuesMut::Staged,
+            Self::UseRemeshPreserveAttributes(_) => TargetValuesMut::Staged,
+            Self::UseMirrorX(_) => TargetValuesMut::Staged,
+            Self::UseMirrorY(_) => TargetValuesMut::Staged,
+            Self::UseMirrorZ(_) => TargetValuesMut::Staged,
+            Self::UseMirrorVertexGroups(_) => TargetValuesMut::Staged,
+            Self::RadialSymmetry(v) => TargetValuesMut::I32(v.as_mut_slice().as_flattened_mut()),
+            Self::UseAutoTexspace(_) => TargetValuesMut::Staged,
+            Self::UseMirrorTopology(_) => TargetValuesMut::Staged,
+            Self::UsePaintBoneSelection(_) => TargetValuesMut::Staged,
+            Self::UsePaintMask(_) => TargetValuesMut::Staged,
+            Self::UsePaintMaskVertex(_) => TargetValuesMut::Staged,
+            Self::AutoTexspace(_) => TargetValuesMut::Staged,
+            Self::TexspaceLocation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::TexspaceSize(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

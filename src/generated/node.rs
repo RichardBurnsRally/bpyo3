@@ -107,6 +107,29 @@ impl BpyPropCollectionTarget for GetNodeTarget {
             Self::BlHeightMax(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Location(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::LocationAbsolute(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Width(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Height(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Dimensions(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::UseCustomColor(_) => TargetValuesMut::Staged,
+            Self::Color(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::ShowOptions(_) => TargetValuesMut::Staged,
+            Self::ShowPreview(_) => TargetValuesMut::Staged,
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::ShowTexture(_) => TargetValuesMut::Staged,
+            Self::BlWidthDefault(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BlWidthMin(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BlWidthMax(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BlHeightDefault(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BlHeightMin(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BlHeightMax(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Location(v) => {
@@ -288,6 +311,28 @@ impl BpyPropCollectionTarget for SetNodeTarget {
             Self::BlHeightDefault(v) => TargetValues::F32(v.as_slice()),
             Self::BlHeightMin(v) => TargetValues::F32(v.as_slice()),
             Self::BlHeightMax(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Location(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::LocationAbsolute(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Width(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Height(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseCustomColor(_) => TargetValuesMut::Staged,
+            Self::Color(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::ShowOptions(_) => TargetValuesMut::Staged,
+            Self::ShowPreview(_) => TargetValuesMut::Staged,
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::ShowTexture(_) => TargetValuesMut::Staged,
+            Self::BlWidthDefault(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BlWidthMin(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BlWidthMax(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BlHeightDefault(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BlHeightMin(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BlHeightMax(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

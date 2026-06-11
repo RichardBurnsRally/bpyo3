@@ -49,6 +49,15 @@ impl BpyPropCollectionTarget for GetActionSlotTarget {
             Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::TargetIdTypeIcon(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Handle(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Active(_) => TargetValuesMut::Staged,
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::TargetIdTypeIcon(v) => {
@@ -100,6 +109,12 @@ impl BpyPropCollectionTarget for SetActionSlotTarget {
         match self {
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

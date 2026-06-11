@@ -45,6 +45,14 @@ impl BpyPropCollectionTarget for GetLibraryTarget {
             Self::IsArchive(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Version(v) => TargetValuesMut::I32(v.as_mut_slice().as_flattened_mut()),
+            Self::NeedsLiboverrideResync(_) => TargetValuesMut::Staged,
+            Self::IsEditable(_) => TargetValuesMut::Staged,
+            Self::IsArchive(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Version(v) => {
@@ -87,6 +95,11 @@ impl BpyPropCollectionTarget for SetLibraryTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::NeedsLiboverrideResync(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::NeedsLiboverrideResync(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

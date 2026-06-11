@@ -135,6 +135,36 @@ impl BpyPropCollectionTarget for GetMaterialTarget {
             Self::IsGreasePencil(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::AlphaThreshold(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseTransparencyOverlap(_) => TargetValuesMut::Staged,
+            Self::ShowTransparentBack(_) => TargetValuesMut::Staged,
+            Self::UseBackfaceCulling(_) => TargetValuesMut::Staged,
+            Self::UseBackfaceCullingShadow(_) => TargetValuesMut::Staged,
+            Self::UseBackfaceCullingLightprobeVolume(_) => TargetValuesMut::Staged,
+            Self::UseTransparentShadow(_) => TargetValuesMut::Staged,
+            Self::UseRaytraceRefraction(_) => TargetValuesMut::Staged,
+            Self::UseScreenRefraction(_) => TargetValuesMut::Staged,
+            Self::UseSssTranslucency(_) => TargetValuesMut::Staged,
+            Self::RefractionDepth(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseThicknessFromShadow(_) => TargetValuesMut::Staged,
+            Self::MaxVertexDisplacement(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UsePreviewWorld(_) => TargetValuesMut::Staged,
+            Self::PassIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::UseNodes(_) => TargetValuesMut::Staged,
+            Self::PaintActiveSlot(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::PaintCloneSlot(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::DiffuseColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::SpecularColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Roughness(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::SpecularIntensity(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Metallic(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::LineColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::LinePriority(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::IsGreasePencil(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::AlphaThreshold(v) => {
@@ -379,6 +409,35 @@ impl BpyPropCollectionTarget for SetMaterialTarget {
             Self::Metallic(v) => TargetValues::F32(v.as_slice()),
             Self::LineColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::LinePriority(v) => TargetValues::I32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::AlphaThreshold(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseTransparencyOverlap(_) => TargetValuesMut::Staged,
+            Self::ShowTransparentBack(_) => TargetValuesMut::Staged,
+            Self::UseBackfaceCulling(_) => TargetValuesMut::Staged,
+            Self::UseBackfaceCullingShadow(_) => TargetValuesMut::Staged,
+            Self::UseBackfaceCullingLightprobeVolume(_) => TargetValuesMut::Staged,
+            Self::UseTransparentShadow(_) => TargetValuesMut::Staged,
+            Self::UseRaytraceRefraction(_) => TargetValuesMut::Staged,
+            Self::UseScreenRefraction(_) => TargetValuesMut::Staged,
+            Self::UseSssTranslucency(_) => TargetValuesMut::Staged,
+            Self::RefractionDepth(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseThicknessFromShadow(_) => TargetValuesMut::Staged,
+            Self::MaxVertexDisplacement(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UsePreviewWorld(_) => TargetValuesMut::Staged,
+            Self::PassIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::UseNodes(_) => TargetValuesMut::Staged,
+            Self::PaintActiveSlot(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::PaintCloneSlot(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::DiffuseColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::SpecularColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Roughness(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::SpecularIntensity(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Metallic(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::LineColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::LinePriority(v) => TargetValuesMut::I32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

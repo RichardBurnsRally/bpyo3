@@ -36,6 +36,11 @@ impl BpyPropCollectionTarget for GetAOVTarget {
             Self::IsValid(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsValid(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsValid(v) => {
@@ -57,6 +62,11 @@ impl BpyPropCollectionTarget for SetAOVTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::IsValid(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsValid(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

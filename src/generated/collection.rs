@@ -68,6 +68,19 @@ impl BpyPropCollectionTarget for GetCollectionTarget {
             Self::UseLineartIntersectionPriority(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::InstanceOffset(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::ActiveExporterIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::HideSelect(_) => TargetValuesMut::Staged,
+            Self::HideViewport(_) => TargetValuesMut::Staged,
+            Self::HideRender(_) => TargetValuesMut::Staged,
+            Self::LineartUseIntersectionMask(_) => TargetValuesMut::Staged,
+            Self::LineartIntersectionMask(_) => TargetValuesMut::Staged,
+            Self::LineartIntersectionPriority(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseLineartIntersectionPriority(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::InstanceOffset(v) => {
@@ -161,6 +174,19 @@ impl BpyPropCollectionTarget for SetCollectionTarget {
             Self::LineartIntersectionMask(v) => TargetValues::Bool(v.as_slice().as_flattened()),
             Self::LineartIntersectionPriority(v) => TargetValues::I32(v.as_slice()),
             Self::UseLineartIntersectionPriority(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::InstanceOffset(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::ActiveExporterIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::HideSelect(_) => TargetValuesMut::Staged,
+            Self::HideViewport(_) => TargetValuesMut::Staged,
+            Self::HideRender(_) => TargetValuesMut::Staged,
+            Self::LineartUseIntersectionMask(_) => TargetValuesMut::Staged,
+            Self::LineartIntersectionMask(_) => TargetValuesMut::Staged,
+            Self::LineartIntersectionPriority(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseLineartIntersectionPriority(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

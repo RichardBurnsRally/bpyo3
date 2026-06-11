@@ -36,6 +36,11 @@ impl BpyPropCollectionTarget for GetBoolAttributeValueTarget {
             Self::Value(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Value(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Value(v) => {
@@ -57,6 +62,11 @@ impl BpyPropCollectionTarget for SetBoolAttributeValueTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::Value(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Value(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

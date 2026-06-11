@@ -86,6 +86,24 @@ impl BpyPropCollectionTarget for GetGreasePencilLayerTarget {
             Self::MatrixParentInverse(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::LockFrame(_) => TargetValuesMut::Staged,
+            Self::Opacity(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::TintColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::TintFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::RadiusOffset(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseLights(_) => TargetValuesMut::Staged,
+            Self::PassIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::Translation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Rotation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Scale(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::UseViewlayerMasks(_) => TargetValuesMut::Staged,
+            Self::IgnoreLockedMaterials(_) => TargetValuesMut::Staged,
+            Self::MatrixLocal(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::MatrixParentInverse(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::LockFrame(v) => {
@@ -222,6 +240,22 @@ impl BpyPropCollectionTarget for SetGreasePencilLayerTarget {
             Self::Scale(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::UseViewlayerMasks(v) => TargetValues::Bool(v.as_slice()),
             Self::IgnoreLockedMaterials(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::LockFrame(_) => TargetValuesMut::Staged,
+            Self::Opacity(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::TintColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::TintFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::RadiusOffset(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseLights(_) => TargetValuesMut::Staged,
+            Self::PassIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::Translation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Rotation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Scale(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::UseViewlayerMasks(_) => TargetValuesMut::Staged,
+            Self::IgnoreLockedMaterials(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

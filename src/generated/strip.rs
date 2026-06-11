@@ -103,6 +103,28 @@ impl BpyPropCollectionTarget for GetStripTarget {
             Self::ShowRetimingKeys(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::SelectLeftHandle(_) => TargetValuesMut::Staged,
+            Self::SelectRightHandle(_) => TargetValuesMut::Staged,
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::Lock(_) => TargetValuesMut::Staged,
+            Self::FrameFinalDuration(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameDuration(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameStart(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameFinalStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameFinalEnd(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameOffsetStart(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameOffsetEnd(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Channel(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::UseLinearModifiers(_) => TargetValuesMut::Staged,
+            Self::BlendAlpha(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::EffectFader(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseDefaultFade(_) => TargetValuesMut::Staged,
+            Self::ShowRetimingKeys(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Select(v) => {
@@ -275,6 +297,27 @@ impl BpyPropCollectionTarget for SetStripTarget {
             Self::EffectFader(v) => TargetValues::F32(v.as_slice()),
             Self::UseDefaultFade(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowRetimingKeys(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::SelectLeftHandle(_) => TargetValuesMut::Staged,
+            Self::SelectRightHandle(_) => TargetValuesMut::Staged,
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::Lock(_) => TargetValuesMut::Staged,
+            Self::FrameFinalDuration(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameStart(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameFinalStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameFinalEnd(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameOffsetStart(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameOffsetEnd(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Channel(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::UseLinearModifiers(_) => TargetValuesMut::Staged,
+            Self::BlendAlpha(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::EffectFader(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseDefaultFade(_) => TargetValuesMut::Staged,
+            Self::ShowRetimingKeys(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

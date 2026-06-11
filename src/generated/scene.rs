@@ -134,6 +134,36 @@ impl BpyPropCollectionTarget for GetSceneTarget {
             Self::AudioVolume(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::FrameCurrent(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameSubframe(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameFloat(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameEnd(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameStep(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::TimeJumpDelta(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameCurrentFinal(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::LockFrameSelectionToRange(_) => TargetValuesMut::Staged,
+            Self::UsePreviewRange(_) => TargetValuesMut::Staged,
+            Self::FramePreviewStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FramePreviewEnd(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ShowSubframe(_) => TargetValuesMut::Staged,
+            Self::ShowKeysFromSelectedOnly(_) => TargetValuesMut::Staged,
+            Self::IsNlaTweakmode(_) => TargetValuesMut::Staged,
+            Self::UseCustomSimulationRange(_) => TargetValuesMut::Staged,
+            Self::SimulationFrameStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::SimulationFrameEnd(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseNodes(_) => TargetValuesMut::Staged,
+            Self::Gravity(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::UseGravity(_) => TargetValuesMut::Staged,
+            Self::UseAudio(_) => TargetValuesMut::Staged,
+            Self::UseAudioScrub(_) => TargetValuesMut::Staged,
+            Self::AudioDopplerSpeed(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::AudioDopplerFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::AudioVolume(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameCurrent(v) => {
@@ -376,6 +406,34 @@ impl BpyPropCollectionTarget for SetSceneTarget {
             Self::AudioDopplerSpeed(v) => TargetValues::F32(v.as_slice()),
             Self::AudioDopplerFactor(v) => TargetValues::F32(v.as_slice()),
             Self::AudioVolume(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::FrameCurrent(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameSubframe(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameFloat(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameEnd(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameStep(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::TimeJumpDelta(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::LockFrameSelectionToRange(_) => TargetValuesMut::Staged,
+            Self::UsePreviewRange(_) => TargetValuesMut::Staged,
+            Self::FramePreviewStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FramePreviewEnd(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ShowSubframe(_) => TargetValuesMut::Staged,
+            Self::ShowKeysFromSelectedOnly(_) => TargetValuesMut::Staged,
+            Self::UseCustomSimulationRange(_) => TargetValuesMut::Staged,
+            Self::SimulationFrameStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::SimulationFrameEnd(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseNodes(_) => TargetValuesMut::Staged,
+            Self::Gravity(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::UseGravity(_) => TargetValuesMut::Staged,
+            Self::UseAudio(_) => TargetValuesMut::Staged,
+            Self::UseAudioScrub(_) => TargetValuesMut::Staged,
+            Self::AudioDopplerSpeed(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::AudioDopplerFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::AudioVolume(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

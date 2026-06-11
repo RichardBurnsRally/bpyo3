@@ -55,6 +55,16 @@ impl BpyPropCollectionTarget for GetShapeKeyTarget {
             Self::SliderMax(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Frame(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Value(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::LockShape(_) => TargetValuesMut::Staged,
+            Self::SliderMin(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::SliderMax(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Frame(v) => {
@@ -119,6 +129,15 @@ impl BpyPropCollectionTarget for SetShapeKeyTarget {
             Self::LockShape(v) => TargetValues::Bool(v.as_slice()),
             Self::SliderMin(v) => TargetValues::F32(v.as_slice()),
             Self::SliderMax(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Value(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::LockShape(_) => TargetValuesMut::Staged,
+            Self::SliderMin(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::SliderMax(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

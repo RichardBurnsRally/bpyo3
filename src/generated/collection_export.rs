@@ -36,6 +36,11 @@ impl BpyPropCollectionTarget for GetCollectionExportTarget {
             Self::IsOpen(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsOpen(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsOpen(v) => {
@@ -57,6 +62,11 @@ impl BpyPropCollectionTarget for SetCollectionExportTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::IsOpen(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsOpen(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

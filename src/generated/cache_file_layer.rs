@@ -36,6 +36,11 @@ impl BpyPropCollectionTarget for GetCacheFileLayerTarget {
             Self::HideLayer(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::HideLayer(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::HideLayer(v) => {
@@ -57,6 +62,11 @@ impl BpyPropCollectionTarget for SetCacheFileLayerTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::HideLayer(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::HideLayer(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

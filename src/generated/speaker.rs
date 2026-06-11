@@ -76,6 +76,21 @@ impl BpyPropCollectionTarget for GetSpeakerTarget {
             Self::Pitch(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Muted(_) => TargetValuesMut::Staged,
+            Self::VolumeMax(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::VolumeMin(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::DistanceMax(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::DistanceReference(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Attenuation(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ConeAngleOuter(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ConeAngleInner(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ConeVolumeOuter(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Volume(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Pitch(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Muted(v) => {
@@ -187,6 +202,21 @@ impl BpyPropCollectionTarget for SetSpeakerTarget {
             Self::ConeVolumeOuter(v) => TargetValues::F32(v.as_slice()),
             Self::Volume(v) => TargetValues::F32(v.as_slice()),
             Self::Pitch(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Muted(_) => TargetValuesMut::Staged,
+            Self::VolumeMax(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::VolumeMin(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::DistanceMax(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::DistanceReference(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Attenuation(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ConeAngleOuter(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ConeAngleInner(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ConeVolumeOuter(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Volume(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Pitch(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

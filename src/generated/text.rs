@@ -61,6 +61,18 @@ impl BpyPropCollectionTarget for GetTextTarget {
             Self::SelectEndCharacter(v) => TargetValues::U32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsDirty(_) => TargetValuesMut::Staged,
+            Self::IsModified(_) => TargetValuesMut::Staged,
+            Self::IsInMemory(_) => TargetValuesMut::Staged,
+            Self::UseModule(_) => TargetValuesMut::Staged,
+            Self::CurrentCharacter(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::CurrentLineIndex(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::SelectEndLineIndex(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::SelectEndCharacter(v) => TargetValuesMut::U32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsDirty(v) => {
@@ -139,6 +151,15 @@ impl BpyPropCollectionTarget for SetTextTarget {
             Self::CurrentLineIndex(v) => TargetValues::I32(v.as_slice()),
             Self::SelectEndLineIndex(v) => TargetValues::I32(v.as_slice()),
             Self::SelectEndCharacter(v) => TargetValues::U32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseModule(_) => TargetValuesMut::Staged,
+            Self::CurrentCharacter(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::CurrentLineIndex(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::SelectEndLineIndex(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::SelectEndCharacter(v) => TargetValuesMut::U32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

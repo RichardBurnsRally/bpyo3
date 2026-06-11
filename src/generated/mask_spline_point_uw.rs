@@ -44,6 +44,13 @@ impl BpyPropCollectionTarget for GetMaskSplinePointUWTarget {
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::U(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Weight(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Select(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::U(v) => {
@@ -83,6 +90,13 @@ impl BpyPropCollectionTarget for SetMaskSplinePointUWTarget {
             Self::U(v) => TargetValues::F32(v.as_slice()),
             Self::Weight(v) => TargetValues::F32(v.as_slice()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::U(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Weight(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Select(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

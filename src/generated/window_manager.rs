@@ -51,6 +51,15 @@ impl BpyPropCollectionTarget for GetWindowManagerTarget {
             Self::ExtensionShowPanelAvailable(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ExtensionsUpdates(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ExtensionsBlocked(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::IsInterfaceLocked(_) => TargetValuesMut::Staged,
+            Self::ExtensionShowPanelInstalled(_) => TargetValuesMut::Staged,
+            Self::ExtensionShowPanelAvailable(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ExtensionsUpdates(v) => {
@@ -106,6 +115,14 @@ impl BpyPropCollectionTarget for SetWindowManagerTarget {
             Self::ExtensionsBlocked(v) => TargetValues::I32(v.as_slice()),
             Self::ExtensionShowPanelInstalled(v) => TargetValues::Bool(v.as_slice()),
             Self::ExtensionShowPanelAvailable(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ExtensionsUpdates(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ExtensionsBlocked(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ExtensionShowPanelInstalled(_) => TargetValuesMut::Staged,
+            Self::ExtensionShowPanelAvailable(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

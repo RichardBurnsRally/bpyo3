@@ -51,6 +51,15 @@ impl BpyPropCollectionTarget for GetNodesModifierBakeTarget {
             Self::BakeId(v) => TargetValues::I32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::FrameStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameEnd(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseCustomSimulationFrameRange(_) => TargetValuesMut::Staged,
+            Self::UseCustomPath(_) => TargetValuesMut::Staged,
+            Self::BakeId(v) => TargetValuesMut::I32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameStart(v) => {
@@ -106,6 +115,14 @@ impl BpyPropCollectionTarget for SetNodesModifierBakeTarget {
             Self::FrameEnd(v) => TargetValues::I32(v.as_slice()),
             Self::UseCustomSimulationFrameRange(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCustomPath(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::FrameStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameEnd(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseCustomSimulationFrameRange(_) => TargetValuesMut::Staged,
+            Self::UseCustomPath(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

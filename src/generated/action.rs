@@ -64,6 +64,19 @@ impl BpyPropCollectionTarget for GetActionTarget {
             Self::CurveFrameRange(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsEmpty(_) => TargetValuesMut::Staged,
+            Self::IsActionLegacy(_) => TargetValuesMut::Staged,
+            Self::IsActionLayered(_) => TargetValuesMut::Staged,
+            Self::UseFrameRange(_) => TargetValuesMut::Staged,
+            Self::UseCyclic(_) => TargetValuesMut::Staged,
+            Self::FrameStart(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameEnd(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameRange(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::CurveFrameRange(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsEmpty(v) => {
@@ -149,6 +162,15 @@ impl BpyPropCollectionTarget for SetActionTarget {
             Self::FrameStart(v) => TargetValues::F32(v.as_slice()),
             Self::FrameEnd(v) => TargetValues::F32(v.as_slice()),
             Self::FrameRange(v) => TargetValues::F32(v.as_slice().as_flattened()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseFrameRange(_) => TargetValuesMut::Staged,
+            Self::UseCyclic(_) => TargetValuesMut::Staged,
+            Self::FrameStart(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameEnd(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameRange(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

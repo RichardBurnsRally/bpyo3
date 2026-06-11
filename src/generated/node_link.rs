@@ -46,6 +46,14 @@ impl BpyPropCollectionTarget for GetNodeLinkTarget {
             Self::MultiInputSortId(v) => TargetValues::U32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsValid(_) => TargetValuesMut::Staged,
+            Self::IsMuted(_) => TargetValuesMut::Staged,
+            Self::IsHidden(_) => TargetValuesMut::Staged,
+            Self::MultiInputSortId(v) => TargetValuesMut::U32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsValid(v) => {
@@ -90,6 +98,12 @@ impl BpyPropCollectionTarget for SetNodeLinkTarget {
         match self {
             Self::IsValid(v) => TargetValues::Bool(v.as_slice()),
             Self::IsMuted(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsValid(_) => TargetValuesMut::Staged,
+            Self::IsMuted(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

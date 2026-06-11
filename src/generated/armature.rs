@@ -59,6 +59,17 @@ impl BpyPropCollectionTarget for GetArmatureTarget {
             Self::IsEditmode(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ShowAxes(_) => TargetValuesMut::Staged,
+            Self::AxesPosition(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ShowNames(_) => TargetValuesMut::Staged,
+            Self::UseMirrorX(_) => TargetValuesMut::Staged,
+            Self::ShowBoneCustomShapes(_) => TargetValuesMut::Staged,
+            Self::ShowBoneColors(_) => TargetValuesMut::Staged,
+            Self::IsEditmode(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowAxes(v) => {
@@ -132,6 +143,16 @@ impl BpyPropCollectionTarget for SetArmatureTarget {
             Self::UseMirrorX(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowBoneCustomShapes(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowBoneColors(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ShowAxes(_) => TargetValuesMut::Staged,
+            Self::AxesPosition(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ShowNames(_) => TargetValuesMut::Staged,
+            Self::UseMirrorX(_) => TargetValuesMut::Staged,
+            Self::ShowBoneCustomShapes(_) => TargetValuesMut::Staged,
+            Self::ShowBoneColors(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

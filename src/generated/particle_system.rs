@@ -123,6 +123,34 @@ impl BpyPropCollectionTarget for GetParticleSystemTarget {
             Self::DtFrac(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Seed(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::ChildSeed(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::IsGlobalHair(_) => TargetValuesMut::Staged,
+            Self::UseHairDynamics(_) => TargetValuesMut::Staged,
+            Self::ReactorTargetParticleSystem(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::UseKeyedTiming(_) => TargetValuesMut::Staged,
+            Self::ActiveParticleTargetIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::InvertVertexGroupDensity(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupVelocity(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupLength(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupClump(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupKink(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupRoughness1(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupRoughness2(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupRoughnessEnd(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupSize(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupTangent(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupRotation(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupField(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupTwist(_) => TargetValuesMut::Staged,
+            Self::HasMultipleCaches(_) => TargetValuesMut::Staged,
+            Self::IsEditable(_) => TargetValuesMut::Staged,
+            Self::IsEdited(_) => TargetValuesMut::Staged,
+            Self::DtFrac(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Seed(v) => {
@@ -341,6 +369,29 @@ impl BpyPropCollectionTarget for SetParticleSystemTarget {
             Self::InvertVertexGroupRotation(v) => TargetValues::Bool(v.as_slice()),
             Self::InvertVertexGroupField(v) => TargetValues::Bool(v.as_slice()),
             Self::InvertVertexGroupTwist(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Seed(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::ChildSeed(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::UseHairDynamics(_) => TargetValuesMut::Staged,
+            Self::ReactorTargetParticleSystem(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::UseKeyedTiming(_) => TargetValuesMut::Staged,
+            Self::ActiveParticleTargetIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::InvertVertexGroupDensity(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupVelocity(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupLength(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupClump(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupKink(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupRoughness1(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupRoughness2(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupRoughnessEnd(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupSize(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupTangent(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupRotation(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupField(_) => TargetValuesMut::Staged,
+            Self::InvertVertexGroupTwist(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

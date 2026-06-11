@@ -61,6 +61,18 @@ impl BpyPropCollectionTarget for GetMovieClipTarget {
             Self::Fps(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseProxy(_) => TargetValuesMut::Staged,
+            Self::Size(v) => TargetValuesMut::I32(v.as_mut_slice().as_flattened_mut()),
+            Self::DisplayAspect(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::UseProxyCustomDirectory(_) => TargetValuesMut::Staged,
+            Self::FrameStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameOffset(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameDuration(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Fps(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseProxy(v) => {
@@ -139,6 +151,15 @@ impl BpyPropCollectionTarget for SetMovieClipTarget {
             Self::UseProxyCustomDirectory(v) => TargetValues::Bool(v.as_slice()),
             Self::FrameStart(v) => TargetValues::I32(v.as_slice()),
             Self::FrameOffset(v) => TargetValues::I32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseProxy(_) => TargetValuesMut::Staged,
+            Self::DisplayAspect(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::UseProxyCustomDirectory(_) => TargetValuesMut::Staged,
+            Self::FrameStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameOffset(v) => TargetValuesMut::I32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

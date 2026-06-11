@@ -44,6 +44,13 @@ impl BpyPropCollectionTarget for GetMaskTarget {
             Self::FrameEnd(v) => TargetValues::I32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ActiveLayerIndex(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameEnd(v) => TargetValuesMut::I32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ActiveLayerIndex(v) => {
@@ -83,6 +90,13 @@ impl BpyPropCollectionTarget for SetMaskTarget {
             Self::ActiveLayerIndex(v) => TargetValues::I32(v.as_slice()),
             Self::FrameStart(v) => TargetValues::I32(v.as_slice()),
             Self::FrameEnd(v) => TargetValues::I32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ActiveLayerIndex(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameEnd(v) => TargetValuesMut::I32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

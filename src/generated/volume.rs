@@ -52,6 +52,15 @@ impl BpyPropCollectionTarget for GetVolumeTarget {
             Self::VelocityScale(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsSequence(_) => TargetValuesMut::Staged,
+            Self::FrameStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameDuration(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameOffset(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::VelocityScale(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsSequence(v) => {
@@ -109,6 +118,15 @@ impl BpyPropCollectionTarget for SetVolumeTarget {
             Self::FrameDuration(v) => TargetValues::I32(v.as_slice()),
             Self::FrameOffset(v) => TargetValues::I32(v.as_slice()),
             Self::VelocityScale(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsSequence(_) => TargetValuesMut::Staged,
+            Self::FrameStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameDuration(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::FrameOffset(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::VelocityScale(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

@@ -64,6 +64,19 @@ impl BpyPropCollectionTarget for GetSomeConstraintTarget {
             Self::ErrorRotation(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsOverrideData(_) => TargetValuesMut::Staged,
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::Enabled(_) => TargetValuesMut::Staged,
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
+            Self::IsValid(_) => TargetValuesMut::Staged,
+            Self::Active(_) => TargetValuesMut::Staged,
+            Self::Influence(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ErrorLocation(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ErrorRotation(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsOverrideData(v) => {
@@ -149,6 +162,15 @@ impl BpyPropCollectionTarget for SetSomeConstraintTarget {
             Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
             Self::Active(v) => TargetValues::Bool(v.as_slice()),
             Self::Influence(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::Enabled(_) => TargetValuesMut::Staged,
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
+            Self::Active(_) => TargetValuesMut::Staged,
+            Self::Influence(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

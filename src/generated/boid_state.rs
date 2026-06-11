@@ -48,6 +48,14 @@ impl BpyPropCollectionTarget for GetBoidStateTarget {
             Self::Falloff(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ActiveBoidRuleIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::RuleFuzzy(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Volume(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Falloff(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ActiveBoidRuleIndex(v) => {
@@ -96,6 +104,14 @@ impl BpyPropCollectionTarget for SetBoidStateTarget {
             Self::RuleFuzzy(v) => TargetValues::F32(v.as_slice()),
             Self::Volume(v) => TargetValues::F32(v.as_slice()),
             Self::Falloff(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ActiveBoidRuleIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::RuleFuzzy(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Volume(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Falloff(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

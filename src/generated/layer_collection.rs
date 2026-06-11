@@ -51,6 +51,15 @@ impl BpyPropCollectionTarget for GetLayerCollectionTarget {
             Self::IsVisible(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Exclude(_) => TargetValuesMut::Staged,
+            Self::Holdout(_) => TargetValuesMut::Staged,
+            Self::IndirectOnly(_) => TargetValuesMut::Staged,
+            Self::HideViewport(_) => TargetValuesMut::Staged,
+            Self::IsVisible(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Exclude(v) => {
@@ -106,6 +115,14 @@ impl BpyPropCollectionTarget for SetLayerCollectionTarget {
             Self::Holdout(v) => TargetValues::Bool(v.as_slice()),
             Self::IndirectOnly(v) => TargetValues::Bool(v.as_slice()),
             Self::HideViewport(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Exclude(_) => TargetValuesMut::Staged,
+            Self::Holdout(_) => TargetValuesMut::Staged,
+            Self::IndirectOnly(_) => TargetValuesMut::Staged,
+            Self::HideViewport(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

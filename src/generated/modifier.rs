@@ -73,6 +73,21 @@ impl BpyPropCollectionTarget for GetSomeModifierTarget {
             Self::PersistentUid(v) => TargetValues::I32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ShowViewport(_) => TargetValuesMut::Staged,
+            Self::ShowRender(_) => TargetValuesMut::Staged,
+            Self::ShowInEditmode(_) => TargetValuesMut::Staged,
+            Self::ShowOnCage(_) => TargetValuesMut::Staged,
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
+            Self::IsActive(_) => TargetValuesMut::Staged,
+            Self::UsePinToLast(_) => TargetValuesMut::Staged,
+            Self::IsOverrideData(_) => TargetValuesMut::Staged,
+            Self::UseApplyOnSpline(_) => TargetValuesMut::Staged,
+            Self::ExecutionTime(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::PersistentUid(v) => TargetValuesMut::I32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowViewport(v) => {
@@ -178,6 +193,18 @@ impl BpyPropCollectionTarget for SetSomeModifierTarget {
             Self::IsActive(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePinToLast(v) => TargetValues::Bool(v.as_slice()),
             Self::UseApplyOnSpline(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ShowViewport(_) => TargetValuesMut::Staged,
+            Self::ShowRender(_) => TargetValuesMut::Staged,
+            Self::ShowInEditmode(_) => TargetValuesMut::Staged,
+            Self::ShowOnCage(_) => TargetValuesMut::Staged,
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
+            Self::IsActive(_) => TargetValuesMut::Staged,
+            Self::UsePinToLast(_) => TargetValuesMut::Staged,
+            Self::UseApplyOnSpline(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

@@ -59,6 +59,17 @@ impl BpyPropCollectionTarget for GetMetaBallTarget {
             Self::IsEditmode(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Resolution(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::RenderResolution(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Threshold(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseAutoTexspace(_) => TargetValuesMut::Staged,
+            Self::TexspaceLocation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::TexspaceSize(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::IsEditmode(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Resolution(v) => {
@@ -132,6 +143,16 @@ impl BpyPropCollectionTarget for SetMetaBallTarget {
             Self::UseAutoTexspace(v) => TargetValues::Bool(v.as_slice()),
             Self::TexspaceLocation(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::TexspaceSize(v) => TargetValues::F32(v.as_slice().as_flattened()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Resolution(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::RenderResolution(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Threshold(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseAutoTexspace(_) => TargetValuesMut::Staged,
+            Self::TexspaceLocation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::TexspaceSize(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

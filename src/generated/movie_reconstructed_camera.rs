@@ -41,6 +41,13 @@ impl BpyPropCollectionTarget for GetMovieReconstructedCameraTarget {
             Self::AverageError(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Frame(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Matrix(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::AverageError(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Frame(v) => {
@@ -73,6 +80,9 @@ impl BpyPropCollectionTarget for SetMovieReconstructedCameraTarget {
         panic!("should be impossible")
     }
     fn values(&self) -> TargetValues<'_> {
+        panic!("should be impossible")
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
         panic!("should be impossible")
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

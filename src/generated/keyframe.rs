@@ -72,6 +72,20 @@ impl BpyPropCollectionTarget for GetKeyframeTarget {
             Self::HandleRight(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::SelectLeftHandle(_) => TargetValuesMut::Staged,
+            Self::SelectRightHandle(_) => TargetValuesMut::Staged,
+            Self::SelectControlPoint(_) => TargetValuesMut::Staged,
+            Self::Back(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Amplitude(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Period(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::HandleLeft(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Co(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::CoUi(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::HandleRight(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::SelectLeftHandle(v) => {
@@ -174,6 +188,20 @@ impl BpyPropCollectionTarget for SetKeyframeTarget {
             Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::CoUi(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::HandleRight(v) => TargetValues::F32(v.as_slice().as_flattened()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::SelectLeftHandle(_) => TargetValuesMut::Staged,
+            Self::SelectRightHandle(_) => TargetValuesMut::Staged,
+            Self::SelectControlPoint(_) => TargetValuesMut::Staged,
+            Self::Back(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Amplitude(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Period(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::HandleLeft(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Co(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::CoUi(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::HandleRight(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

@@ -58,6 +58,17 @@ impl BpyPropCollectionTarget for GetMeshEdgeTarget {
             Self::Index(v) => TargetValues::U32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Vertices(v) => TargetValuesMut::U32(v.as_mut_slice().as_flattened_mut()),
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::UseSeam(_) => TargetValuesMut::Staged,
+            Self::UseEdgeSharp(_) => TargetValuesMut::Staged,
+            Self::IsLoose(_) => TargetValuesMut::Staged,
+            Self::Index(v) => TargetValuesMut::U32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Vertices(v) => {
@@ -129,6 +140,15 @@ impl BpyPropCollectionTarget for SetMeshEdgeTarget {
             Self::Hide(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSeam(v) => TargetValues::Bool(v.as_slice()),
             Self::UseEdgeSharp(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Vertices(v) => TargetValuesMut::U32(v.as_mut_slice().as_flattened_mut()),
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::UseSeam(_) => TargetValuesMut::Staged,
+            Self::UseEdgeSharp(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

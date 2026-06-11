@@ -72,6 +72,20 @@ impl BpyPropCollectionTarget for GetTextureTarget {
             Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseClamp(_) => TargetValuesMut::Staged,
+            Self::UseColorRamp(_) => TargetValuesMut::Staged,
+            Self::Intensity(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Contrast(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Saturation(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FactorRed(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FactorGreen(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FactorBlue(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UsePreviewAlpha(_) => TargetValuesMut::Staged,
+            Self::UseNodes(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseClamp(v) => {
@@ -174,6 +188,20 @@ impl BpyPropCollectionTarget for SetTextureTarget {
             Self::FactorBlue(v) => TargetValues::F32(v.as_slice()),
             Self::UsePreviewAlpha(v) => TargetValues::Bool(v.as_slice()),
             Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseClamp(_) => TargetValuesMut::Staged,
+            Self::UseColorRamp(_) => TargetValuesMut::Staged,
+            Self::Intensity(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Contrast(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Saturation(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FactorRed(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FactorGreen(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FactorBlue(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UsePreviewAlpha(_) => TargetValuesMut::Staged,
+            Self::UseNodes(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

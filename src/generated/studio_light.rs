@@ -44,6 +44,14 @@ impl BpyPropCollectionTarget for GetStudioLightTarget {
             Self::LightAmbient(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Index(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::IsUserDefined(_) => TargetValuesMut::Staged,
+            Self::HasSpecularHighlightPass(_) => TargetValuesMut::Staged,
+            Self::LightAmbient(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Index(v) => {
@@ -82,6 +90,9 @@ impl BpyPropCollectionTarget for SetStudioLightTarget {
         panic!("should be impossible")
     }
     fn values(&self) -> TargetValues<'_> {
+        panic!("should be impossible")
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
         panic!("should be impossible")
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

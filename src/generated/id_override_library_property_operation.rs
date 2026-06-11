@@ -38,6 +38,12 @@ impl BpyPropCollectionTarget for GetIDOverrideLibraryPropertyOperationTarget {
             Self::SubitemLocalIndex(v) => TargetValues::I32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::SubitemReferenceIndex(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::SubitemLocalIndex(v) => TargetValuesMut::I32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::SubitemReferenceIndex(v) => {
@@ -62,6 +68,9 @@ impl BpyPropCollectionTarget for SetIDOverrideLibraryPropertyOperationTarget {
         panic!("should be impossible")
     }
     fn values(&self) -> TargetValues<'_> {
+        panic!("should be impossible")
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
         panic!("should be impossible")
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

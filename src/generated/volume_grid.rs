@@ -41,6 +41,13 @@ impl BpyPropCollectionTarget for GetVolumeGridTarget {
             Self::IsLoaded(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Channels(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::MatrixObject(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::IsLoaded(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Channels(v) => {
@@ -73,6 +80,9 @@ impl BpyPropCollectionTarget for SetVolumeGridTarget {
         panic!("should be impossible")
     }
     fn values(&self) -> TargetValues<'_> {
+        panic!("should be impossible")
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
         panic!("should be impossible")
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

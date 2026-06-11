@@ -56,6 +56,16 @@ impl BpyPropCollectionTarget for GetGreasePencilDashModifierSegmentTarget {
             Self::UseCyclic(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Dash(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Gap(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Radius(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Opacity(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::MaterialIndex(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseCyclic(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Dash(v) => {
@@ -122,6 +132,16 @@ impl BpyPropCollectionTarget for SetGreasePencilDashModifierSegmentTarget {
             Self::Opacity(v) => TargetValues::F32(v.as_slice()),
             Self::MaterialIndex(v) => TargetValues::I32(v.as_slice()),
             Self::UseCyclic(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Dash(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Gap(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Radius(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Opacity(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::MaterialIndex(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UseCyclic(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

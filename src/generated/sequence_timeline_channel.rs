@@ -40,6 +40,12 @@ impl BpyPropCollectionTarget for GetSequenceTimelineChannelTarget {
             Self::Mute(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Lock(_) => TargetValuesMut::Staged,
+            Self::Mute(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Lock(v) => {
@@ -70,6 +76,12 @@ impl BpyPropCollectionTarget for SetSequenceTimelineChannelTarget {
         match self {
             Self::Lock(v) => TargetValues::Bool(v.as_slice()),
             Self::Mute(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Lock(_) => TargetValuesMut::Staged,
+            Self::Mute(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

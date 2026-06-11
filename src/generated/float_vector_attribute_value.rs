@@ -36,6 +36,11 @@ impl BpyPropCollectionTarget for GetFloatVectorAttributeValueTarget {
             Self::Vector(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Vector(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Vector(v) => {
@@ -57,6 +62,11 @@ impl BpyPropCollectionTarget for SetFloatVectorAttributeValueTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::Vector(v) => TargetValues::F32(v.as_slice().as_flattened()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Vector(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

@@ -44,6 +44,13 @@ impl BpyPropCollectionTarget for GetMaskSplineTarget {
             Self::UseSelfIntersectionCheck(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseCyclic(_) => TargetValuesMut::Staged,
+            Self::UseFill(_) => TargetValuesMut::Staged,
+            Self::UseSelfIntersectionCheck(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseCyclic(v) => {
@@ -83,6 +90,13 @@ impl BpyPropCollectionTarget for SetMaskSplineTarget {
             Self::UseCyclic(v) => TargetValues::Bool(v.as_slice()),
             Self::UseFill(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSelfIntersectionCheck(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseCyclic(_) => TargetValuesMut::Staged,
+            Self::UseFill(_) => TargetValuesMut::Staged,
+            Self::UseSelfIntersectionCheck(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

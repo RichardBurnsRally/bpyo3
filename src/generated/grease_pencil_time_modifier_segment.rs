@@ -44,6 +44,13 @@ impl BpyPropCollectionTarget for GetGreasePencilTimeModifierSegmentTarget {
             Self::SegmentRepeat(v) => TargetValues::I32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::SegmentStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::SegmentEnd(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::SegmentRepeat(v) => TargetValuesMut::I32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::SegmentStart(v) => {
@@ -83,6 +90,13 @@ impl BpyPropCollectionTarget for SetGreasePencilTimeModifierSegmentTarget {
             Self::SegmentStart(v) => TargetValues::I32(v.as_slice()),
             Self::SegmentEnd(v) => TargetValues::I32(v.as_slice()),
             Self::SegmentRepeat(v) => TargetValues::I32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::SegmentStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::SegmentEnd(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::SegmentRepeat(v) => TargetValuesMut::I32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

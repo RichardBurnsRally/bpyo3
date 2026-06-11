@@ -44,6 +44,14 @@ impl BpyPropCollectionTarget for GetWorkSpaceToolTarget {
             Self::UseBrushes(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Index(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UsePaintCanvas(_) => TargetValuesMut::Staged,
+            Self::HasDatablock(_) => TargetValuesMut::Staged,
+            Self::UseBrushes(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Index(v) => {
@@ -82,6 +90,9 @@ impl BpyPropCollectionTarget for SetWorkSpaceToolTarget {
         panic!("should be impossible")
     }
     fn values(&self) -> TargetValues<'_> {
+        panic!("should be impossible")
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
         panic!("should be impossible")
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

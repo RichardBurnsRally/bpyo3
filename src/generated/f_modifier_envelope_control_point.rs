@@ -44,6 +44,13 @@ impl BpyPropCollectionTarget for GetFModifierEnvelopeControlPointTarget {
             Self::Frame(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Min(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Max(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Frame(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Min(v) => {
@@ -83,6 +90,13 @@ impl BpyPropCollectionTarget for SetFModifierEnvelopeControlPointTarget {
             Self::Min(v) => TargetValues::F32(v.as_slice()),
             Self::Max(v) => TargetValues::F32(v.as_slice()),
             Self::Frame(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Min(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Max(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Frame(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

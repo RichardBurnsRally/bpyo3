@@ -44,6 +44,13 @@ impl BpyPropCollectionTarget for GetXrActionMapBindingTarget {
             Self::PoseRotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Threshold(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::PoseLocation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::PoseRotation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Threshold(v) => {
@@ -83,6 +90,13 @@ impl BpyPropCollectionTarget for SetXrActionMapBindingTarget {
             Self::Threshold(v) => TargetValues::F32(v.as_slice()),
             Self::PoseLocation(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::PoseRotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Threshold(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::PoseLocation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::PoseRotation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

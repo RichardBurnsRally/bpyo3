@@ -43,6 +43,13 @@ impl BpyPropCollectionTarget for GetNodeTreeTarget {
             Self::BlUseGroupInterface(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::DefaultGroupNodeWidth(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ViewCenter(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::BlUseGroupInterface(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::DefaultGroupNodeWidth(v) => {
@@ -80,6 +87,12 @@ impl BpyPropCollectionTarget for SetNodeTreeTarget {
         match self {
             Self::DefaultGroupNodeWidth(v) => TargetValues::I32(v.as_slice()),
             Self::BlUseGroupInterface(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::DefaultGroupNodeWidth(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::BlUseGroupInterface(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

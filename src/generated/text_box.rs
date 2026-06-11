@@ -48,6 +48,14 @@ impl BpyPropCollectionTarget for GetTextBoxTarget {
             Self::Height(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::X(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Y(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Width(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Height(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::X(v) => {
@@ -96,6 +104,14 @@ impl BpyPropCollectionTarget for SetTextBoxTarget {
             Self::Y(v) => TargetValues::F32(v.as_slice()),
             Self::Width(v) => TargetValues::F32(v.as_slice()),
             Self::Height(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::X(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Y(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Width(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Height(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

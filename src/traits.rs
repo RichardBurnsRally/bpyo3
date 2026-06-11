@@ -181,9 +181,21 @@ pub enum OwnedTargetValues {
     Bool(Vec<bool>),
 }
 
+/// Mutable flattened view of a foreach target's storage, for writing
+/// blender's foreach_get output directly into it.
+pub enum TargetValuesMut<'a> {
+    F32(&'a mut [f32]),
+    I32(&'a mut [i32]),
+    U32(&'a mut [i32]),
+    /// Kinds that can't be written in place (bools: blender's bytes must be
+    /// checked before becoming rust bool); foreach_get stages instead.
+    Staged,
+}
+
 pub trait BpyPropCollectionTarget {
     fn attribute_name(&self) -> String;
     fn values(&self) -> TargetValues<'_>;
+    fn values_mut(&mut self) -> TargetValuesMut<'_>;
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()>;
 }
 
@@ -390,32 +402,36 @@ pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
         let call = |buf: &Bound<'py, PyAny>| {
             self.bound().call_method1(intern!(py, "foreach_get"), (&attr, buf)).map(|_| ())
         };
-        let fast: Result<OwnedTargetValues, PyErr> = match target.values() {
-            TargetValues::F32(v) => {
-                let mut staging = vec![0f32; v.len()];
-                with_foreach_buffer(py, staging.as_mut_ptr() as *mut u8, staging.len(), 4, b"f\0", false, call)?
-                    .map(|_| OwnedTargetValues::F32(staging))
+        // Fast path: blender writes directly into the target's storage for
+        // the numeric kinds; bools stage through u8 (blender's bytes must be
+        // checked before becoming rust bool).
+        let buffer_result: Result<(), PyErr> = if let TargetValues::Bool(v) = target.values() {
+            let mut staging = vec![0u8; v.len()];
+            let r = with_foreach_buffer(py, staging.as_mut_ptr().cast(), staging.len(), 1, b"?\0", false, call)?;
+            if r.is_ok() {
+                let values = staging.iter().map(|&x| x != 0).collect();
+                return target.set_values(OwnedTargetValues::Bool(values));
             }
-            TargetValues::I32(v) => {
-                let mut staging = vec![0i32; v.len()];
-                with_foreach_buffer(py, staging.as_mut_ptr() as *mut u8, staging.len(), 4, b"i\0", false, call)?
-                    .map(|_| OwnedTargetValues::I32(staging))
+            r
+        } else {
+            let r = match target.values_mut() {
+                TargetValuesMut::F32(v) => {
+                    with_foreach_buffer(py, v.as_mut_ptr().cast(), v.len(), 4, b"f\0", false, call)?
+                }
+                TargetValuesMut::I32(v) => {
+                    with_foreach_buffer(py, v.as_mut_ptr().cast(), v.len(), 4, b"i\0", false, call)?
+                }
+                TargetValuesMut::U32(v) => {
+                    with_foreach_buffer(py, v.as_mut_ptr().cast(), v.len(), 4, b"I\0", false, call)?
+                }
+                TargetValuesMut::Staged => unreachable!("Staged is only used for bool targets"),
+            };
+            if r.is_ok() {
+                return Ok(());
             }
-            TargetValues::U32(v) => {
-                let mut staging = vec![0i32; v.len()];
-                with_foreach_buffer(py, staging.as_mut_ptr() as *mut u8, staging.len(), 4, b"I\0", false, call)?
-                    .map(|_| OwnedTargetValues::U32(staging))
-            }
-            TargetValues::Bool(v) => {
-                let mut staging = vec![0u8; v.len()];
-                with_foreach_buffer(py, staging.as_mut_ptr() as *mut u8, staging.len(), 1, b"?\0", false, call)?
-                    .map(|_| OwnedTargetValues::Bool(staging.iter().map(|&x| x != 0).collect()))
-            }
+            r
         };
-        let buffer_err = match fast {
-            Ok(values) => return target.set_values(values),
-            Err(e) => e,
-        };
+        let buffer_err = buffer_result.unwrap_err();
         // Fallback: boxed list for props whose raw type isn't f32/i32/bool.
         let list = foreach_list(py, &target.values())?;
         self.bound().call_method1(intern!(py, "foreach_get"), (&attr, &list)).map_err(|e| {

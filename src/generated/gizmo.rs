@@ -137,6 +137,37 @@ impl BpyPropCollectionTarget for GetGizmoTarget {
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Color(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Alpha(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ColorHighlight(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::AlphaHighlight(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::MatrixSpace(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::MatrixBasis(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::MatrixOffset(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::MatrixWorld(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::ScaleBasis(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::LineWidth(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::SelectBias(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::HideSelect(_) => TargetValuesMut::Staged,
+            Self::HideKeymap(_) => TargetValuesMut::Staged,
+            Self::UseGrabCursor(_) => TargetValuesMut::Staged,
+            Self::UseDrawHover(_) => TargetValuesMut::Staged,
+            Self::UseDrawModal(_) => TargetValuesMut::Staged,
+            Self::UseDrawValue(_) => TargetValuesMut::Staged,
+            Self::UseDrawOffsetScale(_) => TargetValuesMut::Staged,
+            Self::UseDrawScale(_) => TargetValuesMut::Staged,
+            Self::UseSelectBackground(_) => TargetValuesMut::Staged,
+            Self::UseOperatorToolProperties(_) => TargetValuesMut::Staged,
+            Self::UseEventHandleAll(_) => TargetValuesMut::Staged,
+            Self::UseTooltip(_) => TargetValuesMut::Staged,
+            Self::IsHighlight(_) => TargetValuesMut::Staged,
+            Self::IsModal(_) => TargetValuesMut::Staged,
+            Self::Select(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Color(v) => {
@@ -390,6 +421,34 @@ impl BpyPropCollectionTarget for SetGizmoTarget {
             Self::UseEventHandleAll(v) => TargetValues::Bool(v.as_slice()),
             Self::UseTooltip(v) => TargetValues::Bool(v.as_slice()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Color(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Alpha(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ColorHighlight(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::AlphaHighlight(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::MatrixSpace(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::MatrixBasis(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::MatrixOffset(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::ScaleBasis(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::LineWidth(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::SelectBias(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::HideSelect(_) => TargetValuesMut::Staged,
+            Self::HideKeymap(_) => TargetValuesMut::Staged,
+            Self::UseGrabCursor(_) => TargetValuesMut::Staged,
+            Self::UseDrawHover(_) => TargetValuesMut::Staged,
+            Self::UseDrawModal(_) => TargetValuesMut::Staged,
+            Self::UseDrawValue(_) => TargetValuesMut::Staged,
+            Self::UseDrawOffsetScale(_) => TargetValuesMut::Staged,
+            Self::UseDrawScale(_) => TargetValuesMut::Staged,
+            Self::UseSelectBackground(_) => TargetValuesMut::Staged,
+            Self::UseOperatorToolProperties(_) => TargetValuesMut::Staged,
+            Self::UseEventHandleAll(_) => TargetValuesMut::Staged,
+            Self::UseTooltip(_) => TargetValuesMut::Staged,
+            Self::Select(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

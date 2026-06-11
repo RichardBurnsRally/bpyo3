@@ -59,6 +59,17 @@ impl BpyPropCollectionTarget for GetActionGroupTarget {
             Self::IsCustomColorSet(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::Lock(_) => TargetValuesMut::Staged,
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
+            Self::ShowExpandedGraph(_) => TargetValuesMut::Staged,
+            Self::UsePin(_) => TargetValuesMut::Staged,
+            Self::IsCustomColorSet(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Select(v) => {
@@ -132,6 +143,16 @@ impl BpyPropCollectionTarget for SetActionGroupTarget {
             Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowExpandedGraph(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePin(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::Lock(_) => TargetValuesMut::Staged,
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
+            Self::ShowExpandedGraph(_) => TargetValuesMut::Staged,
+            Self::UsePin(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

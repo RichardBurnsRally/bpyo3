@@ -56,6 +56,16 @@ impl BpyPropCollectionTarget for GetCacheFileTarget {
             Self::ActiveIndex(v) => TargetValues::U32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsSequence(_) => TargetValuesMut::Staged,
+            Self::OverrideFrame(_) => TargetValuesMut::Staged,
+            Self::Frame(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameOffset(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Scale(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ActiveIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsSequence(v) => {
@@ -122,6 +132,16 @@ impl BpyPropCollectionTarget for SetCacheFileTarget {
             Self::FrameOffset(v) => TargetValues::F32(v.as_slice()),
             Self::Scale(v) => TargetValues::F32(v.as_slice()),
             Self::ActiveIndex(v) => TargetValues::U32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsSequence(_) => TargetValuesMut::Staged,
+            Self::OverrideFrame(_) => TargetValuesMut::Staged,
+            Self::Frame(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameOffset(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Scale(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ActiveIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

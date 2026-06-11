@@ -75,6 +75,21 @@ impl BpyPropCollectionTarget for GetCameraBackgroundImageTarget {
             Self::ShowOnForeground(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsOverrideData(_) => TargetValuesMut::Staged,
+            Self::Offset(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Scale(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Rotation(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseFlipX(_) => TargetValuesMut::Staged,
+            Self::UseFlipY(_) => TargetValuesMut::Staged,
+            Self::Alpha(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
+            Self::UseCameraClip(_) => TargetValuesMut::Staged,
+            Self::ShowBackgroundImage(_) => TargetValuesMut::Staged,
+            Self::ShowOnForeground(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsOverrideData(v) => {
@@ -184,6 +199,20 @@ impl BpyPropCollectionTarget for SetCameraBackgroundImageTarget {
             Self::UseCameraClip(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowBackgroundImage(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowOnForeground(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Offset(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Scale(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Rotation(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseFlipX(_) => TargetValuesMut::Staged,
+            Self::UseFlipY(_) => TargetValuesMut::Staged,
+            Self::Alpha(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
+            Self::UseCameraClip(_) => TargetValuesMut::Staged,
+            Self::ShowBackgroundImage(_) => TargetValuesMut::Staged,
+            Self::ShowOnForeground(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

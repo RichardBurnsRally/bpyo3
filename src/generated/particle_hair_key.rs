@@ -48,6 +48,14 @@ impl BpyPropCollectionTarget for GetParticleHairKeyTarget {
             Self::CoLocal(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Time(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Weight(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Co(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::CoLocal(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Time(v) => {
@@ -96,6 +104,14 @@ impl BpyPropCollectionTarget for SetParticleHairKeyTarget {
             Self::Weight(v) => TargetValues::F32(v.as_slice()),
             Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::CoLocal(v) => TargetValues::F32(v.as_slice().as_flattened()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Time(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Weight(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Co(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::CoLocal(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

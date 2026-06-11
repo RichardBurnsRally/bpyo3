@@ -75,6 +75,21 @@ impl BpyPropCollectionTarget for GetFModifierTarget {
             Self::Influence(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::IsValid(_) => TargetValuesMut::Staged,
+            Self::Active(_) => TargetValuesMut::Staged,
+            Self::UseRestrictedRange(_) => TargetValuesMut::Staged,
+            Self::FrameStart(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameEnd(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BlendIn(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BlendOut(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseInfluence(_) => TargetValuesMut::Staged,
+            Self::Influence(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ShowExpanded(v) => {
@@ -184,6 +199,20 @@ impl BpyPropCollectionTarget for SetFModifierTarget {
             Self::BlendOut(v) => TargetValues::F32(v.as_slice()),
             Self::UseInfluence(v) => TargetValues::Bool(v.as_slice()),
             Self::Influence(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
+            Self::Mute(_) => TargetValuesMut::Staged,
+            Self::Active(_) => TargetValuesMut::Staged,
+            Self::UseRestrictedRange(_) => TargetValuesMut::Staged,
+            Self::FrameStart(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FrameEnd(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BlendIn(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BlendOut(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseInfluence(_) => TargetValuesMut::Staged,
+            Self::Influence(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

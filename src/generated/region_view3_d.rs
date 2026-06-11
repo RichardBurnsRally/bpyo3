@@ -90,6 +90,25 @@ impl BpyPropCollectionTarget for GetRegionView3DTarget {
             Self::ViewCameraOffset(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::LockRotation(_) => TargetValuesMut::Staged,
+            Self::ShowSyncView(_) => TargetValuesMut::Staged,
+            Self::UseBoxClip(_) => TargetValuesMut::Staged,
+            Self::PerspectiveMatrix(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::WindowMatrix(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::ViewMatrix(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::IsPerspective(_) => TargetValuesMut::Staged,
+            Self::IsOrthographicSideView(_) => TargetValuesMut::Staged,
+            Self::UseClipPlanes(_) => TargetValuesMut::Staged,
+            Self::ClipPlanes(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::ViewLocation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::ViewRotation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::ViewDistance(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ViewCameraZoom(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ViewCameraOffset(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::LockRotation(v) => {
@@ -237,6 +256,23 @@ impl BpyPropCollectionTarget for SetRegionView3DTarget {
             Self::ViewDistance(v) => TargetValues::F32(v.as_slice()),
             Self::ViewCameraZoom(v) => TargetValues::F32(v.as_slice()),
             Self::ViewCameraOffset(v) => TargetValues::F32(v.as_slice().as_flattened()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::LockRotation(_) => TargetValuesMut::Staged,
+            Self::ShowSyncView(_) => TargetValuesMut::Staged,
+            Self::UseBoxClip(_) => TargetValuesMut::Staged,
+            Self::ViewMatrix(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::IsPerspective(_) => TargetValuesMut::Staged,
+            Self::IsOrthographicSideView(_) => TargetValuesMut::Staged,
+            Self::UseClipPlanes(_) => TargetValuesMut::Staged,
+            Self::ClipPlanes(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+            Self::ViewLocation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::ViewRotation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::ViewDistance(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ViewCameraZoom(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ViewCameraOffset(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

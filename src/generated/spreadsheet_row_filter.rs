@@ -80,6 +80,22 @@ impl BpyPropCollectionTarget for GetSpreadsheetRowFilterTarget {
             Self::ValueBoolean(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Enabled(_) => TargetValuesMut::Staged,
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
+            Self::ValueFloat(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ValueFloat2(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::ValueFloat3(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::ValueColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Threshold(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ValueInt(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ValueInt8(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ValueInt2(v) => TargetValuesMut::I32(v.as_mut_slice().as_flattened_mut()),
+            Self::ValueInt3(v) => TargetValuesMut::I32(v.as_mut_slice().as_flattened_mut()),
+            Self::ValueBoolean(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Enabled(v) => {
@@ -200,6 +216,22 @@ impl BpyPropCollectionTarget for SetSpreadsheetRowFilterTarget {
             Self::ValueInt2(v) => TargetValues::I32(v.as_slice().as_flattened()),
             Self::ValueInt3(v) => TargetValues::I32(v.as_slice().as_flattened()),
             Self::ValueBoolean(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Enabled(_) => TargetValuesMut::Staged,
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
+            Self::ValueFloat(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ValueFloat2(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::ValueFloat3(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::ValueColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Threshold(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ValueInt(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ValueInt8(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ValueInt2(v) => TargetValuesMut::I32(v.as_mut_slice().as_flattened_mut()),
+            Self::ValueInt3(v) => TargetValuesMut::I32(v.as_mut_slice().as_flattened_mut()),
+            Self::ValueBoolean(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

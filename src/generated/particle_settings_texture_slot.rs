@@ -144,6 +144,38 @@ impl BpyPropCollectionTarget for GetParticleSettingsTextureSlotTarget {
             Self::TwistFactor(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseMapTime(_) => TargetValuesMut::Staged,
+            Self::UseMapLife(_) => TargetValuesMut::Staged,
+            Self::UseMapDensity(_) => TargetValuesMut::Staged,
+            Self::UseMapSize(_) => TargetValuesMut::Staged,
+            Self::UseMapVelocity(_) => TargetValuesMut::Staged,
+            Self::UseMapField(_) => TargetValuesMut::Staged,
+            Self::UseMapGravity(_) => TargetValuesMut::Staged,
+            Self::UseMapDamp(_) => TargetValuesMut::Staged,
+            Self::UseMapClump(_) => TargetValuesMut::Staged,
+            Self::UseMapKinkAmp(_) => TargetValuesMut::Staged,
+            Self::UseMapKinkFreq(_) => TargetValuesMut::Staged,
+            Self::UseMapRough(_) => TargetValuesMut::Staged,
+            Self::UseMapLength(_) => TargetValuesMut::Staged,
+            Self::UseMapTwist(_) => TargetValuesMut::Staged,
+            Self::TimeFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::LifeFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::DensityFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::SizeFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::VelocityFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FieldFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::GravityFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::DampFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::LengthFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ClumpFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::KinkAmpFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::KinkFreqFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::RoughFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::TwistFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseMapTime(v) => {
@@ -408,6 +440,38 @@ impl BpyPropCollectionTarget for SetParticleSettingsTextureSlotTarget {
             Self::KinkFreqFactor(v) => TargetValues::F32(v.as_slice()),
             Self::RoughFactor(v) => TargetValues::F32(v.as_slice()),
             Self::TwistFactor(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseMapTime(_) => TargetValuesMut::Staged,
+            Self::UseMapLife(_) => TargetValuesMut::Staged,
+            Self::UseMapDensity(_) => TargetValuesMut::Staged,
+            Self::UseMapSize(_) => TargetValuesMut::Staged,
+            Self::UseMapVelocity(_) => TargetValuesMut::Staged,
+            Self::UseMapField(_) => TargetValuesMut::Staged,
+            Self::UseMapGravity(_) => TargetValuesMut::Staged,
+            Self::UseMapDamp(_) => TargetValuesMut::Staged,
+            Self::UseMapClump(_) => TargetValuesMut::Staged,
+            Self::UseMapKinkAmp(_) => TargetValuesMut::Staged,
+            Self::UseMapKinkFreq(_) => TargetValuesMut::Staged,
+            Self::UseMapRough(_) => TargetValuesMut::Staged,
+            Self::UseMapLength(_) => TargetValuesMut::Staged,
+            Self::UseMapTwist(_) => TargetValuesMut::Staged,
+            Self::TimeFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::LifeFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::DensityFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::SizeFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::VelocityFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::FieldFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::GravityFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::DampFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::LengthFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ClumpFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::KinkAmpFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::KinkFreqFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::RoughFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::TwistFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

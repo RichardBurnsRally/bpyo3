@@ -56,6 +56,16 @@ impl BpyPropCollectionTarget for GetUserExtensionRepoTarget {
             Self::UseRemoteUrl(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseCache(_) => TargetValuesMut::Staged,
+            Self::Enabled(_) => TargetValuesMut::Staged,
+            Self::UseSyncOnStartup(_) => TargetValuesMut::Staged,
+            Self::UseAccessToken(_) => TargetValuesMut::Staged,
+            Self::UseCustomDirectory(_) => TargetValuesMut::Staged,
+            Self::UseRemoteUrl(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseCache(v) => {
@@ -122,6 +132,16 @@ impl BpyPropCollectionTarget for SetUserExtensionRepoTarget {
             Self::UseAccessToken(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCustomDirectory(v) => TargetValues::Bool(v.as_slice()),
             Self::UseRemoteUrl(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseCache(_) => TargetValuesMut::Staged,
+            Self::Enabled(_) => TargetValuesMut::Staged,
+            Self::UseSyncOnStartup(_) => TargetValuesMut::Staged,
+            Self::UseAccessToken(_) => TargetValuesMut::Staged,
+            Self::UseCustomDirectory(_) => TargetValuesMut::Staged,
+            Self::UseRemoteUrl(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

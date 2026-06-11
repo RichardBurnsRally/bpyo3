@@ -77,6 +77,23 @@ impl BpyPropCollectionTarget for GetNodeSocketTarget {
             Self::PinGizmo(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsOutput(_) => TargetValuesMut::Staged,
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::Enabled(_) => TargetValuesMut::Staged,
+            Self::LinkLimit(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::IsLinked(_) => TargetValuesMut::Staged,
+            Self::IsUnavailable(_) => TargetValuesMut::Staged,
+            Self::IsMultiInput(_) => TargetValuesMut::Staged,
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
+            Self::IsInactive(_) => TargetValuesMut::Staged,
+            Self::IsIconVisible(_) => TargetValuesMut::Staged,
+            Self::HideValue(_) => TargetValuesMut::Staged,
+            Self::PinGizmo(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsOutput(v) => {
@@ -192,6 +209,16 @@ impl BpyPropCollectionTarget for SetNodeSocketTarget {
             Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
             Self::HideValue(v) => TargetValues::Bool(v.as_slice()),
             Self::PinGizmo(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::Enabled(_) => TargetValuesMut::Staged,
+            Self::LinkLimit(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
+            Self::HideValue(_) => TargetValuesMut::Staged,
+            Self::PinGizmo(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

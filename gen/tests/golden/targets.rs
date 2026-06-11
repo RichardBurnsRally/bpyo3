@@ -38,6 +38,16 @@ impl BpyPropCollectionTarget for GetElemTarget {
             Self::Matrix(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Weight(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Co(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Index(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::Steps(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::Matrix(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Weight(v) => {
@@ -103,6 +113,15 @@ impl BpyPropCollectionTarget for SetElemTarget {
             Self::Steps(v) => TargetValues::I32(v.as_slice()),
             Self::Hide(v) => TargetValues::Bool(v.as_slice()),
             Self::Matrix(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Weight(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Co(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Steps(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::Matrix(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

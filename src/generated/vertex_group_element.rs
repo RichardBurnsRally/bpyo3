@@ -39,6 +39,12 @@ impl BpyPropCollectionTarget for GetVertexGroupElementTarget {
             Self::Weight(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Group(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::Weight(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Group(v) => {
@@ -67,6 +73,11 @@ impl BpyPropCollectionTarget for SetVertexGroupElementTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::Weight(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Weight(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

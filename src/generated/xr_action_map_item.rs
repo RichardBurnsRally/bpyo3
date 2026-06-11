@@ -64,6 +64,18 @@ impl BpyPropCollectionTarget for GetXrActionMapItemTarget {
             Self::SelectedBinding(v) => TargetValues::I32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Bimanual(_) => TargetValuesMut::Staged,
+            Self::PoseIsControllerGrip(_) => TargetValuesMut::Staged,
+            Self::PoseIsControllerAim(_) => TargetValuesMut::Staged,
+            Self::HapticMatchUserPaths(_) => TargetValuesMut::Staged,
+            Self::HapticDuration(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::HapticFrequency(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::HapticAmplitude(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::SelectedBinding(v) => TargetValuesMut::I32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Bimanual(v) => {
@@ -148,6 +160,18 @@ impl BpyPropCollectionTarget for SetXrActionMapItemTarget {
             Self::HapticFrequency(v) => TargetValues::F32(v.as_slice()),
             Self::HapticAmplitude(v) => TargetValues::F32(v.as_slice()),
             Self::SelectedBinding(v) => TargetValues::I32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Bimanual(_) => TargetValuesMut::Staged,
+            Self::PoseIsControllerGrip(_) => TargetValuesMut::Staged,
+            Self::PoseIsControllerAim(_) => TargetValuesMut::Staged,
+            Self::HapticMatchUserPaths(_) => TargetValuesMut::Staged,
+            Self::HapticDuration(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::HapticFrequency(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::HapticAmplitude(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::SelectedBinding(v) => TargetValuesMut::I32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

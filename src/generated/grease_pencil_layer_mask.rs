@@ -40,6 +40,12 @@ impl BpyPropCollectionTarget for GetGreasePencilLayerMaskTarget {
             Self::Invert(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::Invert(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Hide(v) => {
@@ -70,6 +76,12 @@ impl BpyPropCollectionTarget for SetGreasePencilLayerMaskTarget {
         match self {
             Self::Hide(v) => TargetValues::Bool(v.as_slice()),
             Self::Invert(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::Invert(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

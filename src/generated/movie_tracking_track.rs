@@ -129,6 +129,35 @@ impl BpyPropCollectionTarget for GetMovieTrackingTrackTarget {
             Self::Offset(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::FramesLimit(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Margin(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::CorrelationMin(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseBrute(_) => TargetValuesMut::Staged,
+            Self::UseMask(_) => TargetValuesMut::Staged,
+            Self::UseNormalization(_) => TargetValuesMut::Staged,
+            Self::UseRedChannel(_) => TargetValuesMut::Staged,
+            Self::UseGreenChannel(_) => TargetValuesMut::Staged,
+            Self::UseBlueChannel(_) => TargetValuesMut::Staged,
+            Self::UseGrayscalePreview(_) => TargetValuesMut::Staged,
+            Self::UseAlphaPreview(_) => TargetValuesMut::Staged,
+            Self::HasBundle(_) => TargetValuesMut::Staged,
+            Self::Bundle(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::SelectAnchor(_) => TargetValuesMut::Staged,
+            Self::SelectPattern(_) => TargetValuesMut::Staged,
+            Self::SelectSearch(_) => TargetValuesMut::Staged,
+            Self::Lock(_) => TargetValuesMut::Staged,
+            Self::UseCustomColor(_) => TargetValuesMut::Staged,
+            Self::Color(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::AverageError(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Weight(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::WeightStab(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Offset(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FramesLimit(v) => {
@@ -360,6 +389,32 @@ impl BpyPropCollectionTarget for SetMovieTrackingTrackTarget {
             Self::Weight(v) => TargetValues::F32(v.as_slice()),
             Self::WeightStab(v) => TargetValues::F32(v.as_slice()),
             Self::Offset(v) => TargetValues::F32(v.as_slice().as_flattened()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::FramesLimit(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Margin(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::CorrelationMin(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseBrute(_) => TargetValuesMut::Staged,
+            Self::UseMask(_) => TargetValuesMut::Staged,
+            Self::UseNormalization(_) => TargetValuesMut::Staged,
+            Self::UseRedChannel(_) => TargetValuesMut::Staged,
+            Self::UseGreenChannel(_) => TargetValuesMut::Staged,
+            Self::UseBlueChannel(_) => TargetValuesMut::Staged,
+            Self::UseGrayscalePreview(_) => TargetValuesMut::Staged,
+            Self::UseAlphaPreview(_) => TargetValuesMut::Staged,
+            Self::Hide(_) => TargetValuesMut::Staged,
+            Self::Select(_) => TargetValuesMut::Staged,
+            Self::SelectAnchor(_) => TargetValuesMut::Staged,
+            Self::SelectPattern(_) => TargetValuesMut::Staged,
+            Self::SelectSearch(_) => TargetValuesMut::Staged,
+            Self::Lock(_) => TargetValuesMut::Staged,
+            Self::UseCustomColor(_) => TargetValuesMut::Staged,
+            Self::Color(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Weight(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::WeightStab(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Offset(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

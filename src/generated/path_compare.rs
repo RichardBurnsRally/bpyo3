@@ -36,6 +36,11 @@ impl BpyPropCollectionTarget for GetPathCompareTarget {
             Self::UseGlob(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseGlob(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseGlob(v) => {
@@ -57,6 +62,11 @@ impl BpyPropCollectionTarget for SetPathCompareTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::UseGlob(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseGlob(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

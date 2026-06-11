@@ -36,6 +36,11 @@ impl BpyPropCollectionTarget for GetIntAttributeValueTarget {
             Self::Value(v) => TargetValues::I32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Value(v) => TargetValuesMut::I32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Value(v) => {
@@ -57,6 +62,11 @@ impl BpyPropCollectionTarget for SetIntAttributeValueTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::Value(v) => TargetValues::I32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Value(v) => TargetValuesMut::I32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

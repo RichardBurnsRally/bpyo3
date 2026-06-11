@@ -47,6 +47,14 @@ impl BpyPropCollectionTarget for GetMovieTrackingObjectTarget {
             Self::KeyframeB(v) => TargetValues::I32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::IsCamera(_) => TargetValuesMut::Staged,
+            Self::Scale(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::KeyframeA(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::KeyframeB(v) => TargetValuesMut::I32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IsCamera(v) => {
@@ -93,6 +101,13 @@ impl BpyPropCollectionTarget for SetMovieTrackingObjectTarget {
             Self::Scale(v) => TargetValues::F32(v.as_slice()),
             Self::KeyframeA(v) => TargetValues::I32(v.as_slice()),
             Self::KeyframeB(v) => TargetValues::I32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Scale(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::KeyframeA(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::KeyframeB(v) => TargetValuesMut::I32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

@@ -41,6 +41,13 @@ impl BpyPropCollectionTarget for GetCurveSliceTarget {
             Self::Index(v) => TargetValues::U32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::FirstPointIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::PointsLength(v) => TargetValuesMut::U32(v.as_mut_slice()),
+            Self::Index(v) => TargetValuesMut::U32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FirstPointIndex(v) => {
@@ -72,6 +79,9 @@ impl BpyPropCollectionTarget for SetCurveSliceTarget {
         panic!("should be impossible")
     }
     fn values(&self) -> TargetValues<'_> {
+        panic!("should be impossible")
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
         panic!("should be impossible")
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

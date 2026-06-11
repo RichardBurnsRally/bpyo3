@@ -48,6 +48,14 @@ impl BpyPropCollectionTarget for GetLineStyleTextureSlotTarget {
             Self::DiffuseColorFactor(v) => TargetValues::F32(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseMapColorDiffuse(_) => TargetValuesMut::Staged,
+            Self::UseMapAlpha(_) => TargetValuesMut::Staged,
+            Self::AlphaFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::DiffuseColorFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UseMapColorDiffuse(v) => {
@@ -96,6 +104,14 @@ impl BpyPropCollectionTarget for SetLineStyleTextureSlotTarget {
             Self::UseMapAlpha(v) => TargetValues::Bool(v.as_slice()),
             Self::AlphaFactor(v) => TargetValues::F32(v.as_slice()),
             Self::DiffuseColorFactor(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::UseMapColorDiffuse(_) => TargetValuesMut::Staged,
+            Self::UseMapAlpha(_) => TargetValuesMut::Staged,
+            Self::AlphaFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::DiffuseColorFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

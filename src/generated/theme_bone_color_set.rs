@@ -48,6 +48,14 @@ impl BpyPropCollectionTarget for GetThemeBoneColorSetTarget {
             Self::ShowColoredConstraints(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Normal(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Select(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Active(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::ShowColoredConstraints(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Normal(v) => {
@@ -96,6 +104,14 @@ impl BpyPropCollectionTarget for SetThemeBoneColorSetTarget {
             Self::Select(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Active(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::ShowColoredConstraints(v) => TargetValues::Bool(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::Normal(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Select(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::Active(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::ShowColoredConstraints(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {

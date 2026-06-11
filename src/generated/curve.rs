@@ -131,6 +131,35 @@ impl BpyPropCollectionTarget for GetSomeCurveTarget {
             Self::IsEditmode(v) => TargetValues::Bool(v.as_slice()),
         }
     }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::PathDuration(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UsePath(_) => TargetValuesMut::Staged,
+            Self::UsePathFollow(_) => TargetValuesMut::Staged,
+            Self::UsePathClamp(_) => TargetValuesMut::Staged,
+            Self::UseStretch(_) => TargetValuesMut::Staged,
+            Self::UseDeformBounds(_) => TargetValuesMut::Staged,
+            Self::UseRadius(_) => TargetValuesMut::Staged,
+            Self::BevelResolution(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Offset(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Extrude(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BevelDepth(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ResolutionU(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ResolutionV(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::RenderResolutionU(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::RenderResolutionV(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::EvalTime(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::TwistSmooth(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseFillCaps(_) => TargetValuesMut::Staged,
+            Self::UseMapTaper(_) => TargetValuesMut::Staged,
+            Self::UseAutoTexspace(_) => TargetValuesMut::Staged,
+            Self::TexspaceLocation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::TexspaceSize(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::BevelFactorStart(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BevelFactorEnd(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::IsEditmode(_) => TargetValuesMut::Staged,
+        }
+    }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::PathDuration(v) => {
@@ -366,6 +395,34 @@ impl BpyPropCollectionTarget for SetSomeCurveTarget {
             Self::TexspaceSize(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::BevelFactorStart(v) => TargetValues::F32(v.as_slice()),
             Self::BevelFactorEnd(v) => TargetValues::F32(v.as_slice()),
+        }
+    }
+    fn values_mut(&mut self) -> TargetValuesMut<'_> {
+        match self {
+            Self::PathDuration(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::UsePath(_) => TargetValuesMut::Staged,
+            Self::UsePathFollow(_) => TargetValuesMut::Staged,
+            Self::UsePathClamp(_) => TargetValuesMut::Staged,
+            Self::UseStretch(_) => TargetValuesMut::Staged,
+            Self::UseDeformBounds(_) => TargetValuesMut::Staged,
+            Self::UseRadius(_) => TargetValuesMut::Staged,
+            Self::BevelResolution(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::Offset(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::Extrude(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BevelDepth(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::ResolutionU(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ResolutionV(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::RenderResolutionU(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::RenderResolutionV(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::EvalTime(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::TwistSmooth(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::UseFillCaps(_) => TargetValuesMut::Staged,
+            Self::UseMapTaper(_) => TargetValuesMut::Staged,
+            Self::UseAutoTexspace(_) => TargetValuesMut::Staged,
+            Self::TexspaceLocation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::TexspaceSize(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::BevelFactorStart(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::BevelFactorEnd(v) => TargetValuesMut::F32(v.as_mut_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
