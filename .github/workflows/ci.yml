@@ -28,11 +28,15 @@ jobs:
           sudo sysctl -w vm.swappiness=100
           sudo systemctl stop systemd-oomd 2>/dev/null || true
 
+      # The CPython version is pinned next to the blender pin; both feed
+      # the pip cache key (the bpy wheel is the big download).
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version-file: .python-version
           cache: pip
-          cache-dependency-path: requirements.txt
+          cache-dependency-path: |
+            blender-version
+            requirements-dev.txt
 
       # rustup respects rust-toolchain.toml; `rustup show` installs it.
       - name: Install toolchain
@@ -59,7 +63,7 @@ jobs:
       # The smoke test embeds python; the linker needs to find libpython.
       - name: Set libpython path
         run: |
-          echo "LD_LIBRARY_PATH=$(python3.11 -c 'import sysconfig; print(sysconfig.get_config_var("LIBDIR"))')" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$(python3 -c 'import sysconfig; print(sysconfig.get_config_var("LIBDIR"))')" >> "$GITHUB_ENV"
 
       # Regen drift gate: regenerating from the pinned wheel must be a
       # no-op against the committed bindings and manifest.
