@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,119 +23,119 @@ impl<'py> IsShaderFx<'py> for ShaderFxShadow<'py> {}
 impl<'py> ShaderFxShadow<'py> {
     /// Object to determine center of rotation.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object"))?;
         x.extract()
     }
     /// Object to determine center of rotation.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("object", v)
+        self.bound().setattr(intern!(self.bound().py(), "object"), v)
     }
     /// Offset of the shadow.
     pub fn get_offset(&self) -> PyResult<[i32; 2]> {
-        let x = self.bound().getattr("offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset"))?;
         x.extract()
     }
     /// Offset of the shadow.
     pub fn set_offset(&self, v: [i32; 2]) -> PyResult<()> {
-        self.bound().setattr("offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset"), v)
     }
     /// Scale of the shadow.
     pub fn get_scale(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scale"))?;
         x.extract()
     }
     /// Scale of the shadow.
     pub fn set_scale(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "scale"), v)
     }
     /// Color used for Shadow.
     pub fn get_shadow_color(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("shadow_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shadow_color"))?;
         x.extract()
     }
     /// Color used for Shadow.
     pub fn set_shadow_color(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("shadow_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "shadow_color"), v)
     }
     /// Direction of the wave.
     pub fn get_orientation(&self) -> PyResult<ShaderFxShadowOrientation> {
-        let x = self.bound().getattr("orientation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "orientation"))?;
         x.extract()
     }
     /// Direction of the wave.
     pub fn set_orientation(&self, v: ShaderFxShadowOrientation) -> PyResult<()> {
-        self.bound().setattr("orientation", v)
+        self.bound().setattr(intern!(self.bound().py(), "orientation"), v)
     }
     /// Amplitude of Wave.
     pub fn get_amplitude(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("amplitude")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "amplitude"))?;
         x.extract()
     }
     /// Amplitude of Wave.
     pub fn set_amplitude(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("amplitude", v)
+        self.bound().setattr(intern!(self.bound().py(), "amplitude"), v)
     }
     /// Period of Wave.
     pub fn get_period(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("period")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "period"))?;
         x.extract()
     }
     /// Period of Wave.
     pub fn set_period(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("period", v)
+        self.bound().setattr(intern!(self.bound().py(), "period"), v)
     }
     /// Phase Shift of Wave.
     pub fn get_phase(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("phase")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "phase"))?;
         x.extract()
     }
     /// Phase Shift of Wave.
     pub fn set_phase(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("phase", v)
+        self.bound().setattr(intern!(self.bound().py(), "phase"), v)
     }
     /// Rotation around center or object.
     pub fn get_rotation(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("rotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation"))?;
         x.extract()
     }
     /// Rotation around center or object.
     pub fn set_rotation(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("rotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation"), v)
     }
     /// Number of pixels for blurring shadow (set to 0 to disable).
     pub fn get_blur(&self) -> PyResult<[i32; 2]> {
-        let x = self.bound().getattr("blur")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blur"))?;
         x.extract()
     }
     /// Number of pixels for blurring shadow (set to 0 to disable).
     pub fn set_blur(&self, v: [i32; 2]) -> PyResult<()> {
-        self.bound().setattr("blur", v)
+        self.bound().setattr(intern!(self.bound().py(), "blur"), v)
     }
     /// Number of Blur Samples (zero, disable blur).
     pub fn get_samples(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("samples")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "samples"))?;
         x.extract()
     }
     /// Number of Blur Samples (zero, disable blur).
     pub fn set_samples(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("samples", v)
+        self.bound().setattr(intern!(self.bound().py(), "samples"), v)
     }
     /// Use object as center of rotation.
     pub fn get_use_object(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_object"))?;
         x.extract()
     }
     /// Use object as center of rotation.
     pub fn set_use_object(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_object"), v)
     }
     /// Use wave effect.
     pub fn get_use_wave(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_wave")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_wave"))?;
         x.extract()
     }
     /// Use wave effect.
     pub fn set_use_wave(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_wave", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_wave"), v)
     }
 }

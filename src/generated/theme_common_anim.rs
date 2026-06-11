@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,192 +21,192 @@ bpy_struct!(
 );
 impl<'py> ThemeCommonAnim<'py> {
     pub fn get_playhead(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("playhead")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "playhead"))?;
         x.extract()
     }
     pub fn set_playhead(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("playhead", v)
+        self.bound().setattr(intern!(self.bound().py(), "playhead"), v)
     }
     /// Color of preview range overlay.
     pub fn get_preview_range(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("preview_range")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preview_range"))?;
         x.extract()
     }
     /// Color of preview range overlay.
     pub fn set_preview_range(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("preview_range", v)
+        self.bound().setattr(intern!(self.bound().py(), "preview_range"), v)
     }
     /// Color of scene strip range overlay.
     pub fn get_scene_strip_range(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("scene_strip_range")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scene_strip_range"))?;
         x.extract()
     }
     /// Color of scene strip range overlay.
     pub fn set_scene_strip_range(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("scene_strip_range", v)
+        self.bound().setattr(intern!(self.bound().py(), "scene_strip_range"), v)
     }
     pub fn get_channels(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("channels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "channels"))?;
         x.extract()
     }
     pub fn set_channels(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("channels", v)
+        self.bound().setattr(intern!(self.bound().py(), "channels"), v)
     }
     pub fn get_channels_sub(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("channels_sub")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "channels_sub"))?;
         x.extract()
     }
     pub fn set_channels_sub(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("channels_sub", v)
+        self.bound().setattr(intern!(self.bound().py(), "channels_sub"), v)
     }
     pub fn get_channel_group(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("channel_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "channel_group"))?;
         x.extract()
     }
     pub fn set_channel_group(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("channel_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "channel_group"), v)
     }
     pub fn get_channel_group_active(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("channel_group_active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "channel_group_active"))?;
         x.extract()
     }
     pub fn set_channel_group_active(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("channel_group_active", v)
+        self.bound().setattr(intern!(self.bound().py(), "channel_group_active"), v)
     }
     pub fn get_channel(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("channel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "channel"))?;
         x.extract()
     }
     pub fn set_channel(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("channel", v)
+        self.bound().setattr(intern!(self.bound().py(), "channel"), v)
     }
     pub fn get_channel_selected(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("channel_selected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "channel_selected"))?;
         x.extract()
     }
     pub fn set_channel_selected(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("channel_selected", v)
+        self.bound().setattr(intern!(self.bound().py(), "channel_selected"), v)
     }
     /// Color of regular keyframe.
     pub fn get_keyframe(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("keyframe")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe"))?;
         x.extract()
     }
     /// Color of regular keyframe.
     pub fn set_keyframe(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("keyframe", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe"), v)
     }
     /// Color of selected keyframe.
     pub fn get_keyframe_selected(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("keyframe_selected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_selected"))?;
         x.extract()
     }
     /// Color of selected keyframe.
     pub fn set_keyframe_selected(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("keyframe_selected", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_selected"), v)
     }
     /// Color of extreme keyframe.
     pub fn get_keyframe_extreme(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("keyframe_extreme")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_extreme"))?;
         x.extract()
     }
     /// Color of extreme keyframe.
     pub fn set_keyframe_extreme(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("keyframe_extreme", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_extreme"), v)
     }
     /// Color of selected extreme keyframe.
     pub fn get_keyframe_extreme_selected(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("keyframe_extreme_selected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_extreme_selected"))?;
         x.extract()
     }
     /// Color of selected extreme keyframe.
     pub fn set_keyframe_extreme_selected(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("keyframe_extreme_selected", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_extreme_selected"), v)
     }
     /// Color of breakdown keyframe.
     pub fn get_keyframe_breakdown(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("keyframe_breakdown")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_breakdown"))?;
         x.extract()
     }
     /// Color of breakdown keyframe.
     pub fn set_keyframe_breakdown(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("keyframe_breakdown", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_breakdown"), v)
     }
     /// Color of selected breakdown keyframe.
     pub fn get_keyframe_breakdown_selected(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("keyframe_breakdown_selected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_breakdown_selected"))?;
         x.extract()
     }
     /// Color of selected breakdown keyframe.
     pub fn set_keyframe_breakdown_selected(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("keyframe_breakdown_selected", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_breakdown_selected"), v)
     }
     /// Color of jitter keyframe.
     pub fn get_keyframe_jitter(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("keyframe_jitter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_jitter"))?;
         x.extract()
     }
     /// Color of jitter keyframe.
     pub fn set_keyframe_jitter(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("keyframe_jitter", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_jitter"), v)
     }
     /// Color of selected jitter keyframe.
     pub fn get_keyframe_jitter_selected(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("keyframe_jitter_selected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_jitter_selected"))?;
         x.extract()
     }
     /// Color of selected jitter keyframe.
     pub fn set_keyframe_jitter_selected(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("keyframe_jitter_selected", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_jitter_selected"), v)
     }
     /// Color of moving hold keyframe.
     pub fn get_keyframe_moving_hold(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("keyframe_moving_hold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_moving_hold"))?;
         x.extract()
     }
     /// Color of moving hold keyframe.
     pub fn set_keyframe_moving_hold(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("keyframe_moving_hold", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_moving_hold"), v)
     }
     /// Color of selected moving hold keyframe.
     pub fn get_keyframe_moving_hold_selected(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("keyframe_moving_hold_selected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_moving_hold_selected"))?;
         x.extract()
     }
     /// Color of selected moving hold keyframe.
     pub fn set_keyframe_moving_hold_selected(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("keyframe_moving_hold_selected", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_moving_hold_selected"), v)
     }
     /// Color of generated keyframe.
     pub fn get_keyframe_generated(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("keyframe_generated")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_generated"))?;
         x.extract()
     }
     /// Color of generated keyframe.
     pub fn set_keyframe_generated(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("keyframe_generated", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_generated"), v)
     }
     /// Color of selected generated keyframe.
     pub fn get_keyframe_generated_selected(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("keyframe_generated_selected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_generated_selected"))?;
         x.extract()
     }
     /// Color of selected generated keyframe.
     pub fn set_keyframe_generated_selected(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("keyframe_generated_selected", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_generated_selected"), v)
     }
     pub fn get_long_key(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("long_key")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "long_key"))?;
         x.extract()
     }
     pub fn set_long_key(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("long_key", v)
+        self.bound().setattr(intern!(self.bound().py(), "long_key"), v)
     }
     pub fn get_long_key_selected(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("long_key_selected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "long_key_selected"))?;
         x.extract()
     }
     pub fn set_long_key_selected(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("long_key_selected", v)
+        self.bound().setattr(intern!(self.bound().py(), "long_key_selected"), v)
     }
 }

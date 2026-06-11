@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,20 +22,20 @@ bpy_struct!(
 impl<'py> WorldLighting<'py> {
     /// Factor for ambient occlusion blending.
     pub fn get_ao_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ao_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ao_factor"))?;
         x.extract()
     }
     /// Factor for ambient occlusion blending.
     pub fn set_ao_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ao_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "ao_factor"), v)
     }
     /// Length of rays, defines how far away other faces give occlusion effect.
     pub fn get_distance(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "distance"))?;
         x.extract()
     }
     /// Length of rays, defines how far away other faces give occlusion effect.
     pub fn set_distance(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "distance"), v)
     }
 }

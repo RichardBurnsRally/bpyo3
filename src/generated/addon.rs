@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -52,15 +53,15 @@ bpy_struct!(
 impl<'py> Addon<'py> {
     /// Module name.
     pub fn get_module(&self) -> PyResult<String> {
-        let x = self.bound().getattr("module")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "module"))?;
         x.extract()
     }
     /// Module name.
     pub fn set_module(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("module", v)
+        self.bound().setattr(intern!(self.bound().py(), "module"), v)
     }
     pub fn get_preferences(&self) -> PyResult<SomeAddonPreferences<'py>> {
-        let x = self.bound().getattr("preferences")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preferences"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.preferences: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

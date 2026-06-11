@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,102 +23,102 @@ impl<'py> IsConstraint<'py> for CopyLocationConstraint<'py> {}
 impl<'py> CopyLocationConstraint<'py> {
     /// Target along length of bone: Head is 0, Tail is 1.
     pub fn get_head_tail(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("head_tail")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "head_tail"))?;
         x.extract()
     }
     /// Target along length of bone: Head is 0, Tail is 1.
     pub fn set_head_tail(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("head_tail", v)
+        self.bound().setattr(intern!(self.bound().py(), "head_tail"), v)
     }
     /// Follow shape of B-Bone segments when calculating Head/Tail position.
     pub fn get_use_bbone_shape(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_bbone_shape")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_bbone_shape"))?;
         x.extract()
     }
     /// Follow shape of B-Bone segments when calculating Head/Tail position.
     pub fn set_use_bbone_shape(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_bbone_shape", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_bbone_shape"), v)
     }
     /// Target object.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("target")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "target"))?;
         x.extract()
     }
     /// Target object.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("target", v)
+        self.bound().setattr(intern!(self.bound().py(), "target"), v)
     }
     /// Armature bone, mesh or lattice vertex group, ....
     pub fn get_subtarget(&self) -> PyResult<String> {
-        let x = self.bound().getattr("subtarget")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "subtarget"))?;
         x.extract()
     }
     /// Armature bone, mesh or lattice vertex group, ....
     pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("subtarget", v)
+        self.bound().setattr(intern!(self.bound().py(), "subtarget"), v)
     }
     /// Copy the target's X location.
     pub fn get_use_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_x"))?;
         x.extract()
     }
     /// Copy the target's X location.
     pub fn set_use_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_x"), v)
     }
     /// Copy the target's Y location.
     pub fn get_use_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_y"))?;
         x.extract()
     }
     /// Copy the target's Y location.
     pub fn set_use_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_y"), v)
     }
     /// Copy the target's Z location.
     pub fn get_use_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_z"))?;
         x.extract()
     }
     /// Copy the target's Z location.
     pub fn set_use_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_z"), v)
     }
     /// Invert the X location.
     pub fn get_invert_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_x"))?;
         x.extract()
     }
     /// Invert the X location.
     pub fn set_invert_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_x"), v)
     }
     /// Invert the Y location.
     pub fn get_invert_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_y"))?;
         x.extract()
     }
     /// Invert the Y location.
     pub fn set_invert_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_y"), v)
     }
     /// Invert the Z location.
     pub fn get_invert_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_z"))?;
         x.extract()
     }
     /// Invert the Z location.
     pub fn set_invert_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_z"), v)
     }
     /// Add original location into copied location.
     pub fn get_use_offset(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_offset"))?;
         x.extract()
     }
     /// Add original location into copied location.
     pub fn set_use_offset(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_offset"), v)
     }
 }
 impl<'py> IntoItems<ConstraintTypeItems> for CopyLocationConstraint<'py> {

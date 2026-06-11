@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -189,84 +190,84 @@ impl<'py> IsID<'py> for MetaBall<'py> {}
 impl<'py> MetaBall<'py> {
     /// Metaball elements.
     pub fn get_elements(&self) -> PyResult<MetaBallElements<'py>> {
-        let x = self.bound().getattr("elements")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "elements"))?;
         x.extract()
     }
     /// Metaball edit update behavior.
     pub fn get_update_method(&self) -> PyResult<MetaBallUpdateMethod> {
-        let x = self.bound().getattr("update_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "update_method"))?;
         x.extract()
     }
     /// Metaball edit update behavior.
     pub fn set_update_method(&self, v: MetaBallUpdateMethod) -> PyResult<()> {
-        self.bound().setattr("update_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "update_method"), v)
     }
     /// Polygonization resolution in the 3D viewport.
     pub fn get_resolution(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("resolution")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "resolution"))?;
         x.extract()
     }
     /// Polygonization resolution in the 3D viewport.
     pub fn set_resolution(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("resolution", v)
+        self.bound().setattr(intern!(self.bound().py(), "resolution"), v)
     }
     /// Polygonization resolution in rendering.
     pub fn get_render_resolution(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("render_resolution")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "render_resolution"))?;
         x.extract()
     }
     /// Polygonization resolution in rendering.
     pub fn set_render_resolution(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("render_resolution", v)
+        self.bound().setattr(intern!(self.bound().py(), "render_resolution"), v)
     }
     /// Influence of metaball elements.
     pub fn get_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "threshold"))?;
         x.extract()
     }
     /// Influence of metaball elements.
     pub fn set_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "threshold"), v)
     }
     /// Adjust active object's texture space automatically when transforming object.
     pub fn get_use_auto_texspace(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_auto_texspace")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_auto_texspace"))?;
         x.extract()
     }
     /// Adjust active object's texture space automatically when transforming object.
     pub fn set_use_auto_texspace(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_auto_texspace", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_auto_texspace"), v)
     }
     /// Texture space location.
     pub fn get_texspace_location(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("texspace_location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texspace_location"))?;
         x.extract()
     }
     /// Texture space location.
     pub fn set_texspace_location(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("texspace_location", v)
+        self.bound().setattr(intern!(self.bound().py(), "texspace_location"), v)
     }
     /// Texture space size.
     pub fn get_texspace_size(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("texspace_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texspace_size"))?;
         x.extract()
     }
     /// Texture space size.
     pub fn set_texspace_size(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("texspace_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "texspace_size"), v)
     }
     pub fn get_materials(&self) -> PyResult<IDMaterials<'py>> {
-        let x = self.bound().getattr("materials")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "materials"))?;
         x.extract()
     }
     /// True when used in editmode.
     pub fn get_is_editmode(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_editmode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_editmode"))?;
         x.extract()
     }
     /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
-        let x = self.bound().getattr("animation_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -274,7 +275,7 @@ impl<'py> MetaBall<'py> {
     }
     /// Cycles mesh settings.
     pub fn get_cycles(&self) -> PyResult<CyclesMeshSettings<'py>> {
-        let x = self.bound().getattr("cycles")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cycles"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.cycles: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -290,7 +291,7 @@ impl<'py> MetaBall<'py> {
         let args = (
             matrix,
         );
-        let result = self.bound().call_method("transform", args, None)?;
+        let result = self.bound().call_method(intern!(py, "transform"), args, None)?;
         Ok(())
     }
     /// update_gpu_tag.
@@ -301,7 +302,7 @@ impl<'py> MetaBall<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update_gpu_tag", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update_gpu_tag"), args, None)?;
         Ok(())
     }
 }

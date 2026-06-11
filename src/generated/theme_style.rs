@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -51,21 +52,21 @@ bpy_struct!(
 );
 impl<'py> ThemeStyle<'py> {
     pub fn get_panel_title(&self) -> PyResult<ThemeFontStyle<'py>> {
-        let x = self.bound().getattr("panel_title")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "panel_title"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.panel_title: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_widget(&self) -> PyResult<ThemeFontStyle<'py>> {
-        let x = self.bound().getattr("widget")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "widget"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.widget: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_tooltip(&self) -> PyResult<ThemeFontStyle<'py>> {
-        let x = self.bound().getattr("tooltip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tooltip"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.tooltip: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

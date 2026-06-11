@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -98,38 +99,38 @@ bpy_struct!(
 impl<'py> CurveProfilePoint<'py> {
     /// X/Y coordinates of the path point.
     pub fn get_location(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "location"))?;
         x.extract()
     }
     /// X/Y coordinates of the path point.
     pub fn set_location(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("location", v)
+        self.bound().setattr(intern!(self.bound().py(), "location"), v)
     }
     /// Path interpolation at this point.
     pub fn get_handle_type_1(&self) -> PyResult<CurveProfilePointHandleType1> {
-        let x = self.bound().getattr("handle_type_1")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "handle_type_1"))?;
         x.extract()
     }
     /// Path interpolation at this point.
     pub fn set_handle_type_1(&self, v: CurveProfilePointHandleType1) -> PyResult<()> {
-        self.bound().setattr("handle_type_1", v)
+        self.bound().setattr(intern!(self.bound().py(), "handle_type_1"), v)
     }
     /// Path interpolation at this point.
     pub fn get_handle_type_2(&self) -> PyResult<CurveProfilePointHandleType2> {
-        let x = self.bound().getattr("handle_type_2")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "handle_type_2"))?;
         x.extract()
     }
     /// Path interpolation at this point.
     pub fn set_handle_type_2(&self, v: CurveProfilePointHandleType2) -> PyResult<()> {
-        self.bound().setattr("handle_type_2", v)
+        self.bound().setattr(intern!(self.bound().py(), "handle_type_2"), v)
     }
     /// Selection state of the path point.
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     /// Selection state of the path point.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
 }

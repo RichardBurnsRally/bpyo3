@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,57 +23,57 @@ impl<'py> IsConstraint<'py> for CopyTransformsConstraint<'py> {}
 impl<'py> CopyTransformsConstraint<'py> {
     /// Target along length of bone: Head is 0, Tail is 1.
     pub fn get_head_tail(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("head_tail")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "head_tail"))?;
         x.extract()
     }
     /// Target along length of bone: Head is 0, Tail is 1.
     pub fn set_head_tail(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("head_tail", v)
+        self.bound().setattr(intern!(self.bound().py(), "head_tail"), v)
     }
     /// Follow shape of B-Bone segments when calculating Head/Tail position.
     pub fn get_use_bbone_shape(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_bbone_shape")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_bbone_shape"))?;
         x.extract()
     }
     /// Follow shape of B-Bone segments when calculating Head/Tail position.
     pub fn set_use_bbone_shape(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_bbone_shape", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_bbone_shape"), v)
     }
     /// Target object.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("target")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "target"))?;
         x.extract()
     }
     /// Target object.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("target", v)
+        self.bound().setattr(intern!(self.bound().py(), "target"), v)
     }
     /// Armature bone, mesh or lattice vertex group, ....
     pub fn get_subtarget(&self) -> PyResult<String> {
-        let x = self.bound().getattr("subtarget")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "subtarget"))?;
         x.extract()
     }
     /// Armature bone, mesh or lattice vertex group, ....
     pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("subtarget", v)
+        self.bound().setattr(intern!(self.bound().py(), "subtarget"), v)
     }
     /// Remove shear from the target transformation before combining.
     pub fn get_remove_target_shear(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("remove_target_shear")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "remove_target_shear"))?;
         x.extract()
     }
     /// Remove shear from the target transformation before combining.
     pub fn set_remove_target_shear(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("remove_target_shear", v)
+        self.bound().setattr(intern!(self.bound().py(), "remove_target_shear"), v)
     }
     /// Specify how the copied and existing transformations are combined.
     pub fn get_mix_mode(&self) -> PyResult<CopyTransformsConstraintMixMode> {
-        let x = self.bound().getattr("mix_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mix_mode"))?;
         x.extract()
     }
     /// Specify how the copied and existing transformations are combined.
     pub fn set_mix_mode(&self, v: CopyTransformsConstraintMixMode) -> PyResult<()> {
-        self.bound().setattr("mix_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mix_mode"), v)
     }
 }
 impl<'py> IntoItems<ConstraintTypeItems> for CopyTransformsConstraint<'py> {

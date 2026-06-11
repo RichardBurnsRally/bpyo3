@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -118,59 +119,59 @@ bpy_struct!(
 impl<'py> Area<'py> {
     /// Spaces contained in this area, the first being the active space (NOTE: Useful for example to restore a previously used 3D view space in a certain area to get the old view orientation).
     pub fn get_spaces(&self) -> PyResult<AreaSpaces<'py>> {
-        let x = self.bound().getattr("spaces")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "spaces"))?;
         x.extract()
     }
     /// Regions this area is subdivided in.
     pub fn get_regions(&self) -> PyResult<BpyPropCollection<'py, Region<'py>>> {
-        let x = self.bound().getattr("regions")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "regions"))?;
         x.extract()
     }
     /// Show menus in the header.
     pub fn get_show_menus(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_menus")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_menus"))?;
         x.extract()
     }
     /// Show menus in the header.
     pub fn set_show_menus(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_menus", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_menus"), v)
     }
     /// Current editor type for this area.
     pub fn get_type(&self) -> PyResult<SpaceTypeItems> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Current editor type for this area.
     pub fn set_type(&self, v: SpaceTypeItems) -> PyResult<()> {
-        self.bound().setattr("type", v)
+        self.bound().setattr(intern!(self.bound().py(), "type"), v)
     }
     /// Current editor type for this area.
     pub fn get_ui_type(&self) -> PyResult<DummyNullItems> {
-        let x = self.bound().getattr("ui_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ui_type"))?;
         x.extract()
     }
     /// Current editor type for this area.
     pub fn set_ui_type(&self, v: DummyNullItems) -> PyResult<()> {
-        self.bound().setattr("ui_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "ui_type"), v)
     }
     /// The window relative vertical location of the area.
     pub fn get_x(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "x"))?;
         x.extract()
     }
     /// The window relative horizontal location of the area.
     pub fn get_y(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "y"))?;
         x.extract()
     }
     /// Area width.
     pub fn get_width(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("width")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "width"))?;
         x.extract()
     }
     /// Area height.
     pub fn get_height(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("height")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "height"))?;
         x.extract()
     }
     /// tag_redraw.
@@ -181,7 +182,7 @@ impl<'py> Area<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("tag_redraw", args, None)?;
+        let result = self.bound().call_method(intern!(py, "tag_redraw"), args, None)?;
         Ok(())
     }
     /// Set the header status text.
@@ -194,7 +195,7 @@ impl<'py> Area<'py> {
         let args = (
             text,
         );
-        let result = self.bound().call_method("header_text_set", args, None)?;
+        let result = self.bound().call_method(intern!(py, "header_text_set"), args, None)?;
         Ok(())
     }
 }

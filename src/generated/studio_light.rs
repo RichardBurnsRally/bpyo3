@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -94,38 +95,38 @@ bpy_struct!(
 );
 impl<'py> StudioLight<'py> {
     pub fn get_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "index"))?;
         x.extract()
     }
     pub fn get_is_user_defined(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_user_defined")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_user_defined"))?;
         x.extract()
     }
     /// Studio light image file has separate "diffuse" and "specular" passes.
     pub fn get_has_specular_highlight_pass(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("has_specular_highlight_pass")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_specular_highlight_pass"))?;
         x.extract()
     }
     pub fn get_type(&self) -> PyResult<StudioLightType> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     pub fn get_path(&self) -> PyResult<String> {
-        let x = self.bound().getattr("path")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "path"))?;
         x.extract()
     }
     /// Lights used to display objects in solid draw mode.
     pub fn get_solid_lights(&self) -> PyResult<BpyPropCollection<'py, UserSolidLight<'py>>> {
-        let x = self.bound().getattr("solid_lights")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "solid_lights"))?;
         x.extract()
     }
     /// Color of the ambient light that uniformly lit the scene.
     pub fn get_light_ambient(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("light_ambient")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "light_ambient"))?;
         x.extract()
     }
 }

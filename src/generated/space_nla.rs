@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,81 +22,81 @@ bpy_struct!(
 impl<'py> IsSpace<'py> for SpaceNLA<'py> {}
 impl<'py> SpaceNLA<'py> {
     pub fn get_show_region_footer(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_footer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_footer"))?;
         x.extract()
     }
     pub fn set_show_region_footer(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_footer", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_footer"), v)
     }
     pub fn get_show_region_channels(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_channels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_channels"))?;
         x.extract()
     }
     pub fn set_show_region_channels(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_channels", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_channels"), v)
     }
     pub fn get_show_region_ui(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_ui")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_ui"))?;
         x.extract()
     }
     pub fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_ui", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_ui"), v)
     }
     pub fn get_show_region_hud(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_hud")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_hud"))?;
         x.extract()
     }
     pub fn set_show_region_hud(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_hud", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_hud"), v)
     }
     /// Show timing as a timecode instead of frames.
     pub fn get_show_seconds(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_seconds")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_seconds"))?;
         x.extract()
     }
     /// Show timing as a timecode instead of frames.
     pub fn set_show_seconds(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_seconds", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_seconds"), v)
     }
     /// Show influence F-Curves on strips.
     pub fn get_show_strip_curves(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_strip_curves")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_strip_curves"))?;
         x.extract()
     }
     /// Show influence F-Curves on strips.
     pub fn set_show_strip_curves(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_strip_curves", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_strip_curves"), v)
     }
     /// Show action-local markers on the strips, useful when synchronizing timing across strips.
     pub fn get_show_local_markers(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_local_markers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_local_markers"))?;
         x.extract()
     }
     /// Show action-local markers on the strips, useful when synchronizing timing across strips.
     pub fn set_show_local_markers(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_local_markers", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_local_markers"), v)
     }
     /// If any exists, show markers in a separate row at the bottom of the editor.
     pub fn get_show_markers(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_markers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_markers"))?;
         x.extract()
     }
     /// If any exists, show markers in a separate row at the bottom of the editor.
     pub fn set_show_markers(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_markers", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_markers"), v)
     }
     /// When transforming strips, changes to the animation data are flushed to other views.
     pub fn get_use_realtime_update(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_realtime_update")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_realtime_update"))?;
         x.extract()
     }
     /// When transforming strips, changes to the animation data are flushed to other views.
     pub fn set_use_realtime_update(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_realtime_update", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_realtime_update"), v)
     }
     /// Settings for filtering animation data.
     pub fn get_dopesheet(&self) -> PyResult<DopeSheet<'py>> {
-        let x = self.bound().getattr("dopesheet")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "dopesheet"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.dopesheet: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

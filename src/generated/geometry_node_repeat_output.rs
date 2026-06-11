@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,35 +23,35 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeRepeatOutput<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeRepeatOutput<'py> {}
 impl<'py> GeometryNodeRepeatOutput<'py> {
     pub fn get_repeat_items(&self) -> PyResult<NodeGeometryRepeatOutputItems<'py>> {
-        let x = self.bound().getattr("repeat_items")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "repeat_items"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn get_active_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_index"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn set_active_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_index"), v)
     }
     /// Index of the active item.
     pub fn get_active_item(&self) -> PyResult<Option<RepeatItem<'py>>> {
-        let x = self.bound().getattr("active_item")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_item"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn set_active_item(&self, v: Option<&RepeatItem<'py>>) -> PyResult<()> {
-        self.bound().setattr("active_item", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_item"), v)
     }
     /// Iteration index that is used by inspection features like the viewer node or socket inspection.
     pub fn get_inspection_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("inspection_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "inspection_index"))?;
         x.extract()
     }
     /// Iteration index that is used by inspection features like the viewer node or socket inspection.
     pub fn set_inspection_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("inspection_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "inspection_index"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

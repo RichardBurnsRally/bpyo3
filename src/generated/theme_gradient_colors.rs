@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,25 +22,25 @@ bpy_struct!(
 impl<'py> ThemeGradientColors<'py> {
     /// Type of background in the 3D viewport.
     pub fn get_background_type(&self) -> PyResult<ThemeGradientColorsBackgroundType> {
-        let x = self.bound().getattr("background_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "background_type"))?;
         x.extract()
     }
     /// Type of background in the 3D viewport.
     pub fn set_background_type(&self, v: ThemeGradientColorsBackgroundType) -> PyResult<()> {
-        self.bound().setattr("background_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "background_type"), v)
     }
     pub fn get_high_gradient(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("high_gradient")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "high_gradient"))?;
         x.extract()
     }
     pub fn set_high_gradient(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("high_gradient", v)
+        self.bound().setattr(intern!(self.bound().py(), "high_gradient"), v)
     }
     pub fn get_gradient(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("gradient")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gradient"))?;
         x.extract()
     }
     pub fn set_gradient(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("gradient", v)
+        self.bound().setattr(intern!(self.bound().py(), "gradient"), v)
     }
 }

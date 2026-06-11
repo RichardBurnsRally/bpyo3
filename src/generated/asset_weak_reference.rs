@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,15 +21,15 @@ bpy_struct!(
 );
 impl<'py> AssetWeakReference<'py> {
     pub fn get_asset_library_type(&self) -> PyResult<AssetWeakReferenceAssetLibraryType> {
-        let x = self.bound().getattr("asset_library_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "asset_library_type"))?;
         x.extract()
     }
     pub fn get_asset_library_identifier(&self) -> PyResult<String> {
-        let x = self.bound().getattr("asset_library_identifier")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "asset_library_identifier"))?;
         x.extract()
     }
     pub fn get_relative_asset_identifier(&self) -> PyResult<String> {
-        let x = self.bound().getattr("relative_asset_identifier")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "relative_asset_identifier"))?;
         x.extract()
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,101 +25,101 @@ impl<'py> IsEffectStrip<'py> for EffectStrip<'py> {}
 pub trait IsEffectStrip<'py>: IsStrip<'py> {
     /// Remove fields from video movies.
     fn get_use_deinterlace(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_deinterlace")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_deinterlace"))?;
         x.extract()
     }
     /// Remove fields from video movies.
     fn set_use_deinterlace(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_deinterlace", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_deinterlace"), v)
     }
     /// Representation of alpha information in the RGBA pixels.
     fn get_alpha_mode(&self) -> PyResult<EffectStripAlphaMode> {
-        let x = self.bound().getattr("alpha_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "alpha_mode"))?;
         x.extract()
     }
     /// Representation of alpha information in the RGBA pixels.
     fn set_alpha_mode(&self, v: EffectStripAlphaMode) -> PyResult<()> {
-        self.bound().setattr("alpha_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "alpha_mode"), v)
     }
     /// Flip on the X axis.
     fn get_use_flip_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_flip_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_flip_x"))?;
         x.extract()
     }
     /// Flip on the X axis.
     fn set_use_flip_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_flip_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_flip_x"), v)
     }
     /// Flip on the Y axis.
     fn get_use_flip_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_flip_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_flip_y"))?;
         x.extract()
     }
     /// Flip on the Y axis.
     fn set_use_flip_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_flip_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_flip_y"), v)
     }
     /// Convert input to float data.
     fn get_use_float(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_float")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_float"))?;
         x.extract()
     }
     /// Convert input to float data.
     fn set_use_float(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_float", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_float"), v)
     }
     /// Reverse frame order.
     fn get_use_reverse_frames(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_reverse_frames")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_reverse_frames"))?;
         x.extract()
     }
     /// Reverse frame order.
     fn set_use_reverse_frames(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_reverse_frames", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_reverse_frames"), v)
     }
     fn get_color_multiply(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("color_multiply")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_multiply"))?;
         x.extract()
     }
     fn set_color_multiply(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("color_multiply", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_multiply"), v)
     }
     /// Multiply alpha along with color channels.
     fn get_multiply_alpha(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("multiply_alpha")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "multiply_alpha"))?;
         x.extract()
     }
     /// Multiply alpha along with color channels.
     fn set_multiply_alpha(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("multiply_alpha", v)
+        self.bound().setattr(intern!(self.bound().py(), "multiply_alpha"), v)
     }
     /// Adjust the intensity of the input's color.
     fn get_color_saturation(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("color_saturation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_saturation"))?;
         x.extract()
     }
     /// Adjust the intensity of the input's color.
     fn set_color_saturation(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("color_saturation", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_saturation"), v)
     }
     /// Only display every nth frame.
     fn get_strobe(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("strobe")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "strobe"))?;
         x.extract()
     }
     /// Only display every nth frame.
     fn set_strobe(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("strobe", v)
+        self.bound().setattr(intern!(self.bound().py(), "strobe"), v)
     }
     fn get_transform(&self) -> PyResult<StripTransform<'py>> {
-        let x = self.bound().getattr("transform")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "transform"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.transform: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     fn get_crop(&self) -> PyResult<StripCrop<'py>> {
-        let x = self.bound().getattr("crop")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "crop"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.crop: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -126,15 +127,15 @@ pub trait IsEffectStrip<'py>: IsStrip<'py> {
     }
     /// Use a preview proxy and/or time-code index for this strip.
     fn get_use_proxy(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_proxy")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_proxy"))?;
         x.extract()
     }
     /// Use a preview proxy and/or time-code index for this strip.
     fn set_use_proxy(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_proxy", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_proxy"), v)
     }
     fn get_proxy(&self) -> PyResult<StripProxy<'py>> {
-        let x = self.bound().getattr("proxy")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "proxy"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.proxy: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

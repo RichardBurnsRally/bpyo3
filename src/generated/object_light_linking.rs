@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,20 +21,20 @@ bpy_struct!(
 impl<'py> ObjectLightLinking<'py> {
     /// Collection which defines light linking relation of this emitter.
     pub fn get_receiver_collection(&self) -> PyResult<Option<Collection<'py>>> {
-        let x = self.bound().getattr("receiver_collection")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "receiver_collection"))?;
         x.extract()
     }
     /// Collection which defines light linking relation of this emitter.
     pub fn set_receiver_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
-        self.bound().setattr("receiver_collection", v)
+        self.bound().setattr(intern!(self.bound().py(), "receiver_collection"), v)
     }
     /// Collection which defines objects which block light from this emitter.
     pub fn get_blocker_collection(&self) -> PyResult<Option<Collection<'py>>> {
-        let x = self.bound().getattr("blocker_collection")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blocker_collection"))?;
         x.extract()
     }
     /// Collection which defines objects which block light from this emitter.
     pub fn set_blocker_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
-        self.bound().setattr("blocker_collection", v)
+        self.bound().setattr(intern!(self.bound().py(), "blocker_collection"), v)
     }
 }

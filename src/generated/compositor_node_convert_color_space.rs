@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,21 +25,21 @@ impl<'py> IsNode<'py> for CompositorNodeConvertColorSpace<'py> {}
 impl<'py> CompositorNodeConvertColorSpace<'py> {
     /// Color space of the input image.
     pub fn get_from_color_space(&self) -> PyResult<ColorSpaceConvertDefaultItems> {
-        let x = self.bound().getattr("from_color_space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "from_color_space"))?;
         x.extract()
     }
     /// Color space of the input image.
     pub fn set_from_color_space(&self, v: ColorSpaceConvertDefaultItems) -> PyResult<()> {
-        self.bound().setattr("from_color_space", v)
+        self.bound().setattr(intern!(self.bound().py(), "from_color_space"), v)
     }
     /// Color space of the output image.
     pub fn get_to_color_space(&self) -> PyResult<ColorSpaceConvertDefaultItems> {
-        let x = self.bound().getattr("to_color_space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "to_color_space"))?;
         x.extract()
     }
     /// Color space of the output image.
     pub fn set_to_color_space(&self, v: ColorSpaceConvertDefaultItems) -> PyResult<()> {
-        self.bound().setattr("to_color_space", v)
+        self.bound().setattr(intern!(self.bound().py(), "to_color_space"), v)
     }
     pub fn update(
         &self,
@@ -47,7 +48,7 @@ impl<'py> CompositorNodeConvertColorSpace<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
 }

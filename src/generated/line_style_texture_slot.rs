@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -138,76 +139,76 @@ bpy_struct!(
 impl<'py> IsTextureSlot<'py> for LineStyleTextureSlot<'py> {}
 impl<'py> LineStyleTextureSlot<'py> {
     pub fn get_mapping_x(&self) -> PyResult<LineStyleTextureSlotMappingX> {
-        let x = self.bound().getattr("mapping_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mapping_x"))?;
         x.extract()
     }
     pub fn set_mapping_x(&self, v: LineStyleTextureSlotMappingX) -> PyResult<()> {
-        self.bound().setattr("mapping_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "mapping_x"), v)
     }
     pub fn get_mapping_y(&self) -> PyResult<LineStyleTextureSlotMappingY> {
-        let x = self.bound().getattr("mapping_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mapping_y"))?;
         x.extract()
     }
     pub fn set_mapping_y(&self, v: LineStyleTextureSlotMappingY) -> PyResult<()> {
-        self.bound().setattr("mapping_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "mapping_y"), v)
     }
     pub fn get_mapping_z(&self) -> PyResult<LineStyleTextureSlotMappingZ> {
-        let x = self.bound().getattr("mapping_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mapping_z"))?;
         x.extract()
     }
     pub fn set_mapping_z(&self, v: LineStyleTextureSlotMappingZ) -> PyResult<()> {
-        self.bound().setattr("mapping_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "mapping_z"), v)
     }
     pub fn get_mapping(&self) -> PyResult<LineStyleTextureSlotMapping> {
-        let x = self.bound().getattr("mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mapping"))?;
         x.extract()
     }
     pub fn set_mapping(&self, v: LineStyleTextureSlotMapping) -> PyResult<()> {
-        self.bound().setattr("mapping", v)
+        self.bound().setattr(intern!(self.bound().py(), "mapping"), v)
     }
     /// The texture affects basic color of the stroke.
     pub fn get_use_map_color_diffuse(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_map_color_diffuse")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_map_color_diffuse"))?;
         x.extract()
     }
     /// The texture affects basic color of the stroke.
     pub fn set_use_map_color_diffuse(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_map_color_diffuse", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_map_color_diffuse"), v)
     }
     /// The texture affects the alpha value.
     pub fn get_use_map_alpha(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_map_alpha")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_map_alpha"))?;
         x.extract()
     }
     /// The texture affects the alpha value.
     pub fn set_use_map_alpha(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_map_alpha", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_map_alpha"), v)
     }
     /// Texture coordinates used to map the texture onto the background.
     pub fn get_texture_coords(&self) -> PyResult<LineStyleTextureSlotTextureCoords> {
-        let x = self.bound().getattr("texture_coords")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_coords"))?;
         x.extract()
     }
     /// Texture coordinates used to map the texture onto the background.
     pub fn set_texture_coords(&self, v: LineStyleTextureSlotTextureCoords) -> PyResult<()> {
-        self.bound().setattr("texture_coords", v)
+        self.bound().setattr(intern!(self.bound().py(), "texture_coords"), v)
     }
     /// Amount texture affects alpha.
     pub fn get_alpha_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("alpha_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "alpha_factor"))?;
         x.extract()
     }
     /// Amount texture affects alpha.
     pub fn set_alpha_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("alpha_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "alpha_factor"), v)
     }
     /// Amount texture affects diffuse color.
     pub fn get_diffuse_color_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("diffuse_color_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "diffuse_color_factor"))?;
         x.extract()
     }
     /// Amount texture affects diffuse color.
     pub fn set_diffuse_color_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("diffuse_color_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "diffuse_color_factor"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,21 +22,21 @@ bpy_struct!(
 impl<'py> AnnotationLayers<'py> {
     /// Index of active annotation layer.
     pub fn get_active_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_index"))?;
         x.extract()
     }
     /// Index of active annotation layer.
     pub fn set_active_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_index"), v)
     }
     /// Note/Layer to add annotation strokes to.
     pub fn get_active_note(&self) -> PyResult<AnnotationLayersActiveNote> {
-        let x = self.bound().getattr("active_note")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_note"))?;
         x.extract()
     }
     /// Note/Layer to add annotation strokes to.
     pub fn set_active_note(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
-        self.bound().setattr("active_note", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_note"), v)
     }
     /// Add a new annotation layer.
     pub fn new(
@@ -50,9 +51,9 @@ impl<'py> AnnotationLayers<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = set_active {
-            kwargs.set_item("set_active", v)?;
+            kwargs.set_item(intern!(py, "set_active"), v)?;
         }
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Remove a annotation layer.
@@ -65,7 +66,7 @@ impl<'py> AnnotationLayers<'py> {
         let args = (
             layer,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
 }

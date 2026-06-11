@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,11 +21,11 @@ bpy_struct!(
 impl<'py> IsAddonPreferences<'py> for AddonPreferences<'py> {}
 pub trait IsAddonPreferences<'py>: BpyStruct<'py> {
     fn get_bl_idname(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_idname")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_idname"))?;
         x.extract()
     }
     fn set_bl_idname(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_idname", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_idname"), v)
     }
     /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.
     fn bl_system_properties_get(
@@ -37,9 +38,9 @@ pub trait IsAddonPreferences<'py>: BpyStruct<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = do_create {
-            kwargs.set_item("do_create", v)?;
+            kwargs.set_item(intern!(py, "do_create"), v)?;
         }
-        let result = self.bound().call_method("bl_system_properties_get", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "bl_system_properties_get"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

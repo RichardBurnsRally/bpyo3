@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,64 +23,64 @@ impl<'py> IsConstraint<'py> for PivotConstraint<'py> {}
 impl<'py> PivotConstraint<'py> {
     /// Target along length of bone: Head is 0, Tail is 1.
     pub fn get_head_tail(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("head_tail")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "head_tail"))?;
         x.extract()
     }
     /// Target along length of bone: Head is 0, Tail is 1.
     pub fn set_head_tail(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("head_tail", v)
+        self.bound().setattr(intern!(self.bound().py(), "head_tail"), v)
     }
     /// Follow shape of B-Bone segments when calculating Head/Tail position.
     pub fn get_use_bbone_shape(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_bbone_shape")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_bbone_shape"))?;
         x.extract()
     }
     /// Follow shape of B-Bone segments when calculating Head/Tail position.
     pub fn set_use_bbone_shape(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_bbone_shape", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_bbone_shape"), v)
     }
     /// Target Object, defining the position of the pivot when defined.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("target")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "target"))?;
         x.extract()
     }
     /// Target Object, defining the position of the pivot when defined.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("target", v)
+        self.bound().setattr(intern!(self.bound().py(), "target"), v)
     }
     pub fn get_subtarget(&self) -> PyResult<String> {
-        let x = self.bound().getattr("subtarget")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "subtarget"))?;
         x.extract()
     }
     pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("subtarget", v)
+        self.bound().setattr(intern!(self.bound().py(), "subtarget"), v)
     }
     /// Offset will be an absolute point in space instead of relative to the target.
     pub fn get_use_relative_location(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_relative_location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_relative_location"))?;
         x.extract()
     }
     /// Offset will be an absolute point in space instead of relative to the target.
     pub fn set_use_relative_location(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_relative_location", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_relative_location"), v)
     }
     /// Offset of pivot from target (when set), or from owner's location (when Fixed Position is off), or the absolute pivot point.
     pub fn get_offset(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset"))?;
         x.extract()
     }
     /// Offset of pivot from target (when set), or from owner's location (when Fixed Position is off), or the absolute pivot point.
     pub fn set_offset(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset"), v)
     }
     /// Rotation range on which pivoting should occur.
     pub fn get_rotation_range(&self) -> PyResult<PivotConstraintRotationRange> {
-        let x = self.bound().getattr("rotation_range")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation_range"))?;
         x.extract()
     }
     /// Rotation range on which pivoting should occur.
     pub fn set_rotation_range(&self, v: PivotConstraintRotationRange) -> PyResult<()> {
-        self.bound().setattr("rotation_range", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation_range"), v)
     }
 }
 impl<'py> IntoItems<ConstraintTypeItems> for PivotConstraint<'py> {

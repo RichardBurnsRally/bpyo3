@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,15 +24,15 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeIndexSwitch<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeIndexSwitch<'py> {}
 impl<'py> GeometryNodeIndexSwitch<'py> {
     pub fn get_index_switch_items(&self) -> PyResult<NodeIndexSwitchItems<'py>> {
-        let x = self.bound().getattr("index_switch_items")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "index_switch_items"))?;
         x.extract()
     }
     pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
-        let x = self.bound().getattr("data_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "data_type"))?;
         x.extract()
     }
     pub fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
-        self.bound().setattr("data_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "data_type"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

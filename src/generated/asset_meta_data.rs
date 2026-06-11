@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,66 +22,66 @@ bpy_struct!(
 impl<'py> AssetMetaData<'py> {
     /// Name of the creator of the asset.
     pub fn get_author(&self) -> PyResult<String> {
-        let x = self.bound().getattr("author")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "author"))?;
         x.extract()
     }
     /// Name of the creator of the asset.
     pub fn set_author(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("author", v)
+        self.bound().setattr(intern!(self.bound().py(), "author"), v)
     }
     /// A description of the asset to be displayed for the user.
     pub fn get_description(&self) -> PyResult<String> {
-        let x = self.bound().getattr("description")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "description"))?;
         x.extract()
     }
     /// A description of the asset to be displayed for the user.
     pub fn set_description(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("description", v)
+        self.bound().setattr(intern!(self.bound().py(), "description"), v)
     }
     /// Copyright notice for this asset. An empty copyright notice does not necessarily indicate that this is copyright-free. Contact the author if any clarification is needed..
     pub fn get_copyright(&self) -> PyResult<String> {
-        let x = self.bound().getattr("copyright")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "copyright"))?;
         x.extract()
     }
     /// Copyright notice for this asset. An empty copyright notice does not necessarily indicate that this is copyright-free. Contact the author if any clarification is needed..
     pub fn set_copyright(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("copyright", v)
+        self.bound().setattr(intern!(self.bound().py(), "copyright"), v)
     }
     /// The type of license this asset is distributed under. An empty license name does not necessarily indicate that this is free of licensing terms. Contact the author if any clarification is needed..
     pub fn get_license(&self) -> PyResult<String> {
-        let x = self.bound().getattr("license")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "license"))?;
         x.extract()
     }
     /// The type of license this asset is distributed under. An empty license name does not necessarily indicate that this is free of licensing terms. Contact the author if any clarification is needed..
     pub fn set_license(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("license", v)
+        self.bound().setattr(intern!(self.bound().py(), "license"), v)
     }
     /// Custom tags (name tokens) for the asset, used for filtering and general asset management.
     pub fn get_tags(&self) -> PyResult<AssetTags<'py>> {
-        let x = self.bound().getattr("tags")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tags"))?;
         x.extract()
     }
     /// Index of the tag set for editing.
     pub fn get_active_tag(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_tag")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_tag"))?;
         x.extract()
     }
     /// Index of the tag set for editing.
     pub fn set_active_tag(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_tag", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_tag"), v)
     }
     /// Identifier for the asset's catalog, used by Blender to look up the asset's catalog path. Must be a UUID according to RFC4122..
     pub fn get_catalog_id(&self) -> PyResult<String> {
-        let x = self.bound().getattr("catalog_id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "catalog_id"))?;
         x.extract()
     }
     /// Identifier for the asset's catalog, used by Blender to look up the asset's catalog path. Must be a UUID according to RFC4122..
     pub fn set_catalog_id(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("catalog_id", v)
+        self.bound().setattr(intern!(self.bound().py(), "catalog_id"), v)
     }
     /// Simple name of the asset's catalog, for debugging and data recovery purposes.
     pub fn get_catalog_simple_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("catalog_simple_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "catalog_simple_name"))?;
         x.extract()
     }
 }

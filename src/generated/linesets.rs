@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,7 +22,7 @@ bpy_struct!(
 impl<'py> Linesets<'py> {
     /// Active line set being displayed.
     pub fn get_active(&self) -> PyResult<FreestyleLineSet<'py>> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.active: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -29,12 +30,12 @@ impl<'py> Linesets<'py> {
     }
     /// Index of active line set slot.
     pub fn get_active_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_index"))?;
         x.extract()
     }
     /// Index of active line set slot.
     pub fn set_active_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_index"), v)
     }
     /// Add a line set to scene render layer Freestyle settings.
     pub fn new(
@@ -46,7 +47,7 @@ impl<'py> Linesets<'py> {
         let args = (
             name,
         );
-        let result = self.bound().call_method("new", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new"), args, None)?;
         Ok(result.extract()?)
     }
     /// Remove a line set from scene render layer Freestyle settings.
@@ -59,7 +60,7 @@ impl<'py> Linesets<'py> {
         let args = (
             lineset,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,7 +24,7 @@ impl<'py> IsNodeInternal<'py> for ShaderNodeRGBCurve<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeRGBCurve<'py> {}
 impl<'py> ShaderNodeRGBCurve<'py> {
     pub fn get_mapping(&self) -> PyResult<CurveMapping<'py>> {
-        let x = self.bound().getattr("mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mapping"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

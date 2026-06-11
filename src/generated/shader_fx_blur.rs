@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,38 +23,38 @@ impl<'py> IsShaderFx<'py> for ShaderFxBlur<'py> {}
 impl<'py> ShaderFxBlur<'py> {
     /// Factor of Blur.
     pub fn get_size(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "size"))?;
         x.extract()
     }
     /// Factor of Blur.
     pub fn set_size(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("size", v)
+        self.bound().setattr(intern!(self.bound().py(), "size"), v)
     }
     /// Number of Blur Samples (zero, disable blur).
     pub fn get_samples(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("samples")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "samples"))?;
         x.extract()
     }
     /// Number of Blur Samples (zero, disable blur).
     pub fn set_samples(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("samples", v)
+        self.bound().setattr(intern!(self.bound().py(), "samples"), v)
     }
     /// Rotation of the effect.
     pub fn get_rotation(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("rotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation"))?;
         x.extract()
     }
     /// Rotation of the effect.
     pub fn set_rotation(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("rotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation"), v)
     }
     /// Blur using camera depth of field.
     pub fn get_use_dof_mode(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_dof_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_dof_mode"))?;
         x.extract()
     }
     /// Blur using camera depth of field.
     pub fn set_use_dof_mode(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_dof_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_dof_mode"), v)
     }
 }

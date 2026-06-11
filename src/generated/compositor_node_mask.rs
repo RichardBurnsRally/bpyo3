@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,11 +24,11 @@ impl<'py> IsNodeInternal<'py> for CompositorNodeMask<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeMask<'py> {}
 impl<'py> CompositorNodeMask<'py> {
     pub fn get_mask(&self) -> PyResult<Option<Mask<'py>>> {
-        let x = self.bound().getattr("mask")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mask"))?;
         x.extract()
     }
     pub fn set_mask(&self, v: Option<&Mask<'py>>) -> PyResult<()> {
-        self.bound().setattr("mask", v)
+        self.bound().setattr(intern!(self.bound().py(), "mask"), v)
     }
     pub fn update(
         &self,
@@ -36,7 +37,7 @@ impl<'py> CompositorNodeMask<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
 }

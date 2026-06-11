@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -119,39 +120,39 @@ impl<'py> IsID<'py> for Mask<'py> {}
 impl<'py> Mask<'py> {
     /// Collection of layers which defines this mask.
     pub fn get_layers(&self) -> PyResult<MaskLayers<'py>> {
-        let x = self.bound().getattr("layers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "layers"))?;
         x.extract()
     }
     /// Index of active layer in list of all mask's layers.
     pub fn get_active_layer_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_layer_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_layer_index"))?;
         x.extract()
     }
     /// Index of active layer in list of all mask's layers.
     pub fn set_active_layer_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_layer_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_layer_index"), v)
     }
     /// First frame of the mask (used for sequencer).
     pub fn get_frame_start(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_start"))?;
         x.extract()
     }
     /// First frame of the mask (used for sequencer).
     pub fn set_frame_start(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_start"), v)
     }
     /// Final frame of the mask (used for sequencer).
     pub fn get_frame_end(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_end"))?;
         x.extract()
     }
     /// Final frame of the mask (used for sequencer).
     pub fn set_frame_end(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_end"), v)
     }
     /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
-        let x = self.bound().getattr("animation_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

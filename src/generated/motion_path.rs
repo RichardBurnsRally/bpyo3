@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,81 +22,81 @@ bpy_struct!(
 impl<'py> MotionPath<'py> {
     /// Cached positions per frame.
     pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, MotionPathVert<'py>>> {
-        let x = self.bound().getattr("points")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "points"))?;
         x.extract()
     }
     /// Starting frame of the stored range.
     pub fn get_frame_start(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_start"))?;
         x.extract()
     }
     /// End frame of the stored range.
     pub fn get_frame_end(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_end"))?;
         x.extract()
     }
     /// Number of frames cached.
     pub fn get_length(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("length")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "length"))?;
         x.extract()
     }
     /// Custom color for motion path before the current frame.
     pub fn get_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color"))?;
         x.extract()
     }
     /// Custom color for motion path before the current frame.
     pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("color", v)
+        self.bound().setattr(intern!(self.bound().py(), "color"), v)
     }
     /// Custom color for motion path after the current frame.
     pub fn get_color_post(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("color_post")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_post"))?;
         x.extract()
     }
     /// Custom color for motion path after the current frame.
     pub fn set_color_post(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("color_post", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_post"), v)
     }
     /// Line thickness for motion path.
     pub fn get_line_thickness(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("line_thickness")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "line_thickness"))?;
         x.extract()
     }
     /// Line thickness for motion path.
     pub fn set_line_thickness(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("line_thickness", v)
+        self.bound().setattr(intern!(self.bound().py(), "line_thickness"), v)
     }
     /// For PoseBone paths, use the bone head location when calculating this path.
     pub fn get_use_bone_head(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_bone_head")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_bone_head"))?;
         x.extract()
     }
     /// Path is being edited.
     pub fn get_is_modified(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_modified")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_modified"))?;
         x.extract()
     }
     /// Path is being edited.
     pub fn set_is_modified(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_modified", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_modified"), v)
     }
     /// Use custom color for this motion path.
     pub fn get_use_custom_color(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_custom_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_custom_color"))?;
         x.extract()
     }
     /// Use custom color for this motion path.
     pub fn set_use_custom_color(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_custom_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_custom_color"), v)
     }
     /// Use straight lines between keyframe points.
     pub fn get_lines(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lines")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lines"))?;
         x.extract()
     }
     /// Use straight lines between keyframe points.
     pub fn set_lines(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lines", v)
+        self.bound().setattr(intern!(self.bound().py(), "lines"), v)
     }
 }

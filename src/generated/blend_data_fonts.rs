@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -39,9 +40,9 @@ impl<'py> BlendDataFonts<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = check_existing {
-            kwargs.set_item("check_existing", v)?;
+            kwargs.set_item(intern!(py, "check_existing"), v)?;
         }
-        let result = self.bound().call_method("load", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "load"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Remove a font from the current blendfile.
@@ -57,15 +58,15 @@ impl<'py> BlendDataFonts<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.do_unlink {
-            kwargs.set_item("do_unlink", v)?;
+            kwargs.set_item(intern!(py, "do_unlink"), v)?;
         }
         if let Some(v) = args.do_id_user {
-            kwargs.set_item("do_id_user", v)?;
+            kwargs.set_item(intern!(py, "do_id_user"), v)?;
         }
         if let Some(v) = args.do_ui_user {
-            kwargs.set_item("do_ui_user", v)?;
+            kwargs.set_item(intern!(py, "do_ui_user"), v)?;
         }
-        let result = self.bound().call_method("remove", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "remove"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// tag.
@@ -78,7 +79,7 @@ impl<'py> BlendDataFonts<'py> {
         let args = (
             value,
         );
-        let result = self.bound().call_method("tag", args, None)?;
+        let result = self.bound().call_method(intern!(py, "tag"), args, None)?;
         Ok(())
     }
 }

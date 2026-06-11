@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,30 +25,30 @@ impl<'py> IsNode<'py> for ShaderNodeTexIES<'py> {}
 impl<'py> ShaderNodeTexIES<'py> {
     /// Internal IES file.
     pub fn get_ies(&self) -> PyResult<Option<Text<'py>>> {
-        let x = self.bound().getattr("ies")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ies"))?;
         x.extract()
     }
     /// Internal IES file.
     pub fn set_ies(&self, v: Option<&Text<'py>>) -> PyResult<()> {
-        self.bound().setattr("ies", v)
+        self.bound().setattr(intern!(self.bound().py(), "ies"), v)
     }
     /// IES light path.
     pub fn get_filepath(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filepath")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filepath"))?;
         x.extract()
     }
     /// IES light path.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filepath", v)
+        self.bound().setattr(intern!(self.bound().py(), "filepath"), v)
     }
     /// Whether the IES file is loaded from disk or from a text data-block.
     pub fn get_mode(&self) -> PyResult<ShaderNodeTexIESMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// Whether the IES file is loaded from disk or from a text data-block.
     pub fn set_mode(&self, v: ShaderNodeTexIESMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

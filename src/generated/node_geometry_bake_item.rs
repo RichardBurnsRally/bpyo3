@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -86,40 +87,40 @@ bpy_struct!(
 );
 impl<'py> NodeGeometryBakeItem<'py> {
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     pub fn get_socket_type(&self) -> PyResult<NodeSocketDataTypeItems> {
-        let x = self.bound().getattr("socket_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "socket_type"))?;
         x.extract()
     }
     pub fn set_socket_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
-        self.bound().setattr("socket_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "socket_type"), v)
     }
     /// Color of the corresponding socket type in the node editor.
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color"))?;
         x.extract()
     }
     /// Attribute domain where the attribute is stored in the baked data.
     pub fn get_attribute_domain(&self) -> PyResult<AttributeDomainItems> {
-        let x = self.bound().getattr("attribute_domain")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "attribute_domain"))?;
         x.extract()
     }
     /// Attribute domain where the attribute is stored in the baked data.
     pub fn set_attribute_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
-        self.bound().setattr("attribute_domain", v)
+        self.bound().setattr(intern!(self.bound().py(), "attribute_domain"), v)
     }
     /// Bake item is an attribute stored on a geometry.
     pub fn get_is_attribute(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_attribute")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_attribute"))?;
         x.extract()
     }
     /// Bake item is an attribute stored on a geometry.
     pub fn set_is_attribute(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_attribute", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_attribute"), v)
     }
 }

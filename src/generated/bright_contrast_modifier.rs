@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,27 +23,27 @@ impl<'py> IsStripModifier<'py> for BrightContrastModifier<'py> {}
 impl<'py> BrightContrastModifier<'py> {
     /// Adjust the luminosity of the colors.
     pub fn get_bright(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bright")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bright"))?;
         x.extract()
     }
     /// Adjust the luminosity of the colors.
     pub fn set_bright(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bright", v)
+        self.bound().setattr(intern!(self.bound().py(), "bright"), v)
     }
     /// Adjust the difference in luminosity between pixels.
     pub fn get_contrast(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("contrast")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "contrast"))?;
         x.extract()
     }
     /// Adjust the difference in luminosity between pixels.
     pub fn set_contrast(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("contrast", v)
+        self.bound().setattr(intern!(self.bound().py(), "contrast"), v)
     }
     pub fn get_open_mask_input_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("open_mask_input_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_mask_input_panel"))?;
         x.extract()
     }
     pub fn set_open_mask_input_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("open_mask_input_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_mask_input_panel"), v)
     }
 }

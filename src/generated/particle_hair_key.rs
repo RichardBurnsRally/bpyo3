@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -138,39 +139,39 @@ bpy_struct!(
 impl<'py> ParticleHairKey<'py> {
     /// Relative time of key over hair length.
     pub fn get_time(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("time")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "time"))?;
         x.extract()
     }
     /// Relative time of key over hair length.
     pub fn set_time(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("time", v)
+        self.bound().setattr(intern!(self.bound().py(), "time"), v)
     }
     /// Weight for cloth simulation.
     pub fn get_weight(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "weight"))?;
         x.extract()
     }
     /// Weight for cloth simulation.
     pub fn set_weight(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("weight", v)
+        self.bound().setattr(intern!(self.bound().py(), "weight"), v)
     }
     /// Location of the hair key in object space.
     pub fn get_co(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("co")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "co"))?;
         x.extract()
     }
     /// Location of the hair key in object space.
     pub fn set_co(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("co", v)
+        self.bound().setattr(intern!(self.bound().py(), "co"), v)
     }
     /// Location of the hair key in its local coordinate system, relative to the emitting face.
     pub fn get_co_local(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("co_local")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "co_local"))?;
         x.extract()
     }
     /// Location of the hair key in its local coordinate system, relative to the emitting face.
     pub fn set_co_local(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("co_local", v)
+        self.bound().setattr(intern!(self.bound().py(), "co_local"), v)
     }
     /// Obtain hairkey location with particle and modifier data.
     pub fn co_object(
@@ -186,7 +187,7 @@ impl<'py> ParticleHairKey<'py> {
             modifier,
             particle,
         );
-        let result = self.bound().call_method("co_object", args, None)?;
+        let result = self.bound().call_method(intern!(py, "co_object"), args, None)?;
         Ok(result.extract()?)
     }
     /// Set hairkey location with particle and modifier data.
@@ -205,7 +206,7 @@ impl<'py> ParticleHairKey<'py> {
             particle,
             co,
         );
-        let result = self.bound().call_method("co_object_set", args, None)?;
+        let result = self.bound().call_method(intern!(py, "co_object_set"), args, None)?;
         Ok(())
     }
 }

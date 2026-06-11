@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,61 +22,61 @@ bpy_struct!(
 impl<'py> ThemeOutliner<'py> {
     /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
-        let x = self.bound().getattr("space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "space"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.space: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_match(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("match")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "match"))?;
         x.extract()
     }
     pub fn set_match(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("match", v)
+        self.bound().setattr(intern!(self.bound().py(), "match"), v)
     }
     pub fn get_selected_highlight(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("selected_highlight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "selected_highlight"))?;
         x.extract()
     }
     pub fn set_selected_highlight(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("selected_highlight", v)
+        self.bound().setattr(intern!(self.bound().py(), "selected_highlight"), v)
     }
     pub fn get_active(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     pub fn set_active(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("active", v)
+        self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
     pub fn get_selected_object(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("selected_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "selected_object"))?;
         x.extract()
     }
     pub fn set_selected_object(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("selected_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "selected_object"), v)
     }
     pub fn get_active_object(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("active_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_object"))?;
         x.extract()
     }
     pub fn set_active_object(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("active_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_object"), v)
     }
     pub fn get_edited_object(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("edited_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "edited_object"))?;
         x.extract()
     }
     pub fn set_edited_object(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("edited_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "edited_object"), v)
     }
     /// Overlay color on every other row.
     pub fn get_row_alternate(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("row_alternate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "row_alternate"))?;
         x.extract()
     }
     /// Overlay color on every other row.
     pub fn set_row_alternate(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("row_alternate", v)
+        self.bound().setattr(intern!(self.bound().py(), "row_alternate"), v)
     }
 }

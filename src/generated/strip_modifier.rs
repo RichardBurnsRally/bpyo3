@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -139,64 +140,64 @@ impl<'py> IsStripModifier<'py> for StripModifier<'py> {}
 /// Modifier for sequence strip.
 pub trait IsStripModifier<'py>: BpyStruct<'py> {
     fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     fn get_type(&self) -> PyResult<StripModifierTypeItems> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Mute this modifier.
     fn get_mute(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("mute")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mute"))?;
         x.extract()
     }
     /// Mute this modifier.
     fn set_mute(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("mute", v)
+        self.bound().setattr(intern!(self.bound().py(), "mute"), v)
     }
     /// Enable this modifier.
     fn get_enable(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("enable")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "enable"))?;
         x.extract()
     }
     /// Enable this modifier.
     fn set_enable(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("enable", v)
+        self.bound().setattr(intern!(self.bound().py(), "enable"), v)
     }
     /// Mute expanded settings for the modifier.
     fn get_show_expanded(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_expanded")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_expanded"))?;
         x.extract()
     }
     /// Mute expanded settings for the modifier.
     fn set_show_expanded(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_expanded", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_expanded"), v)
     }
     /// Type of input data used for mask.
     fn get_input_mask_type(&self) -> PyResult<StripModifierInputMaskType> {
-        let x = self.bound().getattr("input_mask_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "input_mask_type"))?;
         x.extract()
     }
     /// Type of input data used for mask.
     fn set_input_mask_type(&self, v: StripModifierInputMaskType) -> PyResult<()> {
-        self.bound().setattr("input_mask_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "input_mask_type"), v)
     }
     /// Time to use for the Mask animation.
     fn get_mask_time(&self) -> PyResult<StripModifierMaskTime> {
-        let x = self.bound().getattr("mask_time")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mask_time"))?;
         x.extract()
     }
     /// Time to use for the Mask animation.
     fn set_mask_time(&self, v: StripModifierMaskTime) -> PyResult<()> {
-        self.bound().setattr("mask_time", v)
+        self.bound().setattr(intern!(self.bound().py(), "mask_time"), v)
     }
     /// Strip used as mask input for the modifier.
     fn get_input_mask_strip(&self) -> PyResult<Option<SomeStrip<'py>>> {
-        let x = self.bound().getattr("input_mask_strip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "input_mask_strip"))?;
         x.extract()
     }
     /// Strip used as mask input for the modifier.
@@ -204,25 +205,25 @@ pub trait IsStripModifier<'py>: BpyStruct<'py> {
     where
         T: IsStrip<'py>,
     {
-        self.bound().setattr("input_mask_strip", v.map(|x| x.bound()))
+        self.bound().setattr(intern!(self.bound().py(), "input_mask_strip"), v.map(|x| x.bound()))
     }
     /// Mask ID used as mask input for the modifier.
     fn get_input_mask_id(&self) -> PyResult<Option<Mask<'py>>> {
-        let x = self.bound().getattr("input_mask_id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "input_mask_id"))?;
         x.extract()
     }
     /// Mask ID used as mask input for the modifier.
     fn set_input_mask_id(&self, v: Option<&Mask<'py>>) -> PyResult<()> {
-        self.bound().setattr("input_mask_id", v)
+        self.bound().setattr(intern!(self.bound().py(), "input_mask_id"), v)
     }
     /// This modifier is active.
     fn get_is_active(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_active"))?;
         x.extract()
     }
     /// This modifier is active.
     fn set_is_active(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_active", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_active"), v)
     }
 }
 pub enum SomeStripModifier<'py> {

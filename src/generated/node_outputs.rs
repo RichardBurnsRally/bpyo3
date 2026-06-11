@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -35,12 +36,12 @@ impl<'py> NodeOutputs<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = identifier {
-            kwargs.set_item("identifier", v)?;
+            kwargs.set_item(intern!(py, "identifier"), v)?;
         }
         if let Some(v) = use_multi_input {
-            kwargs.set_item("use_multi_input", v)?;
+            kwargs.set_item(intern!(py, "use_multi_input"), v)?;
         }
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Remove a socket from this node.
@@ -55,7 +56,7 @@ impl<'py> NodeOutputs<'py> {
         let args = (
             socket.bound(),
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
     /// Remove all sockets from this node.
@@ -66,7 +67,7 @@ impl<'py> NodeOutputs<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("clear", args, None)?;
+        let result = self.bound().call_method(intern!(py, "clear"), args, None)?;
         Ok(())
     }
     /// Move a socket to another position.
@@ -81,7 +82,7 @@ impl<'py> NodeOutputs<'py> {
             from_index,
             to_index,
         );
-        let result = self.bound().call_method("move", args, None)?;
+        let result = self.bound().call_method(intern!(py, "move"), args, None)?;
         Ok(())
     }
 }

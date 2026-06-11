@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,76 +22,76 @@ bpy_struct!(
 impl<'py> RigidBodyWorld<'py> {
     /// Collection containing objects participating in this simulation.
     pub fn get_collection(&self) -> PyResult<Option<Collection<'py>>> {
-        let x = self.bound().getattr("collection")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "collection"))?;
         x.extract()
     }
     /// Collection containing objects participating in this simulation.
     pub fn set_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
-        self.bound().setattr("collection", v)
+        self.bound().setattr(intern!(self.bound().py(), "collection"), v)
     }
     /// Collection containing rigid body constraint objects.
     pub fn get_constraints(&self) -> PyResult<Option<Collection<'py>>> {
-        let x = self.bound().getattr("constraints")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "constraints"))?;
         x.extract()
     }
     /// Collection containing rigid body constraint objects.
     pub fn set_constraints(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
-        self.bound().setattr("constraints", v)
+        self.bound().setattr(intern!(self.bound().py(), "constraints"), v)
     }
     /// Simulation will be evaluated.
     pub fn get_enabled(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("enabled")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "enabled"))?;
         x.extract()
     }
     /// Simulation will be evaluated.
     pub fn set_enabled(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("enabled", v)
+        self.bound().setattr(intern!(self.bound().py(), "enabled"), v)
     }
     /// Change the speed of the simulation.
     pub fn get_time_scale(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("time_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "time_scale"))?;
         x.extract()
     }
     /// Change the speed of the simulation.
     pub fn set_time_scale(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("time_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "time_scale"), v)
     }
     /// Number of simulation steps taken per frame (higher values are more accurate but slower).
     pub fn get_substeps_per_frame(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("substeps_per_frame")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "substeps_per_frame"))?;
         x.extract()
     }
     /// Number of simulation steps taken per frame (higher values are more accurate but slower).
     pub fn set_substeps_per_frame(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("substeps_per_frame", v)
+        self.bound().setattr(intern!(self.bound().py(), "substeps_per_frame"), v)
     }
     /// Number of constraint solver iterations made per simulation step (higher values are more accurate but slower).
     pub fn get_solver_iterations(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("solver_iterations")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "solver_iterations"))?;
         x.extract()
     }
     /// Number of constraint solver iterations made per simulation step (higher values are more accurate but slower).
     pub fn set_solver_iterations(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("solver_iterations", v)
+        self.bound().setattr(intern!(self.bound().py(), "solver_iterations"), v)
     }
     /// Reduce extra velocity that can build up when objects collide (lowers simulation stability a little so use only when necessary).
     pub fn get_use_split_impulse(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_split_impulse")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_split_impulse"))?;
         x.extract()
     }
     /// Reduce extra velocity that can build up when objects collide (lowers simulation stability a little so use only when necessary).
     pub fn set_use_split_impulse(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_split_impulse", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_split_impulse"), v)
     }
     pub fn get_point_cache(&self) -> PyResult<PointCache<'py>> {
-        let x = self.bound().getattr("point_cache")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "point_cache"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.point_cache: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_effector_weights(&self) -> PyResult<EffectorWeights<'py>> {
-        let x = self.bound().getattr("effector_weights")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "effector_weights"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.effector_weights: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -110,7 +111,7 @@ impl<'py> RigidBodyWorld<'py> {
             start,
             end,
         );
-        let result = self.bound().call_method("convex_sweep_test", args, None)?;
+        let result = self.bound().call_method(intern!(py, "convex_sweep_test"), args, None)?;
         Ok(result.extract()?)
     }
 }

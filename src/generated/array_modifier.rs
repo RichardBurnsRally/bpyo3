@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,156 +23,156 @@ impl<'py> IsModifier<'py> for ArrayModifier<'py> {}
 impl<'py> ArrayModifier<'py> {
     /// Array length calculation method.
     pub fn get_fit_type(&self) -> PyResult<ArrayModifierFitType> {
-        let x = self.bound().getattr("fit_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fit_type"))?;
         x.extract()
     }
     /// Array length calculation method.
     pub fn set_fit_type(&self, v: ArrayModifierFitType) -> PyResult<()> {
-        self.bound().setattr("fit_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "fit_type"), v)
     }
     /// Number of duplicates to make.
     pub fn get_count(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("count")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "count"))?;
         x.extract()
     }
     /// Number of duplicates to make.
     pub fn set_count(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("count", v)
+        self.bound().setattr(intern!(self.bound().py(), "count"), v)
     }
     /// Length to fit array within.
     pub fn get_fit_length(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("fit_length")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fit_length"))?;
         x.extract()
     }
     /// Length to fit array within.
     pub fn set_fit_length(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("fit_length", v)
+        self.bound().setattr(intern!(self.bound().py(), "fit_length"), v)
     }
     /// Curve object to fit array length to.
     pub fn get_curve(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("curve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "curve"))?;
         x.extract()
     }
     /// Curve object to fit array length to.
     pub fn set_curve(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("curve", v)
+        self.bound().setattr(intern!(self.bound().py(), "curve"), v)
     }
     /// Add a constant offset.
     pub fn get_use_constant_offset(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_constant_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_constant_offset"))?;
         x.extract()
     }
     /// Add a constant offset.
     pub fn set_use_constant_offset(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_constant_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_constant_offset"), v)
     }
     /// Value for the distance between arrayed items.
     pub fn get_constant_offset_displace(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("constant_offset_displace")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "constant_offset_displace"))?;
         x.extract()
     }
     /// Value for the distance between arrayed items.
     pub fn set_constant_offset_displace(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("constant_offset_displace", v)
+        self.bound().setattr(intern!(self.bound().py(), "constant_offset_displace"), v)
     }
     /// Add an offset relative to the object's bounding box.
     pub fn get_use_relative_offset(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_relative_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_relative_offset"))?;
         x.extract()
     }
     /// Add an offset relative to the object's bounding box.
     pub fn set_use_relative_offset(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_relative_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_relative_offset"), v)
     }
     /// The size of the geometry will determine the distance between arrayed items.
     pub fn get_relative_offset_displace(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("relative_offset_displace")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "relative_offset_displace"))?;
         x.extract()
     }
     /// The size of the geometry will determine the distance between arrayed items.
     pub fn set_relative_offset_displace(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("relative_offset_displace", v)
+        self.bound().setattr(intern!(self.bound().py(), "relative_offset_displace"), v)
     }
     /// Merge vertices in adjacent duplicates.
     pub fn get_use_merge_vertices(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_merge_vertices")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_merge_vertices"))?;
         x.extract()
     }
     /// Merge vertices in adjacent duplicates.
     pub fn set_use_merge_vertices(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_merge_vertices", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_merge_vertices"), v)
     }
     /// Merge vertices in first and last duplicates.
     pub fn get_use_merge_vertices_cap(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_merge_vertices_cap")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_merge_vertices_cap"))?;
         x.extract()
     }
     /// Merge vertices in first and last duplicates.
     pub fn set_use_merge_vertices_cap(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_merge_vertices_cap", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_merge_vertices_cap"), v)
     }
     /// Limit below which to merge vertices.
     pub fn get_merge_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("merge_threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "merge_threshold"))?;
         x.extract()
     }
     /// Limit below which to merge vertices.
     pub fn set_merge_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("merge_threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "merge_threshold"), v)
     }
     /// Add another object's transformation to the total offset.
     pub fn get_use_object_offset(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_object_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_object_offset"))?;
         x.extract()
     }
     /// Add another object's transformation to the total offset.
     pub fn set_use_object_offset(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_object_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_object_offset"), v)
     }
     /// Use the location and rotation of another object to determine the distance and rotational change between arrayed items.
     pub fn get_offset_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("offset_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset_object"))?;
         x.extract()
     }
     /// Use the location and rotation of another object to determine the distance and rotational change between arrayed items.
     pub fn set_offset_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("offset_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset_object"), v)
     }
     /// Mesh object to use as a start cap.
     pub fn get_start_cap(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("start_cap")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "start_cap"))?;
         x.extract()
     }
     /// Mesh object to use as a start cap.
     pub fn set_start_cap(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("start_cap", v)
+        self.bound().setattr(intern!(self.bound().py(), "start_cap"), v)
     }
     /// Mesh object to use as an end cap.
     pub fn get_end_cap(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("end_cap")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "end_cap"))?;
         x.extract()
     }
     /// Mesh object to use as an end cap.
     pub fn set_end_cap(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("end_cap", v)
+        self.bound().setattr(intern!(self.bound().py(), "end_cap"), v)
     }
     /// Amount to offset array UVs on the U axis.
     pub fn get_offset_u(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("offset_u")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset_u"))?;
         x.extract()
     }
     /// Amount to offset array UVs on the U axis.
     pub fn set_offset_u(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("offset_u", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset_u"), v)
     }
     /// Amount to offset array UVs on the V axis.
     pub fn get_offset_v(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("offset_v")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset_v"))?;
         x.extract()
     }
     /// Amount to offset array UVs on the V axis.
     pub fn set_offset_v(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("offset_v", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset_v"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for ArrayModifier<'py> {

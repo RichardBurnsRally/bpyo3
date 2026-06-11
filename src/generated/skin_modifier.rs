@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,48 +23,48 @@ impl<'py> IsModifier<'py> for SkinModifier<'py> {}
 impl<'py> SkinModifier<'py> {
     /// Smooth complex geometry around branches.
     pub fn get_branch_smoothing(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("branch_smoothing")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "branch_smoothing"))?;
         x.extract()
     }
     /// Smooth complex geometry around branches.
     pub fn set_branch_smoothing(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("branch_smoothing", v)
+        self.bound().setattr(intern!(self.bound().py(), "branch_smoothing"), v)
     }
     /// Output faces with smooth shading rather than flat shaded.
     pub fn get_use_smooth_shade(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_smooth_shade")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_smooth_shade"))?;
         x.extract()
     }
     /// Output faces with smooth shading rather than flat shaded.
     pub fn set_use_smooth_shade(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_smooth_shade", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_smooth_shade"), v)
     }
     /// Avoid making unsymmetrical quads across the X axis.
     pub fn get_use_x_symmetry(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_x_symmetry")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_x_symmetry"))?;
         x.extract()
     }
     /// Avoid making unsymmetrical quads across the X axis.
     pub fn set_use_x_symmetry(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_x_symmetry", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_x_symmetry"), v)
     }
     /// Avoid making unsymmetrical quads across the Y axis.
     pub fn get_use_y_symmetry(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_y_symmetry")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_y_symmetry"))?;
         x.extract()
     }
     /// Avoid making unsymmetrical quads across the Y axis.
     pub fn set_use_y_symmetry(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_y_symmetry", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_y_symmetry"), v)
     }
     /// Avoid making unsymmetrical quads across the Z axis.
     pub fn get_use_z_symmetry(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_z_symmetry")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_z_symmetry"))?;
         x.extract()
     }
     /// Avoid making unsymmetrical quads across the Z axis.
     pub fn set_use_z_symmetry(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_z_symmetry", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_z_symmetry"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for SkinModifier<'py> {

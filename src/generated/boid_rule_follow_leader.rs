@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,38 +22,38 @@ impl<'py> IsBoidRule<'py> for BoidRuleFollowLeader<'py> {}
 impl<'py> BoidRuleFollowLeader<'py> {
     /// Follow this object instead of a boid.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object"))?;
         x.extract()
     }
     /// Follow this object instead of a boid.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("object", v)
+        self.bound().setattr(intern!(self.bound().py(), "object"), v)
     }
     /// Distance behind leader to follow.
     pub fn get_distance(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "distance"))?;
         x.extract()
     }
     /// Distance behind leader to follow.
     pub fn set_distance(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "distance"), v)
     }
     /// How many boids in a line.
     pub fn get_queue_count(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("queue_count")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "queue_count"))?;
         x.extract()
     }
     /// How many boids in a line.
     pub fn set_queue_count(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("queue_count", v)
+        self.bound().setattr(intern!(self.bound().py(), "queue_count"), v)
     }
     /// Follow leader in a line.
     pub fn get_use_line(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_line")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_line"))?;
         x.extract()
     }
     /// Follow leader in a line.
     pub fn set_use_line(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_line", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_line"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -25,12 +26,12 @@ impl<'py> IsGeometryNode<'py> for FunctionNodeInputBool<'py> {}
 impl<'py> FunctionNodeInputBool<'py> {
     /// Input value used for unconnected socket.
     pub fn get_boolean(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("boolean")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "boolean"))?;
         x.extract()
     }
     /// Input value used for unconnected socket.
     pub fn set_boolean(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("boolean", v)
+        self.bound().setattr(intern!(self.bound().py(), "boolean"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

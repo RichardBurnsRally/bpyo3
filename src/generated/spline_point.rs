@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -198,65 +199,65 @@ bpy_struct!(
 impl<'py> SplinePoint<'py> {
     /// Selection status.
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     /// Selection status.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     /// Visibility status.
     pub fn get_hide(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide"))?;
         x.extract()
     }
     /// Visibility status.
     pub fn set_hide(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide"), v)
     }
     /// Point coordinates.
     pub fn get_co(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("co")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "co"))?;
         x.extract()
     }
     /// Point coordinates.
     pub fn set_co(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("co", v)
+        self.bound().setattr(intern!(self.bound().py(), "co"), v)
     }
     /// NURBS weight.
     pub fn get_weight(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "weight"))?;
         x.extract()
     }
     /// NURBS weight.
     pub fn set_weight(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("weight", v)
+        self.bound().setattr(intern!(self.bound().py(), "weight"), v)
     }
     /// Tilt in 3D View.
     pub fn get_tilt(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("tilt")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tilt"))?;
         x.extract()
     }
     /// Tilt in 3D View.
     pub fn set_tilt(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("tilt", v)
+        self.bound().setattr(intern!(self.bound().py(), "tilt"), v)
     }
     /// Softbody goal weight.
     pub fn get_weight_softbody(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("weight_softbody")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "weight_softbody"))?;
         x.extract()
     }
     /// Softbody goal weight.
     pub fn set_weight_softbody(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("weight_softbody", v)
+        self.bound().setattr(intern!(self.bound().py(), "weight_softbody"), v)
     }
     /// Radius for beveling.
     pub fn get_radius(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "radius"))?;
         x.extract()
     }
     /// Radius for beveling.
     pub fn set_radius(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "radius"), v)
     }
 }

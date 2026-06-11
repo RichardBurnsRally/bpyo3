@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,19 +21,19 @@ bpy_struct!(
 );
 impl<'py> PreferencesKeymap<'py> {
     pub fn get_show_ui_keyconfig(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_ui_keyconfig")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_ui_keyconfig"))?;
         x.extract()
     }
     pub fn set_show_ui_keyconfig(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_ui_keyconfig", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_ui_keyconfig"), v)
     }
     /// The name of the active key configuration.
     pub fn get_active_keyconfig(&self) -> PyResult<String> {
-        let x = self.bound().getattr("active_keyconfig")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_keyconfig"))?;
         x.extract()
     }
     /// The name of the active key configuration.
     pub fn set_active_keyconfig(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("active_keyconfig", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_keyconfig"), v)
     }
 }

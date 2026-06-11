@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,49 +23,49 @@ impl<'py> IsStrip<'py> for MovieStrip<'py> {}
 impl<'py> MovieStrip<'py> {
     /// For files with several movie streams, use the stream with the given index.
     pub fn get_stream_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("stream_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "stream_index"))?;
         x.extract()
     }
     /// For files with several movie streams, use the stream with the given index.
     pub fn set_stream_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("stream_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "stream_index"), v)
     }
     pub fn get_elements(&self) -> PyResult<BpyPropCollection<'py, StripElement<'py>>> {
-        let x = self.bound().getattr("elements")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "elements"))?;
         x.extract()
     }
     pub fn get_retiming_keys(&self) -> PyResult<RetimingKeys<'py>> {
-        let x = self.bound().getattr("retiming_keys")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "retiming_keys"))?;
         x.extract()
     }
     pub fn get_filepath(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filepath")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filepath"))?;
         x.extract()
     }
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filepath", v)
+        self.bound().setattr(intern!(self.bound().py(), "filepath"), v)
     }
     /// Use Multiple Views (when available).
     pub fn get_use_multiview(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_multiview")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_multiview"))?;
         x.extract()
     }
     /// Use Multiple Views (when available).
     pub fn set_use_multiview(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_multiview", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_multiview"), v)
     }
     /// Mode to load movie views.
     pub fn get_views_format(&self) -> PyResult<ViewsFormatItems> {
-        let x = self.bound().getattr("views_format")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "views_format"))?;
         x.extract()
     }
     /// Mode to load movie views.
     pub fn set_views_format(&self, v: ViewsFormatItems) -> PyResult<()> {
-        self.bound().setattr("views_format", v)
+        self.bound().setattr(intern!(self.bound().py(), "views_format"), v)
     }
     /// Settings for stereo 3D.
     pub fn get_stereo_3d_format(&self) -> PyResult<Stereo3dFormat<'py>> {
-        let x = self.bound().getattr("stereo_3d_format")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "stereo_3d_format"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.stereo_3d_format: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -72,101 +73,101 @@ impl<'py> MovieStrip<'py> {
     }
     /// Remove fields from video movies.
     pub fn get_use_deinterlace(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_deinterlace")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_deinterlace"))?;
         x.extract()
     }
     /// Remove fields from video movies.
     pub fn set_use_deinterlace(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_deinterlace", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_deinterlace"), v)
     }
     /// Representation of alpha information in the RGBA pixels.
     pub fn get_alpha_mode(&self) -> PyResult<MovieStripAlphaMode> {
-        let x = self.bound().getattr("alpha_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "alpha_mode"))?;
         x.extract()
     }
     /// Representation of alpha information in the RGBA pixels.
     pub fn set_alpha_mode(&self, v: MovieStripAlphaMode) -> PyResult<()> {
-        self.bound().setattr("alpha_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "alpha_mode"), v)
     }
     /// Flip on the X axis.
     pub fn get_use_flip_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_flip_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_flip_x"))?;
         x.extract()
     }
     /// Flip on the X axis.
     pub fn set_use_flip_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_flip_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_flip_x"), v)
     }
     /// Flip on the Y axis.
     pub fn get_use_flip_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_flip_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_flip_y"))?;
         x.extract()
     }
     /// Flip on the Y axis.
     pub fn set_use_flip_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_flip_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_flip_y"), v)
     }
     /// Convert input to float data.
     pub fn get_use_float(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_float")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_float"))?;
         x.extract()
     }
     /// Convert input to float data.
     pub fn set_use_float(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_float", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_float"), v)
     }
     /// Reverse frame order.
     pub fn get_use_reverse_frames(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_reverse_frames")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_reverse_frames"))?;
         x.extract()
     }
     /// Reverse frame order.
     pub fn set_use_reverse_frames(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_reverse_frames", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_reverse_frames"), v)
     }
     pub fn get_color_multiply(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("color_multiply")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_multiply"))?;
         x.extract()
     }
     pub fn set_color_multiply(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("color_multiply", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_multiply"), v)
     }
     /// Multiply alpha along with color channels.
     pub fn get_multiply_alpha(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("multiply_alpha")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "multiply_alpha"))?;
         x.extract()
     }
     /// Multiply alpha along with color channels.
     pub fn set_multiply_alpha(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("multiply_alpha", v)
+        self.bound().setattr(intern!(self.bound().py(), "multiply_alpha"), v)
     }
     /// Adjust the intensity of the input's color.
     pub fn get_color_saturation(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("color_saturation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_saturation"))?;
         x.extract()
     }
     /// Adjust the intensity of the input's color.
     pub fn set_color_saturation(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("color_saturation", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_saturation"), v)
     }
     /// Only display every nth frame.
     pub fn get_strobe(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("strobe")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "strobe"))?;
         x.extract()
     }
     /// Only display every nth frame.
     pub fn set_strobe(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("strobe", v)
+        self.bound().setattr(intern!(self.bound().py(), "strobe"), v)
     }
     pub fn get_transform(&self) -> PyResult<StripTransform<'py>> {
-        let x = self.bound().getattr("transform")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "transform"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.transform: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_crop(&self) -> PyResult<StripCrop<'py>> {
-        let x = self.bound().getattr("crop")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "crop"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.crop: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -174,15 +175,15 @@ impl<'py> MovieStrip<'py> {
     }
     /// Use a preview proxy and/or time-code index for this strip.
     pub fn get_use_proxy(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_proxy")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_proxy"))?;
         x.extract()
     }
     /// Use a preview proxy and/or time-code index for this strip.
     pub fn set_use_proxy(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_proxy", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_proxy"), v)
     }
     pub fn get_proxy(&self) -> PyResult<StripProxy<'py>> {
-        let x = self.bound().getattr("proxy")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "proxy"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.proxy: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -190,25 +191,25 @@ impl<'py> MovieStrip<'py> {
     }
     /// Animation start offset (trim start).
     pub fn get_animation_offset_start(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("animation_offset_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_offset_start"))?;
         x.extract()
     }
     /// Animation start offset (trim start).
     pub fn set_animation_offset_start(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("animation_offset_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "animation_offset_start"), v)
     }
     /// Animation end offset (trim end).
     pub fn get_animation_offset_end(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("animation_offset_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_offset_end"))?;
         x.extract()
     }
     /// Animation end offset (trim end).
     pub fn set_animation_offset_end(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("animation_offset_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "animation_offset_end"), v)
     }
     /// Input color space settings.
     pub fn get_colorspace_settings(&self) -> PyResult<ColorManagedInputColorspaceSettings<'py>> {
-        let x = self.bound().getattr("colorspace_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "colorspace_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.colorspace_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -216,7 +217,7 @@ impl<'py> MovieStrip<'py> {
     }
     /// Frames per second.
     pub fn get_fps(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("fps")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fps"))?;
         x.extract()
     }
     /// reload_if_needed.
@@ -227,7 +228,7 @@ impl<'py> MovieStrip<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("reload_if_needed", args, None)?;
+        let result = self.bound().call_method(intern!(py, "reload_if_needed"), args, None)?;
         Ok(result.extract()?)
     }
     /// Retrieve metadata of the movie file.
@@ -238,7 +239,7 @@ impl<'py> MovieStrip<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("metadata", args, None)?;
+        let result = self.bound().call_method(intern!(py, "metadata"), args, None)?;
         Ok(result.extract()?)
     }
 }

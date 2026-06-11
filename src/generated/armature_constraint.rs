@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,35 +23,35 @@ impl<'py> IsConstraint<'py> for ArmatureConstraint<'py> {}
 impl<'py> ArmatureConstraint<'py> {
     /// Target Bones.
     pub fn get_targets(&self) -> PyResult<ArmatureConstraintTargets<'py>> {
-        let x = self.bound().getattr("targets")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "targets"))?;
         x.extract()
     }
     /// Deform rotation interpolation with quaternions.
     pub fn get_use_deform_preserve_volume(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_deform_preserve_volume")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_deform_preserve_volume"))?;
         x.extract()
     }
     /// Deform rotation interpolation with quaternions.
     pub fn set_use_deform_preserve_volume(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_deform_preserve_volume", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_deform_preserve_volume"), v)
     }
     /// Multiply weights by envelope for all bones, instead of acting like Vertex Group based blending. The specified weights are still used, and only the listed bones are considered..
     pub fn get_use_bone_envelopes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_bone_envelopes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_bone_envelopes"))?;
         x.extract()
     }
     /// Multiply weights by envelope for all bones, instead of acting like Vertex Group based blending. The specified weights are still used, and only the listed bones are considered..
     pub fn set_use_bone_envelopes(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_bone_envelopes", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_bone_envelopes"), v)
     }
     /// Use the current bone location for envelopes and choosing B-Bone segments instead of rest position.
     pub fn get_use_current_location(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_current_location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_current_location"))?;
         x.extract()
     }
     /// Use the current bone location for envelopes and choosing B-Bone segments instead of rest position.
     pub fn set_use_current_location(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_current_location", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_current_location"), v)
     }
 }
 impl<'py> IntoItems<ConstraintTypeItems> for ArmatureConstraint<'py> {

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,81 +23,81 @@ impl<'py> IsStripModifier<'py> for SequencerTonemapModifierData<'py> {}
 impl<'py> SequencerTonemapModifierData<'py> {
     /// Tone mapping algorithm.
     pub fn get_tonemap_type(&self) -> PyResult<SequencerTonemapModifierDataTonemapType> {
-        let x = self.bound().getattr("tonemap_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tonemap_type"))?;
         x.extract()
     }
     /// Tone mapping algorithm.
     pub fn set_tonemap_type(&self, v: SequencerTonemapModifierDataTonemapType) -> PyResult<()> {
-        self.bound().setattr("tonemap_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "tonemap_type"), v)
     }
     /// The value the average luminance is mapped to.
     pub fn get_key(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("key")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "key"))?;
         x.extract()
     }
     /// The value the average luminance is mapped to.
     pub fn set_key(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("key", v)
+        self.bound().setattr(intern!(self.bound().py(), "key"), v)
     }
     /// Normally always 1, but can be used as an extra control to alter the brightness curve.
     pub fn get_offset(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset"))?;
         x.extract()
     }
     /// Normally always 1, but can be used as an extra control to alter the brightness curve.
     pub fn set_offset(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset"), v)
     }
     /// If not used, set to 1.
     pub fn get_gamma(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("gamma")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gamma"))?;
         x.extract()
     }
     /// If not used, set to 1.
     pub fn set_gamma(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("gamma", v)
+        self.bound().setattr(intern!(self.bound().py(), "gamma"), v)
     }
     /// If less than zero, darkens image; otherwise, makes it brighter.
     pub fn get_intensity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("intensity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "intensity"))?;
         x.extract()
     }
     /// If less than zero, darkens image; otherwise, makes it brighter.
     pub fn set_intensity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("intensity", v)
+        self.bound().setattr(intern!(self.bound().py(), "intensity"), v)
     }
     /// Set to 0 to use estimate from input image.
     pub fn get_contrast(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("contrast")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "contrast"))?;
         x.extract()
     }
     /// Set to 0 to use estimate from input image.
     pub fn set_contrast(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("contrast", v)
+        self.bound().setattr(intern!(self.bound().py(), "contrast"), v)
     }
     /// If 0, global; if 1, based on pixel intensity.
     pub fn get_adaptation(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("adaptation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "adaptation"))?;
         x.extract()
     }
     /// If 0, global; if 1, based on pixel intensity.
     pub fn set_adaptation(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("adaptation", v)
+        self.bound().setattr(intern!(self.bound().py(), "adaptation"), v)
     }
     /// If 0, same for all channels; if 1, each independent.
     pub fn get_correction(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("correction")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "correction"))?;
         x.extract()
     }
     /// If 0, same for all channels; if 1, each independent.
     pub fn set_correction(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("correction", v)
+        self.bound().setattr(intern!(self.bound().py(), "correction"), v)
     }
     pub fn get_open_mask_input_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("open_mask_input_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_mask_input_panel"))?;
         x.extract()
     }
     pub fn set_open_mask_input_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("open_mask_input_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_mask_input_panel"), v)
     }
 }

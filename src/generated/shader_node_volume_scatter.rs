@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,12 +25,12 @@ impl<'py> IsNode<'py> for ShaderNodeVolumeScatter<'py> {}
 impl<'py> ShaderNodeVolumeScatter<'py> {
     /// Phase function for the scattered light.
     pub fn get_phase(&self) -> PyResult<ShaderNodeVolumeScatterPhase> {
-        let x = self.bound().getattr("phase")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "phase"))?;
         x.extract()
     }
     /// Phase function for the scattered light.
     pub fn set_phase(&self, v: ShaderNodeVolumeScatterPhase) -> PyResult<()> {
-        self.bound().setattr("phase", v)
+        self.bound().setattr(intern!(self.bound().py(), "phase"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

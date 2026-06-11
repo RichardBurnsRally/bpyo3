@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,338 +22,338 @@ bpy_struct!(
 impl<'py> FieldSettings<'py> {
     /// Type of field.
     pub fn get_type(&self) -> PyResult<FieldSettingsType> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Type of field.
     pub fn set_type(&self, v: FieldSettingsType) -> PyResult<()> {
-        self.bound().setattr("type", v)
+        self.bound().setattr(intern!(self.bound().py(), "type"), v)
     }
     /// Which direction is used to calculate the effector force.
     pub fn get_shape(&self) -> PyResult<FieldSettingsShape> {
-        let x = self.bound().getattr("shape")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shape"))?;
         x.extract()
     }
     /// Which direction is used to calculate the effector force.
     pub fn set_shape(&self, v: FieldSettingsShape) -> PyResult<()> {
-        self.bound().setattr("shape", v)
+        self.bound().setattr(intern!(self.bound().py(), "shape"), v)
     }
     pub fn get_falloff_type(&self) -> PyResult<FieldSettingsFalloffType> {
-        let x = self.bound().getattr("falloff_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "falloff_type"))?;
         x.extract()
     }
     pub fn set_falloff_type(&self, v: FieldSettingsFalloffType) -> PyResult<()> {
-        self.bound().setattr("falloff_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "falloff_type"), v)
     }
     /// How the texture effect is calculated (RGB and Curl need a RGB texture, else Gradient will be used instead).
     pub fn get_texture_mode(&self) -> PyResult<FieldSettingsTextureMode> {
-        let x = self.bound().getattr("texture_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_mode"))?;
         x.extract()
     }
     /// How the texture effect is calculated (RGB and Curl need a RGB texture, else Gradient will be used instead).
     pub fn set_texture_mode(&self, v: FieldSettingsTextureMode) -> PyResult<()> {
-        self.bound().setattr("texture_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "texture_mode"), v)
     }
     /// Effect in full or only positive/negative Z direction.
     pub fn get_z_direction(&self) -> PyResult<FieldSettingsZDirection> {
-        let x = self.bound().getattr("z_direction")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "z_direction"))?;
         x.extract()
     }
     /// Effect in full or only positive/negative Z direction.
     pub fn set_z_direction(&self, v: FieldSettingsZDirection) -> PyResult<()> {
-        self.bound().setattr("z_direction", v)
+        self.bound().setattr(intern!(self.bound().py(), "z_direction"), v)
     }
     /// Strength of force field.
     pub fn get_strength(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("strength")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "strength"))?;
         x.extract()
     }
     /// Strength of force field.
     pub fn set_strength(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("strength", v)
+        self.bound().setattr(intern!(self.bound().py(), "strength"), v)
     }
     /// Drag component proportional to velocity.
     pub fn get_linear_drag(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("linear_drag")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "linear_drag"))?;
         x.extract()
     }
     /// Drag component proportional to velocity.
     pub fn set_linear_drag(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("linear_drag", v)
+        self.bound().setattr(intern!(self.bound().py(), "linear_drag"), v)
     }
     /// Damping of the harmonic force.
     pub fn get_harmonic_damping(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("harmonic_damping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "harmonic_damping"))?;
         x.extract()
     }
     /// Damping of the harmonic force.
     pub fn set_harmonic_damping(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("harmonic_damping", v)
+        self.bound().setattr(intern!(self.bound().py(), "harmonic_damping"), v)
     }
     /// Drag component proportional to the square of velocity.
     pub fn get_quadratic_drag(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("quadratic_drag")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "quadratic_drag"))?;
         x.extract()
     }
     /// Drag component proportional to the square of velocity.
     pub fn set_quadratic_drag(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("quadratic_drag", v)
+        self.bound().setattr(intern!(self.bound().py(), "quadratic_drag"), v)
     }
     /// Convert effector force into air flow velocity.
     pub fn get_flow(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("flow")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "flow"))?;
         x.extract()
     }
     /// Convert effector force into air flow velocity.
     pub fn set_flow(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("flow", v)
+        self.bound().setattr(intern!(self.bound().py(), "flow"), v)
     }
     /// How much the force is reduced when acting parallel to a surface, e.g. cloth.
     pub fn get_wind_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("wind_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wind_factor"))?;
         x.extract()
     }
     /// How much the force is reduced when acting parallel to a surface, e.g. cloth.
     pub fn set_wind_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("wind_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "wind_factor"), v)
     }
     /// Inwards component of the vortex force.
     pub fn get_inflow(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("inflow")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "inflow"))?;
         x.extract()
     }
     /// Inwards component of the vortex force.
     pub fn set_inflow(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("inflow", v)
+        self.bound().setattr(intern!(self.bound().py(), "inflow"), v)
     }
     /// Size of the turbulence.
     pub fn get_size(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "size"))?;
         x.extract()
     }
     /// Size of the turbulence.
     pub fn set_size(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("size", v)
+        self.bound().setattr(intern!(self.bound().py(), "size"), v)
     }
     /// Rest length of the harmonic force.
     pub fn get_rest_length(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("rest_length")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rest_length"))?;
         x.extract()
     }
     /// Rest length of the harmonic force.
     pub fn set_rest_length(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("rest_length", v)
+        self.bound().setattr(intern!(self.bound().py(), "rest_length"), v)
     }
     /// How quickly strength falls off with distance from the force field.
     pub fn get_falloff_power(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("falloff_power")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "falloff_power"))?;
         x.extract()
     }
     /// How quickly strength falls off with distance from the force field.
     pub fn set_falloff_power(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("falloff_power", v)
+        self.bound().setattr(intern!(self.bound().py(), "falloff_power"), v)
     }
     /// Minimum distance for the field's falloff.
     pub fn get_distance_min(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("distance_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "distance_min"))?;
         x.extract()
     }
     /// Minimum distance for the field's falloff.
     pub fn set_distance_min(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("distance_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "distance_min"), v)
     }
     /// Maximum distance for the field to work.
     pub fn get_distance_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("distance_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "distance_max"))?;
         x.extract()
     }
     /// Maximum distance for the field to work.
     pub fn set_distance_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("distance_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "distance_max"), v)
     }
     /// Minimum radial distance for the field's falloff.
     pub fn get_radial_min(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("radial_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "radial_min"))?;
         x.extract()
     }
     /// Minimum radial distance for the field's falloff.
     pub fn set_radial_min(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("radial_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "radial_min"), v)
     }
     /// Maximum radial distance for the field to work.
     pub fn get_radial_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("radial_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "radial_max"))?;
         x.extract()
     }
     /// Maximum radial distance for the field to work.
     pub fn set_radial_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("radial_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "radial_max"), v)
     }
     /// Radial falloff power (real gravitational falloff = 2).
     pub fn get_radial_falloff(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("radial_falloff")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "radial_falloff"))?;
         x.extract()
     }
     /// Radial falloff power (real gravitational falloff = 2).
     pub fn set_radial_falloff(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("radial_falloff", v)
+        self.bound().setattr(intern!(self.bound().py(), "radial_falloff"), v)
     }
     /// Defines size of derivative offset used for calculating gradient and curl.
     pub fn get_texture_nabla(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("texture_nabla")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_nabla"))?;
         x.extract()
     }
     /// Defines size of derivative offset used for calculating gradient and curl.
     pub fn set_texture_nabla(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("texture_nabla", v)
+        self.bound().setattr(intern!(self.bound().py(), "texture_nabla"), v)
     }
     /// Amount of noise for the force strength.
     pub fn get_noise(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("noise")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "noise"))?;
         x.extract()
     }
     /// Amount of noise for the force strength.
     pub fn set_noise(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("noise", v)
+        self.bound().setattr(intern!(self.bound().py(), "noise"), v)
     }
     /// Seed of the noise.
     pub fn get_seed(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("seed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "seed"))?;
         x.extract()
     }
     /// Seed of the noise.
     pub fn set_seed(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("seed", v)
+        self.bound().setattr(intern!(self.bound().py(), "seed"), v)
     }
     /// Use a minimum distance for the field's falloff.
     pub fn get_use_min_distance(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_min_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_min_distance"))?;
         x.extract()
     }
     /// Use a minimum distance for the field's falloff.
     pub fn set_use_min_distance(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_min_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_min_distance"), v)
     }
     /// Use a maximum distance for the field to work.
     pub fn get_use_max_distance(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_max_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_max_distance"))?;
         x.extract()
     }
     /// Use a maximum distance for the field to work.
     pub fn set_use_max_distance(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_max_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_max_distance"), v)
     }
     /// Use a minimum radial distance for the field's falloff.
     pub fn get_use_radial_min(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_radial_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_radial_min"))?;
         x.extract()
     }
     /// Use a minimum radial distance for the field's falloff.
     pub fn set_use_radial_min(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_radial_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_radial_min"), v)
     }
     /// Use a maximum radial distance for the field to work.
     pub fn get_use_radial_max(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_radial_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_radial_max"))?;
         x.extract()
     }
     /// Use a maximum radial distance for the field to work.
     pub fn set_use_radial_max(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_radial_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_radial_max"), v)
     }
     /// Use object/global coordinates for texture.
     pub fn get_use_object_coords(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_object_coords")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_object_coords"))?;
         x.extract()
     }
     /// Use object/global coordinates for texture.
     pub fn set_use_object_coords(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_object_coords", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_object_coords"), v)
     }
     /// Use effector/global coordinates for turbulence.
     pub fn get_use_global_coords(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_global_coords")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_global_coords"))?;
         x.extract()
     }
     /// Use effector/global coordinates for turbulence.
     pub fn set_use_global_coords(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_global_coords", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_global_coords"), v)
     }
     /// Apply force only in 2D.
     pub fn get_use_2d_force(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_2d_force")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_2d_force"))?;
         x.extract()
     }
     /// Apply force only in 2D.
     pub fn set_use_2d_force(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_2d_force", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_2d_force"), v)
     }
     /// Texture coordinates from root particle locations.
     pub fn get_use_root_coords(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_root_coords")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_root_coords"))?;
         x.extract()
     }
     /// Texture coordinates from root particle locations.
     pub fn set_use_root_coords(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_root_coords", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_root_coords"), v)
     }
     /// Affect particle's location.
     pub fn get_apply_to_location(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("apply_to_location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "apply_to_location"))?;
         x.extract()
     }
     /// Affect particle's location.
     pub fn set_apply_to_location(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("apply_to_location", v)
+        self.bound().setattr(intern!(self.bound().py(), "apply_to_location"), v)
     }
     /// Affect particle's dynamic rotation.
     pub fn get_apply_to_rotation(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("apply_to_rotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "apply_to_rotation"))?;
         x.extract()
     }
     /// Affect particle's dynamic rotation.
     pub fn set_apply_to_rotation(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("apply_to_rotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "apply_to_rotation"), v)
     }
     /// Force gets absorbed by collision objects.
     pub fn get_use_absorption(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_absorption")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_absorption"))?;
         x.extract()
     }
     /// Force gets absorbed by collision objects.
     pub fn set_use_absorption(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_absorption", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_absorption"), v)
     }
     /// Every point is affected by multiple springs.
     pub fn get_use_multiple_springs(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_multiple_springs")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_multiple_springs"))?;
         x.extract()
     }
     /// Every point is affected by multiple springs.
     pub fn set_use_multiple_springs(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_multiple_springs", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_multiple_springs"), v)
     }
     /// Adjust force strength based on smoke density.
     pub fn get_use_smoke_density(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_smoke_density")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_smoke_density"))?;
         x.extract()
     }
     /// Adjust force strength based on smoke density.
     pub fn set_use_smoke_density(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_smoke_density", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_smoke_density"), v)
     }
     /// Multiply force by 1/distance².
     pub fn get_use_gravity_falloff(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_gravity_falloff")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_gravity_falloff"))?;
         x.extract()
     }
     /// Multiply force by 1/distance².
     pub fn set_use_gravity_falloff(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_gravity_falloff", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_gravity_falloff"), v)
     }
     /// Texture to use as force.
     pub fn get_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
-        let x = self.bound().getattr("texture")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture"))?;
         x.extract()
     }
     /// Texture to use as force.
@@ -360,114 +361,114 @@ impl<'py> FieldSettings<'py> {
     where
         T: IsTexture<'py>,
     {
-        self.bound().setattr("texture", v.map(|x| x.bound()))
+        self.bound().setattr(intern!(self.bound().py(), "texture"), v.map(|x| x.bound()))
     }
     /// Select domain object of the smoke simulation.
     pub fn get_source_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("source_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "source_object"))?;
         x.extract()
     }
     /// Select domain object of the smoke simulation.
     pub fn set_source_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("source_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "source_object"), v)
     }
     /// The distance from which particles are affected fully.
     pub fn get_guide_minimum(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("guide_minimum")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "guide_minimum"))?;
         x.extract()
     }
     /// The distance from which particles are affected fully.
     pub fn set_guide_minimum(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("guide_minimum", v)
+        self.bound().setattr(intern!(self.bound().py(), "guide_minimum"), v)
     }
     /// Guide-free time from particle life's end.
     pub fn get_guide_free(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("guide_free")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "guide_free"))?;
         x.extract()
     }
     /// Guide-free time from particle life's end.
     pub fn set_guide_free(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("guide_free", v)
+        self.bound().setattr(intern!(self.bound().py(), "guide_free"), v)
     }
     /// Based on distance/falloff it adds a portion of the entire path.
     pub fn get_use_guide_path_add(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_guide_path_add")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_guide_path_add"))?;
         x.extract()
     }
     /// Based on distance/falloff it adds a portion of the entire path.
     pub fn set_use_guide_path_add(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_guide_path_add", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_guide_path_add"), v)
     }
     /// Use curve weights to influence the particle influence along the curve.
     pub fn get_use_guide_path_weight(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_guide_path_weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_guide_path_weight"))?;
         x.extract()
     }
     /// Use curve weights to influence the particle influence along the curve.
     pub fn set_use_guide_path_weight(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_guide_path_weight", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_guide_path_weight"), v)
     }
     /// Amount of clumping.
     pub fn get_guide_clump_amount(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("guide_clump_amount")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "guide_clump_amount"))?;
         x.extract()
     }
     /// Amount of clumping.
     pub fn set_guide_clump_amount(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("guide_clump_amount", v)
+        self.bound().setattr(intern!(self.bound().py(), "guide_clump_amount"), v)
     }
     /// Shape of clumping.
     pub fn get_guide_clump_shape(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("guide_clump_shape")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "guide_clump_shape"))?;
         x.extract()
     }
     /// Shape of clumping.
     pub fn set_guide_clump_shape(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("guide_clump_shape", v)
+        self.bound().setattr(intern!(self.bound().py(), "guide_clump_shape"), v)
     }
     /// Type of periodic offset on the curve.
     pub fn get_guide_kink_type(&self) -> PyResult<FieldSettingsGuideKinkType> {
-        let x = self.bound().getattr("guide_kink_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "guide_kink_type"))?;
         x.extract()
     }
     /// Type of periodic offset on the curve.
     pub fn set_guide_kink_type(&self, v: FieldSettingsGuideKinkType) -> PyResult<()> {
-        self.bound().setattr("guide_kink_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "guide_kink_type"), v)
     }
     /// Which axis to use for offset.
     pub fn get_guide_kink_axis(&self) -> PyResult<AxisXyzItems> {
-        let x = self.bound().getattr("guide_kink_axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "guide_kink_axis"))?;
         x.extract()
     }
     /// Which axis to use for offset.
     pub fn set_guide_kink_axis(&self, v: AxisXyzItems) -> PyResult<()> {
-        self.bound().setattr("guide_kink_axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "guide_kink_axis"), v)
     }
     /// The frequency of the offset (1/total length).
     pub fn get_guide_kink_frequency(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("guide_kink_frequency")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "guide_kink_frequency"))?;
         x.extract()
     }
     /// The frequency of the offset (1/total length).
     pub fn set_guide_kink_frequency(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("guide_kink_frequency", v)
+        self.bound().setattr(intern!(self.bound().py(), "guide_kink_frequency"), v)
     }
     /// Adjust the offset to the beginning/end.
     pub fn get_guide_kink_shape(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("guide_kink_shape")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "guide_kink_shape"))?;
         x.extract()
     }
     /// Adjust the offset to the beginning/end.
     pub fn set_guide_kink_shape(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("guide_kink_shape", v)
+        self.bound().setattr(intern!(self.bound().py(), "guide_kink_shape"), v)
     }
     /// The amplitude of the offset.
     pub fn get_guide_kink_amplitude(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("guide_kink_amplitude")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "guide_kink_amplitude"))?;
         x.extract()
     }
     /// The amplitude of the offset.
     pub fn set_guide_kink_amplitude(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("guide_kink_amplitude", v)
+        self.bound().setattr(intern!(self.bound().py(), "guide_kink_amplitude"), v)
     }
 }

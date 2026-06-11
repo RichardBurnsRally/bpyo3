@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,11 +24,11 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeAttributeDomainSize<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeAttributeDomainSize<'py> {}
 impl<'py> GeometryNodeAttributeDomainSize<'py> {
     pub fn get_component(&self) -> PyResult<GeometryComponentTypeItems> {
-        let x = self.bound().getattr("component")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "component"))?;
         x.extract()
     }
     pub fn set_component(&self, v: GeometryComponentTypeItems) -> PyResult<()> {
-        self.bound().setattr("component", v)
+        self.bound().setattr(intern!(self.bound().py(), "component"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

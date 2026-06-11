@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -63,31 +64,31 @@ bpy_struct!(
 );
 impl<'py> NodeEvaluateClosureInputItem<'py> {
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     pub fn get_socket_type(&self) -> PyResult<NodeSocketDataTypeItems> {
-        let x = self.bound().getattr("socket_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "socket_type"))?;
         x.extract()
     }
     pub fn set_socket_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
-        self.bound().setattr("socket_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "socket_type"), v)
     }
     /// Color of the corresponding socket type in the node editor.
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color"))?;
         x.extract()
     }
     /// What kind of higher order types are expected to flow through this socket.
     pub fn get_structure_type(&self) -> PyResult<NodeSocketStructureTypeItems> {
-        let x = self.bound().getattr("structure_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "structure_type"))?;
         x.extract()
     }
     /// What kind of higher order types are expected to flow through this socket.
     pub fn set_structure_type(&self, v: NodeSocketStructureTypeItems) -> PyResult<()> {
-        self.bound().setattr("structure_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "structure_type"), v)
     }
 }

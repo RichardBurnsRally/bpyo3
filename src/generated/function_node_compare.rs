@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,25 +25,25 @@ impl<'py> IsNode<'py> for FunctionNodeCompare<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeCompare<'py> {}
 impl<'py> FunctionNodeCompare<'py> {
     pub fn get_operation(&self) -> PyResult<NodeCompareOperationItems> {
-        let x = self.bound().getattr("operation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "operation"))?;
         x.extract()
     }
     pub fn set_operation(&self, v: NodeCompareOperationItems) -> PyResult<()> {
-        self.bound().setattr("operation", v)
+        self.bound().setattr(intern!(self.bound().py(), "operation"), v)
     }
     pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
-        let x = self.bound().getattr("data_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "data_type"))?;
         x.extract()
     }
     pub fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
-        self.bound().setattr("data_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "data_type"), v)
     }
     pub fn get_mode(&self) -> PyResult<FunctionNodeCompareMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     pub fn set_mode(&self, v: FunctionNodeCompareMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,7 +22,7 @@ bpy_struct!(
 impl<'py> IsStripModifier<'py> for ColorBalanceModifier<'py> {}
 impl<'py> ColorBalanceModifier<'py> {
     pub fn get_color_balance(&self) -> PyResult<StripColorBalanceData<'py>> {
-        let x = self.bound().getattr("color_balance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_balance"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.color_balance: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -29,18 +30,18 @@ impl<'py> ColorBalanceModifier<'py> {
     }
     /// Multiply the intensity of each pixel.
     pub fn get_color_multiply(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("color_multiply")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_multiply"))?;
         x.extract()
     }
     /// Multiply the intensity of each pixel.
     pub fn set_color_multiply(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("color_multiply", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_multiply"), v)
     }
     pub fn get_open_mask_input_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("open_mask_input_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_mask_input_panel"))?;
         x.extract()
     }
     pub fn set_open_mask_input_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("open_mask_input_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_mask_input_panel"), v)
     }
 }

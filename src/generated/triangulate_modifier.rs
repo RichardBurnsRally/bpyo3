@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,39 +23,39 @@ impl<'py> IsModifier<'py> for TriangulateModifier<'py> {}
 impl<'py> TriangulateModifier<'py> {
     /// Method for splitting the quads into triangles.
     pub fn get_quad_method(&self) -> PyResult<ModifierTriangulateQuadMethodItems> {
-        let x = self.bound().getattr("quad_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "quad_method"))?;
         x.extract()
     }
     /// Method for splitting the quads into triangles.
     pub fn set_quad_method(&self, v: ModifierTriangulateQuadMethodItems) -> PyResult<()> {
-        self.bound().setattr("quad_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "quad_method"), v)
     }
     /// Method for splitting the n-gons into triangles.
     pub fn get_ngon_method(&self) -> PyResult<ModifierTriangulateNgonMethodItems> {
-        let x = self.bound().getattr("ngon_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ngon_method"))?;
         x.extract()
     }
     /// Method for splitting the n-gons into triangles.
     pub fn set_ngon_method(&self, v: ModifierTriangulateNgonMethodItems) -> PyResult<()> {
-        self.bound().setattr("ngon_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "ngon_method"), v)
     }
     /// Triangulate only polygons with vertex count greater than or equal to this number.
     pub fn get_min_vertices(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("min_vertices")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "min_vertices"))?;
         x.extract()
     }
     /// Triangulate only polygons with vertex count greater than or equal to this number.
     pub fn set_min_vertices(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("min_vertices", v)
+        self.bound().setattr(intern!(self.bound().py(), "min_vertices"), v)
     }
     /// Try to preserve custom normals. Warning: Depending on chosen triangulation method, shading may not be fully preserved, "Fixed" method usually gives the best result here.
     pub fn get_keep_custom_normals(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("keep_custom_normals")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keep_custom_normals"))?;
         x.extract()
     }
     /// Try to preserve custom normals. Warning: Depending on chosen triangulation method, shading may not be fully preserved, "Fixed" method usually gives the best result here.
     pub fn set_keep_custom_normals(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("keep_custom_normals", v)
+        self.bound().setattr(intern!(self.bound().py(), "keep_custom_normals"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for TriangulateModifier<'py> {

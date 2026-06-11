@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -107,51 +108,51 @@ bpy_struct!(
 );
 impl<'py> WorkSpaceTool<'py> {
     pub fn get_idname(&self) -> PyResult<String> {
-        let x = self.bound().getattr("idname")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "idname"))?;
         x.extract()
     }
     pub fn set_idname(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("idname", v)
+        self.bound().setattr(intern!(self.bound().py(), "idname"), v)
     }
     pub fn get_idname_fallback(&self) -> PyResult<String> {
-        let x = self.bound().getattr("idname_fallback")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "idname_fallback"))?;
         x.extract()
     }
     pub fn set_idname_fallback(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("idname_fallback", v)
+        self.bound().setattr(intern!(self.bound().py(), "idname_fallback"), v)
     }
     pub fn get_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "index"))?;
         x.extract()
     }
     pub fn get_space_type(&self) -> PyResult<SpaceTypeItems> {
-        let x = self.bound().getattr("space_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "space_type"))?;
         x.extract()
     }
     pub fn get_mode(&self) -> PyResult<AnnotationLayersActiveNote> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// Does this tool use a painting canvas.
     pub fn get_use_paint_canvas(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_paint_canvas")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_paint_canvas"))?;
         x.extract()
     }
     pub fn get_has_datablock(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("has_datablock")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_datablock"))?;
         x.extract()
     }
     pub fn get_use_brushes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_brushes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_brushes"))?;
         x.extract()
     }
     /// If the tool uses brushes and is limited to a specific brush type, the identifier of the brush type.
     pub fn get_brush_type(&self) -> PyResult<AnnotationLayersActiveNote> {
-        let x = self.bound().getattr("brush_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "brush_type"))?;
         x.extract()
     }
     pub fn get_widget(&self) -> PyResult<String> {
-        let x = self.bound().getattr("widget")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "widget"))?;
         x.extract()
     }
     /// Set the tool settings.
@@ -167,36 +168,36 @@ impl<'py> WorkSpaceTool<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.cursor {
-            kwargs.set_item("cursor", v)?;
+            kwargs.set_item(intern!(py, "cursor"), v)?;
         }
         if let Some(v) = args.keymap {
-            kwargs.set_item("keymap", v)?;
+            kwargs.set_item(intern!(py, "keymap"), v)?;
         }
         if let Some(v) = args.gizmo_group {
-            kwargs.set_item("gizmo_group", v)?;
+            kwargs.set_item(intern!(py, "gizmo_group"), v)?;
         }
         if let Some(v) = args.brush_type {
-            kwargs.set_item("brush_type", v)?;
+            kwargs.set_item(intern!(py, "brush_type"), v)?;
         }
         if let Some(v) = args.data_block {
-            kwargs.set_item("data_block", v)?;
+            kwargs.set_item(intern!(py, "data_block"), v)?;
         }
         if let Some(v) = args.operator {
-            kwargs.set_item("operator", v)?;
+            kwargs.set_item(intern!(py, "operator"), v)?;
         }
         if let Some(v) = args.index {
-            kwargs.set_item("index", v)?;
+            kwargs.set_item(intern!(py, "index"), v)?;
         }
         if let Some(v) = args.options {
-            kwargs.set_item("options", v)?;
+            kwargs.set_item(intern!(py, "options"), v)?;
         }
         if let Some(v) = args.idname_fallback {
-            kwargs.set_item("idname_fallback", v)?;
+            kwargs.set_item(intern!(py, "idname_fallback"), v)?;
         }
         if let Some(v) = args.keymap_fallback {
-            kwargs.set_item("keymap_fallback", v)?;
+            kwargs.set_item(intern!(py, "keymap_fallback"), v)?;
         }
-        let result = self.bound().call_method("setup", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "setup"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// operator_properties.
@@ -209,7 +210,7 @@ impl<'py> WorkSpaceTool<'py> {
         let args = (
             operator,
         );
-        let result = self.bound().call_method("operator_properties", args, None)?;
+        let result = self.bound().call_method(intern!(py, "operator_properties"), args, None)?;
         Ok(result.extract()?)
     }
     /// gizmo_group_properties.
@@ -222,7 +223,7 @@ impl<'py> WorkSpaceTool<'py> {
         let args = (
             group,
         );
-        let result = self.bound().call_method("gizmo_group_properties", args, None)?;
+        let result = self.bound().call_method(intern!(py, "gizmo_group_properties"), args, None)?;
         Ok(result.extract()?)
     }
     /// refresh_from_context.
@@ -233,7 +234,7 @@ impl<'py> WorkSpaceTool<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("refresh_from_context", args, None)?;
+        let result = self.bound().call_method(intern!(py, "refresh_from_context"), args, None)?;
         Ok(())
     }
 }

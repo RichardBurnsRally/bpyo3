@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -319,108 +320,108 @@ impl<'py> IsID<'py> for Screen<'py> {}
 impl<'py> Screen<'py> {
     /// Areas the screen is subdivided into.
     pub fn get_areas(&self) -> PyResult<BpyPropCollection<'py, Area<'py>>> {
-        let x = self.bound().getattr("areas")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "areas"))?;
         x.extract()
     }
     /// Animation playback is active.
     pub fn get_is_animation_playing(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_animation_playing")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_animation_playing"))?;
         x.extract()
     }
     /// True when the user is scrubbing through time.
     pub fn get_is_scrubbing(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_scrubbing")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_scrubbing"))?;
         x.extract()
     }
     pub fn get_is_temporary(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_temporary")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_temporary"))?;
         x.extract()
     }
     /// An area is maximized, filling this screen.
     pub fn get_show_fullscreen(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_fullscreen")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_fullscreen"))?;
         x.extract()
     }
     /// Show status bar.
     pub fn get_show_statusbar(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_statusbar")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_statusbar"))?;
         x.extract()
     }
     /// Show status bar.
     pub fn set_show_statusbar(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_statusbar", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_statusbar"), v)
     }
     pub fn get_use_play_top_left_3d_editor(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_play_top_left_3d_editor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_play_top_left_3d_editor"))?;
         x.extract()
     }
     pub fn set_use_play_top_left_3d_editor(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_play_top_left_3d_editor", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_play_top_left_3d_editor"), v)
     }
     pub fn get_use_play_3d_editors(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_play_3d_editors")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_play_3d_editors"))?;
         x.extract()
     }
     pub fn set_use_play_3d_editors(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_play_3d_editors", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_play_3d_editors"), v)
     }
     /// Follow current frame in editors.
     pub fn get_use_follow(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_follow")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_follow"))?;
         x.extract()
     }
     /// Follow current frame in editors.
     pub fn set_use_follow(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_follow", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_follow"), v)
     }
     pub fn get_use_play_animation_editors(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_play_animation_editors")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_play_animation_editors"))?;
         x.extract()
     }
     pub fn set_use_play_animation_editors(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_play_animation_editors", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_play_animation_editors"), v)
     }
     pub fn get_use_play_properties_editors(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_play_properties_editors")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_play_properties_editors"))?;
         x.extract()
     }
     pub fn set_use_play_properties_editors(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_play_properties_editors", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_play_properties_editors"), v)
     }
     pub fn get_use_play_image_editors(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_play_image_editors")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_play_image_editors"))?;
         x.extract()
     }
     pub fn set_use_play_image_editors(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_play_image_editors", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_play_image_editors"), v)
     }
     pub fn get_use_play_sequence_editors(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_play_sequence_editors")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_play_sequence_editors"))?;
         x.extract()
     }
     pub fn set_use_play_sequence_editors(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_play_sequence_editors", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_play_sequence_editors"), v)
     }
     pub fn get_use_play_node_editors(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_play_node_editors")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_play_node_editors"))?;
         x.extract()
     }
     pub fn set_use_play_node_editors(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_play_node_editors", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_play_node_editors"), v)
     }
     pub fn get_use_play_clip_editors(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_play_clip_editors")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_play_clip_editors"))?;
         x.extract()
     }
     pub fn set_use_play_clip_editors(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_play_clip_editors", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_play_clip_editors"), v)
     }
     pub fn get_use_play_spreadsheet_editors(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_play_spreadsheet_editors")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_play_spreadsheet_editors"))?;
         x.extract()
     }
     pub fn set_use_play_spreadsheet_editors(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_play_spreadsheet_editors", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_play_spreadsheet_editors"), v)
     }
     /// statusbar_info.
     pub fn statusbar_info(
@@ -430,7 +431,7 @@ impl<'py> Screen<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("statusbar_info", args, None)?;
+        let result = self.bound().call_method(intern!(py, "statusbar_info"), args, None)?;
         Ok(result.extract()?)
     }
 }

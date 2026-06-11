@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,32 +23,32 @@ impl<'py> IsModifier<'py> for HookModifier<'py> {}
 impl<'py> HookModifier<'py> {
     /// Relative force of the hook.
     pub fn get_strength(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("strength")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "strength"))?;
         x.extract()
     }
     /// Relative force of the hook.
     pub fn set_strength(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("strength", v)
+        self.bound().setattr(intern!(self.bound().py(), "strength"), v)
     }
     pub fn get_falloff_type(&self) -> PyResult<HookModifierFalloffType> {
-        let x = self.bound().getattr("falloff_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "falloff_type"))?;
         x.extract()
     }
     pub fn set_falloff_type(&self, v: HookModifierFalloffType) -> PyResult<()> {
-        self.bound().setattr("falloff_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "falloff_type"), v)
     }
     /// If not zero, the distance from the hook where influence ends.
     pub fn get_falloff_radius(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("falloff_radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "falloff_radius"))?;
         x.extract()
     }
     /// If not zero, the distance from the hook where influence ends.
     pub fn set_falloff_radius(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("falloff_radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "falloff_radius"), v)
     }
     /// Custom falloff curve.
     pub fn get_falloff_curve(&self) -> PyResult<CurveMapping<'py>> {
-        let x = self.bound().getattr("falloff_curve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "falloff_curve"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.falloff_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -55,71 +56,71 @@ impl<'py> HookModifier<'py> {
     }
     /// Center of the hook, used for falloff and display.
     pub fn get_center(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("center")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "center"))?;
         x.extract()
     }
     /// Center of the hook, used for falloff and display.
     pub fn set_center(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("center", v)
+        self.bound().setattr(intern!(self.bound().py(), "center"), v)
     }
     /// Reverse the transformation between this object and its target.
     pub fn get_matrix_inverse(&self) -> PyResult<[[f32; 4]; 4]> {
-        let x = self.bound().getattr("matrix_inverse")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "matrix_inverse"))?;
         x.extract()
     }
     /// Reverse the transformation between this object and its target.
     pub fn set_matrix_inverse(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
-        self.bound().setattr("matrix_inverse", v)
+        self.bound().setattr(intern!(self.bound().py(), "matrix_inverse"), v)
     }
     /// Parent Object for hook, also recalculates and clears offset.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object"))?;
         x.extract()
     }
     /// Parent Object for hook, also recalculates and clears offset.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("object", v)
+        self.bound().setattr(intern!(self.bound().py(), "object"), v)
     }
     /// Name of Parent Bone for hook (if applicable), also recalculates and clears offset.
     pub fn get_subtarget(&self) -> PyResult<String> {
-        let x = self.bound().getattr("subtarget")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "subtarget"))?;
         x.extract()
     }
     /// Name of Parent Bone for hook (if applicable), also recalculates and clears offset.
     pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("subtarget", v)
+        self.bound().setattr(intern!(self.bound().py(), "subtarget"), v)
     }
     /// Compensate for non-uniform object scale.
     pub fn get_use_falloff_uniform(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_falloff_uniform")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_falloff_uniform"))?;
         x.extract()
     }
     /// Compensate for non-uniform object scale.
     pub fn set_use_falloff_uniform(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_falloff_uniform", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_falloff_uniform"), v)
     }
     /// Name of Vertex Group which determines influence of modifier per point.
     pub fn get_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group"))?;
         x.extract()
     }
     /// Name of Vertex Group which determines influence of modifier per point.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group"), v)
     }
     /// Indices of vertices bound to the modifier. For Bézier curves, handles count as additional vertices..
     pub fn get_vertex_indices(&self) -> PyResult<[i32; 64]> {
-        let x = self.bound().getattr("vertex_indices")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_indices"))?;
         x.extract()
     }
     /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_vertex_group"))?;
         x.extract()
     }
     /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_vertex_group"), v)
     }
     /// Validates and assigns the array of vertex indices bound to the modifier.
     pub fn vertex_indices_set(
@@ -131,7 +132,7 @@ impl<'py> HookModifier<'py> {
         let args = (
             indices,
         );
-        let result = self.bound().call_method("vertex_indices_set", args, None)?;
+        let result = self.bound().call_method(intern!(py, "vertex_indices_set"), args, None)?;
         Ok(())
     }
 }

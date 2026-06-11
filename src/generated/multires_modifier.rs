@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,112 +23,112 @@ impl<'py> IsModifier<'py> for MultiresModifier<'py> {}
 impl<'py> MultiresModifier<'py> {
     /// Controls how smoothing is applied to UVs.
     pub fn get_uv_smooth(&self) -> PyResult<SubdivisionUvSmoothItems> {
-        let x = self.bound().getattr("uv_smooth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "uv_smooth"))?;
         x.extract()
     }
     /// Controls how smoothing is applied to UVs.
     pub fn set_uv_smooth(&self, v: SubdivisionUvSmoothItems) -> PyResult<()> {
-        self.bound().setattr("uv_smooth", v)
+        self.bound().setattr(intern!(self.bound().py(), "uv_smooth"), v)
     }
     /// Accuracy of vertex positions, lower value is faster but less precise.
     pub fn get_quality(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("quality")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "quality"))?;
         x.extract()
     }
     /// Accuracy of vertex positions, lower value is faster but less precise.
     pub fn set_quality(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("quality", v)
+        self.bound().setattr(intern!(self.bound().py(), "quality"), v)
     }
     /// Controls how open boundaries are smoothed.
     pub fn get_boundary_smooth(&self) -> PyResult<SubdivisionBoundarySmoothItems> {
-        let x = self.bound().getattr("boundary_smooth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "boundary_smooth"))?;
         x.extract()
     }
     /// Controls how open boundaries are smoothed.
     pub fn set_boundary_smooth(&self, v: SubdivisionBoundarySmoothItems) -> PyResult<()> {
-        self.bound().setattr("boundary_smooth", v)
+        self.bound().setattr(intern!(self.bound().py(), "boundary_smooth"), v)
     }
     /// Number of subdivisions to use in the viewport.
     pub fn get_levels(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("levels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "levels"))?;
         x.extract()
     }
     /// Number of subdivisions to use in the viewport.
     pub fn set_levels(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("levels", v)
+        self.bound().setattr(intern!(self.bound().py(), "levels"), v)
     }
     /// Number of subdivisions to use in sculpt mode.
     pub fn get_sculpt_levels(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("sculpt_levels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sculpt_levels"))?;
         x.extract()
     }
     /// Number of subdivisions to use in sculpt mode.
     pub fn set_sculpt_levels(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("sculpt_levels", v)
+        self.bound().setattr(intern!(self.bound().py(), "sculpt_levels"), v)
     }
     /// The subdivision level visible at render time.
     pub fn get_render_levels(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("render_levels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "render_levels"))?;
         x.extract()
     }
     /// The subdivision level visible at render time.
     pub fn set_render_levels(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("render_levels", v)
+        self.bound().setattr(intern!(self.bound().py(), "render_levels"), v)
     }
     /// Number of subdivisions for which displacements are stored.
     pub fn get_total_levels(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("total_levels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "total_levels"))?;
         x.extract()
     }
     /// Store multires displacements outside the .blend file, to save memory.
     pub fn get_is_external(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_external")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_external"))?;
         x.extract()
     }
     /// Path to external displacements file.
     pub fn get_filepath(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filepath")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filepath"))?;
         x.extract()
     }
     /// Path to external displacements file.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filepath", v)
+        self.bound().setattr(intern!(self.bound().py(), "filepath"), v)
     }
     /// Skip drawing/rendering of interior subdivided edges.
     pub fn get_show_only_control_edges(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_only_control_edges")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_only_control_edges"))?;
         x.extract()
     }
     /// Skip drawing/rendering of interior subdivided edges.
     pub fn set_show_only_control_edges(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_only_control_edges", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_only_control_edges"), v)
     }
     /// Use mesh crease information to sharpen edges or corners.
     pub fn get_use_creases(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_creases")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_creases"))?;
         x.extract()
     }
     /// Use mesh crease information to sharpen edges or corners.
     pub fn set_use_creases(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_creases", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_creases"), v)
     }
     /// Interpolates existing custom normals to resulting mesh.
     pub fn get_use_custom_normals(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_custom_normals")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_custom_normals"))?;
         x.extract()
     }
     /// Interpolates existing custom normals to resulting mesh.
     pub fn set_use_custom_normals(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_custom_normals", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_custom_normals"), v)
     }
     /// Make Sculpt Mode tools deform the base mesh while previewing the displacement of higher subdivision levels.
     pub fn get_use_sculpt_base_mesh(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_sculpt_base_mesh")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_sculpt_base_mesh"))?;
         x.extract()
     }
     /// Make Sculpt Mode tools deform the base mesh while previewing the displacement of higher subdivision levels.
     pub fn set_use_sculpt_base_mesh(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_sculpt_base_mesh", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_sculpt_base_mesh"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for MultiresModifier<'py> {

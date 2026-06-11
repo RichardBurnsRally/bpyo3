@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,17 +25,17 @@ impl<'py> IsNode<'py> for FunctionNodeFormatString<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeFormatString<'py> {}
 impl<'py> FunctionNodeFormatString<'py> {
     pub fn get_format_items(&self) -> PyResult<NodeFunctionFormatStringItems<'py>> {
-        let x = self.bound().getattr("format_items")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "format_items"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn get_active_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_index"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn set_active_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_index"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

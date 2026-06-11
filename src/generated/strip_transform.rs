@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,65 +22,65 @@ bpy_struct!(
 impl<'py> StripTransform<'py> {
     /// Scale along X axis.
     pub fn get_scale_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("scale_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scale_x"))?;
         x.extract()
     }
     /// Scale along X axis.
     pub fn set_scale_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("scale_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "scale_x"), v)
     }
     /// Scale along Y axis.
     pub fn get_scale_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("scale_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scale_y"))?;
         x.extract()
     }
     /// Scale along Y axis.
     pub fn set_scale_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("scale_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "scale_y"), v)
     }
     /// Move along X axis.
     pub fn get_offset_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("offset_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset_x"))?;
         x.extract()
     }
     /// Move along X axis.
     pub fn set_offset_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("offset_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset_x"), v)
     }
     /// Move along Y axis.
     pub fn get_offset_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("offset_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset_y"))?;
         x.extract()
     }
     /// Move along Y axis.
     pub fn set_offset_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("offset_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset_y"), v)
     }
     /// Rotate around image center.
     pub fn get_rotation(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("rotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation"))?;
         x.extract()
     }
     /// Rotate around image center.
     pub fn set_rotation(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("rotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation"), v)
     }
     /// Origin of image for transformation.
     pub fn get_origin(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("origin")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "origin"))?;
         x.extract()
     }
     /// Origin of image for transformation.
     pub fn set_origin(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("origin", v)
+        self.bound().setattr(intern!(self.bound().py(), "origin"), v)
     }
     /// Type of filter to use for image transformation.
     pub fn get_filter(&self) -> PyResult<StripTransformFilter> {
-        let x = self.bound().getattr("filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filter"))?;
         x.extract()
     }
     /// Type of filter to use for image transformation.
     pub fn set_filter(&self, v: StripTransformFilter) -> PyResult<()> {
-        self.bound().setattr("filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "filter"), v)
     }
 }

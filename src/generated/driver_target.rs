@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -108,7 +109,7 @@ bpy_struct!(
 impl<'py> DriverTarget<'py> {
     /// ID-block that the specific property used can be found from (id_type property must be set first).
     pub fn get_id(&self) -> PyResult<Option<SomeID<'py>>> {
-        let x = self.bound().getattr("id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "id"))?;
         x.extract()
     }
     /// ID-block that the specific property used can be found from (id_type property must be set first).
@@ -116,92 +117,92 @@ impl<'py> DriverTarget<'py> {
     where
         T: IsID<'py>,
     {
-        self.bound().setattr("id", v.map(|x| x.bound()))
+        self.bound().setattr(intern!(self.bound().py(), "id"), v.map(|x| x.bound()))
     }
     /// Type of ID-block that can be used.
     pub fn get_id_type(&self) -> PyResult<IdTypeItems> {
-        let x = self.bound().getattr("id_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "id_type"))?;
         x.extract()
     }
     /// Type of ID-block that can be used.
     pub fn set_id_type(&self, v: IdTypeItems) -> PyResult<()> {
-        self.bound().setattr("id_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "id_type"), v)
     }
     /// RNA Path (from ID-block) to property used.
     pub fn get_data_path(&self) -> PyResult<String> {
-        let x = self.bound().getattr("data_path")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "data_path"))?;
         x.extract()
     }
     /// RNA Path (from ID-block) to property used.
     pub fn set_data_path(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("data_path", v)
+        self.bound().setattr(intern!(self.bound().py(), "data_path"), v)
     }
     /// Name of PoseBone to use as target.
     pub fn get_bone_target(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bone_target")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bone_target"))?;
         x.extract()
     }
     /// Name of PoseBone to use as target.
     pub fn set_bone_target(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bone_target", v)
+        self.bound().setattr(intern!(self.bound().py(), "bone_target"), v)
     }
     /// Driver variable type.
     pub fn get_transform_type(&self) -> PyResult<DriverTargetTransformType> {
-        let x = self.bound().getattr("transform_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "transform_type"))?;
         x.extract()
     }
     /// Driver variable type.
     pub fn set_transform_type(&self, v: DriverTargetTransformType) -> PyResult<()> {
-        self.bound().setattr("transform_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "transform_type"), v)
     }
     /// Mode for calculating rotation channel values.
     pub fn get_rotation_mode(&self) -> PyResult<DriverTargetRotationModeItems> {
-        let x = self.bound().getattr("rotation_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation_mode"))?;
         x.extract()
     }
     /// Mode for calculating rotation channel values.
     pub fn set_rotation_mode(&self, v: DriverTargetRotationModeItems) -> PyResult<()> {
-        self.bound().setattr("rotation_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation_mode"), v)
     }
     /// Space in which transforms are used.
     pub fn get_transform_space(&self) -> PyResult<DriverTargetTransformSpace> {
-        let x = self.bound().getattr("transform_space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "transform_space"))?;
         x.extract()
     }
     /// Space in which transforms are used.
     pub fn set_transform_space(&self, v: DriverTargetTransformSpace) -> PyResult<()> {
-        self.bound().setattr("transform_space", v)
+        self.bound().setattr(intern!(self.bound().py(), "transform_space"), v)
     }
     /// Type of a context-dependent data-block to access property from.
     pub fn get_context_property(&self) -> PyResult<DriverTargetContextProperty> {
-        let x = self.bound().getattr("context_property")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "context_property"))?;
         x.extract()
     }
     /// Type of a context-dependent data-block to access property from.
     pub fn set_context_property(&self, v: DriverTargetContextProperty) -> PyResult<()> {
-        self.bound().setattr("context_property", v)
+        self.bound().setattr(intern!(self.bound().py(), "context_property"), v)
     }
     /// Use the fallback value if the data path cannot be resolved, instead of failing to evaluate the driver.
     pub fn get_use_fallback_value(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_fallback_value")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_fallback_value"))?;
         x.extract()
     }
     /// Use the fallback value if the data path cannot be resolved, instead of failing to evaluate the driver.
     pub fn set_use_fallback_value(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_fallback_value", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_fallback_value"), v)
     }
     /// The value to use if the data path cannot be resolved.
     pub fn get_fallback_value(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("fallback_value")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fallback_value"))?;
         x.extract()
     }
     /// The value to use if the data path cannot be resolved.
     pub fn set_fallback_value(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("fallback_value", v)
+        self.bound().setattr(intern!(self.bound().py(), "fallback_value"), v)
     }
     /// Indicates that the most recent variable evaluation used the fallback value.
     pub fn get_is_fallback_used(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_fallback_used")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_fallback_used"))?;
         x.extract()
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,7 +22,7 @@ impl<'py> IsModifier<'py> for NodesModifier<'py> {}
 impl<'py> NodesModifier<'py> {
     /// Node group that controls what this modifier does.
     pub fn get_node_group(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
-        let x = self.bound().getattr("node_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "node_group"))?;
         x.extract()
     }
     /// Node group that controls what this modifier does.
@@ -29,93 +30,93 @@ impl<'py> NodesModifier<'py> {
     where
         T: IsNodeTree<'py>,
     {
-        self.bound().setattr("node_group", v.map(|x| x.bound()))
+        self.bound().setattr(intern!(self.bound().py(), "node_group"), v.map(|x| x.bound()))
     }
     /// Location on disk where the bake data is stored.
     pub fn get_bake_directory(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bake_directory")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bake_directory"))?;
         x.extract()
     }
     /// Location on disk where the bake data is stored.
     pub fn set_bake_directory(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bake_directory", v)
+        self.bound().setattr(intern!(self.bound().py(), "bake_directory"), v)
     }
     /// Where to store the baked data.
     pub fn get_bake_target(&self) -> PyResult<NodesModifierBakeTarget> {
-        let x = self.bound().getattr("bake_target")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bake_target"))?;
         x.extract()
     }
     /// Where to store the baked data.
     pub fn set_bake_target(&self, v: NodesModifierBakeTarget) -> PyResult<()> {
-        self.bound().setattr("bake_target", v)
+        self.bound().setattr(intern!(self.bound().py(), "bake_target"), v)
     }
     pub fn get_bakes(&self) -> PyResult<NodesModifierBakes<'py>> {
-        let x = self.bound().getattr("bakes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bakes"))?;
         x.extract()
     }
     pub fn get_panels(&self) -> PyResult<NodesModifierPanels<'py>> {
-        let x = self.bound().getattr("panels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "panels"))?;
         x.extract()
     }
     pub fn get_show_group_selector(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_group_selector")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_group_selector"))?;
         x.extract()
     }
     pub fn set_show_group_selector(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_group_selector", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_group_selector"), v)
     }
     pub fn get_show_manage_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_manage_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_manage_panel"))?;
         x.extract()
     }
     pub fn set_show_manage_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_manage_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_manage_panel"), v)
     }
     pub fn get_node_warnings(&self) -> PyResult<BpyPropCollection<'py, NodesModifierWarning<'py>>> {
-        let x = self.bound().getattr("node_warnings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "node_warnings"))?;
         x.extract()
     }
     pub fn get_open_output_attributes_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("open_output_attributes_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_output_attributes_panel"))?;
         x.extract()
     }
     pub fn set_open_output_attributes_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("open_output_attributes_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_output_attributes_panel"), v)
     }
     pub fn get_open_manage_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("open_manage_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_manage_panel"))?;
         x.extract()
     }
     pub fn set_open_manage_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("open_manage_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_manage_panel"), v)
     }
     pub fn get_open_bake_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("open_bake_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_bake_panel"))?;
         x.extract()
     }
     pub fn set_open_bake_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("open_bake_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_bake_panel"), v)
     }
     pub fn get_open_named_attributes_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("open_named_attributes_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_named_attributes_panel"))?;
         x.extract()
     }
     pub fn set_open_named_attributes_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("open_named_attributes_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_named_attributes_panel"), v)
     }
     pub fn get_open_bake_data_blocks_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("open_bake_data_blocks_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_bake_data_blocks_panel"))?;
         x.extract()
     }
     pub fn set_open_bake_data_blocks_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("open_bake_data_blocks_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_bake_data_blocks_panel"), v)
     }
     pub fn get_open_warnings_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("open_warnings_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_warnings_panel"))?;
         x.extract()
     }
     pub fn set_open_warnings_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("open_warnings_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_warnings_panel"), v)
     }
     /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.
     pub fn bl_system_properties_get(
@@ -128,9 +129,9 @@ impl<'py> NodesModifier<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = do_create {
-            kwargs.set_item("do_create", v)?;
+            kwargs.set_item(intern!(py, "do_create"), v)?;
         }
-        let result = self.bound().call_method("bl_system_properties_get", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "bl_system_properties_get"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

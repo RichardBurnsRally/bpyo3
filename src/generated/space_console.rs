@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,53 +23,53 @@ impl<'py> IsSpace<'py> for SpaceConsole<'py> {}
 impl<'py> SpaceConsole<'py> {
     /// Font size to use for displaying the text.
     pub fn get_font_size(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("font_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "font_size"))?;
         x.extract()
     }
     /// Font size to use for displaying the text.
     pub fn set_font_size(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("font_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "font_size"), v)
     }
     pub fn get_select_start(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("select_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_start"))?;
         x.extract()
     }
     pub fn set_select_start(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("select_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_start"), v)
     }
     pub fn get_select_end(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("select_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_end"))?;
         x.extract()
     }
     pub fn set_select_end(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("select_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_end"), v)
     }
     /// Command line prompt.
     pub fn get_prompt(&self) -> PyResult<String> {
-        let x = self.bound().getattr("prompt")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "prompt"))?;
         x.extract()
     }
     /// Command line prompt.
     pub fn set_prompt(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("prompt", v)
+        self.bound().setattr(intern!(self.bound().py(), "prompt"), v)
     }
     /// Command line prompt language.
     pub fn get_language(&self) -> PyResult<String> {
-        let x = self.bound().getattr("language")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "language"))?;
         x.extract()
     }
     /// Command line prompt language.
     pub fn set_language(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("language", v)
+        self.bound().setattr(intern!(self.bound().py(), "language"), v)
     }
     /// Command history.
     pub fn get_history(&self) -> PyResult<BpyPropCollection<'py, ConsoleLine<'py>>> {
-        let x = self.bound().getattr("history")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "history"))?;
         x.extract()
     }
     /// Command output.
     pub fn get_scrollback(&self) -> PyResult<BpyPropCollection<'py, ConsoleLine<'py>>> {
-        let x = self.bound().getattr("scrollback")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scrollback"))?;
         x.extract()
     }
 }

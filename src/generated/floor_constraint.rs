@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,48 +23,48 @@ impl<'py> IsConstraint<'py> for FloorConstraint<'py> {}
 impl<'py> FloorConstraint<'py> {
     /// Target object.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("target")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "target"))?;
         x.extract()
     }
     /// Target object.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("target", v)
+        self.bound().setattr(intern!(self.bound().py(), "target"), v)
     }
     /// Armature bone, mesh or lattice vertex group, ....
     pub fn get_subtarget(&self) -> PyResult<String> {
-        let x = self.bound().getattr("subtarget")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "subtarget"))?;
         x.extract()
     }
     /// Armature bone, mesh or lattice vertex group, ....
     pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("subtarget", v)
+        self.bound().setattr(intern!(self.bound().py(), "subtarget"), v)
     }
     /// Location of target that object will not pass through.
     pub fn get_floor_location(&self) -> PyResult<FloorConstraintFloorLocation> {
-        let x = self.bound().getattr("floor_location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "floor_location"))?;
         x.extract()
     }
     /// Location of target that object will not pass through.
     pub fn set_floor_location(&self, v: FloorConstraintFloorLocation) -> PyResult<()> {
-        self.bound().setattr("floor_location", v)
+        self.bound().setattr(intern!(self.bound().py(), "floor_location"), v)
     }
     /// Use the target's rotation to determine floor.
     pub fn get_use_rotation(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_rotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_rotation"))?;
         x.extract()
     }
     /// Use the target's rotation to determine floor.
     pub fn set_use_rotation(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_rotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_rotation"), v)
     }
     /// Offset of floor from object origin.
     pub fn get_offset(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset"))?;
         x.extract()
     }
     /// Offset of floor from object origin.
     pub fn set_offset(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset"), v)
     }
 }
 impl<'py> IntoItems<ConstraintTypeItems> for FloorConstraint<'py> {

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,39 +23,39 @@ impl<'py> IsModifier<'py> for CurveModifier<'py> {}
 impl<'py> CurveModifier<'py> {
     /// Curve object to deform with.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object"))?;
         x.extract()
     }
     /// Curve object to deform with.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("object", v)
+        self.bound().setattr(intern!(self.bound().py(), "object"), v)
     }
     /// Name of Vertex Group which determines influence of modifier per point.
     pub fn get_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group"))?;
         x.extract()
     }
     /// Name of Vertex Group which determines influence of modifier per point.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group"), v)
     }
     /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_vertex_group"))?;
         x.extract()
     }
     /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_vertex_group"), v)
     }
     /// The axis that the curve deforms along.
     pub fn get_deform_axis(&self) -> PyResult<CurveModifierDeformAxis> {
-        let x = self.bound().getattr("deform_axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "deform_axis"))?;
         x.extract()
     }
     /// The axis that the curve deforms along.
     pub fn set_deform_axis(&self, v: CurveModifierDeformAxis) -> PyResult<()> {
-        self.bound().setattr("deform_axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "deform_axis"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for CurveModifier<'py> {

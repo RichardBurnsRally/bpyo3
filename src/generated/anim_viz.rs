@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,7 +22,7 @@ bpy_struct!(
 impl<'py> AnimViz<'py> {
     /// Motion Path settings for visualization.
     pub fn get_motion_path(&self) -> PyResult<AnimVizMotionPaths<'py>> {
-        let x = self.bound().getattr("motion_path")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "motion_path"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.motion_path: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

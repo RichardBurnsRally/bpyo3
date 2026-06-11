@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,21 +25,21 @@ impl<'py> IsNode<'py> for CompositorNodeCombineColor<'py> {}
 impl<'py> CompositorNodeCombineColor<'py> {
     /// Mode of color processing.
     pub fn get_mode(&self) -> PyResult<CompositorNodeCombineColorMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// Mode of color processing.
     pub fn set_mode(&self, v: CompositorNodeCombineColorMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
     /// Color space used for YCbCrA processing.
     pub fn get_ycc_mode(&self) -> PyResult<CompositorNodeCombineColorYccMode> {
-        let x = self.bound().getattr("ycc_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ycc_mode"))?;
         x.extract()
     }
     /// Color space used for YCbCrA processing.
     pub fn set_ycc_mode(&self, v: CompositorNodeCombineColorYccMode) -> PyResult<()> {
-        self.bound().setattr("ycc_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "ycc_mode"), v)
     }
     pub fn update(
         &self,
@@ -47,7 +48,7 @@ impl<'py> CompositorNodeCombineColor<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
 }

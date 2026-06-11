@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,43 +23,43 @@ impl<'py> IsModifier<'py> for VertexWeightEditModifier<'py> {}
 impl<'py> VertexWeightEditModifier<'py> {
     /// Vertex group name.
     pub fn get_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group"))?;
         x.extract()
     }
     /// Vertex group name.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group"), v)
     }
     /// How weights are mapped to their new values.
     pub fn get_falloff_type(&self) -> PyResult<VertexWeightEditModifierFalloffType> {
-        let x = self.bound().getattr("falloff_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "falloff_type"))?;
         x.extract()
     }
     /// How weights are mapped to their new values.
     pub fn set_falloff_type(&self, v: VertexWeightEditModifierFalloffType) -> PyResult<()> {
-        self.bound().setattr("falloff_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "falloff_type"), v)
     }
     /// Invert the resulting falloff weight.
     pub fn get_invert_falloff(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_falloff")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_falloff"))?;
         x.extract()
     }
     /// Invert the resulting falloff weight.
     pub fn set_invert_falloff(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_falloff", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_falloff"), v)
     }
     /// Normalize the resulting weights (otherwise they are only clamped within 0.0 to 1.0 range).
     pub fn get_normalize(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("normalize")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "normalize"))?;
         x.extract()
     }
     /// Normalize the resulting weights (otherwise they are only clamped within 0.0 to 1.0 range).
     pub fn set_normalize(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("normalize", v)
+        self.bound().setattr(intern!(self.bound().py(), "normalize"), v)
     }
     /// Custom mapping curve.
     pub fn get_map_curve(&self) -> PyResult<CurveMapping<'py>> {
-        let x = self.bound().getattr("map_curve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "map_curve"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.map_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -66,79 +67,79 @@ impl<'py> VertexWeightEditModifier<'py> {
     }
     /// Add vertices with weight over threshold to vgroup.
     pub fn get_use_add(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_add")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_add"))?;
         x.extract()
     }
     /// Add vertices with weight over threshold to vgroup.
     pub fn set_use_add(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_add", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_add"), v)
     }
     /// Remove vertices with weight below threshold from vgroup.
     pub fn get_use_remove(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_remove")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_remove"))?;
         x.extract()
     }
     /// Remove vertices with weight below threshold from vgroup.
     pub fn set_use_remove(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_remove", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_remove"), v)
     }
     /// Default weight a vertex will have if it is not in the vgroup.
     pub fn get_default_weight(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("default_weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "default_weight"))?;
         x.extract()
     }
     /// Default weight a vertex will have if it is not in the vgroup.
     pub fn set_default_weight(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("default_weight", v)
+        self.bound().setattr(intern!(self.bound().py(), "default_weight"), v)
     }
     /// Lower (inclusive) bound for a vertex's weight to be added to the vgroup.
     pub fn get_add_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("add_threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "add_threshold"))?;
         x.extract()
     }
     /// Lower (inclusive) bound for a vertex's weight to be added to the vgroup.
     pub fn set_add_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("add_threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "add_threshold"), v)
     }
     /// Upper (inclusive) bound for a vertex's weight to be removed from the vgroup.
     pub fn get_remove_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("remove_threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "remove_threshold"))?;
         x.extract()
     }
     /// Upper (inclusive) bound for a vertex's weight to be removed from the vgroup.
     pub fn set_remove_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("remove_threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "remove_threshold"), v)
     }
     /// Global influence of current modifications on vgroup.
     pub fn get_mask_constant(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("mask_constant")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mask_constant"))?;
         x.extract()
     }
     /// Global influence of current modifications on vgroup.
     pub fn set_mask_constant(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("mask_constant", v)
+        self.bound().setattr(intern!(self.bound().py(), "mask_constant"), v)
     }
     /// Masking vertex group name.
     pub fn get_mask_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("mask_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mask_vertex_group"))?;
         x.extract()
     }
     /// Masking vertex group name.
     pub fn set_mask_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("mask_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "mask_vertex_group"), v)
     }
     /// Invert vertex group mask influence.
     pub fn get_invert_mask_vertex_group(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_mask_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_mask_vertex_group"))?;
         x.extract()
     }
     /// Invert vertex group mask influence.
     pub fn set_invert_mask_vertex_group(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_mask_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_mask_vertex_group"), v)
     }
     /// Masking texture.
     pub fn get_mask_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
-        let x = self.bound().getattr("mask_texture")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mask_texture"))?;
         x.extract()
     }
     /// Masking texture.
@@ -146,52 +147,52 @@ impl<'py> VertexWeightEditModifier<'py> {
     where
         T: IsTexture<'py>,
     {
-        self.bound().setattr("mask_texture", v.map(|x| x.bound()))
+        self.bound().setattr(intern!(self.bound().py(), "mask_texture"), v.map(|x| x.bound()))
     }
     /// Which texture channel to use for masking.
     pub fn get_mask_tex_use_channel(&self) -> PyResult<VertexWeightEditModifierMaskTexUseChannel> {
-        let x = self.bound().getattr("mask_tex_use_channel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mask_tex_use_channel"))?;
         x.extract()
     }
     /// Which texture channel to use for masking.
     pub fn set_mask_tex_use_channel(&self, v: VertexWeightEditModifierMaskTexUseChannel) -> PyResult<()> {
-        self.bound().setattr("mask_tex_use_channel", v)
+        self.bound().setattr(intern!(self.bound().py(), "mask_tex_use_channel"), v)
     }
     /// Which texture coordinates to use for mapping.
     pub fn get_mask_tex_mapping(&self) -> PyResult<VertexWeightEditModifierMaskTexMapping> {
-        let x = self.bound().getattr("mask_tex_mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mask_tex_mapping"))?;
         x.extract()
     }
     /// Which texture coordinates to use for mapping.
     pub fn set_mask_tex_mapping(&self, v: VertexWeightEditModifierMaskTexMapping) -> PyResult<()> {
-        self.bound().setattr("mask_tex_mapping", v)
+        self.bound().setattr(intern!(self.bound().py(), "mask_tex_mapping"), v)
     }
     /// UV map name.
     pub fn get_mask_tex_uv_layer(&self) -> PyResult<String> {
-        let x = self.bound().getattr("mask_tex_uv_layer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mask_tex_uv_layer"))?;
         x.extract()
     }
     /// UV map name.
     pub fn set_mask_tex_uv_layer(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("mask_tex_uv_layer", v)
+        self.bound().setattr(intern!(self.bound().py(), "mask_tex_uv_layer"), v)
     }
     /// Which object to take texture coordinates from.
     pub fn get_mask_tex_map_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("mask_tex_map_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mask_tex_map_object"))?;
         x.extract()
     }
     /// Which object to take texture coordinates from.
     pub fn set_mask_tex_map_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("mask_tex_map_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "mask_tex_map_object"), v)
     }
     /// Which bone to take texture coordinates from.
     pub fn get_mask_tex_map_bone(&self) -> PyResult<String> {
-        let x = self.bound().getattr("mask_tex_map_bone")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mask_tex_map_bone"))?;
         x.extract()
     }
     /// Which bone to take texture coordinates from.
     pub fn set_mask_tex_map_bone(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("mask_tex_map_bone", v)
+        self.bound().setattr(intern!(self.bound().py(), "mask_tex_map_bone"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for VertexWeightEditModifier<'py> {

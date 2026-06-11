@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,7 +24,7 @@ impl<'py> IsNodeInternal<'py> for CompositorNodeTime<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeTime<'py> {}
 impl<'py> CompositorNodeTime<'py> {
     pub fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
-        let x = self.bound().getattr("curve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "curve"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -36,7 +37,7 @@ impl<'py> CompositorNodeTime<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
 }

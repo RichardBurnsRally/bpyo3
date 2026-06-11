@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -107,22 +108,22 @@ bpy_struct!(
 );
 impl<'py> Point<'py> {
     pub fn get_co(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("co")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "co"))?;
         x.extract()
     }
     pub fn set_co(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("co", v)
+        self.bound().setattr(intern!(self.bound().py(), "co"), v)
     }
     pub fn get_radius(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "radius"))?;
         x.extract()
     }
     pub fn set_radius(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "radius"), v)
     }
     /// Index of this point.
     pub fn get_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "index"))?;
         x.extract()
     }
 }

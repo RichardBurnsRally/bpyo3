@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,11 +22,11 @@ bpy_struct!(
 impl<'py> SceneHydra<'py> {
     /// How to export the Blender scene to the Hydra render engine.
     pub fn get_export_method(&self) -> PyResult<SceneHydraExportMethod> {
-        let x = self.bound().getattr("export_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "export_method"))?;
         x.extract()
     }
     /// How to export the Blender scene to the Hydra render engine.
     pub fn set_export_method(&self, v: SceneHydraExportMethod) -> PyResult<()> {
-        self.bound().setattr("export_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "export_method"), v)
     }
 }

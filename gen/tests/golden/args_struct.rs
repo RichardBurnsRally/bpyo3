@@ -19,17 +19,17 @@ pub fn configure(
     );
     let kwargs = PyDict::new(py);
     if let Some(v) = args.active {
-        kwargs.set_item("active", v)?;
+        kwargs.set_item(intern!(py, "active"), v)?;
     }
     if let Some(v) = args.label {
-        kwargs.set_item("label", v)?;
+        kwargs.set_item(intern!(py, "label"), v)?;
     }
     if let Some(v) = args.kind {
-        kwargs.set_item("kind", v)?;
+        kwargs.set_item(intern!(py, "kind"), v)?;
     }
     if let Some(v) = args.target {
-        kwargs.set_item("target", v)?;
+        kwargs.set_item(intern!(py, "target"), v)?;
     }
-    let result = self.bound().call_method("configure", call_args, Some(&kwargs))?;
+    let result = self.bound().call_method(intern!(py, "configure"), call_args, Some(&kwargs))?;
     Ok(())
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -30,9 +31,9 @@ impl<'py> wmTools<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = create {
-            kwargs.set_item("create", v)?;
+            kwargs.set_item(intern!(py, "create"), v)?;
         }
-        let result = self.bound().call_method("from_space_view3d_mode", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "from_space_view3d_mode"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     pub fn from_space_image_mode(
@@ -47,9 +48,9 @@ impl<'py> wmTools<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = create {
-            kwargs.set_item("create", v)?;
+            kwargs.set_item(intern!(py, "create"), v)?;
         }
-        let result = self.bound().call_method("from_space_image_mode", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "from_space_image_mode"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     pub fn from_space_node(
@@ -62,9 +63,9 @@ impl<'py> wmTools<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = create {
-            kwargs.set_item("create", v)?;
+            kwargs.set_item(intern!(py, "create"), v)?;
         }
-        let result = self.bound().call_method("from_space_node", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "from_space_node"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     pub fn from_space_sequencer(
@@ -79,9 +80,9 @@ impl<'py> wmTools<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = create {
-            kwargs.set_item("create", v)?;
+            kwargs.set_item(intern!(py, "create"), v)?;
         }
-        let result = self.bound().call_method("from_space_sequencer", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "from_space_sequencer"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

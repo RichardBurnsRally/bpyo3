@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -51,7 +52,7 @@ bpy_struct!(
 );
 impl<'py> CurveMap<'py> {
     pub fn get_points(&self) -> PyResult<CurveMapPoints<'py>> {
-        let x = self.bound().getattr("points")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "points"))?;
         x.extract()
     }
 }

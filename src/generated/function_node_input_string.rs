@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,11 +25,11 @@ impl<'py> IsNode<'py> for FunctionNodeInputString<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeInputString<'py> {}
 impl<'py> FunctionNodeInputString<'py> {
     pub fn get_string(&self) -> PyResult<String> {
-        let x = self.bound().getattr("string")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "string"))?;
         x.extract()
     }
     pub fn set_string(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("string", v)
+        self.bound().setattr(intern!(self.bound().py(), "string"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

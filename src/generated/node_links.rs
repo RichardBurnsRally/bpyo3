@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -38,12 +39,12 @@ impl<'py> NodeLinks<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = verify_limits {
-            kwargs.set_item("verify_limits", v)?;
+            kwargs.set_item(intern!(py, "verify_limits"), v)?;
         }
         if let Some(v) = handle_dynamic_sockets {
-            kwargs.set_item("handle_dynamic_sockets", v)?;
+            kwargs.set_item(intern!(py, "handle_dynamic_sockets"), v)?;
         }
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// remove a node link from the node tree.
@@ -56,7 +57,7 @@ impl<'py> NodeLinks<'py> {
         let args = (
             link,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
     /// remove all node links from the node tree.
@@ -67,7 +68,7 @@ impl<'py> NodeLinks<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("clear", args, None)?;
+        let result = self.bound().call_method(intern!(py, "clear"), args, None)?;
         Ok(())
     }
 }

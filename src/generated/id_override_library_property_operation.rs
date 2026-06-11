@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -75,27 +76,27 @@ bpy_struct!(
 impl<'py> IDOverrideLibraryPropertyOperation<'py> {
     /// What override operation is performed.
     pub fn get_operation(&self) -> PyResult<IDOverrideLibraryPropertyOperationOperation> {
-        let x = self.bound().getattr("operation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "operation"))?;
         x.extract()
     }
     /// Status flags.
     pub fn get_flag(&self) -> PyResult<HashSet<IDOverrideLibraryPropertyOperationFlag>> {
-        let x = self.bound().getattr("flag")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "flag"))?;
         x.extract()
     }
     /// Used to handle changes into collection.
     pub fn get_subitem_reference_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("subitem_reference_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "subitem_reference_name"))?;
         x.extract()
     }
     /// Used to handle changes into collection.
     pub fn get_subitem_local_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("subitem_local_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "subitem_local_name"))?;
         x.extract()
     }
     /// Collection of IDs only, used to disambiguate between potential IDs with same name from different libraries.
     pub fn get_subitem_reference_id(&self) -> PyResult<SomeID<'py>> {
-        let x = self.bound().getattr("subitem_reference_id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "subitem_reference_id"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.subitem_reference_id: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -103,7 +104,7 @@ impl<'py> IDOverrideLibraryPropertyOperation<'py> {
     }
     /// Collection of IDs only, used to disambiguate between potential IDs with same name from different libraries.
     pub fn get_subitem_local_id(&self) -> PyResult<SomeID<'py>> {
-        let x = self.bound().getattr("subitem_local_id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "subitem_local_id"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.subitem_local_id: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -111,12 +112,12 @@ impl<'py> IDOverrideLibraryPropertyOperation<'py> {
     }
     /// Used to handle changes into collection.
     pub fn get_subitem_reference_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("subitem_reference_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "subitem_reference_index"))?;
         x.extract()
     }
     /// Used to handle changes into collection.
     pub fn get_subitem_local_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("subitem_local_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "subitem_local_index"))?;
         x.extract()
     }
 }

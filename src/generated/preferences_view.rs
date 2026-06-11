@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,160 +22,160 @@ bpy_struct!(
 impl<'py> PreferencesView<'py> {
     /// Changes the size of the fonts and widgets in the interface.
     pub fn get_ui_scale(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ui_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ui_scale"))?;
         x.extract()
     }
     /// Changes the size of the fonts and widgets in the interface.
     pub fn set_ui_scale(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ui_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "ui_scale"), v)
     }
     /// Size of the padding around each editor..
     pub fn get_border_width(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("border_width")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "border_width"))?;
         x.extract()
     }
     /// Size of the padding around each editor..
     pub fn set_border_width(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("border_width", v)
+        self.bound().setattr(intern!(self.bound().py(), "border_width"), v)
     }
     /// Changes the thickness of widget outlines, lines and dots in the interface.
     pub fn get_ui_line_width(&self) -> PyResult<PreferencesViewUiLineWidth> {
-        let x = self.bound().getattr("ui_line_width")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ui_line_width"))?;
         x.extract()
     }
     /// Changes the thickness of widget outlines, lines and dots in the interface.
     pub fn set_ui_line_width(&self, v: PreferencesViewUiLineWidth) -> PyResult<()> {
-        self.bound().setattr("ui_line_width", v)
+        self.bound().setattr(intern!(self.bound().py(), "ui_line_width"), v)
     }
     /// Display tooltips (when disabled, hold Alt then hover to force display).
     pub fn get_show_tooltips(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_tooltips")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_tooltips"))?;
         x.extract()
     }
     /// Display tooltips (when disabled, hold Alt then hover to force display).
     pub fn set_show_tooltips(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_tooltips", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_tooltips"), v)
     }
     /// Show Python references in tooltips.
     pub fn get_show_tooltips_python(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_tooltips_python")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_tooltips_python"))?;
         x.extract()
     }
     /// Show Python references in tooltips.
     pub fn set_show_tooltips_python(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_tooltips_python", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_tooltips_python"), v)
     }
     /// Display advanced settings and tools for developers.
     pub fn get_show_developer_ui(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_developer_ui")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_developer_ui"))?;
         x.extract()
     }
     /// Display advanced settings and tools for developers.
     pub fn set_show_developer_ui(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_developer_ui", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_developer_ui"), v)
     }
     /// Show visible area maintenance corner handles.
     pub fn get_show_area_handle(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_area_handle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_area_handle"))?;
         x.extract()
     }
     /// Show visible area maintenance corner handles.
     pub fn set_show_area_handle(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_area_handle", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_area_handle"), v)
     }
     /// Display arrows in numeric input fields for increasing or decreasing values.
     pub fn get_show_number_arrows(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_number_arrows")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_number_arrows"))?;
         x.extract()
     }
     /// Display arrows in numeric input fields for increasing or decreasing values.
     pub fn set_show_number_arrows(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_number_arrows", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_number_arrows"), v)
     }
     /// Include the name of the active object and the current frame number in the text info overlay.
     pub fn get_show_object_info(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_info")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_info"))?;
         x.extract()
     }
     /// Include the name of the active object and the current frame number in the text info overlay.
     pub fn set_show_object_info(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_info", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_info"), v)
     }
     /// Include the name of the view orientation in the text info overlay.
     pub fn get_show_view_name(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_view_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_view_name"))?;
         x.extract()
     }
     /// Include the name of the view orientation in the text info overlay.
     pub fn set_show_view_name(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_view_name", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_view_name"), v)
     }
     /// Display splash screen on startup.
     pub fn get_show_splash(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_splash")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_splash"))?;
         x.extract()
     }
     /// Display splash screen on startup.
     pub fn set_show_splash(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_splash", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_splash"), v)
     }
     /// Include the number of frames displayed per second in the text info overlay while animation is played back.
     pub fn get_show_playback_fps(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_playback_fps")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_playback_fps"))?;
         x.extract()
     }
     /// Include the number of frames displayed per second in the text info overlay while animation is played back.
     pub fn set_show_playback_fps(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_playback_fps", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_playback_fps"), v)
     }
     /// The number of frames to use for calculating FPS average. Zero to calculate this automatically, where the number of samples matches the target FPS..
     pub fn get_playback_fps_samples(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("playback_fps_samples")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "playback_fps_samples"))?;
         x.extract()
     }
     /// The number of frames to use for calculating FPS average. Zero to calculate this automatically, where the number of samples matches the target FPS..
     pub fn set_playback_fps_samples(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("playback_fps_samples", v)
+        self.bound().setattr(intern!(self.bound().py(), "playback_fps_samples"), v)
     }
     /// Enable a fresnel effect on edit mesh overlays. It improves shape readability of very dense meshes, but increases eye fatigue when modeling lower poly.
     pub fn get_use_fresnel_edit(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_fresnel_edit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_fresnel_edit"))?;
         x.extract()
     }
     /// Enable a fresnel effect on edit mesh overlays. It improves shape readability of very dense meshes, but increases eye fatigue when modeling lower poly.
     pub fn set_use_fresnel_edit(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_fresnel_edit", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_fresnel_edit"), v)
     }
     /// Only show enabled add-ons. Un-check to see all installed add-ons..
     pub fn get_show_addons_enabled_only(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_addons_enabled_only")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_addons_enabled_only"))?;
         x.extract()
     }
     /// Only show enabled add-ons. Un-check to see all installed add-ons..
     pub fn set_show_addons_enabled_only(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_addons_enabled_only", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_addons_enabled_only"), v)
     }
     /// How factor values are displayed.
     pub fn get_factor_display_type(&self) -> PyResult<PreferencesViewFactorDisplayType> {
-        let x = self.bound().getattr("factor_display_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "factor_display_type"))?;
         x.extract()
     }
     /// How factor values are displayed.
     pub fn set_factor_display_type(&self, v: PreferencesViewFactorDisplayType) -> PyResult<()> {
-        self.bound().setattr("factor_display_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "factor_display_type"), v)
     }
     /// Enable color range used for weight visualization in weight painting mode.
     pub fn get_use_weight_color_range(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_weight_color_range")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_weight_color_range"))?;
         x.extract()
     }
     /// Enable color range used for weight visualization in weight painting mode.
     pub fn set_use_weight_color_range(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_weight_color_range", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_weight_color_range"), v)
     }
     /// Color range used for weight visualization in weight painting mode.
     pub fn get_weight_color_range(&self) -> PyResult<ColorRamp<'py>> {
-        let x = self.bound().getattr("weight_color_range")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "weight_color_range"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.weight_color_range: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -182,452 +183,452 @@ impl<'py> PreferencesView<'py> {
     }
     /// Show navigation controls in 2D and 3D views which do not have scroll bars.
     pub fn get_show_navigate_ui(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_navigate_ui")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_navigate_ui"))?;
         x.extract()
     }
     /// Show navigation controls in 2D and 3D views which do not have scroll bars.
     pub fn set_show_navigate_ui(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_navigate_ui", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_navigate_ui"), v)
     }
     /// Open menu buttons and pull-downs automatically when the mouse is hovering.
     pub fn get_use_mouse_over_open(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_mouse_over_open")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_mouse_over_open"))?;
         x.extract()
     }
     /// Open menu buttons and pull-downs automatically when the mouse is hovering.
     pub fn set_use_mouse_over_open(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_mouse_over_open", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_mouse_over_open"), v)
     }
     /// Close menus when the mouse is moved out of the region..
     pub fn get_menu_close_leave(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("menu_close_leave")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "menu_close_leave"))?;
         x.extract()
     }
     /// Close menus when the mouse is moved out of the region..
     pub fn set_menu_close_leave(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("menu_close_leave", v)
+        self.bound().setattr(intern!(self.bound().py(), "menu_close_leave"), v)
     }
     /// Time delay in 1/10 seconds before automatically opening top level menus.
     pub fn get_open_toplevel_delay(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("open_toplevel_delay")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_toplevel_delay"))?;
         x.extract()
     }
     /// Time delay in 1/10 seconds before automatically opening top level menus.
     pub fn set_open_toplevel_delay(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("open_toplevel_delay", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_toplevel_delay"), v)
     }
     /// Time delay in 1/10 seconds before automatically opening sub level menus.
     pub fn get_open_sublevel_delay(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("open_sublevel_delay")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_sublevel_delay"))?;
         x.extract()
     }
     /// Time delay in 1/10 seconds before automatically opening sub level menus.
     pub fn set_open_sublevel_delay(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("open_sublevel_delay", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_sublevel_delay"), v)
     }
     /// Different styles of displaying the color picker widget.
     pub fn get_color_picker_type(&self) -> PyResult<PreferencesViewColorPickerType> {
-        let x = self.bound().getattr("color_picker_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_picker_type"))?;
         x.extract()
     }
     /// Different styles of displaying the color picker widget.
     pub fn set_color_picker_type(&self, v: PreferencesViewColorPickerType) -> PyResult<()> {
-        self.bound().setattr("color_picker_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_picker_type"), v)
     }
     /// Pie menus will use the initial mouse position as center for this amount of time (in 1/100ths of sec).
     pub fn get_pie_initial_timeout(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("pie_initial_timeout")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pie_initial_timeout"))?;
         x.extract()
     }
     /// Pie menus will use the initial mouse position as center for this amount of time (in 1/100ths of sec).
     pub fn set_pie_initial_timeout(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("pie_initial_timeout", v)
+        self.bound().setattr(intern!(self.bound().py(), "pie_initial_timeout"), v)
     }
     /// Pie menu button held longer than this will dismiss menu on release (in 1/100ths of sec).
     pub fn get_pie_tap_timeout(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("pie_tap_timeout")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pie_tap_timeout"))?;
         x.extract()
     }
     /// Pie menu button held longer than this will dismiss menu on release (in 1/100ths of sec).
     pub fn set_pie_tap_timeout(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("pie_tap_timeout", v)
+        self.bound().setattr(intern!(self.bound().py(), "pie_tap_timeout"), v)
     }
     /// Time needed to fully animate the pie to unfolded state (in 1/100ths of sec).
     pub fn get_pie_animation_timeout(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("pie_animation_timeout")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pie_animation_timeout"))?;
         x.extract()
     }
     /// Time needed to fully animate the pie to unfolded state (in 1/100ths of sec).
     pub fn set_pie_animation_timeout(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("pie_animation_timeout", v)
+        self.bound().setattr(intern!(self.bound().py(), "pie_animation_timeout"), v)
     }
     /// Pie menu size in pixels.
     pub fn get_pie_menu_radius(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("pie_menu_radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pie_menu_radius"))?;
         x.extract()
     }
     /// Pie menu size in pixels.
     pub fn set_pie_menu_radius(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("pie_menu_radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "pie_menu_radius"), v)
     }
     /// Distance from center needed before a selection can be made.
     pub fn get_pie_menu_threshold(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("pie_menu_threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pie_menu_threshold"))?;
         x.extract()
     }
     /// Distance from center needed before a selection can be made.
     pub fn set_pie_menu_threshold(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("pie_menu_threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "pie_menu_threshold"), v)
     }
     /// Distance threshold after which selection is made (zero to disable).
     pub fn get_pie_menu_confirm(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("pie_menu_confirm")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pie_menu_confirm"))?;
         x.extract()
     }
     /// Distance threshold after which selection is made (zero to disable).
     pub fn set_pie_menu_confirm(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("pie_menu_confirm", v)
+        self.bound().setattr(intern!(self.bound().py(), "pie_menu_confirm"), v)
     }
     /// Ask for confirmation when quitting with unsaved changes.
     pub fn get_use_save_prompt(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_save_prompt")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_save_prompt"))?;
         x.extract()
     }
     /// Ask for confirmation when quitting with unsaved changes.
     pub fn set_use_save_prompt(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_save_prompt", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_save_prompt"), v)
     }
     /// Use a column layout for toolbox.
     pub fn get_show_column_layout(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_column_layout")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_column_layout"))?;
         x.extract()
     }
     /// Use a column layout for toolbox.
     pub fn set_show_column_layout(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_column_layout", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_column_layout"), v)
     }
     /// Only show brushes applicable for the currently active tool in the asset shelf. Stored in the Preferences, which may have to be saved manually if Auto-Save Preferences is disabled.
     pub fn get_use_filter_brushes_by_tool(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_filter_brushes_by_tool")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_brushes_by_tool"))?;
         x.extract()
     }
     /// Only show brushes applicable for the currently active tool in the asset shelf. Stored in the Preferences, which may have to be saved manually if Auto-Save Preferences is disabled.
     pub fn set_use_filter_brushes_by_tool(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_filter_brushes_by_tool", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_brushes_by_tool"), v)
     }
     /// Default header position for new space-types.
     pub fn get_header_align(&self) -> PyResult<PreferencesViewHeaderAlign> {
-        let x = self.bound().getattr("header_align")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "header_align"))?;
         x.extract()
     }
     /// Default header position for new space-types.
     pub fn set_header_align(&self, v: PreferencesViewHeaderAlign) -> PyResult<()> {
-        self.bound().setattr("header_align", v)
+        self.bound().setattr(intern!(self.bound().py(), "header_align"), v)
     }
     /// Default location where rendered images will be displayed in.
     pub fn get_render_display_type(&self) -> PyResult<PreferencesViewRenderDisplayType> {
-        let x = self.bound().getattr("render_display_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "render_display_type"))?;
         x.extract()
     }
     /// Default location where rendered images will be displayed in.
     pub fn set_render_display_type(&self, v: PreferencesViewRenderDisplayType) -> PyResult<()> {
-        self.bound().setattr("render_display_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "render_display_type"), v)
     }
     /// Default location where the File Editor will be displayed in.
     pub fn get_filebrowser_display_type(&self) -> PyResult<PreferencesViewFilebrowserDisplayType> {
-        let x = self.bound().getattr("filebrowser_display_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filebrowser_display_type"))?;
         x.extract()
     }
     /// Default location where the File Editor will be displayed in.
     pub fn set_filebrowser_display_type(&self, v: PreferencesViewFilebrowserDisplayType) -> PyResult<()> {
-        self.bound().setattr("filebrowser_display_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "filebrowser_display_type"), v)
     }
     /// Default location where the Preferences will be displayed in.
     pub fn get_preferences_display_type(&self) -> PyResult<PreferencesViewPreferencesDisplayType> {
-        let x = self.bound().getattr("preferences_display_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preferences_display_type"))?;
         x.extract()
     }
     /// Default location where the Preferences will be displayed in.
     pub fn set_preferences_display_type(&self, v: PreferencesViewPreferencesDisplayType) -> PyResult<()> {
-        self.bound().setattr("preferences_display_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "preferences_display_type"), v)
     }
     /// Show small rotating 3D axes in the top right corner of the 3D viewport.
     pub fn get_mini_axis_type(&self) -> PyResult<PreferencesViewMiniAxisType> {
-        let x = self.bound().getattr("mini_axis_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mini_axis_type"))?;
         x.extract()
     }
     /// Show small rotating 3D axes in the top right corner of the 3D viewport.
     pub fn set_mini_axis_type(&self, v: PreferencesViewMiniAxisType) -> PyResult<()> {
-        self.bound().setattr("mini_axis_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "mini_axis_type"), v)
     }
     /// The axes icon's size.
     pub fn get_mini_axis_size(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("mini_axis_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mini_axis_size"))?;
         x.extract()
     }
     /// The axes icon's size.
     pub fn set_mini_axis_size(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("mini_axis_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "mini_axis_size"), v)
     }
     /// Brightness of the icon.
     pub fn get_mini_axis_brightness(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("mini_axis_brightness")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mini_axis_brightness"))?;
         x.extract()
     }
     /// Brightness of the icon.
     pub fn set_mini_axis_brightness(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("mini_axis_brightness", v)
+        self.bound().setattr(intern!(self.bound().py(), "mini_axis_brightness"), v)
     }
     /// Time to animate the view in milliseconds, zero to disable.
     pub fn get_smooth_view(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("smooth_view")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "smooth_view"))?;
         x.extract()
     }
     /// Time to animate the view in milliseconds, zero to disable.
     pub fn set_smooth_view(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("smooth_view", v)
+        self.bound().setattr(intern!(self.bound().py(), "smooth_view"), v)
     }
     /// Rotation step for numerical pad keys (2 4 6 8).
     pub fn get_rotation_angle(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("rotation_angle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation_angle"))?;
         x.extract()
     }
     /// Rotation step for numerical pad keys (2 4 6 8).
     pub fn set_rotation_angle(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("rotation_angle", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation_angle"), v)
     }
     /// Use transform gizmos by default.
     pub fn get_show_gizmo(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_gizmo")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gizmo"))?;
         x.extract()
     }
     /// Use transform gizmos by default.
     pub fn set_show_gizmo(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_gizmo", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_gizmo"), v)
     }
     /// Diameter of the gizmo.
     pub fn get_gizmo_size(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("gizmo_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gizmo_size"))?;
         x.extract()
     }
     /// Diameter of the gizmo.
     pub fn set_gizmo_size(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("gizmo_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "gizmo_size"), v)
     }
     /// The Navigate Gizmo size.
     pub fn get_gizmo_size_navigate_v3d(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("gizmo_size_navigate_v3d")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gizmo_size_navigate_v3d"))?;
         x.extract()
     }
     /// The Navigate Gizmo size.
     pub fn set_gizmo_size_navigate_v3d(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("gizmo_size_navigate_v3d", v)
+        self.bound().setattr(intern!(self.bound().py(), "gizmo_size_navigate_v3d"), v)
     }
     /// Diameter of the HDRI reference spheres.
     pub fn get_lookdev_sphere_size(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("lookdev_sphere_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lookdev_sphere_size"))?;
         x.extract()
     }
     /// Diameter of the HDRI reference spheres.
     pub fn set_lookdev_sphere_size(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("lookdev_sphere_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "lookdev_sphere_size"), v)
     }
     /// Minimum number of pixels between each gridline in 2D Viewports.
     pub fn get_view2d_grid_spacing_min(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("view2d_grid_spacing_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "view2d_grid_spacing_min"))?;
         x.extract()
     }
     /// Minimum number of pixels between each gridline in 2D Viewports.
     pub fn set_view2d_grid_spacing_min(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("view2d_grid_spacing_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "view2d_grid_spacing_min"), v)
     }
     /// Format of timecode displayed when not displaying timing in terms of frames.
     pub fn get_timecode_style(&self) -> PyResult<PreferencesViewTimecodeStyle> {
-        let x = self.bound().getattr("timecode_style")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "timecode_style"))?;
         x.extract()
     }
     /// Format of timecode displayed when not displaying timing in terms of frames.
     pub fn set_timecode_style(&self, v: PreferencesViewTimecodeStyle) -> PyResult<()> {
-        self.bound().setattr("timecode_style", v)
+        self.bound().setattr(intern!(self.bound().py(), "timecode_style"), v)
     }
     /// How zooming to frame focuses around current frame.
     pub fn get_view_frame_type(&self) -> PyResult<PreferencesViewViewFrameType> {
-        let x = self.bound().getattr("view_frame_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "view_frame_type"))?;
         x.extract()
     }
     /// How zooming to frame focuses around current frame.
     pub fn set_view_frame_type(&self, v: PreferencesViewViewFrameType) -> PyResult<()> {
-        self.bound().setattr("view_frame_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "view_frame_type"), v)
     }
     /// Keyframes around cursor that we zoom around.
     pub fn get_view_frame_keyframes(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("view_frame_keyframes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "view_frame_keyframes"))?;
         x.extract()
     }
     /// Keyframes around cursor that we zoom around.
     pub fn set_view_frame_keyframes(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("view_frame_keyframes", v)
+        self.bound().setattr(intern!(self.bound().py(), "view_frame_keyframes"), v)
     }
     /// Seconds around cursor that we zoom around.
     pub fn get_view_frame_seconds(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("view_frame_seconds")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "view_frame_seconds"))?;
         x.extract()
     }
     /// Seconds around cursor that we zoom around.
     pub fn set_view_frame_seconds(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("view_frame_seconds", v)
+        self.bound().setattr(intern!(self.bound().py(), "view_frame_seconds"), v)
     }
     /// Smooth jagged edges of user interface text.
     pub fn get_use_text_antialiasing(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_text_antialiasing")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_text_antialiasing"))?;
         x.extract()
     }
     /// Smooth jagged edges of user interface text.
     pub fn set_use_text_antialiasing(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_text_antialiasing", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_text_antialiasing"), v)
     }
     /// Render text for optimal horizontal placement.
     pub fn get_use_text_render_subpixelaa(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_text_render_subpixelaa")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_text_render_subpixelaa"))?;
         x.extract()
     }
     /// Render text for optimal horizontal placement.
     pub fn set_use_text_render_subpixelaa(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_text_render_subpixelaa", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_text_render_subpixelaa"), v)
     }
     /// Method for making user interface text render sharp.
     pub fn get_text_hinting(&self) -> PyResult<PreferencesViewTextHinting> {
-        let x = self.bound().getattr("text_hinting")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "text_hinting"))?;
         x.extract()
     }
     /// Method for making user interface text render sharp.
     pub fn set_text_hinting(&self, v: PreferencesViewTextHinting) -> PyResult<()> {
-        self.bound().setattr("text_hinting", v)
+        self.bound().setattr(intern!(self.bound().py(), "text_hinting"), v)
     }
     /// Path to interface font.
     pub fn get_font_path_ui(&self) -> PyResult<String> {
-        let x = self.bound().getattr("font_path_ui")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "font_path_ui"))?;
         x.extract()
     }
     /// Path to interface font.
     pub fn set_font_path_ui(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("font_path_ui", v)
+        self.bound().setattr(intern!(self.bound().py(), "font_path_ui"), v)
     }
     /// Path to interface monospaced Font.
     pub fn get_font_path_ui_mono(&self) -> PyResult<String> {
-        let x = self.bound().getattr("font_path_ui_mono")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "font_path_ui_mono"))?;
         x.extract()
     }
     /// Path to interface monospaced Font.
     pub fn set_font_path_ui_mono(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("font_path_ui_mono", v)
+        self.bound().setattr(intern!(self.bound().py(), "font_path_ui_mono"), v)
     }
     /// Language used for translation.
     pub fn get_language(&self) -> PyResult<PreferencesViewLanguage> {
-        let x = self.bound().getattr("language")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "language"))?;
         x.extract()
     }
     /// Language used for translation.
     pub fn set_language(&self, v: PreferencesViewLanguage) -> PyResult<()> {
-        self.bound().setattr("language", v)
+        self.bound().setattr(intern!(self.bound().py(), "language"), v)
     }
     /// Translate the descriptions when hovering UI elements (recommended).
     pub fn get_use_translate_tooltips(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_translate_tooltips")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_translate_tooltips"))?;
         x.extract()
     }
     /// Translate the descriptions when hovering UI elements (recommended).
     pub fn set_use_translate_tooltips(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_translate_tooltips", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_translate_tooltips"), v)
     }
     /// Translate all labels in menus, buttons and panels (note that this might make it hard to follow tutorials or the manual).
     pub fn get_use_translate_interface(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_translate_interface")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_translate_interface"))?;
         x.extract()
     }
     /// Translate all labels in menus, buttons and panels (note that this might make it hard to follow tutorials or the manual).
     pub fn set_use_translate_interface(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_translate_interface", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_translate_interface"), v)
     }
     /// Translate additional information, such as error messages.
     pub fn get_use_translate_reports(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_translate_reports")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_translate_reports"))?;
         x.extract()
     }
     /// Translate additional information, such as error messages.
     pub fn set_use_translate_reports(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_translate_reports", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_translate_reports"), v)
     }
     /// Translate the names of new data-blocks (objects, materials...).
     pub fn get_use_translate_new_dataname(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_translate_new_dataname")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_translate_new_dataname"))?;
         x.extract()
     }
     /// Translate the names of new data-blocks (objects, materials...).
     pub fn set_use_translate_new_dataname(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_translate_new_dataname", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_translate_new_dataname"), v)
     }
     /// Show Blender memory usage.
     pub fn get_show_statusbar_memory(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_statusbar_memory")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_statusbar_memory"))?;
         x.extract()
     }
     /// Show Blender memory usage.
     pub fn set_show_statusbar_memory(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_statusbar_memory", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_statusbar_memory"), v)
     }
     /// Show GPU video memory usage.
     pub fn get_show_statusbar_vram(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_statusbar_vram")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_statusbar_vram"))?;
         x.extract()
     }
     /// Show GPU video memory usage.
     pub fn set_show_statusbar_vram(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_statusbar_vram", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_statusbar_vram"), v)
     }
     /// Show Blender version string.
     pub fn get_show_statusbar_version(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_statusbar_version")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_statusbar_version"))?;
         x.extract()
     }
     /// Show Blender version string.
     pub fn set_show_statusbar_version(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_statusbar_version", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_statusbar_version"), v)
     }
     /// Show scene statistics.
     pub fn get_show_statusbar_stats(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_statusbar_stats")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_statusbar_stats"))?;
         x.extract()
     }
     /// Show scene statistics.
     pub fn set_show_statusbar_stats(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_statusbar_stats", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_statusbar_stats"), v)
     }
     /// Show scene duration.
     pub fn get_show_statusbar_scene_duration(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_statusbar_scene_duration")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_statusbar_scene_duration"))?;
         x.extract()
     }
     /// Show scene duration.
     pub fn set_show_statusbar_scene_duration(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_statusbar_scene_duration", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_statusbar_scene_duration"), v)
     }
     /// Show Extensions Update Count.
     pub fn get_show_extensions_updates(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_extensions_updates")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_extensions_updates"))?;
         x.extract()
     }
     /// Show Extensions Update Count.
     pub fn set_show_extensions_updates(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_extensions_updates", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_extensions_updates"), v)
     }
     /// Avoid animations and other motion effects in the interface.
     pub fn get_use_reduce_motion(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_reduce_motion")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_reduce_motion"))?;
         x.extract()
     }
     /// Avoid animations and other motion effects in the interface.
     pub fn set_use_reduce_motion(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_reduce_motion", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_reduce_motion"), v)
     }
 }

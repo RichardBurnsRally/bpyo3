@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,53 +23,53 @@ impl<'py> IsModifier<'py> for MeshDeformModifier<'py> {}
 impl<'py> MeshDeformModifier<'py> {
     /// Mesh object to deform with.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object"))?;
         x.extract()
     }
     /// Mesh object to deform with.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("object", v)
+        self.bound().setattr(intern!(self.bound().py(), "object"), v)
     }
     /// Whether geometry has been bound to control cage.
     pub fn get_is_bound(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_bound")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_bound"))?;
         x.extract()
     }
     /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_vertex_group"))?;
         x.extract()
     }
     /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_vertex_group"), v)
     }
     /// Vertex group name.
     pub fn get_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group"))?;
         x.extract()
     }
     /// Vertex group name.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group"), v)
     }
     /// The grid size for binding.
     pub fn get_precision(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("precision")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "precision"))?;
         x.extract()
     }
     /// The grid size for binding.
     pub fn set_precision(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("precision", v)
+        self.bound().setattr(intern!(self.bound().py(), "precision"), v)
     }
     /// Recompute binding dynamically on top of other deformers (slower and more memory consuming).
     pub fn get_use_dynamic_bind(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_dynamic_bind")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_dynamic_bind"))?;
         x.extract()
     }
     /// Recompute binding dynamically on top of other deformers (slower and more memory consuming).
     pub fn set_use_dynamic_bind(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_dynamic_bind", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_dynamic_bind"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for MeshDeformModifier<'py> {

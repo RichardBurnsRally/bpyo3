@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -64,11 +65,11 @@ bpy_struct!(
 );
 impl<'py> Macro<'py> {
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     pub fn get_properties(&self) -> PyResult<OperatorProperties<'py>> {
-        let x = self.bound().getattr("properties")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "properties"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.properties: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -76,61 +77,61 @@ impl<'py> Macro<'py> {
     }
     /// Operator has a set of reports (warnings and errors) from last execution.
     pub fn get_has_reports(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("has_reports")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_reports"))?;
         x.extract()
     }
     pub fn get_bl_idname(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_idname")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_idname"))?;
         x.extract()
     }
     pub fn set_bl_idname(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_idname", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_idname"), v)
     }
     pub fn get_bl_label(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_label")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_label"))?;
         x.extract()
     }
     pub fn set_bl_label(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_label", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_label"), v)
     }
     pub fn get_bl_translation_context(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_translation_context")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_translation_context"))?;
         x.extract()
     }
     pub fn set_bl_translation_context(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_translation_context", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_translation_context"), v)
     }
     pub fn get_bl_description(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_description")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_description"))?;
         x.extract()
     }
     pub fn set_bl_description(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_description", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_description"), v)
     }
     pub fn get_bl_undo_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_undo_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_undo_group"))?;
         x.extract()
     }
     pub fn set_bl_undo_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_undo_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_undo_group"), v)
     }
     /// Options for this operator type.
     pub fn get_bl_options(&self) -> PyResult<HashSet<OperatorTypeFlagItems>> {
-        let x = self.bound().getattr("bl_options")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_options"))?;
         x.extract()
     }
     /// Options for this operator type.
     pub fn set_bl_options(&self, v: HashSet<OperatorTypeFlagItems>) -> PyResult<()> {
-        self.bound().setattr("bl_options", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_options"), v)
     }
     /// Cursor to use when waiting for the user to select a location to activate the operator (when ``bl_options`` has ``DEPENDS_ON_CURSOR`` set).
     pub fn get_bl_cursor_pending(&self) -> PyResult<WindowCursorItems> {
-        let x = self.bound().getattr("bl_cursor_pending")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_cursor_pending"))?;
         x.extract()
     }
     /// Cursor to use when waiting for the user to select a location to activate the operator (when ``bl_options`` has ``DEPENDS_ON_CURSOR`` set).
     pub fn set_bl_cursor_pending(&self, v: WindowCursorItems) -> PyResult<()> {
-        self.bound().setattr("bl_cursor_pending", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_cursor_pending"), v)
     }
     /// report.
     pub fn report(
@@ -144,7 +145,7 @@ impl<'py> Macro<'py> {
             type_,
             message,
         );
-        let result = self.bound().call_method("report", args, None)?;
+        let result = self.bound().call_method(intern!(py, "report"), args, None)?;
         Ok(())
     }
     /// Draw function for the operator.
@@ -157,7 +158,7 @@ impl<'py> Macro<'py> {
         let args = (
             context,
         );
-        let result = self.bound().call_method("draw", args, None)?;
+        let result = self.bound().call_method(intern!(py, "draw"), args, None)?;
         Ok(())
     }
 }

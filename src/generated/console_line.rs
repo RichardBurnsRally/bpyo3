@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -78,27 +79,27 @@ bpy_struct!(
 impl<'py> ConsoleLine<'py> {
     /// Text in the line.
     pub fn get_body(&self) -> PyResult<String> {
-        let x = self.bound().getattr("body")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "body"))?;
         x.extract()
     }
     /// Text in the line.
     pub fn set_body(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("body", v)
+        self.bound().setattr(intern!(self.bound().py(), "body"), v)
     }
     pub fn get_current_character(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("current_character")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "current_character"))?;
         x.extract()
     }
     pub fn set_current_character(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("current_character", v)
+        self.bound().setattr(intern!(self.bound().py(), "current_character"), v)
     }
     /// Console line type when used in scrollback.
     pub fn get_type(&self) -> PyResult<ConsoleLineType> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Console line type when used in scrollback.
     pub fn set_type(&self, v: ConsoleLineType) -> PyResult<()> {
-        self.bound().setattr("type", v)
+        self.bound().setattr(intern!(self.bound().py(), "type"), v)
     }
 }

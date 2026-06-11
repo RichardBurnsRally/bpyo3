@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -250,124 +251,124 @@ impl<'py> IsNodeSocket<'py> for NodeSocket<'py> {}
 pub trait IsNodeSocket<'py>: BpyStruct<'py> {
     /// Socket name.
     fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Socket name.
     fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Custom dynamic defined socket label.
     fn get_label(&self) -> PyResult<String> {
-        let x = self.bound().getattr("label")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "label"))?;
         x.extract()
     }
     /// Unique identifier for mapping sockets.
     fn get_identifier(&self) -> PyResult<String> {
-        let x = self.bound().getattr("identifier")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "identifier"))?;
         x.extract()
     }
     /// Socket tooltip.
     fn get_description(&self) -> PyResult<String> {
-        let x = self.bound().getattr("description")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "description"))?;
         x.extract()
     }
     /// Socket tooltip.
     fn set_description(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("description", v)
+        self.bound().setattr(intern!(self.bound().py(), "description"), v)
     }
     /// True if the socket is an output, otherwise input.
     fn get_is_output(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_output")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_output"))?;
         x.extract()
     }
     /// True if the socket is selected.
     fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     /// Hide the socket.
     fn get_hide(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide"))?;
         x.extract()
     }
     /// Hide the socket.
     fn set_hide(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide"), v)
     }
     /// Enable the socket.
     fn get_enabled(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("enabled")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "enabled"))?;
         x.extract()
     }
     /// Enable the socket.
     fn set_enabled(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("enabled", v)
+        self.bound().setattr(intern!(self.bound().py(), "enabled"), v)
     }
     /// Max number of links allowed for this socket.
     fn get_link_limit(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("link_limit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "link_limit"))?;
         x.extract()
     }
     /// Max number of links allowed for this socket.
     fn set_link_limit(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("link_limit", v)
+        self.bound().setattr(intern!(self.bound().py(), "link_limit"), v)
     }
     /// True if the socket is connected.
     fn get_is_linked(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_linked")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_linked"))?;
         x.extract()
     }
     /// True if the socket is unavailable.
     fn get_is_unavailable(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_unavailable")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_unavailable"))?;
         x.extract()
     }
     /// True if the socket can accept multiple ordered input links.
     fn get_is_multi_input(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_multi_input")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_multi_input"))?;
         x.extract()
     }
     /// Socket links are expanded in the user interface.
     fn get_show_expanded(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_expanded")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_expanded"))?;
         x.extract()
     }
     /// Socket links are expanded in the user interface.
     fn set_show_expanded(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_expanded", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_expanded"), v)
     }
     /// Socket is grayed out because it has been detected to not have any effect on the output.
     fn get_is_inactive(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_inactive")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_inactive"))?;
         x.extract()
     }
     /// Socket is drawn as interactive icon in the node editor.
     fn get_is_icon_visible(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_icon_visible")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_icon_visible"))?;
         x.extract()
     }
     /// Hide the socket input value.
     fn get_hide_value(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide_value")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide_value"))?;
         x.extract()
     }
     /// Hide the socket input value.
     fn set_hide_value(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide_value", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide_value"), v)
     }
     /// Keep gizmo visible even when the node is not selected.
     fn get_pin_gizmo(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("pin_gizmo")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pin_gizmo"))?;
         x.extract()
     }
     /// Keep gizmo visible even when the node is not selected.
     fn set_pin_gizmo(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("pin_gizmo", v)
+        self.bound().setattr(intern!(self.bound().py(), "pin_gizmo"), v)
     }
     /// Node owning this socket.
     fn get_node(&self) -> PyResult<SomeNode<'py>> {
-        let x = self.bound().getattr("node")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "node"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.node: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -375,51 +376,51 @@ pub trait IsNodeSocket<'py>: BpyStruct<'py> {
     }
     /// Data type.
     fn get_type(&self) -> PyResult<NodeSocketTypeItems> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Data type.
     fn set_type(&self, v: NodeSocketTypeItems) -> PyResult<()> {
-        self.bound().setattr("type", v)
+        self.bound().setattr(intern!(self.bound().py(), "type"), v)
     }
     /// Socket shape.
     fn get_display_shape(&self) -> PyResult<NodeSocketDisplayShape> {
-        let x = self.bound().getattr("display_shape")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "display_shape"))?;
         x.extract()
     }
     /// Socket shape.
     fn set_display_shape(&self, v: NodeSocketDisplayShape) -> PyResult<()> {
-        self.bound().setattr("display_shape", v)
+        self.bound().setattr(intern!(self.bound().py(), "display_shape"), v)
     }
     /// Best known structure type of the socket. This may not match the socket shape, e.g. for unlinked input sockets.
     fn get_inferred_structure_type(&self) -> PyResult<NodeSocketStructureTypeItems> {
-        let x = self.bound().getattr("inferred_structure_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "inferred_structure_type"))?;
         x.extract()
     }
     fn get_bl_idname(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_idname")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_idname"))?;
         x.extract()
     }
     fn set_bl_idname(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_idname", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_idname"), v)
     }
     /// Label to display for the socket type in the UI.
     fn get_bl_label(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_label")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_label"))?;
         x.extract()
     }
     /// Label to display for the socket type in the UI.
     fn set_bl_label(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_label", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_label"), v)
     }
     /// Label to display for the socket subtype in the UI.
     fn get_bl_subtype_label(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_subtype_label")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_subtype_label"))?;
         x.extract()
     }
     /// Label to display for the socket subtype in the UI.
     fn set_bl_subtype_label(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_subtype_label", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_subtype_label"), v)
     }
     /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.
     fn bl_system_properties_get(
@@ -432,9 +433,9 @@ pub trait IsNodeSocket<'py>: BpyStruct<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = do_create {
-            kwargs.set_item("do_create", v)?;
+            kwargs.set_item(intern!(py, "do_create"), v)?;
         }
-        let result = self.bound().call_method("bl_system_properties_get", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "bl_system_properties_get"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Draw socket.
@@ -455,7 +456,7 @@ pub trait IsNodeSocket<'py>: BpyStruct<'py> {
             node.bound(),
             text,
         );
-        let result = self.bound().call_method("draw", args, None)?;
+        let result = self.bound().call_method(intern!(py, "draw"), args, None)?;
         Ok(())
     }
     /// Color of the socket icon.
@@ -472,7 +473,7 @@ pub trait IsNodeSocket<'py>: BpyStruct<'py> {
             context,
             node.bound(),
         );
-        let result = self.bound().call_method("draw_color", args, None)?;
+        let result = self.bound().call_method(intern!(py, "draw_color"), args, None)?;
         Ok(result.extract()?)
     }
 }

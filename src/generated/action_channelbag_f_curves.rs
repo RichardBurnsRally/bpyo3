@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -33,12 +34,12 @@ impl<'py> ActionChannelbagFCurves<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = index {
-            kwargs.set_item("index", v)?;
+            kwargs.set_item(intern!(py, "index"), v)?;
         }
         if let Some(v) = group_name {
-            kwargs.set_item("group_name", v)?;
+            kwargs.set_item(intern!(py, "group_name"), v)?;
         }
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Copy an F-Curve into the channelbag. The original F-Curve is unchanged.
@@ -54,9 +55,9 @@ impl<'py> ActionChannelbagFCurves<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = data_path {
-            kwargs.set_item("data_path", v)?;
+            kwargs.set_item(intern!(py, "data_path"), v)?;
         }
-        let result = self.bound().call_method("new_from_fcurve", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new_from_fcurve"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Returns the F-Curve if it already exists, and creates it if necessary.
@@ -73,12 +74,12 @@ impl<'py> ActionChannelbagFCurves<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = index {
-            kwargs.set_item("index", v)?;
+            kwargs.set_item(intern!(py, "index"), v)?;
         }
         if let Some(v) = group_name {
-            kwargs.set_item("group_name", v)?;
+            kwargs.set_item(intern!(py, "group_name"), v)?;
         }
-        let result = self.bound().call_method("ensure", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "ensure"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Find an F-Curve. Note that this function performs a linear scan of all F-Curves in the channelbag..
@@ -94,9 +95,9 @@ impl<'py> ActionChannelbagFCurves<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = index {
-            kwargs.set_item("index", v)?;
+            kwargs.set_item(intern!(py, "index"), v)?;
         }
-        let result = self.bound().call_method("find", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "find"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Remove F-Curve.
@@ -109,7 +110,7 @@ impl<'py> ActionChannelbagFCurves<'py> {
         let args = (
             fcurve,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
     /// Remove all F-Curves from this channelbag.
@@ -120,7 +121,7 @@ impl<'py> ActionChannelbagFCurves<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("clear", args, None)?;
+        let result = self.bound().call_method(intern!(py, "clear"), args, None)?;
         Ok(())
     }
 }

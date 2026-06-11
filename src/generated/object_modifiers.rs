@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,7 +22,7 @@ bpy_struct!(
 impl<'py> ObjectModifiers<'py> {
     /// The active modifier in the list.
     pub fn get_active(&self) -> PyResult<Option<SomeModifier<'py>>> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// The active modifier in the list.
@@ -29,7 +30,7 @@ impl<'py> ObjectModifiers<'py> {
     where
         T: IsModifier<'py>,
     {
-        self.bound().setattr("active", v.map(|x| x.bound()))
+        self.bound().setattr(intern!(self.bound().py(), "active"), v.map(|x| x.bound()))
     }
     /// Add a new modifier.
     pub fn new<A>(
@@ -44,7 +45,7 @@ impl<'py> ObjectModifiers<'py> {
             name,
             A::INTO_ITEMS.into_pyobject(py)?,
         );
-        let result = self.bound().call_method("new", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new"), args, None)?;
         Ok(A::unchecked_from_bound(result))
     }
     /// Remove an existing modifier from the object.
@@ -59,7 +60,7 @@ impl<'py> ObjectModifiers<'py> {
         let args = (
             modifier.bound(),
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
     /// Remove all modifiers from the object.
@@ -70,7 +71,7 @@ impl<'py> ObjectModifiers<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("clear", args, None)?;
+        let result = self.bound().call_method(intern!(py, "clear"), args, None)?;
         Ok(())
     }
     /// Move a modifier to a different position.
@@ -85,7 +86,7 @@ impl<'py> ObjectModifiers<'py> {
             from_index,
             to_index,
         );
-        let result = self.bound().call_method("move", args, None)?;
+        let result = self.bound().call_method(intern!(py, "move"), args, None)?;
         Ok(())
     }
 }

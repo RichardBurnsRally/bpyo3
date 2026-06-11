@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -146,46 +147,46 @@ bpy_struct!(
 impl<'py> MeshLoopTriangle<'py> {
     /// Indices of triangle vertices.
     pub fn get_vertices(&self) -> PyResult<[i32; 3]> {
-        let x = self.bound().getattr("vertices")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertices"))?;
         x.extract()
     }
     /// Indices of mesh loops that make up the triangle.
     pub fn get_loops(&self) -> PyResult<[i32; 3]> {
-        let x = self.bound().getattr("loops")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "loops"))?;
         x.extract()
     }
     /// Index of mesh face that the triangle is a part of.
     pub fn get_polygon_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("polygon_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "polygon_index"))?;
         x.extract()
     }
     /// Local space unit length normal vector for this triangle.
     pub fn get_normal(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("normal")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "normal"))?;
         x.extract()
     }
     /// Local space unit length custom normal vectors of the face corners of this triangle.
     pub fn get_split_normals(&self) -> PyResult<[[f32; 3]; 3]> {
-        let x = self.bound().getattr("split_normals")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "split_normals"))?;
         x.extract()
     }
     /// Area of this triangle.
     pub fn get_area(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("area")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "area"))?;
         x.extract()
     }
     /// Index of this loop triangle.
     pub fn get_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "index"))?;
         x.extract()
     }
     /// Material slot index of this triangle.
     pub fn get_material_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("material_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "material_index"))?;
         x.extract()
     }
     pub fn get_use_smooth(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_smooth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_smooth"))?;
         x.extract()
     }
 }

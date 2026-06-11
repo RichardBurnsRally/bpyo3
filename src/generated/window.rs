@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -117,7 +118,7 @@ bpy_struct!(
 impl<'py> Window<'py> {
     /// Active workspace and scene follow this window.
     pub fn get_parent(&self) -> PyResult<Window<'py>> {
-        let x = self.bound().getattr("parent")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "parent"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.parent: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -125,7 +126,7 @@ impl<'py> Window<'py> {
     }
     /// Active scene to be edited in the window.
     pub fn get_scene(&self) -> PyResult<Scene<'py>> {
-        let x = self.bound().getattr("scene")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scene"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.scene: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -133,11 +134,11 @@ impl<'py> Window<'py> {
     }
     /// Active scene to be edited in the window.
     pub fn set_scene(&self, v: &Scene<'py>) -> PyResult<()> {
-        self.bound().setattr("scene", v)
+        self.bound().setattr(intern!(self.bound().py(), "scene"), v)
     }
     /// Active workspace showing in the window.
     pub fn get_workspace(&self) -> PyResult<WorkSpace<'py>> {
-        let x = self.bound().getattr("workspace")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "workspace"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.workspace: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -145,11 +146,11 @@ impl<'py> Window<'py> {
     }
     /// Active workspace showing in the window.
     pub fn set_workspace(&self, v: &WorkSpace<'py>) -> PyResult<()> {
-        self.bound().setattr("workspace", v)
+        self.bound().setattr(intern!(self.bound().py(), "workspace"), v)
     }
     /// Active workspace screen showing in the window.
     pub fn get_screen(&self) -> PyResult<Screen<'py>> {
-        let x = self.bound().getattr("screen")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "screen"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.screen: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -157,11 +158,11 @@ impl<'py> Window<'py> {
     }
     /// Active workspace screen showing in the window.
     pub fn set_screen(&self, v: &Screen<'py>) -> PyResult<()> {
-        self.bound().setattr("screen", v)
+        self.bound().setattr(intern!(self.bound().py(), "screen"), v)
     }
     /// The active workspace view layer showing in the window.
     pub fn get_view_layer(&self) -> PyResult<ViewLayer<'py>> {
-        let x = self.bound().getattr("view_layer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "view_layer"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.view_layer: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -169,31 +170,31 @@ impl<'py> Window<'py> {
     }
     /// The active workspace view layer showing in the window.
     pub fn set_view_layer(&self, v: &ViewLayer<'py>) -> PyResult<()> {
-        self.bound().setattr("view_layer", v)
+        self.bound().setattr(intern!(self.bound().py(), "view_layer"), v)
     }
     /// Horizontal location of the window.
     pub fn get_x(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "x"))?;
         x.extract()
     }
     /// Vertical location of the window.
     pub fn get_y(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "y"))?;
         x.extract()
     }
     /// Window width.
     pub fn get_width(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("width")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "width"))?;
         x.extract()
     }
     /// Window height.
     pub fn get_height(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("height")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "height"))?;
         x.extract()
     }
     /// Settings for stereo 3D display.
     pub fn get_stereo_3d_display(&self) -> PyResult<Stereo3dDisplay<'py>> {
-        let x = self.bound().getattr("stereo_3d_display")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "stereo_3d_display"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.stereo_3d_display: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -201,12 +202,12 @@ impl<'py> Window<'py> {
     }
     /// The window has a HDR graphics buffer that wide gamut and high dynamic range colors can be written to, in extended sRGB color space..
     pub fn get_support_hdr_color(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("support_hdr_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "support_hdr_color"))?;
         x.extract()
     }
     /// A list of currently running modal operators.
     pub fn get_modal_operators(&self) -> PyResult<BpyPropCollection<'py, Operator<'py>>> {
-        let x = self.bound().getattr("modal_operators")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "modal_operators"))?;
         x.extract()
     }
     /// Set the cursor position.
@@ -221,7 +222,7 @@ impl<'py> Window<'py> {
             x,
             y,
         );
-        let result = self.bound().call_method("cursor_warp", args, None)?;
+        let result = self.bound().call_method(intern!(py, "cursor_warp"), args, None)?;
         Ok(())
     }
     /// Set the cursor.
@@ -234,7 +235,7 @@ impl<'py> Window<'py> {
         let args = (
             cursor,
         );
-        let result = self.bound().call_method("cursor_set", args, None)?;
+        let result = self.bound().call_method(intern!(py, "cursor_set"), args, None)?;
         Ok(())
     }
     /// Set the cursor, so the previous cursor can be restored.
@@ -247,7 +248,7 @@ impl<'py> Window<'py> {
         let args = (
             cursor,
         );
-        let result = self.bound().call_method("cursor_modal_set", args, None)?;
+        let result = self.bound().call_method(intern!(py, "cursor_modal_set"), args, None)?;
         Ok(())
     }
     /// Restore the previous cursor after calling ``cursor_modal_set``.
@@ -258,7 +259,7 @@ impl<'py> Window<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("cursor_modal_restore", args, None)?;
+        let result = self.bound().call_method(intern!(py, "cursor_modal_restore"), args, None)?;
         Ok(())
     }
     /// event_simulate.
@@ -276,30 +277,30 @@ impl<'py> Window<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.unicode {
-            kwargs.set_item("unicode", v)?;
+            kwargs.set_item(intern!(py, "unicode"), v)?;
         }
         if let Some(v) = args.x {
-            kwargs.set_item("x", v)?;
+            kwargs.set_item(intern!(py, "x"), v)?;
         }
         if let Some(v) = args.y {
-            kwargs.set_item("y", v)?;
+            kwargs.set_item(intern!(py, "y"), v)?;
         }
         if let Some(v) = args.shift {
-            kwargs.set_item("shift", v)?;
+            kwargs.set_item(intern!(py, "shift"), v)?;
         }
         if let Some(v) = args.ctrl {
-            kwargs.set_item("ctrl", v)?;
+            kwargs.set_item(intern!(py, "ctrl"), v)?;
         }
         if let Some(v) = args.alt {
-            kwargs.set_item("alt", v)?;
+            kwargs.set_item(intern!(py, "alt"), v)?;
         }
         if let Some(v) = args.oskey {
-            kwargs.set_item("oskey", v)?;
+            kwargs.set_item(intern!(py, "oskey"), v)?;
         }
         if let Some(v) = args.hyper {
-            kwargs.set_item("hyper", v)?;
+            kwargs.set_item(intern!(py, "hyper"), v)?;
         }
-        let result = self.bound().call_method("event_simulate", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "event_simulate"), call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

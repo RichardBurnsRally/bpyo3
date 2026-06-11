@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,11 +22,11 @@ bpy_struct!(
 impl<'py> ColorManagedSequencerColorspaceSettings<'py> {
     /// Color space that the sequencer operates in.
     pub fn get_name(&self) -> PyResult<ColorSpaceConvertDefaultItems> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Color space that the sequencer operates in.
     pub fn set_name(&self, v: ColorSpaceConvertDefaultItems) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
 }

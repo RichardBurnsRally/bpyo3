@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,12 +25,12 @@ impl<'py> IsNode<'py> for ShaderNodeWireframe<'py> {}
 impl<'py> ShaderNodeWireframe<'py> {
     /// Use screen pixel size instead of world units.
     pub fn get_use_pixel_size(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_pixel_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_pixel_size"))?;
         x.extract()
     }
     /// Use screen pixel size instead of world units.
     pub fn set_use_pixel_size(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_pixel_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_pixel_size"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,46 +25,46 @@ impl<'py> IsNode<'py> for ShaderNodeOutputLineStyle<'py> {}
 impl<'py> ShaderNodeOutputLineStyle<'py> {
     /// True if this node is used as the active output.
     pub fn get_is_active_output(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_active_output")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_active_output"))?;
         x.extract()
     }
     /// True if this node is used as the active output.
     pub fn set_is_active_output(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_active_output", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_active_output"), v)
     }
     /// Which renderer and viewport shading types to use the shaders for.
     pub fn get_target(&self) -> PyResult<ShaderNodeOutputLineStyleTarget> {
-        let x = self.bound().getattr("target")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "target"))?;
         x.extract()
     }
     /// Which renderer and viewport shading types to use the shaders for.
     pub fn set_target(&self, v: ShaderNodeOutputLineStyleTarget) -> PyResult<()> {
-        self.bound().setattr("target", v)
+        self.bound().setattr(intern!(self.bound().py(), "target"), v)
     }
     pub fn get_blend_type(&self) -> PyResult<RampBlendItems> {
-        let x = self.bound().getattr("blend_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blend_type"))?;
         x.extract()
     }
     pub fn set_blend_type(&self, v: RampBlendItems) -> PyResult<()> {
-        self.bound().setattr("blend_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "blend_type"), v)
     }
     /// Include alpha of second input in this operation.
     pub fn get_use_alpha(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_alpha")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_alpha"))?;
         x.extract()
     }
     /// Include alpha of second input in this operation.
     pub fn set_use_alpha(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_alpha", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_alpha"), v)
     }
     /// Clamp result of the node to 0.0 to 1.0 range.
     pub fn get_use_clamp(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_clamp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_clamp"))?;
         x.extract()
     }
     /// Clamp result of the node to 0.0 to 1.0 range.
     pub fn set_use_clamp(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_clamp", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_clamp"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

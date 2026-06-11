@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -19,14 +20,14 @@ bpy_struct!(
 );
 impl<'py> ToolSettings<'py> {
     pub fn get_sculpt(&self) -> PyResult<Sculpt<'py>> {
-        let x = self.bound().getattr("sculpt")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sculpt"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.sculpt: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_curves_sculpt(&self) -> PyResult<CurvesSculpt<'py>> {
-        let x = self.bound().getattr("curves_sculpt")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "curves_sculpt"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.curves_sculpt: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -34,114 +35,114 @@ impl<'py> ToolSettings<'py> {
     }
     /// Ensure all bone-deforming vertex groups add up to 1.0 while weight painting or assigning to vertices.
     pub fn get_use_auto_normalize(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_auto_normalize")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_auto_normalize"))?;
         x.extract()
     }
     /// Ensure all bone-deforming vertex groups add up to 1.0 while weight painting or assigning to vertices.
     pub fn set_use_auto_normalize(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_auto_normalize", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_auto_normalize"), v)
     }
     /// Display bone-deforming groups as if all locked deform groups were deleted, and the remaining ones were re-normalized.
     pub fn get_use_lock_relative(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_lock_relative")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_lock_relative"))?;
         x.extract()
     }
     /// Display bone-deforming groups as if all locked deform groups were deleted, and the remaining ones were re-normalized.
     pub fn set_use_lock_relative(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_lock_relative", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_lock_relative"), v)
     }
     /// Paint across the weights of all selected bones, maintaining their relative influence.
     pub fn get_use_multipaint(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_multipaint")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_multipaint"))?;
         x.extract()
     }
     /// Paint across the weights of all selected bones, maintaining their relative influence.
     pub fn set_use_multipaint(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_multipaint", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_multipaint"), v)
     }
     /// Display unweighted vertices.
     pub fn get_vertex_group_user(&self) -> PyResult<ToolSettingsVertexGroupUser> {
-        let x = self.bound().getattr("vertex_group_user")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group_user"))?;
         x.extract()
     }
     /// Display unweighted vertices.
     pub fn set_vertex_group_user(&self, v: ToolSettingsVertexGroupUser) -> PyResult<()> {
-        self.bound().setattr("vertex_group_user", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group_user"), v)
     }
     /// Filter Vertex groups for Display.
     pub fn get_vertex_group_subset(&self) -> PyResult<ToolSettingsVertexGroupSubset> {
-        let x = self.bound().getattr("vertex_group_subset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group_subset"))?;
         x.extract()
     }
     /// Filter Vertex groups for Display.
     pub fn set_vertex_group_subset(&self, v: ToolSettingsVertexGroupSubset) -> PyResult<()> {
-        self.bound().setattr("vertex_group_subset", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group_subset"), v)
     }
     pub fn get_vertex_paint(&self) -> PyResult<VertexPaint<'py>> {
-        let x = self.bound().getattr("vertex_paint")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_paint"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.vertex_paint: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_weight_paint(&self) -> PyResult<VertexPaint<'py>> {
-        let x = self.bound().getattr("weight_paint")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "weight_paint"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.weight_paint: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_image_paint(&self) -> PyResult<ImagePaint<'py>> {
-        let x = self.bound().getattr("image_paint")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "image_paint"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.image_paint: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_paint_mode(&self) -> PyResult<PaintModeSettings<'py>> {
-        let x = self.bound().getattr("paint_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "paint_mode"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.paint_mode: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_uv_sculpt(&self) -> PyResult<UvSculpt<'py>> {
-        let x = self.bound().getattr("uv_sculpt")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "uv_sculpt"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.uv_sculpt: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_gpencil_paint(&self) -> PyResult<GpPaint<'py>> {
-        let x = self.bound().getattr("gpencil_paint")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gpencil_paint"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.gpencil_paint: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_gpencil_vertex_paint(&self) -> PyResult<GpVertexPaint<'py>> {
-        let x = self.bound().getattr("gpencil_vertex_paint")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gpencil_vertex_paint"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.gpencil_vertex_paint: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_gpencil_sculpt_paint(&self) -> PyResult<GpSculptPaint<'py>> {
-        let x = self.bound().getattr("gpencil_sculpt_paint")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gpencil_sculpt_paint"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.gpencil_sculpt_paint: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_gpencil_weight_paint(&self) -> PyResult<GpWeightPaint<'py>> {
-        let x = self.bound().getattr("gpencil_weight_paint")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gpencil_weight_paint"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.gpencil_weight_paint: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_particle_edit(&self) -> PyResult<ParticleEdit<'py>> {
-        let x = self.bound().getattr("particle_edit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "particle_edit"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.particle_edit: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -149,637 +150,637 @@ impl<'py> ToolSettings<'py> {
     }
     /// Disable editing of boundary edges.
     pub fn get_uv_sculpt_lock_borders(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("uv_sculpt_lock_borders")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "uv_sculpt_lock_borders"))?;
         x.extract()
     }
     /// Disable editing of boundary edges.
     pub fn set_uv_sculpt_lock_borders(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("uv_sculpt_lock_borders", v)
+        self.bound().setattr(intern!(self.bound().py(), "uv_sculpt_lock_borders"), v)
     }
     /// Brush operates on all islands.
     pub fn get_uv_sculpt_all_islands(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("uv_sculpt_all_islands")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "uv_sculpt_all_islands"))?;
         x.extract()
     }
     /// Brush operates on all islands.
     pub fn set_uv_sculpt_all_islands(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("uv_sculpt_all_islands", v)
+        self.bound().setattr(intern!(self.bound().py(), "uv_sculpt_all_islands"), v)
     }
     /// Restrict selection to objects using the same mode as the active object, to prevent accidental mode switch when selecting.
     pub fn get_lock_object_mode(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock_object_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock_object_mode"))?;
         x.extract()
     }
     /// Restrict selection to objects using the same mode as the active object, to prevent accidental mode switch when selecting.
     pub fn set_lock_object_mode(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock_object_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock_object_mode"), v)
     }
     /// Action when dragging in the viewport.
     pub fn get_workspace_tool_type(&self) -> PyResult<ToolSettingsWorkspaceToolType> {
-        let x = self.bound().getattr("workspace_tool_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "workspace_tool_type"))?;
         x.extract()
     }
     /// Action when dragging in the viewport.
     pub fn set_workspace_tool_type(&self, v: ToolSettingsWorkspaceToolType) -> PyResult<()> {
-        self.bound().setattr("workspace_tool_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "workspace_tool_type"), v)
     }
     /// Proportional edit mode.
     pub fn get_use_proportional_edit(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_proportional_edit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_proportional_edit"))?;
         x.extract()
     }
     /// Proportional edit mode.
     pub fn set_use_proportional_edit(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_proportional_edit", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_proportional_edit"), v)
     }
     /// Proportional editing object mode.
     pub fn get_use_proportional_edit_objects(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_proportional_edit_objects")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_proportional_edit_objects"))?;
         x.extract()
     }
     /// Proportional editing object mode.
     pub fn set_use_proportional_edit_objects(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_proportional_edit_objects", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_proportional_edit_objects"), v)
     }
     /// Proportional Editing using screen space locations.
     pub fn get_use_proportional_projected(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_proportional_projected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_proportional_projected"))?;
         x.extract()
     }
     /// Proportional Editing using screen space locations.
     pub fn set_use_proportional_projected(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_proportional_projected", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_proportional_projected"), v)
     }
     /// Proportional Editing using connected geometry only.
     pub fn get_use_proportional_connected(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_proportional_connected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_proportional_connected"))?;
         x.extract()
     }
     /// Proportional Editing using connected geometry only.
     pub fn set_use_proportional_connected(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_proportional_connected", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_proportional_connected"), v)
     }
     /// Proportional editing mask mode.
     pub fn get_use_proportional_edit_mask(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_proportional_edit_mask")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_proportional_edit_mask"))?;
         x.extract()
     }
     /// Proportional editing mask mode.
     pub fn set_use_proportional_edit_mask(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_proportional_edit_mask", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_proportional_edit_mask"), v)
     }
     /// Proportional editing in action editor.
     pub fn get_use_proportional_action(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_proportional_action")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_proportional_action"))?;
         x.extract()
     }
     /// Proportional editing in action editor.
     pub fn set_use_proportional_action(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_proportional_action", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_proportional_action"), v)
     }
     /// Proportional editing in F-Curve editor.
     pub fn get_use_proportional_fcurve(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_proportional_fcurve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_proportional_fcurve"))?;
         x.extract()
     }
     /// Proportional editing in F-Curve editor.
     pub fn set_use_proportional_fcurve(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_proportional_fcurve", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_proportional_fcurve"), v)
     }
     /// Prevent marker editing.
     pub fn get_lock_markers(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock_markers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock_markers"))?;
         x.extract()
     }
     /// Prevent marker editing.
     pub fn set_lock_markers(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock_markers", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock_markers"), v)
     }
     /// Falloff type for proportional editing mode.
     pub fn get_proportional_edit_falloff(&self) -> PyResult<ProportionalFalloffItems> {
-        let x = self.bound().getattr("proportional_edit_falloff")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "proportional_edit_falloff"))?;
         x.extract()
     }
     /// Falloff type for proportional editing mode.
     pub fn set_proportional_edit_falloff(&self, v: ProportionalFalloffItems) -> PyResult<()> {
-        self.bound().setattr("proportional_edit_falloff", v)
+        self.bound().setattr(intern!(self.bound().py(), "proportional_edit_falloff"), v)
     }
     /// Display size for proportional editing circle.
     pub fn get_proportional_size(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("proportional_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "proportional_size"))?;
         x.extract()
     }
     /// Display size for proportional editing circle.
     pub fn set_proportional_size(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("proportional_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "proportional_size"), v)
     }
     /// Display size for proportional editing circle.
     pub fn get_proportional_distance(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("proportional_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "proportional_distance"))?;
         x.extract()
     }
     /// Display size for proportional editing circle.
     pub fn set_proportional_distance(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("proportional_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "proportional_distance"), v)
     }
     /// Threshold distance for Auto Merge.
     pub fn get_double_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("double_threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "double_threshold"))?;
         x.extract()
     }
     /// Threshold distance for Auto Merge.
     pub fn set_double_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("double_threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "double_threshold"), v)
     }
     /// Pivot center for rotation/scaling.
     pub fn get_transform_pivot_point(&self) -> PyResult<ToolSettingsTransformPivotPoint> {
-        let x = self.bound().getattr("transform_pivot_point")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "transform_pivot_point"))?;
         x.extract()
     }
     /// Pivot center for rotation/scaling.
     pub fn set_transform_pivot_point(&self, v: ToolSettingsTransformPivotPoint) -> PyResult<()> {
-        self.bound().setattr("transform_pivot_point", v)
+        self.bound().setattr(intern!(self.bound().py(), "transform_pivot_point"), v)
     }
     /// Only transform object locations, without affecting rotation or scaling.
     pub fn get_use_transform_pivot_point_align(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_transform_pivot_point_align")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_transform_pivot_point_align"))?;
         x.extract()
     }
     /// Only transform object locations, without affecting rotation or scaling.
     pub fn set_use_transform_pivot_point_align(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_transform_pivot_point_align", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_transform_pivot_point_align"), v)
     }
     /// Transform object origins, while leaving the shape in place.
     pub fn get_use_transform_data_origin(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_transform_data_origin")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_transform_data_origin"))?;
         x.extract()
     }
     /// Transform object origins, while leaving the shape in place.
     pub fn set_use_transform_data_origin(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_transform_data_origin", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_transform_data_origin"), v)
     }
     /// Transform the parents, leaving the children in place.
     pub fn get_use_transform_skip_children(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_transform_skip_children")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_transform_skip_children"))?;
         x.extract()
     }
     /// Transform the parents, leaving the children in place.
     pub fn set_use_transform_skip_children(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_transform_skip_children", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_transform_skip_children"), v)
     }
     /// Correct data such as UVs and color attributes when transforming.
     pub fn get_use_transform_correct_face_attributes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_transform_correct_face_attributes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_transform_correct_face_attributes"))?;
         x.extract()
     }
     /// Correct data such as UVs and color attributes when transforming.
     pub fn set_use_transform_correct_face_attributes(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_transform_correct_face_attributes", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_transform_correct_face_attributes"), v)
     }
     /// During the Face Attributes correction, merge attributes connected to the same vertex.
     pub fn get_use_transform_correct_keep_connected(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_transform_correct_keep_connected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_transform_correct_keep_connected"))?;
         x.extract()
     }
     /// During the Face Attributes correction, merge attributes connected to the same vertex.
     pub fn set_use_transform_correct_keep_connected(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_transform_correct_keep_connected", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_transform_correct_keep_connected"), v)
     }
     /// Automatically merge vertices moved to the same location.
     pub fn get_use_mesh_automerge(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_mesh_automerge")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_mesh_automerge"))?;
         x.extract()
     }
     /// Automatically merge vertices moved to the same location.
     pub fn set_use_mesh_automerge(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_mesh_automerge", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_mesh_automerge"), v)
     }
     /// Automatically split edges and faces.
     pub fn get_use_mesh_automerge_and_split(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_mesh_automerge_and_split")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_mesh_automerge_and_split"))?;
         x.extract()
     }
     /// Automatically split edges and faces.
     pub fn set_use_mesh_automerge_and_split(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_mesh_automerge_and_split", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_mesh_automerge_and_split"), v)
     }
     /// Snap during transform.
     pub fn get_use_snap(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_snap")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_snap"))?;
         x.extract()
     }
     /// Snap during transform.
     pub fn set_use_snap(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_snap", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_snap"), v)
     }
     /// Snap Node during transform.
     pub fn get_use_snap_node(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_snap_node")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_snap_node"))?;
         x.extract()
     }
     /// Snap Node during transform.
     pub fn set_use_snap_node(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_snap_node", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_snap_node"), v)
     }
     /// Snap strips during transform.
     pub fn get_use_snap_sequencer(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_snap_sequencer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_snap_sequencer"))?;
         x.extract()
     }
     /// Snap strips during transform.
     pub fn set_use_snap_sequencer(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_snap_sequencer", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_snap_sequencer"), v)
     }
     /// Snap UV during transform.
     pub fn get_use_snap_uv(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_snap_uv")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_snap_uv"))?;
         x.extract()
     }
     /// Snap UV during transform.
     pub fn set_use_snap_uv(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_snap_uv", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_snap_uv"), v)
     }
     /// Align rotation with the snapping target.
     pub fn get_use_snap_align_rotation(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_snap_align_rotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_snap_align_rotation"))?;
         x.extract()
     }
     /// Align rotation with the snapping target.
     pub fn set_use_snap_align_rotation(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_snap_align_rotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_snap_align_rotation"), v)
     }
     /// Absolute grid alignment while translating (based on the pivot center).
     pub fn get_use_snap_grid_absolute(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_snap_grid_absolute")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_snap_grid_absolute"))?;
         x.extract()
     }
     /// Absolute grid alignment while translating (based on the pivot center).
     pub fn set_use_snap_grid_absolute(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_snap_grid_absolute", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_snap_grid_absolute"), v)
     }
     /// Angle used for rotation increments in 2D editors.
     pub fn get_snap_angle_increment_2d(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("snap_angle_increment_2d")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "snap_angle_increment_2d"))?;
         x.extract()
     }
     /// Angle used for rotation increments in 2D editors.
     pub fn set_snap_angle_increment_2d(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("snap_angle_increment_2d", v)
+        self.bound().setattr(intern!(self.bound().py(), "snap_angle_increment_2d"), v)
     }
     /// Precision angle used for rotation increments in 2D editors.
     pub fn get_snap_angle_increment_2d_precision(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("snap_angle_increment_2d_precision")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "snap_angle_increment_2d_precision"))?;
         x.extract()
     }
     /// Precision angle used for rotation increments in 2D editors.
     pub fn set_snap_angle_increment_2d_precision(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("snap_angle_increment_2d_precision", v)
+        self.bound().setattr(intern!(self.bound().py(), "snap_angle_increment_2d_precision"), v)
     }
     /// Angle used for rotation increments in 3D editors.
     pub fn get_snap_angle_increment_3d(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("snap_angle_increment_3d")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "snap_angle_increment_3d"))?;
         x.extract()
     }
     /// Angle used for rotation increments in 3D editors.
     pub fn set_snap_angle_increment_3d(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("snap_angle_increment_3d", v)
+        self.bound().setattr(intern!(self.bound().py(), "snap_angle_increment_3d"), v)
     }
     /// Precision angle used for rotation increments in 3D editors.
     pub fn get_snap_angle_increment_3d_precision(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("snap_angle_increment_3d_precision")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "snap_angle_increment_3d_precision"))?;
         x.extract()
     }
     /// Precision angle used for rotation increments in 3D editors.
     pub fn set_snap_angle_increment_3d_precision(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("snap_angle_increment_3d_precision", v)
+        self.bound().setattr(intern!(self.bound().py(), "snap_angle_increment_3d_precision"), v)
     }
     /// Type of element to snap to.
     pub fn get_snap_elements(&self) -> PyResult<HashSet<SnapElementItems>> {
-        let x = self.bound().getattr("snap_elements")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "snap_elements"))?;
         x.extract()
     }
     /// Type of element to snap to.
     pub fn set_snap_elements(&self, v: HashSet<SnapElementItems>) -> PyResult<()> {
-        self.bound().setattr("snap_elements", v)
+        self.bound().setattr(intern!(self.bound().py(), "snap_elements"), v)
     }
     /// Type of element for the "Snap Base" to snap to.
     pub fn get_snap_elements_base(&self) -> PyResult<HashSet<ToolSettingsSnapElementsBase>> {
-        let x = self.bound().getattr("snap_elements_base")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "snap_elements_base"))?;
         x.extract()
     }
     /// Type of element for the "Snap Base" to snap to.
     pub fn set_snap_elements_base(&self, v: HashSet<ToolSettingsSnapElementsBase>) -> PyResult<()> {
-        self.bound().setattr("snap_elements_base", v)
+        self.bound().setattr(intern!(self.bound().py(), "snap_elements_base"), v)
     }
     /// Type of element for individual transformed elements to snap to.
     pub fn get_snap_elements_individual(&self) -> PyResult<HashSet<ToolSettingsSnapElementsIndividual>> {
-        let x = self.bound().getattr("snap_elements_individual")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "snap_elements_individual"))?;
         x.extract()
     }
     /// Type of element for individual transformed elements to snap to.
     pub fn set_snap_elements_individual(&self, v: HashSet<ToolSettingsSnapElementsIndividual>) -> PyResult<()> {
-        self.bound().setattr("snap_elements_individual", v)
+        self.bound().setattr(intern!(self.bound().py(), "snap_elements_individual"), v)
     }
     /// Number of steps to break transformation into for face nearest snapping.
     pub fn get_snap_face_nearest_steps(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("snap_face_nearest_steps")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "snap_face_nearest_steps"))?;
         x.extract()
     }
     /// Number of steps to break transformation into for face nearest snapping.
     pub fn set_snap_face_nearest_steps(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("snap_face_nearest_steps", v)
+        self.bound().setattr(intern!(self.bound().py(), "snap_face_nearest_steps"), v)
     }
     /// Snap only to target that source was initially near ("Face Nearest" only).
     pub fn get_use_snap_to_same_target(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_snap_to_same_target")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_snap_to_same_target"))?;
         x.extract()
     }
     /// Snap only to target that source was initially near ("Face Nearest" only).
     pub fn set_use_snap_to_same_target(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_snap_to_same_target", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_snap_to_same_target"), v)
     }
     /// Enable snapping when transforming keyframes.
     pub fn get_use_snap_anim(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_snap_anim")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_snap_anim"))?;
         x.extract()
     }
     /// Enable snapping when transforming keyframes.
     pub fn set_use_snap_anim(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_snap_anim", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_snap_anim"), v)
     }
     /// Enable snapping when transforming keys in the Driver Editor.
     pub fn get_use_snap_driver(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_snap_driver")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_snap_driver"))?;
         x.extract()
     }
     /// Enable snapping when transforming keys in the Driver Editor.
     pub fn set_use_snap_driver(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_snap_driver", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_snap_driver"), v)
     }
     /// Absolute time alignment when transforming keyframes.
     pub fn get_use_snap_time_absolute(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_snap_time_absolute")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_snap_time_absolute"))?;
         x.extract()
     }
     /// Absolute time alignment when transforming keyframes.
     pub fn set_use_snap_time_absolute(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_snap_time_absolute", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_snap_time_absolute"), v)
     }
     /// Snap to full values.
     pub fn get_use_snap_driver_absolute(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_snap_driver_absolute")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_snap_driver_absolute"))?;
         x.extract()
     }
     /// Snap to full values.
     pub fn set_use_snap_driver_absolute(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_snap_driver_absolute", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_snap_driver_absolute"), v)
     }
     /// Type of element to snap to.
     pub fn get_snap_anim_element(&self) -> PyResult<SnapAnimationElementItems> {
-        let x = self.bound().getattr("snap_anim_element")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "snap_anim_element"))?;
         x.extract()
     }
     /// Type of element to snap to.
     pub fn set_snap_anim_element(&self, v: SnapAnimationElementItems) -> PyResult<()> {
-        self.bound().setattr("snap_anim_element", v)
+        self.bound().setattr(intern!(self.bound().py(), "snap_anim_element"), v)
     }
     /// Snap playhead when scrubbing.
     pub fn get_use_snap_playhead(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_snap_playhead")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_snap_playhead"))?;
         x.extract()
     }
     /// Snap playhead when scrubbing.
     pub fn set_use_snap_playhead(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_snap_playhead", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_snap_playhead"), v)
     }
     /// Type of element to snap to.
     pub fn get_snap_playhead_element(&self) -> PyResult<HashSet<ToolSettingsSnapPlayheadElement>> {
-        let x = self.bound().getattr("snap_playhead_element")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "snap_playhead_element"))?;
         x.extract()
     }
     /// Type of element to snap to.
     pub fn set_snap_playhead_element(&self, v: HashSet<ToolSettingsSnapPlayheadElement>) -> PyResult<()> {
-        self.bound().setattr("snap_playhead_element", v)
+        self.bound().setattr(intern!(self.bound().py(), "snap_playhead_element"), v)
     }
     /// At which interval to snap to frames.
     pub fn get_snap_playhead_frame_step(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("snap_playhead_frame_step")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "snap_playhead_frame_step"))?;
         x.extract()
     }
     /// At which interval to snap to frames.
     pub fn set_snap_playhead_frame_step(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("snap_playhead_frame_step", v)
+        self.bound().setattr(intern!(self.bound().py(), "snap_playhead_frame_step"), v)
     }
     /// At which interval to snap to seconds.
     pub fn get_snap_playhead_second_step(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("snap_playhead_second_step")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "snap_playhead_second_step"))?;
         x.extract()
     }
     /// At which interval to snap to seconds.
     pub fn set_snap_playhead_second_step(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("snap_playhead_second_step", v)
+        self.bound().setattr(intern!(self.bound().py(), "snap_playhead_second_step"), v)
     }
     /// Maximum distance for snapping in pixels.
     pub fn get_playhead_snap_distance(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("playhead_snap_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "playhead_snap_distance"))?;
         x.extract()
     }
     /// Maximum distance for snapping in pixels.
     pub fn set_playhead_snap_distance(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("playhead_snap_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "playhead_snap_distance"), v)
     }
     /// Type of element to snap to.
     pub fn get_snap_uv_element(&self) -> PyResult<HashSet<ToolSettingsSnapUvElement>> {
-        let x = self.bound().getattr("snap_uv_element")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "snap_uv_element"))?;
         x.extract()
     }
     /// Type of element to snap to.
     pub fn set_snap_uv_element(&self, v: HashSet<ToolSettingsSnapUvElement>) -> PyResult<()> {
-        self.bound().setattr("snap_uv_element", v)
+        self.bound().setattr(intern!(self.bound().py(), "snap_uv_element"), v)
     }
     /// Which part to snap onto the target.
     pub fn get_snap_target(&self) -> PyResult<SnapSourceItems> {
-        let x = self.bound().getattr("snap_target")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "snap_target"))?;
         x.extract()
     }
     /// Which part to snap onto the target.
     pub fn set_snap_target(&self, v: SnapSourceItems) -> PyResult<()> {
-        self.bound().setattr("snap_target", v)
+        self.bound().setattr(intern!(self.bound().py(), "snap_target"), v)
     }
     /// Consider objects as whole when finding volume center.
     pub fn get_use_snap_peel_object(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_snap_peel_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_snap_peel_object"))?;
         x.extract()
     }
     /// Consider objects as whole when finding volume center.
     pub fn set_use_snap_peel_object(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_snap_peel_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_snap_peel_object"), v)
     }
     /// Exclude back facing geometry from snapping.
     pub fn get_use_snap_backface_culling(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_snap_backface_culling")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_snap_backface_culling"))?;
         x.extract()
     }
     /// Exclude back facing geometry from snapping.
     pub fn set_use_snap_backface_culling(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_snap_backface_culling", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_snap_backface_culling"), v)
     }
     /// Snap onto itself only if enabled (edit mode only).
     pub fn get_use_snap_self(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_snap_self")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_snap_self"))?;
         x.extract()
     }
     /// Snap onto itself only if enabled (edit mode only).
     pub fn set_use_snap_self(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_snap_self", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_snap_self"), v)
     }
     /// Snap onto non-active objects in edit mode (edit mode only).
     pub fn get_use_snap_edit(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_snap_edit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_snap_edit"))?;
         x.extract()
     }
     /// Snap onto non-active objects in edit mode (edit mode only).
     pub fn set_use_snap_edit(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_snap_edit", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_snap_edit"), v)
     }
     /// Snap onto objects not in edit mode (edit mode only).
     pub fn get_use_snap_nonedit(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_snap_nonedit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_snap_nonedit"))?;
         x.extract()
     }
     /// Snap onto objects not in edit mode (edit mode only).
     pub fn set_use_snap_nonedit(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_snap_nonedit", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_snap_nonedit"), v)
     }
     /// Snap only onto objects that are selectable.
     pub fn get_use_snap_selectable(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_snap_selectable")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_snap_selectable"))?;
         x.extract()
     }
     /// Snap only onto objects that are selectable.
     pub fn set_use_snap_selectable(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_snap_selectable", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_snap_selectable"), v)
     }
     /// Move is affected by snapping settings.
     pub fn get_use_snap_translate(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_snap_translate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_snap_translate"))?;
         x.extract()
     }
     /// Move is affected by snapping settings.
     pub fn set_use_snap_translate(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_snap_translate", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_snap_translate"), v)
     }
     /// Rotate is affected by the snapping settings.
     pub fn get_use_snap_rotate(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_snap_rotate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_snap_rotate"))?;
         x.extract()
     }
     /// Rotate is affected by the snapping settings.
     pub fn set_use_snap_rotate(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_snap_rotate", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_snap_rotate"), v)
     }
     /// Scale is affected by snapping settings.
     pub fn get_use_snap_scale(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_snap_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_snap_scale"))?;
         x.extract()
     }
     /// Scale is affected by snapping settings.
     pub fn set_use_snap_scale(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_snap_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_snap_scale"), v)
     }
     /// The axis used for placing the base region.
     pub fn get_plane_axis(&self) -> PyResult<AxisXyzItems> {
-        let x = self.bound().getattr("plane_axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "plane_axis"))?;
         x.extract()
     }
     /// The axis used for placing the base region.
     pub fn set_plane_axis(&self, v: AxisXyzItems) -> PyResult<()> {
-        self.bound().setattr("plane_axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "plane_axis"), v)
     }
     /// Select the closest axis when placing objects (surface overrides).
     pub fn get_plane_axis_auto(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("plane_axis_auto")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "plane_axis_auto"))?;
         x.extract()
     }
     /// Select the closest axis when placing objects (surface overrides).
     pub fn set_plane_axis_auto(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("plane_axis_auto", v)
+        self.bound().setattr(intern!(self.bound().py(), "plane_axis_auto"), v)
     }
     /// The initial depth used when placing the cursor.
     pub fn get_plane_depth(&self) -> PyResult<ToolSettingsPlaneDepth> {
-        let x = self.bound().getattr("plane_depth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "plane_depth"))?;
         x.extract()
     }
     /// The initial depth used when placing the cursor.
     pub fn set_plane_depth(&self, v: ToolSettingsPlaneDepth) -> PyResult<()> {
-        self.bound().setattr("plane_depth", v)
+        self.bound().setattr(intern!(self.bound().py(), "plane_depth"), v)
     }
     /// The initial depth used when placing the cursor.
     pub fn get_plane_orientation(&self) -> PyResult<ToolSettingsPlaneOrientation> {
-        let x = self.bound().getattr("plane_orientation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "plane_orientation"))?;
         x.extract()
     }
     /// The initial depth used when placing the cursor.
     pub fn set_plane_orientation(&self, v: ToolSettingsPlaneOrientation) -> PyResult<()> {
-        self.bound().setattr("plane_orientation", v)
+        self.bound().setattr(intern!(self.bound().py(), "plane_orientation"), v)
     }
     /// The target to use while snapping.
     pub fn get_snap_elements_tool(&self) -> PyResult<ToolSettingsSnapElementsTool> {
-        let x = self.bound().getattr("snap_elements_tool")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "snap_elements_tool"))?;
         x.extract()
     }
     /// The target to use while snapping.
     pub fn set_snap_elements_tool(&self, v: ToolSettingsSnapElementsTool) -> PyResult<()> {
-        self.bound().setattr("snap_elements_tool", v)
+        self.bound().setattr(intern!(self.bound().py(), "snap_elements_tool"), v)
     }
     /// When creating new frames, the strokes from the previous/active frame are included as the basis for the new one.
     pub fn get_use_gpencil_draw_additive(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_gpencil_draw_additive")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_gpencil_draw_additive"))?;
         x.extract()
     }
     /// When creating new frames, the strokes from the previous/active frame are included as the basis for the new one.
     pub fn set_use_gpencil_draw_additive(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_gpencil_draw_additive", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_gpencil_draw_additive"), v)
     }
     /// New strokes are drawn below of all strokes in the layer.
     pub fn get_use_gpencil_draw_onback(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_gpencil_draw_onback")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_gpencil_draw_onback"))?;
         x.extract()
     }
     /// New strokes are drawn below of all strokes in the layer.
     pub fn set_use_gpencil_draw_onback(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_gpencil_draw_onback", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_gpencil_draw_onback"), v)
     }
     /// Show compact list of colors instead of thumbnails.
     pub fn get_use_gpencil_thumbnail_list(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_gpencil_thumbnail_list")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_gpencil_thumbnail_list"))?;
         x.extract()
     }
     /// Show compact list of colors instead of thumbnails.
     pub fn set_use_gpencil_thumbnail_list(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_gpencil_thumbnail_list", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_gpencil_thumbnail_list"), v)
     }
     /// Weight data for new strokes is added according to the current vertex group and weight. If no vertex group selected, weight is not added..
     pub fn get_use_gpencil_weight_data_add(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_gpencil_weight_data_add")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_gpencil_weight_data_add"))?;
         x.extract()
     }
     /// Weight data for new strokes is added according to the current vertex group and weight. If no vertex group selected, weight is not added..
     pub fn set_use_gpencil_weight_data_add(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_gpencil_weight_data_add", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_gpencil_weight_data_add"), v)
     }
     /// Join the last drawn stroke with previous strokes in the active layer by distance.
     pub fn get_use_gpencil_automerge_strokes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_gpencil_automerge_strokes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_gpencil_automerge_strokes"))?;
         x.extract()
     }
     /// Join the last drawn stroke with previous strokes in the active layer by distance.
     pub fn set_use_gpencil_automerge_strokes(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_gpencil_automerge_strokes", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_gpencil_automerge_strokes"), v)
     }
     /// Settings for stroke sculpting tools and brushes.
     pub fn get_gpencil_sculpt(&self) -> PyResult<GPencilSculptSettings<'py>> {
-        let x = self.bound().getattr("gpencil_sculpt")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gpencil_sculpt"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.gpencil_sculpt: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -787,364 +788,364 @@ impl<'py> ToolSettings<'py> {
     }
     /// Settings for Grease Pencil interpolation tools.
     pub fn get_gpencil_interpolate(&self) -> PyResult<GPencilInterpolateSettings<'py>> {
-        let x = self.bound().getattr("gpencil_interpolate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gpencil_interpolate"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.gpencil_interpolate: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_gpencil_stroke_placement_view3d(&self) -> PyResult<ToolSettingsGpencilStrokePlacementView3D> {
-        let x = self.bound().getattr("gpencil_stroke_placement_view3d")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gpencil_stroke_placement_view3d"))?;
         x.extract()
     }
     pub fn set_gpencil_stroke_placement_view3d(&self, v: ToolSettingsGpencilStrokePlacementView3D) -> PyResult<()> {
-        self.bound().setattr("gpencil_stroke_placement_view3d", v)
+        self.bound().setattr(intern!(self.bound().py(), "gpencil_stroke_placement_view3d"), v)
     }
     pub fn get_gpencil_stroke_snap_mode(&self) -> PyResult<ToolSettingsGpencilStrokeSnapMode> {
-        let x = self.bound().getattr("gpencil_stroke_snap_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gpencil_stroke_snap_mode"))?;
         x.extract()
     }
     pub fn set_gpencil_stroke_snap_mode(&self, v: ToolSettingsGpencilStrokeSnapMode) -> PyResult<()> {
-        self.bound().setattr("gpencil_stroke_snap_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "gpencil_stroke_snap_mode"), v)
     }
     /// Offset along the normal when drawing on surfaces.
     pub fn get_gpencil_surface_offset(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("gpencil_surface_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gpencil_surface_offset"))?;
         x.extract()
     }
     /// Offset along the normal when drawing on surfaces.
     pub fn set_gpencil_surface_offset(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("gpencil_surface_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "gpencil_surface_offset"), v)
     }
     /// Project the strokes only onto selected objects.
     pub fn get_use_gpencil_project_only_selected(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_gpencil_project_only_selected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_gpencil_project_only_selected"))?;
         x.extract()
     }
     /// Project the strokes only onto selected objects.
     pub fn set_use_gpencil_project_only_selected(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_gpencil_project_only_selected", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_gpencil_project_only_selected"), v)
     }
     pub fn get_gpencil_selectmode_edit(&self) -> PyResult<GreasePencilSelectmodeItems> {
-        let x = self.bound().getattr("gpencil_selectmode_edit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gpencil_selectmode_edit"))?;
         x.extract()
     }
     pub fn set_gpencil_selectmode_edit(&self, v: GreasePencilSelectmodeItems) -> PyResult<()> {
-        self.bound().setattr("gpencil_selectmode_edit", v)
+        self.bound().setattr(intern!(self.bound().py(), "gpencil_selectmode_edit"), v)
     }
     /// Only sculpt selected stroke points.
     pub fn get_use_gpencil_select_mask_point(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_gpencil_select_mask_point")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_gpencil_select_mask_point"))?;
         x.extract()
     }
     /// Only sculpt selected stroke points.
     pub fn set_use_gpencil_select_mask_point(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_gpencil_select_mask_point", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_gpencil_select_mask_point"), v)
     }
     /// Only sculpt selected strokes.
     pub fn get_use_gpencil_select_mask_stroke(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_gpencil_select_mask_stroke")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_gpencil_select_mask_stroke"))?;
         x.extract()
     }
     /// Only sculpt selected strokes.
     pub fn set_use_gpencil_select_mask_stroke(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_gpencil_select_mask_stroke", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_gpencil_select_mask_stroke"), v)
     }
     /// Only sculpt selected stroke points between other strokes.
     pub fn get_use_gpencil_select_mask_segment(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_gpencil_select_mask_segment")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_gpencil_select_mask_segment"))?;
         x.extract()
     }
     /// Only sculpt selected stroke points between other strokes.
     pub fn set_use_gpencil_select_mask_segment(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_gpencil_select_mask_segment", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_gpencil_select_mask_segment"), v)
     }
     /// Only paint selected stroke points.
     pub fn get_use_gpencil_vertex_select_mask_point(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_gpencil_vertex_select_mask_point")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_gpencil_vertex_select_mask_point"))?;
         x.extract()
     }
     /// Only paint selected stroke points.
     pub fn set_use_gpencil_vertex_select_mask_point(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_gpencil_vertex_select_mask_point", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_gpencil_vertex_select_mask_point"), v)
     }
     /// Only paint selected strokes.
     pub fn get_use_gpencil_vertex_select_mask_stroke(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_gpencil_vertex_select_mask_stroke")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_gpencil_vertex_select_mask_stroke"))?;
         x.extract()
     }
     /// Only paint selected strokes.
     pub fn set_use_gpencil_vertex_select_mask_stroke(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_gpencil_vertex_select_mask_stroke", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_gpencil_vertex_select_mask_stroke"), v)
     }
     /// Only paint selected stroke points between other strokes.
     pub fn get_use_gpencil_vertex_select_mask_segment(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_gpencil_vertex_select_mask_segment")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_gpencil_vertex_select_mask_segment"))?;
         x.extract()
     }
     /// Only paint selected stroke points between other strokes.
     pub fn set_use_gpencil_vertex_select_mask_segment(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_gpencil_vertex_select_mask_segment", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_gpencil_vertex_select_mask_segment"), v)
     }
     /// Enable multi-frame editing.
     pub fn get_use_grease_pencil_multi_frame_editing(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_grease_pencil_multi_frame_editing")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_grease_pencil_multi_frame_editing"))?;
         x.extract()
     }
     /// Enable multi-frame editing.
     pub fn set_use_grease_pencil_multi_frame_editing(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_grease_pencil_multi_frame_editing", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_grease_pencil_multi_frame_editing"), v)
     }
     pub fn get_annotation_stroke_placement_view2d(&self) -> PyResult<ToolSettingsAnnotationStrokePlacementView2D> {
-        let x = self.bound().getattr("annotation_stroke_placement_view2d")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "annotation_stroke_placement_view2d"))?;
         x.extract()
     }
     pub fn set_annotation_stroke_placement_view2d(&self, v: ToolSettingsAnnotationStrokePlacementView2D) -> PyResult<()> {
-        self.bound().setattr("annotation_stroke_placement_view2d", v)
+        self.bound().setattr(intern!(self.bound().py(), "annotation_stroke_placement_view2d"), v)
     }
     /// How annotation strokes are orientated in 3D space.
     pub fn get_annotation_stroke_placement_view3d(&self) -> PyResult<ToolSettingsAnnotationStrokePlacementView3D> {
-        let x = self.bound().getattr("annotation_stroke_placement_view3d")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "annotation_stroke_placement_view3d"))?;
         x.extract()
     }
     /// How annotation strokes are orientated in 3D space.
     pub fn set_annotation_stroke_placement_view3d(&self, v: ToolSettingsAnnotationStrokePlacementView3D) -> PyResult<()> {
-        self.bound().setattr("annotation_stroke_placement_view3d", v)
+        self.bound().setattr(intern!(self.bound().py(), "annotation_stroke_placement_view3d"), v)
     }
     /// Only use the first and last parts of the stroke for snapping.
     pub fn get_use_annotation_stroke_endpoints(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_annotation_stroke_endpoints")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_annotation_stroke_endpoints"))?;
         x.extract()
     }
     /// Only use the first and last parts of the stroke for snapping.
     pub fn set_use_annotation_stroke_endpoints(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_annotation_stroke_endpoints", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_annotation_stroke_endpoints"), v)
     }
     /// Project the strokes only onto selected objects.
     pub fn get_use_annotation_project_only_selected(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_annotation_project_only_selected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_annotation_project_only_selected"))?;
         x.extract()
     }
     /// Project the strokes only onto selected objects.
     pub fn set_use_annotation_project_only_selected(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_annotation_project_only_selected", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_annotation_project_only_selected"), v)
     }
     /// Thickness of annotation strokes.
     pub fn get_annotation_thickness(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("annotation_thickness")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "annotation_thickness"))?;
         x.extract()
     }
     /// Thickness of annotation strokes.
     pub fn set_annotation_thickness(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("annotation_thickness", v)
+        self.bound().setattr(intern!(self.bound().py(), "annotation_thickness"), v)
     }
     /// Automatic keyframe insertion for objects, bones and masks.
     pub fn get_use_keyframe_insert_auto(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_keyframe_insert_auto")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_keyframe_insert_auto"))?;
         x.extract()
     }
     /// Automatic keyframe insertion for objects, bones and masks.
     pub fn set_use_keyframe_insert_auto(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_keyframe_insert_auto", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_keyframe_insert_auto"), v)
     }
     /// Mode of automatic keyframe insertion for objects, bones and masks.
     pub fn get_auto_keying_mode(&self) -> PyResult<ToolSettingsAutoKeyingMode> {
-        let x = self.bound().getattr("auto_keying_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "auto_keying_mode"))?;
         x.extract()
     }
     /// Mode of automatic keyframe insertion for objects, bones and masks.
     pub fn set_auto_keying_mode(&self, v: ToolSettingsAutoKeyingMode) -> PyResult<()> {
-        self.bound().setattr("auto_keying_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "auto_keying_mode"), v)
     }
     /// Add a new NLA Track + Strip for every loop/pass made over the animation to allow non-destructive tweaking.
     pub fn get_use_record_with_nla(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_record_with_nla")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_record_with_nla"))?;
         x.extract()
     }
     /// Add a new NLA Track + Strip for every loop/pass made over the animation to allow non-destructive tweaking.
     pub fn set_use_record_with_nla(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_record_with_nla", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_record_with_nla"), v)
     }
     /// Automatic keyframe insertion using active Keying Set only.
     pub fn get_use_keyframe_insert_keyingset(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_keyframe_insert_keyingset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_keyframe_insert_keyingset"))?;
         x.extract()
     }
     /// Automatic keyframe insertion using active Keying Set only.
     pub fn set_use_keyframe_insert_keyingset(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_keyframe_insert_keyingset", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_keyframe_insert_keyingset"), v)
     }
     /// For channels with cyclic extrapolation, keyframe insertion is automatically remapped inside the cycle time range, and keeps ends in sync. Curves newly added to actions with a Manual Frame Range and Cyclic Animation are automatically made cyclic..
     pub fn get_use_keyframe_cycle_aware(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_keyframe_cycle_aware")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_keyframe_cycle_aware"))?;
         x.extract()
     }
     /// For channels with cyclic extrapolation, keyframe insertion is automatically remapped inside the cycle time range, and keeps ends in sync. Curves newly added to actions with a Manual Frame Range and Cyclic Animation are automatically made cyclic..
     pub fn set_use_keyframe_cycle_aware(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_keyframe_cycle_aware", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_keyframe_cycle_aware"), v)
     }
     /// Type of keyframes to create when inserting keyframes.
     pub fn get_keyframe_type(&self) -> PyResult<BeztripleKeyframeTypeItems> {
-        let x = self.bound().getattr("keyframe_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_type"))?;
         x.extract()
     }
     /// Type of keyframes to create when inserting keyframes.
     pub fn set_keyframe_type(&self, v: BeztripleKeyframeTypeItems) -> PyResult<()> {
-        self.bound().setattr("keyframe_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_type"), v)
     }
     /// Object to mirror over. Leave empty and name a bone to always mirror over that bone of the active armature.
     pub fn get_anim_mirror_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("anim_mirror_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "anim_mirror_object"))?;
         x.extract()
     }
     /// Object to mirror over. Leave empty and name a bone to always mirror over that bone of the active armature.
     pub fn set_anim_mirror_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("anim_mirror_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "anim_mirror_object"), v)
     }
     /// Bone to use for the mirroring.
     pub fn get_anim_mirror_bone(&self) -> PyResult<String> {
-        let x = self.bound().getattr("anim_mirror_bone")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "anim_mirror_bone"))?;
         x.extract()
     }
     /// Bone to use for the mirroring.
     pub fn set_anim_mirror_bone(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("anim_mirror_bone", v)
+        self.bound().setattr(intern!(self.bound().py(), "anim_mirror_bone"), v)
     }
     /// Object to which matrices are made relative.
     pub fn get_anim_relative_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("anim_relative_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "anim_relative_object"))?;
         x.extract()
     }
     /// Object to which matrices are made relative.
     pub fn set_anim_relative_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("anim_relative_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "anim_relative_object"), v)
     }
     /// Create location keys when fixing to the scene camera.
     pub fn get_anim_fix_to_cam_use_loc(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("anim_fix_to_cam_use_loc")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "anim_fix_to_cam_use_loc"))?;
         x.extract()
     }
     /// Create location keys when fixing to the scene camera.
     pub fn set_anim_fix_to_cam_use_loc(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("anim_fix_to_cam_use_loc", v)
+        self.bound().setattr(intern!(self.bound().py(), "anim_fix_to_cam_use_loc"), v)
     }
     /// Create rotation keys when fixing to the scene camera.
     pub fn get_anim_fix_to_cam_use_rot(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("anim_fix_to_cam_use_rot")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "anim_fix_to_cam_use_rot"))?;
         x.extract()
     }
     /// Create rotation keys when fixing to the scene camera.
     pub fn set_anim_fix_to_cam_use_rot(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("anim_fix_to_cam_use_rot", v)
+        self.bound().setattr(intern!(self.bound().py(), "anim_fix_to_cam_use_rot"), v)
     }
     /// Create scale keys when fixing to the scene camera.
     pub fn get_anim_fix_to_cam_use_scale(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("anim_fix_to_cam_use_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "anim_fix_to_cam_use_scale"))?;
         x.extract()
     }
     /// Create scale keys when fixing to the scene camera.
     pub fn set_anim_fix_to_cam_use_scale(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("anim_fix_to_cam_use_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "anim_fix_to_cam_use_scale"), v)
     }
     /// UV selection and display mode.
     pub fn get_uv_select_mode(&self) -> PyResult<MeshSelectModeUvItems> {
-        let x = self.bound().getattr("uv_select_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "uv_select_mode"))?;
         x.extract()
     }
     /// UV selection and display mode.
     pub fn set_uv_select_mode(&self, v: MeshSelectModeUvItems) -> PyResult<()> {
-        self.bound().setattr("uv_select_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "uv_select_mode"), v)
     }
     /// Method for extending UV vertex selection.
     pub fn get_uv_sticky_select_mode(&self) -> PyResult<ToolSettingsUvStickySelectMode> {
-        let x = self.bound().getattr("uv_sticky_select_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "uv_sticky_select_mode"))?;
         x.extract()
     }
     /// Method for extending UV vertex selection.
     pub fn set_uv_sticky_select_mode(&self, v: ToolSettingsUvStickySelectMode) -> PyResult<()> {
-        self.bound().setattr("uv_sticky_select_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "uv_sticky_select_mode"), v)
     }
     /// Keep UV and edit mode mesh selection in sync.
     pub fn get_use_uv_select_sync(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_uv_select_sync")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_uv_select_sync"))?;
         x.extract()
     }
     /// Keep UV and edit mode mesh selection in sync.
     pub fn set_use_uv_select_sync(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_uv_select_sync", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_uv_select_sync"), v)
     }
     /// Island selection.
     pub fn get_use_uv_select_island(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_uv_select_island")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_uv_select_island"))?;
         x.extract()
     }
     /// Island selection.
     pub fn set_use_uv_select_island(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_uv_select_island", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_uv_select_island"), v)
     }
     /// Display only faces with the currently displayed image assigned.
     pub fn get_show_uv_local_view(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_uv_local_view")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_uv_local_view"))?;
         x.extract()
     }
     /// Display only faces with the currently displayed image assigned.
     pub fn set_show_uv_local_view(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_uv_local_view", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_uv_local_view"), v)
     }
     /// Custom defined region.
     pub fn get_use_uv_custom_region(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_uv_custom_region")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_uv_custom_region"))?;
         x.extract()
     }
     /// Custom defined region.
     pub fn set_use_uv_custom_region(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_uv_custom_region", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_uv_custom_region"), v)
     }
     /// Which mesh elements selection works on.
     pub fn get_mesh_select_mode(&self) -> PyResult<[bool; 3]> {
-        let x = self.bound().getattr("mesh_select_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mesh_select_mode"))?;
         x.extract()
     }
     /// Which mesh elements selection works on.
     pub fn set_mesh_select_mode(&self, v: [bool; 3]) -> PyResult<()> {
-        self.bound().setattr("mesh_select_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mesh_select_mode"), v)
     }
     /// Weight to assign in vertex groups.
     pub fn get_vertex_group_weight(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("vertex_group_weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group_weight"))?;
         x.extract()
     }
     /// Weight to assign in vertex groups.
     pub fn set_vertex_group_weight(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("vertex_group_weight", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group_weight"), v)
     }
     /// Changing edge seams recalculates UV unwrap.
     pub fn get_use_edge_path_live_unwrap(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_edge_path_live_unwrap")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_edge_path_live_unwrap"))?;
         x.extract()
     }
     /// Changing edge seams recalculates UV unwrap.
     pub fn set_use_edge_path_live_unwrap(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_edge_path_live_unwrap", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_edge_path_live_unwrap"), v)
     }
     /// Normal vector used to copy, add or multiply.
     pub fn get_normal_vector(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("normal_vector")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "normal_vector"))?;
         x.extract()
     }
     /// Normal vector used to copy, add or multiply.
     pub fn set_normal_vector(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("normal_vector", v)
+        self.bound().setattr(intern!(self.bound().py(), "normal_vector"), v)
     }
     pub fn get_curve_paint_settings(&self) -> PyResult<CurvePaintSettings<'py>> {
-        let x = self.bound().getattr("curve_paint_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "curve_paint_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.curve_paint_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_statvis(&self) -> PyResult<MeshStatVis<'py>> {
-        let x = self.bound().getattr("statvis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "statvis"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.statvis: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -1152,14 +1153,14 @@ impl<'py> ToolSettings<'py> {
     }
     /// Used for defining a profile's path.
     pub fn get_custom_bevel_profile_preset(&self) -> PyResult<CurveProfile<'py>> {
-        let x = self.bound().getattr("custom_bevel_profile_preset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "custom_bevel_profile_preset"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.custom_bevel_profile_preset: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_sequencer_tool_settings(&self) -> PyResult<SequencerToolSettings<'py>> {
-        let x = self.bound().getattr("sequencer_tool_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sequencer_tool_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.sequencer_tool_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

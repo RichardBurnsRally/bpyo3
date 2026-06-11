@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,57 +22,57 @@ impl<'py> IsModifier<'py> for MeshToVolumeModifier<'py> {}
 impl<'py> MeshToVolumeModifier<'py> {
     /// Object.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object"))?;
         x.extract()
     }
     /// Object.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("object", v)
+        self.bound().setattr(intern!(self.bound().py(), "object"), v)
     }
     /// Mode for how the desired voxel size is specified.
     pub fn get_resolution_mode(&self) -> PyResult<MeshToVolumeModifierResolutionMode> {
-        let x = self.bound().getattr("resolution_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "resolution_mode"))?;
         x.extract()
     }
     /// Mode for how the desired voxel size is specified.
     pub fn set_resolution_mode(&self, v: MeshToVolumeModifierResolutionMode) -> PyResult<()> {
-        self.bound().setattr("resolution_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "resolution_mode"), v)
     }
     /// Smaller values result in a higher resolution output.
     pub fn get_voxel_size(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("voxel_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "voxel_size"))?;
         x.extract()
     }
     /// Smaller values result in a higher resolution output.
     pub fn set_voxel_size(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("voxel_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "voxel_size"), v)
     }
     /// Approximate number of voxels along one axis.
     pub fn get_voxel_amount(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("voxel_amount")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "voxel_amount"))?;
         x.extract()
     }
     /// Approximate number of voxels along one axis.
     pub fn set_voxel_amount(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("voxel_amount", v)
+        self.bound().setattr(intern!(self.bound().py(), "voxel_amount"), v)
     }
     /// Width of the gradient inside of the mesh.
     pub fn get_interior_band_width(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("interior_band_width")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "interior_band_width"))?;
         x.extract()
     }
     /// Width of the gradient inside of the mesh.
     pub fn set_interior_band_width(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("interior_band_width", v)
+        self.bound().setattr(intern!(self.bound().py(), "interior_band_width"), v)
     }
     /// Density of the new volume.
     pub fn get_density(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("density")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "density"))?;
         x.extract()
     }
     /// Density of the new volume.
     pub fn set_density(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("density", v)
+        self.bound().setattr(intern!(self.bound().py(), "density"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for MeshToVolumeModifier<'py> {

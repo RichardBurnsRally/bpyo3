@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,160 +22,160 @@ bpy_struct!(
 impl<'py> IsSpace<'py> for SpaceGraphEditor<'py> {}
 impl<'py> SpaceGraphEditor<'py> {
     pub fn get_show_region_footer(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_footer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_footer"))?;
         x.extract()
     }
     pub fn set_show_region_footer(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_footer", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_footer"), v)
     }
     pub fn get_show_region_channels(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_channels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_channels"))?;
         x.extract()
     }
     pub fn set_show_region_channels(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_channels", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_channels"), v)
     }
     pub fn get_show_region_ui(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_ui")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_ui"))?;
         x.extract()
     }
     pub fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_ui", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_ui"), v)
     }
     pub fn get_show_region_hud(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_hud")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_hud"))?;
         x.extract()
     }
     pub fn set_show_region_hud(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_hud", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_hud"), v)
     }
     /// Editing context being displayed.
     pub fn get_mode(&self) -> PyResult<SpaceGraphModeItems> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// Editing context being displayed.
     pub fn set_mode(&self, v: SpaceGraphModeItems) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
     /// Show timing as a timecode instead of frames.
     pub fn get_show_seconds(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_seconds")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_seconds"))?;
         x.extract()
     }
     /// Show timing as a timecode instead of frames.
     pub fn set_show_seconds(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_seconds", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_seconds"), v)
     }
     /// Show sliders beside F-Curve channels.
     pub fn get_show_sliders(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_sliders")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_sliders"))?;
         x.extract()
     }
     /// Show sliders beside F-Curve channels.
     pub fn set_show_sliders(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_sliders", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_sliders"), v)
     }
     /// Show handles of Bézier control points.
     pub fn get_show_handles(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_handles")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_handles"))?;
         x.extract()
     }
     /// Show handles of Bézier control points.
     pub fn set_show_handles(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_handles", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_handles"), v)
     }
     /// Automatically locks the movement of keyframes to the dominant axis.
     pub fn get_use_auto_lock_translation_axis(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_auto_lock_translation_axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_auto_lock_translation_axis"))?;
         x.extract()
     }
     /// Automatically locks the movement of keyframes to the dominant axis.
     pub fn set_use_auto_lock_translation_axis(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_auto_lock_translation_axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_auto_lock_translation_axis"), v)
     }
     /// Only show and edit handles of selected keyframes.
     pub fn get_use_only_selected_keyframe_handles(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_only_selected_keyframe_handles")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_only_selected_keyframe_handles"))?;
         x.extract()
     }
     /// Only show and edit handles of selected keyframes.
     pub fn set_use_only_selected_keyframe_handles(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_only_selected_keyframe_handles", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_only_selected_keyframe_handles"), v)
     }
     /// If any exists, show markers in a separate row at the bottom of the editor.
     pub fn get_show_markers(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_markers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_markers"))?;
         x.extract()
     }
     /// If any exists, show markers in a separate row at the bottom of the editor.
     pub fn set_show_markers(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_markers", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_markers"), v)
     }
     pub fn get_show_extrapolation(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_extrapolation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_extrapolation"))?;
         x.extract()
     }
     pub fn set_show_extrapolation(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_extrapolation", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_extrapolation"), v)
     }
     /// Automatically merge nearby keyframes.
     pub fn get_use_auto_merge_keyframes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_auto_merge_keyframes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_auto_merge_keyframes"))?;
         x.extract()
     }
     /// Automatically merge nearby keyframes.
     pub fn set_use_auto_merge_keyframes(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_auto_merge_keyframes", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_auto_merge_keyframes"), v)
     }
     /// When transforming keyframes, changes to the animation data are flushed to other views.
     pub fn get_use_realtime_update(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_realtime_update")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_realtime_update"))?;
         x.extract()
     }
     /// When transforming keyframes, changes to the animation data are flushed to other views.
     pub fn set_use_realtime_update(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_realtime_update", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_realtime_update"), v)
     }
     /// Show 2D cursor.
     pub fn get_show_cursor(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_cursor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_cursor"))?;
         x.extract()
     }
     /// Show 2D cursor.
     pub fn set_show_cursor(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_cursor", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_cursor"), v)
     }
     /// Graph Editor 2D-Value cursor - X-Value component.
     pub fn get_cursor_position_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("cursor_position_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cursor_position_x"))?;
         x.extract()
     }
     /// Graph Editor 2D-Value cursor - X-Value component.
     pub fn set_cursor_position_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("cursor_position_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "cursor_position_x"), v)
     }
     /// Graph Editor 2D-Value cursor - Y-Value component.
     pub fn get_cursor_position_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("cursor_position_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cursor_position_y"))?;
         x.extract()
     }
     /// Graph Editor 2D-Value cursor - Y-Value component.
     pub fn set_cursor_position_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("cursor_position_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "cursor_position_y"), v)
     }
     /// Pivot center for rotation/scaling.
     pub fn get_pivot_point(&self) -> PyResult<SpaceGraphEditorPivotPoint> {
-        let x = self.bound().getattr("pivot_point")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pivot_point"))?;
         x.extract()
     }
     /// Pivot center for rotation/scaling.
     pub fn set_pivot_point(&self, v: SpaceGraphEditorPivotPoint) -> PyResult<()> {
-        self.bound().setattr("pivot_point", v)
+        self.bound().setattr(intern!(self.bound().py(), "pivot_point"), v)
     }
     /// Settings for filtering animation data.
     pub fn get_dopesheet(&self) -> PyResult<DopeSheet<'py>> {
-        let x = self.bound().getattr("dopesheet")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "dopesheet"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.dopesheet: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -182,25 +183,25 @@ impl<'py> SpaceGraphEditor<'py> {
     }
     /// Graph Editor instance has some ghost curves stored.
     pub fn get_has_ghost_curves(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("has_ghost_curves")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_ghost_curves"))?;
         x.extract()
     }
     /// Display curves in normalized range from -1 to 1, for easier editing of multiple curves with different ranges.
     pub fn get_use_normalization(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_normalization")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_normalization"))?;
         x.extract()
     }
     /// Display curves in normalized range from -1 to 1, for easier editing of multiple curves with different ranges.
     pub fn set_use_normalization(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_normalization", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_normalization"), v)
     }
     /// Automatically recalculate curve normalization on every curve edit.
     pub fn get_use_auto_normalization(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_auto_normalization")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_auto_normalization"))?;
         x.extract()
     }
     /// Automatically recalculate curve normalization on every curve edit.
     pub fn set_use_auto_normalization(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_auto_normalization", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_auto_normalization"), v)
     }
 }

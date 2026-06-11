@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,41 +24,41 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeMenuSwitch<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMenuSwitch<'py> {}
 impl<'py> GeometryNodeMenuSwitch<'py> {
     pub fn get_enum_items(&self) -> PyResult<NodeMenuSwitchItems<'py>> {
-        let x = self.bound().getattr("enum_items")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "enum_items"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn get_active_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_index"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn set_active_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_index"), v)
     }
     /// Active item.
     pub fn get_active_item(&self) -> PyResult<Option<NodeEnumItem<'py>>> {
-        let x = self.bound().getattr("active_item")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_item"))?;
         x.extract()
     }
     /// Active item.
     pub fn set_active_item(&self, v: Option<&NodeEnumItem<'py>>) -> PyResult<()> {
-        self.bound().setattr("active_item", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_item"), v)
     }
     /// The enum definition can now be accessed directly on the node. This exists for backward compatibility..
     pub fn get_enum_definition(&self) -> PyResult<SomeNode<'py>> {
-        let x = self.bound().getattr("enum_definition")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "enum_definition"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.enum_definition: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
-        let x = self.bound().getattr("data_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "data_type"))?;
         x.extract()
     }
     pub fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
-        self.bound().setattr("data_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "data_type"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

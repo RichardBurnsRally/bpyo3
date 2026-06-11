@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,79 +24,79 @@ impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_Blueprint<'py> 
 impl<'py> LineStyleGeometryModifier_Blueprint<'py> {
     /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Enable or disable this modifier during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use"))?;
         x.extract()
     }
     /// Enable or disable this modifier during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use", v)
+        self.bound().setattr(intern!(self.bound().py(), "use"), v)
     }
     /// True if the modifier tab is expanded.
     pub fn get_expanded(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("expanded")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "expanded"))?;
         x.extract()
     }
     /// True if the modifier tab is expanded.
     pub fn set_expanded(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("expanded", v)
+        self.bound().setattr(intern!(self.bound().py(), "expanded"), v)
     }
     /// Select the shape of blueprint contour strokes.
     pub fn get_shape(&self) -> PyResult<LineStyleGeometryModifier_BlueprintShape> {
-        let x = self.bound().getattr("shape")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shape"))?;
         x.extract()
     }
     /// Select the shape of blueprint contour strokes.
     pub fn set_shape(&self, v: LineStyleGeometryModifier_BlueprintShape) -> PyResult<()> {
-        self.bound().setattr("shape", v)
+        self.bound().setattr(intern!(self.bound().py(), "shape"), v)
     }
     /// Number of rounds in contour strokes.
     pub fn get_rounds(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("rounds")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rounds"))?;
         x.extract()
     }
     /// Number of rounds in contour strokes.
     pub fn set_rounds(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("rounds", v)
+        self.bound().setattr(intern!(self.bound().py(), "rounds"), v)
     }
     /// Amount of backbone stretching.
     pub fn get_backbone_length(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("backbone_length")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "backbone_length"))?;
         x.extract()
     }
     /// Amount of backbone stretching.
     pub fn set_backbone_length(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("backbone_length", v)
+        self.bound().setattr(intern!(self.bound().py(), "backbone_length"), v)
     }
     /// Randomness of the radius.
     pub fn get_random_radius(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("random_radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "random_radius"))?;
         x.extract()
     }
     /// Randomness of the radius.
     pub fn set_random_radius(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("random_radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "random_radius"), v)
     }
     /// Randomness of the center.
     pub fn get_random_center(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("random_center")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "random_center"))?;
         x.extract()
     }
     /// Randomness of the center.
     pub fn set_random_center(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("random_center", v)
+        self.bound().setattr(intern!(self.bound().py(), "random_center"), v)
     }
     /// Randomness of the backbone stretching.
     pub fn get_random_backbone(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("random_backbone")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "random_backbone"))?;
         x.extract()
     }
     /// Randomness of the backbone stretching.
     pub fn set_random_backbone(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("random_backbone", v)
+        self.bound().setattr(intern!(self.bound().py(), "random_backbone"), v)
     }
 }

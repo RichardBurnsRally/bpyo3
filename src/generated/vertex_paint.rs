@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,11 +23,11 @@ impl<'py> IsPaint<'py> for VertexPaint<'py> {}
 impl<'py> VertexPaint<'py> {
     /// Restrict painting to vertices in the group.
     pub fn get_use_group_restrict(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_group_restrict")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_group_restrict"))?;
         x.extract()
     }
     /// Restrict painting to vertices in the group.
     pub fn set_use_group_restrict(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_group_restrict", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_group_restrict"), v)
     }
 }

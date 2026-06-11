@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -148,7 +149,7 @@ bpy_struct!(
 impl<'py> LayerCollection<'py> {
     /// Collection this layer collection is wrapping.
     pub fn get_collection(&self) -> PyResult<Collection<'py>> {
-        let x = self.bound().getattr("collection")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "collection"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.collection: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -156,53 +157,53 @@ impl<'py> LayerCollection<'py> {
     }
     /// Name of this layer collection (same as its collection one).
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Layer collection children.
     pub fn get_children(&self) -> PyResult<BpyPropCollection<'py, LayerCollection<'py>>> {
-        let x = self.bound().getattr("children")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "children"))?;
         x.extract()
     }
     /// Exclude from view layer.
     pub fn get_exclude(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("exclude")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "exclude"))?;
         x.extract()
     }
     /// Exclude from view layer.
     pub fn set_exclude(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("exclude", v)
+        self.bound().setattr(intern!(self.bound().py(), "exclude"), v)
     }
     /// Mask out objects in collection from view layer.
     pub fn get_holdout(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("holdout")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "holdout"))?;
         x.extract()
     }
     /// Mask out objects in collection from view layer.
     pub fn set_holdout(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("holdout", v)
+        self.bound().setattr(intern!(self.bound().py(), "holdout"), v)
     }
     /// Objects in collection only contribute indirectly (through shadows and reflections) in the view layer.
     pub fn get_indirect_only(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("indirect_only")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "indirect_only"))?;
         x.extract()
     }
     /// Objects in collection only contribute indirectly (through shadows and reflections) in the view layer.
     pub fn set_indirect_only(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("indirect_only", v)
+        self.bound().setattr(intern!(self.bound().py(), "indirect_only"), v)
     }
     /// Temporarily hide in viewport.
     pub fn get_hide_viewport(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide_viewport")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide_viewport"))?;
         x.extract()
     }
     /// Temporarily hide in viewport.
     pub fn set_hide_viewport(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide_viewport", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide_viewport"), v)
     }
     /// Whether this collection is visible for the view layer, take into account the collection parent.
     pub fn get_is_visible(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_visible")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_visible"))?;
         x.extract()
     }
     /// Whether this collection is visible, take into account the collection parent and the viewport.
@@ -213,7 +214,7 @@ impl<'py> LayerCollection<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("visible_get", args, None)?;
+        let result = self.bound().call_method(intern!(py, "visible_get"), args, None)?;
         Ok(result.extract()?)
     }
     pub fn has_objects(
@@ -223,7 +224,7 @@ impl<'py> LayerCollection<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("has_objects", args, None)?;
+        let result = self.bound().call_method(intern!(py, "has_objects"), args, None)?;
         Ok(result.extract()?)
     }
     pub fn has_selected_objects(
@@ -235,7 +236,7 @@ impl<'py> LayerCollection<'py> {
         let args = (
             view_layer,
         );
-        let result = self.bound().call_method("has_selected_objects", args, None)?;
+        let result = self.bound().call_method(intern!(py, "has_selected_objects"), args, None)?;
         Ok(result.extract()?)
     }
 }

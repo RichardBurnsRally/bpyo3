@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -118,29 +119,29 @@ bpy_struct!(
 impl<'py> MaskSplinePointUW<'py> {
     /// U coordinate of point along spline segment.
     pub fn get_u(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("u")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "u"))?;
         x.extract()
     }
     /// U coordinate of point along spline segment.
     pub fn set_u(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("u", v)
+        self.bound().setattr(intern!(self.bound().py(), "u"), v)
     }
     /// Weight of feather point.
     pub fn get_weight(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "weight"))?;
         x.extract()
     }
     /// Weight of feather point.
     pub fn set_weight(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("weight", v)
+        self.bound().setattr(intern!(self.bound().py(), "weight"), v)
     }
     /// Selection status.
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     /// Selection status.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -29,7 +30,7 @@ impl<'py> CollectionChildren<'py> {
         let args = (
             child,
         );
-        let result = self.bound().call_method("link", args, None)?;
+        let result = self.bound().call_method(intern!(py, "link"), args, None)?;
         Ok(())
     }
     /// Remove this child collection from a collection.
@@ -42,7 +43,7 @@ impl<'py> CollectionChildren<'py> {
         let args = (
             child,
         );
-        let result = self.bound().call_method("unlink", args, None)?;
+        let result = self.bound().call_method(intern!(py, "unlink"), args, None)?;
         Ok(())
     }
 }

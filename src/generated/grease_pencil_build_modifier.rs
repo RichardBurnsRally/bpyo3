@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,293 +23,293 @@ impl<'py> IsModifier<'py> for GreasePencilBuildModifier<'py> {}
 impl<'py> GreasePencilBuildModifier<'py> {
     /// Layer name.
     pub fn get_tree_node_filter(&self) -> PyResult<String> {
-        let x = self.bound().getattr("tree_node_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tree_node_filter"))?;
         x.extract()
     }
     /// Layer name.
     pub fn set_tree_node_filter(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("tree_node_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "tree_node_filter"), v)
     }
     /// Use layer pass filter.
     pub fn get_use_layer_pass_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_layer_pass_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_layer_pass_filter"))?;
         x.extract()
     }
     /// Use layer pass filter.
     pub fn set_use_layer_pass_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_layer_pass_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_layer_pass_filter"), v)
     }
     /// Layer pass filter.
     pub fn get_layer_pass_filter(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("layer_pass_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "layer_pass_filter"))?;
         x.extract()
     }
     /// Layer pass filter.
     pub fn set_layer_pass_filter(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("layer_pass_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "layer_pass_filter"), v)
     }
     /// Invert layer filter.
     pub fn get_invert_layer_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_layer_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_layer_filter"))?;
         x.extract()
     }
     /// Invert layer filter.
     pub fn set_invert_layer_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_layer_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_layer_filter"), v)
     }
     /// Invert layer pass filter.
     pub fn get_invert_layer_pass_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_layer_pass_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_layer_pass_filter"))?;
         x.extract()
     }
     /// Invert layer pass filter.
     pub fn set_invert_layer_pass_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_layer_pass_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_layer_pass_filter"), v)
     }
     /// Filter by layer group name.
     pub fn get_use_layer_group_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_layer_group_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_layer_group_filter"))?;
         x.extract()
     }
     /// Filter by layer group name.
     pub fn set_use_layer_group_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_layer_group_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_layer_group_filter"), v)
     }
     /// Material used for filtering.
     pub fn get_material_filter(&self) -> PyResult<Option<Material<'py>>> {
-        let x = self.bound().getattr("material_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "material_filter"))?;
         x.extract()
     }
     /// Material used for filtering.
     pub fn set_material_filter(&self, v: Option<&Material<'py>>) -> PyResult<()> {
-        self.bound().setattr("material_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "material_filter"), v)
     }
     /// Use material pass filter.
     pub fn get_use_material_pass_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_material_pass_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_material_pass_filter"))?;
         x.extract()
     }
     /// Use material pass filter.
     pub fn set_use_material_pass_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_material_pass_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_material_pass_filter"), v)
     }
     /// Material pass.
     pub fn get_material_pass_filter(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("material_pass_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "material_pass_filter"))?;
         x.extract()
     }
     /// Material pass.
     pub fn set_material_pass_filter(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("material_pass_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "material_pass_filter"), v)
     }
     /// Invert material filter.
     pub fn get_invert_material_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_material_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_material_filter"))?;
         x.extract()
     }
     /// Invert material filter.
     pub fn set_invert_material_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_material_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_material_filter"), v)
     }
     /// Invert material pass filter.
     pub fn get_invert_material_pass_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_material_pass_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_material_pass_filter"))?;
         x.extract()
     }
     /// Invert material pass filter.
     pub fn set_invert_material_pass_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_material_pass_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_material_pass_filter"), v)
     }
     pub fn get_open_influence_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("open_influence_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_influence_panel"))?;
         x.extract()
     }
     pub fn set_open_influence_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("open_influence_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_influence_panel"), v)
     }
     pub fn get_open_frame_range_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("open_frame_range_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_frame_range_panel"))?;
         x.extract()
     }
     pub fn set_open_frame_range_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("open_frame_range_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_frame_range_panel"), v)
     }
     pub fn get_open_fading_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("open_fading_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_fading_panel"))?;
         x.extract()
     }
     pub fn set_open_fading_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("open_fading_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_fading_panel"), v)
     }
     /// How strokes are being built.
     pub fn get_mode(&self) -> PyResult<GreasePencilBuildModifierMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// How strokes are being built.
     pub fn set_mode(&self, v: GreasePencilBuildModifierMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
     /// How are strokes animated (i.e. are they appearing or disappearing).
     pub fn get_transition(&self) -> PyResult<GreasePencilBuildModifierTransition> {
-        let x = self.bound().getattr("transition")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "transition"))?;
         x.extract()
     }
     /// How are strokes animated (i.e. are they appearing or disappearing).
     pub fn set_transition(&self, v: GreasePencilBuildModifierTransition) -> PyResult<()> {
-        self.bound().setattr("transition", v)
+        self.bound().setattr(intern!(self.bound().py(), "transition"), v)
     }
     /// Number of frames after each GP keyframe before the modifier has any effect.
     pub fn get_start_delay(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("start_delay")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "start_delay"))?;
         x.extract()
     }
     /// Number of frames after each GP keyframe before the modifier has any effect.
     pub fn set_start_delay(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("start_delay", v)
+        self.bound().setattr(intern!(self.bound().py(), "start_delay"), v)
     }
     /// Maximum number of frames that the build effect can run for (unless another GP keyframe occurs before this time has elapsed).
     pub fn get_length(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("length")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "length"))?;
         x.extract()
     }
     /// Maximum number of frames that the build effect can run for (unless another GP keyframe occurs before this time has elapsed).
     pub fn set_length(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("length", v)
+        self.bound().setattr(intern!(self.bound().py(), "length"), v)
     }
     /// How should strokes start to appear/disappear.
     pub fn get_concurrent_time_alignment(&self) -> PyResult<GreasePencilBuildModifierConcurrentTimeAlignment> {
-        let x = self.bound().getattr("concurrent_time_alignment")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "concurrent_time_alignment"))?;
         x.extract()
     }
     /// How should strokes start to appear/disappear.
     pub fn set_concurrent_time_alignment(&self, v: GreasePencilBuildModifierConcurrentTimeAlignment) -> PyResult<()> {
-        self.bound().setattr("concurrent_time_alignment", v)
+        self.bound().setattr(intern!(self.bound().py(), "concurrent_time_alignment"), v)
     }
     /// Use drawing speed, a number of frames, or a manual factor to build strokes.
     pub fn get_time_mode(&self) -> PyResult<GreasePencilBuildModifierTimeMode> {
-        let x = self.bound().getattr("time_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "time_mode"))?;
         x.extract()
     }
     /// Use drawing speed, a number of frames, or a manual factor to build strokes.
     pub fn set_time_mode(&self, v: GreasePencilBuildModifierTimeMode) -> PyResult<()> {
-        self.bound().setattr("time_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "time_mode"), v)
     }
     /// Multiply recorded drawing speed by a factor.
     pub fn get_speed_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("speed_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "speed_factor"))?;
         x.extract()
     }
     /// Multiply recorded drawing speed by a factor.
     pub fn set_speed_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("speed_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "speed_factor"), v)
     }
     /// The maximum gap between strokes in seconds.
     pub fn get_speed_maxgap(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("speed_maxgap")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "speed_maxgap"))?;
         x.extract()
     }
     /// The maximum gap between strokes in seconds.
     pub fn set_speed_maxgap(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("speed_maxgap", v)
+        self.bound().setattr(intern!(self.bound().py(), "speed_maxgap"), v)
     }
     /// Only modify strokes during the specified frame range.
     pub fn get_use_restrict_frame_range(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_restrict_frame_range")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_restrict_frame_range"))?;
         x.extract()
     }
     /// Only modify strokes during the specified frame range.
     pub fn set_use_restrict_frame_range(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_restrict_frame_range", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_restrict_frame_range"), v)
     }
     /// Use a percentage factor to determine the visible points.
     pub fn get_use_percentage(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_percentage")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_percentage"))?;
         x.extract()
     }
     /// Use a percentage factor to determine the visible points.
     pub fn set_use_percentage(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_percentage", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_percentage"), v)
     }
     /// Defines how much of the stroke is visible.
     pub fn get_percentage_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("percentage_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "percentage_factor"))?;
         x.extract()
     }
     /// Defines how much of the stroke is visible.
     pub fn set_percentage_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("percentage_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "percentage_factor"), v)
     }
     /// Start Frame (when Restrict Frame Range is enabled).
     pub fn get_frame_start(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frame_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_start"))?;
         x.extract()
     }
     /// Start Frame (when Restrict Frame Range is enabled).
     pub fn set_frame_start(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("frame_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_start"), v)
     }
     /// End Frame (when Restrict Frame Range is enabled).
     pub fn get_frame_end(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frame_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_end"))?;
         x.extract()
     }
     /// End Frame (when Restrict Frame Range is enabled).
     pub fn set_frame_end(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("frame_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_end"), v)
     }
     /// Fade out strokes instead of directly cutting off.
     pub fn get_use_fading(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_fading")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_fading"))?;
         x.extract()
     }
     /// Fade out strokes instead of directly cutting off.
     pub fn set_use_fading(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_fading", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_fading"), v)
     }
     /// Defines how much of the stroke is fading in/out.
     pub fn get_fade_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("fade_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fade_factor"))?;
         x.extract()
     }
     /// Defines how much of the stroke is fading in/out.
     pub fn set_fade_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("fade_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "fade_factor"), v)
     }
     /// Output Vertex group.
     pub fn get_target_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("target_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "target_vertex_group"))?;
         x.extract()
     }
     /// Output Vertex group.
     pub fn set_target_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("target_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "target_vertex_group"), v)
     }
     /// How much strength fading applies on top of stroke opacity.
     pub fn get_fade_opacity_strength(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("fade_opacity_strength")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fade_opacity_strength"))?;
         x.extract()
     }
     /// How much strength fading applies on top of stroke opacity.
     pub fn set_fade_opacity_strength(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("fade_opacity_strength", v)
+        self.bound().setattr(intern!(self.bound().py(), "fade_opacity_strength"), v)
     }
     /// How much strength fading applies on top of stroke thickness.
     pub fn get_fade_thickness_strength(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("fade_thickness_strength")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fade_thickness_strength"))?;
         x.extract()
     }
     /// How much strength fading applies on top of stroke thickness.
     pub fn set_fade_thickness_strength(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("fade_thickness_strength", v)
+        self.bound().setattr(intern!(self.bound().py(), "fade_thickness_strength"), v)
     }
     /// Object used as build starting position.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object"))?;
         x.extract()
     }
     /// Object used as build starting position.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("object", v)
+        self.bound().setattr(intern!(self.bound().py(), "object"), v)
     }
 }

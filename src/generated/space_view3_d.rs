@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,126 +22,126 @@ bpy_struct!(
 impl<'py> IsSpace<'py> for SpaceView3D<'py> {}
 impl<'py> SpaceView3D<'py> {
     pub fn get_show_region_tool_header(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_tool_header")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_tool_header"))?;
         x.extract()
     }
     pub fn set_show_region_tool_header(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_tool_header", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_tool_header"), v)
     }
     pub fn get_show_region_toolbar(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_toolbar")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_toolbar"))?;
         x.extract()
     }
     pub fn set_show_region_toolbar(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_toolbar", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_toolbar"), v)
     }
     pub fn get_show_region_ui(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_ui")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_ui"))?;
         x.extract()
     }
     pub fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_ui", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_ui"), v)
     }
     pub fn get_show_region_hud(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_hud")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_hud"))?;
         x.extract()
     }
     pub fn set_show_region_hud(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_hud", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_hud"), v)
     }
     /// Display a region with assets that may currently be relevant (such as brushes in paint modes, or poses in Pose Mode).
     pub fn get_show_region_asset_shelf(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_asset_shelf")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_asset_shelf"))?;
         x.extract()
     }
     /// Display a region with assets that may currently be relevant (such as brushes in paint modes, or poses in Pose Mode).
     pub fn set_show_region_asset_shelf(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_asset_shelf", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_asset_shelf"), v)
     }
     /// Active camera used in this view (when unlocked from the scene's active camera).
     pub fn get_camera(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("camera")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "camera"))?;
         x.extract()
     }
     /// Active camera used in this view (when unlocked from the scene's active camera).
     pub fn set_camera(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("camera", v)
+        self.bound().setattr(intern!(self.bound().py(), "camera"), v)
     }
     /// Use a region within the frame size for rendered viewport (when not viewing through the camera).
     pub fn get_use_render_border(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_render_border")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_render_border"))?;
         x.extract()
     }
     /// Use a region within the frame size for rendered viewport (when not viewing through the camera).
     pub fn set_use_render_border(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_render_border", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_render_border"), v)
     }
     /// Minimum X value for the render region.
     pub fn get_render_border_min_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("render_border_min_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "render_border_min_x"))?;
         x.extract()
     }
     /// Minimum X value for the render region.
     pub fn set_render_border_min_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("render_border_min_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "render_border_min_x"), v)
     }
     /// Minimum Y value for the render region.
     pub fn get_render_border_min_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("render_border_min_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "render_border_min_y"))?;
         x.extract()
     }
     /// Minimum Y value for the render region.
     pub fn set_render_border_min_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("render_border_min_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "render_border_min_y"), v)
     }
     /// Maximum X value for the render region.
     pub fn get_render_border_max_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("render_border_max_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "render_border_max_x"))?;
         x.extract()
     }
     /// Maximum X value for the render region.
     pub fn set_render_border_max_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("render_border_max_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "render_border_max_x"), v)
     }
     /// Maximum Y value for the render region.
     pub fn get_render_border_max_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("render_border_max_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "render_border_max_y"))?;
         x.extract()
     }
     /// Maximum Y value for the render region.
     pub fn set_render_border_max_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("render_border_max_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "render_border_max_y"), v)
     }
     /// 3D View center is locked to this object's position.
     pub fn get_lock_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("lock_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock_object"))?;
         x.extract()
     }
     /// 3D View center is locked to this object's position.
     pub fn set_lock_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("lock_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock_object"), v)
     }
     /// 3D View center is locked to this bone's position.
     pub fn get_lock_bone(&self) -> PyResult<String> {
-        let x = self.bound().getattr("lock_bone")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock_bone"))?;
         x.extract()
     }
     /// 3D View center is locked to this bone's position.
     pub fn set_lock_bone(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("lock_bone", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock_bone"), v)
     }
     /// 3D View center is locked to the cursor's position.
     pub fn get_lock_cursor(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock_cursor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock_cursor"))?;
         x.extract()
     }
     /// 3D View center is locked to the cursor's position.
     pub fn set_lock_cursor(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock_cursor", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock_cursor"), v)
     }
     /// Display an isolated subset of objects, apart from the scene visibility.
     pub fn get_local_view(&self) -> PyResult<SpaceView3D<'py>> {
-        let x = self.bound().getattr("local_view")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "local_view"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.local_view: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -148,178 +149,178 @@ impl<'py> SpaceView3D<'py> {
     }
     /// Viewport lens angle.
     pub fn get_lens(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("lens")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lens"))?;
         x.extract()
     }
     /// Viewport lens angle.
     pub fn set_lens(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("lens", v)
+        self.bound().setattr(intern!(self.bound().py(), "lens"), v)
     }
     /// 3D View near clipping distance (perspective view only).
     pub fn get_clip_start(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("clip_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clip_start"))?;
         x.extract()
     }
     /// 3D View near clipping distance (perspective view only).
     pub fn set_clip_start(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("clip_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "clip_start"), v)
     }
     /// 3D View far clipping distance.
     pub fn get_clip_end(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("clip_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clip_end"))?;
         x.extract()
     }
     /// 3D View far clipping distance.
     pub fn set_clip_end(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("clip_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "clip_end"), v)
     }
     /// Enable view navigation within the camera view.
     pub fn get_lock_camera(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock_camera")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock_camera"))?;
         x.extract()
     }
     /// Enable view navigation within the camera view.
     pub fn set_lock_camera(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock_camera", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock_camera"), v)
     }
     /// Show gizmos of all types.
     pub fn get_show_gizmo(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_gizmo")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gizmo"))?;
         x.extract()
     }
     /// Show gizmos of all types.
     pub fn set_show_gizmo(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_gizmo", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_gizmo"), v)
     }
     /// Viewport navigation gizmo.
     pub fn get_show_gizmo_navigate(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_gizmo_navigate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gizmo_navigate"))?;
         x.extract()
     }
     /// Viewport navigation gizmo.
     pub fn set_show_gizmo_navigate(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_gizmo_navigate", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_gizmo_navigate"), v)
     }
     /// Context sensitive gizmos for the active item.
     pub fn get_show_gizmo_context(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_gizmo_context")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gizmo_context"))?;
         x.extract()
     }
     /// Context sensitive gizmos for the active item.
     pub fn set_show_gizmo_context(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_gizmo_context", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_gizmo_context"), v)
     }
     /// Gizmos for the active modifier.
     pub fn get_show_gizmo_modifier(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_gizmo_modifier")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gizmo_modifier"))?;
         x.extract()
     }
     /// Gizmos for the active modifier.
     pub fn set_show_gizmo_modifier(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_gizmo_modifier", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_gizmo_modifier"), v)
     }
     /// Active tool gizmo.
     pub fn get_show_gizmo_tool(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_gizmo_tool")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gizmo_tool"))?;
         x.extract()
     }
     /// Active tool gizmo.
     pub fn set_show_gizmo_tool(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_gizmo_tool", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_gizmo_tool"), v)
     }
     /// Gizmo to adjust location.
     pub fn get_show_gizmo_object_translate(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_gizmo_object_translate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gizmo_object_translate"))?;
         x.extract()
     }
     /// Gizmo to adjust location.
     pub fn set_show_gizmo_object_translate(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_gizmo_object_translate", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_gizmo_object_translate"), v)
     }
     /// Gizmo to adjust rotation.
     pub fn get_show_gizmo_object_rotate(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_gizmo_object_rotate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gizmo_object_rotate"))?;
         x.extract()
     }
     /// Gizmo to adjust rotation.
     pub fn set_show_gizmo_object_rotate(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_gizmo_object_rotate", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_gizmo_object_rotate"), v)
     }
     /// Gizmo to adjust scale.
     pub fn get_show_gizmo_object_scale(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_gizmo_object_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gizmo_object_scale"))?;
         x.extract()
     }
     /// Gizmo to adjust scale.
     pub fn set_show_gizmo_object_scale(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_gizmo_object_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_gizmo_object_scale"), v)
     }
     /// Gizmo to adjust image size and position.
     pub fn get_show_gizmo_empty_image(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_gizmo_empty_image")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gizmo_empty_image"))?;
         x.extract()
     }
     /// Gizmo to adjust image size and position.
     pub fn set_show_gizmo_empty_image(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_gizmo_empty_image", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_gizmo_empty_image"), v)
     }
     /// Gizmo to adjust the force field.
     pub fn get_show_gizmo_empty_force_field(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_gizmo_empty_force_field")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gizmo_empty_force_field"))?;
         x.extract()
     }
     /// Gizmo to adjust the force field.
     pub fn set_show_gizmo_empty_force_field(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_gizmo_empty_force_field", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_gizmo_empty_force_field"), v)
     }
     /// Gizmo to adjust spot and area size.
     pub fn get_show_gizmo_light_size(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_gizmo_light_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gizmo_light_size"))?;
         x.extract()
     }
     /// Gizmo to adjust spot and area size.
     pub fn set_show_gizmo_light_size(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_gizmo_light_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_gizmo_light_size"), v)
     }
     /// Gizmo to adjust the direction of the light.
     pub fn get_show_gizmo_light_look_at(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_gizmo_light_look_at")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gizmo_light_look_at"))?;
         x.extract()
     }
     /// Gizmo to adjust the direction of the light.
     pub fn set_show_gizmo_light_look_at(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_gizmo_light_look_at", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_gizmo_light_look_at"), v)
     }
     /// Gizmo to adjust camera focal length or orthographic scale.
     pub fn get_show_gizmo_camera_lens(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_gizmo_camera_lens")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gizmo_camera_lens"))?;
         x.extract()
     }
     /// Gizmo to adjust camera focal length or orthographic scale.
     pub fn set_show_gizmo_camera_lens(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_gizmo_camera_lens", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_gizmo_camera_lens"), v)
     }
     /// Gizmo to adjust camera focus distance (depends on limits display).
     pub fn get_show_gizmo_camera_dof_distance(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_gizmo_camera_dof_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gizmo_camera_dof_distance"))?;
         x.extract()
     }
     /// Gizmo to adjust camera focus distance (depends on limits display).
     pub fn set_show_gizmo_camera_dof_distance(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_gizmo_camera_dof_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_gizmo_camera_dof_distance"), v)
     }
     /// Use a local camera in this view, rather than scene's active camera.
     pub fn get_use_local_camera(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_local_camera")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_local_camera"))?;
         x.extract()
     }
     /// Use a local camera in this view, rather than scene's active camera.
     pub fn set_use_local_camera(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_local_camera", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_local_camera"), v)
     }
     /// 3D region for this space. When the space is in quad view, the camera region.
     pub fn get_region_3d(&self) -> PyResult<RegionView3D<'py>> {
-        let x = self.bound().getattr("region_3d")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "region_3d"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.region_3d: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -327,433 +328,433 @@ impl<'py> SpaceView3D<'py> {
     }
     /// 3D regions (the third one defines quad view settings, the fourth one is same as 'region_3d').
     pub fn get_region_quadviews(&self) -> PyResult<BpyPropCollection<'py, RegionView3D<'py>>> {
-        let x = self.bound().getattr("region_quadviews")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "region_quadviews"))?;
         x.extract()
     }
     /// Display reconstruction data from active movie clip.
     pub fn get_show_reconstruction(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_reconstruction")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_reconstruction"))?;
         x.extract()
     }
     /// Display reconstruction data from active movie clip.
     pub fn set_show_reconstruction(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_reconstruction", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_reconstruction"), v)
     }
     /// Display size of tracks from reconstructed data.
     pub fn get_tracks_display_size(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("tracks_display_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tracks_display_size"))?;
         x.extract()
     }
     /// Display size of tracks from reconstructed data.
     pub fn set_tracks_display_size(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("tracks_display_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "tracks_display_size"), v)
     }
     /// Viewport display style for tracks.
     pub fn get_tracks_display_type(&self) -> PyResult<SpaceView3DTracksDisplayType> {
-        let x = self.bound().getattr("tracks_display_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tracks_display_type"))?;
         x.extract()
     }
     /// Viewport display style for tracks.
     pub fn set_tracks_display_type(&self, v: SpaceView3DTracksDisplayType) -> PyResult<()> {
-        self.bound().setattr("tracks_display_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "tracks_display_type"), v)
     }
     /// Show reconstructed camera path.
     pub fn get_show_camera_path(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_camera_path")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_camera_path"))?;
         x.extract()
     }
     /// Show reconstructed camera path.
     pub fn set_show_camera_path(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_camera_path", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_camera_path"), v)
     }
     /// Show names for reconstructed tracks objects.
     pub fn get_show_bundle_names(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_bundle_names")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_bundle_names"))?;
         x.extract()
     }
     /// Show names for reconstructed tracks objects.
     pub fn set_show_bundle_names(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_bundle_names", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_bundle_names"), v)
     }
     /// Display a different set of collections in this viewport.
     pub fn get_use_local_collections(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_local_collections")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_local_collections"))?;
         x.extract()
     }
     /// Display a different set of collections in this viewport.
     pub fn set_use_local_collections(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_local_collections", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_local_collections"), v)
     }
     /// Current stereo eye being displayed.
     pub fn get_stereo_3d_eye(&self) -> PyResult<SpaceView3DStereo3DEye> {
-        let x = self.bound().getattr("stereo_3d_eye")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "stereo_3d_eye"))?;
         x.extract()
     }
     pub fn get_stereo_3d_camera(&self) -> PyResult<SpaceView3DStereo3DCamera> {
-        let x = self.bound().getattr("stereo_3d_camera")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "stereo_3d_camera"))?;
         x.extract()
     }
     pub fn set_stereo_3d_camera(&self, v: SpaceView3DStereo3DCamera) -> PyResult<()> {
-        self.bound().setattr("stereo_3d_camera", v)
+        self.bound().setattr(intern!(self.bound().py(), "stereo_3d_camera"), v)
     }
     /// Show the left and right cameras.
     pub fn get_show_stereo_3d_cameras(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_stereo_3d_cameras")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_stereo_3d_cameras"))?;
         x.extract()
     }
     /// Show the left and right cameras.
     pub fn set_show_stereo_3d_cameras(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_stereo_3d_cameras", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_stereo_3d_cameras"), v)
     }
     /// Show the stereo 3D convergence plane.
     pub fn get_show_stereo_3d_convergence_plane(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_stereo_3d_convergence_plane")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_stereo_3d_convergence_plane"))?;
         x.extract()
     }
     /// Show the stereo 3D convergence plane.
     pub fn set_show_stereo_3d_convergence_plane(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_stereo_3d_convergence_plane", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_stereo_3d_convergence_plane"), v)
     }
     /// Opacity (alpha) of the convergence plane.
     pub fn get_stereo_3d_convergence_plane_alpha(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("stereo_3d_convergence_plane_alpha")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "stereo_3d_convergence_plane_alpha"))?;
         x.extract()
     }
     /// Opacity (alpha) of the convergence plane.
     pub fn set_stereo_3d_convergence_plane_alpha(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("stereo_3d_convergence_plane_alpha", v)
+        self.bound().setattr(intern!(self.bound().py(), "stereo_3d_convergence_plane_alpha"), v)
     }
     /// Show the stereo 3D frustum volume.
     pub fn get_show_stereo_3d_volume(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_stereo_3d_volume")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_stereo_3d_volume"))?;
         x.extract()
     }
     /// Show the stereo 3D frustum volume.
     pub fn set_show_stereo_3d_volume(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_stereo_3d_volume", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_stereo_3d_volume"), v)
     }
     /// Opacity (alpha) of the cameras' frustum volume.
     pub fn get_stereo_3d_volume_alpha(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("stereo_3d_volume_alpha")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "stereo_3d_volume_alpha"))?;
         x.extract()
     }
     /// Opacity (alpha) of the cameras' frustum volume.
     pub fn set_stereo_3d_volume_alpha(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("stereo_3d_volume_alpha", v)
+        self.bound().setattr(intern!(self.bound().py(), "stereo_3d_volume_alpha"), v)
     }
     /// Synchronize the viewer perspective of virtual reality sessions with this 3D viewport.
     pub fn get_mirror_xr_session(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("mirror_xr_session")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mirror_xr_session"))?;
         x.extract()
     }
     /// Synchronize the viewer perspective of virtual reality sessions with this 3D viewport.
     pub fn set_mirror_xr_session(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("mirror_xr_session", v)
+        self.bound().setattr(intern!(self.bound().py(), "mirror_xr_session"), v)
     }
     /// Show mesh objects.
     pub fn get_show_object_viewport_mesh(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_viewport_mesh")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_viewport_mesh"))?;
         x.extract()
     }
     /// Show mesh objects.
     pub fn set_show_object_viewport_mesh(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_viewport_mesh", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_viewport_mesh"), v)
     }
     /// Show curves.
     pub fn get_show_object_viewport_curve(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_viewport_curve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_viewport_curve"))?;
         x.extract()
     }
     /// Show curves.
     pub fn set_show_object_viewport_curve(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_viewport_curve", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_viewport_curve"), v)
     }
     /// Show surfaces.
     pub fn get_show_object_viewport_surf(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_viewport_surf")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_viewport_surf"))?;
         x.extract()
     }
     /// Show surfaces.
     pub fn set_show_object_viewport_surf(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_viewport_surf", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_viewport_surf"), v)
     }
     /// Show metaballs.
     pub fn get_show_object_viewport_meta(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_viewport_meta")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_viewport_meta"))?;
         x.extract()
     }
     /// Show metaballs.
     pub fn set_show_object_viewport_meta(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_viewport_meta", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_viewport_meta"), v)
     }
     /// Show text objects.
     pub fn get_show_object_viewport_font(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_viewport_font")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_viewport_font"))?;
         x.extract()
     }
     /// Show text objects.
     pub fn set_show_object_viewport_font(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_viewport_font", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_viewport_font"), v)
     }
     /// Show hair curves.
     pub fn get_show_object_viewport_curves(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_viewport_curves")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_viewport_curves"))?;
         x.extract()
     }
     /// Show hair curves.
     pub fn set_show_object_viewport_curves(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_viewport_curves", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_viewport_curves"), v)
     }
     /// Show point clouds.
     pub fn get_show_object_viewport_pointcloud(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_viewport_pointcloud")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_viewport_pointcloud"))?;
         x.extract()
     }
     /// Show point clouds.
     pub fn set_show_object_viewport_pointcloud(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_viewport_pointcloud", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_viewport_pointcloud"), v)
     }
     /// Show volumes.
     pub fn get_show_object_viewport_volume(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_viewport_volume")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_viewport_volume"))?;
         x.extract()
     }
     /// Show volumes.
     pub fn set_show_object_viewport_volume(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_viewport_volume", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_viewport_volume"), v)
     }
     /// Show armatures.
     pub fn get_show_object_viewport_armature(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_viewport_armature")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_viewport_armature"))?;
         x.extract()
     }
     /// Show armatures.
     pub fn set_show_object_viewport_armature(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_viewport_armature", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_viewport_armature"), v)
     }
     /// Show lattices.
     pub fn get_show_object_viewport_lattice(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_viewport_lattice")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_viewport_lattice"))?;
         x.extract()
     }
     /// Show lattices.
     pub fn set_show_object_viewport_lattice(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_viewport_lattice", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_viewport_lattice"), v)
     }
     /// Show empties.
     pub fn get_show_object_viewport_empty(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_viewport_empty")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_viewport_empty"))?;
         x.extract()
     }
     /// Show empties.
     pub fn set_show_object_viewport_empty(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_viewport_empty", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_viewport_empty"), v)
     }
     /// Show Grease Pencil objects.
     pub fn get_show_object_viewport_grease_pencil(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_viewport_grease_pencil")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_viewport_grease_pencil"))?;
         x.extract()
     }
     /// Show Grease Pencil objects.
     pub fn set_show_object_viewport_grease_pencil(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_viewport_grease_pencil", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_viewport_grease_pencil"), v)
     }
     /// Show cameras.
     pub fn get_show_object_viewport_camera(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_viewport_camera")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_viewport_camera"))?;
         x.extract()
     }
     /// Show cameras.
     pub fn set_show_object_viewport_camera(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_viewport_camera", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_viewport_camera"), v)
     }
     /// Show lights.
     pub fn get_show_object_viewport_light(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_viewport_light")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_viewport_light"))?;
         x.extract()
     }
     /// Show lights.
     pub fn set_show_object_viewport_light(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_viewport_light", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_viewport_light"), v)
     }
     /// Show speakers.
     pub fn get_show_object_viewport_speaker(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_viewport_speaker")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_viewport_speaker"))?;
         x.extract()
     }
     /// Show speakers.
     pub fn set_show_object_viewport_speaker(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_viewport_speaker", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_viewport_speaker"), v)
     }
     /// Show light probes.
     pub fn get_show_object_viewport_light_probe(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_viewport_light_probe")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_viewport_light_probe"))?;
         x.extract()
     }
     /// Show light probes.
     pub fn set_show_object_viewport_light_probe(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_viewport_light_probe", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_viewport_light_probe"), v)
     }
     /// Allow selection of mesh objects.
     pub fn get_show_object_select_mesh(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_select_mesh")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_select_mesh"))?;
         x.extract()
     }
     /// Allow selection of mesh objects.
     pub fn set_show_object_select_mesh(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_select_mesh", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_select_mesh"), v)
     }
     /// Allow selection of curves.
     pub fn get_show_object_select_curve(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_select_curve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_select_curve"))?;
         x.extract()
     }
     /// Allow selection of curves.
     pub fn set_show_object_select_curve(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_select_curve", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_select_curve"), v)
     }
     /// Allow selection of surfaces.
     pub fn get_show_object_select_surf(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_select_surf")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_select_surf"))?;
         x.extract()
     }
     /// Allow selection of surfaces.
     pub fn set_show_object_select_surf(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_select_surf", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_select_surf"), v)
     }
     /// Allow selection of metaballs.
     pub fn get_show_object_select_meta(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_select_meta")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_select_meta"))?;
         x.extract()
     }
     /// Allow selection of metaballs.
     pub fn set_show_object_select_meta(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_select_meta", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_select_meta"), v)
     }
     /// Allow selection of text objects.
     pub fn get_show_object_select_font(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_select_font")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_select_font"))?;
         x.extract()
     }
     /// Allow selection of text objects.
     pub fn set_show_object_select_font(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_select_font", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_select_font"), v)
     }
     /// Allow selection of hair curves.
     pub fn get_show_object_select_curves(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_select_curves")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_select_curves"))?;
         x.extract()
     }
     /// Allow selection of hair curves.
     pub fn set_show_object_select_curves(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_select_curves", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_select_curves"), v)
     }
     /// Allow selection of point clouds.
     pub fn get_show_object_select_pointcloud(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_select_pointcloud")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_select_pointcloud"))?;
         x.extract()
     }
     /// Allow selection of point clouds.
     pub fn set_show_object_select_pointcloud(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_select_pointcloud", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_select_pointcloud"), v)
     }
     /// Allow selection of volumes.
     pub fn get_show_object_select_volume(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_select_volume")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_select_volume"))?;
         x.extract()
     }
     /// Allow selection of volumes.
     pub fn set_show_object_select_volume(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_select_volume", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_select_volume"), v)
     }
     /// Allow selection of armatures.
     pub fn get_show_object_select_armature(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_select_armature")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_select_armature"))?;
         x.extract()
     }
     /// Allow selection of armatures.
     pub fn set_show_object_select_armature(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_select_armature", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_select_armature"), v)
     }
     /// Allow selection of lattices.
     pub fn get_show_object_select_lattice(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_select_lattice")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_select_lattice"))?;
         x.extract()
     }
     /// Allow selection of lattices.
     pub fn set_show_object_select_lattice(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_select_lattice", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_select_lattice"), v)
     }
     /// Allow selection of empties.
     pub fn get_show_object_select_empty(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_select_empty")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_select_empty"))?;
         x.extract()
     }
     /// Allow selection of empties.
     pub fn set_show_object_select_empty(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_select_empty", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_select_empty"), v)
     }
     /// Allow selection of Grease Pencil objects.
     pub fn get_show_object_select_grease_pencil(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_select_grease_pencil")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_select_grease_pencil"))?;
         x.extract()
     }
     /// Allow selection of Grease Pencil objects.
     pub fn set_show_object_select_grease_pencil(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_select_grease_pencil", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_select_grease_pencil"), v)
     }
     /// Allow selection of cameras.
     pub fn get_show_object_select_camera(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_select_camera")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_select_camera"))?;
         x.extract()
     }
     /// Allow selection of cameras.
     pub fn set_show_object_select_camera(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_select_camera", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_select_camera"), v)
     }
     /// Allow selection of lights.
     pub fn get_show_object_select_light(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_select_light")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_select_light"))?;
         x.extract()
     }
     /// Allow selection of lights.
     pub fn set_show_object_select_light(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_select_light", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_select_light"), v)
     }
     /// Allow selection of speakers.
     pub fn get_show_object_select_speaker(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_select_speaker")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_select_speaker"))?;
         x.extract()
     }
     /// Allow selection of speakers.
     pub fn set_show_object_select_speaker(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_select_speaker", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_select_speaker"), v)
     }
     /// Allow selection of light probes.
     pub fn get_show_object_select_light_probe(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_object_select_light_probe")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_object_select_light_probe"))?;
         x.extract()
     }
     /// Allow selection of light probes.
     pub fn set_show_object_select_light_probe(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_object_select_light_probe", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_object_select_light_probe"), v)
     }
     pub fn get_icon_from_show_object_viewport(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("icon_from_show_object_viewport")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "icon_from_show_object_viewport"))?;
         x.extract()
     }
     /// Display non-final geometry from viewer nodes.
     pub fn get_show_viewer(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_viewer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_viewer"))?;
         x.extract()
     }
     /// Display non-final geometry from viewer nodes.
     pub fn set_show_viewer(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_viewer", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_viewer"), v)
     }
     /// Settings for shading in the 3D viewport.
     pub fn get_shading(&self) -> PyResult<View3DShading<'py>> {
-        let x = self.bound().getattr("shading")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shading"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.shading: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -761,7 +762,7 @@ impl<'py> SpaceView3D<'py> {
     }
     /// Settings for display of overlays in the 3D viewport.
     pub fn get_overlay(&self) -> PyResult<View3DOverlay<'py>> {
-        let x = self.bound().getattr("overlay")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "overlay"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.overlay: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

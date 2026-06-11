@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,138 +23,138 @@ impl<'py> IsConstraint<'py> for SplineIKConstraint<'py> {}
 impl<'py> SplineIKConstraint<'py> {
     /// Curve that controls this relationship.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("target")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "target"))?;
         x.extract()
     }
     /// Curve that controls this relationship.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("target", v)
+        self.bound().setattr(intern!(self.bound().py(), "target"), v)
     }
     /// How many bones are included in the chain.
     pub fn get_chain_count(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("chain_count")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "chain_count"))?;
         x.extract()
     }
     /// How many bones are included in the chain.
     pub fn set_chain_count(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("chain_count", v)
+        self.bound().setattr(intern!(self.bound().py(), "chain_count"), v)
     }
     /// (EXPERIENCED USERS ONLY) The relative positions of the joints along the chain, as percentages.
     pub fn get_joint_bindings(&self) -> PyResult<[f32; 32]> {
-        let x = self.bound().getattr("joint_bindings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "joint_bindings"))?;
         x.extract()
     }
     /// (EXPERIENCED USERS ONLY) The relative positions of the joints along the chain, as percentages.
     pub fn set_joint_bindings(&self, v: [f32; 32]) -> PyResult<()> {
-        self.bound().setattr("joint_bindings", v)
+        self.bound().setattr(intern!(self.bound().py(), "joint_bindings"), v)
     }
     /// Offset the entire chain relative to the root joint.
     pub fn get_use_chain_offset(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_chain_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_chain_offset"))?;
         x.extract()
     }
     /// Offset the entire chain relative to the root joint.
     pub fn set_use_chain_offset(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_chain_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_chain_offset"), v)
     }
     /// Ignore the relative lengths of the bones when fitting to the curve.
     pub fn get_use_even_divisions(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_even_divisions")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_even_divisions"))?;
         x.extract()
     }
     /// Ignore the relative lengths of the bones when fitting to the curve.
     pub fn set_use_even_divisions(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_even_divisions", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_even_divisions"), v)
     }
     /// Average radius of the endpoints is used to tweak the X and Z Scaling of the bones, on top of XZ Scale mode.
     pub fn get_use_curve_radius(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_curve_radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_curve_radius"))?;
         x.extract()
     }
     /// Average radius of the endpoints is used to tweak the X and Z Scaling of the bones, on top of XZ Scale mode.
     pub fn set_use_curve_radius(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_curve_radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_curve_radius"), v)
     }
     /// Method used for determining the scaling of the X and Z axes of the bones.
     pub fn get_xz_scale_mode(&self) -> PyResult<SplineIKConstraintXzScaleMode> {
-        let x = self.bound().getattr("xz_scale_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "xz_scale_mode"))?;
         x.extract()
     }
     /// Method used for determining the scaling of the X and Z axes of the bones.
     pub fn set_xz_scale_mode(&self, v: SplineIKConstraintXzScaleMode) -> PyResult<()> {
-        self.bound().setattr("xz_scale_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "xz_scale_mode"), v)
     }
     /// Method used for determining the scaling of the Y axis of the bones, on top of the shape and scaling of the curve itself.
     pub fn get_y_scale_mode(&self) -> PyResult<SplineIKConstraintYScaleMode> {
-        let x = self.bound().getattr("y_scale_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "y_scale_mode"))?;
         x.extract()
     }
     /// Method used for determining the scaling of the Y axis of the bones, on top of the shape and scaling of the curve itself.
     pub fn set_y_scale_mode(&self, v: SplineIKConstraintYScaleMode) -> PyResult<()> {
-        self.bound().setattr("y_scale_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "y_scale_mode"), v)
     }
     /// Apply volume preservation over the original scaling.
     pub fn get_use_original_scale(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_original_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_original_scale"))?;
         x.extract()
     }
     /// Apply volume preservation over the original scaling.
     pub fn set_use_original_scale(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_original_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_original_scale"), v)
     }
     /// Factor between volume variation and stretching.
     pub fn get_bulge(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bulge")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bulge"))?;
         x.extract()
     }
     /// Factor between volume variation and stretching.
     pub fn set_bulge(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bulge", v)
+        self.bound().setattr(intern!(self.bound().py(), "bulge"), v)
     }
     /// Use lower limit for volume variation.
     pub fn get_use_bulge_min(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_bulge_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_bulge_min"))?;
         x.extract()
     }
     /// Use lower limit for volume variation.
     pub fn set_use_bulge_min(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_bulge_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_bulge_min"), v)
     }
     /// Use upper limit for volume variation.
     pub fn get_use_bulge_max(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_bulge_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_bulge_max"))?;
         x.extract()
     }
     /// Use upper limit for volume variation.
     pub fn set_use_bulge_max(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_bulge_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_bulge_max"), v)
     }
     /// Minimum volume stretching factor.
     pub fn get_bulge_min(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bulge_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bulge_min"))?;
         x.extract()
     }
     /// Minimum volume stretching factor.
     pub fn set_bulge_min(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bulge_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "bulge_min"), v)
     }
     /// Maximum volume stretching factor.
     pub fn get_bulge_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bulge_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bulge_max"))?;
         x.extract()
     }
     /// Maximum volume stretching factor.
     pub fn set_bulge_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bulge_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "bulge_max"), v)
     }
     /// Strength of volume stretching clamping.
     pub fn get_bulge_smooth(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bulge_smooth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bulge_smooth"))?;
         x.extract()
     }
     /// Strength of volume stretching clamping.
     pub fn set_bulge_smooth(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bulge_smooth", v)
+        self.bound().setattr(intern!(self.bound().py(), "bulge_smooth"), v)
     }
 }
 impl<'py> IntoItems<ConstraintTypeItems> for SplineIKConstraint<'py> {

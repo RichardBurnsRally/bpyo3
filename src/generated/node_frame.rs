@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,28 +23,28 @@ impl<'py> IsNodeInternal<'py> for NodeFrame<'py> {}
 impl<'py> IsNode<'py> for NodeFrame<'py> {}
 impl<'py> NodeFrame<'py> {
     pub fn get_text(&self) -> PyResult<Option<Text<'py>>> {
-        let x = self.bound().getattr("text")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "text"))?;
         x.extract()
     }
     pub fn set_text(&self, v: Option<&Text<'py>>) -> PyResult<()> {
-        self.bound().setattr("text", v)
+        self.bound().setattr(intern!(self.bound().py(), "text"), v)
     }
     /// Shrink the frame to minimal bounding box.
     pub fn get_shrink(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("shrink")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shrink"))?;
         x.extract()
     }
     /// Shrink the frame to minimal bounding box.
     pub fn set_shrink(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("shrink", v)
+        self.bound().setattr(intern!(self.bound().py(), "shrink"), v)
     }
     /// Font size to use for displaying the label.
     pub fn get_label_size(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("label_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "label_size"))?;
         x.extract()
     }
     /// Font size to use for displaying the label.
     pub fn set_label_size(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("label_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "label_size"), v)
     }
 }

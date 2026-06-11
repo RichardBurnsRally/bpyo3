@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,29 +22,29 @@ impl<'py> IsBoidRule<'py> for BoidRuleAvoid<'py> {}
 impl<'py> BoidRuleAvoid<'py> {
     /// Object to avoid.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object"))?;
         x.extract()
     }
     /// Object to avoid.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("object", v)
+        self.bound().setattr(intern!(self.bound().py(), "object"), v)
     }
     /// Predict target movement.
     pub fn get_use_predict(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_predict")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_predict"))?;
         x.extract()
     }
     /// Predict target movement.
     pub fn set_use_predict(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_predict", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_predict"), v)
     }
     /// Avoid object if danger from it is above this threshold.
     pub fn get_fear_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("fear_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fear_factor"))?;
         x.extract()
     }
     /// Avoid object if danger from it is above this threshold.
     pub fn set_fear_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("fear_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "fear_factor"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,7 +22,7 @@ bpy_struct!(
 impl<'py> SpreadsheetTableID<'py> {
     /// The type of the table identifier.
     pub fn get_type(&self) -> PyResult<SpreadsheetTableIDType> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
 }

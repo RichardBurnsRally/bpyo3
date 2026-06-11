@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,7 +22,7 @@ bpy_struct!(
 impl<'py> DynamicPaintCanvasSettings<'py> {
     /// Paint surface list.
     pub fn get_canvas_surfaces(&self) -> PyResult<DynamicPaintSurfaces<'py>> {
-        let x = self.bound().getattr("canvas_surfaces")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "canvas_surfaces"))?;
         x.extract()
     }
 }

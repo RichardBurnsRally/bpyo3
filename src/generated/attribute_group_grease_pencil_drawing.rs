@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,7 +22,7 @@ bpy_struct!(
 impl<'py> AttributeGroupGreasePencilDrawing<'py> {
     /// Active attribute.
     pub fn get_active(&self) -> PyResult<Option<SomeAttribute<'py>>> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// Active attribute.
@@ -29,16 +30,16 @@ impl<'py> AttributeGroupGreasePencilDrawing<'py> {
     where
         T: IsAttribute<'py>,
     {
-        self.bound().setattr("active", v.map(|x| x.bound()))
+        self.bound().setattr(intern!(self.bound().py(), "active"), v.map(|x| x.bound()))
     }
     /// Active attribute index or -1 when none are active.
     pub fn get_active_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_index"))?;
         x.extract()
     }
     /// Active attribute index or -1 when none are active.
     pub fn set_active_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_index"), v)
     }
     /// Add attribute to geometry.
     pub fn new<A>(
@@ -55,7 +56,7 @@ impl<'py> AttributeGroupGreasePencilDrawing<'py> {
             A::INTO_ITEMS.into_pyobject(py)?,
             domain,
         );
-        let result = self.bound().call_method("new", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new"), args, None)?;
         Ok(A::unchecked_from_bound(result))
     }
     /// Remove attribute from geometry.
@@ -70,7 +71,7 @@ impl<'py> AttributeGroupGreasePencilDrawing<'py> {
         let args = (
             attribute.bound(),
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
     /// Get the size of a given domain.
@@ -83,7 +84,7 @@ impl<'py> AttributeGroupGreasePencilDrawing<'py> {
         let args = (
             domain,
         );
-        let result = self.bound().call_method("domain_size", args, None)?;
+        let result = self.bound().call_method(intern!(py, "domain_size"), args, None)?;
         Ok(result.extract()?)
     }
 }

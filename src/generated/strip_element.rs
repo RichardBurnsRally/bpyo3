@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -85,26 +86,26 @@ bpy_struct!(
 impl<'py> StripElement<'py> {
     /// Name of the source file.
     pub fn get_filename(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filename")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filename"))?;
         x.extract()
     }
     /// Name of the source file.
     pub fn set_filename(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filename", v)
+        self.bound().setattr(intern!(self.bound().py(), "filename"), v)
     }
     /// Original image width.
     pub fn get_orig_width(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("orig_width")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "orig_width"))?;
         x.extract()
     }
     /// Original image height.
     pub fn get_orig_height(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("orig_height")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "orig_height"))?;
         x.extract()
     }
     /// Original frames per second.
     pub fn get_orig_fps(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("orig_fps")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "orig_fps"))?;
         x.extract()
     }
 }

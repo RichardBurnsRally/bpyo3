@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,82 +21,82 @@ bpy_struct!(
 );
 impl<'py> ThemeWidgetColors<'py> {
     pub fn get_outline(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("outline")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "outline"))?;
         x.extract()
     }
     pub fn set_outline(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("outline", v)
+        self.bound().setattr(intern!(self.bound().py(), "outline"), v)
     }
     pub fn get_outline_sel(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("outline_sel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "outline_sel"))?;
         x.extract()
     }
     pub fn set_outline_sel(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("outline_sel", v)
+        self.bound().setattr(intern!(self.bound().py(), "outline_sel"), v)
     }
     pub fn get_inner(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("inner")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "inner"))?;
         x.extract()
     }
     pub fn set_inner(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("inner", v)
+        self.bound().setattr(intern!(self.bound().py(), "inner"), v)
     }
     pub fn get_inner_sel(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("inner_sel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "inner_sel"))?;
         x.extract()
     }
     pub fn set_inner_sel(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("inner_sel", v)
+        self.bound().setattr(intern!(self.bound().py(), "inner_sel"), v)
     }
     pub fn get_item(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("item")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "item"))?;
         x.extract()
     }
     pub fn set_item(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("item", v)
+        self.bound().setattr(intern!(self.bound().py(), "item"), v)
     }
     pub fn get_text(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("text")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "text"))?;
         x.extract()
     }
     pub fn set_text(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("text", v)
+        self.bound().setattr(intern!(self.bound().py(), "text"), v)
     }
     pub fn get_text_sel(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("text_sel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "text_sel"))?;
         x.extract()
     }
     pub fn set_text_sel(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("text_sel", v)
+        self.bound().setattr(intern!(self.bound().py(), "text_sel"), v)
     }
     pub fn get_show_shaded(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_shaded")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_shaded"))?;
         x.extract()
     }
     pub fn set_show_shaded(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_shaded", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_shaded"), v)
     }
     pub fn get_shadetop(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("shadetop")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shadetop"))?;
         x.extract()
     }
     pub fn set_shadetop(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("shadetop", v)
+        self.bound().setattr(intern!(self.bound().py(), "shadetop"), v)
     }
     pub fn get_shadedown(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("shadedown")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shadedown"))?;
         x.extract()
     }
     pub fn set_shadedown(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("shadedown", v)
+        self.bound().setattr(intern!(self.bound().py(), "shadedown"), v)
     }
     /// Amount of edge rounding.
     pub fn get_roundness(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("roundness")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "roundness"))?;
         x.extract()
     }
     /// Amount of edge rounding.
     pub fn set_roundness(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("roundness", v)
+        self.bound().setattr(intern!(self.bound().py(), "roundness"), v)
     }
 }

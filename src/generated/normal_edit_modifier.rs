@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,93 +23,93 @@ impl<'py> IsModifier<'py> for NormalEditModifier<'py> {}
 impl<'py> NormalEditModifier<'py> {
     /// How to affect (generate) normals.
     pub fn get_mode(&self) -> PyResult<NormalEditModifierMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// How to affect (generate) normals.
     pub fn set_mode(&self, v: NormalEditModifierMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
     /// Offset from object's center.
     pub fn get_offset(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset"))?;
         x.extract()
     }
     /// Offset from object's center.
     pub fn set_offset(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset"), v)
     }
     /// How to mix generated normals with existing ones.
     pub fn get_mix_mode(&self) -> PyResult<NormalEditModifierMixMode> {
-        let x = self.bound().getattr("mix_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mix_mode"))?;
         x.extract()
     }
     /// How to mix generated normals with existing ones.
     pub fn set_mix_mode(&self, v: NormalEditModifierMixMode) -> PyResult<()> {
-        self.bound().setattr("mix_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mix_mode"), v)
     }
     /// How much of generated normals to mix with existing ones.
     pub fn get_mix_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("mix_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mix_factor"))?;
         x.extract()
     }
     /// How much of generated normals to mix with existing ones.
     pub fn set_mix_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("mix_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "mix_factor"), v)
     }
     /// Maximum angle between old and new normals.
     pub fn get_mix_limit(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("mix_limit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mix_limit"))?;
         x.extract()
     }
     /// Maximum angle between old and new normals.
     pub fn set_mix_limit(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("mix_limit", v)
+        self.bound().setattr(intern!(self.bound().py(), "mix_limit"), v)
     }
     /// Do not flip polygons when their normals are not consistent with their newly computed custom vertex normals.
     pub fn get_no_polynors_fix(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("no_polynors_fix")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "no_polynors_fix"))?;
         x.extract()
     }
     /// Do not flip polygons when their normals are not consistent with their newly computed custom vertex normals.
     pub fn set_no_polynors_fix(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("no_polynors_fix", v)
+        self.bound().setattr(intern!(self.bound().py(), "no_polynors_fix"), v)
     }
     /// Vertex group name for selecting/weighting the affected areas.
     pub fn get_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group"))?;
         x.extract()
     }
     /// Vertex group name for selecting/weighting the affected areas.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group"), v)
     }
     /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_vertex_group"))?;
         x.extract()
     }
     /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_vertex_group"), v)
     }
     /// Target object used to affect normals.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("target")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "target"))?;
         x.extract()
     }
     /// Target object used to affect normals.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("target", v)
+        self.bound().setattr(intern!(self.bound().py(), "target"), v)
     }
     /// Use same direction for all normals, from origin to target's center (Directional mode only).
     pub fn get_use_direction_parallel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_direction_parallel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_direction_parallel"))?;
         x.extract()
     }
     /// Use same direction for all normals, from origin to target's center (Directional mode only).
     pub fn set_use_direction_parallel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_direction_parallel", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_direction_parallel"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for NormalEditModifier<'py> {

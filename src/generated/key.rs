@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -98,7 +99,7 @@ bpy_struct!(
 impl<'py> IsID<'py> for Key<'py> {}
 impl<'py> Key<'py> {
     pub fn get_reference_key(&self) -> PyResult<ShapeKey<'py>> {
-        let x = self.bound().getattr("reference_key")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "reference_key"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.reference_key: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -106,12 +107,12 @@ impl<'py> Key<'py> {
     }
     /// Shape keys.
     pub fn get_key_blocks(&self) -> PyResult<BpyPropCollection<'py, ShapeKey<'py>>> {
-        let x = self.bound().getattr("key_blocks")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "key_blocks"))?;
         x.extract()
     }
     /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
-        let x = self.bound().getattr("animation_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -119,7 +120,7 @@ impl<'py> Key<'py> {
     }
     /// Data-block using these shape keys.
     pub fn get_user(&self) -> PyResult<SomeID<'py>> {
-        let x = self.bound().getattr("user")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "user"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.user: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -127,20 +128,20 @@ impl<'py> Key<'py> {
     }
     /// Make shape keys relative, otherwise play through shapes as a sequence using the evaluation time.
     pub fn get_use_relative(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_relative")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_relative"))?;
         x.extract()
     }
     /// Make shape keys relative, otherwise play through shapes as a sequence using the evaluation time.
     pub fn set_use_relative(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_relative", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_relative"), v)
     }
     /// Evaluation time for absolute shape keys.
     pub fn get_eval_time(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("eval_time")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "eval_time"))?;
         x.extract()
     }
     /// Evaluation time for absolute shape keys.
     pub fn set_eval_time(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("eval_time", v)
+        self.bound().setattr(intern!(self.bound().py(), "eval_time"), v)
     }
 }

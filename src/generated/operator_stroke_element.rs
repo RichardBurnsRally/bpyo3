@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,74 +21,74 @@ bpy_struct!(
 impl<'py> IsPropertyGroup<'py> for OperatorStrokeElement<'py> {}
 impl<'py> OperatorStrokeElement<'py> {
     pub fn get_location(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "location"))?;
         x.extract()
     }
     pub fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("location", v)
+        self.bound().setattr(intern!(self.bound().py(), "location"), v)
     }
     pub fn get_mouse(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("mouse")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mouse"))?;
         x.extract()
     }
     pub fn set_mouse(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("mouse", v)
+        self.bound().setattr(intern!(self.bound().py(), "mouse"), v)
     }
     pub fn get_mouse_event(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("mouse_event")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mouse_event"))?;
         x.extract()
     }
     pub fn set_mouse_event(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("mouse_event", v)
+        self.bound().setattr(intern!(self.bound().py(), "mouse_event"), v)
     }
     /// Tablet pressure.
     pub fn get_pressure(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("pressure")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pressure"))?;
         x.extract()
     }
     /// Tablet pressure.
     pub fn set_pressure(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("pressure", v)
+        self.bound().setattr(intern!(self.bound().py(), "pressure"), v)
     }
     /// Brush size in screen space.
     pub fn get_size(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "size"))?;
         x.extract()
     }
     /// Brush size in screen space.
     pub fn set_size(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("size", v)
+        self.bound().setattr(intern!(self.bound().py(), "size"), v)
     }
     /// Pen tilt from left (-1.0) to right (+1.0).
     pub fn get_x_tilt(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("x_tilt")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "x_tilt"))?;
         x.extract()
     }
     /// Pen tilt from left (-1.0) to right (+1.0).
     pub fn set_x_tilt(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("x_tilt", v)
+        self.bound().setattr(intern!(self.bound().py(), "x_tilt"), v)
     }
     /// Pen tilt from backward (-1.0) to forward (+1.0).
     pub fn get_y_tilt(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("y_tilt")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "y_tilt"))?;
         x.extract()
     }
     /// Pen tilt from backward (-1.0) to forward (+1.0).
     pub fn set_y_tilt(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("y_tilt", v)
+        self.bound().setattr(intern!(self.bound().py(), "y_tilt"), v)
     }
     pub fn get_time(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("time")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "time"))?;
         x.extract()
     }
     pub fn set_time(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("time", v)
+        self.bound().setattr(intern!(self.bound().py(), "time"), v)
     }
     pub fn get_is_start(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_start"))?;
         x.extract()
     }
     pub fn set_is_start(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_start"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -63,7 +64,7 @@ bpy_struct!(
 );
 impl<'py> ReadOnlyInteger<'py> {
     pub fn get_value(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("value")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "value"))?;
         x.extract()
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,21 +22,21 @@ bpy_struct!(
 impl<'py> RenderSlots<'py> {
     /// Active render slot of the image.
     pub fn get_active_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_index"))?;
         x.extract()
     }
     /// Active render slot of the image.
     pub fn set_active_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_index"), v)
     }
     /// Active render slot of the image.
     pub fn get_active(&self) -> PyResult<Option<RenderSlot<'py>>> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// Active render slot of the image.
     pub fn set_active(&self, v: Option<&RenderSlot<'py>>) -> PyResult<()> {
-        self.bound().setattr("active", v)
+        self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
     /// Add a render slot to the image.
     pub fn new(
@@ -48,9 +49,9 @@ impl<'py> RenderSlots<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = name {
-            kwargs.set_item("name", v)?;
+            kwargs.set_item(intern!(py, "name"), v)?;
         }
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

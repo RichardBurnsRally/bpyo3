@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,20 +24,20 @@ impl<'py> IsID<'py> for MagicTexture<'py> {}
 impl<'py> MagicTexture<'py> {
     /// Turbulence of the noise.
     pub fn get_turbulence(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("turbulence")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "turbulence"))?;
         x.extract()
     }
     /// Turbulence of the noise.
     pub fn set_turbulence(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("turbulence", v)
+        self.bound().setattr(intern!(self.bound().py(), "turbulence"), v)
     }
     /// Depth of the noise.
     pub fn get_noise_depth(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("noise_depth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "noise_depth"))?;
         x.extract()
     }
     /// Depth of the noise.
     pub fn set_noise_depth(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("noise_depth", v)
+        self.bound().setattr(intern!(self.bound().py(), "noise_depth"), v)
     }
 }

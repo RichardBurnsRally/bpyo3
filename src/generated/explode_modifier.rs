@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,83 +22,83 @@ bpy_struct!(
 impl<'py> IsModifier<'py> for ExplodeModifier<'py> {}
 impl<'py> ExplodeModifier<'py> {
     pub fn get_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group"))?;
         x.extract()
     }
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group"), v)
     }
     /// Clean vertex group edges.
     pub fn get_protect(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("protect")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "protect"))?;
         x.extract()
     }
     /// Clean vertex group edges.
     pub fn set_protect(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("protect", v)
+        self.bound().setattr(intern!(self.bound().py(), "protect"), v)
     }
     /// Cut face edges for nicer shrapnel.
     pub fn get_use_edge_cut(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_edge_cut")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_edge_cut"))?;
         x.extract()
     }
     /// Cut face edges for nicer shrapnel.
     pub fn set_use_edge_cut(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_edge_cut", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_edge_cut"), v)
     }
     /// Show mesh when particles are unborn.
     pub fn get_show_unborn(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_unborn")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_unborn"))?;
         x.extract()
     }
     /// Show mesh when particles are unborn.
     pub fn set_show_unborn(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_unborn", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_unborn"), v)
     }
     /// Show mesh when particles are alive.
     pub fn get_show_alive(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_alive")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_alive"))?;
         x.extract()
     }
     /// Show mesh when particles are alive.
     pub fn set_show_alive(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_alive", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_alive"), v)
     }
     /// Show mesh when particles are dead.
     pub fn get_show_dead(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_dead")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_dead"))?;
         x.extract()
     }
     /// Show mesh when particles are dead.
     pub fn set_show_dead(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_dead", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_dead"), v)
     }
     /// Use particle size for the shrapnel.
     pub fn get_use_size(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_size"))?;
         x.extract()
     }
     /// Use particle size for the shrapnel.
     pub fn set_use_size(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_size"), v)
     }
     /// UV map to change with particle age.
     pub fn get_particle_uv(&self) -> PyResult<String> {
-        let x = self.bound().getattr("particle_uv")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "particle_uv"))?;
         x.extract()
     }
     /// UV map to change with particle age.
     pub fn set_particle_uv(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("particle_uv", v)
+        self.bound().setattr(intern!(self.bound().py(), "particle_uv"), v)
     }
     /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_vertex_group"))?;
         x.extract()
     }
     /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_vertex_group"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for ExplodeModifier<'py> {

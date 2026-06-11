@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,7 +23,7 @@ impl<'py> IsStripModifier<'py> for SequencerCompositorModifierData<'py> {}
 impl<'py> SequencerCompositorModifierData<'py> {
     /// Node group that controls what this modifier does.
     pub fn get_node_group(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
-        let x = self.bound().getattr("node_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "node_group"))?;
         x.extract()
     }
     /// Node group that controls what this modifier does.
@@ -30,13 +31,13 @@ impl<'py> SequencerCompositorModifierData<'py> {
     where
         T: IsNodeTree<'py>,
     {
-        self.bound().setattr("node_group", v.map(|x| x.bound()))
+        self.bound().setattr(intern!(self.bound().py(), "node_group"), v.map(|x| x.bound()))
     }
     pub fn get_open_mask_input_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("open_mask_input_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_mask_input_panel"))?;
         x.extract()
     }
     pub fn set_open_mask_input_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("open_mask_input_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_mask_input_panel"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,7 +21,7 @@ bpy_struct!(
 );
 impl<'py> FluidDomainSettings<'py> {
     pub fn get_effector_weights(&self) -> PyResult<EffectorWeights<'py>> {
-        let x = self.bound().getattr("effector_weights")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "effector_weights"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.effector_weights: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -28,1300 +29,1300 @@ impl<'py> FluidDomainSettings<'py> {
     }
     /// Limit effectors to this collection.
     pub fn get_effector_group(&self) -> PyResult<Option<Collection<'py>>> {
-        let x = self.bound().getattr("effector_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "effector_group"))?;
         x.extract()
     }
     /// Limit effectors to this collection.
     pub fn set_effector_group(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
-        self.bound().setattr("effector_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "effector_group"), v)
     }
     /// Limit fluid objects to this collection.
     pub fn get_fluid_group(&self) -> PyResult<Option<Collection<'py>>> {
-        let x = self.bound().getattr("fluid_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fluid_group"))?;
         x.extract()
     }
     /// Limit fluid objects to this collection.
     pub fn set_fluid_group(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
-        self.bound().setattr("fluid_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "fluid_group"), v)
     }
     /// Limit forces to this collection.
     pub fn get_force_collection(&self) -> PyResult<Option<Collection<'py>>> {
-        let x = self.bound().getattr("force_collection")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "force_collection"))?;
         x.extract()
     }
     /// Limit forces to this collection.
     pub fn set_force_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
-        self.bound().setattr("force_collection", v)
+        self.bound().setattr(intern!(self.bound().py(), "force_collection"), v)
     }
     /// Smoke density grid.
     pub fn get_density_grid(&self) -> PyResult<[f32; 32]> {
-        let x = self.bound().getattr("density_grid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "density_grid"))?;
         x.extract()
     }
     /// Smoke velocity grid.
     pub fn get_velocity_grid(&self) -> PyResult<[f32; 32]> {
-        let x = self.bound().getattr("velocity_grid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "velocity_grid"))?;
         x.extract()
     }
     /// Smoke flame grid.
     pub fn get_flame_grid(&self) -> PyResult<[f32; 32]> {
-        let x = self.bound().getattr("flame_grid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "flame_grid"))?;
         x.extract()
     }
     /// Smoke color grid.
     pub fn get_color_grid(&self) -> PyResult<[f32; 32]> {
-        let x = self.bound().getattr("color_grid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_grid"))?;
         x.extract()
     }
     /// Smoke heat grid.
     pub fn get_heat_grid(&self) -> PyResult<[f32; 32]> {
-        let x = self.bound().getattr("heat_grid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "heat_grid"))?;
         x.extract()
     }
     /// Smoke temperature grid, range 0 to 1 represents 0 to 1000K.
     pub fn get_temperature_grid(&self) -> PyResult<[f32; 32]> {
-        let x = self.bound().getattr("temperature_grid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "temperature_grid"))?;
         x.extract()
     }
     /// Start point.
     pub fn get_start_point(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("start_point")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "start_point"))?;
         x.extract()
     }
     /// Cell Size.
     pub fn get_cell_size(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("cell_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cell_size"))?;
         x.extract()
     }
     /// Smoke Grid Resolution.
     pub fn get_domain_resolution(&self) -> PyResult<[i32; 3]> {
-        let x = self.bound().getattr("domain_resolution")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "domain_resolution"))?;
         x.extract()
     }
     /// Maximum number of additional cells.
     pub fn get_additional_res(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("additional_res")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "additional_res"))?;
         x.extract()
     }
     /// Maximum number of additional cells.
     pub fn set_additional_res(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("additional_res", v)
+        self.bound().setattr(intern!(self.bound().py(), "additional_res"), v)
     }
     /// Margin added around fluid to minimize boundary interference.
     pub fn get_adapt_margin(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("adapt_margin")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "adapt_margin"))?;
         x.extract()
     }
     /// Margin added around fluid to minimize boundary interference.
     pub fn set_adapt_margin(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("adapt_margin", v)
+        self.bound().setattr(intern!(self.bound().py(), "adapt_margin"), v)
     }
     /// Minimum amount of fluid grid values (smoke density, fuel and heat) a cell can contain, before it is considered empty.
     pub fn get_adapt_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("adapt_threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "adapt_threshold"))?;
         x.extract()
     }
     /// Minimum amount of fluid grid values (smoke density, fuel and heat) a cell can contain, before it is considered empty.
     pub fn set_adapt_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("adapt_threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "adapt_threshold"), v)
     }
     /// Adapt simulation resolution and size to fluid.
     pub fn get_use_adaptive_domain(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_adaptive_domain")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_adaptive_domain"))?;
         x.extract()
     }
     /// Adapt simulation resolution and size to fluid.
     pub fn set_use_adaptive_domain(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_adaptive_domain", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_adaptive_domain"), v)
     }
     /// Resolution used for the fluid domain. Value corresponds to the longest domain side (resolution for other domain sides is calculated automatically)..
     pub fn get_resolution_max(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("resolution_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "resolution_max"))?;
         x.extract()
     }
     /// Resolution used for the fluid domain. Value corresponds to the longest domain side (resolution for other domain sides is calculated automatically)..
     pub fn set_resolution_max(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("resolution_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "resolution_max"), v)
     }
     /// Enable collisions with front domain border.
     pub fn get_use_collision_border_front(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_collision_border_front")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_collision_border_front"))?;
         x.extract()
     }
     /// Enable collisions with front domain border.
     pub fn set_use_collision_border_front(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_collision_border_front", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_collision_border_front"), v)
     }
     /// Enable collisions with back domain border.
     pub fn get_use_collision_border_back(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_collision_border_back")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_collision_border_back"))?;
         x.extract()
     }
     /// Enable collisions with back domain border.
     pub fn set_use_collision_border_back(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_collision_border_back", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_collision_border_back"), v)
     }
     /// Enable collisions with right domain border.
     pub fn get_use_collision_border_right(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_collision_border_right")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_collision_border_right"))?;
         x.extract()
     }
     /// Enable collisions with right domain border.
     pub fn set_use_collision_border_right(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_collision_border_right", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_collision_border_right"), v)
     }
     /// Enable collisions with left domain border.
     pub fn get_use_collision_border_left(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_collision_border_left")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_collision_border_left"))?;
         x.extract()
     }
     /// Enable collisions with left domain border.
     pub fn set_use_collision_border_left(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_collision_border_left", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_collision_border_left"), v)
     }
     /// Enable collisions with top domain border.
     pub fn get_use_collision_border_top(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_collision_border_top")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_collision_border_top"))?;
         x.extract()
     }
     /// Enable collisions with top domain border.
     pub fn set_use_collision_border_top(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_collision_border_top", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_collision_border_top"), v)
     }
     /// Enable collisions with bottom domain border.
     pub fn get_use_collision_border_bottom(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_collision_border_bottom")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_collision_border_bottom"))?;
         x.extract()
     }
     /// Enable collisions with bottom domain border.
     pub fn set_use_collision_border_bottom(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_collision_border_bottom", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_collision_border_bottom"), v)
     }
     /// Gravity in X, Y and Z direction.
     pub fn get_gravity(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("gravity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gravity"))?;
         x.extract()
     }
     /// Gravity in X, Y and Z direction.
     pub fn set_gravity(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("gravity", v)
+        self.bound().setattr(intern!(self.bound().py(), "gravity"), v)
     }
     /// Change domain type of the simulation.
     pub fn get_domain_type(&self) -> PyResult<FluidDomainSettingsDomainType> {
-        let x = self.bound().getattr("domain_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "domain_type"))?;
         x.extract()
     }
     /// Change domain type of the simulation.
     pub fn set_domain_type(&self, v: FluidDomainSettingsDomainType) -> PyResult<()> {
-        self.bound().setattr("domain_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "domain_type"), v)
     }
     /// Delete fluid inside obstacles.
     pub fn get_delete_in_obstacle(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("delete_in_obstacle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "delete_in_obstacle"))?;
         x.extract()
     }
     /// Delete fluid inside obstacles.
     pub fn set_delete_in_obstacle(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("delete_in_obstacle", v)
+        self.bound().setattr(intern!(self.bound().py(), "delete_in_obstacle"), v)
     }
     /// Buoyant force based on smoke density (higher value results in faster rising smoke).
     pub fn get_alpha(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("alpha")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "alpha"))?;
         x.extract()
     }
     /// Buoyant force based on smoke density (higher value results in faster rising smoke).
     pub fn set_alpha(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("alpha", v)
+        self.bound().setattr(intern!(self.bound().py(), "alpha"), v)
     }
     /// Buoyant force based on smoke heat (higher value results in faster rising smoke).
     pub fn get_beta(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("beta")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "beta"))?;
         x.extract()
     }
     /// Buoyant force based on smoke heat (higher value results in faster rising smoke).
     pub fn set_beta(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("beta", v)
+        self.bound().setattr(intern!(self.bound().py(), "beta"), v)
     }
     /// Determine how quickly the smoke dissolves (lower value makes smoke disappear faster).
     pub fn get_dissolve_speed(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("dissolve_speed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "dissolve_speed"))?;
         x.extract()
     }
     /// Determine how quickly the smoke dissolves (lower value makes smoke disappear faster).
     pub fn set_dissolve_speed(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("dissolve_speed", v)
+        self.bound().setattr(intern!(self.bound().py(), "dissolve_speed"), v)
     }
     /// Amount of turbulence and rotation in smoke.
     pub fn get_vorticity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("vorticity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vorticity"))?;
         x.extract()
     }
     /// Amount of turbulence and rotation in smoke.
     pub fn set_vorticity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("vorticity", v)
+        self.bound().setattr(intern!(self.bound().py(), "vorticity"), v)
     }
     /// Method for sampling the high resolution flow.
     pub fn get_highres_sampling(&self) -> PyResult<FluidDomainSettingsHighresSampling> {
-        let x = self.bound().getattr("highres_sampling")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "highres_sampling"))?;
         x.extract()
     }
     /// Method for sampling the high resolution flow.
     pub fn set_highres_sampling(&self, v: FluidDomainSettingsHighresSampling) -> PyResult<()> {
-        self.bound().setattr("highres_sampling", v)
+        self.bound().setattr(intern!(self.bound().py(), "highres_sampling"), v)
     }
     /// Let smoke disappear over time.
     pub fn get_use_dissolve_smoke(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_dissolve_smoke")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_dissolve_smoke"))?;
         x.extract()
     }
     /// Let smoke disappear over time.
     pub fn set_use_dissolve_smoke(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_dissolve_smoke", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_dissolve_smoke"), v)
     }
     /// Dissolve smoke in a logarithmic fashion. Dissolves quickly at first, but lingers longer..
     pub fn get_use_dissolve_smoke_log(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_dissolve_smoke_log")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_dissolve_smoke_log"))?;
         x.extract()
     }
     /// Dissolve smoke in a logarithmic fashion. Dissolves quickly at first, but lingers longer..
     pub fn set_use_dissolve_smoke_log(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_dissolve_smoke_log", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_dissolve_smoke_log"), v)
     }
     /// Speed of the burning reaction (higher value results in smaller flames).
     pub fn get_burning_rate(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("burning_rate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "burning_rate"))?;
         x.extract()
     }
     /// Speed of the burning reaction (higher value results in smaller flames).
     pub fn set_burning_rate(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("burning_rate", v)
+        self.bound().setattr(intern!(self.bound().py(), "burning_rate"), v)
     }
     /// Amount of smoke created by burning fuel.
     pub fn get_flame_smoke(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("flame_smoke")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "flame_smoke"))?;
         x.extract()
     }
     /// Amount of smoke created by burning fuel.
     pub fn set_flame_smoke(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("flame_smoke", v)
+        self.bound().setattr(intern!(self.bound().py(), "flame_smoke"), v)
     }
     /// Additional vorticity for the flames.
     pub fn get_flame_vorticity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("flame_vorticity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "flame_vorticity"))?;
         x.extract()
     }
     /// Additional vorticity for the flames.
     pub fn set_flame_vorticity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("flame_vorticity", v)
+        self.bound().setattr(intern!(self.bound().py(), "flame_vorticity"), v)
     }
     /// Minimum temperature of the flames (higher value results in faster rising flames).
     pub fn get_flame_ignition(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("flame_ignition")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "flame_ignition"))?;
         x.extract()
     }
     /// Minimum temperature of the flames (higher value results in faster rising flames).
     pub fn set_flame_ignition(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("flame_ignition", v)
+        self.bound().setattr(intern!(self.bound().py(), "flame_ignition"), v)
     }
     /// Maximum temperature of the flames (higher value results in faster rising flames).
     pub fn get_flame_max_temp(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("flame_max_temp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "flame_max_temp"))?;
         x.extract()
     }
     /// Maximum temperature of the flames (higher value results in faster rising flames).
     pub fn set_flame_max_temp(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("flame_max_temp", v)
+        self.bound().setattr(intern!(self.bound().py(), "flame_max_temp"), v)
     }
     /// Color of smoke emitted from burning fuel.
     pub fn get_flame_smoke_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("flame_smoke_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "flame_smoke_color"))?;
         x.extract()
     }
     /// Color of smoke emitted from burning fuel.
     pub fn set_flame_smoke_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("flame_smoke_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "flame_smoke_color"), v)
     }
     /// Strength of noise.
     pub fn get_noise_strength(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("noise_strength")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "noise_strength"))?;
         x.extract()
     }
     /// Strength of noise.
     pub fn set_noise_strength(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("noise_strength", v)
+        self.bound().setattr(intern!(self.bound().py(), "noise_strength"), v)
     }
     /// Scale of noise (higher value results in larger vortices).
     pub fn get_noise_pos_scale(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("noise_pos_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "noise_pos_scale"))?;
         x.extract()
     }
     /// Scale of noise (higher value results in larger vortices).
     pub fn set_noise_pos_scale(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("noise_pos_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "noise_pos_scale"), v)
     }
     /// Animation time of noise.
     pub fn get_noise_time_anim(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("noise_time_anim")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "noise_time_anim"))?;
         x.extract()
     }
     /// Animation time of noise.
     pub fn set_noise_time_anim(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("noise_time_anim", v)
+        self.bound().setattr(intern!(self.bound().py(), "noise_time_anim"), v)
     }
     /// The noise simulation is scaled up by this factor (compared to the base resolution of the domain).
     pub fn get_noise_scale(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("noise_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "noise_scale"))?;
         x.extract()
     }
     /// The noise simulation is scaled up by this factor (compared to the base resolution of the domain).
     pub fn set_noise_scale(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("noise_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "noise_scale"), v)
     }
     /// Enable fluid noise (using amplification).
     pub fn get_use_noise(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_noise")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_noise"))?;
         x.extract()
     }
     /// Enable fluid noise (using amplification).
     pub fn set_use_noise(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_noise", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_noise"), v)
     }
     /// Change the underlying simulation method.
     pub fn get_simulation_method(&self) -> PyResult<FluidDomainSettingsSimulationMethod> {
-        let x = self.bound().getattr("simulation_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "simulation_method"))?;
         x.extract()
     }
     /// Change the underlying simulation method.
     pub fn set_simulation_method(&self, v: FluidDomainSettingsSimulationMethod) -> PyResult<()> {
-        self.bound().setattr("simulation_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "simulation_method"), v)
     }
     /// PIC/FLIP Ratio. A value of 1.0 will result in a completely FLIP based simulation. Use a lower value for simulations which should produce smaller splashes..
     pub fn get_flip_ratio(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("flip_ratio")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "flip_ratio"))?;
         x.extract()
     }
     /// PIC/FLIP Ratio. A value of 1.0 will result in a completely FLIP based simulation. Use a lower value for simulations which should produce smaller splashes..
     pub fn set_flip_ratio(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("flip_ratio", v)
+        self.bound().setattr(intern!(self.bound().py(), "flip_ratio"), v)
     }
     /// Randomness factor for particle sampling.
     pub fn get_particle_randomness(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("particle_randomness")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "particle_randomness"))?;
         x.extract()
     }
     /// Randomness factor for particle sampling.
     pub fn set_particle_randomness(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("particle_randomness", v)
+        self.bound().setattr(intern!(self.bound().py(), "particle_randomness"), v)
     }
     /// Particle number factor (higher value results in more particles).
     pub fn get_particle_number(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("particle_number")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "particle_number"))?;
         x.extract()
     }
     /// Particle number factor (higher value results in more particles).
     pub fn set_particle_number(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("particle_number", v)
+        self.bound().setattr(intern!(self.bound().py(), "particle_number"), v)
     }
     /// Minimum number of particles per cell (ensures that each cell has at least this amount of particles).
     pub fn get_particle_min(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("particle_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "particle_min"))?;
         x.extract()
     }
     /// Minimum number of particles per cell (ensures that each cell has at least this amount of particles).
     pub fn set_particle_min(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("particle_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "particle_min"), v)
     }
     /// Maximum number of particles per cell (ensures that each cell has at most this amount of particles).
     pub fn get_particle_max(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("particle_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "particle_max"))?;
         x.extract()
     }
     /// Maximum number of particles per cell (ensures that each cell has at most this amount of particles).
     pub fn set_particle_max(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("particle_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "particle_max"), v)
     }
     /// Particle radius factor. Increase this value if the simulation appears to leak volume, decrease it if the simulation seems to gain volume..
     pub fn get_particle_radius(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("particle_radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "particle_radius"))?;
         x.extract()
     }
     /// Particle radius factor. Increase this value if the simulation appears to leak volume, decrease it if the simulation seems to gain volume..
     pub fn set_particle_radius(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("particle_radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "particle_radius"), v)
     }
     /// Particle (narrow) band width (higher value results in thicker band and more particles).
     pub fn get_particle_band_width(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("particle_band_width")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "particle_band_width"))?;
         x.extract()
     }
     /// Particle (narrow) band width (higher value results in thicker band and more particles).
     pub fn set_particle_band_width(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("particle_band_width", v)
+        self.bound().setattr(intern!(self.bound().py(), "particle_band_width"), v)
     }
     /// Create liquid particle system.
     pub fn get_use_flip_particles(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_flip_particles")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_flip_particles"))?;
         x.extract()
     }
     /// Create liquid particle system.
     pub fn set_use_flip_particles(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_flip_particles", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_flip_particles"), v)
     }
     /// Fractional obstacles improve and smoothen the fluid-obstacle boundary.
     pub fn get_use_fractions(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_fractions")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_fractions"))?;
         x.extract()
     }
     /// Fractional obstacles improve and smoothen the fluid-obstacle boundary.
     pub fn set_use_fractions(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_fractions", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_fractions"), v)
     }
     /// Determines how much fluid is allowed in an obstacle cell (higher values will tag a boundary cell as an obstacle easier and reduce the boundary smoothening effect).
     pub fn get_fractions_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("fractions_threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fractions_threshold"))?;
         x.extract()
     }
     /// Determines how much fluid is allowed in an obstacle cell (higher values will tag a boundary cell as an obstacle easier and reduce the boundary smoothening effect).
     pub fn set_fractions_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("fractions_threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "fractions_threshold"), v)
     }
     /// Determines how far apart fluid and obstacle are (higher values will result in fluid being further away from obstacles, smaller values will let fluid move towards the inside of obstacles).
     pub fn get_fractions_distance(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("fractions_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fractions_distance"))?;
         x.extract()
     }
     /// Determines how far apart fluid and obstacle are (higher values will result in fluid being further away from obstacles, smaller values will let fluid move towards the inside of obstacles).
     pub fn set_fractions_distance(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("fractions_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "fractions_distance"), v)
     }
     /// Maximum number of fluid particles that are allowed in this simulation.
     pub fn get_sys_particle_maximum(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("sys_particle_maximum")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sys_particle_maximum"))?;
         x.extract()
     }
     /// Maximum number of fluid particles that are allowed in this simulation.
     pub fn set_sys_particle_maximum(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("sys_particle_maximum", v)
+        self.bound().setattr(intern!(self.bound().py(), "sys_particle_maximum"), v)
     }
     /// Simulate fluids with high viscosity using a special solver.
     pub fn get_use_viscosity(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_viscosity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_viscosity"))?;
         x.extract()
     }
     /// Simulate fluids with high viscosity using a special solver.
     pub fn set_use_viscosity(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_viscosity", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_viscosity"), v)
     }
     /// Viscosity of liquid (higher values result in more viscous fluids, a value of 0 will still apply some viscosity).
     pub fn get_viscosity_value(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("viscosity_value")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "viscosity_value"))?;
         x.extract()
     }
     /// Viscosity of liquid (higher values result in more viscous fluids, a value of 0 will still apply some viscosity).
     pub fn set_viscosity_value(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("viscosity_value", v)
+        self.bound().setattr(intern!(self.bound().py(), "viscosity_value"), v)
     }
     /// Enable fluid diffusion settings (e.g. viscosity, surface tension).
     pub fn get_use_diffusion(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_diffusion")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_diffusion"))?;
         x.extract()
     }
     /// Enable fluid diffusion settings (e.g. viscosity, surface tension).
     pub fn set_use_diffusion(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_diffusion", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_diffusion"), v)
     }
     /// Surface tension of liquid (higher value results in greater hydrophobic behavior).
     pub fn get_surface_tension(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("surface_tension")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "surface_tension"))?;
         x.extract()
     }
     /// Surface tension of liquid (higher value results in greater hydrophobic behavior).
     pub fn set_surface_tension(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("surface_tension", v)
+        self.bound().setattr(intern!(self.bound().py(), "surface_tension"), v)
     }
     /// Viscosity setting: value that is multiplied by 10 to the power of (exponent*-1).
     pub fn get_viscosity_base(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("viscosity_base")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "viscosity_base"))?;
         x.extract()
     }
     /// Viscosity setting: value that is multiplied by 10 to the power of (exponent*-1).
     pub fn set_viscosity_base(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("viscosity_base", v)
+        self.bound().setattr(intern!(self.bound().py(), "viscosity_base"), v)
     }
     /// Negative exponent for the viscosity value (to simplify entering small values e.g. 5*10^-6).
     pub fn get_viscosity_exponent(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("viscosity_exponent")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "viscosity_exponent"))?;
         x.extract()
     }
     /// Negative exponent for the viscosity value (to simplify entering small values e.g. 5*10^-6).
     pub fn set_viscosity_exponent(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("viscosity_exponent", v)
+        self.bound().setattr(intern!(self.bound().py(), "viscosity_exponent"), v)
     }
     /// Upper mesh concavity bound (high values tend to smoothen and fill out concave regions).
     pub fn get_mesh_concave_upper(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("mesh_concave_upper")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mesh_concave_upper"))?;
         x.extract()
     }
     /// Upper mesh concavity bound (high values tend to smoothen and fill out concave regions).
     pub fn set_mesh_concave_upper(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("mesh_concave_upper", v)
+        self.bound().setattr(intern!(self.bound().py(), "mesh_concave_upper"), v)
     }
     /// Lower mesh concavity bound (high values tend to smoothen and fill out concave regions).
     pub fn get_mesh_concave_lower(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("mesh_concave_lower")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mesh_concave_lower"))?;
         x.extract()
     }
     /// Lower mesh concavity bound (high values tend to smoothen and fill out concave regions).
     pub fn set_mesh_concave_lower(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("mesh_concave_lower", v)
+        self.bound().setattr(intern!(self.bound().py(), "mesh_concave_lower"), v)
     }
     /// Positive mesh smoothening.
     pub fn get_mesh_smoothen_pos(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("mesh_smoothen_pos")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mesh_smoothen_pos"))?;
         x.extract()
     }
     /// Positive mesh smoothening.
     pub fn set_mesh_smoothen_pos(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("mesh_smoothen_pos", v)
+        self.bound().setattr(intern!(self.bound().py(), "mesh_smoothen_pos"), v)
     }
     /// Negative mesh smoothening.
     pub fn get_mesh_smoothen_neg(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("mesh_smoothen_neg")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mesh_smoothen_neg"))?;
         x.extract()
     }
     /// Negative mesh smoothening.
     pub fn set_mesh_smoothen_neg(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("mesh_smoothen_neg", v)
+        self.bound().setattr(intern!(self.bound().py(), "mesh_smoothen_neg"), v)
     }
     /// The mesh simulation is scaled up by this factor (compared to the base resolution of the domain). For best meshing, it is recommended to adjust the mesh particle radius alongside this value..
     pub fn get_mesh_scale(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("mesh_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mesh_scale"))?;
         x.extract()
     }
     /// The mesh simulation is scaled up by this factor (compared to the base resolution of the domain). For best meshing, it is recommended to adjust the mesh particle radius alongside this value..
     pub fn set_mesh_scale(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("mesh_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "mesh_scale"), v)
     }
     /// Which particle level set generator to use.
     pub fn get_mesh_generator(&self) -> PyResult<FluidDomainSettingsMeshGenerator> {
-        let x = self.bound().getattr("mesh_generator")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mesh_generator"))?;
         x.extract()
     }
     /// Which particle level set generator to use.
     pub fn set_mesh_generator(&self, v: FluidDomainSettingsMeshGenerator) -> PyResult<()> {
-        self.bound().setattr("mesh_generator", v)
+        self.bound().setattr(intern!(self.bound().py(), "mesh_generator"), v)
     }
     /// Enable fluid mesh (using amplification).
     pub fn get_use_mesh(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_mesh")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_mesh"))?;
         x.extract()
     }
     /// Enable fluid mesh (using amplification).
     pub fn set_use_mesh(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_mesh", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_mesh"), v)
     }
     /// Caches velocities of mesh vertices. These will be used (automatically) when rendering with motion blur enabled..
     pub fn get_use_speed_vectors(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_speed_vectors")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_speed_vectors"))?;
         x.extract()
     }
     /// Caches velocities of mesh vertices. These will be used (automatically) when rendering with motion blur enabled..
     pub fn set_use_speed_vectors(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_speed_vectors", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_speed_vectors"), v)
     }
     /// Particle radius factor (higher value results in larger (meshed) particles). Needs to be adjusted after changing the mesh scale..
     pub fn get_mesh_particle_radius(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("mesh_particle_radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mesh_particle_radius"))?;
         x.extract()
     }
     /// Particle radius factor (higher value results in larger (meshed) particles). Needs to be adjusted after changing the mesh scale..
     pub fn set_mesh_particle_radius(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("mesh_particle_radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "mesh_particle_radius"), v)
     }
     /// Lower clamping threshold for marking fluid cells as wave crests (lower value results in more marked cells).
     pub fn get_sndparticle_potential_min_wavecrest(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sndparticle_potential_min_wavecrest")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sndparticle_potential_min_wavecrest"))?;
         x.extract()
     }
     /// Lower clamping threshold for marking fluid cells as wave crests (lower value results in more marked cells).
     pub fn set_sndparticle_potential_min_wavecrest(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sndparticle_potential_min_wavecrest", v)
+        self.bound().setattr(intern!(self.bound().py(), "sndparticle_potential_min_wavecrest"), v)
     }
     /// Upper clamping threshold for marking fluid cells as wave crests (higher value results in less marked cells).
     pub fn get_sndparticle_potential_max_wavecrest(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sndparticle_potential_max_wavecrest")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sndparticle_potential_max_wavecrest"))?;
         x.extract()
     }
     /// Upper clamping threshold for marking fluid cells as wave crests (higher value results in less marked cells).
     pub fn set_sndparticle_potential_max_wavecrest(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sndparticle_potential_max_wavecrest", v)
+        self.bound().setattr(intern!(self.bound().py(), "sndparticle_potential_max_wavecrest"), v)
     }
     /// Lower clamping threshold for marking fluid cells where air is trapped (lower value results in more marked cells).
     pub fn get_sndparticle_potential_min_trappedair(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sndparticle_potential_min_trappedair")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sndparticle_potential_min_trappedair"))?;
         x.extract()
     }
     /// Lower clamping threshold for marking fluid cells where air is trapped (lower value results in more marked cells).
     pub fn set_sndparticle_potential_min_trappedair(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sndparticle_potential_min_trappedair", v)
+        self.bound().setattr(intern!(self.bound().py(), "sndparticle_potential_min_trappedair"), v)
     }
     /// Upper clamping threshold for marking fluid cells where air is trapped (higher value results in less marked cells).
     pub fn get_sndparticle_potential_max_trappedair(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sndparticle_potential_max_trappedair")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sndparticle_potential_max_trappedair"))?;
         x.extract()
     }
     /// Upper clamping threshold for marking fluid cells where air is trapped (higher value results in less marked cells).
     pub fn set_sndparticle_potential_max_trappedair(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sndparticle_potential_max_trappedair", v)
+        self.bound().setattr(intern!(self.bound().py(), "sndparticle_potential_max_trappedair"), v)
     }
     /// Lower clamping threshold that indicates the fluid speed where cells start to emit particles (lower values result in generally more particles).
     pub fn get_sndparticle_potential_min_energy(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sndparticle_potential_min_energy")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sndparticle_potential_min_energy"))?;
         x.extract()
     }
     /// Lower clamping threshold that indicates the fluid speed where cells start to emit particles (lower values result in generally more particles).
     pub fn set_sndparticle_potential_min_energy(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sndparticle_potential_min_energy", v)
+        self.bound().setattr(intern!(self.bound().py(), "sndparticle_potential_min_energy"), v)
     }
     /// Upper clamping threshold that indicates the fluid speed where cells no longer emit more particles (higher value results in generally less particles).
     pub fn get_sndparticle_potential_max_energy(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sndparticle_potential_max_energy")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sndparticle_potential_max_energy"))?;
         x.extract()
     }
     /// Upper clamping threshold that indicates the fluid speed where cells no longer emit more particles (higher value results in generally less particles).
     pub fn set_sndparticle_potential_max_energy(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sndparticle_potential_max_energy", v)
+        self.bound().setattr(intern!(self.bound().py(), "sndparticle_potential_max_energy"), v)
     }
     /// Maximum number of particles generated per wave crest cell per frame.
     pub fn get_sndparticle_sampling_wavecrest(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("sndparticle_sampling_wavecrest")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sndparticle_sampling_wavecrest"))?;
         x.extract()
     }
     /// Maximum number of particles generated per wave crest cell per frame.
     pub fn set_sndparticle_sampling_wavecrest(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("sndparticle_sampling_wavecrest", v)
+        self.bound().setattr(intern!(self.bound().py(), "sndparticle_sampling_wavecrest"), v)
     }
     /// Maximum number of particles generated per trapped air cell per frame.
     pub fn get_sndparticle_sampling_trappedair(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("sndparticle_sampling_trappedair")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sndparticle_sampling_trappedair"))?;
         x.extract()
     }
     /// Maximum number of particles generated per trapped air cell per frame.
     pub fn set_sndparticle_sampling_trappedair(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("sndparticle_sampling_trappedair", v)
+        self.bound().setattr(intern!(self.bound().py(), "sndparticle_sampling_trappedair"), v)
     }
     /// Amount of buoyancy force that rises bubbles (high value results in bubble movement mainly upwards).
     pub fn get_sndparticle_bubble_buoyancy(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sndparticle_bubble_buoyancy")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sndparticle_bubble_buoyancy"))?;
         x.extract()
     }
     /// Amount of buoyancy force that rises bubbles (high value results in bubble movement mainly upwards).
     pub fn set_sndparticle_bubble_buoyancy(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sndparticle_bubble_buoyancy", v)
+        self.bound().setattr(intern!(self.bound().py(), "sndparticle_bubble_buoyancy"), v)
     }
     /// Amount of drag force that moves bubbles along with the fluid (high value results in bubble movement mainly along with the fluid).
     pub fn get_sndparticle_bubble_drag(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sndparticle_bubble_drag")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sndparticle_bubble_drag"))?;
         x.extract()
     }
     /// Amount of drag force that moves bubbles along with the fluid (high value results in bubble movement mainly along with the fluid).
     pub fn set_sndparticle_bubble_drag(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sndparticle_bubble_drag", v)
+        self.bound().setattr(intern!(self.bound().py(), "sndparticle_bubble_drag"), v)
     }
     /// Lowest possible particle lifetime.
     pub fn get_sndparticle_life_min(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sndparticle_life_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sndparticle_life_min"))?;
         x.extract()
     }
     /// Lowest possible particle lifetime.
     pub fn set_sndparticle_life_min(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sndparticle_life_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "sndparticle_life_min"), v)
     }
     /// Highest possible particle lifetime.
     pub fn get_sndparticle_life_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sndparticle_life_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sndparticle_life_max"))?;
         x.extract()
     }
     /// Highest possible particle lifetime.
     pub fn set_sndparticle_life_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sndparticle_life_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "sndparticle_life_max"), v)
     }
     /// How particles that left the domain are treated.
     pub fn get_sndparticle_boundary(&self) -> PyResult<FluidDomainSettingsSndparticleBoundary> {
-        let x = self.bound().getattr("sndparticle_boundary")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sndparticle_boundary"))?;
         x.extract()
     }
     /// How particles that left the domain are treated.
     pub fn set_sndparticle_boundary(&self, v: FluidDomainSettingsSndparticleBoundary) -> PyResult<()> {
-        self.bound().setattr("sndparticle_boundary", v)
+        self.bound().setattr(intern!(self.bound().py(), "sndparticle_boundary"), v)
     }
     /// Determines which particle systems are created from secondary particles.
     pub fn get_sndparticle_combined_export(&self) -> PyResult<FluidDomainSettingsSndparticleCombinedExport> {
-        let x = self.bound().getattr("sndparticle_combined_export")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sndparticle_combined_export"))?;
         x.extract()
     }
     /// Determines which particle systems are created from secondary particles.
     pub fn set_sndparticle_combined_export(&self, v: FluidDomainSettingsSndparticleCombinedExport) -> PyResult<()> {
-        self.bound().setattr("sndparticle_combined_export", v)
+        self.bound().setattr(intern!(self.bound().py(), "sndparticle_combined_export"), v)
     }
     /// Radius to compute potential for each cell (higher values are slower but create smoother potential grids).
     pub fn get_sndparticle_potential_radius(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("sndparticle_potential_radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sndparticle_potential_radius"))?;
         x.extract()
     }
     /// Radius to compute potential for each cell (higher values are slower but create smoother potential grids).
     pub fn set_sndparticle_potential_radius(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("sndparticle_potential_radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "sndparticle_potential_radius"), v)
     }
     /// Radius to compute position update for each particle (higher values are slower but particles move less chaotic).
     pub fn get_sndparticle_update_radius(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("sndparticle_update_radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sndparticle_update_radius"))?;
         x.extract()
     }
     /// Radius to compute position update for each particle (higher values are slower but particles move less chaotic).
     pub fn set_sndparticle_update_radius(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("sndparticle_update_radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "sndparticle_update_radius"), v)
     }
     /// The particle simulation is scaled up by this factor (compared to the base resolution of the domain).
     pub fn get_particle_scale(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("particle_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "particle_scale"))?;
         x.extract()
     }
     /// The particle simulation is scaled up by this factor (compared to the base resolution of the domain).
     pub fn set_particle_scale(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("particle_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "particle_scale"), v)
     }
     /// Create spray particle system.
     pub fn get_use_spray_particles(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_spray_particles")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_spray_particles"))?;
         x.extract()
     }
     /// Create spray particle system.
     pub fn set_use_spray_particles(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_spray_particles", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_spray_particles"), v)
     }
     /// Create bubble particle system.
     pub fn get_use_bubble_particles(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_bubble_particles")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_bubble_particles"))?;
         x.extract()
     }
     /// Create bubble particle system.
     pub fn set_use_bubble_particles(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_bubble_particles", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_bubble_particles"), v)
     }
     /// Create foam particle system.
     pub fn get_use_foam_particles(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_foam_particles")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_foam_particles"))?;
         x.extract()
     }
     /// Create foam particle system.
     pub fn set_use_foam_particles(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_foam_particles", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_foam_particles"), v)
     }
     /// Create tracer particle system.
     pub fn get_use_tracer_particles(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_tracer_particles")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_tracer_particles"))?;
         x.extract()
     }
     /// Create tracer particle system.
     pub fn set_use_tracer_particles(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_tracer_particles", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_tracer_particles"), v)
     }
     /// Guiding weight (higher value results in greater lag).
     pub fn get_guide_alpha(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("guide_alpha")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "guide_alpha"))?;
         x.extract()
     }
     /// Guiding weight (higher value results in greater lag).
     pub fn set_guide_alpha(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("guide_alpha", v)
+        self.bound().setattr(intern!(self.bound().py(), "guide_alpha"), v)
     }
     /// Guiding size (higher value results in larger vortices).
     pub fn get_guide_beta(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("guide_beta")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "guide_beta"))?;
         x.extract()
     }
     /// Guiding size (higher value results in larger vortices).
     pub fn set_guide_beta(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("guide_beta", v)
+        self.bound().setattr(intern!(self.bound().py(), "guide_beta"), v)
     }
     /// Guiding velocity factor (higher value results in greater guiding velocities).
     pub fn get_guide_vel_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("guide_vel_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "guide_vel_factor"))?;
         x.extract()
     }
     /// Guiding velocity factor (higher value results in greater guiding velocities).
     pub fn set_guide_vel_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("guide_vel_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "guide_vel_factor"), v)
     }
     /// Choose where to get guiding velocities from.
     pub fn get_guide_source(&self) -> PyResult<FluidDomainSettingsGuideSource> {
-        let x = self.bound().getattr("guide_source")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "guide_source"))?;
         x.extract()
     }
     /// Choose where to get guiding velocities from.
     pub fn set_guide_source(&self, v: FluidDomainSettingsGuideSource) -> PyResult<()> {
-        self.bound().setattr("guide_source", v)
+        self.bound().setattr(intern!(self.bound().py(), "guide_source"), v)
     }
     /// Use velocities from this object for the guiding effect (object needs to have fluid modifier and be of type domain)).
     pub fn get_guide_parent(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("guide_parent")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "guide_parent"))?;
         x.extract()
     }
     /// Use velocities from this object for the guiding effect (object needs to have fluid modifier and be of type domain)).
     pub fn set_guide_parent(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("guide_parent", v)
+        self.bound().setattr(intern!(self.bound().py(), "guide_parent"), v)
     }
     /// Enable fluid guiding.
     pub fn get_use_guide(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_guide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_guide"))?;
         x.extract()
     }
     /// Enable fluid guiding.
     pub fn set_use_guide(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_guide", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_guide"), v)
     }
     /// Frame on which the simulation starts (first frame baked).
     pub fn get_cache_frame_start(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("cache_frame_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cache_frame_start"))?;
         x.extract()
     }
     /// Frame on which the simulation starts (first frame baked).
     pub fn set_cache_frame_start(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("cache_frame_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "cache_frame_start"), v)
     }
     /// Frame on which the simulation stops (last frame baked).
     pub fn get_cache_frame_end(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("cache_frame_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cache_frame_end"))?;
         x.extract()
     }
     /// Frame on which the simulation stops (last frame baked).
     pub fn set_cache_frame_end(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("cache_frame_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "cache_frame_end"), v)
     }
     /// Frame offset that is used when loading the simulation from the cache. It is not considered when baking the simulation, only when loading it..
     pub fn get_cache_frame_offset(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("cache_frame_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cache_frame_offset"))?;
         x.extract()
     }
     /// Frame offset that is used when loading the simulation from the cache. It is not considered when baking the simulation, only when loading it..
     pub fn set_cache_frame_offset(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("cache_frame_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "cache_frame_offset"), v)
     }
     pub fn get_cache_frame_pause_data(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("cache_frame_pause_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cache_frame_pause_data"))?;
         x.extract()
     }
     pub fn set_cache_frame_pause_data(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("cache_frame_pause_data", v)
+        self.bound().setattr(intern!(self.bound().py(), "cache_frame_pause_data"), v)
     }
     pub fn get_cache_frame_pause_noise(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("cache_frame_pause_noise")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cache_frame_pause_noise"))?;
         x.extract()
     }
     pub fn set_cache_frame_pause_noise(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("cache_frame_pause_noise", v)
+        self.bound().setattr(intern!(self.bound().py(), "cache_frame_pause_noise"), v)
     }
     pub fn get_cache_frame_pause_mesh(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("cache_frame_pause_mesh")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cache_frame_pause_mesh"))?;
         x.extract()
     }
     pub fn set_cache_frame_pause_mesh(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("cache_frame_pause_mesh", v)
+        self.bound().setattr(intern!(self.bound().py(), "cache_frame_pause_mesh"), v)
     }
     pub fn get_cache_frame_pause_particles(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("cache_frame_pause_particles")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cache_frame_pause_particles"))?;
         x.extract()
     }
     pub fn set_cache_frame_pause_particles(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("cache_frame_pause_particles", v)
+        self.bound().setattr(intern!(self.bound().py(), "cache_frame_pause_particles"), v)
     }
     pub fn get_cache_frame_pause_guide(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("cache_frame_pause_guide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cache_frame_pause_guide"))?;
         x.extract()
     }
     pub fn set_cache_frame_pause_guide(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("cache_frame_pause_guide", v)
+        self.bound().setattr(intern!(self.bound().py(), "cache_frame_pause_guide"), v)
     }
     /// Select the file format to be used for caching surface data.
     pub fn get_cache_mesh_format(&self) -> PyResult<FluidDomainSettingsCacheMeshFormat> {
-        let x = self.bound().getattr("cache_mesh_format")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cache_mesh_format"))?;
         x.extract()
     }
     /// Select the file format to be used for caching surface data.
     pub fn set_cache_mesh_format(&self, v: FluidDomainSettingsCacheMeshFormat) -> PyResult<()> {
-        self.bound().setattr("cache_mesh_format", v)
+        self.bound().setattr(intern!(self.bound().py(), "cache_mesh_format"), v)
     }
     /// Select the file format to be used for caching volumetric data.
     pub fn get_cache_data_format(&self) -> PyResult<FluidDomainSettingsCacheDataFormat> {
-        let x = self.bound().getattr("cache_data_format")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cache_data_format"))?;
         x.extract()
     }
     /// Select the file format to be used for caching volumetric data.
     pub fn set_cache_data_format(&self, v: FluidDomainSettingsCacheDataFormat) -> PyResult<()> {
-        self.bound().setattr("cache_data_format", v)
+        self.bound().setattr(intern!(self.bound().py(), "cache_data_format"), v)
     }
     /// Select the file format to be used for caching particle data.
     pub fn get_cache_particle_format(&self) -> PyResult<FluidDomainSettingsCacheParticleFormat> {
-        let x = self.bound().getattr("cache_particle_format")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cache_particle_format"))?;
         x.extract()
     }
     /// Select the file format to be used for caching particle data.
     pub fn set_cache_particle_format(&self, v: FluidDomainSettingsCacheParticleFormat) -> PyResult<()> {
-        self.bound().setattr("cache_particle_format", v)
+        self.bound().setattr(intern!(self.bound().py(), "cache_particle_format"), v)
     }
     /// Select the file format to be used for caching noise data.
     pub fn get_cache_noise_format(&self) -> PyResult<FluidDomainSettingsCacheNoiseFormat> {
-        let x = self.bound().getattr("cache_noise_format")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cache_noise_format"))?;
         x.extract()
     }
     /// Select the file format to be used for caching noise data.
     pub fn set_cache_noise_format(&self, v: FluidDomainSettingsCacheNoiseFormat) -> PyResult<()> {
-        self.bound().setattr("cache_noise_format", v)
+        self.bound().setattr(intern!(self.bound().py(), "cache_noise_format"), v)
     }
     /// Change the cache type of the simulation.
     pub fn get_cache_type(&self) -> PyResult<FluidDomainSettingsCacheType> {
-        let x = self.bound().getattr("cache_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cache_type"))?;
         x.extract()
     }
     /// Change the cache type of the simulation.
     pub fn set_cache_type(&self, v: FluidDomainSettingsCacheType) -> PyResult<()> {
-        self.bound().setattr("cache_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "cache_type"), v)
     }
     /// Additional data will be saved so that the bake jobs can be resumed after pausing. Because more data will be written to disk it is recommended to avoid enabling this option when baking at high resolutions..
     pub fn get_cache_resumable(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("cache_resumable")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cache_resumable"))?;
         x.extract()
     }
     /// Additional data will be saved so that the bake jobs can be resumed after pausing. Because more data will be written to disk it is recommended to avoid enabling this option when baking at high resolutions..
     pub fn set_cache_resumable(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("cache_resumable", v)
+        self.bound().setattr(intern!(self.bound().py(), "cache_resumable"), v)
     }
     /// Directory that contains fluid cache files.
     pub fn get_cache_directory(&self) -> PyResult<String> {
-        let x = self.bound().getattr("cache_directory")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cache_directory"))?;
         x.extract()
     }
     /// Directory that contains fluid cache files.
     pub fn set_cache_directory(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("cache_directory", v)
+        self.bound().setattr(intern!(self.bound().py(), "cache_directory"), v)
     }
     pub fn get_is_cache_baking_data(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_cache_baking_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_cache_baking_data"))?;
         x.extract()
     }
     pub fn set_is_cache_baking_data(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_cache_baking_data", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_cache_baking_data"), v)
     }
     pub fn get_has_cache_baked_data(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("has_cache_baked_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_cache_baked_data"))?;
         x.extract()
     }
     pub fn set_has_cache_baked_data(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("has_cache_baked_data", v)
+        self.bound().setattr(intern!(self.bound().py(), "has_cache_baked_data"), v)
     }
     pub fn get_is_cache_baking_noise(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_cache_baking_noise")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_cache_baking_noise"))?;
         x.extract()
     }
     pub fn set_is_cache_baking_noise(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_cache_baking_noise", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_cache_baking_noise"), v)
     }
     pub fn get_has_cache_baked_noise(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("has_cache_baked_noise")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_cache_baked_noise"))?;
         x.extract()
     }
     pub fn set_has_cache_baked_noise(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("has_cache_baked_noise", v)
+        self.bound().setattr(intern!(self.bound().py(), "has_cache_baked_noise"), v)
     }
     pub fn get_is_cache_baking_mesh(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_cache_baking_mesh")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_cache_baking_mesh"))?;
         x.extract()
     }
     pub fn set_is_cache_baking_mesh(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_cache_baking_mesh", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_cache_baking_mesh"), v)
     }
     pub fn get_has_cache_baked_mesh(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("has_cache_baked_mesh")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_cache_baked_mesh"))?;
         x.extract()
     }
     pub fn set_has_cache_baked_mesh(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("has_cache_baked_mesh", v)
+        self.bound().setattr(intern!(self.bound().py(), "has_cache_baked_mesh"), v)
     }
     pub fn get_is_cache_baking_particles(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_cache_baking_particles")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_cache_baking_particles"))?;
         x.extract()
     }
     pub fn set_is_cache_baking_particles(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_cache_baking_particles", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_cache_baking_particles"), v)
     }
     pub fn get_has_cache_baked_particles(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("has_cache_baked_particles")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_cache_baked_particles"))?;
         x.extract()
     }
     pub fn set_has_cache_baked_particles(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("has_cache_baked_particles", v)
+        self.bound().setattr(intern!(self.bound().py(), "has_cache_baked_particles"), v)
     }
     pub fn get_is_cache_baking_guide(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_cache_baking_guide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_cache_baking_guide"))?;
         x.extract()
     }
     pub fn set_is_cache_baking_guide(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_cache_baking_guide", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_cache_baking_guide"), v)
     }
     pub fn get_has_cache_baked_guide(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("has_cache_baked_guide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_cache_baked_guide"))?;
         x.extract()
     }
     pub fn set_has_cache_baked_guide(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("has_cache_baked_guide", v)
+        self.bound().setattr(intern!(self.bound().py(), "has_cache_baked_guide"), v)
     }
     pub fn get_is_cache_baking_any(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_cache_baking_any")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_cache_baking_any"))?;
         x.extract()
     }
     pub fn set_is_cache_baking_any(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_cache_baking_any", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_cache_baking_any"), v)
     }
     pub fn get_has_cache_baked_any(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("has_cache_baked_any")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_cache_baked_any"))?;
         x.extract()
     }
     pub fn set_has_cache_baked_any(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("has_cache_baked_any", v)
+        self.bound().setattr(intern!(self.bound().py(), "has_cache_baked_any"), v)
     }
     /// Generate and export Mantaflow script from current domain settings during bake. This is only needed if you plan to analyze the cache (e.g. view grids, velocity vectors, particles) in Mantaflow directly (outside of Blender) after baking the simulation..
     pub fn get_export_manta_script(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("export_manta_script")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "export_manta_script"))?;
         x.extract()
     }
     /// Generate and export Mantaflow script from current domain settings during bake. This is only needed if you plan to analyze the cache (e.g. view grids, velocity vectors, particles) in Mantaflow directly (outside of Blender) after baking the simulation..
     pub fn set_export_manta_script(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("export_manta_script", v)
+        self.bound().setattr(intern!(self.bound().py(), "export_manta_script"), v)
     }
     /// Compression method to be used.
     pub fn get_openvdb_cache_compress_type(&self) -> PyResult<FluidDomainSettingsOpenvdbCacheCompressType> {
-        let x = self.bound().getattr("openvdb_cache_compress_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "openvdb_cache_compress_type"))?;
         x.extract()
     }
     /// Compression method to be used.
     pub fn set_openvdb_cache_compress_type(&self, v: FluidDomainSettingsOpenvdbCacheCompressType) -> PyResult<()> {
-        self.bound().setattr("openvdb_cache_compress_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "openvdb_cache_compress_type"), v)
     }
     /// Bit depth for fluid particles and grids (lower bit values reduce file size).
     pub fn get_openvdb_data_depth(&self) -> PyResult<FluidDomainSettingsOpenvdbDataDepth> {
-        let x = self.bound().getattr("openvdb_data_depth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "openvdb_data_depth"))?;
         x.extract()
     }
     /// Bit depth for fluid particles and grids (lower bit values reduce file size).
     pub fn set_openvdb_data_depth(&self, v: FluidDomainSettingsOpenvdbDataDepth) -> PyResult<()> {
-        self.bound().setattr("openvdb_data_depth", v)
+        self.bound().setattr(intern!(self.bound().py(), "openvdb_data_depth"), v)
     }
     /// Adjust simulation speed.
     pub fn get_time_scale(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("time_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "time_scale"))?;
         x.extract()
     }
     /// Adjust simulation speed.
     pub fn set_time_scale(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("time_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "time_scale"), v)
     }
     /// Automatically decide when to perform multiple simulation steps per frame.
     pub fn get_use_adaptive_timesteps(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_adaptive_timesteps")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_adaptive_timesteps"))?;
         x.extract()
     }
     /// Automatically decide when to perform multiple simulation steps per frame.
     pub fn set_use_adaptive_timesteps(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_adaptive_timesteps", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_adaptive_timesteps"), v)
     }
     /// Maximal velocity per cell (greater CFL numbers will minimize the number of simulation steps and the computation time.).
     pub fn get_cfl_condition(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("cfl_condition")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cfl_condition"))?;
         x.extract()
     }
     /// Maximal velocity per cell (greater CFL numbers will minimize the number of simulation steps and the computation time.).
     pub fn set_cfl_condition(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("cfl_condition", v)
+        self.bound().setattr(intern!(self.bound().py(), "cfl_condition"), v)
     }
     /// Minimum number of simulation steps to perform for one frame.
     pub fn get_timesteps_min(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("timesteps_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "timesteps_min"))?;
         x.extract()
     }
     /// Minimum number of simulation steps to perform for one frame.
     pub fn set_timesteps_min(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("timesteps_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "timesteps_min"), v)
     }
     /// Maximum number of simulation steps to perform for one frame.
     pub fn get_timesteps_max(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("timesteps_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "timesteps_max"))?;
         x.extract()
     }
     /// Maximum number of simulation steps to perform for one frame.
     pub fn set_timesteps_max(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("timesteps_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "timesteps_max"), v)
     }
     /// Perform a single slice of the domain object.
     pub fn get_use_slice(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_slice")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_slice"))?;
         x.extract()
     }
     /// Perform a single slice of the domain object.
     pub fn set_use_slice(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_slice", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_slice"), v)
     }
     pub fn get_slice_axis(&self) -> PyResult<FluidDomainSettingsSliceAxis> {
-        let x = self.bound().getattr("slice_axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "slice_axis"))?;
         x.extract()
     }
     pub fn set_slice_axis(&self, v: FluidDomainSettingsSliceAxis) -> PyResult<()> {
-        self.bound().setattr("slice_axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "slice_axis"), v)
     }
     /// How many slices per voxel should be generated.
     pub fn get_slice_per_voxel(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("slice_per_voxel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "slice_per_voxel"))?;
         x.extract()
     }
     /// How many slices per voxel should be generated.
     pub fn set_slice_per_voxel(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("slice_per_voxel", v)
+        self.bound().setattr(intern!(self.bound().py(), "slice_per_voxel"), v)
     }
     /// Position of the slice.
     pub fn get_slice_depth(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("slice_depth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "slice_depth"))?;
         x.extract()
     }
     /// Position of the slice.
     pub fn set_slice_depth(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("slice_depth", v)
+        self.bound().setattr(intern!(self.bound().py(), "slice_depth"), v)
     }
     /// Thickness of smoke display in the viewport.
     pub fn get_display_thickness(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("display_thickness")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "display_thickness"))?;
         x.extract()
     }
     /// Thickness of smoke display in the viewport.
     pub fn set_display_thickness(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("display_thickness", v)
+        self.bound().setattr(intern!(self.bound().py(), "display_thickness"), v)
     }
     /// Interpolation method to use for smoke/fire volumes in solid mode.
     pub fn get_display_interpolation(&self) -> PyResult<FluidDomainSettingsDisplayInterpolation> {
-        let x = self.bound().getattr("display_interpolation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "display_interpolation"))?;
         x.extract()
     }
     /// Interpolation method to use for smoke/fire volumes in solid mode.
     pub fn set_display_interpolation(&self, v: FluidDomainSettingsDisplayInterpolation) -> PyResult<()> {
-        self.bound().setattr("display_interpolation", v)
+        self.bound().setattr(intern!(self.bound().py(), "display_interpolation"), v)
     }
     /// Show gridlines.
     pub fn get_show_gridlines(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_gridlines")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gridlines"))?;
         x.extract()
     }
     /// Show gridlines.
     pub fn set_show_gridlines(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_gridlines", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_gridlines"), v)
     }
     /// Visualize vector fields.
     pub fn get_show_velocity(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_velocity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_velocity"))?;
         x.extract()
     }
     /// Visualize vector fields.
     pub fn set_show_velocity(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_velocity", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_velocity"), v)
     }
     pub fn get_vector_display_type(&self) -> PyResult<FluidDomainSettingsVectorDisplayType> {
-        let x = self.bound().getattr("vector_display_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vector_display_type"))?;
         x.extract()
     }
     pub fn set_vector_display_type(&self, v: FluidDomainSettingsVectorDisplayType) -> PyResult<()> {
-        self.bound().setattr("vector_display_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "vector_display_type"), v)
     }
     /// Vector field to be represented by the display vectors.
     pub fn get_vector_field(&self) -> PyResult<FluidDomainSettingsVectorField> {
-        let x = self.bound().getattr("vector_field")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vector_field"))?;
         x.extract()
     }
     /// Vector field to be represented by the display vectors.
     pub fn set_vector_field(&self, v: FluidDomainSettingsVectorField) -> PyResult<()> {
-        self.bound().setattr("vector_field", v)
+        self.bound().setattr(intern!(self.bound().py(), "vector_field"), v)
     }
     /// Scale vectors with their magnitudes.
     pub fn get_vector_scale_with_magnitude(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("vector_scale_with_magnitude")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vector_scale_with_magnitude"))?;
         x.extract()
     }
     /// Scale vectors with their magnitudes.
     pub fn set_vector_scale_with_magnitude(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("vector_scale_with_magnitude", v)
+        self.bound().setattr(intern!(self.bound().py(), "vector_scale_with_magnitude"), v)
     }
     /// Show X-component of MAC Grid.
     pub fn get_vector_show_mac_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("vector_show_mac_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vector_show_mac_x"))?;
         x.extract()
     }
     /// Show X-component of MAC Grid.
     pub fn set_vector_show_mac_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("vector_show_mac_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "vector_show_mac_x"), v)
     }
     /// Show Y-component of MAC Grid.
     pub fn get_vector_show_mac_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("vector_show_mac_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vector_show_mac_y"))?;
         x.extract()
     }
     /// Show Y-component of MAC Grid.
     pub fn set_vector_show_mac_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("vector_show_mac_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "vector_show_mac_y"), v)
     }
     /// Show Z-component of MAC Grid.
     pub fn get_vector_show_mac_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("vector_show_mac_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vector_show_mac_z"))?;
         x.extract()
     }
     /// Show Z-component of MAC Grid.
     pub fn set_vector_show_mac_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("vector_show_mac_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "vector_show_mac_z"), v)
     }
     /// Multiplier for scaling the vectors.
     pub fn get_vector_scale(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("vector_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vector_scale"))?;
         x.extract()
     }
     /// Multiplier for scaling the vectors.
     pub fn set_vector_scale(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("vector_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "vector_scale"), v)
     }
     /// Render a simulation field while mapping its voxels values to the colors of a ramp or using a predefined color code.
     pub fn get_use_color_ramp(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_color_ramp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_color_ramp"))?;
         x.extract()
     }
     /// Render a simulation field while mapping its voxels values to the colors of a ramp or using a predefined color code.
     pub fn set_use_color_ramp(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_color_ramp", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_color_ramp"), v)
     }
     /// Simulation field to color map.
     pub fn get_color_ramp_field(&self) -> PyResult<FluidDomainSettingsColorRampField> {
-        let x = self.bound().getattr("color_ramp_field")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_ramp_field"))?;
         x.extract()
     }
     /// Simulation field to color map.
     pub fn set_color_ramp_field(&self, v: FluidDomainSettingsColorRampField) -> PyResult<()> {
-        self.bound().setattr("color_ramp_field", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_ramp_field"), v)
     }
     /// Multiplier for scaling the selected field to color map.
     pub fn get_color_ramp_field_scale(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("color_ramp_field_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_ramp_field_scale"))?;
         x.extract()
     }
     /// Multiplier for scaling the selected field to color map.
     pub fn set_color_ramp_field_scale(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("color_ramp_field_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_ramp_field_scale"), v)
     }
     pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
-        let x = self.bound().getattr("color_ramp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_ramp"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.color_ramp: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -1329,65 +1330,65 @@ impl<'py> FluidDomainSettings<'py> {
     }
     /// Value under which voxels are considered empty space to optimize rendering.
     pub fn get_clipping(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("clipping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clipping"))?;
         x.extract()
     }
     /// Value under which voxels are considered empty space to optimize rendering.
     pub fn set_clipping(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("clipping", v)
+        self.bound().setattr(intern!(self.bound().py(), "clipping"), v)
     }
     /// Simulation field to color map onto gridlines.
     pub fn get_gridlines_color_field(&self) -> PyResult<FluidDomainSettingsGridlinesColorField> {
-        let x = self.bound().getattr("gridlines_color_field")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gridlines_color_field"))?;
         x.extract()
     }
     /// Simulation field to color map onto gridlines.
     pub fn set_gridlines_color_field(&self, v: FluidDomainSettingsGridlinesColorField) -> PyResult<()> {
-        self.bound().setattr("gridlines_color_field", v)
+        self.bound().setattr(intern!(self.bound().py(), "gridlines_color_field"), v)
     }
     /// Lower bound of the highlighting range.
     pub fn get_gridlines_lower_bound(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("gridlines_lower_bound")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gridlines_lower_bound"))?;
         x.extract()
     }
     /// Lower bound of the highlighting range.
     pub fn set_gridlines_lower_bound(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("gridlines_lower_bound", v)
+        self.bound().setattr(intern!(self.bound().py(), "gridlines_lower_bound"), v)
     }
     /// Upper bound of the highlighting range.
     pub fn get_gridlines_upper_bound(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("gridlines_upper_bound")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gridlines_upper_bound"))?;
         x.extract()
     }
     /// Upper bound of the highlighting range.
     pub fn set_gridlines_upper_bound(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("gridlines_upper_bound", v)
+        self.bound().setattr(intern!(self.bound().py(), "gridlines_upper_bound"), v)
     }
     /// Color used to highlight the range.
     pub fn get_gridlines_range_color(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("gridlines_range_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gridlines_range_color"))?;
         x.extract()
     }
     /// Color used to highlight the range.
     pub fn set_gridlines_range_color(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("gridlines_range_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "gridlines_range_color"), v)
     }
     /// Cell type to be highlighted.
     pub fn get_gridlines_cell_filter(&self) -> PyResult<FluidDomainSettingsGridlinesCellFilter> {
-        let x = self.bound().getattr("gridlines_cell_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gridlines_cell_filter"))?;
         x.extract()
     }
     /// Cell type to be highlighted.
     pub fn set_gridlines_cell_filter(&self, v: FluidDomainSettingsGridlinesCellFilter) -> PyResult<()> {
-        self.bound().setattr("gridlines_cell_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "gridlines_cell_filter"), v)
     }
     /// Factor to control the amount of motion blur.
     pub fn get_velocity_scale(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("velocity_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "velocity_scale"))?;
         x.extract()
     }
     /// Factor to control the amount of motion blur.
     pub fn set_velocity_scale(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("velocity_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "velocity_scale"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,43 +24,43 @@ impl<'py> IsNodeInternal<'py> for ShaderNodeMix<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeMix<'py> {}
 impl<'py> ShaderNodeMix<'py> {
     pub fn get_data_type(&self) -> PyResult<ShaderNodeMixDataType> {
-        let x = self.bound().getattr("data_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "data_type"))?;
         x.extract()
     }
     pub fn set_data_type(&self, v: ShaderNodeMixDataType) -> PyResult<()> {
-        self.bound().setattr("data_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "data_type"), v)
     }
     pub fn get_factor_mode(&self) -> PyResult<ShaderNodeMixFactorMode> {
-        let x = self.bound().getattr("factor_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "factor_mode"))?;
         x.extract()
     }
     pub fn set_factor_mode(&self, v: ShaderNodeMixFactorMode) -> PyResult<()> {
-        self.bound().setattr("factor_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "factor_mode"), v)
     }
     pub fn get_blend_type(&self) -> PyResult<RampBlendItems> {
-        let x = self.bound().getattr("blend_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blend_type"))?;
         x.extract()
     }
     pub fn set_blend_type(&self, v: RampBlendItems) -> PyResult<()> {
-        self.bound().setattr("blend_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "blend_type"), v)
     }
     /// Clamp the factor to [0,1] range.
     pub fn get_clamp_factor(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("clamp_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clamp_factor"))?;
         x.extract()
     }
     /// Clamp the factor to [0,1] range.
     pub fn set_clamp_factor(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("clamp_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "clamp_factor"), v)
     }
     /// Clamp the result to [0,1] range.
     pub fn get_clamp_result(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("clamp_result")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clamp_result"))?;
         x.extract()
     }
     /// Clamp the result to [0,1] range.
     pub fn set_clamp_result(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("clamp_result", v)
+        self.bound().setattr(intern!(self.bound().py(), "clamp_result"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -218,106 +219,106 @@ bpy_struct!(
 impl<'py> MaskLayer<'py> {
     /// Unique name of layer.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Unique name of layer.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Collection of splines which defines this layer.
     pub fn get_splines(&self) -> PyResult<MaskSplines<'py>> {
-        let x = self.bound().getattr("splines")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "splines"))?;
         x.extract()
     }
     /// Restrict visibility in the viewport.
     pub fn get_hide(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide"))?;
         x.extract()
     }
     /// Restrict visibility in the viewport.
     pub fn set_hide(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide"), v)
     }
     /// Restrict selection in the viewport.
     pub fn get_hide_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide_select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide_select"))?;
         x.extract()
     }
     /// Restrict selection in the viewport.
     pub fn set_hide_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide_select", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide_select"), v)
     }
     /// Restrict renderability.
     pub fn get_hide_render(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide_render")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide_render"))?;
         x.extract()
     }
     /// Restrict renderability.
     pub fn set_hide_render(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide_render", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide_render"), v)
     }
     /// Layer is selected for editing in the Dope Sheet.
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     /// Layer is selected for editing in the Dope Sheet.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     /// Render Opacity.
     pub fn get_alpha(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("alpha")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "alpha"))?;
         x.extract()
     }
     /// Render Opacity.
     pub fn set_alpha(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("alpha", v)
+        self.bound().setattr(intern!(self.bound().py(), "alpha"), v)
     }
     /// Method of blending mask layers.
     pub fn get_blend(&self) -> PyResult<MaskLayerBlend> {
-        let x = self.bound().getattr("blend")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blend"))?;
         x.extract()
     }
     /// Method of blending mask layers.
     pub fn set_blend(&self, v: MaskLayerBlend) -> PyResult<()> {
-        self.bound().setattr("blend", v)
+        self.bound().setattr(intern!(self.bound().py(), "blend"), v)
     }
     /// Invert the mask black/white.
     pub fn get_invert(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert"))?;
         x.extract()
     }
     /// Invert the mask black/white.
     pub fn set_invert(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert"), v)
     }
     /// Falloff type of the feather.
     pub fn get_falloff(&self) -> PyResult<ProportionalFalloffCurveOnlyItems> {
-        let x = self.bound().getattr("falloff")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "falloff"))?;
         x.extract()
     }
     /// Falloff type of the feather.
     pub fn set_falloff(&self, v: ProportionalFalloffCurveOnlyItems) -> PyResult<()> {
-        self.bound().setattr("falloff", v)
+        self.bound().setattr(intern!(self.bound().py(), "falloff"), v)
     }
     /// Calculate holes when filling overlapping curves.
     pub fn get_use_fill_holes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_fill_holes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_fill_holes"))?;
         x.extract()
     }
     /// Calculate holes when filling overlapping curves.
     pub fn set_use_fill_holes(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_fill_holes", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_fill_holes"), v)
     }
     /// Calculate self intersections and overlap before filling.
     pub fn get_use_fill_overlap(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_fill_overlap")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_fill_overlap"))?;
         x.extract()
     }
     /// Calculate self intersections and overlap before filling.
     pub fn set_use_fill_overlap(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_fill_overlap", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_fill_overlap"), v)
     }
 }

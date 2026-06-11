@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,12 +25,12 @@ impl<'py> IsNode<'py> for GeometryNodeCurveArc<'py> {}
 impl<'py> GeometryNodeCurveArc<'py> {
     /// Method used to determine radius and placement.
     pub fn get_mode(&self) -> PyResult<GeometryNodeCurveArcMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// Method used to determine radius and placement.
     pub fn set_mode(&self, v: GeometryNodeCurveArcMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

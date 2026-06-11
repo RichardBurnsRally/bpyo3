@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,111 +23,111 @@ impl<'py> IsConstraint<'py> for ShrinkwrapConstraint<'py> {}
 impl<'py> ShrinkwrapConstraint<'py> {
     /// Target Mesh object.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("target")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "target"))?;
         x.extract()
     }
     /// Target Mesh object.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("target", v)
+        self.bound().setattr(intern!(self.bound().py(), "target"), v)
     }
     /// Select type of shrinkwrap algorithm for target position.
     pub fn get_shrinkwrap_type(&self) -> PyResult<ShrinkwrapConstraintShrinkwrapType> {
-        let x = self.bound().getattr("shrinkwrap_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shrinkwrap_type"))?;
         x.extract()
     }
     /// Select type of shrinkwrap algorithm for target position.
     pub fn set_shrinkwrap_type(&self, v: ShrinkwrapConstraintShrinkwrapType) -> PyResult<()> {
-        self.bound().setattr("shrinkwrap_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "shrinkwrap_type"), v)
     }
     /// Select how to constrain the object to the target surface.
     pub fn get_wrap_mode(&self) -> PyResult<ModifierShrinkwrapModeItems> {
-        let x = self.bound().getattr("wrap_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wrap_mode"))?;
         x.extract()
     }
     /// Select how to constrain the object to the target surface.
     pub fn set_wrap_mode(&self, v: ModifierShrinkwrapModeItems) -> PyResult<()> {
-        self.bound().setattr("wrap_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "wrap_mode"), v)
     }
     /// Distance to Target.
     pub fn get_distance(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "distance"))?;
         x.extract()
     }
     /// Distance to Target.
     pub fn set_distance(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "distance"), v)
     }
     /// Axis constrain to.
     pub fn get_project_axis(&self) -> PyResult<ObjectAxisItems> {
-        let x = self.bound().getattr("project_axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "project_axis"))?;
         x.extract()
     }
     /// Axis constrain to.
     pub fn set_project_axis(&self, v: ObjectAxisItems) -> PyResult<()> {
-        self.bound().setattr("project_axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "project_axis"), v)
     }
     /// Space for the projection axis.
     pub fn get_project_axis_space(&self) -> PyResult<ShrinkwrapConstraintProjectAxisSpace> {
-        let x = self.bound().getattr("project_axis_space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "project_axis_space"))?;
         x.extract()
     }
     /// Space for the projection axis.
     pub fn set_project_axis_space(&self, v: ShrinkwrapConstraintProjectAxisSpace) -> PyResult<()> {
-        self.bound().setattr("project_axis_space", v)
+        self.bound().setattr(intern!(self.bound().py(), "project_axis_space"), v)
     }
     /// Limit the distance used for projection (zero disables).
     pub fn get_project_limit(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("project_limit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "project_limit"))?;
         x.extract()
     }
     /// Limit the distance used for projection (zero disables).
     pub fn set_project_limit(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("project_limit", v)
+        self.bound().setattr(intern!(self.bound().py(), "project_limit"), v)
     }
     /// Project in both specified and opposite directions.
     pub fn get_use_project_opposite(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_project_opposite")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_project_opposite"))?;
         x.extract()
     }
     /// Project in both specified and opposite directions.
     pub fn set_use_project_opposite(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_project_opposite", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_project_opposite"), v)
     }
     /// Stop vertices from projecting to a face on the target when facing towards/away.
     pub fn get_cull_face(&self) -> PyResult<ShrinkwrapConstraintCullFace> {
-        let x = self.bound().getattr("cull_face")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cull_face"))?;
         x.extract()
     }
     /// Stop vertices from projecting to a face on the target when facing towards/away.
     pub fn set_cull_face(&self, v: ShrinkwrapConstraintCullFace) -> PyResult<()> {
-        self.bound().setattr("cull_face", v)
+        self.bound().setattr(intern!(self.bound().py(), "cull_face"), v)
     }
     /// When projecting in the opposite direction invert the face cull mode.
     pub fn get_use_invert_cull(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_invert_cull")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_invert_cull"))?;
         x.extract()
     }
     /// When projecting in the opposite direction invert the face cull mode.
     pub fn set_use_invert_cull(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_invert_cull", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_invert_cull"), v)
     }
     /// Align the specified axis to the surface normal.
     pub fn get_use_track_normal(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_track_normal")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_track_normal"))?;
         x.extract()
     }
     /// Align the specified axis to the surface normal.
     pub fn set_use_track_normal(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_track_normal", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_track_normal"), v)
     }
     /// Axis that is aligned to the normal.
     pub fn get_track_axis(&self) -> PyResult<ShrinkwrapConstraintTrackAxis> {
-        let x = self.bound().getattr("track_axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "track_axis"))?;
         x.extract()
     }
     /// Axis that is aligned to the normal.
     pub fn set_track_axis(&self, v: ShrinkwrapConstraintTrackAxis) -> PyResult<()> {
-        self.bound().setattr("track_axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "track_axis"), v)
     }
 }
 impl<'py> IntoItems<ConstraintTypeItems> for ShrinkwrapConstraint<'py> {

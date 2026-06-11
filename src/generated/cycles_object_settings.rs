@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,92 +22,92 @@ impl<'py> IsPropertyGroup<'py> for CyclesObjectSettings<'py> {}
 impl<'py> CyclesObjectSettings<'py> {
     /// Use motion blur for this object.
     pub fn get_use_motion_blur(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_motion_blur")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_motion_blur"))?;
         x.extract()
     }
     /// Use motion blur for this object.
     pub fn set_use_motion_blur(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_motion_blur", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_motion_blur"), v)
     }
     /// Use deformation motion blur for this object.
     pub fn get_use_deform_motion(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_deform_motion")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_deform_motion"))?;
         x.extract()
     }
     /// Use deformation motion blur for this object.
     pub fn set_use_deform_motion(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_deform_motion", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_deform_motion"), v)
     }
     /// Control accuracy of motion blur, more steps gives more memory usage (actual number of steps is 2^(steps - 1)).
     pub fn get_motion_steps(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("motion_steps")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "motion_steps"))?;
         x.extract()
     }
     /// Control accuracy of motion blur, more steps gives more memory usage (actual number of steps is 2^(steps - 1)).
     pub fn set_motion_steps(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("motion_steps", v)
+        self.bound().setattr(intern!(self.bound().py(), "motion_steps"), v)
     }
     /// Allow this object and its duplicators to be culled by camera space culling.
     pub fn get_use_camera_cull(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_camera_cull")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_camera_cull"))?;
         x.extract()
     }
     /// Allow this object and its duplicators to be culled by camera space culling.
     pub fn set_use_camera_cull(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_camera_cull", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_camera_cull"), v)
     }
     /// Allow this object and its duplicators to be culled by distance from camera.
     pub fn get_use_distance_cull(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_distance_cull")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_distance_cull"))?;
         x.extract()
     }
     /// Allow this object and its duplicators to be culled by distance from camera.
     pub fn set_use_distance_cull(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_distance_cull", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_distance_cull"), v)
     }
     /// Push the shadow terminator towards the light to hide artifacts on low poly geometry.
     pub fn get_shadow_terminator_offset(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("shadow_terminator_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shadow_terminator_offset"))?;
         x.extract()
     }
     /// Push the shadow terminator towards the light to hide artifacts on low poly geometry.
     pub fn set_shadow_terminator_offset(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("shadow_terminator_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "shadow_terminator_offset"), v)
     }
     /// Offset rays from the surface to reduce shadow terminator artifact on low poly geometry. Only affects triangles at grazing angles to light.
     pub fn get_shadow_terminator_geometry_offset(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("shadow_terminator_geometry_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shadow_terminator_geometry_offset"))?;
         x.extract()
     }
     /// Offset rays from the surface to reduce shadow terminator artifact on low poly geometry. Only affects triangles at grazing angles to light.
     pub fn set_shadow_terminator_geometry_offset(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("shadow_terminator_geometry_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "shadow_terminator_geometry_offset"), v)
     }
     /// AO distance used for approximate global illumination (0 means use world setting).
     pub fn get_ao_distance(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ao_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ao_distance"))?;
         x.extract()
     }
     /// AO distance used for approximate global illumination (0 means use world setting).
     pub fn set_ao_distance(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ao_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "ao_distance"), v)
     }
     /// With refractive materials, generate approximate caustics in shadows of this object. Up to 10 bounces inside this object are taken into account. Lights, caster and receiver objects must have shadow caustics options set to enable this.
     pub fn get_is_caustics_caster(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_caustics_caster")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_caustics_caster"))?;
         x.extract()
     }
     /// With refractive materials, generate approximate caustics in shadows of this object. Up to 10 bounces inside this object are taken into account. Lights, caster and receiver objects must have shadow caustics options set to enable this.
     pub fn set_is_caustics_caster(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_caustics_caster", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_caustics_caster"), v)
     }
     /// Receive approximate caustics from refractive materials in shadows on this object. Lights, caster and receiver objects must have shadow caustics options set to enable this.
     pub fn get_is_caustics_receiver(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_caustics_receiver")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_caustics_receiver"))?;
         x.extract()
     }
     /// Receive approximate caustics from refractive materials in shadows on this object. Lights, caster and receiver objects must have shadow caustics options set to enable this.
     pub fn set_is_caustics_receiver(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_caustics_receiver", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_caustics_receiver"), v)
     }
 }

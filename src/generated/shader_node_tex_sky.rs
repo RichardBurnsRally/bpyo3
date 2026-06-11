@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,7 +25,7 @@ impl<'py> IsNode<'py> for ShaderNodeTexSky<'py> {}
 impl<'py> ShaderNodeTexSky<'py> {
     /// Texture coordinate mapping settings.
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
-        let x = self.bound().getattr("texture_mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_mapping"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.texture_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -32,7 +33,7 @@ impl<'py> ShaderNodeTexSky<'py> {
     }
     /// Color mapping settings.
     pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
-        let x = self.bound().getattr("color_mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_mapping"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.color_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -40,120 +41,120 @@ impl<'py> ShaderNodeTexSky<'py> {
     }
     /// Which sky model should be used.
     pub fn get_sky_type(&self) -> PyResult<ShaderNodeTexSkySkyType> {
-        let x = self.bound().getattr("sky_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sky_type"))?;
         x.extract()
     }
     /// Which sky model should be used.
     pub fn set_sky_type(&self, v: ShaderNodeTexSkySkyType) -> PyResult<()> {
-        self.bound().setattr("sky_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "sky_type"), v)
     }
     /// Include the sun itself in the output.
     pub fn get_sun_disc(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("sun_disc")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sun_disc"))?;
         x.extract()
     }
     /// Include the sun itself in the output.
     pub fn set_sun_disc(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("sun_disc", v)
+        self.bound().setattr(intern!(self.bound().py(), "sun_disc"), v)
     }
     /// Size of sun disc.
     pub fn get_sun_size(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sun_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sun_size"))?;
         x.extract()
     }
     /// Size of sun disc.
     pub fn set_sun_size(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sun_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "sun_size"), v)
     }
     /// Strength of Sun.
     pub fn get_sun_intensity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sun_intensity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sun_intensity"))?;
         x.extract()
     }
     /// Strength of Sun.
     pub fn set_sun_intensity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sun_intensity", v)
+        self.bound().setattr(intern!(self.bound().py(), "sun_intensity"), v)
     }
     /// Sun angle from horizon.
     pub fn get_sun_elevation(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sun_elevation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sun_elevation"))?;
         x.extract()
     }
     /// Sun angle from horizon.
     pub fn set_sun_elevation(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sun_elevation", v)
+        self.bound().setattr(intern!(self.bound().py(), "sun_elevation"), v)
     }
     /// Rotation of sun around zenith.
     pub fn get_sun_rotation(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sun_rotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sun_rotation"))?;
         x.extract()
     }
     /// Rotation of sun around zenith.
     pub fn set_sun_rotation(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sun_rotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "sun_rotation"), v)
     }
     /// Height from sea level.
     pub fn get_altitude(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("altitude")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "altitude"))?;
         x.extract()
     }
     /// Height from sea level.
     pub fn set_altitude(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("altitude", v)
+        self.bound().setattr(intern!(self.bound().py(), "altitude"), v)
     }
     /// Density of air molecules. 0 means no air, 1 means urban city air.
     pub fn get_air_density(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("air_density")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "air_density"))?;
         x.extract()
     }
     /// Density of air molecules. 0 means no air, 1 means urban city air.
     pub fn set_air_density(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("air_density", v)
+        self.bound().setattr(intern!(self.bound().py(), "air_density"), v)
     }
     /// Density of dust, pollution and water droplets. 0 means no aerosols, 1 means urban city aerosols.
     pub fn get_aerosol_density(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("aerosol_density")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "aerosol_density"))?;
         x.extract()
     }
     /// Density of dust, pollution and water droplets. 0 means no aerosols, 1 means urban city aerosols.
     pub fn set_aerosol_density(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("aerosol_density", v)
+        self.bound().setattr(intern!(self.bound().py(), "aerosol_density"), v)
     }
     /// Density of ozone layer. 0 means no ozone, 1 means urban city ozone.
     pub fn get_ozone_density(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ozone_density")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ozone_density"))?;
         x.extract()
     }
     /// Density of ozone layer. 0 means no ozone, 1 means urban city ozone.
     pub fn set_ozone_density(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ozone_density", v)
+        self.bound().setattr(intern!(self.bound().py(), "ozone_density"), v)
     }
     /// Direction from where the sun is shining.
     pub fn get_sun_direction(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("sun_direction")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sun_direction"))?;
         x.extract()
     }
     /// Direction from where the sun is shining.
     pub fn set_sun_direction(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("sun_direction", v)
+        self.bound().setattr(intern!(self.bound().py(), "sun_direction"), v)
     }
     /// Atmospheric turbidity.
     pub fn get_turbidity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("turbidity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "turbidity"))?;
         x.extract()
     }
     /// Atmospheric turbidity.
     pub fn set_turbidity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("turbidity", v)
+        self.bound().setattr(intern!(self.bound().py(), "turbidity"), v)
     }
     /// Ground color that is subtly reflected in the sky.
     pub fn get_ground_albedo(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ground_albedo")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ground_albedo"))?;
         x.extract()
     }
     /// Ground color that is subtly reflected in the sky.
     pub fn set_ground_albedo(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ground_albedo", v)
+        self.bound().setattr(intern!(self.bound().py(), "ground_albedo"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

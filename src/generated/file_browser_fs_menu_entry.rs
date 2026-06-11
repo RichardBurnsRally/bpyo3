@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -87,29 +88,29 @@ bpy_struct!(
 );
 impl<'py> FileBrowserFSMenuEntry<'py> {
     pub fn get_path(&self) -> PyResult<String> {
-        let x = self.bound().getattr("path")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "path"))?;
         x.extract()
     }
     pub fn set_path(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("path", v)
+        self.bound().setattr(intern!(self.bound().py(), "path"), v)
     }
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     pub fn get_icon(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("icon")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "icon"))?;
         x.extract()
     }
     pub fn set_icon(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("icon", v)
+        self.bound().setattr(intern!(self.bound().py(), "icon"), v)
     }
     /// Whether this path is saved in bookmarks, or generated from OS.
     pub fn get_use_save(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_save")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_save"))?;
         x.extract()
     }
 }

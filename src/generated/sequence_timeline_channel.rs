@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -96,24 +97,24 @@ bpy_struct!(
 );
 impl<'py> SequenceTimelineChannel<'py> {
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     pub fn get_lock(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock"))?;
         x.extract()
     }
     pub fn set_lock(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock"), v)
     }
     pub fn get_mute(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("mute")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mute"))?;
         x.extract()
     }
     pub fn set_mute(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("mute", v)
+        self.bound().setattr(intern!(self.bound().py(), "mute"), v)
     }
 }

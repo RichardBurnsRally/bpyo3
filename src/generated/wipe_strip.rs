@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,12 +23,12 @@ impl<'py> IsEffectStrip<'py> for WipeStrip<'py> {}
 impl<'py> IsStrip<'py> for WipeStrip<'py> {}
 impl<'py> WipeStrip<'py> {
     pub fn get_input_count(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("input_count")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "input_count"))?;
         x.extract()
     }
     /// First input for the effect strip.
     pub fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
-        let x = self.bound().getattr("input_1")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "input_1"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.input_1: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -38,11 +39,11 @@ impl<'py> WipeStrip<'py> {
     where
         T: IsStrip<'py>,
     {
-        self.bound().setattr("input_1", v.bound())
+        self.bound().setattr(intern!(self.bound().py(), "input_1"), v.bound())
     }
     /// Second input for the effect strip.
     pub fn get_input_2(&self) -> PyResult<SomeStrip<'py>> {
-        let x = self.bound().getattr("input_2")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "input_2"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.input_2: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -53,40 +54,40 @@ impl<'py> WipeStrip<'py> {
     where
         T: IsStrip<'py>,
     {
-        self.bound().setattr("input_2", v.bound())
+        self.bound().setattr(intern!(self.bound().py(), "input_2"), v.bound())
     }
     /// Width of the blur for the transition, in percentage relative to the image size.
     pub fn get_blur_width(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("blur_width")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blur_width"))?;
         x.extract()
     }
     /// Width of the blur for the transition, in percentage relative to the image size.
     pub fn set_blur_width(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("blur_width", v)
+        self.bound().setattr(intern!(self.bound().py(), "blur_width"), v)
     }
     /// Angle of the transition.
     pub fn get_angle(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("angle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "angle"))?;
         x.extract()
     }
     /// Angle of the transition.
     pub fn set_angle(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("angle", v)
+        self.bound().setattr(intern!(self.bound().py(), "angle"), v)
     }
     /// Whether to fade in or out.
     pub fn get_direction(&self) -> PyResult<WipeStripDirection> {
-        let x = self.bound().getattr("direction")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "direction"))?;
         x.extract()
     }
     /// Whether to fade in or out.
     pub fn set_direction(&self, v: WipeStripDirection) -> PyResult<()> {
-        self.bound().setattr("direction", v)
+        self.bound().setattr(intern!(self.bound().py(), "direction"), v)
     }
     pub fn get_transition_type(&self) -> PyResult<WipeStripTransitionType> {
-        let x = self.bound().getattr("transition_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "transition_type"))?;
         x.extract()
     }
     pub fn set_transition_type(&self, v: WipeStripTransitionType) -> PyResult<()> {
-        self.bound().setattr("transition_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "transition_type"), v)
     }
 }

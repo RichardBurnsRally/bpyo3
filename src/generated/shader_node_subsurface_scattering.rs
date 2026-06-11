@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,12 +25,12 @@ impl<'py> IsNode<'py> for ShaderNodeSubsurfaceScattering<'py> {}
 impl<'py> ShaderNodeSubsurfaceScattering<'py> {
     /// Method for rendering subsurface scattering.
     pub fn get_falloff(&self) -> PyResult<ShaderNodeSubsurfaceScatteringFalloff> {
-        let x = self.bound().getattr("falloff")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "falloff"))?;
         x.extract()
     }
     /// Method for rendering subsurface scattering.
     pub fn set_falloff(&self, v: ShaderNodeSubsurfaceScatteringFalloff) -> PyResult<()> {
-        self.bound().setattr("falloff", v)
+        self.bound().setattr(intern!(self.bound().py(), "falloff"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

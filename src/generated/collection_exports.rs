@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -32,9 +33,9 @@ impl<'py> CollectionExports<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = name {
-            kwargs.set_item("name", v)?;
+            kwargs.set_item(intern!(py, "name"), v)?;
         }
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Remove an export handler from the collection.
@@ -47,7 +48,7 @@ impl<'py> CollectionExports<'py> {
         let args = (
             exporter,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
     /// Move an export handler.
@@ -62,7 +63,7 @@ impl<'py> CollectionExports<'py> {
             from_index,
             to_index,
         );
-        let result = self.bound().call_method("move", args, None)?;
+        let result = self.bound().call_method(intern!(py, "move"), args, None)?;
         Ok(())
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,11 +24,11 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeInputCollection<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputCollection<'py> {}
 impl<'py> GeometryNodeInputCollection<'py> {
     pub fn get_collection(&self) -> PyResult<Option<Collection<'py>>> {
-        let x = self.bound().getattr("collection")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "collection"))?;
         x.extract()
     }
     pub fn set_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
-        self.bound().setattr("collection", v)
+        self.bound().setattr(intern!(self.bound().py(), "collection"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

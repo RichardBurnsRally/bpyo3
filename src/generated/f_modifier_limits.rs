@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,74 +23,74 @@ impl<'py> IsFModifier<'py> for FModifierLimits<'py> {}
 impl<'py> FModifierLimits<'py> {
     /// Use the minimum X value.
     pub fn get_use_min_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_min_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_min_x"))?;
         x.extract()
     }
     /// Use the minimum X value.
     pub fn set_use_min_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_min_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_min_x"), v)
     }
     /// Use the minimum Y value.
     pub fn get_use_min_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_min_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_min_y"))?;
         x.extract()
     }
     /// Use the minimum Y value.
     pub fn set_use_min_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_min_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_min_y"), v)
     }
     /// Use the maximum X value.
     pub fn get_use_max_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_max_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_max_x"))?;
         x.extract()
     }
     /// Use the maximum X value.
     pub fn set_use_max_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_max_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_max_x"), v)
     }
     /// Use the maximum Y value.
     pub fn get_use_max_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_max_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_max_y"))?;
         x.extract()
     }
     /// Use the maximum Y value.
     pub fn set_use_max_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_max_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_max_y"), v)
     }
     /// Lowest X value to allow.
     pub fn get_min_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("min_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "min_x"))?;
         x.extract()
     }
     /// Lowest X value to allow.
     pub fn set_min_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("min_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "min_x"), v)
     }
     /// Lowest Y value to allow.
     pub fn get_min_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("min_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "min_y"))?;
         x.extract()
     }
     /// Lowest Y value to allow.
     pub fn set_min_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("min_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "min_y"), v)
     }
     /// Highest X value to allow.
     pub fn get_max_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("max_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "max_x"))?;
         x.extract()
     }
     /// Highest X value to allow.
     pub fn set_max_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("max_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "max_x"), v)
     }
     /// Highest Y value to allow.
     pub fn get_max_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("max_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "max_y"))?;
         x.extract()
     }
     /// Highest Y value to allow.
     pub fn set_max_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("max_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "max_y"), v)
     }
 }

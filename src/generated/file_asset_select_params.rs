@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,24 +21,24 @@ bpy_struct!(
 );
 impl<'py> FileAssetSelectParams<'py> {
     pub fn get_asset_library_reference(&self) -> PyResult<FileAssetSelectParamsAssetLibraryReference> {
-        let x = self.bound().getattr("asset_library_reference")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "asset_library_reference"))?;
         x.extract()
     }
     pub fn set_asset_library_reference(&self, v: FileAssetSelectParamsAssetLibraryReference) -> PyResult<()> {
-        self.bound().setattr("asset_library_reference", v)
+        self.bound().setattr(intern!(self.bound().py(), "asset_library_reference"), v)
     }
     /// The UUID of the catalog shown in the browser.
     pub fn get_catalog_id(&self) -> PyResult<String> {
-        let x = self.bound().getattr("catalog_id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "catalog_id"))?;
         x.extract()
     }
     /// The UUID of the catalog shown in the browser.
     pub fn set_catalog_id(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("catalog_id", v)
+        self.bound().setattr(intern!(self.bound().py(), "catalog_id"), v)
     }
     /// Which asset types to show/hide, when browsing an asset library.
     pub fn get_filter_asset_id(&self) -> PyResult<FileAssetSelectIDFilter<'py>> {
-        let x = self.bound().getattr("filter_asset_id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filter_asset_id"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.filter_asset_id: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -45,29 +46,29 @@ impl<'py> FileAssetSelectParams<'py> {
     }
     /// Determine how the asset will be imported.
     pub fn get_import_method(&self) -> PyResult<FileAssetSelectParamsImportMethod> {
-        let x = self.bound().getattr("import_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "import_method"))?;
         x.extract()
     }
     /// Determine how the asset will be imported.
     pub fn set_import_method(&self, v: FileAssetSelectParamsImportMethod) -> PyResult<()> {
-        self.bound().setattr("import_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "import_method"), v)
     }
     /// Create instances for collections when linking, rather than adding them directly to the scene.
     pub fn get_instance_collections_on_link(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("instance_collections_on_link")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "instance_collections_on_link"))?;
         x.extract()
     }
     /// Create instances for collections when linking, rather than adding them directly to the scene.
     pub fn set_instance_collections_on_link(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("instance_collections_on_link", v)
+        self.bound().setattr(intern!(self.bound().py(), "instance_collections_on_link"), v)
     }
     /// Create instances for collections when appending, rather than adding them directly to the scene.
     pub fn get_instance_collections_on_append(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("instance_collections_on_append")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "instance_collections_on_append"))?;
         x.extract()
     }
     /// Create instances for collections when appending, rather than adding them directly to the scene.
     pub fn set_instance_collections_on_append(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("instance_collections_on_append", v)
+        self.bound().setattr(intern!(self.bound().py(), "instance_collections_on_append"), v)
     }
 }

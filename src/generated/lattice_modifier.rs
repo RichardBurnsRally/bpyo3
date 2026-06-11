@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,39 +23,39 @@ impl<'py> IsModifier<'py> for LatticeModifier<'py> {}
 impl<'py> LatticeModifier<'py> {
     /// Lattice object to deform with.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object"))?;
         x.extract()
     }
     /// Lattice object to deform with.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("object", v)
+        self.bound().setattr(intern!(self.bound().py(), "object"), v)
     }
     /// Name of Vertex Group which determines influence of modifier per point.
     pub fn get_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group"))?;
         x.extract()
     }
     /// Name of Vertex Group which determines influence of modifier per point.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group"), v)
     }
     /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_vertex_group"))?;
         x.extract()
     }
     /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_vertex_group"), v)
     }
     /// Strength of modifier effect.
     pub fn get_strength(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("strength")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "strength"))?;
         x.extract()
     }
     /// Strength of modifier effect.
     pub fn set_strength(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("strength", v)
+        self.bound().setattr(intern!(self.bound().py(), "strength"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for LatticeModifier<'py> {

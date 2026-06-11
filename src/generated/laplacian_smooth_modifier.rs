@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,91 +23,91 @@ impl<'py> IsModifier<'py> for LaplacianSmoothModifier<'py> {}
 impl<'py> LaplacianSmoothModifier<'py> {
     /// Smooth object along X axis.
     pub fn get_use_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_x"))?;
         x.extract()
     }
     /// Smooth object along X axis.
     pub fn set_use_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_x"), v)
     }
     /// Smooth object along Y axis.
     pub fn get_use_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_y"))?;
         x.extract()
     }
     /// Smooth object along Y axis.
     pub fn set_use_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_y"), v)
     }
     /// Smooth object along Z axis.
     pub fn get_use_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_z"))?;
         x.extract()
     }
     /// Smooth object along Z axis.
     pub fn set_use_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_z"), v)
     }
     /// Apply volume preservation after smooth.
     pub fn get_use_volume_preserve(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_volume_preserve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_volume_preserve"))?;
         x.extract()
     }
     /// Apply volume preservation after smooth.
     pub fn set_use_volume_preserve(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_volume_preserve", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_volume_preserve"), v)
     }
     /// Improve and stabilize the enhanced shape.
     pub fn get_use_normalized(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_normalized")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_normalized"))?;
         x.extract()
     }
     /// Improve and stabilize the enhanced shape.
     pub fn set_use_normalized(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_normalized", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_normalized"), v)
     }
     /// Smooth effect factor.
     pub fn get_lambda_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("lambda_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lambda_factor"))?;
         x.extract()
     }
     /// Smooth effect factor.
     pub fn set_lambda_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("lambda_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "lambda_factor"), v)
     }
     /// Lambda factor in border.
     pub fn get_lambda_border(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("lambda_border")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lambda_border"))?;
         x.extract()
     }
     /// Lambda factor in border.
     pub fn set_lambda_border(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("lambda_border", v)
+        self.bound().setattr(intern!(self.bound().py(), "lambda_border"), v)
     }
     pub fn get_iterations(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("iterations")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "iterations"))?;
         x.extract()
     }
     pub fn set_iterations(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("iterations", v)
+        self.bound().setattr(intern!(self.bound().py(), "iterations"), v)
     }
     /// Name of Vertex Group which determines influence of modifier per point.
     pub fn get_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group"))?;
         x.extract()
     }
     /// Name of Vertex Group which determines influence of modifier per point.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group"), v)
     }
     /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_vertex_group"))?;
         x.extract()
     }
     /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_vertex_group"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for LaplacianSmoothModifier<'py> {

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,21 +25,21 @@ impl<'py> IsNode<'py> for ShaderNodeUVMap<'py> {}
 impl<'py> ShaderNodeUVMap<'py> {
     /// Use the parent of the instance object if possible.
     pub fn get_from_instancer(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("from_instancer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "from_instancer"))?;
         x.extract()
     }
     /// Use the parent of the instance object if possible.
     pub fn set_from_instancer(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("from_instancer", v)
+        self.bound().setattr(intern!(self.bound().py(), "from_instancer"), v)
     }
     /// UV coordinates to be used for mapping.
     pub fn get_uv_map(&self) -> PyResult<String> {
-        let x = self.bound().getattr("uv_map")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "uv_map"))?;
         x.extract()
     }
     /// UV coordinates to be used for mapping.
     pub fn set_uv_map(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("uv_map", v)
+        self.bound().setattr(intern!(self.bound().py(), "uv_map"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

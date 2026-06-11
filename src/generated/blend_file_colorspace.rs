@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,17 +22,17 @@ bpy_struct!(
 impl<'py> BlendFileColorspace<'py> {
     /// Color space used for all scene linear colors in this file, and for compositing, shader and geometry nodes processing.
     pub fn get_working_space(&self) -> PyResult<BlendFileColorspaceWorkingSpace> {
-        let x = self.bound().getattr("working_space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "working_space"))?;
         x.extract()
     }
     /// Unique identifier for common color spaces, as defined by the Color Interop Forum. May be empty if there is no interop ID for the working space. Common values are lin_rec709_scene, lin_rec2020_scene and lin_ap1_scene (for ACEScg).
     pub fn get_working_space_interop_id(&self) -> PyResult<String> {
-        let x = self.bound().getattr("working_space_interop_id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "working_space_interop_id"))?;
         x.extract()
     }
     /// A color space, view or display was not found, which likely means the OpenColorIO config used to create this blend file is missing.
     pub fn get_is_missing_opencolorio_config(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_missing_opencolorio_config")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_missing_opencolorio_config"))?;
         x.extract()
     }
 }

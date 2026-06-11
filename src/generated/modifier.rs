@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -250,102 +251,102 @@ impl<'py> IsModifier<'py> for Modifier<'py> {}
 pub trait IsModifier<'py>: BpyStruct<'py> {
     /// Modifier name.
     fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Modifier name.
     fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     fn get_type(&self) -> PyResult<ObjectModifierTypeItems> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Display modifier in viewport.
     fn get_show_viewport(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_viewport")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_viewport"))?;
         x.extract()
     }
     /// Display modifier in viewport.
     fn set_show_viewport(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_viewport", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_viewport"), v)
     }
     /// Use modifier during render.
     fn get_show_render(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_render")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_render"))?;
         x.extract()
     }
     /// Use modifier during render.
     fn set_show_render(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_render", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_render"), v)
     }
     /// Display modifier in Edit mode.
     fn get_show_in_editmode(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_in_editmode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_in_editmode"))?;
         x.extract()
     }
     /// Display modifier in Edit mode.
     fn set_show_in_editmode(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_in_editmode", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_in_editmode"), v)
     }
     /// Adjust edit cage to modifier result.
     fn get_show_on_cage(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_on_cage")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_on_cage"))?;
         x.extract()
     }
     /// Adjust edit cage to modifier result.
     fn set_show_on_cage(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_on_cage", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_on_cage"), v)
     }
     /// Set modifier expanded in the user interface.
     fn get_show_expanded(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_expanded")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_expanded"))?;
         x.extract()
     }
     /// Set modifier expanded in the user interface.
     fn set_show_expanded(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_expanded", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_expanded"), v)
     }
     /// The active modifier in the list.
     fn get_is_active(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_active"))?;
         x.extract()
     }
     /// The active modifier in the list.
     fn set_is_active(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_active", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_active"), v)
     }
     /// Keep the modifier at the end of the list.
     fn get_use_pin_to_last(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_pin_to_last")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_pin_to_last"))?;
         x.extract()
     }
     /// Keep the modifier at the end of the list.
     fn set_use_pin_to_last(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_pin_to_last", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_pin_to_last"), v)
     }
     /// In a local override object, whether this modifier comes from the linked reference object, or is local to the override.
     fn get_is_override_data(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_override_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_override_data"))?;
         x.extract()
     }
     /// Apply this and all preceding deformation modifiers on splines' points rather than on filled curve/surface.
     fn get_use_apply_on_spline(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_apply_on_spline")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_apply_on_spline"))?;
         x.extract()
     }
     /// Apply this and all preceding deformation modifiers on splines' points rather than on filled curve/surface.
     fn set_use_apply_on_spline(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_apply_on_spline", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_apply_on_spline"), v)
     }
     /// Time in seconds that the modifier took to evaluate. This is only set on evaluated objects. If multiple modifiers run in parallel, execution time is not a reliable metric..
     fn get_execution_time(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("execution_time")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "execution_time"))?;
         x.extract()
     }
     /// Uniquely identifies the modifier within the modifier stack that it is part of.
     fn get_persistent_uid(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("persistent_uid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "persistent_uid"))?;
         x.extract()
     }
 }

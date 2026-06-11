@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,11 +24,11 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeSampleNearest<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSampleNearest<'py> {}
 impl<'py> GeometryNodeSampleNearest<'py> {
     pub fn get_domain(&self) -> PyResult<AttributeDomainOnlyMeshItems> {
-        let x = self.bound().getattr("domain")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "domain"))?;
         x.extract()
     }
     pub fn set_domain(&self, v: AttributeDomainOnlyMeshItems) -> PyResult<()> {
-        self.bound().setattr("domain", v)
+        self.bound().setattr(intern!(self.bound().py(), "domain"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

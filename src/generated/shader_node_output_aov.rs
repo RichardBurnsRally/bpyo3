@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,12 +25,12 @@ impl<'py> IsNode<'py> for ShaderNodeOutputAOV<'py> {}
 impl<'py> ShaderNodeOutputAOV<'py> {
     /// Name of the AOV that this output writes to.
     pub fn get_aov_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("aov_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "aov_name"))?;
         x.extract()
     }
     /// Name of the AOV that this output writes to.
     pub fn set_aov_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("aov_name", v)
+        self.bound().setattr(intern!(self.bound().py(), "aov_name"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

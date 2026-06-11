@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,7 +23,7 @@ impl<'py> IsNodeTree<'py> for ShaderNodeTree<'py> {}
 impl<'py> IsID<'py> for ShaderNodeTree<'py> {}
 impl<'py> ShaderNodeTree<'py> {
     pub fn get_nodes(&self) -> PyResult<ShaderNodes<'py>> {
-        let x = self.bound().getattr("nodes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "nodes"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.nodes: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -38,7 +39,7 @@ impl<'py> ShaderNodeTree<'py> {
         let args = (
             target,
         );
-        let result = self.bound().call_method("get_output_node", args, None)?;
+        let result = self.bound().call_method(intern!(py, "get_output_node"), args, None)?;
         Ok(result.extract()?)
     }
 }

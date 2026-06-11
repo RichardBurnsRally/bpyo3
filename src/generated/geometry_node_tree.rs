@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,114 +24,114 @@ impl<'py> IsID<'py> for GeometryNodeTree<'py> {}
 impl<'py> GeometryNodeTree<'py> {
     /// The node group is used as a tool.
     pub fn get_is_tool(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_tool")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_tool"))?;
         x.extract()
     }
     /// The node group is used as a tool.
     pub fn set_is_tool(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_tool", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_tool"), v)
     }
     /// The node group is used as a geometry modifier.
     pub fn get_is_modifier(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_modifier")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_modifier"))?;
         x.extract()
     }
     /// The node group is used as a geometry modifier.
     pub fn set_is_modifier(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_modifier", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_modifier"), v)
     }
     /// The node group is used in object mode.
     pub fn get_is_mode_object(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_mode_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_mode_object"))?;
         x.extract()
     }
     /// The node group is used in object mode.
     pub fn set_is_mode_object(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_mode_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_mode_object"), v)
     }
     /// The node group is used in edit mode.
     pub fn get_is_mode_edit(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_mode_edit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_mode_edit"))?;
         x.extract()
     }
     /// The node group is used in edit mode.
     pub fn set_is_mode_edit(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_mode_edit", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_mode_edit"), v)
     }
     /// The node group is used in sculpt mode.
     pub fn get_is_mode_sculpt(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_mode_sculpt")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_mode_sculpt"))?;
         x.extract()
     }
     /// The node group is used in sculpt mode.
     pub fn set_is_mode_sculpt(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_mode_sculpt", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_mode_sculpt"), v)
     }
     /// The node group is used in paint mode.
     pub fn get_is_mode_paint(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_mode_paint")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_mode_paint"))?;
         x.extract()
     }
     /// The node group is used in paint mode.
     pub fn set_is_mode_paint(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_mode_paint", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_mode_paint"), v)
     }
     /// The node group is used for meshes.
     pub fn get_is_type_mesh(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_type_mesh")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_type_mesh"))?;
         x.extract()
     }
     /// The node group is used for meshes.
     pub fn set_is_type_mesh(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_type_mesh", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_type_mesh"), v)
     }
     /// The node group is used for curves.
     pub fn get_is_type_curve(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_type_curve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_type_curve"))?;
         x.extract()
     }
     /// The node group is used for curves.
     pub fn set_is_type_curve(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_type_curve", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_type_curve"), v)
     }
     /// The node group is used for point clouds.
     pub fn get_is_type_pointcloud(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_type_pointcloud")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_type_pointcloud"))?;
         x.extract()
     }
     /// The node group is used for point clouds.
     pub fn set_is_type_pointcloud(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_type_pointcloud", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_type_pointcloud"), v)
     }
     /// Wait for mouse click input before running the operator from a menu.
     pub fn get_use_wait_for_click(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_wait_for_click")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_wait_for_click"))?;
         x.extract()
     }
     /// Wait for mouse click input before running the operator from a menu.
     pub fn set_use_wait_for_click(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_wait_for_click", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_wait_for_click"), v)
     }
     /// The node group is used for Grease Pencil.
     pub fn get_is_type_grease_pencil(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_type_grease_pencil")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_type_grease_pencil"))?;
         x.extract()
     }
     /// The node group is used for Grease Pencil.
     pub fn set_is_type_grease_pencil(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_type_grease_pencil", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_type_grease_pencil"), v)
     }
     /// Turn on the option to display the manage panel when creating a modifier.
     pub fn get_show_modifier_manage_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_modifier_manage_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_modifier_manage_panel"))?;
         x.extract()
     }
     /// Turn on the option to display the manage panel when creating a modifier.
     pub fn set_show_modifier_manage_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_modifier_manage_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_modifier_manage_panel"), v)
     }
     pub fn get_nodes(&self) -> PyResult<GeometryNodes<'py>> {
-        let x = self.bound().getattr("nodes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "nodes"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.nodes: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

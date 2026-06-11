@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -148,45 +149,45 @@ bpy_struct!(
 impl<'py> MeshLoop<'py> {
     /// Vertex index.
     pub fn get_vertex_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("vertex_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_index"))?;
         x.extract()
     }
     /// Vertex index.
     pub fn set_vertex_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("vertex_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_index"), v)
     }
     /// Edge index.
     pub fn get_edge_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("edge_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "edge_index"))?;
         x.extract()
     }
     /// Edge index.
     pub fn set_edge_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("edge_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "edge_index"), v)
     }
     /// Index of this loop.
     pub fn get_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "index"))?;
         x.extract()
     }
     /// The normal direction of the face corner, taking into account sharp faces, sharp edges, and custom normal data.
     pub fn get_normal(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("normal")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "normal"))?;
         x.extract()
     }
     /// Local space unit length tangent vector of this vertex for this face (must be computed beforehand using calc_tangents).
     pub fn get_tangent(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("tangent")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tangent"))?;
         x.extract()
     }
     /// Sign of the bitangent vector of this vertex for this face (must be computed beforehand using calc_tangents, bitangent = bitangent_sign * cross(normal, tangent)).
     pub fn get_bitangent_sign(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bitangent_sign")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bitangent_sign"))?;
         x.extract()
     }
     /// Bitangent vector of this vertex for this face (must be computed beforehand using calc_tangents, use it only if really needed, slower access than bitangent_sign).
     pub fn get_bitangent(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("bitangent")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bitangent"))?;
         x.extract()
     }
 }

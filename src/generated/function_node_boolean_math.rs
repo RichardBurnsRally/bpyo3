@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,11 +25,11 @@ impl<'py> IsNode<'py> for FunctionNodeBooleanMath<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeBooleanMath<'py> {}
 impl<'py> FunctionNodeBooleanMath<'py> {
     pub fn get_operation(&self) -> PyResult<NodeBooleanMathItems> {
-        let x = self.bound().getattr("operation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "operation"))?;
         x.extract()
     }
     pub fn set_operation(&self, v: NodeBooleanMathItems) -> PyResult<()> {
-        self.bound().setattr("operation", v)
+        self.bound().setattr(intern!(self.bound().py(), "operation"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -30,7 +31,7 @@ impl<'py> NodeEvaluateClosureInputItems<'py> {
             socket_type,
             name,
         );
-        let result = self.bound().call_method("new", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new"), args, None)?;
         Ok(result.extract()?)
     }
     /// Remove an item.
@@ -43,7 +44,7 @@ impl<'py> NodeEvaluateClosureInputItems<'py> {
         let args = (
             item,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
     /// Remove all items.
@@ -54,7 +55,7 @@ impl<'py> NodeEvaluateClosureInputItems<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("clear", args, None)?;
+        let result = self.bound().call_method(intern!(py, "clear"), args, None)?;
         Ok(())
     }
     /// Move an item to another position.
@@ -69,7 +70,7 @@ impl<'py> NodeEvaluateClosureInputItems<'py> {
             from_index,
             to_index,
         );
-        let result = self.bound().call_method("move", args, None)?;
+        let result = self.bound().call_method(intern!(py, "move"), args, None)?;
         Ok(())
     }
 }

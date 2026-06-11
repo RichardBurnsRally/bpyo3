@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,26 +22,26 @@ bpy_struct!(
 impl<'py> SequenceEditor<'py> {
     /// Top-level strips only.
     pub fn get_strips(&self) -> PyResult<StripsTopLevel<'py>> {
-        let x = self.bound().getattr("strips")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "strips"))?;
         x.extract()
     }
     /// All strips, recursively including those inside metastrips.
     pub fn get_strips_all(&self) -> PyResult<BpyPropCollection<'py, SomeStrip<'py>>> {
-        let x = self.bound().getattr("strips_all")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "strips_all"))?;
         x.extract()
     }
     /// Meta strip stack, last is currently edited meta strip.
     pub fn get_meta_stack(&self) -> PyResult<BpyPropCollection<'py, SomeStrip<'py>>> {
-        let x = self.bound().getattr("meta_stack")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "meta_stack"))?;
         x.extract()
     }
     pub fn get_channels(&self) -> PyResult<BpyPropCollection<'py, SequenceTimelineChannel<'py>>> {
-        let x = self.bound().getattr("channels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "channels"))?;
         x.extract()
     }
     /// Sequencer's active strip.
     pub fn get_active_strip(&self) -> PyResult<Option<SomeStrip<'py>>> {
-        let x = self.bound().getattr("active_strip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_strip"))?;
         x.extract()
     }
     /// Sequencer's active strip.
@@ -48,97 +49,97 @@ impl<'py> SequenceEditor<'py> {
     where
         T: IsStrip<'py>,
     {
-        self.bound().setattr("active_strip", v.map(|x| x.bound()))
+        self.bound().setattr(intern!(self.bound().py(), "active_strip"), v.map(|x| x.bound()))
     }
     pub fn get_selected_retiming_keys(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("selected_retiming_keys")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "selected_retiming_keys"))?;
         x.extract()
     }
     /// Partial overlay on top of the sequencer with a frame offset.
     pub fn get_show_overlay_frame(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_overlay_frame")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_overlay_frame"))?;
         x.extract()
     }
     /// Partial overlay on top of the sequencer with a frame offset.
     pub fn set_show_overlay_frame(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_overlay_frame", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_overlay_frame"), v)
     }
     pub fn get_use_overlay_frame_lock(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_overlay_frame_lock")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_overlay_frame_lock"))?;
         x.extract()
     }
     pub fn set_use_overlay_frame_lock(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_overlay_frame_lock", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_overlay_frame_lock"), v)
     }
     /// Render missing images/movies with a solid magenta color.
     pub fn get_show_missing_media(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_missing_media")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_missing_media"))?;
         x.extract()
     }
     /// Render missing images/movies with a solid magenta color.
     pub fn set_show_missing_media(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_missing_media", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_missing_media"), v)
     }
     /// Number of frames to offset.
     pub fn get_overlay_frame(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("overlay_frame")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "overlay_frame"))?;
         x.extract()
     }
     /// Number of frames to offset.
     pub fn set_overlay_frame(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("overlay_frame", v)
+        self.bound().setattr(intern!(self.bound().py(), "overlay_frame"), v)
     }
     /// How to store proxies for this project.
     pub fn get_proxy_storage(&self) -> PyResult<SequenceEditorProxyStorage> {
-        let x = self.bound().getattr("proxy_storage")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "proxy_storage"))?;
         x.extract()
     }
     /// How to store proxies for this project.
     pub fn set_proxy_storage(&self, v: SequenceEditorProxyStorage) -> PyResult<()> {
-        self.bound().setattr("proxy_storage", v)
+        self.bound().setattr(intern!(self.bound().py(), "proxy_storage"), v)
     }
     pub fn get_proxy_dir(&self) -> PyResult<String> {
-        let x = self.bound().getattr("proxy_dir")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "proxy_dir"))?;
         x.extract()
     }
     pub fn set_proxy_dir(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("proxy_dir", v)
+        self.bound().setattr(intern!(self.bound().py(), "proxy_dir"), v)
     }
     /// Cache raw images read from disk, for faster tweaking of strip parameters at the cost of memory usage.
     pub fn get_use_cache_raw(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_cache_raw")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_cache_raw"))?;
         x.extract()
     }
     /// Cache raw images read from disk, for faster tweaking of strip parameters at the cost of memory usage.
     pub fn set_use_cache_raw(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_cache_raw", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_cache_raw"), v)
     }
     /// Cache final image for each frame.
     pub fn get_use_cache_final(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_cache_final")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_cache_final"))?;
         x.extract()
     }
     /// Cache final image for each frame.
     pub fn set_use_cache_final(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_cache_final", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_cache_final"), v)
     }
     /// Render frames ahead of current frame in the background for faster playback.
     pub fn get_use_prefetch(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_prefetch")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_prefetch"))?;
         x.extract()
     }
     /// Render frames ahead of current frame in the background for faster playback.
     pub fn set_use_prefetch(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_prefetch", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_prefetch"), v)
     }
     /// Size of raw source images cache in megabytes.
     pub fn get_cache_raw_size(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("cache_raw_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cache_raw_size"))?;
         x.extract()
     }
     /// Size of final rendered images cache in megabytes.
     pub fn get_cache_final_size(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("cache_final_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cache_final_size"))?;
         x.extract()
     }
     /// Display strips stack.
@@ -153,7 +154,7 @@ impl<'py> SequenceEditor<'py> {
         let args = (
             meta_sequence.bound(),
         );
-        let result = self.bound().call_method("display_stack", args, None)?;
+        let result = self.bound().call_method(intern!(py, "display_stack"), args, None)?;
         Ok(())
     }
 }

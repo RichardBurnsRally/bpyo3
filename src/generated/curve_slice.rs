@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -85,22 +86,22 @@ bpy_struct!(
 impl<'py> CurveSlice<'py> {
     /// Control points of the curve.
     pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, CurvePoint<'py>>> {
-        let x = self.bound().getattr("points")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "points"))?;
         x.extract()
     }
     /// The index of this curve's first control point.
     pub fn get_first_point_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("first_point_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "first_point_index"))?;
         x.extract()
     }
     /// Number of control points in the curve.
     pub fn get_points_length(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("points_length")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "points_length"))?;
         x.extract()
     }
     /// Index of this curve.
     pub fn get_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "index"))?;
         x.extract()
     }
 }

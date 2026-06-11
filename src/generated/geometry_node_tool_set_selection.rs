@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,18 +24,18 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeToolSetSelection<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeToolSetSelection<'py> {}
 impl<'py> GeometryNodeToolSetSelection<'py> {
     pub fn get_domain(&self) -> PyResult<AttributeDomainPointEdgeFaceCurveItems> {
-        let x = self.bound().getattr("domain")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "domain"))?;
         x.extract()
     }
     pub fn set_domain(&self, v: AttributeDomainPointEdgeFaceCurveItems) -> PyResult<()> {
-        self.bound().setattr("domain", v)
+        self.bound().setattr(intern!(self.bound().py(), "domain"), v)
     }
     pub fn get_selection_type(&self) -> PyResult<GeometryNodeToolSetSelectionSelectionType> {
-        let x = self.bound().getattr("selection_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "selection_type"))?;
         x.extract()
     }
     pub fn set_selection_type(&self, v: GeometryNodeToolSetSelectionSelectionType) -> PyResult<()> {
-        self.bound().setattr("selection_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "selection_type"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

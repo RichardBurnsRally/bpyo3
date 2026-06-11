@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -46,27 +47,27 @@ impl<'py> IDOverrideLibraryPropertyOperations<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.use_id {
-            kwargs.set_item("use_id", v)?;
+            kwargs.set_item(intern!(py, "use_id"), v)?;
         }
         if let Some(v) = args.subitem_reference_name {
-            kwargs.set_item("subitem_reference_name", v)?;
+            kwargs.set_item(intern!(py, "subitem_reference_name"), v)?;
         }
         if let Some(v) = args.subitem_local_name {
-            kwargs.set_item("subitem_local_name", v)?;
+            kwargs.set_item(intern!(py, "subitem_local_name"), v)?;
         }
         if let Some(v) = subitem_reference_id {
-            kwargs.set_item("subitem_reference_id", v.bound())?;
+            kwargs.set_item(intern!(py, "subitem_reference_id"), v.bound())?;
         }
         if let Some(v) = subitem_local_id {
-            kwargs.set_item("subitem_local_id", v.bound())?;
+            kwargs.set_item(intern!(py, "subitem_local_id"), v.bound())?;
         }
         if let Some(v) = args.subitem_reference_index {
-            kwargs.set_item("subitem_reference_index", v)?;
+            kwargs.set_item(intern!(py, "subitem_reference_index"), v)?;
         }
         if let Some(v) = args.subitem_local_index {
-            kwargs.set_item("subitem_local_index", v)?;
+            kwargs.set_item(intern!(py, "subitem_local_index"), v)?;
         }
-        let result = self.bound().call_method("add", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "add"), call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Remove and delete an operation.
@@ -79,7 +80,7 @@ impl<'py> IDOverrideLibraryPropertyOperations<'py> {
         let args = (
             operation,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,21 +25,21 @@ impl<'py> IsNode<'py> for ShaderNodeBsdfHairPrincipled<'py> {}
 impl<'py> ShaderNodeBsdfHairPrincipled<'py> {
     /// Select from Chiang or Huang model.
     pub fn get_model(&self) -> PyResult<ShaderNodeBsdfHairPrincipledModel> {
-        let x = self.bound().getattr("model")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "model"))?;
         x.extract()
     }
     /// Select from Chiang or Huang model.
     pub fn set_model(&self, v: ShaderNodeBsdfHairPrincipledModel) -> PyResult<()> {
-        self.bound().setattr("model", v)
+        self.bound().setattr(intern!(self.bound().py(), "model"), v)
     }
     /// Select the shader's color parametrization.
     pub fn get_parametrization(&self) -> PyResult<ShaderNodeBsdfHairPrincipledParametrization> {
-        let x = self.bound().getattr("parametrization")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "parametrization"))?;
         x.extract()
     }
     /// Select the shader's color parametrization.
     pub fn set_parametrization(&self, v: ShaderNodeBsdfHairPrincipledParametrization) -> PyResult<()> {
-        self.bound().setattr("parametrization", v)
+        self.bound().setattr(intern!(self.bound().py(), "parametrization"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

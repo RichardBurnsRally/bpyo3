@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -550,7 +551,7 @@ impl<'py> IsCurve<'py> for Curve<'py> {}
 /// Curve data-block storing curves, splines and NURBS.
 pub trait IsCurve<'py>: IsID<'py> {
     fn get_shape_keys(&self) -> PyResult<Key<'py>> {
-        let x = self.bound().getattr("shape_keys")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shape_keys"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.shape_keys: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -558,84 +559,84 @@ pub trait IsCurve<'py>: IsID<'py> {
     }
     /// Collection of splines in this curve data object.
     fn get_splines(&self) -> PyResult<CurveSplines<'py>> {
-        let x = self.bound().getattr("splines")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "splines"))?;
         x.extract()
     }
     /// The number of frames that are needed to traverse the path, defining the maximum value for the 'Evaluation Time' setting.
     fn get_path_duration(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("path_duration")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "path_duration"))?;
         x.extract()
     }
     /// The number of frames that are needed to traverse the path, defining the maximum value for the 'Evaluation Time' setting.
     fn set_path_duration(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("path_duration", v)
+        self.bound().setattr(intern!(self.bound().py(), "path_duration"), v)
     }
     /// Enable the curve to become a translation path.
     fn get_use_path(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_path")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_path"))?;
         x.extract()
     }
     /// Enable the curve to become a translation path.
     fn set_use_path(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_path", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_path"), v)
     }
     /// Make curve path children rotate along the path.
     fn get_use_path_follow(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_path_follow")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_path_follow"))?;
         x.extract()
     }
     /// Make curve path children rotate along the path.
     fn set_use_path_follow(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_path_follow", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_path_follow"), v)
     }
     /// Clamp the curve path children so they cannot travel past the start/end point of the curve.
     fn get_use_path_clamp(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_path_clamp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_path_clamp"))?;
         x.extract()
     }
     /// Clamp the curve path children so they cannot travel past the start/end point of the curve.
     fn set_use_path_clamp(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_path_clamp", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_path_clamp"), v)
     }
     /// Option for curve-deform: make deformed child stretch along entire path.
     fn get_use_stretch(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_stretch")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_stretch"))?;
         x.extract()
     }
     /// Option for curve-deform: make deformed child stretch along entire path.
     fn set_use_stretch(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_stretch", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_stretch"), v)
     }
     /// Option for curve-deform: Use the mesh bounds to clamp the deformation.
     fn get_use_deform_bounds(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_deform_bounds")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_deform_bounds"))?;
         x.extract()
     }
     /// Option for curve-deform: Use the mesh bounds to clamp the deformation.
     fn set_use_deform_bounds(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_deform_bounds", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_deform_bounds"), v)
     }
     /// Option for paths and curve-deform: apply the curve radius to objects following it and to deformed objects.
     fn get_use_radius(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_radius"))?;
         x.extract()
     }
     /// Option for paths and curve-deform: apply the curve radius to objects following it and to deformed objects.
     fn set_use_radius(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_radius"), v)
     }
     /// Determine how to build the curve's bevel geometry.
     fn get_bevel_mode(&self) -> PyResult<CurveBevelMode> {
-        let x = self.bound().getattr("bevel_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bevel_mode"))?;
         x.extract()
     }
     /// Determine how to build the curve's bevel geometry.
     fn set_bevel_mode(&self, v: CurveBevelMode) -> PyResult<()> {
-        self.bound().setattr("bevel_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "bevel_mode"), v)
     }
     /// The path for the curve's custom profile.
     fn get_bevel_profile(&self) -> PyResult<CurveProfile<'py>> {
-        let x = self.bound().getattr("bevel_profile")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bevel_profile"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.bevel_profile: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -643,237 +644,237 @@ pub trait IsCurve<'py>: IsID<'py> {
     }
     /// The number of segments in each quarter-circle of the bevel.
     fn get_bevel_resolution(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("bevel_resolution")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bevel_resolution"))?;
         x.extract()
     }
     /// The number of segments in each quarter-circle of the bevel.
     fn set_bevel_resolution(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("bevel_resolution", v)
+        self.bound().setattr(intern!(self.bound().py(), "bevel_resolution"), v)
     }
     /// Distance to move the curve parallel to its normals.
     fn get_offset(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset"))?;
         x.extract()
     }
     /// Distance to move the curve parallel to its normals.
     fn set_offset(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset"), v)
     }
     /// Length of the depth added in the local Z direction along the curve, perpendicular to its normals.
     fn get_extrude(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("extrude")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "extrude"))?;
         x.extract()
     }
     /// Length of the depth added in the local Z direction along the curve, perpendicular to its normals.
     fn set_extrude(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("extrude", v)
+        self.bound().setattr(intern!(self.bound().py(), "extrude"), v)
     }
     /// Radius of the bevel geometry, not including extrusion.
     fn get_bevel_depth(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bevel_depth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bevel_depth"))?;
         x.extract()
     }
     /// Radius of the bevel geometry, not including extrusion.
     fn set_bevel_depth(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bevel_depth", v)
+        self.bound().setattr(intern!(self.bound().py(), "bevel_depth"), v)
     }
     /// Number of computed points in the U direction between every pair of control points.
     fn get_resolution_u(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("resolution_u")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "resolution_u"))?;
         x.extract()
     }
     /// Number of computed points in the U direction between every pair of control points.
     fn set_resolution_u(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("resolution_u", v)
+        self.bound().setattr(intern!(self.bound().py(), "resolution_u"), v)
     }
     /// The number of computed points in the V direction between every pair of control points.
     fn get_resolution_v(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("resolution_v")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "resolution_v"))?;
         x.extract()
     }
     /// The number of computed points in the V direction between every pair of control points.
     fn set_resolution_v(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("resolution_v", v)
+        self.bound().setattr(intern!(self.bound().py(), "resolution_v"), v)
     }
     /// Surface resolution in U direction used while rendering (zero uses preview resolution).
     fn get_render_resolution_u(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("render_resolution_u")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "render_resolution_u"))?;
         x.extract()
     }
     /// Surface resolution in U direction used while rendering (zero uses preview resolution).
     fn set_render_resolution_u(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("render_resolution_u", v)
+        self.bound().setattr(intern!(self.bound().py(), "render_resolution_u"), v)
     }
     /// Surface resolution in V direction used while rendering (zero uses preview resolution).
     fn get_render_resolution_v(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("render_resolution_v")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "render_resolution_v"))?;
         x.extract()
     }
     /// Surface resolution in V direction used while rendering (zero uses preview resolution).
     fn set_render_resolution_v(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("render_resolution_v", v)
+        self.bound().setattr(intern!(self.bound().py(), "render_resolution_v"), v)
     }
     /// Parametric position along the length of the curve that Objects 'following' it should be at (position is evaluated by dividing by the 'Path Length' value).
     fn get_eval_time(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("eval_time")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "eval_time"))?;
         x.extract()
     }
     /// Parametric position along the length of the curve that Objects 'following' it should be at (position is evaluated by dividing by the 'Path Length' value).
     fn set_eval_time(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("eval_time", v)
+        self.bound().setattr(intern!(self.bound().py(), "eval_time"), v)
     }
     /// The name of the Curve object that defines the bevel shape.
     fn get_bevel_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("bevel_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bevel_object"))?;
         x.extract()
     }
     /// The name of the Curve object that defines the bevel shape.
     fn set_bevel_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("bevel_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "bevel_object"), v)
     }
     /// Curve object name that defines the taper (width).
     fn get_taper_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("taper_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "taper_object"))?;
         x.extract()
     }
     /// Curve object name that defines the taper (width).
     fn set_taper_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("taper_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "taper_object"), v)
     }
     /// Select 2D or 3D curve type.
     fn get_dimensions(&self) -> PyResult<CurveDimensions> {
-        let x = self.bound().getattr("dimensions")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "dimensions"))?;
         x.extract()
     }
     /// Select 2D or 3D curve type.
     fn set_dimensions(&self, v: CurveDimensions) -> PyResult<()> {
-        self.bound().setattr("dimensions", v)
+        self.bound().setattr(intern!(self.bound().py(), "dimensions"), v)
     }
     /// Mode of filling curve.
     fn get_fill_mode(&self) -> PyResult<CurveFillMode> {
-        let x = self.bound().getattr("fill_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fill_mode"))?;
         x.extract()
     }
     /// Mode of filling curve.
     fn set_fill_mode(&self, v: CurveFillMode) -> PyResult<()> {
-        self.bound().setattr("fill_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "fill_mode"), v)
     }
     /// The type of tilt calculation for 3D Curves.
     fn get_twist_mode(&self) -> PyResult<CurveTwistMode> {
-        let x = self.bound().getattr("twist_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "twist_mode"))?;
         x.extract()
     }
     /// The type of tilt calculation for 3D Curves.
     fn set_twist_mode(&self, v: CurveTwistMode) -> PyResult<()> {
-        self.bound().setattr("twist_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "twist_mode"), v)
     }
     /// Determine how the effective radius of the spline point is computed when a taper object is specified.
     fn get_taper_radius_mode(&self) -> PyResult<CurveTaperRadiusMode> {
-        let x = self.bound().getattr("taper_radius_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "taper_radius_mode"))?;
         x.extract()
     }
     /// Determine how the effective radius of the spline point is computed when a taper object is specified.
     fn set_taper_radius_mode(&self, v: CurveTaperRadiusMode) -> PyResult<()> {
-        self.bound().setattr("taper_radius_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "taper_radius_mode"), v)
     }
     /// Determine how the geometry start factor is mapped to a spline.
     fn get_bevel_factor_mapping_start(&self) -> PyResult<CurveBevelFactorMappingStart> {
-        let x = self.bound().getattr("bevel_factor_mapping_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bevel_factor_mapping_start"))?;
         x.extract()
     }
     /// Determine how the geometry start factor is mapped to a spline.
     fn set_bevel_factor_mapping_start(&self, v: CurveBevelFactorMappingStart) -> PyResult<()> {
-        self.bound().setattr("bevel_factor_mapping_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "bevel_factor_mapping_start"), v)
     }
     /// Determine how the geometry end factor is mapped to a spline.
     fn get_bevel_factor_mapping_end(&self) -> PyResult<CurveBevelFactorMappingEnd> {
-        let x = self.bound().getattr("bevel_factor_mapping_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bevel_factor_mapping_end"))?;
         x.extract()
     }
     /// Determine how the geometry end factor is mapped to a spline.
     fn set_bevel_factor_mapping_end(&self, v: CurveBevelFactorMappingEnd) -> PyResult<()> {
-        self.bound().setattr("bevel_factor_mapping_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "bevel_factor_mapping_end"), v)
     }
     /// Smoothing iteration for tangents.
     fn get_twist_smooth(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("twist_smooth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "twist_smooth"))?;
         x.extract()
     }
     /// Smoothing iteration for tangents.
     fn set_twist_smooth(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("twist_smooth", v)
+        self.bound().setattr(intern!(self.bound().py(), "twist_smooth"), v)
     }
     /// Fill caps for beveled curves.
     fn get_use_fill_caps(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_fill_caps")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_fill_caps"))?;
         x.extract()
     }
     /// Fill caps for beveled curves.
     fn set_use_fill_caps(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_fill_caps", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_fill_caps"), v)
     }
     /// Map effect of the taper object to the beveled part of the curve.
     fn get_use_map_taper(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_map_taper")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_map_taper"))?;
         x.extract()
     }
     /// Map effect of the taper object to the beveled part of the curve.
     fn set_use_map_taper(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_map_taper", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_map_taper"), v)
     }
     /// Adjust active object's texture space automatically when transforming object.
     fn get_use_auto_texspace(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_auto_texspace")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_auto_texspace"))?;
         x.extract()
     }
     /// Adjust active object's texture space automatically when transforming object.
     fn set_use_auto_texspace(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_auto_texspace", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_auto_texspace"), v)
     }
     fn get_texspace_location(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("texspace_location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texspace_location"))?;
         x.extract()
     }
     fn set_texspace_location(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("texspace_location", v)
+        self.bound().setattr(intern!(self.bound().py(), "texspace_location"), v)
     }
     fn get_texspace_size(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("texspace_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texspace_size"))?;
         x.extract()
     }
     fn set_texspace_size(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("texspace_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "texspace_size"), v)
     }
     fn get_materials(&self) -> PyResult<IDMaterials<'py>> {
-        let x = self.bound().getattr("materials")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "materials"))?;
         x.extract()
     }
     /// Define where along the spline the curve geometry starts (0 for the beginning, 1 for the end).
     fn get_bevel_factor_start(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bevel_factor_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bevel_factor_start"))?;
         x.extract()
     }
     /// Define where along the spline the curve geometry starts (0 for the beginning, 1 for the end).
     fn set_bevel_factor_start(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bevel_factor_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "bevel_factor_start"), v)
     }
     /// Define where along the spline the curve geometry ends (0 for the beginning, 1 for the end).
     fn get_bevel_factor_end(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bevel_factor_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bevel_factor_end"))?;
         x.extract()
     }
     /// Define where along the spline the curve geometry ends (0 for the beginning, 1 for the end).
     fn set_bevel_factor_end(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bevel_factor_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "bevel_factor_end"), v)
     }
     /// True when used in editmode.
     fn get_is_editmode(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_editmode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_editmode"))?;
         x.extract()
     }
     /// Animation data for this data-block.
     fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
-        let x = self.bound().getattr("animation_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -881,7 +882,7 @@ pub trait IsCurve<'py>: IsID<'py> {
     }
     /// Cycles mesh settings.
     fn get_cycles(&self) -> PyResult<CyclesMeshSettings<'py>> {
-        let x = self.bound().getattr("cycles")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cycles"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.cycles: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -900,9 +901,9 @@ pub trait IsCurve<'py>: IsID<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = shape_keys {
-            kwargs.set_item("shape_keys", v)?;
+            kwargs.set_item(intern!(py, "shape_keys"), v)?;
         }
-        let result = self.bound().call_method("transform", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "transform"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Validate material indices of splines or letters, return True when the curve has had invalid indices corrected (to default 0).
@@ -913,7 +914,7 @@ pub trait IsCurve<'py>: IsID<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("validate_material_indices", args, None)?;
+        let result = self.bound().call_method(intern!(py, "validate_material_indices"), args, None)?;
         Ok(result.extract()?)
     }
     /// update_gpu_tag.
@@ -924,7 +925,7 @@ pub trait IsCurve<'py>: IsID<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update_gpu_tag", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update_gpu_tag"), args, None)?;
         Ok(())
     }
 }

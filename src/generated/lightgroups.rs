@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -30,9 +31,9 @@ impl<'py> Lightgroups<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = name {
-            kwargs.set_item("name", v)?;
+            kwargs.set_item(intern!(py, "name"), v)?;
         }
-        let result = self.bound().call_method("add", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "add"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Remove given light group.
@@ -45,7 +46,7 @@ impl<'py> Lightgroups<'py> {
         let args = (
             lightgroup,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
 }

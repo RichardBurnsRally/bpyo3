@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -199,82 +200,82 @@ impl<'py> IsID<'py> for Action<'py> {}
 impl<'py> Action<'py> {
     /// False when there is any Layer, Slot, or legacy F-Curve.
     pub fn get_is_empty(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_empty")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_empty"))?;
         x.extract()
     }
     /// Return whether this is a legacy Action. Legacy Actions have no layers or slots. An empty Action is considered as both a 'legacy' and a 'layered' Action. Since Blender 4.4 actions are automatically updated to layered actions, and thus this will only return True when the action is empty.
     pub fn get_is_action_legacy(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_action_legacy")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_action_legacy"))?;
         x.extract()
     }
     /// Return whether this is a layered Action. An empty Action is considered as both a 'legacy' and a 'layered' Action..
     pub fn get_is_action_layered(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_action_layered")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_action_layered"))?;
         x.extract()
     }
     /// The list of slots in this Action.
     pub fn get_slots(&self) -> PyResult<ActionSlots<'py>> {
-        let x = self.bound().getattr("slots")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "slots"))?;
         x.extract()
     }
     /// The list of layers that make up this Action.
     pub fn get_layers(&self) -> PyResult<ActionLayers<'py>> {
-        let x = self.bound().getattr("layers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "layers"))?;
         x.extract()
     }
     /// Markers specific to this action, for labeling poses.
     pub fn get_pose_markers(&self) -> PyResult<ActionPoseMarkers<'py>> {
-        let x = self.bound().getattr("pose_markers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pose_markers"))?;
         x.extract()
     }
     /// Manually specify the intended playback frame range for the action (this range is used by some tools, but does not affect animation evaluation).
     pub fn get_use_frame_range(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_frame_range")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_frame_range"))?;
         x.extract()
     }
     /// Manually specify the intended playback frame range for the action (this range is used by some tools, but does not affect animation evaluation).
     pub fn set_use_frame_range(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_frame_range", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_frame_range"), v)
     }
     /// The action is intended to be used as a cycle looping over its manually set playback frame range (enabling this does not automatically make it loop).
     pub fn get_use_cyclic(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_cyclic")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_cyclic"))?;
         x.extract()
     }
     /// The action is intended to be used as a cycle looping over its manually set playback frame range (enabling this does not automatically make it loop).
     pub fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_cyclic", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_cyclic"), v)
     }
     /// The start frame of the manually set intended playback range.
     pub fn get_frame_start(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frame_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_start"))?;
         x.extract()
     }
     /// The start frame of the manually set intended playback range.
     pub fn set_frame_start(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("frame_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_start"), v)
     }
     /// The end frame of the manually set intended playback range.
     pub fn get_frame_end(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frame_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_end"))?;
         x.extract()
     }
     /// The end frame of the manually set intended playback range.
     pub fn set_frame_end(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("frame_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_end"), v)
     }
     /// The intended playback frame range of this action, using the manually set range if available, or the combined frame range of all F-Curves within this action if not (assigning sets the manual frame range).
     pub fn get_frame_range(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("frame_range")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_range"))?;
         x.extract()
     }
     /// The intended playback frame range of this action, using the manually set range if available, or the combined frame range of all F-Curves within this action if not (assigning sets the manual frame range).
     pub fn set_frame_range(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("frame_range", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_range"), v)
     }
     /// The combined frame range of all F-Curves within this action.
     pub fn get_curve_frame_range(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("curve_frame_range")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "curve_frame_range"))?;
         x.extract()
     }
     /// Deselects all keys of the Action. The selection status of F-Curves is unchanged..
@@ -285,7 +286,7 @@ impl<'py> Action<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("deselect_keys", args, None)?;
+        let result = self.bound().call_method(intern!(py, "deselect_keys"), args, None)?;
         Ok(())
     }
     /// Ensure that an F-Curve exists, with the given data path and array index, for the given data-block. This action must already be assigned to the data-block. This function will also create the layer, keyframe strip, and action slot if necessary, and take care of assigning the action slot too.
@@ -306,12 +307,12 @@ impl<'py> Action<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = index {
-            kwargs.set_item("index", v)?;
+            kwargs.set_item(intern!(py, "index"), v)?;
         }
         if let Some(v) = group_name {
-            kwargs.set_item("group_name", v)?;
+            kwargs.set_item(intern!(py, "group_name"), v)?;
         }
-        let result = self.bound().call_method("fcurve_ensure_for_datablock", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "fcurve_ensure_for_datablock"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Flip the action around the X axis using a pose.
@@ -324,7 +325,7 @@ impl<'py> Action<'py> {
         let args = (
             object,
         );
-        let result = self.bound().call_method("flip_with_pose", args, None)?;
+        let result = self.bound().call_method(intern!(py, "flip_with_pose"), args, None)?;
         Ok(())
     }
 }

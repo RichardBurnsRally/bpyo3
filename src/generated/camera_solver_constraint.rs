@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,21 +23,21 @@ impl<'py> IsConstraint<'py> for CameraSolverConstraint<'py> {}
 impl<'py> CameraSolverConstraint<'py> {
     /// Movie Clip to get tracking data from.
     pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
-        let x = self.bound().getattr("clip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clip"))?;
         x.extract()
     }
     /// Movie Clip to get tracking data from.
     pub fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
-        self.bound().setattr("clip", v)
+        self.bound().setattr(intern!(self.bound().py(), "clip"), v)
     }
     /// Use active clip defined in scene.
     pub fn get_use_active_clip(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_active_clip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_active_clip"))?;
         x.extract()
     }
     /// Use active clip defined in scene.
     pub fn set_use_active_clip(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_active_clip", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_active_clip"), v)
     }
 }
 impl<'py> IntoItems<ConstraintTypeItems> for CameraSolverConstraint<'py> {

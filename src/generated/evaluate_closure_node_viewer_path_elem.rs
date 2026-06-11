@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,21 +21,21 @@ bpy_struct!(
 impl<'py> IsViewerPathElem<'py> for EvaluateClosureNodeViewerPathElem<'py> {}
 impl<'py> EvaluateClosureNodeViewerPathElem<'py> {
     pub fn get_evaluate_node_id(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("evaluate_node_id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "evaluate_node_id"))?;
         x.extract()
     }
     pub fn set_evaluate_node_id(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("evaluate_node_id", v)
+        self.bound().setattr(intern!(self.bound().py(), "evaluate_node_id"), v)
     }
     pub fn get_source_output_node_id(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("source_output_node_id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "source_output_node_id"))?;
         x.extract()
     }
     pub fn set_source_output_node_id(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("source_output_node_id", v)
+        self.bound().setattr(intern!(self.bound().py(), "source_output_node_id"), v)
     }
     pub fn get_source_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
-        let x = self.bound().getattr("source_node_tree")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "source_node_tree"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.source_node_tree: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

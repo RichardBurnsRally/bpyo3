@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -19,259 +20,259 @@ bpy_struct!(
 );
 impl<'py> MaterialGPencilStyle<'py> {
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color"))?;
         x.extract()
     }
     pub fn set_color(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("color", v)
+        self.bound().setattr(intern!(self.bound().py(), "color"), v)
     }
     /// Color for filling region bounded by each stroke.
     pub fn get_fill_color(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("fill_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fill_color"))?;
         x.extract()
     }
     /// Color for filling region bounded by each stroke.
     pub fn set_fill_color(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("fill_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "fill_color"), v)
     }
     /// Color for mixing with primary filling color.
     pub fn get_mix_color(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("mix_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mix_color"))?;
         x.extract()
     }
     /// Color for mixing with primary filling color.
     pub fn set_mix_color(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("mix_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "mix_color"), v)
     }
     /// Mix Factor.
     pub fn get_mix_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("mix_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mix_factor"))?;
         x.extract()
     }
     /// Mix Factor.
     pub fn set_mix_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("mix_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "mix_factor"), v)
     }
     /// Mix Stroke Factor.
     pub fn get_mix_stroke_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("mix_stroke_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mix_stroke_factor"))?;
         x.extract()
     }
     /// Mix Stroke Factor.
     pub fn set_mix_stroke_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("mix_stroke_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "mix_stroke_factor"), v)
     }
     /// Texture Orientation Angle.
     pub fn get_texture_angle(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("texture_angle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_angle"))?;
         x.extract()
     }
     /// Texture Orientation Angle.
     pub fn set_texture_angle(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("texture_angle", v)
+        self.bound().setattr(intern!(self.bound().py(), "texture_angle"), v)
     }
     /// Scale Factor for Texture.
     pub fn get_texture_scale(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("texture_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_scale"))?;
         x.extract()
     }
     /// Scale Factor for Texture.
     pub fn set_texture_scale(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("texture_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "texture_scale"), v)
     }
     /// Shift Texture in 2d Space.
     pub fn get_texture_offset(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("texture_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_offset"))?;
         x.extract()
     }
     /// Shift Texture in 2d Space.
     pub fn set_texture_offset(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("texture_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "texture_offset"), v)
     }
     /// Texture Pixel Size factor along the stroke.
     pub fn get_pixel_size(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("pixel_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pixel_size"))?;
         x.extract()
     }
     /// Texture Pixel Size factor along the stroke.
     pub fn set_pixel_size(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("pixel_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "pixel_size"), v)
     }
     /// Set color Visibility.
     pub fn get_hide(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide"))?;
         x.extract()
     }
     /// Set color Visibility.
     pub fn set_hide(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide"), v)
     }
     /// Protect color from further editing and/or frame changes.
     pub fn get_lock(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock"))?;
         x.extract()
     }
     /// Protect color from further editing and/or frame changes.
     pub fn set_lock(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock"), v)
     }
     /// Display strokes using this color when showing onion skins.
     pub fn get_ghost(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("ghost")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ghost"))?;
         x.extract()
     }
     /// Display strokes using this color when showing onion skins.
     pub fn set_ghost(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("ghost", v)
+        self.bound().setattr(intern!(self.bound().py(), "ghost"), v)
     }
     /// Do not repeat texture and clamp to one instance only.
     pub fn get_texture_clamp(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("texture_clamp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_clamp"))?;
         x.extract()
     }
     /// Do not repeat texture and clamp to one instance only.
     pub fn set_texture_clamp(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("texture_clamp", v)
+        self.bound().setattr(intern!(self.bound().py(), "texture_clamp"), v)
     }
     /// Flip filling colors.
     pub fn get_flip(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("flip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "flip"))?;
         x.extract()
     }
     /// Flip filling colors.
     pub fn set_flip(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("flip", v)
+        self.bound().setattr(intern!(self.bound().py(), "flip"), v)
     }
     /// Disable stencil and overlap self intersections with alpha materials.
     pub fn get_use_overlap_strokes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_overlap_strokes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_overlap_strokes"))?;
         x.extract()
     }
     /// Disable stencil and overlap self intersections with alpha materials.
     pub fn set_use_overlap_strokes(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_overlap_strokes", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_overlap_strokes"), v)
     }
     /// Remove the color from underneath this stroke by using it as a mask.
     pub fn get_use_stroke_holdout(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_stroke_holdout")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_stroke_holdout"))?;
         x.extract()
     }
     /// Remove the color from underneath this stroke by using it as a mask.
     pub fn set_use_stroke_holdout(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_stroke_holdout", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_stroke_holdout"), v)
     }
     /// Remove the color from underneath this stroke by using it as a mask.
     pub fn get_use_fill_holdout(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_fill_holdout")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_fill_holdout"))?;
         x.extract()
     }
     /// Remove the color from underneath this stroke by using it as a mask.
     pub fn set_use_fill_holdout(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_fill_holdout", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_fill_holdout"), v)
     }
     /// Show stroke lines of this material.
     pub fn get_show_stroke(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_stroke")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_stroke"))?;
         x.extract()
     }
     /// Show stroke lines of this material.
     pub fn set_show_stroke(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_stroke", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_stroke"), v)
     }
     /// Show stroke fills of this material.
     pub fn get_show_fill(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_fill")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_fill"))?;
         x.extract()
     }
     /// Show stroke fills of this material.
     pub fn set_show_fill(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_fill", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_fill"), v)
     }
     /// Defines how align Dots and Boxes with drawing path and object rotation.
     pub fn get_alignment_mode(&self) -> PyResult<MaterialGPencilStyleAlignmentMode> {
-        let x = self.bound().getattr("alignment_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "alignment_mode"))?;
         x.extract()
     }
     /// Defines how align Dots and Boxes with drawing path and object rotation.
     pub fn set_alignment_mode(&self, v: MaterialGPencilStyleAlignmentMode) -> PyResult<()> {
-        self.bound().setattr("alignment_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "alignment_mode"), v)
     }
     /// Additional rotation applied to dots and square texture of strokes. Only applies in texture shading mode..
     pub fn get_alignment_rotation(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("alignment_rotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "alignment_rotation"))?;
         x.extract()
     }
     /// Additional rotation applied to dots and square texture of strokes. Only applies in texture shading mode..
     pub fn set_alignment_rotation(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("alignment_rotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "alignment_rotation"), v)
     }
     /// Index number for the "Color Index" pass.
     pub fn get_pass_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("pass_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pass_index"))?;
         x.extract()
     }
     /// Index number for the "Color Index" pass.
     pub fn set_pass_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("pass_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "pass_index"), v)
     }
     /// Select line type for strokes.
     pub fn get_mode(&self) -> PyResult<MaterialGPencilStyleMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// Select line type for strokes.
     pub fn set_mode(&self, v: MaterialGPencilStyleMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
     /// Select style used to draw strokes.
     pub fn get_stroke_style(&self) -> PyResult<MaterialGPencilStyleStrokeStyle> {
-        let x = self.bound().getattr("stroke_style")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "stroke_style"))?;
         x.extract()
     }
     /// Select style used to draw strokes.
     pub fn set_stroke_style(&self, v: MaterialGPencilStyleStrokeStyle) -> PyResult<()> {
-        self.bound().setattr("stroke_style", v)
+        self.bound().setattr(intern!(self.bound().py(), "stroke_style"), v)
     }
     pub fn get_stroke_image(&self) -> PyResult<Option<Image<'py>>> {
-        let x = self.bound().getattr("stroke_image")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "stroke_image"))?;
         x.extract()
     }
     pub fn set_stroke_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
-        self.bound().setattr("stroke_image", v)
+        self.bound().setattr(intern!(self.bound().py(), "stroke_image"), v)
     }
     /// Select style used to fill strokes.
     pub fn get_fill_style(&self) -> PyResult<MaterialGPencilStyleFillStyle> {
-        let x = self.bound().getattr("fill_style")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fill_style"))?;
         x.extract()
     }
     /// Select style used to fill strokes.
     pub fn set_fill_style(&self, v: MaterialGPencilStyleFillStyle) -> PyResult<()> {
-        self.bound().setattr("fill_style", v)
+        self.bound().setattr(intern!(self.bound().py(), "fill_style"), v)
     }
     /// Select type of gradient used to fill strokes.
     pub fn get_gradient_type(&self) -> PyResult<MaterialGPencilStyleGradientType> {
-        let x = self.bound().getattr("gradient_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gradient_type"))?;
         x.extract()
     }
     /// Select type of gradient used to fill strokes.
     pub fn set_gradient_type(&self, v: MaterialGPencilStyleGradientType) -> PyResult<()> {
-        self.bound().setattr("gradient_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "gradient_type"), v)
     }
     pub fn get_fill_image(&self) -> PyResult<Option<Image<'py>>> {
-        let x = self.bound().getattr("fill_image")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fill_image"))?;
         x.extract()
     }
     pub fn set_fill_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
-        self.bound().setattr("fill_image", v)
+        self.bound().setattr(intern!(self.bound().py(), "fill_image"), v)
     }
     /// True when opacity of stroke is set high enough to be visible.
     pub fn get_is_stroke_visible(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_stroke_visible")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_stroke_visible"))?;
         x.extract()
     }
     /// True when opacity of fill is set high enough to be visible.
     pub fn get_is_fill_visible(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_fill_visible")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_fill_visible"))?;
         x.extract()
     }
 }

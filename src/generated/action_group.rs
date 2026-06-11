@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -187,86 +188,86 @@ bpy_struct!(
 );
 impl<'py> ActionGroup<'py> {
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// F-Curves in this group.
     pub fn get_channels(&self) -> PyResult<BpyPropCollection<'py, FCurve<'py>>> {
-        let x = self.bound().getattr("channels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "channels"))?;
         x.extract()
     }
     /// Action group is selected.
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     /// Action group is selected.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     /// Action group is locked.
     pub fn get_lock(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock"))?;
         x.extract()
     }
     /// Action group is locked.
     pub fn set_lock(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock"), v)
     }
     /// Action group is muted.
     pub fn get_mute(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("mute")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mute"))?;
         x.extract()
     }
     /// Action group is muted.
     pub fn set_mute(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("mute", v)
+        self.bound().setattr(intern!(self.bound().py(), "mute"), v)
     }
     /// Action group is expanded except in graph editor.
     pub fn get_show_expanded(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_expanded")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_expanded"))?;
         x.extract()
     }
     /// Action group is expanded except in graph editor.
     pub fn set_show_expanded(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_expanded", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_expanded"), v)
     }
     /// Action group is expanded in graph editor.
     pub fn get_show_expanded_graph(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_expanded_graph")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_expanded_graph"))?;
         x.extract()
     }
     /// Action group is expanded in graph editor.
     pub fn set_show_expanded_graph(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_expanded_graph", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_expanded_graph"), v)
     }
     pub fn get_use_pin(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_pin")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_pin"))?;
         x.extract()
     }
     pub fn set_use_pin(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_pin", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_pin"), v)
     }
     /// Custom color set to use.
     pub fn get_color_set(&self) -> PyResult<ColorSetsItems> {
-        let x = self.bound().getattr("color_set")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_set"))?;
         x.extract()
     }
     /// Custom color set to use.
     pub fn set_color_set(&self, v: ColorSetsItems) -> PyResult<()> {
-        self.bound().setattr("color_set", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_set"), v)
     }
     /// Color set is user-defined instead of a fixed theme color set.
     pub fn get_is_custom_color_set(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_custom_color_set")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_custom_color_set"))?;
         x.extract()
     }
     /// Copy of the colors associated with the group's color set.
     pub fn get_colors(&self) -> PyResult<ThemeBoneColorSet<'py>> {
-        let x = self.bound().getattr("colors")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "colors"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.colors: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -128,37 +129,37 @@ bpy_struct!(
 impl<'py> LatticePoint<'py> {
     /// Selection status.
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     /// Selection status.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     /// Original undeformed location used to calculate the strength of the deform effect (edit/animate the Deformed Location instead).
     pub fn get_co(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("co")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "co"))?;
         x.extract()
     }
     pub fn get_co_deform(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("co_deform")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "co_deform"))?;
         x.extract()
     }
     pub fn set_co_deform(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("co_deform", v)
+        self.bound().setattr(intern!(self.bound().py(), "co_deform"), v)
     }
     /// Softbody goal weight.
     pub fn get_weight_softbody(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("weight_softbody")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "weight_softbody"))?;
         x.extract()
     }
     /// Softbody goal weight.
     pub fn set_weight_softbody(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("weight_softbody", v)
+        self.bound().setattr(intern!(self.bound().py(), "weight_softbody"), v)
     }
     /// Weights for the vertex groups this point is member of.
     pub fn get_groups(&self) -> PyResult<BpyPropCollection<'py, VertexGroupElement<'py>>> {
-        let x = self.bound().getattr("groups")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "groups"))?;
         x.extract()
     }
 }

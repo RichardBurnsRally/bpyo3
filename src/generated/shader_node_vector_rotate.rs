@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,21 +25,21 @@ impl<'py> IsNode<'py> for ShaderNodeVectorRotate<'py> {}
 impl<'py> ShaderNodeVectorRotate<'py> {
     /// Type of angle input.
     pub fn get_rotation_type(&self) -> PyResult<ShaderNodeVectorRotateRotationType> {
-        let x = self.bound().getattr("rotation_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation_type"))?;
         x.extract()
     }
     /// Type of angle input.
     pub fn set_rotation_type(&self, v: ShaderNodeVectorRotateRotationType) -> PyResult<()> {
-        self.bound().setattr("rotation_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation_type"), v)
     }
     /// Invert the rotation angle.
     pub fn get_invert(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert"))?;
         x.extract()
     }
     /// Invert the rotation angle.
     pub fn set_invert(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

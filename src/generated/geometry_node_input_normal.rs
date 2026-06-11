@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,12 +25,12 @@ impl<'py> IsNode<'py> for GeometryNodeInputNormal<'py> {}
 impl<'py> GeometryNodeInputNormal<'py> {
     /// Always use face normals for the face corner domain, matching old behavior of the node.
     pub fn get_legacy_corner_normals(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("legacy_corner_normals")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "legacy_corner_normals"))?;
         x.extract()
     }
     /// Always use face normals for the face corner domain, matching old behavior of the node.
     pub fn set_legacy_corner_normals(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("legacy_corner_normals", v)
+        self.bound().setattr(intern!(self.bound().py(), "legacy_corner_normals"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

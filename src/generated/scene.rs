@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -559,174 +560,174 @@ impl<'py> IsID<'py> for Scene<'py> {}
 impl<'py> Scene<'py> {
     /// Active camera, used for rendering the scene.
     pub fn get_camera(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("camera")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "camera"))?;
         x.extract()
     }
     /// Active camera, used for rendering the scene.
     pub fn set_camera(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("camera", v)
+        self.bound().setattr(intern!(self.bound().py(), "camera"), v)
     }
     /// Background set scene.
     pub fn get_background_set(&self) -> PyResult<Option<Scene<'py>>> {
-        let x = self.bound().getattr("background_set")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "background_set"))?;
         x.extract()
     }
     /// Background set scene.
     pub fn set_background_set(&self, v: Option<&Scene<'py>>) -> PyResult<()> {
-        self.bound().setattr("background_set", v)
+        self.bound().setattr(intern!(self.bound().py(), "background_set"), v)
     }
     /// World used for rendering the scene.
     pub fn get_world(&self) -> PyResult<Option<World<'py>>> {
-        let x = self.bound().getattr("world")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "world"))?;
         x.extract()
     }
     /// World used for rendering the scene.
     pub fn set_world(&self, v: Option<&World<'py>>) -> PyResult<()> {
-        self.bound().setattr("world", v)
+        self.bound().setattr(intern!(self.bound().py(), "world"), v)
     }
     pub fn get_objects(&self) -> PyResult<SceneObjects<'py>> {
-        let x = self.bound().getattr("objects")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "objects"))?;
         x.extract()
     }
     /// Current frame, to update animation data from Python frame_set() instead.
     pub fn get_frame_current(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_current")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_current"))?;
         x.extract()
     }
     /// Current frame, to update animation data from Python frame_set() instead.
     pub fn set_frame_current(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_current", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_current"), v)
     }
     pub fn get_frame_subframe(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frame_subframe")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_subframe"))?;
         x.extract()
     }
     pub fn set_frame_subframe(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("frame_subframe", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_subframe"), v)
     }
     pub fn get_frame_float(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frame_float")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_float"))?;
         x.extract()
     }
     pub fn set_frame_float(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("frame_float", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_float"), v)
     }
     /// First frame of the playback/rendering range.
     pub fn get_frame_start(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_start"))?;
         x.extract()
     }
     /// First frame of the playback/rendering range.
     pub fn set_frame_start(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_start"), v)
     }
     /// Final frame of the playback/rendering range.
     pub fn get_frame_end(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_end"))?;
         x.extract()
     }
     /// Final frame of the playback/rendering range.
     pub fn set_frame_end(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_end"), v)
     }
     /// Number of frames to skip forward while rendering/playing back each frame.
     pub fn get_frame_step(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_step")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_step"))?;
         x.extract()
     }
     /// Number of frames to skip forward while rendering/playing back each frame.
     pub fn set_frame_step(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_step", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_step"), v)
     }
     /// Which unit to use for time jumps in the timeline.
     pub fn get_time_jump_unit(&self) -> PyResult<SceneTimeJumpUnit> {
-        let x = self.bound().getattr("time_jump_unit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "time_jump_unit"))?;
         x.extract()
     }
     /// Which unit to use for time jumps in the timeline.
     pub fn set_time_jump_unit(&self, v: SceneTimeJumpUnit) -> PyResult<()> {
-        self.bound().setattr("time_jump_unit", v)
+        self.bound().setattr(intern!(self.bound().py(), "time_jump_unit"), v)
     }
     /// Number of frames or seconds to jump forward or backward.
     pub fn get_time_jump_delta(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("time_jump_delta")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "time_jump_delta"))?;
         x.extract()
     }
     /// Number of frames or seconds to jump forward or backward.
     pub fn set_time_jump_delta(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("time_jump_delta", v)
+        self.bound().setattr(intern!(self.bound().py(), "time_jump_delta"), v)
     }
     /// Current frame with subframe and time remapping applied.
     pub fn get_frame_current_final(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frame_current_final")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_current_final"))?;
         x.extract()
     }
     /// Don't allow frame to be selected with mouse outside of frame range.
     pub fn get_lock_frame_selection_to_range(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock_frame_selection_to_range")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock_frame_selection_to_range"))?;
         x.extract()
     }
     /// Don't allow frame to be selected with mouse outside of frame range.
     pub fn set_lock_frame_selection_to_range(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock_frame_selection_to_range", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock_frame_selection_to_range"), v)
     }
     /// Use an alternative start/end frame range for animation playback and view renders.
     pub fn get_use_preview_range(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_preview_range")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_preview_range"))?;
         x.extract()
     }
     /// Use an alternative start/end frame range for animation playback and view renders.
     pub fn set_use_preview_range(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_preview_range", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_preview_range"), v)
     }
     /// Alternative start frame for UI playback.
     pub fn get_frame_preview_start(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_preview_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_preview_start"))?;
         x.extract()
     }
     /// Alternative start frame for UI playback.
     pub fn set_frame_preview_start(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_preview_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_preview_start"), v)
     }
     /// Alternative end frame for UI playback.
     pub fn get_frame_preview_end(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_preview_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_preview_end"))?;
         x.extract()
     }
     /// Alternative end frame for UI playback.
     pub fn set_frame_preview_end(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_preview_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_preview_end"), v)
     }
     /// Display and allow setting fractional frame values for the current frame.
     pub fn get_show_subframe(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_subframe")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_subframe"))?;
         x.extract()
     }
     /// Display and allow setting fractional frame values for the current frame.
     pub fn set_show_subframe(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_subframe", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_subframe"), v)
     }
     /// Only include channels relating to selected objects and data.
     pub fn get_show_keys_from_selected_only(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_keys_from_selected_only")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_keys_from_selected_only"))?;
         x.extract()
     }
     /// Only include channels relating to selected objects and data.
     pub fn set_show_keys_from_selected_only(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_keys_from_selected_only", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_keys_from_selected_only"), v)
     }
     /// User defined note for the render stamping.
     pub fn get_use_stamp_note(&self) -> PyResult<String> {
-        let x = self.bound().getattr("use_stamp_note")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_stamp_note"))?;
         x.extract()
     }
     /// User defined note for the render stamping.
     pub fn set_use_stamp_note(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("use_stamp_note", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_stamp_note"), v)
     }
     /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
-        let x = self.bound().getattr("animation_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -734,48 +735,48 @@ impl<'py> Scene<'py> {
     }
     /// Whether there is any action referenced by NLA being edited (strictly read-only).
     pub fn get_is_nla_tweakmode(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_nla_tweakmode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_nla_tweakmode"))?;
         x.extract()
     }
     /// Use a simulation range that is different from the scene range for simulation nodes that don't override the frame range themselves.
     pub fn get_use_custom_simulation_range(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_custom_simulation_range")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_custom_simulation_range"))?;
         x.extract()
     }
     /// Use a simulation range that is different from the scene range for simulation nodes that don't override the frame range themselves.
     pub fn set_use_custom_simulation_range(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_custom_simulation_range", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_custom_simulation_range"), v)
     }
     /// Frame at which simulations start.
     pub fn get_simulation_frame_start(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("simulation_frame_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "simulation_frame_start"))?;
         x.extract()
     }
     /// Frame at which simulations start.
     pub fn set_simulation_frame_start(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("simulation_frame_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "simulation_frame_start"), v)
     }
     /// Frame at which simulations end.
     pub fn get_simulation_frame_end(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("simulation_frame_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "simulation_frame_end"))?;
         x.extract()
     }
     /// Frame at which simulations end.
     pub fn set_simulation_frame_end(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("simulation_frame_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "simulation_frame_end"), v)
     }
     /// How to sync playback.
     pub fn get_sync_mode(&self) -> PyResult<SceneSyncMode> {
-        let x = self.bound().getattr("sync_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sync_mode"))?;
         x.extract()
     }
     /// How to sync playback.
     pub fn set_sync_mode(&self, v: SceneSyncMode) -> PyResult<()> {
-        self.bound().setattr("sync_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "sync_mode"), v)
     }
     /// Compositor Nodes.
     pub fn get_compositing_node_group(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
-        let x = self.bound().getattr("compositing_node_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "compositing_node_group"))?;
         x.extract()
     }
     /// Compositor Nodes.
@@ -783,19 +784,19 @@ impl<'py> Scene<'py> {
     where
         T: IsNodeTree<'py>,
     {
-        self.bound().setattr("compositing_node_group", v.map(|x| x.bound()))
+        self.bound().setattr(intern!(self.bound().py(), "compositing_node_group"), v.map(|x| x.bound()))
     }
     /// Enable the compositing node group..
     pub fn get_use_nodes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_nodes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_nodes"))?;
         x.extract()
     }
     /// Enable the compositing node group..
     pub fn set_use_nodes(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_nodes", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_nodes"), v)
     }
     pub fn get_sequence_editor(&self) -> PyResult<SequenceEditor<'py>> {
-        let x = self.bound().getattr("sequence_editor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sequence_editor"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.sequence_editor: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -803,23 +804,23 @@ impl<'py> Scene<'py> {
     }
     /// Absolute Keying Sets for this Scene.
     pub fn get_keying_sets(&self) -> PyResult<KeyingSets<'py>> {
-        let x = self.bound().getattr("keying_sets")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keying_sets"))?;
         x.extract()
     }
     /// All Keying Sets available for use (Builtins and Absolute Keying Sets for this Scene).
     pub fn get_keying_sets_all(&self) -> PyResult<KeyingSetsAll<'py>> {
-        let x = self.bound().getattr("keying_sets_all")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keying_sets_all"))?;
         x.extract()
     }
     pub fn get_rigidbody_world(&self) -> PyResult<RigidBodyWorld<'py>> {
-        let x = self.bound().getattr("rigidbody_world")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rigidbody_world"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.rigidbody_world: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_tool_settings(&self) -> PyResult<ToolSettings<'py>> {
-        let x = self.bound().getattr("tool_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tool_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.tool_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -827,7 +828,7 @@ impl<'py> Scene<'py> {
     }
     /// Unit editing settings.
     pub fn get_unit_settings(&self) -> PyResult<UnitSettings<'py>> {
-        let x = self.bound().getattr("unit_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "unit_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.unit_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -835,31 +836,31 @@ impl<'py> Scene<'py> {
     }
     /// Constant acceleration in a given direction.
     pub fn get_gravity(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("gravity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gravity"))?;
         x.extract()
     }
     /// Constant acceleration in a given direction.
     pub fn set_gravity(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("gravity", v)
+        self.bound().setattr(intern!(self.bound().py(), "gravity"), v)
     }
     /// Use global gravity for all dynamics.
     pub fn get_use_gravity(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_gravity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_gravity"))?;
         x.extract()
     }
     /// Use global gravity for all dynamics.
     pub fn set_use_gravity(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_gravity", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_gravity"), v)
     }
     pub fn get_render(&self) -> PyResult<RenderSettings<'py>> {
-        let x = self.bound().getattr("render")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "render"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.render: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_safe_areas(&self) -> PyResult<DisplaySafeAreas<'py>> {
-        let x = self.bound().getattr("safe_areas")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "safe_areas"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.safe_areas: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -867,15 +868,15 @@ impl<'py> Scene<'py> {
     }
     /// Markers used in all timelines for the current scene.
     pub fn get_timeline_markers(&self) -> PyResult<TimelineMarkers<'py>> {
-        let x = self.bound().getattr("timeline_markers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "timeline_markers"))?;
         x.extract()
     }
     pub fn get_transform_orientation_slots(&self) -> PyResult<BpyPropCollection<'py, TransformOrientationSlot<'py>>> {
-        let x = self.bound().getattr("transform_orientation_slots")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "transform_orientation_slots"))?;
         x.extract()
     }
     pub fn get_cursor(&self) -> PyResult<View3DCursor<'py>> {
-        let x = self.bound().getattr("cursor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cursor"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.cursor: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -883,79 +884,79 @@ impl<'py> Scene<'py> {
     }
     /// Play back of audio from Sequence Editor, otherwise mute audio.
     pub fn get_use_audio(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_audio")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_audio"))?;
         x.extract()
     }
     /// Play back of audio from Sequence Editor, otherwise mute audio.
     pub fn set_use_audio(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_audio", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_audio"), v)
     }
     /// Play audio from Sequence Editor while scrubbing.
     pub fn get_use_audio_scrub(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_audio_scrub")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_audio_scrub"))?;
         x.extract()
     }
     /// Play audio from Sequence Editor while scrubbing.
     pub fn set_use_audio_scrub(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_audio_scrub", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_audio_scrub"), v)
     }
     /// Speed of sound for Doppler effect calculation.
     pub fn get_audio_doppler_speed(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("audio_doppler_speed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "audio_doppler_speed"))?;
         x.extract()
     }
     /// Speed of sound for Doppler effect calculation.
     pub fn set_audio_doppler_speed(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("audio_doppler_speed", v)
+        self.bound().setattr(intern!(self.bound().py(), "audio_doppler_speed"), v)
     }
     /// Pitch factor for Doppler effect calculation.
     pub fn get_audio_doppler_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("audio_doppler_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "audio_doppler_factor"))?;
         x.extract()
     }
     /// Pitch factor for Doppler effect calculation.
     pub fn set_audio_doppler_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("audio_doppler_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "audio_doppler_factor"), v)
     }
     /// Distance model for distance attenuation calculation.
     pub fn get_audio_distance_model(&self) -> PyResult<SceneAudioDistanceModel> {
-        let x = self.bound().getattr("audio_distance_model")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "audio_distance_model"))?;
         x.extract()
     }
     /// Distance model for distance attenuation calculation.
     pub fn set_audio_distance_model(&self, v: SceneAudioDistanceModel) -> PyResult<()> {
-        self.bound().setattr("audio_distance_model", v)
+        self.bound().setattr(intern!(self.bound().py(), "audio_distance_model"), v)
     }
     /// Audio volume.
     pub fn get_audio_volume(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("audio_volume")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "audio_volume"))?;
         x.extract()
     }
     /// Audio volume.
     pub fn set_audio_volume(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("audio_volume", v)
+        self.bound().setattr(intern!(self.bound().py(), "audio_volume"), v)
     }
     /// Data-block used for annotations in the 3D view.
     pub fn get_annotation(&self) -> PyResult<Option<Annotation<'py>>> {
-        let x = self.bound().getattr("annotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "annotation"))?;
         x.extract()
     }
     /// Data-block used for annotations in the 3D view.
     pub fn set_annotation(&self, v: Option<&Annotation<'py>>) -> PyResult<()> {
-        self.bound().setattr("annotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "annotation"), v)
     }
     /// Active Movie Clip that can be used by motion tracking constraints or as a camera's background image.
     pub fn get_active_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
-        let x = self.bound().getattr("active_clip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_clip"))?;
         x.extract()
     }
     /// Active Movie Clip that can be used by motion tracking constraints or as a camera's background image.
     pub fn set_active_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
-        self.bound().setattr("active_clip", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_clip"), v)
     }
     /// Color management settings applied on image before saving.
     pub fn get_view_settings(&self) -> PyResult<ColorManagedViewSettings<'py>> {
-        let x = self.bound().getattr("view_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "view_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.view_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -963,7 +964,7 @@ impl<'py> Scene<'py> {
     }
     /// Settings of device saved image would be displayed on.
     pub fn get_display_settings(&self) -> PyResult<ColorManagedDisplaySettings<'py>> {
-        let x = self.bound().getattr("display_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "display_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.display_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -971,19 +972,19 @@ impl<'py> Scene<'py> {
     }
     /// Settings of color space sequencer is working in.
     pub fn get_sequencer_colorspace_settings(&self) -> PyResult<ColorManagedSequencerColorspaceSettings<'py>> {
-        let x = self.bound().getattr("sequencer_colorspace_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sequencer_colorspace_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.sequencer_colorspace_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_view_layers(&self) -> PyResult<ViewLayers<'py>> {
-        let x = self.bound().getattr("view_layers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "view_layers"))?;
         x.extract()
     }
     /// Scene root collection that owns all the objects and other collections instantiated in the scene.
     pub fn get_collection(&self) -> PyResult<Collection<'py>> {
-        let x = self.bound().getattr("collection")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "collection"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.collection: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -991,7 +992,7 @@ impl<'py> Scene<'py> {
     }
     /// Scene display settings for 3D viewport.
     pub fn get_display(&self) -> PyResult<SceneDisplay<'py>> {
-        let x = self.bound().getattr("display")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "display"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.display: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -999,7 +1000,7 @@ impl<'py> Scene<'py> {
     }
     /// EEVEE settings for the scene.
     pub fn get_eevee(&self) -> PyResult<SceneEEVEE<'py>> {
-        let x = self.bound().getattr("eevee")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "eevee"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.eevee: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -1007,7 +1008,7 @@ impl<'py> Scene<'py> {
     }
     /// Grease Pencil settings for the scene.
     pub fn get_grease_pencil_settings(&self) -> PyResult<SceneGpencil<'py>> {
-        let x = self.bound().getattr("grease_pencil_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "grease_pencil_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.grease_pencil_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -1015,7 +1016,7 @@ impl<'py> Scene<'py> {
     }
     /// Hydra settings for the scene.
     pub fn get_hydra(&self) -> PyResult<SceneHydra<'py>> {
-        let x = self.bound().getattr("hydra")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hydra"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.hydra: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -1023,7 +1024,7 @@ impl<'py> Scene<'py> {
     }
     /// Cycles render settings.
     pub fn get_cycles(&self) -> PyResult<CyclesRenderSettings<'py>> {
-        let x = self.bound().getattr("cycles")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cycles"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.cycles: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -1031,7 +1032,7 @@ impl<'py> Scene<'py> {
     }
     /// Cycles curves rendering settings.
     pub fn get_cycles_curves(&self) -> PyResult<CyclesCurveRenderSettings<'py>> {
-        let x = self.bound().getattr("cycles_curves")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cycles_curves"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.cycles_curves: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -1047,7 +1048,7 @@ impl<'py> Scene<'py> {
         let args = (
             view_layer,
         );
-        let result = self.bound().call_method("statistics", args, None)?;
+        let result = self.bound().call_method(intern!(py, "statistics"), args, None)?;
         Ok(result.extract()?)
     }
     /// Set scene frame updating all objects and view layers immediately.
@@ -1063,9 +1064,9 @@ impl<'py> Scene<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = subframe {
-            kwargs.set_item("subframe", v)?;
+            kwargs.set_item(intern!(py, "subframe"), v)?;
         }
-        let result = self.bound().call_method("frame_set", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "frame_set"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Get uv aspect for current object.
@@ -1078,7 +1079,7 @@ impl<'py> Scene<'py> {
         let args = (
             object,
         );
-        let result = self.bound().call_method("uvedit_aspect", args, None)?;
+        let result = self.bound().call_method(intern!(py, "uvedit_aspect"), args, None)?;
         Ok(result.extract()?)
     }
     /// Cast a ray onto evaluated geometry in world-space.
@@ -1098,9 +1099,9 @@ impl<'py> Scene<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = distance {
-            kwargs.set_item("distance", v)?;
+            kwargs.set_item(intern!(py, "distance"), v)?;
         }
-        let result = self.bound().call_method("ray_cast", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "ray_cast"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Ensure sequence editor is valid in this scene.
@@ -1111,7 +1112,7 @@ impl<'py> Scene<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("sequence_editor_create", args, None)?;
+        let result = self.bound().call_method(intern!(py, "sequence_editor_create"), args, None)?;
         Ok(result.extract()?)
     }
     /// Clear sequence editor in this scene.
@@ -1122,7 +1123,7 @@ impl<'py> Scene<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("sequence_editor_clear", args, None)?;
+        let result = self.bound().call_method(intern!(py, "sequence_editor_clear"), args, None)?;
         Ok(())
     }
 }

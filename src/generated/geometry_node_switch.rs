@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,11 +24,11 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeSwitch<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSwitch<'py> {}
 impl<'py> GeometryNodeSwitch<'py> {
     pub fn get_input_type(&self) -> PyResult<NodeSocketDataTypeItems> {
-        let x = self.bound().getattr("input_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "input_type"))?;
         x.extract()
     }
     pub fn set_input_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
-        self.bound().setattr("input_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "input_type"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

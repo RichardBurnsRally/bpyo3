@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -26,11 +27,11 @@ impl<'py> IsShaderNode<'py> for NodeGroupOutput<'py> {}
 impl<'py> NodeGroupOutput<'py> {
     /// True if this node is used as the active group output.
     pub fn get_is_active_output(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_active_output")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_active_output"))?;
         x.extract()
     }
     /// True if this node is used as the active group output.
     pub fn set_is_active_output(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_active_output", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_active_output"), v)
     }
 }

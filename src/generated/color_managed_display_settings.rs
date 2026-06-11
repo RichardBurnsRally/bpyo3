@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,20 +22,20 @@ bpy_struct!(
 impl<'py> ColorManagedDisplaySettings<'py> {
     /// Display name. For viewing, this is the display device that will be emulated by limiting the gamut and HDR colors. For image and video output, this is the display space used for writing..
     pub fn get_display_device(&self) -> PyResult<ColorManagedDisplaySettingsDisplayDevice> {
-        let x = self.bound().getattr("display_device")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "display_device"))?;
         x.extract()
     }
     /// Display name. For viewing, this is the display device that will be emulated by limiting the gamut and HDR colors. For image and video output, this is the display space used for writing..
     pub fn set_display_device(&self, v: ColorManagedDisplaySettingsDisplayDevice) -> PyResult<()> {
-        self.bound().setattr("display_device", v)
+        self.bound().setattr(intern!(self.bound().py(), "display_device"), v)
     }
     /// Control how images in the chosen display are mapped to the physical display.
     pub fn get_emulation(&self) -> PyResult<ColorManagedDisplaySettingsEmulation> {
-        let x = self.bound().getattr("emulation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "emulation"))?;
         x.extract()
     }
     /// Control how images in the chosen display are mapped to the physical display.
     pub fn set_emulation(&self, v: ColorManagedDisplaySettingsEmulation) -> PyResult<()> {
-        self.bound().setattr("emulation", v)
+        self.bound().setattr(intern!(self.bound().py(), "emulation"), v)
     }
 }

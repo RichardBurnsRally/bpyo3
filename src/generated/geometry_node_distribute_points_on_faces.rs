@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,21 +25,21 @@ impl<'py> IsNode<'py> for GeometryNodeDistributePointsOnFaces<'py> {}
 impl<'py> GeometryNodeDistributePointsOnFaces<'py> {
     /// Method to use for scattering points.
     pub fn get_distribute_method(&self) -> PyResult<GeometryNodeDistributePointsOnFacesDistributeMethod> {
-        let x = self.bound().getattr("distribute_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "distribute_method"))?;
         x.extract()
     }
     /// Method to use for scattering points.
     pub fn set_distribute_method(&self, v: GeometryNodeDistributePointsOnFacesDistributeMethod) -> PyResult<()> {
-        self.bound().setattr("distribute_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "distribute_method"), v)
     }
     /// Output the normal and rotation values that have been output before the node started taking smooth normals into account.
     pub fn get_use_legacy_normal(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_legacy_normal")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_legacy_normal"))?;
         x.extract()
     }
     /// Output the normal and rotation values that have been output before the node started taking smooth normals into account.
     pub fn set_use_legacy_normal(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_legacy_normal", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_legacy_normal"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

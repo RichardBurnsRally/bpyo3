@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,94 +22,94 @@ bpy_struct!(
 impl<'py> ThemeTextEditor<'py> {
     /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
-        let x = self.bound().getattr("space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "space"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.space: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_line_numbers(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("line_numbers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "line_numbers"))?;
         x.extract()
     }
     pub fn set_line_numbers(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("line_numbers", v)
+        self.bound().setattr(intern!(self.bound().py(), "line_numbers"), v)
     }
     pub fn get_line_numbers_background(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("line_numbers_background")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "line_numbers_background"))?;
         x.extract()
     }
     pub fn set_line_numbers_background(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("line_numbers_background", v)
+        self.bound().setattr(intern!(self.bound().py(), "line_numbers_background"), v)
     }
     pub fn get_selected_text(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("selected_text")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "selected_text"))?;
         x.extract()
     }
     pub fn set_selected_text(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("selected_text", v)
+        self.bound().setattr(intern!(self.bound().py(), "selected_text"), v)
     }
     pub fn get_cursor(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("cursor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cursor"))?;
         x.extract()
     }
     pub fn set_cursor(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("cursor", v)
+        self.bound().setattr(intern!(self.bound().py(), "cursor"), v)
     }
     pub fn get_syntax_builtin(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("syntax_builtin")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "syntax_builtin"))?;
         x.extract()
     }
     pub fn set_syntax_builtin(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("syntax_builtin", v)
+        self.bound().setattr(intern!(self.bound().py(), "syntax_builtin"), v)
     }
     pub fn get_syntax_symbols(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("syntax_symbols")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "syntax_symbols"))?;
         x.extract()
     }
     pub fn set_syntax_symbols(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("syntax_symbols", v)
+        self.bound().setattr(intern!(self.bound().py(), "syntax_symbols"), v)
     }
     pub fn get_syntax_special(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("syntax_special")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "syntax_special"))?;
         x.extract()
     }
     pub fn set_syntax_special(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("syntax_special", v)
+        self.bound().setattr(intern!(self.bound().py(), "syntax_special"), v)
     }
     pub fn get_syntax_preprocessor(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("syntax_preprocessor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "syntax_preprocessor"))?;
         x.extract()
     }
     pub fn set_syntax_preprocessor(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("syntax_preprocessor", v)
+        self.bound().setattr(intern!(self.bound().py(), "syntax_preprocessor"), v)
     }
     pub fn get_syntax_reserved(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("syntax_reserved")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "syntax_reserved"))?;
         x.extract()
     }
     pub fn set_syntax_reserved(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("syntax_reserved", v)
+        self.bound().setattr(intern!(self.bound().py(), "syntax_reserved"), v)
     }
     pub fn get_syntax_comment(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("syntax_comment")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "syntax_comment"))?;
         x.extract()
     }
     pub fn set_syntax_comment(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("syntax_comment", v)
+        self.bound().setattr(intern!(self.bound().py(), "syntax_comment"), v)
     }
     pub fn get_syntax_string(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("syntax_string")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "syntax_string"))?;
         x.extract()
     }
     pub fn set_syntax_string(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("syntax_string", v)
+        self.bound().setattr(intern!(self.bound().py(), "syntax_string"), v)
     }
     pub fn get_syntax_numbers(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("syntax_numbers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "syntax_numbers"))?;
         x.extract()
     }
     pub fn set_syntax_numbers(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("syntax_numbers", v)
+        self.bound().setattr(intern!(self.bound().py(), "syntax_numbers"), v)
     }
 }

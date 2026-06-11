@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,25 +24,25 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeBake<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeBake<'py> {}
 impl<'py> GeometryNodeBake<'py> {
     pub fn get_bake_items(&self) -> PyResult<NodeGeometryBakeItems<'py>> {
-        let x = self.bound().getattr("bake_items")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bake_items"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn get_active_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_index"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn set_active_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_index"), v)
     }
     /// Index of the active item.
     pub fn get_active_item(&self) -> PyResult<Option<RepeatItem<'py>>> {
-        let x = self.bound().getattr("active_item")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_item"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn set_active_item(&self, v: Option<&RepeatItem<'py>>) -> PyResult<()> {
-        self.bound().setattr("active_item", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_item"), v)
     }
 }

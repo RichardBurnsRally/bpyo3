@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,12 +25,12 @@ impl<'py> IsNode<'py> for GeometryNodeDuplicateElements<'py> {}
 impl<'py> GeometryNodeDuplicateElements<'py> {
     /// Which domain to duplicate.
     pub fn get_domain(&self) -> PyResult<GeometryNodeDuplicateElementsDomain> {
-        let x = self.bound().getattr("domain")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "domain"))?;
         x.extract()
     }
     /// Which domain to duplicate.
     pub fn set_domain(&self, v: GeometryNodeDuplicateElementsDomain) -> PyResult<()> {
-        self.bound().setattr("domain", v)
+        self.bound().setattr(intern!(self.bound().py(), "domain"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

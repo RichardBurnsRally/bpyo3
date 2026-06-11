@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,21 +22,21 @@ bpy_struct!(
 impl<'py> KeyingSets<'py> {
     /// Active Keying Set used to insert/delete keyframes.
     pub fn get_active(&self) -> PyResult<Option<KeyingSet<'py>>> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// Active Keying Set used to insert/delete keyframes.
     pub fn set_active(&self, v: Option<&KeyingSet<'py>>) -> PyResult<()> {
-        self.bound().setattr("active", v)
+        self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
     /// Current Keying Set index (negative for 'builtin' and positive for 'absolute').
     pub fn get_active_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_index"))?;
         x.extract()
     }
     /// Current Keying Set index (negative for 'builtin' and positive for 'absolute').
     pub fn set_active_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_index"), v)
     }
     /// Add a new Keying Set to Scene.
     pub fn new(
@@ -49,12 +50,12 @@ impl<'py> KeyingSets<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = idname {
-            kwargs.set_item("idname", v)?;
+            kwargs.set_item(intern!(py, "idname"), v)?;
         }
         if let Some(v) = name {
-            kwargs.set_item("name", v)?;
+            kwargs.set_item(intern!(py, "name"), v)?;
         }
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

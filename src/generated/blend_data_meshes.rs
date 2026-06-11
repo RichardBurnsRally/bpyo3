@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -36,7 +37,7 @@ impl<'py> BlendDataMeshes<'py> {
         let args = (
             name,
         );
-        let result = self.bound().call_method("new", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new"), args, None)?;
         Ok(result.extract()?)
     }
     /// Add a new mesh created from given object (undeformed geometry if object is original, and final evaluated geometry, with all modifiers etc., if object is evaluated).
@@ -53,12 +54,12 @@ impl<'py> BlendDataMeshes<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = preserve_all_data_layers {
-            kwargs.set_item("preserve_all_data_layers", v)?;
+            kwargs.set_item(intern!(py, "preserve_all_data_layers"), v)?;
         }
         if let Some(v) = depsgraph {
-            kwargs.set_item("depsgraph", v)?;
+            kwargs.set_item(intern!(py, "depsgraph"), v)?;
         }
-        let result = self.bound().call_method("new_from_object", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new_from_object"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Remove a mesh from the current blendfile.
@@ -74,15 +75,15 @@ impl<'py> BlendDataMeshes<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.do_unlink {
-            kwargs.set_item("do_unlink", v)?;
+            kwargs.set_item(intern!(py, "do_unlink"), v)?;
         }
         if let Some(v) = args.do_id_user {
-            kwargs.set_item("do_id_user", v)?;
+            kwargs.set_item(intern!(py, "do_id_user"), v)?;
         }
         if let Some(v) = args.do_ui_user {
-            kwargs.set_item("do_ui_user", v)?;
+            kwargs.set_item(intern!(py, "do_ui_user"), v)?;
         }
-        let result = self.bound().call_method("remove", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "remove"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// tag.
@@ -95,7 +96,7 @@ impl<'py> BlendDataMeshes<'py> {
         let args = (
             value,
         );
-        let result = self.bound().call_method("tag", args, None)?;
+        let result = self.bound().call_method(intern!(py, "tag"), args, None)?;
         Ok(())
     }
 }

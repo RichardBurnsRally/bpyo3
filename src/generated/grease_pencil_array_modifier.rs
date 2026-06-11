@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,253 +23,253 @@ impl<'py> IsModifier<'py> for GreasePencilArrayModifier<'py> {}
 impl<'py> GreasePencilArrayModifier<'py> {
     /// Layer name.
     pub fn get_tree_node_filter(&self) -> PyResult<String> {
-        let x = self.bound().getattr("tree_node_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tree_node_filter"))?;
         x.extract()
     }
     /// Layer name.
     pub fn set_tree_node_filter(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("tree_node_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "tree_node_filter"), v)
     }
     /// Use layer pass filter.
     pub fn get_use_layer_pass_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_layer_pass_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_layer_pass_filter"))?;
         x.extract()
     }
     /// Use layer pass filter.
     pub fn set_use_layer_pass_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_layer_pass_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_layer_pass_filter"), v)
     }
     /// Layer pass filter.
     pub fn get_layer_pass_filter(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("layer_pass_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "layer_pass_filter"))?;
         x.extract()
     }
     /// Layer pass filter.
     pub fn set_layer_pass_filter(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("layer_pass_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "layer_pass_filter"), v)
     }
     /// Invert layer filter.
     pub fn get_invert_layer_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_layer_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_layer_filter"))?;
         x.extract()
     }
     /// Invert layer filter.
     pub fn set_invert_layer_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_layer_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_layer_filter"), v)
     }
     /// Invert layer pass filter.
     pub fn get_invert_layer_pass_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_layer_pass_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_layer_pass_filter"))?;
         x.extract()
     }
     /// Invert layer pass filter.
     pub fn set_invert_layer_pass_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_layer_pass_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_layer_pass_filter"), v)
     }
     /// Filter by layer group name.
     pub fn get_use_layer_group_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_layer_group_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_layer_group_filter"))?;
         x.extract()
     }
     /// Filter by layer group name.
     pub fn set_use_layer_group_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_layer_group_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_layer_group_filter"), v)
     }
     /// Material used for filtering.
     pub fn get_material_filter(&self) -> PyResult<Option<Material<'py>>> {
-        let x = self.bound().getattr("material_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "material_filter"))?;
         x.extract()
     }
     /// Material used for filtering.
     pub fn set_material_filter(&self, v: Option<&Material<'py>>) -> PyResult<()> {
-        self.bound().setattr("material_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "material_filter"), v)
     }
     /// Use material pass filter.
     pub fn get_use_material_pass_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_material_pass_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_material_pass_filter"))?;
         x.extract()
     }
     /// Use material pass filter.
     pub fn set_use_material_pass_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_material_pass_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_material_pass_filter"), v)
     }
     /// Material pass.
     pub fn get_material_pass_filter(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("material_pass_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "material_pass_filter"))?;
         x.extract()
     }
     /// Material pass.
     pub fn set_material_pass_filter(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("material_pass_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "material_pass_filter"), v)
     }
     /// Invert material filter.
     pub fn get_invert_material_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_material_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_material_filter"))?;
         x.extract()
     }
     /// Invert material filter.
     pub fn set_invert_material_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_material_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_material_filter"), v)
     }
     /// Invert material pass filter.
     pub fn get_invert_material_pass_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_material_pass_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_material_pass_filter"))?;
         x.extract()
     }
     /// Invert material pass filter.
     pub fn set_invert_material_pass_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_material_pass_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_material_pass_filter"), v)
     }
     pub fn get_open_constant_offset_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("open_constant_offset_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_constant_offset_panel"))?;
         x.extract()
     }
     pub fn set_open_constant_offset_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("open_constant_offset_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_constant_offset_panel"), v)
     }
     pub fn get_open_relative_offset_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("open_relative_offset_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_relative_offset_panel"))?;
         x.extract()
     }
     pub fn set_open_relative_offset_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("open_relative_offset_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_relative_offset_panel"), v)
     }
     pub fn get_open_object_offset_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("open_object_offset_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_object_offset_panel"))?;
         x.extract()
     }
     pub fn set_open_object_offset_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("open_object_offset_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_object_offset_panel"), v)
     }
     pub fn get_open_randomize_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("open_randomize_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_randomize_panel"))?;
         x.extract()
     }
     pub fn set_open_randomize_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("open_randomize_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_randomize_panel"), v)
     }
     pub fn get_open_influence_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("open_influence_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_influence_panel"))?;
         x.extract()
     }
     pub fn set_open_influence_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("open_influence_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_influence_panel"), v)
     }
     /// Number of items.
     pub fn get_count(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("count")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "count"))?;
         x.extract()
     }
     /// Number of items.
     pub fn set_count(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("count", v)
+        self.bound().setattr(intern!(self.bound().py(), "count"), v)
     }
     /// Use the location and rotation of another object to determine the distance and rotational change between arrayed items.
     pub fn get_offset_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("offset_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset_object"))?;
         x.extract()
     }
     /// Use the location and rotation of another object to determine the distance and rotational change between arrayed items.
     pub fn set_offset_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("offset_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset_object"), v)
     }
     /// Value for the distance between items.
     pub fn get_constant_offset(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("constant_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "constant_offset"))?;
         x.extract()
     }
     /// Value for the distance between items.
     pub fn set_constant_offset(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("constant_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "constant_offset"), v)
     }
     /// The size of the geometry will determine the distance between arrayed items.
     pub fn get_relative_offset(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("relative_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "relative_offset"))?;
         x.extract()
     }
     /// The size of the geometry will determine the distance between arrayed items.
     pub fn set_relative_offset(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("relative_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "relative_offset"), v)
     }
     /// Value for changes in location.
     pub fn get_random_offset(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("random_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "random_offset"))?;
         x.extract()
     }
     /// Value for changes in location.
     pub fn set_random_offset(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("random_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "random_offset"), v)
     }
     /// Value for changes in rotation.
     pub fn get_random_rotation(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("random_rotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "random_rotation"))?;
         x.extract()
     }
     /// Value for changes in rotation.
     pub fn set_random_rotation(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("random_rotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "random_rotation"), v)
     }
     /// Value for changes in scale.
     pub fn get_random_scale(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("random_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "random_scale"))?;
         x.extract()
     }
     /// Value for changes in scale.
     pub fn set_random_scale(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("random_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "random_scale"), v)
     }
     /// Random seed.
     pub fn get_seed(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("seed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "seed"))?;
         x.extract()
     }
     /// Random seed.
     pub fn set_seed(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("seed", v)
+        self.bound().setattr(intern!(self.bound().py(), "seed"), v)
     }
     /// Index of the material used for generated strokes (0 keep original material).
     pub fn get_replace_material(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("replace_material")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "replace_material"))?;
         x.extract()
     }
     /// Index of the material used for generated strokes (0 keep original material).
     pub fn set_replace_material(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("replace_material", v)
+        self.bound().setattr(intern!(self.bound().py(), "replace_material"), v)
     }
     /// Enable offset.
     pub fn get_use_constant_offset(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_constant_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_constant_offset"))?;
         x.extract()
     }
     /// Enable offset.
     pub fn set_use_constant_offset(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_constant_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_constant_offset"), v)
     }
     /// Add another object's transformation to the total offset.
     pub fn get_use_object_offset(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_object_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_object_offset"))?;
         x.extract()
     }
     /// Add another object's transformation to the total offset.
     pub fn set_use_object_offset(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_object_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_object_offset"), v)
     }
     /// Add an offset relative to the object's bounding box.
     pub fn get_use_relative_offset(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_relative_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_relative_offset"))?;
         x.extract()
     }
     /// Add an offset relative to the object's bounding box.
     pub fn set_use_relative_offset(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_relative_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_relative_offset"), v)
     }
     /// Use the same random seed for each scale axis for a uniform scale.
     pub fn get_use_uniform_random_scale(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_uniform_random_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_uniform_random_scale"))?;
         x.extract()
     }
     /// Use the same random seed for each scale axis for a uniform scale.
     pub fn set_use_uniform_random_scale(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_uniform_random_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_uniform_random_scale"), v)
     }
 }

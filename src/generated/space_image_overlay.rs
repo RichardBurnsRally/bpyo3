@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,47 +22,47 @@ bpy_struct!(
 impl<'py> SpaceImageOverlay<'py> {
     /// Display overlays like UV Maps and Metadata.
     pub fn get_show_overlays(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_overlays")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_overlays"))?;
         x.extract()
     }
     /// Display overlays like UV Maps and Metadata.
     pub fn set_show_overlays(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_overlays", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_overlays"), v)
     }
     /// Show the grid background and borders.
     pub fn get_show_grid_background(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_grid_background")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_grid_background"))?;
         x.extract()
     }
     /// Show the grid background and borders.
     pub fn set_show_grid_background(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_grid_background", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_grid_background"), v)
     }
     /// Display the region of the final render.
     pub fn get_show_render_size(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_render_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_render_size"))?;
         x.extract()
     }
     /// Display the region of the final render.
     pub fn set_show_render_size(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_render_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_render_size"), v)
     }
     /// Display overlay text.
     pub fn get_show_text_info(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_text_info")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_text_info"))?;
         x.extract()
     }
     /// Display overlay text.
     pub fn set_show_text_info(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_text_info", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_text_info"), v)
     }
     /// Opacity of the darkened overlay outside the render region.
     pub fn get_passepartout_alpha(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("passepartout_alpha")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "passepartout_alpha"))?;
         x.extract()
     }
     /// Opacity of the darkened overlay outside the render region.
     pub fn set_passepartout_alpha(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("passepartout_alpha", v)
+        self.bound().setattr(intern!(self.bound().py(), "passepartout_alpha"), v)
     }
 }

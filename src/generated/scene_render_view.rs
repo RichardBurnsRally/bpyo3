@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -78,38 +79,38 @@ bpy_struct!(
 impl<'py> SceneRenderView<'py> {
     /// Render view name.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Render view name.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Suffix added to the render images for this view.
     pub fn get_file_suffix(&self) -> PyResult<String> {
-        let x = self.bound().getattr("file_suffix")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "file_suffix"))?;
         x.extract()
     }
     /// Suffix added to the render images for this view.
     pub fn set_file_suffix(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("file_suffix", v)
+        self.bound().setattr(intern!(self.bound().py(), "file_suffix"), v)
     }
     /// Suffix to identify the cameras to use, and added to the render images for this view.
     pub fn get_camera_suffix(&self) -> PyResult<String> {
-        let x = self.bound().getattr("camera_suffix")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "camera_suffix"))?;
         x.extract()
     }
     /// Suffix to identify the cameras to use, and added to the render images for this view.
     pub fn set_camera_suffix(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("camera_suffix", v)
+        self.bound().setattr(intern!(self.bound().py(), "camera_suffix"), v)
     }
     /// Disable or enable the render view.
     pub fn get_use(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use"))?;
         x.extract()
     }
     /// Disable or enable the render view.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use", v)
+        self.bound().setattr(intern!(self.bound().py(), "use"), v)
     }
 }

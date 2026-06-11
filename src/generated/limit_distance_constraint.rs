@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,66 +23,66 @@ impl<'py> IsConstraint<'py> for LimitDistanceConstraint<'py> {}
 impl<'py> LimitDistanceConstraint<'py> {
     /// Target along length of bone: Head is 0, Tail is 1.
     pub fn get_head_tail(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("head_tail")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "head_tail"))?;
         x.extract()
     }
     /// Target along length of bone: Head is 0, Tail is 1.
     pub fn set_head_tail(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("head_tail", v)
+        self.bound().setattr(intern!(self.bound().py(), "head_tail"), v)
     }
     /// Follow shape of B-Bone segments when calculating Head/Tail position.
     pub fn get_use_bbone_shape(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_bbone_shape")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_bbone_shape"))?;
         x.extract()
     }
     /// Follow shape of B-Bone segments when calculating Head/Tail position.
     pub fn set_use_bbone_shape(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_bbone_shape", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_bbone_shape"), v)
     }
     /// Target object.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("target")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "target"))?;
         x.extract()
     }
     /// Target object.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("target", v)
+        self.bound().setattr(intern!(self.bound().py(), "target"), v)
     }
     /// Armature bone, mesh or lattice vertex group, ....
     pub fn get_subtarget(&self) -> PyResult<String> {
-        let x = self.bound().getattr("subtarget")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "subtarget"))?;
         x.extract()
     }
     /// Armature bone, mesh or lattice vertex group, ....
     pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("subtarget", v)
+        self.bound().setattr(intern!(self.bound().py(), "subtarget"), v)
     }
     /// Radius of limiting sphere.
     pub fn get_distance(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "distance"))?;
         x.extract()
     }
     /// Radius of limiting sphere.
     pub fn set_distance(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "distance"), v)
     }
     /// Distances in relation to sphere of influence to allow.
     pub fn get_limit_mode(&self) -> PyResult<LimitDistanceConstraintLimitMode> {
-        let x = self.bound().getattr("limit_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "limit_mode"))?;
         x.extract()
     }
     /// Distances in relation to sphere of influence to allow.
     pub fn set_limit_mode(&self, v: LimitDistanceConstraintLimitMode) -> PyResult<()> {
-        self.bound().setattr("limit_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "limit_mode"), v)
     }
     /// Transforms are affected by this constraint as well.
     pub fn get_use_transform_limit(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_transform_limit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_transform_limit"))?;
         x.extract()
     }
     /// Transforms are affected by this constraint as well.
     pub fn set_use_transform_limit(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_transform_limit", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_transform_limit"), v)
     }
 }
 impl<'py> IntoItems<ConstraintTypeItems> for LimitDistanceConstraint<'py> {

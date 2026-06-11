@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -126,53 +127,53 @@ bpy_struct!(
 );
 impl<'py> NodeCompositorFileOutputItem<'py> {
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     pub fn get_socket_type(&self) -> PyResult<NodeSocketDataTypeItems> {
-        let x = self.bound().getattr("socket_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "socket_type"))?;
         x.extract()
     }
     pub fn set_socket_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
-        self.bound().setattr("socket_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "socket_type"), v)
     }
     /// Dimensions of the vector socket.
     pub fn get_vector_socket_dimensions(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("vector_socket_dimensions")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vector_socket_dimensions"))?;
         x.extract()
     }
     /// Dimensions of the vector socket.
     pub fn set_vector_socket_dimensions(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("vector_socket_dimensions", v)
+        self.bound().setattr(intern!(self.bound().py(), "vector_socket_dimensions"), v)
     }
     /// Color of the corresponding socket type in the node editor.
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color"))?;
         x.extract()
     }
     /// Use a different format instead of the node format for this file.
     pub fn get_override_node_format(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("override_node_format")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "override_node_format"))?;
         x.extract()
     }
     /// Use a different format instead of the node format for this file.
     pub fn set_override_node_format(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("override_node_format", v)
+        self.bound().setattr(intern!(self.bound().py(), "override_node_format"), v)
     }
     /// Apply render part of display transform when saving byte image.
     pub fn get_save_as_render(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("save_as_render")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "save_as_render"))?;
         x.extract()
     }
     /// Apply render part of display transform when saving byte image.
     pub fn set_save_as_render(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("save_as_render", v)
+        self.bound().setattr(intern!(self.bound().py(), "save_as_render"), v)
     }
     pub fn get_format(&self) -> PyResult<ImageFormatSettings<'py>> {
-        let x = self.bound().getattr("format")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "format"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.format: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

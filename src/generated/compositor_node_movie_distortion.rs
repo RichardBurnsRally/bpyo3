@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,11 +24,11 @@ impl<'py> IsNodeInternal<'py> for CompositorNodeMovieDistortion<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeMovieDistortion<'py> {}
 impl<'py> CompositorNodeMovieDistortion<'py> {
     pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
-        let x = self.bound().getattr("clip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clip"))?;
         x.extract()
     }
     pub fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
-        self.bound().setattr("clip", v)
+        self.bound().setattr(intern!(self.bound().py(), "clip"), v)
     }
     pub fn update(
         &self,
@@ -36,7 +37,7 @@ impl<'py> CompositorNodeMovieDistortion<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
 }

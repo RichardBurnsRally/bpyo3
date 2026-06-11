@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,138 +23,138 @@ impl<'py> IsModifier<'py> for ScrewModifier<'py> {}
 impl<'py> ScrewModifier<'py> {
     /// Object to define the screw axis.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object"))?;
         x.extract()
     }
     /// Object to define the screw axis.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("object", v)
+        self.bound().setattr(intern!(self.bound().py(), "object"), v)
     }
     /// Number of steps in the revolution.
     pub fn get_steps(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("steps")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "steps"))?;
         x.extract()
     }
     /// Number of steps in the revolution.
     pub fn set_steps(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("steps", v)
+        self.bound().setattr(intern!(self.bound().py(), "steps"), v)
     }
     /// Number of steps in the revolution.
     pub fn get_render_steps(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("render_steps")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "render_steps"))?;
         x.extract()
     }
     /// Number of steps in the revolution.
     pub fn set_render_steps(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("render_steps", v)
+        self.bound().setattr(intern!(self.bound().py(), "render_steps"), v)
     }
     /// Number of times to apply the screw operation.
     pub fn get_iterations(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("iterations")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "iterations"))?;
         x.extract()
     }
     /// Number of times to apply the screw operation.
     pub fn set_iterations(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("iterations", v)
+        self.bound().setattr(intern!(self.bound().py(), "iterations"), v)
     }
     /// Screw axis.
     pub fn get_axis(&self) -> PyResult<AxisXyzItems> {
-        let x = self.bound().getattr("axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "axis"))?;
         x.extract()
     }
     /// Screw axis.
     pub fn set_axis(&self, v: AxisXyzItems) -> PyResult<()> {
-        self.bound().setattr("axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "axis"), v)
     }
     /// Angle of revolution.
     pub fn get_angle(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("angle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "angle"))?;
         x.extract()
     }
     /// Angle of revolution.
     pub fn set_angle(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("angle", v)
+        self.bound().setattr(intern!(self.bound().py(), "angle"), v)
     }
     /// Offset the revolution along its axis.
     pub fn get_screw_offset(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("screw_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "screw_offset"))?;
         x.extract()
     }
     /// Offset the revolution along its axis.
     pub fn set_screw_offset(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("screw_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "screw_offset"), v)
     }
     /// Limit below which to merge vertices.
     pub fn get_merge_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("merge_threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "merge_threshold"))?;
         x.extract()
     }
     /// Limit below which to merge vertices.
     pub fn set_merge_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("merge_threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "merge_threshold"), v)
     }
     /// Flip normals of lathed faces.
     pub fn get_use_normal_flip(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_normal_flip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_normal_flip"))?;
         x.extract()
     }
     /// Flip normals of lathed faces.
     pub fn set_use_normal_flip(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_normal_flip", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_normal_flip"), v)
     }
     /// Calculate the order of edges (needed for meshes, but not curves).
     pub fn get_use_normal_calculate(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_normal_calculate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_normal_calculate"))?;
         x.extract()
     }
     /// Calculate the order of edges (needed for meshes, but not curves).
     pub fn set_use_normal_calculate(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_normal_calculate", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_normal_calculate"), v)
     }
     /// Use the distance between the objects to make a screw.
     pub fn get_use_object_screw_offset(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_object_screw_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_object_screw_offset"))?;
         x.extract()
     }
     /// Use the distance between the objects to make a screw.
     pub fn set_use_object_screw_offset(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_object_screw_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_object_screw_offset"), v)
     }
     /// Merge adjacent vertices (screw offset must be zero).
     pub fn get_use_merge_vertices(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_merge_vertices")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_merge_vertices"))?;
         x.extract()
     }
     /// Merge adjacent vertices (screw offset must be zero).
     pub fn set_use_merge_vertices(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_merge_vertices", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_merge_vertices"), v)
     }
     /// Output faces with smooth shading rather than flat shaded.
     pub fn get_use_smooth_shade(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_smooth_shade")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_smooth_shade"))?;
         x.extract()
     }
     /// Output faces with smooth shading rather than flat shaded.
     pub fn set_use_smooth_shade(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_smooth_shade", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_smooth_shade"), v)
     }
     /// Stretch the U coordinates between 0 and 1 when UVs are present.
     pub fn get_use_stretch_u(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_stretch_u")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_stretch_u"))?;
         x.extract()
     }
     /// Stretch the U coordinates between 0 and 1 when UVs are present.
     pub fn set_use_stretch_u(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_stretch_u", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_stretch_u"), v)
     }
     /// Stretch the V coordinates between 0 and 1 when UVs are present.
     pub fn get_use_stretch_v(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_stretch_v")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_stretch_v"))?;
         x.extract()
     }
     /// Stretch the V coordinates between 0 and 1 when UVs are present.
     pub fn set_use_stretch_v(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_stretch_v", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_stretch_v"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for ScrewModifier<'py> {

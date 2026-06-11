@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,12 +25,12 @@ impl<'py> IsNode<'py> for GeometryNodeSeparateGeometry<'py> {}
 impl<'py> GeometryNodeSeparateGeometry<'py> {
     /// Which domain to separate on.
     pub fn get_domain(&self) -> PyResult<AttributeDomainWithoutCornerItems> {
-        let x = self.bound().getattr("domain")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "domain"))?;
         x.extract()
     }
     /// Which domain to separate on.
     pub fn set_domain(&self, v: AttributeDomainWithoutCornerItems) -> PyResult<()> {
-        self.bound().setattr("domain", v)
+        self.bound().setattr(intern!(self.bound().py(), "domain"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

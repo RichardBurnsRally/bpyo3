@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,932 +22,932 @@ impl<'py> IsPropertyGroup<'py> for CyclesRenderSettings<'py> {}
 impl<'py> CyclesRenderSettings<'py> {
     /// Device to use for rendering.
     pub fn get_device(&self) -> PyResult<CyclesRenderSettingsDevice> {
-        let x = self.bound().getattr("device")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "device"))?;
         x.extract()
     }
     /// Device to use for rendering.
     pub fn set_device(&self, v: CyclesRenderSettingsDevice) -> PyResult<()> {
-        self.bound().setattr("device", v)
+        self.bound().setattr(intern!(self.bound().py(), "device"), v)
     }
     /// Use Open Shading Language.
     pub fn get_shading_system(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("shading_system")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shading_system"))?;
         x.extract()
     }
     /// Use Open Shading Language.
     pub fn set_shading_system(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("shading_system", v)
+        self.bound().setattr(intern!(self.bound().py(), "shading_system"), v)
     }
     /// Pause all viewport preview renders.
     pub fn get_preview_pause(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("preview_pause")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preview_pause"))?;
         x.extract()
     }
     /// Pause all viewport preview renders.
     pub fn set_preview_pause(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("preview_pause", v)
+        self.bound().setattr(intern!(self.bound().py(), "preview_pause"), v)
     }
     /// Denoise the rendered image.
     pub fn get_use_denoising(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_denoising")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_denoising"))?;
         x.extract()
     }
     /// Denoise the rendered image.
     pub fn set_use_denoising(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_denoising", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_denoising"), v)
     }
     /// Denoise the image with the selected denoiser. For denoising the image after rendering.
     pub fn get_denoiser(&self) -> PyResult<DummyNullItems> {
-        let x = self.bound().getattr("denoiser")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "denoiser"))?;
         x.extract()
     }
     /// Denoise the image with the selected denoiser. For denoising the image after rendering.
     pub fn set_denoiser(&self, v: DummyNullItems) -> PyResult<()> {
-        self.bound().setattr("denoiser", v)
+        self.bound().setattr(intern!(self.bound().py(), "denoiser"), v)
     }
     /// Prefilter noisy guiding (albedo and normal) passes to improve denoising quality when using OpenImageDenoise.
     pub fn get_denoising_prefilter(&self) -> PyResult<CyclesRenderSettingsDenoisingPrefilter> {
-        let x = self.bound().getattr("denoising_prefilter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "denoising_prefilter"))?;
         x.extract()
     }
     /// Prefilter noisy guiding (albedo and normal) passes to improve denoising quality when using OpenImageDenoise.
     pub fn set_denoising_prefilter(&self, v: CyclesRenderSettingsDenoisingPrefilter) -> PyResult<()> {
-        self.bound().setattr("denoising_prefilter", v)
+        self.bound().setattr(intern!(self.bound().py(), "denoising_prefilter"), v)
     }
     /// Overall denoising quality when using OpenImageDenoise.
     pub fn get_denoising_quality(&self) -> PyResult<CyclesRenderSettingsDenoisingQuality> {
-        let x = self.bound().getattr("denoising_quality")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "denoising_quality"))?;
         x.extract()
     }
     /// Overall denoising quality when using OpenImageDenoise.
     pub fn set_denoising_quality(&self, v: CyclesRenderSettingsDenoisingQuality) -> PyResult<()> {
-        self.bound().setattr("denoising_quality", v)
+        self.bound().setattr(intern!(self.bound().py(), "denoising_quality"), v)
     }
     /// Passes used by the denoiser to distinguish noise from shader and geometry detail.
     pub fn get_denoising_input_passes(&self) -> PyResult<CyclesRenderSettingsDenoisingInputPasses> {
-        let x = self.bound().getattr("denoising_input_passes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "denoising_input_passes"))?;
         x.extract()
     }
     /// Passes used by the denoiser to distinguish noise from shader and geometry detail.
     pub fn set_denoising_input_passes(&self, v: CyclesRenderSettingsDenoisingInputPasses) -> PyResult<()> {
-        self.bound().setattr("denoising_input_passes", v)
+        self.bound().setattr(intern!(self.bound().py(), "denoising_input_passes"), v)
     }
     /// Perform denoising on GPU devices configured in the system tab in the user preferences. This is significantly faster than on CPU, but requires additional GPU memory. When large scenes need more GPU memory, this option can be disabled.
     pub fn get_denoising_use_gpu(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("denoising_use_gpu")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "denoising_use_gpu"))?;
         x.extract()
     }
     /// Perform denoising on GPU devices configured in the system tab in the user preferences. This is significantly faster than on CPU, but requires additional GPU memory. When large scenes need more GPU memory, this option can be disabled.
     pub fn set_denoising_use_gpu(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("denoising_use_gpu", v)
+        self.bound().setattr(intern!(self.bound().py(), "denoising_use_gpu"), v)
     }
     /// Denoise the image in the 3D viewport.
     pub fn get_use_preview_denoising(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_preview_denoising")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_preview_denoising"))?;
         x.extract()
     }
     /// Denoise the image in the 3D viewport.
     pub fn set_use_preview_denoising(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_preview_denoising", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_preview_denoising"), v)
     }
     /// Denoise the image after each preview update with the selected denoiser.
     pub fn get_preview_denoiser(&self) -> PyResult<DummyNullItems> {
-        let x = self.bound().getattr("preview_denoiser")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preview_denoiser"))?;
         x.extract()
     }
     /// Denoise the image after each preview update with the selected denoiser.
     pub fn set_preview_denoiser(&self, v: DummyNullItems) -> PyResult<()> {
-        self.bound().setattr("preview_denoiser", v)
+        self.bound().setattr(intern!(self.bound().py(), "preview_denoiser"), v)
     }
     /// Prefilter noisy guiding (albedo and normal) passes to improve denoising quality when using OpenImageDenoise.
     pub fn get_preview_denoising_prefilter(&self) -> PyResult<CyclesRenderSettingsPreviewDenoisingPrefilter> {
-        let x = self.bound().getattr("preview_denoising_prefilter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preview_denoising_prefilter"))?;
         x.extract()
     }
     /// Prefilter noisy guiding (albedo and normal) passes to improve denoising quality when using OpenImageDenoise.
     pub fn set_preview_denoising_prefilter(&self, v: CyclesRenderSettingsPreviewDenoisingPrefilter) -> PyResult<()> {
-        self.bound().setattr("preview_denoising_prefilter", v)
+        self.bound().setattr(intern!(self.bound().py(), "preview_denoising_prefilter"), v)
     }
     /// Overall denoising quality when using OpenImageDenoise.
     pub fn get_preview_denoising_quality(&self) -> PyResult<CyclesRenderSettingsPreviewDenoisingQuality> {
-        let x = self.bound().getattr("preview_denoising_quality")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preview_denoising_quality"))?;
         x.extract()
     }
     /// Overall denoising quality when using OpenImageDenoise.
     pub fn set_preview_denoising_quality(&self, v: CyclesRenderSettingsPreviewDenoisingQuality) -> PyResult<()> {
-        self.bound().setattr("preview_denoising_quality", v)
+        self.bound().setattr(intern!(self.bound().py(), "preview_denoising_quality"), v)
     }
     /// Passes used by the denoiser to distinguish noise from shader and geometry detail.
     pub fn get_preview_denoising_input_passes(&self) -> PyResult<CyclesRenderSettingsPreviewDenoisingInputPasses> {
-        let x = self.bound().getattr("preview_denoising_input_passes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preview_denoising_input_passes"))?;
         x.extract()
     }
     /// Passes used by the denoiser to distinguish noise from shader and geometry detail.
     pub fn set_preview_denoising_input_passes(&self, v: CyclesRenderSettingsPreviewDenoisingInputPasses) -> PyResult<()> {
-        self.bound().setattr("preview_denoising_input_passes", v)
+        self.bound().setattr(intern!(self.bound().py(), "preview_denoising_input_passes"), v)
     }
     /// Sample to start denoising the preview at.
     pub fn get_preview_denoising_start_sample(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("preview_denoising_start_sample")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preview_denoising_start_sample"))?;
         x.extract()
     }
     /// Sample to start denoising the preview at.
     pub fn set_preview_denoising_start_sample(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("preview_denoising_start_sample", v)
+        self.bound().setattr(intern!(self.bound().py(), "preview_denoising_start_sample"), v)
     }
     /// Perform denoising on GPU devices configured in the system tab in the user preferences. This is significantly faster than on CPU, but requires additional GPU memory. When large scenes need more GPU memory, this option can be disabled.
     pub fn get_preview_denoising_use_gpu(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("preview_denoising_use_gpu")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preview_denoising_use_gpu"))?;
         x.extract()
     }
     /// Perform denoising on GPU devices configured in the system tab in the user preferences. This is significantly faster than on CPU, but requires additional GPU memory. When large scenes need more GPU memory, this option can be disabled.
     pub fn set_preview_denoising_use_gpu(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("preview_denoising_use_gpu", v)
+        self.bound().setattr(intern!(self.bound().py(), "preview_denoising_use_gpu"), v)
     }
     /// Number of samples to render for each pixel.
     pub fn get_samples(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("samples")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "samples"))?;
         x.extract()
     }
     /// Number of samples to render for each pixel.
     pub fn set_samples(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("samples", v)
+        self.bound().setattr(intern!(self.bound().py(), "samples"), v)
     }
     /// Number of samples to render in the viewport, unlimited if 0.
     pub fn get_preview_samples(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("preview_samples")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preview_samples"))?;
         x.extract()
     }
     /// Number of samples to render in the viewport, unlimited if 0.
     pub fn set_preview_samples(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("preview_samples", v)
+        self.bound().setattr(intern!(self.bound().py(), "preview_samples"), v)
     }
     /// Render a subset of the specified max samples. Typically used for distributed rendering across multiple devices.
     pub fn get_use_sample_subset(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_sample_subset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_sample_subset"))?;
         x.extract()
     }
     /// Render a subset of the specified max samples. Typically used for distributed rendering across multiple devices.
     pub fn set_use_sample_subset(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_sample_subset", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_sample_subset"), v)
     }
     /// 0-based index of sample to start rendering from.
     pub fn get_sample_offset(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("sample_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sample_offset"))?;
         x.extract()
     }
     /// 0-based index of sample to start rendering from.
     pub fn set_sample_offset(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("sample_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "sample_offset"), v)
     }
     /// The number of samples to render in this subset.
     pub fn get_sample_subset_length(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("sample_subset_length")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sample_subset_length"))?;
         x.extract()
     }
     /// The number of samples to render in this subset.
     pub fn set_sample_subset_length(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("sample_subset_length", v)
+        self.bound().setattr(intern!(self.bound().py(), "sample_subset_length"), v)
     }
     /// Limit the render time (excluding synchronization time). Zero disables the limit.
     pub fn get_time_limit(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("time_limit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "time_limit"))?;
         x.extract()
     }
     /// Limit the render time (excluding synchronization time). Zero disables the limit.
     pub fn set_time_limit(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("time_limit", v)
+        self.bound().setattr(intern!(self.bound().py(), "time_limit"), v)
     }
     /// Random sampling pattern used by the integrator.
     pub fn get_sampling_pattern(&self) -> PyResult<DummyNullItems> {
-        let x = self.bound().getattr("sampling_pattern")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sampling_pattern"))?;
         x.extract()
     }
     /// Random sampling pattern used by the integrator.
     pub fn set_sampling_pattern(&self, v: DummyNullItems) -> PyResult<()> {
-        self.bound().setattr("sampling_pattern", v)
+        self.bound().setattr(intern!(self.bound().py(), "sampling_pattern"), v)
     }
     /// Reduce randomization between pixels to improve GPU rendering performance, at the cost of possible rendering artifacts if set too low.
     pub fn get_scrambling_distance(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("scrambling_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scrambling_distance"))?;
         x.extract()
     }
     /// Reduce randomization between pixels to improve GPU rendering performance, at the cost of possible rendering artifacts if set too low.
     pub fn set_scrambling_distance(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("scrambling_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "scrambling_distance"), v)
     }
     /// Uses the Scrambling Distance value for the viewport. Faster but may flicker.
     pub fn get_preview_scrambling_distance(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("preview_scrambling_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preview_scrambling_distance"))?;
         x.extract()
     }
     /// Uses the Scrambling Distance value for the viewport. Faster but may flicker.
     pub fn set_preview_scrambling_distance(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("preview_scrambling_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "preview_scrambling_distance"), v)
     }
     /// Automatically reduce the randomization between pixels to improve GPU rendering performance, at the cost of possible rendering artifacts.
     pub fn get_auto_scrambling_distance(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("auto_scrambling_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "auto_scrambling_distance"))?;
         x.extract()
     }
     /// Automatically reduce the randomization between pixels to improve GPU rendering performance, at the cost of possible rendering artifacts.
     pub fn set_auto_scrambling_distance(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("auto_scrambling_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "auto_scrambling_distance"), v)
     }
     /// How to use per view layer sample settings.
     pub fn get_use_layer_samples(&self) -> PyResult<CyclesRenderSettingsUseLayerSamples> {
-        let x = self.bound().getattr("use_layer_samples")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_layer_samples"))?;
         x.extract()
     }
     /// How to use per view layer sample settings.
     pub fn set_use_layer_samples(&self, v: CyclesRenderSettingsUseLayerSamples) -> PyResult<()> {
-        self.bound().setattr("use_layer_samples", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_layer_samples"), v)
     }
     /// Probabilistically terminate light samples when the light contribution is below this threshold (more noise but faster rendering). Zero disables the test and never ignores lights.
     pub fn get_light_sampling_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("light_sampling_threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "light_sampling_threshold"))?;
         x.extract()
     }
     /// Probabilistically terminate light samples when the light contribution is below this threshold (more noise but faster rendering). Zero disables the test and never ignores lights.
     pub fn set_light_sampling_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("light_sampling_threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "light_sampling_threshold"), v)
     }
     /// Automatically reduce the number of samples per pixel based on estimated noise level.
     pub fn get_use_adaptive_sampling(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_adaptive_sampling")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_adaptive_sampling"))?;
         x.extract()
     }
     /// Automatically reduce the number of samples per pixel based on estimated noise level.
     pub fn set_use_adaptive_sampling(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_adaptive_sampling", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_adaptive_sampling"), v)
     }
     /// Noise level step to stop sampling at, lower values reduce noise at the cost of render time. Zero for automatic setting based on number of AA samples.
     pub fn get_adaptive_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("adaptive_threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "adaptive_threshold"))?;
         x.extract()
     }
     /// Noise level step to stop sampling at, lower values reduce noise at the cost of render time. Zero for automatic setting based on number of AA samples.
     pub fn set_adaptive_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("adaptive_threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "adaptive_threshold"), v)
     }
     /// Minimum AA samples for adaptive sampling, to discover noisy features before stopping sampling. Zero for automatic setting based on noise threshold.
     pub fn get_adaptive_min_samples(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("adaptive_min_samples")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "adaptive_min_samples"))?;
         x.extract()
     }
     /// Minimum AA samples for adaptive sampling, to discover noisy features before stopping sampling. Zero for automatic setting based on noise threshold.
     pub fn set_adaptive_min_samples(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("adaptive_min_samples", v)
+        self.bound().setattr(intern!(self.bound().py(), "adaptive_min_samples"), v)
     }
     /// Automatically reduce the number of samples per pixel based on estimated noise level, for viewport renders.
     pub fn get_use_preview_adaptive_sampling(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_preview_adaptive_sampling")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_preview_adaptive_sampling"))?;
         x.extract()
     }
     /// Automatically reduce the number of samples per pixel based on estimated noise level, for viewport renders.
     pub fn set_use_preview_adaptive_sampling(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_preview_adaptive_sampling", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_preview_adaptive_sampling"), v)
     }
     /// Noise level step to stop sampling at, lower values reduce noise at the cost of render time. Zero for automatic setting based on number of AA samples, for viewport renders.
     pub fn get_preview_adaptive_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("preview_adaptive_threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preview_adaptive_threshold"))?;
         x.extract()
     }
     /// Noise level step to stop sampling at, lower values reduce noise at the cost of render time. Zero for automatic setting based on number of AA samples, for viewport renders.
     pub fn set_preview_adaptive_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("preview_adaptive_threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "preview_adaptive_threshold"), v)
     }
     /// Minimum AA samples for adaptive sampling, to discover noisy features before stopping sampling. Zero for automatic setting based on noise threshold, for viewport renders.
     pub fn get_preview_adaptive_min_samples(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("preview_adaptive_min_samples")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preview_adaptive_min_samples"))?;
         x.extract()
     }
     /// Minimum AA samples for adaptive sampling, to discover noisy features before stopping sampling. Zero for automatic setting based on noise threshold, for viewport renders.
     pub fn set_preview_adaptive_min_samples(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("preview_adaptive_min_samples", v)
+        self.bound().setattr(intern!(self.bound().py(), "preview_adaptive_min_samples"), v)
     }
     /// The type of strategy used for sampling direct light contributions.
     pub fn get_direct_light_sampling_type(&self) -> PyResult<CyclesRenderSettingsDirectLightSamplingType> {
-        let x = self.bound().getattr("direct_light_sampling_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "direct_light_sampling_type"))?;
         x.extract()
     }
     /// The type of strategy used for sampling direct light contributions.
     pub fn set_direct_light_sampling_type(&self, v: CyclesRenderSettingsDirectLightSamplingType) -> PyResult<()> {
-        self.bound().setattr("direct_light_sampling_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "direct_light_sampling_type"), v)
     }
     /// Sample multiple lights more efficiently based on estimated contribution at every shading point.
     pub fn get_use_light_tree(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_light_tree")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_light_tree"))?;
         x.extract()
     }
     /// Sample multiple lights more efficiently based on estimated contribution at every shading point.
     pub fn set_use_light_tree(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_light_tree", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_light_tree"), v)
     }
     /// Minimum number of light bounces. Setting this higher reduces noise in the first bounces, but can also be less efficient for more complex geometry like curves and volumes.
     pub fn get_min_light_bounces(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("min_light_bounces")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "min_light_bounces"))?;
         x.extract()
     }
     /// Minimum number of light bounces. Setting this higher reduces noise in the first bounces, but can also be less efficient for more complex geometry like curves and volumes.
     pub fn set_min_light_bounces(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("min_light_bounces", v)
+        self.bound().setattr(intern!(self.bound().py(), "min_light_bounces"), v)
     }
     /// Minimum number of transparent bounces. Setting this higher reduces noise in the first bounces, but can also be less efficient for more complex geometry like curves and volumes.
     pub fn get_min_transparent_bounces(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("min_transparent_bounces")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "min_transparent_bounces"))?;
         x.extract()
     }
     /// Minimum number of transparent bounces. Setting this higher reduces noise in the first bounces, but can also be less efficient for more complex geometry like curves and volumes.
     pub fn set_min_transparent_bounces(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("min_transparent_bounces", v)
+        self.bound().setattr(intern!(self.bound().py(), "min_transparent_bounces"), v)
     }
     /// Use reflective caustics, resulting in a brighter image (more noise but added realism).
     pub fn get_caustics_reflective(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("caustics_reflective")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "caustics_reflective"))?;
         x.extract()
     }
     /// Use reflective caustics, resulting in a brighter image (more noise but added realism).
     pub fn set_caustics_reflective(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("caustics_reflective", v)
+        self.bound().setattr(intern!(self.bound().py(), "caustics_reflective"), v)
     }
     /// Use refractive caustics, resulting in a brighter image (more noise but added realism).
     pub fn get_caustics_refractive(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("caustics_refractive")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "caustics_refractive"))?;
         x.extract()
     }
     /// Use refractive caustics, resulting in a brighter image (more noise but added realism).
     pub fn set_caustics_refractive(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("caustics_refractive", v)
+        self.bound().setattr(intern!(self.bound().py(), "caustics_refractive"), v)
     }
     /// Adaptively blur glossy shaders after blurry bounces, to reduce noise at the cost of accuracy.
     pub fn get_blur_glossy(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("blur_glossy")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blur_glossy"))?;
         x.extract()
     }
     /// Adaptively blur glossy shaders after blurry bounces, to reduce noise at the cost of accuracy.
     pub fn set_blur_glossy(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("blur_glossy", v)
+        self.bound().setattr(intern!(self.bound().py(), "blur_glossy"), v)
     }
     /// Use path guiding for sampling paths. Path guiding incrementally learns the light distribution of the scene and guides path into directions with high direct and indirect light contributions.
     pub fn get_use_guiding(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_guiding")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_guiding"))?;
         x.extract()
     }
     /// Use path guiding for sampling paths. Path guiding incrementally learns the light distribution of the scene and guides path into directions with high direct and indirect light contributions.
     pub fn set_use_guiding(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_guiding", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_guiding"), v)
     }
     /// Makes path guiding deterministic which means renderings will be reproducible with the same pixel values every time. This feature slows down training.
     pub fn get_use_deterministic_guiding(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_deterministic_guiding")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_deterministic_guiding"))?;
         x.extract()
     }
     /// Makes path guiding deterministic which means renderings will be reproducible with the same pixel values every time. This feature slows down training.
     pub fn set_use_deterministic_guiding(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_deterministic_guiding", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_deterministic_guiding"), v)
     }
     /// Type of representation for the guiding distribution.
     pub fn get_guiding_distribution_type(&self) -> PyResult<CyclesRenderSettingsGuidingDistributionType> {
-        let x = self.bound().getattr("guiding_distribution_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "guiding_distribution_type"))?;
         x.extract()
     }
     /// Type of representation for the guiding distribution.
     pub fn set_guiding_distribution_type(&self, v: CyclesRenderSettingsGuidingDistributionType) -> PyResult<()> {
-        self.bound().setattr("guiding_distribution_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "guiding_distribution_type"), v)
     }
     /// Type of the directional sampling used for guiding.
     pub fn get_guiding_directional_sampling_type(&self) -> PyResult<CyclesRenderSettingsGuidingDirectionalSamplingType> {
-        let x = self.bound().getattr("guiding_directional_sampling_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "guiding_directional_sampling_type"))?;
         x.extract()
     }
     /// Type of the directional sampling used for guiding.
     pub fn set_guiding_directional_sampling_type(&self, v: CyclesRenderSettingsGuidingDirectionalSamplingType) -> PyResult<()> {
-        self.bound().setattr("guiding_directional_sampling_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "guiding_directional_sampling_type"), v)
     }
     /// Use guiding when sampling directions on a surface.
     pub fn get_use_surface_guiding(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_surface_guiding")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_surface_guiding"))?;
         x.extract()
     }
     /// Use guiding when sampling directions on a surface.
     pub fn set_use_surface_guiding(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_surface_guiding", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_surface_guiding"), v)
     }
     /// The probability of guiding a direction on a surface.
     pub fn get_surface_guiding_probability(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("surface_guiding_probability")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "surface_guiding_probability"))?;
         x.extract()
     }
     /// The probability of guiding a direction on a surface.
     pub fn set_surface_guiding_probability(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("surface_guiding_probability", v)
+        self.bound().setattr(intern!(self.bound().py(), "surface_guiding_probability"), v)
     }
     /// Use guiding when sampling directions inside a volume.
     pub fn get_use_volume_guiding(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_volume_guiding")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_volume_guiding"))?;
         x.extract()
     }
     /// Use guiding when sampling directions inside a volume.
     pub fn set_use_volume_guiding(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_volume_guiding", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_volume_guiding"), v)
     }
     /// The maximum number of samples used for training path guiding. Higher samples lead to more accurate guiding, however may also unnecessarily slow down rendering once guiding is accurate enough. A value of 0 will continue training until the last sample.
     pub fn get_guiding_training_samples(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("guiding_training_samples")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "guiding_training_samples"))?;
         x.extract()
     }
     /// The maximum number of samples used for training path guiding. Higher samples lead to more accurate guiding, however may also unnecessarily slow down rendering once guiding is accurate enough. A value of 0 will continue training until the last sample.
     pub fn set_guiding_training_samples(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("guiding_training_samples", v)
+        self.bound().setattr(intern!(self.bound().py(), "guiding_training_samples"), v)
     }
     /// The probability of guiding a direction inside a volume.
     pub fn get_volume_guiding_probability(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("volume_guiding_probability")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "volume_guiding_probability"))?;
         x.extract()
     }
     /// The probability of guiding a direction inside a volume.
     pub fn set_volume_guiding_probability(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("volume_guiding_probability", v)
+        self.bound().setattr(intern!(self.bound().py(), "volume_guiding_probability"), v)
     }
     /// Consider the contribution of directly visible light sources during guiding.
     pub fn get_use_guiding_direct_light(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_guiding_direct_light")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_guiding_direct_light"))?;
         x.extract()
     }
     /// Consider the contribution of directly visible light sources during guiding.
     pub fn set_use_guiding_direct_light(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_guiding_direct_light", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_guiding_direct_light"), v)
     }
     /// Use the MIS weight to weight the contribution of directly visible light sources during guiding.
     pub fn get_use_guiding_mis_weights(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_guiding_mis_weights")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_guiding_mis_weights"))?;
         x.extract()
     }
     /// Use the MIS weight to weight the contribution of directly visible light sources during guiding.
     pub fn set_use_guiding_mis_weights(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_guiding_mis_weights", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_guiding_mis_weights"), v)
     }
     /// The minimal roughness value of a material to apply guiding.
     pub fn get_guiding_roughness_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("guiding_roughness_threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "guiding_roughness_threshold"))?;
         x.extract()
     }
     /// The minimal roughness value of a material to apply guiding.
     pub fn set_guiding_roughness_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("guiding_roughness_threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "guiding_roughness_threshold"), v)
     }
     /// Total maximum number of bounces.
     pub fn get_max_bounces(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("max_bounces")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "max_bounces"))?;
         x.extract()
     }
     /// Total maximum number of bounces.
     pub fn set_max_bounces(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("max_bounces", v)
+        self.bound().setattr(intern!(self.bound().py(), "max_bounces"), v)
     }
     /// Maximum number of diffuse reflection bounces, bounded by total maximum.
     pub fn get_diffuse_bounces(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("diffuse_bounces")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "diffuse_bounces"))?;
         x.extract()
     }
     /// Maximum number of diffuse reflection bounces, bounded by total maximum.
     pub fn set_diffuse_bounces(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("diffuse_bounces", v)
+        self.bound().setattr(intern!(self.bound().py(), "diffuse_bounces"), v)
     }
     /// Maximum number of glossy reflection bounces, bounded by total maximum.
     pub fn get_glossy_bounces(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("glossy_bounces")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "glossy_bounces"))?;
         x.extract()
     }
     /// Maximum number of glossy reflection bounces, bounded by total maximum.
     pub fn set_glossy_bounces(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("glossy_bounces", v)
+        self.bound().setattr(intern!(self.bound().py(), "glossy_bounces"), v)
     }
     /// Maximum number of transmission bounces, bounded by total maximum.
     pub fn get_transmission_bounces(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("transmission_bounces")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "transmission_bounces"))?;
         x.extract()
     }
     /// Maximum number of transmission bounces, bounded by total maximum.
     pub fn set_transmission_bounces(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("transmission_bounces", v)
+        self.bound().setattr(intern!(self.bound().py(), "transmission_bounces"), v)
     }
     /// Maximum number of volumetric scattering events.
     pub fn get_volume_bounces(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("volume_bounces")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "volume_bounces"))?;
         x.extract()
     }
     /// Maximum number of volumetric scattering events.
     pub fn set_volume_bounces(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("volume_bounces", v)
+        self.bound().setattr(intern!(self.bound().py(), "volume_bounces"), v)
     }
     /// Maximum number of transparent bounces. This is independent of maximum number of other bounces.
     pub fn get_transparent_max_bounces(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("transparent_max_bounces")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "transparent_max_bounces"))?;
         x.extract()
     }
     /// Maximum number of transparent bounces. This is independent of maximum number of other bounces.
     pub fn set_transparent_max_bounces(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("transparent_max_bounces", v)
+        self.bound().setattr(intern!(self.bound().py(), "transparent_max_bounces"), v)
     }
     /// Globally adjust detail for volume rendering, on top of automatically estimated step size. Higher values reduce render time, lower values render with more detail.
     pub fn get_volume_step_rate(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("volume_step_rate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "volume_step_rate"))?;
         x.extract()
     }
     /// Globally adjust detail for volume rendering, on top of automatically estimated step size. Higher values reduce render time, lower values render with more detail.
     pub fn set_volume_step_rate(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("volume_step_rate", v)
+        self.bound().setattr(intern!(self.bound().py(), "volume_step_rate"), v)
     }
     /// Globally adjust detail for volume rendering, on top of automatically estimated step size. Higher values reduce render time, lower values render with more detail.
     pub fn get_volume_preview_step_rate(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("volume_preview_step_rate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "volume_preview_step_rate"))?;
         x.extract()
     }
     /// Globally adjust detail for volume rendering, on top of automatically estimated step size. Higher values reduce render time, lower values render with more detail.
     pub fn set_volume_preview_step_rate(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("volume_preview_step_rate", v)
+        self.bound().setattr(intern!(self.bound().py(), "volume_preview_step_rate"), v)
     }
     /// Maximum number of steps through the volume before giving up, to avoid extremely long render times with big objects or small step sizes.
     pub fn get_volume_max_steps(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("volume_max_steps")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "volume_max_steps"))?;
         x.extract()
     }
     /// Maximum number of steps through the volume before giving up, to avoid extremely long render times with big objects or small step sizes.
     pub fn set_volume_max_steps(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("volume_max_steps", v)
+        self.bound().setattr(intern!(self.bound().py(), "volume_max_steps"), v)
     }
     /// Default volume rendering uses null scattering, which is unbiased and has less artifacts, but could be noisier. Biased option uses ray marching, with controls for steps size and max steps.
     pub fn get_volume_biased(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("volume_biased")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "volume_biased"))?;
         x.extract()
     }
     /// Default volume rendering uses null scattering, which is unbiased and has less artifacts, but could be noisier. Biased option uses ray marching, with controls for steps size and max steps.
     pub fn set_volume_biased(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("volume_biased", v)
+        self.bound().setattr(intern!(self.bound().py(), "volume_biased"), v)
     }
     /// Multiplier for per object adaptive subdivision size.
     pub fn get_dicing_rate(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("dicing_rate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "dicing_rate"))?;
         x.extract()
     }
     /// Multiplier for per object adaptive subdivision size.
     pub fn set_dicing_rate(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("dicing_rate", v)
+        self.bound().setattr(intern!(self.bound().py(), "dicing_rate"), v)
     }
     /// Multiplier for per object adaptive subdivision size in the viewport.
     pub fn get_preview_dicing_rate(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("preview_dicing_rate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preview_dicing_rate"))?;
         x.extract()
     }
     /// Multiplier for per object adaptive subdivision size in the viewport.
     pub fn set_preview_dicing_rate(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("preview_dicing_rate", v)
+        self.bound().setattr(intern!(self.bound().py(), "preview_dicing_rate"), v)
     }
     /// Stop subdividing when this level is reached even if the dicing rate would produce finer tessellation.
     pub fn get_max_subdivisions(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("max_subdivisions")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "max_subdivisions"))?;
         x.extract()
     }
     /// Stop subdividing when this level is reached even if the dicing rate would produce finer tessellation.
     pub fn set_max_subdivisions(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("max_subdivisions", v)
+        self.bound().setattr(intern!(self.bound().py(), "max_subdivisions"), v)
     }
     /// Camera to use as reference point when subdividing geometry, useful to avoid crawling artifacts in animations when the scene camera is moving.
     pub fn get_dicing_camera(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("dicing_camera")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "dicing_camera"))?;
         x.extract()
     }
     /// Camera to use as reference point when subdividing geometry, useful to avoid crawling artifacts in animations when the scene camera is moving.
     pub fn set_dicing_camera(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("dicing_camera", v)
+        self.bound().setattr(intern!(self.bound().py(), "dicing_camera"), v)
     }
     /// Multiplier for dicing rate of geometry outside of the camera view. The dicing rate of objects is gradually increased the further they are outside the camera view. Lower values provide higher quality reflections and shadows for off screen objects, while higher values use less memory.
     pub fn get_offscreen_dicing_scale(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("offscreen_dicing_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offscreen_dicing_scale"))?;
         x.extract()
     }
     /// Multiplier for dicing rate of geometry outside of the camera view. The dicing rate of objects is gradually increased the further they are outside the camera view. Lower values provide higher quality reflections and shadows for off screen objects, while higher values use less memory.
     pub fn set_offscreen_dicing_scale(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("offscreen_dicing_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "offscreen_dicing_scale"), v)
     }
     /// Image brightness scale.
     pub fn get_film_exposure(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("film_exposure")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "film_exposure"))?;
         x.extract()
     }
     /// Image brightness scale.
     pub fn set_film_exposure(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("film_exposure", v)
+        self.bound().setattr(intern!(self.bound().py(), "film_exposure"), v)
     }
     /// Render transmissive surfaces as transparent, for compositing glass over another background.
     pub fn get_film_transparent_glass(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("film_transparent_glass")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "film_transparent_glass"))?;
         x.extract()
     }
     /// Render transmissive surfaces as transparent, for compositing glass over another background.
     pub fn set_film_transparent_glass(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("film_transparent_glass", v)
+        self.bound().setattr(intern!(self.bound().py(), "film_transparent_glass"), v)
     }
     /// For transparent transmission, keep surfaces with roughness above the threshold opaque.
     pub fn get_film_transparent_roughness(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("film_transparent_roughness")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "film_transparent_roughness"))?;
         x.extract()
     }
     /// For transparent transmission, keep surfaces with roughness above the threshold opaque.
     pub fn set_film_transparent_roughness(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("film_transparent_roughness", v)
+        self.bound().setattr(intern!(self.bound().py(), "film_transparent_roughness"), v)
     }
     /// Pixel filter type.
     pub fn get_pixel_filter_type(&self) -> PyResult<CyclesRenderSettingsPixelFilterType> {
-        let x = self.bound().getattr("pixel_filter_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pixel_filter_type"))?;
         x.extract()
     }
     /// Pixel filter type.
     pub fn set_pixel_filter_type(&self, v: CyclesRenderSettingsPixelFilterType) -> PyResult<()> {
-        self.bound().setattr("pixel_filter_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "pixel_filter_type"), v)
     }
     /// Pixel filter width.
     pub fn get_filter_width(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("filter_width")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filter_width"))?;
         x.extract()
     }
     /// Pixel filter width.
     pub fn set_filter_width(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("filter_width", v)
+        self.bound().setattr(intern!(self.bound().py(), "filter_width"), v)
     }
     /// Seed value for integrator to get different noise patterns.
     pub fn get_seed(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("seed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "seed"))?;
         x.extract()
     }
     /// Seed value for integrator to get different noise patterns.
     pub fn set_seed(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("seed", v)
+        self.bound().setattr(intern!(self.bound().py(), "seed"), v)
     }
     /// Use different seed values (and hence noise patterns) at different frames.
     pub fn get_use_animated_seed(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_animated_seed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_animated_seed"))?;
         x.extract()
     }
     /// Use different seed values (and hence noise patterns) at different frames.
     pub fn set_use_animated_seed(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_animated_seed", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_animated_seed"), v)
     }
     /// If non-zero, the maximum value for a direct sample, higher values will be scaled down to avoid too much noise and slow convergence at the cost of accuracy.
     pub fn get_sample_clamp_direct(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sample_clamp_direct")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sample_clamp_direct"))?;
         x.extract()
     }
     /// If non-zero, the maximum value for a direct sample, higher values will be scaled down to avoid too much noise and slow convergence at the cost of accuracy.
     pub fn set_sample_clamp_direct(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sample_clamp_direct", v)
+        self.bound().setattr(intern!(self.bound().py(), "sample_clamp_direct"), v)
     }
     /// If non-zero, the maximum value for an indirect sample, higher values will be scaled down to avoid too much noise and slow convergence at the cost of accuracy.
     pub fn get_sample_clamp_indirect(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sample_clamp_indirect")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sample_clamp_indirect"))?;
         x.extract()
     }
     /// If non-zero, the maximum value for an indirect sample, higher values will be scaled down to avoid too much noise and slow convergence at the cost of accuracy.
     pub fn set_sample_clamp_indirect(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sample_clamp_indirect", v)
+        self.bound().setattr(intern!(self.bound().py(), "sample_clamp_indirect"), v)
     }
     /// Choose between faster updates, or faster render.
     pub fn get_debug_bvh_type(&self) -> PyResult<CyclesRenderSettingsDebugBvhType> {
-        let x = self.bound().getattr("debug_bvh_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "debug_bvh_type"))?;
         x.extract()
     }
     /// Choose between faster updates, or faster render.
     pub fn set_debug_bvh_type(&self, v: CyclesRenderSettingsDebugBvhType) -> PyResult<()> {
-        self.bound().setattr("debug_bvh_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "debug_bvh_type"), v)
     }
     /// Use BVH spatial splits: longer builder time, faster render.
     pub fn get_debug_use_spatial_splits(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("debug_use_spatial_splits")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "debug_use_spatial_splits"))?;
         x.extract()
     }
     /// Use BVH spatial splits: longer builder time, faster render.
     pub fn set_debug_use_spatial_splits(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("debug_use_spatial_splits", v)
+        self.bound().setattr(intern!(self.bound().py(), "debug_use_spatial_splits"), v)
     }
     /// Use special type BVH optimized for curves (uses more ram but renders faster).
     pub fn get_debug_use_hair_bvh(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("debug_use_hair_bvh")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "debug_use_hair_bvh"))?;
         x.extract()
     }
     /// Use special type BVH optimized for curves (uses more ram but renders faster).
     pub fn set_debug_use_hair_bvh(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("debug_use_hair_bvh", v)
+        self.bound().setattr(intern!(self.bound().py(), "debug_use_hair_bvh"), v)
     }
     /// Use compact BVH structure (uses less ram but renders slower).
     pub fn get_debug_use_compact_bvh(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("debug_use_compact_bvh")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "debug_use_compact_bvh"))?;
         x.extract()
     }
     /// Use compact BVH structure (uses less ram but renders slower).
     pub fn set_debug_use_compact_bvh(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("debug_use_compact_bvh", v)
+        self.bound().setattr(intern!(self.bound().py(), "debug_use_compact_bvh"), v)
     }
     /// Split BVH primitives by this number of time steps to speed up render time in cost of memory.
     pub fn get_debug_bvh_time_steps(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("debug_bvh_time_steps")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "debug_bvh_time_steps"))?;
         x.extract()
     }
     /// Split BVH primitives by this number of time steps to speed up render time in cost of memory.
     pub fn set_debug_bvh_time_steps(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("debug_bvh_time_steps", v)
+        self.bound().setattr(intern!(self.bound().py(), "debug_bvh_time_steps"), v)
     }
     /// Type of pass to bake.
     pub fn get_bake_type(&self) -> PyResult<CyclesRenderSettingsBakeType> {
-        let x = self.bound().getattr("bake_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bake_type"))?;
         x.extract()
     }
     /// Type of pass to bake.
     pub fn set_bake_type(&self, v: CyclesRenderSettingsBakeType) -> PyResult<()> {
-        self.bound().setattr("bake_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "bake_type"), v)
     }
     /// Allow objects to be culled based on the camera frustum.
     pub fn get_use_camera_cull(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_camera_cull")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_camera_cull"))?;
         x.extract()
     }
     /// Allow objects to be culled based on the camera frustum.
     pub fn set_use_camera_cull(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_camera_cull", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_camera_cull"), v)
     }
     /// Margin for the camera space culling.
     pub fn get_camera_cull_margin(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("camera_cull_margin")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "camera_cull_margin"))?;
         x.extract()
     }
     /// Margin for the camera space culling.
     pub fn set_camera_cull_margin(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("camera_cull_margin", v)
+        self.bound().setattr(intern!(self.bound().py(), "camera_cull_margin"), v)
     }
     /// Allow objects to be culled based on the distance from camera.
     pub fn get_use_distance_cull(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_distance_cull")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_distance_cull"))?;
         x.extract()
     }
     /// Allow objects to be culled based on the distance from camera.
     pub fn set_use_distance_cull(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_distance_cull", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_distance_cull"), v)
     }
     /// Cull objects which are further away from camera than this distance.
     pub fn get_distance_cull_margin(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("distance_cull_margin")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "distance_cull_margin"))?;
         x.extract()
     }
     /// Cull objects which are further away from camera than this distance.
     pub fn set_distance_cull_margin(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("distance_cull_margin", v)
+        self.bound().setattr(intern!(self.bound().py(), "distance_cull_margin"), v)
     }
     /// Type of rolling shutter effect matching CMOS-based cameras.
     pub fn get_rolling_shutter_type(&self) -> PyResult<CyclesRenderSettingsRollingShutterType> {
-        let x = self.bound().getattr("rolling_shutter_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rolling_shutter_type"))?;
         x.extract()
     }
     /// Type of rolling shutter effect matching CMOS-based cameras.
     pub fn set_rolling_shutter_type(&self, v: CyclesRenderSettingsRollingShutterType) -> PyResult<()> {
-        self.bound().setattr("rolling_shutter_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "rolling_shutter_type"), v)
     }
     /// Scanline "exposure" time for the rolling shutter effect.
     pub fn get_rolling_shutter_duration(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("rolling_shutter_duration")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rolling_shutter_duration"))?;
         x.extract()
     }
     /// Scanline "exposure" time for the rolling shutter effect.
     pub fn set_rolling_shutter_duration(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("rolling_shutter_duration", v)
+        self.bound().setattr(intern!(self.bound().py(), "rolling_shutter_duration"), v)
     }
     /// Limit texture size used by viewport rendering.
     pub fn get_texture_limit(&self) -> PyResult<CyclesRenderSettingsTextureLimit> {
-        let x = self.bound().getattr("texture_limit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_limit"))?;
         x.extract()
     }
     /// Limit texture size used by viewport rendering.
     pub fn set_texture_limit(&self, v: CyclesRenderSettingsTextureLimit) -> PyResult<()> {
-        self.bound().setattr("texture_limit", v)
+        self.bound().setattr(intern!(self.bound().py(), "texture_limit"), v)
     }
     /// Limit texture size used by final rendering.
     pub fn get_texture_limit_render(&self) -> PyResult<CyclesRenderSettingsTextureLimitRender> {
-        let x = self.bound().getattr("texture_limit_render")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_limit_render"))?;
         x.extract()
     }
     /// Limit texture size used by final rendering.
     pub fn set_texture_limit_render(&self, v: CyclesRenderSettingsTextureLimitRender) -> PyResult<()> {
-        self.bound().setattr("texture_limit_render", v)
+        self.bound().setattr(intern!(self.bound().py(), "texture_limit_render"), v)
     }
     /// Approximate diffuse indirect light with background tinted ambient occlusion. This provides fast alternative to full global illumination, for interactive viewport rendering or final renders with reduced quality.
     pub fn get_use_fast_gi(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_fast_gi")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_fast_gi"))?;
         x.extract()
     }
     /// Approximate diffuse indirect light with background tinted ambient occlusion. This provides fast alternative to full global illumination, for interactive viewport rendering or final renders with reduced quality.
     pub fn set_use_fast_gi(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_fast_gi", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_fast_gi"), v)
     }
     /// Fast GI approximation method.
     pub fn get_fast_gi_method(&self) -> PyResult<CyclesRenderSettingsFastGiMethod> {
-        let x = self.bound().getattr("fast_gi_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fast_gi_method"))?;
         x.extract()
     }
     /// Fast GI approximation method.
     pub fn set_fast_gi_method(&self, v: CyclesRenderSettingsFastGiMethod) -> PyResult<()> {
-        self.bound().setattr("fast_gi_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "fast_gi_method"), v)
     }
     /// After this number of light bounces, use approximate global illumination. 0 disables this feature.
     pub fn get_ao_bounces(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("ao_bounces")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ao_bounces"))?;
         x.extract()
     }
     /// After this number of light bounces, use approximate global illumination. 0 disables this feature.
     pub fn set_ao_bounces(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("ao_bounces", v)
+        self.bound().setattr(intern!(self.bound().py(), "ao_bounces"), v)
     }
     /// After this number of light bounces, use approximate global illumination. 0 disables this feature.
     pub fn get_ao_bounces_render(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("ao_bounces_render")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ao_bounces_render"))?;
         x.extract()
     }
     /// After this number of light bounces, use approximate global illumination. 0 disables this feature.
     pub fn set_ao_bounces_render(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("ao_bounces_render", v)
+        self.bound().setattr(intern!(self.bound().py(), "ao_bounces_render"), v)
     }
     /// Deprecated, tiling is always enabled.
     pub fn get_use_auto_tile(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_auto_tile")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_auto_tile"))?;
         x.extract()
     }
     /// Deprecated, tiling is always enabled.
     pub fn set_use_auto_tile(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_auto_tile", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_auto_tile"), v)
     }
     /// Render high resolution images in tiles of this size, to reduce memory usage. Tiles are cached to disk while rendering to save memory.
     pub fn get_tile_size(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("tile_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tile_size"))?;
         x.extract()
     }
     /// Render high resolution images in tiles of this size, to reduce memory usage. Tiles are cached to disk while rendering to save memory.
     pub fn set_tile_size(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("tile_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "tile_size"), v)
     }
     pub fn get_debug_use_cpu_avx2(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("debug_use_cpu_avx2")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "debug_use_cpu_avx2"))?;
         x.extract()
     }
     pub fn set_debug_use_cpu_avx2(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("debug_use_cpu_avx2", v)
+        self.bound().setattr(intern!(self.bound().py(), "debug_use_cpu_avx2"), v)
     }
     pub fn get_debug_use_cpu_sse42(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("debug_use_cpu_sse42")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "debug_use_cpu_sse42"))?;
         x.extract()
     }
     pub fn set_debug_use_cpu_sse42(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("debug_use_cpu_sse42", v)
+        self.bound().setattr(intern!(self.bound().py(), "debug_use_cpu_sse42"), v)
     }
     pub fn get_debug_bvh_layout(&self) -> PyResult<CyclesRenderSettingsDebugBvhLayout> {
-        let x = self.bound().getattr("debug_bvh_layout")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "debug_bvh_layout"))?;
         x.extract()
     }
     pub fn set_debug_bvh_layout(&self, v: CyclesRenderSettingsDebugBvhLayout) -> PyResult<()> {
-        self.bound().setattr("debug_bvh_layout", v)
+        self.bound().setattr(intern!(self.bound().py(), "debug_bvh_layout"), v)
     }
     /// Compile the Cycles GPU kernel with only the feature set required for the current scene.
     pub fn get_debug_use_cuda_adaptive_compile(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("debug_use_cuda_adaptive_compile")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "debug_use_cuda_adaptive_compile"))?;
         x.extract()
     }
     /// Compile the Cycles GPU kernel with only the feature set required for the current scene.
     pub fn set_debug_use_cuda_adaptive_compile(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("debug_use_cuda_adaptive_compile", v)
+        self.bound().setattr(intern!(self.bound().py(), "debug_use_cuda_adaptive_compile"), v)
     }
     /// Load OptiX module in debug mode: lower logging verbosity level, enable validations, and lower optimization level.
     pub fn get_debug_use_optix_debug(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("debug_use_optix_debug")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "debug_use_optix_debug"))?;
         x.extract()
     }
     /// Load OptiX module in debug mode: lower logging verbosity level, enable validations, and lower optimization level.
     pub fn set_debug_use_optix_debug(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("debug_use_optix_debug", v)
+        self.bound().setattr(intern!(self.bound().py(), "debug_use_optix_debug"), v)
     }
     /// Compile the Cycles GPU kernel with only the feature set required for the current scene.
     pub fn get_debug_use_hip_adaptive_compile(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("debug_use_hip_adaptive_compile")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "debug_use_hip_adaptive_compile"))?;
         x.extract()
     }
     /// Compile the Cycles GPU kernel with only the feature set required for the current scene.
     pub fn set_debug_use_hip_adaptive_compile(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("debug_use_hip_adaptive_compile", v)
+        self.bound().setattr(intern!(self.bound().py(), "debug_use_hip_adaptive_compile"), v)
     }
     /// Compile the Cycles GPU kernel with only the feature set required for the current scene.
     pub fn get_debug_use_metal_adaptive_compile(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("debug_use_metal_adaptive_compile")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "debug_use_metal_adaptive_compile"))?;
         x.extract()
     }
     /// Compile the Cycles GPU kernel with only the feature set required for the current scene.
     pub fn set_debug_use_metal_adaptive_compile(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("debug_use_metal_adaptive_compile", v)
+        self.bound().setattr(intern!(self.bound().py(), "debug_use_metal_adaptive_compile"), v)
     }
 }

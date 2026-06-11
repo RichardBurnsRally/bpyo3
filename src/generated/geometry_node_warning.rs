@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,11 +24,11 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeWarning<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeWarning<'py> {}
 impl<'py> GeometryNodeWarning<'py> {
     pub fn get_warning_type(&self) -> PyResult<NodeWarningTypeItems> {
-        let x = self.bound().getattr("warning_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "warning_type"))?;
         x.extract()
     }
     pub fn set_warning_type(&self, v: NodeWarningTypeItems) -> PyResult<()> {
-        self.bound().setattr("warning_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "warning_type"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

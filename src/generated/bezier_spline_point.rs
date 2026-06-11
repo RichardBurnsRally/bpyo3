@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -258,110 +259,110 @@ bpy_struct!(
 impl<'py> BezierSplinePoint<'py> {
     /// Handle 1 selection status.
     pub fn get_select_left_handle(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select_left_handle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_left_handle"))?;
         x.extract()
     }
     /// Handle 1 selection status.
     pub fn set_select_left_handle(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select_left_handle", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_left_handle"), v)
     }
     /// Handle 2 selection status.
     pub fn get_select_right_handle(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select_right_handle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_right_handle"))?;
         x.extract()
     }
     /// Handle 2 selection status.
     pub fn set_select_right_handle(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select_right_handle", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_right_handle"), v)
     }
     /// Control point selection status.
     pub fn get_select_control_point(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select_control_point")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_control_point"))?;
         x.extract()
     }
     /// Control point selection status.
     pub fn set_select_control_point(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select_control_point", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_control_point"), v)
     }
     /// Visibility status.
     pub fn get_hide(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide"))?;
         x.extract()
     }
     /// Visibility status.
     pub fn set_hide(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide"), v)
     }
     /// Handle types.
     pub fn get_handle_left_type(&self) -> PyResult<BezierSplinePointHandleLeftType> {
-        let x = self.bound().getattr("handle_left_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "handle_left_type"))?;
         x.extract()
     }
     /// Handle types.
     pub fn set_handle_left_type(&self, v: BezierSplinePointHandleLeftType) -> PyResult<()> {
-        self.bound().setattr("handle_left_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "handle_left_type"), v)
     }
     /// Handle types.
     pub fn get_handle_right_type(&self) -> PyResult<BezierSplinePointHandleRightType> {
-        let x = self.bound().getattr("handle_right_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "handle_right_type"))?;
         x.extract()
     }
     /// Handle types.
     pub fn set_handle_right_type(&self, v: BezierSplinePointHandleRightType) -> PyResult<()> {
-        self.bound().setattr("handle_right_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "handle_right_type"), v)
     }
     /// Coordinates of the first handle.
     pub fn get_handle_left(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("handle_left")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "handle_left"))?;
         x.extract()
     }
     /// Coordinates of the first handle.
     pub fn set_handle_left(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("handle_left", v)
+        self.bound().setattr(intern!(self.bound().py(), "handle_left"), v)
     }
     /// Coordinates of the control point.
     pub fn get_co(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("co")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "co"))?;
         x.extract()
     }
     /// Coordinates of the control point.
     pub fn set_co(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("co", v)
+        self.bound().setattr(intern!(self.bound().py(), "co"), v)
     }
     /// Coordinates of the second handle.
     pub fn get_handle_right(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("handle_right")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "handle_right"))?;
         x.extract()
     }
     /// Coordinates of the second handle.
     pub fn set_handle_right(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("handle_right", v)
+        self.bound().setattr(intern!(self.bound().py(), "handle_right"), v)
     }
     /// Tilt in 3D View.
     pub fn get_tilt(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("tilt")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tilt"))?;
         x.extract()
     }
     /// Tilt in 3D View.
     pub fn set_tilt(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("tilt", v)
+        self.bound().setattr(intern!(self.bound().py(), "tilt"), v)
     }
     /// Softbody goal weight.
     pub fn get_weight_softbody(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("weight_softbody")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "weight_softbody"))?;
         x.extract()
     }
     /// Softbody goal weight.
     pub fn set_weight_softbody(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("weight_softbody", v)
+        self.bound().setattr(intern!(self.bound().py(), "weight_softbody"), v)
     }
     /// Radius for beveling.
     pub fn get_radius(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "radius"))?;
         x.extract()
     }
     /// Radius for beveling.
     pub fn set_radius(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "radius"), v)
     }
 }

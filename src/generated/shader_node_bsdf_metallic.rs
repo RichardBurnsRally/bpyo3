@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,21 +25,21 @@ impl<'py> IsNode<'py> for ShaderNodeBsdfMetallic<'py> {}
 impl<'py> ShaderNodeBsdfMetallic<'py> {
     /// Light scattering distribution on rough surface.
     pub fn get_distribution(&self) -> PyResult<ShaderNodeBsdfMetallicDistribution> {
-        let x = self.bound().getattr("distribution")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "distribution"))?;
         x.extract()
     }
     /// Light scattering distribution on rough surface.
     pub fn set_distribution(&self, v: ShaderNodeBsdfMetallicDistribution) -> PyResult<()> {
-        self.bound().setattr("distribution", v)
+        self.bound().setattr(intern!(self.bound().py(), "distribution"), v)
     }
     /// Fresnel method used to tint the metal.
     pub fn get_fresnel_type(&self) -> PyResult<ShaderNodeBsdfMetallicFresnelType> {
-        let x = self.bound().getattr("fresnel_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fresnel_type"))?;
         x.extract()
     }
     /// Fresnel method used to tint the metal.
     pub fn set_fresnel_type(&self, v: ShaderNodeBsdfMetallicFresnelType) -> PyResult<()> {
-        self.bound().setattr("fresnel_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "fresnel_type"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

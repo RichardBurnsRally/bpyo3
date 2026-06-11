@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -118,52 +119,52 @@ bpy_struct!(
 impl<'py> MovieTrackingPlaneTrack<'py> {
     /// Unique name of track.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Unique name of track.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Collection of markers in track.
     pub fn get_markers(&self) -> PyResult<MovieTrackingPlaneMarkers<'py>> {
-        let x = self.bound().getattr("markers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "markers"))?;
         x.extract()
     }
     /// Plane track is selected.
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     /// Plane track is selected.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     /// Automatic keyframe insertion when moving plane corners.
     pub fn get_use_auto_keying(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_auto_keying")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_auto_keying"))?;
         x.extract()
     }
     /// Automatic keyframe insertion when moving plane corners.
     pub fn set_use_auto_keying(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_auto_keying", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_auto_keying"), v)
     }
     /// Image displayed in the track during editing in clip editor.
     pub fn get_image(&self) -> PyResult<Option<Image<'py>>> {
-        let x = self.bound().getattr("image")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "image"))?;
         x.extract()
     }
     /// Image displayed in the track during editing in clip editor.
     pub fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
-        self.bound().setattr("image", v)
+        self.bound().setattr(intern!(self.bound().py(), "image"), v)
     }
     /// Opacity of the image.
     pub fn get_image_opacity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("image_opacity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "image_opacity"))?;
         x.extract()
     }
     /// Opacity of the image.
     pub fn set_image_opacity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("image_opacity", v)
+        self.bound().setattr(intern!(self.bound().py(), "image_opacity"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,7 +25,7 @@ impl<'py> IsNode<'py> for ShaderNodeTexBrick<'py> {}
 impl<'py> ShaderNodeTexBrick<'py> {
     /// Texture coordinate mapping settings.
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
-        let x = self.bound().getattr("texture_mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_mapping"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.texture_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -32,7 +33,7 @@ impl<'py> ShaderNodeTexBrick<'py> {
     }
     /// Color mapping settings.
     pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
-        let x = self.bound().getattr("color_mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_mapping"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.color_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -40,39 +41,39 @@ impl<'py> ShaderNodeTexBrick<'py> {
     }
     /// How often rows are offset. A value of 2 gives an even/uneven pattern of rows..
     pub fn get_offset_frequency(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("offset_frequency")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset_frequency"))?;
         x.extract()
     }
     /// How often rows are offset. A value of 2 gives an even/uneven pattern of rows..
     pub fn set_offset_frequency(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("offset_frequency", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset_frequency"), v)
     }
     /// How often rows consist of "squished" bricks.
     pub fn get_squash_frequency(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("squash_frequency")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "squash_frequency"))?;
         x.extract()
     }
     /// How often rows consist of "squished" bricks.
     pub fn set_squash_frequency(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("squash_frequency", v)
+        self.bound().setattr(intern!(self.bound().py(), "squash_frequency"), v)
     }
     /// Determines the brick offset of the various rows.
     pub fn get_offset(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset"))?;
         x.extract()
     }
     /// Determines the brick offset of the various rows.
     pub fn set_offset(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset"), v)
     }
     /// Factor to adjust the brick's width for particular rows determined by the Offset Frequency.
     pub fn get_squash(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("squash")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "squash"))?;
         x.extract()
     }
     /// Factor to adjust the brick's width for particular rows determined by the Offset Frequency.
     pub fn set_squash(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("squash", v)
+        self.bound().setattr(intern!(self.bound().py(), "squash"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

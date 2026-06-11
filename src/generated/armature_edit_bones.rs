@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,12 +22,12 @@ bpy_struct!(
 impl<'py> ArmatureEditBones<'py> {
     /// Armatures active edit bone.
     pub fn get_active(&self) -> PyResult<Option<EditBone<'py>>> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// Armatures active edit bone.
     pub fn set_active(&self, v: Option<&EditBone<'py>>) -> PyResult<()> {
-        self.bound().setattr("active", v)
+        self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
     /// Add a new bone.
     pub fn new(
@@ -38,7 +39,7 @@ impl<'py> ArmatureEditBones<'py> {
         let args = (
             name,
         );
-        let result = self.bound().call_method("new", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new"), args, None)?;
         Ok(result.extract()?)
     }
     /// Remove an existing bone from the armature.
@@ -51,7 +52,7 @@ impl<'py> ArmatureEditBones<'py> {
         let args = (
             bone,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
 }

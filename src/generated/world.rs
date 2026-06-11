@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -259,7 +260,7 @@ impl<'py> IsID<'py> for World<'py> {}
 impl<'py> World<'py> {
     /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
-        let x = self.bound().getattr("animation_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -267,25 +268,25 @@ impl<'py> World<'py> {
     }
     /// The world's volume used to be rendered by EEVEE Legacy. Conversion is needed for it to render properly..
     pub fn get_use_eevee_finite_volume(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_eevee_finite_volume")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_eevee_finite_volume"))?;
         x.extract()
     }
     /// The world's volume used to be rendered by EEVEE Legacy. Conversion is needed for it to render properly..
     pub fn set_use_eevee_finite_volume(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_eevee_finite_volume", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_eevee_finite_volume"), v)
     }
     /// Color of the background.
     pub fn get_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color"))?;
         x.extract()
     }
     /// Color of the background.
     pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("color", v)
+        self.bound().setattr(intern!(self.bound().py(), "color"), v)
     }
     /// World lighting settings.
     pub fn get_light_settings(&self) -> PyResult<WorldLighting<'py>> {
-        let x = self.bound().getattr("light_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "light_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.light_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -293,7 +294,7 @@ impl<'py> World<'py> {
     }
     /// World mist settings.
     pub fn get_mist_settings(&self) -> PyResult<WorldMistSettings<'py>> {
-        let x = self.bound().getattr("mist_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mist_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.mist_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -301,7 +302,7 @@ impl<'py> World<'py> {
     }
     /// Node tree for node based worlds.
     pub fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
-        let x = self.bound().getattr("node_tree")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "node_tree"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.node_tree: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -309,97 +310,97 @@ impl<'py> World<'py> {
     }
     /// Use shader nodes to render the world.
     pub fn get_use_nodes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_nodes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_nodes"))?;
         x.extract()
     }
     /// Use shader nodes to render the world.
     pub fn set_use_nodes(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_nodes", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_nodes"), v)
     }
     /// Lightgroup that the world belongs to.
     pub fn get_lightgroup(&self) -> PyResult<String> {
-        let x = self.bound().getattr("lightgroup")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lightgroup"))?;
         x.extract()
     }
     /// Lightgroup that the world belongs to.
     pub fn set_lightgroup(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("lightgroup", v)
+        self.bound().setattr(intern!(self.bound().py(), "lightgroup"), v)
     }
     /// Resolution when baked to a texture.
     pub fn get_probe_resolution(&self) -> PyResult<WorldProbeResolution> {
-        let x = self.bound().getattr("probe_resolution")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "probe_resolution"))?;
         x.extract()
     }
     /// Resolution when baked to a texture.
     pub fn set_probe_resolution(&self, v: WorldProbeResolution) -> PyResult<()> {
-        self.bound().setattr("probe_resolution", v)
+        self.bound().setattr(intern!(self.bound().py(), "probe_resolution"), v)
     }
     /// If non-zero, the maximum value for world contribution that will be recorded inside the world light probe. The excess contribution is converted to a sun light. This reduces the light bleeding caused by very bright light sources..
     pub fn get_sun_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sun_threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sun_threshold"))?;
         x.extract()
     }
     /// If non-zero, the maximum value for world contribution that will be recorded inside the world light probe. The excess contribution is converted to a sun light. This reduces the light bleeding caused by very bright light sources..
     pub fn set_sun_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sun_threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "sun_threshold"), v)
     }
     /// Angular diameter of the Sun as seen from the Earth.
     pub fn get_sun_angle(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sun_angle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sun_angle"))?;
         x.extract()
     }
     /// Angular diameter of the Sun as seen from the Earth.
     pub fn set_sun_angle(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sun_angle", v)
+        self.bound().setattr(intern!(self.bound().py(), "sun_angle"), v)
     }
     /// Enable sun shadow casting.
     pub fn get_use_sun_shadow(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_sun_shadow")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_sun_shadow"))?;
         x.extract()
     }
     /// Enable sun shadow casting.
     pub fn set_use_sun_shadow(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_sun_shadow", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_sun_shadow"), v)
     }
     /// Maximum size of a shadow map pixel. Higher values use less memory at the cost of shadow quality..
     pub fn get_sun_shadow_maximum_resolution(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sun_shadow_maximum_resolution")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sun_shadow_maximum_resolution"))?;
         x.extract()
     }
     /// Maximum size of a shadow map pixel. Higher values use less memory at the cost of shadow quality..
     pub fn set_sun_shadow_maximum_resolution(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sun_shadow_maximum_resolution", v)
+        self.bound().setattr(intern!(self.bound().py(), "sun_shadow_maximum_resolution"), v)
     }
     /// Blur shadow aliasing using Percentage Closer Filtering.
     pub fn get_sun_shadow_filter_radius(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sun_shadow_filter_radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sun_shadow_filter_radius"))?;
         x.extract()
     }
     /// Blur shadow aliasing using Percentage Closer Filtering.
     pub fn set_sun_shadow_filter_radius(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sun_shadow_filter_radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "sun_shadow_filter_radius"), v)
     }
     /// Enable jittered soft shadows to increase shadow precision (disabled in viewport unless enabled in the render settings). Has a high performance impact..
     pub fn get_use_sun_shadow_jitter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_sun_shadow_jitter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_sun_shadow_jitter"))?;
         x.extract()
     }
     /// Enable jittered soft shadows to increase shadow precision (disabled in viewport unless enabled in the render settings). Has a high performance impact..
     pub fn set_use_sun_shadow_jitter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_sun_shadow_jitter", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_sun_shadow_jitter"), v)
     }
     /// Apply shadow tracing to each jittered sample to reduce under-sampling artifacts.
     pub fn get_sun_shadow_jitter_overblur(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sun_shadow_jitter_overblur")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sun_shadow_jitter_overblur"))?;
         x.extract()
     }
     /// Apply shadow tracing to each jittered sample to reduce under-sampling artifacts.
     pub fn set_sun_shadow_jitter_overblur(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sun_shadow_jitter_overblur", v)
+        self.bound().setattr(intern!(self.bound().py(), "sun_shadow_jitter_overblur"), v)
     }
     /// Cycles world settings.
     pub fn get_cycles(&self) -> PyResult<CyclesWorldSettings<'py>> {
-        let x = self.bound().getattr("cycles")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cycles"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.cycles: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -407,7 +408,7 @@ impl<'py> World<'py> {
     }
     /// Cycles visibility settings.
     pub fn get_cycles_visibility(&self) -> PyResult<CyclesVisibilitySettings<'py>> {
-        let x = self.bound().getattr("cycles_visibility")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cycles_visibility"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.cycles_visibility: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -420,7 +421,7 @@ impl<'py> World<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("inline_shader_nodes", args, None)?;
+        let result = self.bound().call_method(intern!(py, "inline_shader_nodes"), args, None)?;
         Ok(())
     }
 }

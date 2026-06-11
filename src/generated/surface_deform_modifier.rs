@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,62 +22,62 @@ impl<'py> IsModifier<'py> for SurfaceDeformModifier<'py> {}
 impl<'py> SurfaceDeformModifier<'py> {
     /// Mesh object to deform with.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("target")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "target"))?;
         x.extract()
     }
     /// Mesh object to deform with.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("target", v)
+        self.bound().setattr(intern!(self.bound().py(), "target"), v)
     }
     /// Controls how much nearby polygons influence deformation.
     pub fn get_falloff(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("falloff")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "falloff"))?;
         x.extract()
     }
     /// Controls how much nearby polygons influence deformation.
     pub fn set_falloff(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("falloff", v)
+        self.bound().setattr(intern!(self.bound().py(), "falloff"), v)
     }
     /// Whether geometry has been bound to target mesh.
     pub fn get_is_bound(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_bound")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_bound"))?;
         x.extract()
     }
     /// Vertex group name for selecting/weighting the affected areas.
     pub fn get_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group"))?;
         x.extract()
     }
     /// Vertex group name for selecting/weighting the affected areas.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group"), v)
     }
     /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_vertex_group"))?;
         x.extract()
     }
     /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_vertex_group"), v)
     }
     /// Only record binding data for vertices matching the vertex group at the time of bind.
     pub fn get_use_sparse_bind(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_sparse_bind")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_sparse_bind"))?;
         x.extract()
     }
     /// Only record binding data for vertices matching the vertex group at the time of bind.
     pub fn set_use_sparse_bind(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_sparse_bind", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_sparse_bind"), v)
     }
     /// Strength of modifier deformations.
     pub fn get_strength(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("strength")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "strength"))?;
         x.extract()
     }
     /// Strength of modifier deformations.
     pub fn set_strength(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("strength", v)
+        self.bound().setattr(intern!(self.bound().py(), "strength"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for SurfaceDeformModifier<'py> {

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,137 +22,137 @@ bpy_struct!(
 impl<'py> CollisionSettings<'py> {
     /// Enable this object as a collider for physics systems.
     pub fn get_use(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use"))?;
         x.extract()
     }
     /// Enable this object as a collider for physics systems.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use", v)
+        self.bound().setattr(intern!(self.bound().py(), "use"), v)
     }
     /// Amount of damping during particle collision.
     pub fn get_damping_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("damping_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "damping_factor"))?;
         x.extract()
     }
     /// Amount of damping during particle collision.
     pub fn set_damping_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("damping_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "damping_factor"), v)
     }
     /// Random variation of damping.
     pub fn get_damping_random(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("damping_random")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "damping_random"))?;
         x.extract()
     }
     /// Random variation of damping.
     pub fn set_damping_random(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("damping_random", v)
+        self.bound().setattr(intern!(self.bound().py(), "damping_random"), v)
     }
     /// Amount of friction during particle collision.
     pub fn get_friction_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("friction_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "friction_factor"))?;
         x.extract()
     }
     /// Amount of friction during particle collision.
     pub fn set_friction_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("friction_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "friction_factor"), v)
     }
     /// Random variation of friction.
     pub fn get_friction_random(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("friction_random")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "friction_random"))?;
         x.extract()
     }
     /// Random variation of friction.
     pub fn set_friction_random(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("friction_random", v)
+        self.bound().setattr(intern!(self.bound().py(), "friction_random"), v)
     }
     /// Chance that the particle will pass through the mesh.
     pub fn get_permeability(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("permeability")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "permeability"))?;
         x.extract()
     }
     /// Chance that the particle will pass through the mesh.
     pub fn set_permeability(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("permeability", v)
+        self.bound().setattr(intern!(self.bound().py(), "permeability"), v)
     }
     /// Kill collided particles.
     pub fn get_use_particle_kill(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_particle_kill")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_particle_kill"))?;
         x.extract()
     }
     /// Kill collided particles.
     pub fn set_use_particle_kill(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_particle_kill", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_particle_kill"), v)
     }
     /// Amount of stickiness to surface collision.
     pub fn get_stickiness(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("stickiness")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "stickiness"))?;
         x.extract()
     }
     /// Amount of stickiness to surface collision.
     pub fn set_stickiness(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("stickiness", v)
+        self.bound().setattr(intern!(self.bound().py(), "stickiness"), v)
     }
     /// Inner face thickness (only used by softbodies).
     pub fn get_thickness_inner(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("thickness_inner")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "thickness_inner"))?;
         x.extract()
     }
     /// Inner face thickness (only used by softbodies).
     pub fn set_thickness_inner(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("thickness_inner", v)
+        self.bound().setattr(intern!(self.bound().py(), "thickness_inner"), v)
     }
     /// Outer face thickness.
     pub fn get_thickness_outer(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("thickness_outer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "thickness_outer"))?;
         x.extract()
     }
     /// Outer face thickness.
     pub fn set_thickness_outer(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("thickness_outer", v)
+        self.bound().setattr(intern!(self.bound().py(), "thickness_outer"), v)
     }
     /// Amount of damping during collision.
     pub fn get_damping(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("damping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "damping"))?;
         x.extract()
     }
     /// Amount of damping during collision.
     pub fn set_damping(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("damping", v)
+        self.bound().setattr(intern!(self.bound().py(), "damping"), v)
     }
     /// How much of effector force gets lost during collision with this object (in percent).
     pub fn get_absorption(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("absorption")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "absorption"))?;
         x.extract()
     }
     /// How much of effector force gets lost during collision with this object (in percent).
     pub fn set_absorption(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("absorption", v)
+        self.bound().setattr(intern!(self.bound().py(), "absorption"), v)
     }
     /// Friction for cloth collisions.
     pub fn get_cloth_friction(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("cloth_friction")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cloth_friction"))?;
         x.extract()
     }
     /// Friction for cloth collisions.
     pub fn set_cloth_friction(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("cloth_friction", v)
+        self.bound().setattr(intern!(self.bound().py(), "cloth_friction"), v)
     }
     /// Cloth collision acts with respect to the collider normals (improves penetration recovery).
     pub fn get_use_culling(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_culling")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_culling"))?;
         x.extract()
     }
     /// Cloth collision acts with respect to the collider normals (improves penetration recovery).
     pub fn set_use_culling(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_culling", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_culling"), v)
     }
     /// Cloth collision impulses act in the direction of the collider normals (more reliable in some cases).
     pub fn get_use_normal(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_normal")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_normal"))?;
         x.extract()
     }
     /// Cloth collision impulses act in the direction of the collider normals (more reliable in some cases).
     pub fn set_use_normal(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_normal", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_normal"), v)
     }
 }

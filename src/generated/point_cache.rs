@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,111 +22,111 @@ bpy_struct!(
 impl<'py> PointCache<'py> {
     /// Frame on which the simulation starts.
     pub fn get_frame_start(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_start"))?;
         x.extract()
     }
     /// Frame on which the simulation starts.
     pub fn set_frame_start(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_start"), v)
     }
     /// Frame on which the simulation stops.
     pub fn get_frame_end(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_end"))?;
         x.extract()
     }
     /// Frame on which the simulation stops.
     pub fn set_frame_end(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_end"), v)
     }
     /// Number of frames between cached frames.
     pub fn get_frame_step(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_step")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_step"))?;
         x.extract()
     }
     /// Number of frames between cached frames.
     pub fn set_frame_step(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_step", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_step"), v)
     }
     /// Index number of cache files.
     pub fn get_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "index"))?;
         x.extract()
     }
     /// Index number of cache files.
     pub fn set_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("index", v)
+        self.bound().setattr(intern!(self.bound().py(), "index"), v)
     }
     /// The cache is baked.
     pub fn get_is_baked(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_baked")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_baked"))?;
         x.extract()
     }
     /// The cache is being baked.
     pub fn get_is_baking(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_baking")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_baking"))?;
         x.extract()
     }
     /// Save cache files to disk (.blend file must be saved first).
     pub fn get_use_disk_cache(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_disk_cache")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_disk_cache"))?;
         x.extract()
     }
     /// Save cache files to disk (.blend file must be saved first).
     pub fn set_use_disk_cache(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_disk_cache", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_disk_cache"), v)
     }
     pub fn get_is_outdated(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_outdated")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_outdated"))?;
         x.extract()
     }
     /// Some frames were skipped while baking/saving that cache.
     pub fn get_is_frame_skip(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_frame_skip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_frame_skip"))?;
         x.extract()
     }
     /// Cache name.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Cache name.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Cache file path.
     pub fn get_filepath(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filepath")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filepath"))?;
         x.extract()
     }
     /// Cache file path.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filepath", v)
+        self.bound().setattr(intern!(self.bound().py(), "filepath"), v)
     }
     /// Info on current cache status.
     pub fn get_info(&self) -> PyResult<String> {
-        let x = self.bound().getattr("info")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "info"))?;
         x.extract()
     }
     /// Read cache from an external location.
     pub fn get_use_external(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_external")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_external"))?;
         x.extract()
     }
     /// Read cache from an external location.
     pub fn set_use_external(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_external", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_external"), v)
     }
     /// Use this file's path for the disk cache when library linked into another file (for local bakes per scene file, disable this option).
     pub fn get_use_library_path(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_library_path")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_library_path"))?;
         x.extract()
     }
     /// Use this file's path for the disk cache when library linked into another file (for local bakes per scene file, disable this option).
     pub fn set_use_library_path(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_library_path", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_library_path"), v)
     }
     pub fn get_point_caches(&self) -> PyResult<PointCaches<'py>> {
-        let x = self.bound().getattr("point_caches")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "point_caches"))?;
         x.extract()
     }
 }

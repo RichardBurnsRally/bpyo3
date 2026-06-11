@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -29,7 +30,7 @@ impl<'py> ViewLayers<'py> {
         let args = (
             name,
         );
-        let result = self.bound().call_method("new", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new"), args, None)?;
         Ok(result.extract()?)
     }
     /// Remove a view layer.
@@ -42,7 +43,7 @@ impl<'py> ViewLayers<'py> {
         let args = (
             layer,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
     /// Move a view layer.
@@ -57,7 +58,7 @@ impl<'py> ViewLayers<'py> {
             from_index,
             to_index,
         );
-        let result = self.bound().call_method("move", args, None)?;
+        let result = self.bound().call_method(intern!(py, "move"), args, None)?;
         Ok(())
     }
 }

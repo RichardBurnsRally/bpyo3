@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -159,15 +160,15 @@ impl<'py> IsID<'py> for Volume<'py> {}
 impl<'py> Volume<'py> {
     /// Volume file used by this Volume data-block.
     pub fn get_filepath(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filepath")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filepath"))?;
         x.extract()
     }
     /// Volume file used by this Volume data-block.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filepath", v)
+        self.bound().setattr(intern!(self.bound().py(), "filepath"), v)
     }
     pub fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
-        let x = self.bound().getattr("packed_file")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "packed_file"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.packed_file: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -175,61 +176,61 @@ impl<'py> Volume<'py> {
     }
     /// Whether the cache is separated in a series of files.
     pub fn get_is_sequence(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_sequence")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_sequence"))?;
         x.extract()
     }
     /// Whether the cache is separated in a series of files.
     pub fn set_is_sequence(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_sequence", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_sequence"), v)
     }
     /// Global starting frame of the sequence, assuming first has a #1.
     pub fn get_frame_start(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_start"))?;
         x.extract()
     }
     /// Global starting frame of the sequence, assuming first has a #1.
     pub fn set_frame_start(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_start"), v)
     }
     /// Number of frames of the sequence to use.
     pub fn get_frame_duration(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_duration")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_duration"))?;
         x.extract()
     }
     /// Number of frames of the sequence to use.
     pub fn set_frame_duration(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_duration", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_duration"), v)
     }
     /// Offset the number of the frame to use in the animation.
     pub fn get_frame_offset(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_offset"))?;
         x.extract()
     }
     /// Offset the number of the frame to use in the animation.
     pub fn set_frame_offset(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_offset"), v)
     }
     /// Sequence playback mode.
     pub fn get_sequence_mode(&self) -> PyResult<VolumeSequenceMode> {
-        let x = self.bound().getattr("sequence_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sequence_mode"))?;
         x.extract()
     }
     /// Sequence playback mode.
     pub fn set_sequence_mode(&self, v: VolumeSequenceMode) -> PyResult<()> {
-        self.bound().setattr("sequence_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "sequence_mode"), v)
     }
     /// 3D volume grids.
     pub fn get_grids(&self) -> PyResult<VolumeGrids<'py>> {
-        let x = self.bound().getattr("grids")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "grids"))?;
         x.extract()
     }
     pub fn get_materials(&self) -> PyResult<IDMaterials<'py>> {
-        let x = self.bound().getattr("materials")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "materials"))?;
         x.extract()
     }
     /// Volume display settings for 3D viewport.
     pub fn get_display(&self) -> PyResult<VolumeDisplay<'py>> {
-        let x = self.bound().getattr("display")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "display"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.display: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -237,7 +238,7 @@ impl<'py> Volume<'py> {
     }
     /// Volume render settings for 3D viewport.
     pub fn get_render(&self) -> PyResult<VolumeRender<'py>> {
-        let x = self.bound().getattr("render")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "render"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.render: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -245,49 +246,49 @@ impl<'py> Volume<'py> {
     }
     /// Name of the velocity field, or the base name if the velocity is split into multiple grids.
     pub fn get_velocity_grid(&self) -> PyResult<String> {
-        let x = self.bound().getattr("velocity_grid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "velocity_grid"))?;
         x.extract()
     }
     /// Name of the velocity field, or the base name if the velocity is split into multiple grids.
     pub fn set_velocity_grid(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("velocity_grid", v)
+        self.bound().setattr(intern!(self.bound().py(), "velocity_grid"), v)
     }
     /// Define how the velocity vectors are interpreted with regard to time, 'frame' means the delta time is 1 frame, 'second' means the delta time is 1 / FPS.
     pub fn get_velocity_unit(&self) -> PyResult<VelocityUnitItems> {
-        let x = self.bound().getattr("velocity_unit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "velocity_unit"))?;
         x.extract()
     }
     /// Define how the velocity vectors are interpreted with regard to time, 'frame' means the delta time is 1 frame, 'second' means the delta time is 1 / FPS.
     pub fn set_velocity_unit(&self, v: VelocityUnitItems) -> PyResult<()> {
-        self.bound().setattr("velocity_unit", v)
+        self.bound().setattr(intern!(self.bound().py(), "velocity_unit"), v)
     }
     /// Factor to control the amount of motion blur.
     pub fn get_velocity_scale(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("velocity_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "velocity_scale"))?;
         x.extract()
     }
     /// Factor to control the amount of motion blur.
     pub fn set_velocity_scale(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("velocity_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "velocity_scale"), v)
     }
     /// Name of the grid for the X axis component of the velocity field if it was split into multiple grids.
     pub fn get_velocity_x_grid(&self) -> PyResult<String> {
-        let x = self.bound().getattr("velocity_x_grid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "velocity_x_grid"))?;
         x.extract()
     }
     /// Name of the grid for the Y axis component of the velocity field if it was split into multiple grids.
     pub fn get_velocity_y_grid(&self) -> PyResult<String> {
-        let x = self.bound().getattr("velocity_y_grid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "velocity_y_grid"))?;
         x.extract()
     }
     /// Name of the grid for the Z axis component of the velocity field if it was split into multiple grids.
     pub fn get_velocity_z_grid(&self) -> PyResult<String> {
-        let x = self.bound().getattr("velocity_z_grid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "velocity_z_grid"))?;
         x.extract()
     }
     /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
-        let x = self.bound().getattr("animation_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

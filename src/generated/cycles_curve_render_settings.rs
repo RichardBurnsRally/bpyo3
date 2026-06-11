@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,20 +22,20 @@ impl<'py> IsPropertyGroup<'py> for CyclesCurveRenderSettings<'py> {}
 impl<'py> CyclesCurveRenderSettings<'py> {
     /// Form of curves.
     pub fn get_shape(&self) -> PyResult<CyclesCurveRenderSettingsShape> {
-        let x = self.bound().getattr("shape")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shape"))?;
         x.extract()
     }
     /// Form of curves.
     pub fn set_shape(&self, v: CyclesCurveRenderSettingsShape) -> PyResult<()> {
-        self.bound().setattr("shape", v)
+        self.bound().setattr(intern!(self.bound().py(), "shape"), v)
     }
     /// Number of subdivisions used in Cardinal curve intersection (power of 2).
     pub fn get_subdivisions(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("subdivisions")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "subdivisions"))?;
         x.extract()
     }
     /// Number of subdivisions used in Cardinal curve intersection (power of 2).
     pub fn set_subdivisions(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("subdivisions", v)
+        self.bound().setattr(intern!(self.bound().py(), "subdivisions"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -117,53 +118,53 @@ bpy_struct!(
 impl<'py> MeshUVLoopLayer<'py> {
     /// Deprecated, use 'uv', 'vertex_select', 'edge_select' or 'pin' properties instead.
     pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, MeshUVLoop<'py>>> {
-        let x = self.bound().getattr("data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "data"))?;
         x.extract()
     }
     /// Name of UV map.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Name of UV map.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Set the map as active for display and editing.
     pub fn get_active(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// Set the map as active for display and editing.
     pub fn set_active(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("active", v)
+        self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
     /// Set the UV map as active for rendering.
     pub fn get_active_render(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("active_render")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_render"))?;
         x.extract()
     }
     /// Set the UV map as active for rendering.
     pub fn set_active_render(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("active_render", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_render"), v)
     }
     /// Set the map as active for cloning.
     pub fn get_active_clone(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("active_clone")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_clone"))?;
         x.extract()
     }
     /// Set the map as active for cloning.
     pub fn set_active_clone(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("active_clone", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_clone"), v)
     }
     /// UV coordinates on face corners.
     pub fn get_uv(&self) -> PyResult<BpyPropCollection<'py, Float2AttributeValue<'py>>> {
-        let x = self.bound().getattr("uv")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "uv"))?;
         x.extract()
     }
     /// UV pinned state in the UV editor.
     pub fn get_pin(&self) -> PyResult<BpyPropCollection<'py, BoolAttributeValue<'py>>> {
-        let x = self.bound().getattr("pin")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pin"))?;
         x.extract()
     }
     /// pin_ensure.
@@ -174,7 +175,7 @@ impl<'py> MeshUVLoopLayer<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("pin_ensure", args, None)?;
+        let result = self.bound().call_method(intern!(py, "pin_ensure"), args, None)?;
         Ok(result.extract()?)
     }
 }

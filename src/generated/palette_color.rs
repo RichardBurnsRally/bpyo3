@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -116,24 +117,24 @@ bpy_struct!(
 );
 impl<'py> PaletteColor<'py> {
     pub fn get_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color"))?;
         x.extract()
     }
     pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("color", v)
+        self.bound().setattr(intern!(self.bound().py(), "color"), v)
     }
     pub fn get_strength(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("strength")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "strength"))?;
         x.extract()
     }
     pub fn set_strength(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("strength", v)
+        self.bound().setattr(intern!(self.bound().py(), "strength"), v)
     }
     pub fn get_weight(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "weight"))?;
         x.extract()
     }
     pub fn set_weight(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("weight", v)
+        self.bound().setattr(intern!(self.bound().py(), "weight"), v)
     }
 }

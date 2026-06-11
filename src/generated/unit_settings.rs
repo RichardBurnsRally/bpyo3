@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,74 +21,74 @@ bpy_struct!(
 impl<'py> UnitSettings<'py> {
     /// The unit system to use for user interface controls.
     pub fn get_system(&self) -> PyResult<UnitSettingsSystem> {
-        let x = self.bound().getattr("system")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "system"))?;
         x.extract()
     }
     /// The unit system to use for user interface controls.
     pub fn set_system(&self, v: UnitSettingsSystem) -> PyResult<()> {
-        self.bound().setattr("system", v)
+        self.bound().setattr(intern!(self.bound().py(), "system"), v)
     }
     /// Unit to use for displaying/editing rotation values.
     pub fn get_system_rotation(&self) -> PyResult<UnitSettingsSystemRotation> {
-        let x = self.bound().getattr("system_rotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "system_rotation"))?;
         x.extract()
     }
     /// Unit to use for displaying/editing rotation values.
     pub fn set_system_rotation(&self, v: UnitSettingsSystemRotation) -> PyResult<()> {
-        self.bound().setattr("system_rotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "system_rotation"), v)
     }
     /// Scale to use when converting between Blender units and dimensions. When working at microscopic or astronomical scale, a small or large unit scale respectively can be used to avoid numerical precision problems.
     pub fn get_scale_length(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("scale_length")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scale_length"))?;
         x.extract()
     }
     /// Scale to use when converting between Blender units and dimensions. When working at microscopic or astronomical scale, a small or large unit scale respectively can be used to avoid numerical precision problems.
     pub fn set_scale_length(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("scale_length", v)
+        self.bound().setattr(intern!(self.bound().py(), "scale_length"), v)
     }
     /// Display units in pairs (e.g. 1m 0cm).
     pub fn get_use_separate(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_separate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_separate"))?;
         x.extract()
     }
     /// Display units in pairs (e.g. 1m 0cm).
     pub fn set_use_separate(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_separate", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_separate"), v)
     }
     /// Unit that will be used to display length values.
     pub fn get_length_unit(&self) -> PyResult<AnnotationLayersActiveNote> {
-        let x = self.bound().getattr("length_unit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "length_unit"))?;
         x.extract()
     }
     /// Unit that will be used to display length values.
     pub fn set_length_unit(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
-        self.bound().setattr("length_unit", v)
+        self.bound().setattr(intern!(self.bound().py(), "length_unit"), v)
     }
     /// Unit that will be used to display mass values.
     pub fn get_mass_unit(&self) -> PyResult<AnnotationLayersActiveNote> {
-        let x = self.bound().getattr("mass_unit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mass_unit"))?;
         x.extract()
     }
     /// Unit that will be used to display mass values.
     pub fn set_mass_unit(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
-        self.bound().setattr("mass_unit", v)
+        self.bound().setattr(intern!(self.bound().py(), "mass_unit"), v)
     }
     /// Unit that will be used to display time values.
     pub fn get_time_unit(&self) -> PyResult<AnnotationLayersActiveNote> {
-        let x = self.bound().getattr("time_unit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "time_unit"))?;
         x.extract()
     }
     /// Unit that will be used to display time values.
     pub fn set_time_unit(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
-        self.bound().setattr("time_unit", v)
+        self.bound().setattr(intern!(self.bound().py(), "time_unit"), v)
     }
     /// Unit that will be used to display temperature values.
     pub fn get_temperature_unit(&self) -> PyResult<AnnotationLayersActiveNote> {
-        let x = self.bound().getattr("temperature_unit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "temperature_unit"))?;
         x.extract()
     }
     /// Unit that will be used to display temperature values.
     pub fn set_temperature_unit(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
-        self.bound().setattr("temperature_unit", v)
+        self.bound().setattr(intern!(self.bound().py(), "temperature_unit"), v)
     }
 }

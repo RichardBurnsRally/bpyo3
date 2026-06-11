@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -147,44 +148,44 @@ bpy_struct!(
 );
 impl<'py> MeshVertex<'py> {
     pub fn get_co(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("co")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "co"))?;
         x.extract()
     }
     pub fn set_co(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("co", v)
+        self.bound().setattr(intern!(self.bound().py(), "co"), v)
     }
     /// Vertex Normal.
     pub fn get_normal(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("normal")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "normal"))?;
         x.extract()
     }
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     pub fn get_hide(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide"))?;
         x.extract()
     }
     pub fn set_hide(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide"), v)
     }
     /// Weights for the vertex groups this vertex is member of.
     pub fn get_groups(&self) -> PyResult<BpyPropCollection<'py, VertexGroupElement<'py>>> {
-        let x = self.bound().getattr("groups")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "groups"))?;
         x.extract()
     }
     /// Index of this vertex.
     pub fn get_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "index"))?;
         x.extract()
     }
     /// For meshes with modifiers applied, the coordinate of the vertex with no deforming modifiers applied, as used for generated texture coordinates.
     pub fn get_undeformed_co(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("undeformed_co")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "undeformed_co"))?;
         x.extract()
     }
 }

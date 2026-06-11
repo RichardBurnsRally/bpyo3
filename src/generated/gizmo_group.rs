@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,60 +21,60 @@ bpy_struct!(
 );
 impl<'py> GizmoGroup<'py> {
     pub fn get_bl_idname(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_idname")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_idname"))?;
         x.extract()
     }
     pub fn set_bl_idname(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_idname", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_idname"), v)
     }
     pub fn get_bl_label(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_label")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_label"))?;
         x.extract()
     }
     pub fn set_bl_label(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_label", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_label"), v)
     }
     /// The space where the panel is going to be used in.
     pub fn get_bl_space_type(&self) -> PyResult<SpaceTypeItems> {
-        let x = self.bound().getattr("bl_space_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_space_type"))?;
         x.extract()
     }
     /// The space where the panel is going to be used in.
     pub fn set_bl_space_type(&self, v: SpaceTypeItems) -> PyResult<()> {
-        self.bound().setattr("bl_space_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_space_type"), v)
     }
     /// The region where the panel is going to be used in.
     pub fn get_bl_region_type(&self) -> PyResult<RegionTypeItems> {
-        let x = self.bound().getattr("bl_region_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_region_type"))?;
         x.extract()
     }
     /// The region where the panel is going to be used in.
     pub fn set_bl_region_type(&self, v: RegionTypeItems) -> PyResult<()> {
-        self.bound().setattr("bl_region_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_region_type"), v)
     }
     pub fn get_bl_owner_id(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_owner_id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_owner_id"))?;
         x.extract()
     }
     pub fn set_bl_owner_id(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_owner_id", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_owner_id"), v)
     }
     /// Options for this operator type.
     pub fn get_bl_options(&self) -> PyResult<HashSet<GizmoGroupBlOptions>> {
-        let x = self.bound().getattr("bl_options")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_options"))?;
         x.extract()
     }
     /// Options for this operator type.
     pub fn set_bl_options(&self, v: HashSet<GizmoGroupBlOptions>) -> PyResult<()> {
-        self.bound().setattr("bl_options", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_options"), v)
     }
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// List of gizmos in the Gizmo Map.
     pub fn get_gizmos(&self) -> PyResult<Gizmos<'py>> {
-        let x = self.bound().getattr("gizmos")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gizmos"))?;
         x.extract()
     }
     /// Create gizmos function for the gizmo group.
@@ -86,7 +87,7 @@ impl<'py> GizmoGroup<'py> {
         let args = (
             context,
         );
-        let result = self.bound().call_method("setup", args, None)?;
+        let result = self.bound().call_method(intern!(py, "setup"), args, None)?;
         Ok(())
     }
     /// Refresh data (called on common state changes such as selection).
@@ -99,7 +100,7 @@ impl<'py> GizmoGroup<'py> {
         let args = (
             context,
         );
-        let result = self.bound().call_method("refresh", args, None)?;
+        let result = self.bound().call_method(intern!(py, "refresh"), args, None)?;
         Ok(())
     }
     /// Run before each redraw.
@@ -112,7 +113,7 @@ impl<'py> GizmoGroup<'py> {
         let args = (
             context,
         );
-        let result = self.bound().call_method("draw_prepare", args, None)?;
+        let result = self.bound().call_method(intern!(py, "draw_prepare"), args, None)?;
         Ok(())
     }
     /// Run before invoke.
@@ -127,7 +128,7 @@ impl<'py> GizmoGroup<'py> {
             context,
             gizmo,
         );
-        let result = self.bound().call_method("invoke_prepare", args, None)?;
+        let result = self.bound().call_method(intern!(py, "invoke_prepare"), args, None)?;
         Ok(())
     }
 }

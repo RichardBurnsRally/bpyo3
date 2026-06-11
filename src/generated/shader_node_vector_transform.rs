@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,29 +24,29 @@ impl<'py> IsNodeInternal<'py> for ShaderNodeVectorTransform<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeVectorTransform<'py> {}
 impl<'py> ShaderNodeVectorTransform<'py> {
     pub fn get_vector_type(&self) -> PyResult<ShaderNodeVectorTransformVectorType> {
-        let x = self.bound().getattr("vector_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vector_type"))?;
         x.extract()
     }
     pub fn set_vector_type(&self, v: ShaderNodeVectorTransformVectorType) -> PyResult<()> {
-        self.bound().setattr("vector_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "vector_type"), v)
     }
     /// Space to convert from.
     pub fn get_convert_from(&self) -> PyResult<ShaderNodeVectorTransformConvertFrom> {
-        let x = self.bound().getattr("convert_from")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "convert_from"))?;
         x.extract()
     }
     /// Space to convert from.
     pub fn set_convert_from(&self, v: ShaderNodeVectorTransformConvertFrom) -> PyResult<()> {
-        self.bound().setattr("convert_from", v)
+        self.bound().setattr(intern!(self.bound().py(), "convert_from"), v)
     }
     /// Space to convert to.
     pub fn get_convert_to(&self) -> PyResult<ShaderNodeVectorTransformConvertTo> {
-        let x = self.bound().getattr("convert_to")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "convert_to"))?;
         x.extract()
     }
     /// Space to convert to.
     pub fn set_convert_to(&self, v: ShaderNodeVectorTransformConvertTo) -> PyResult<()> {
-        self.bound().setattr("convert_to", v)
+        self.bound().setattr(intern!(self.bound().py(), "convert_to"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

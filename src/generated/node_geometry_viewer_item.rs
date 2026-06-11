@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -86,31 +87,31 @@ bpy_struct!(
 );
 impl<'py> NodeGeometryViewerItem<'py> {
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     pub fn get_socket_type(&self) -> PyResult<NodeSocketDataTypeItems> {
-        let x = self.bound().getattr("socket_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "socket_type"))?;
         x.extract()
     }
     pub fn set_socket_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
-        self.bound().setattr("socket_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "socket_type"), v)
     }
     /// Color of the corresponding socket type in the node editor.
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color"))?;
         x.extract()
     }
     /// Remove the item automatically when it is unlinked.
     pub fn get_auto_remove(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("auto_remove")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "auto_remove"))?;
         x.extract()
     }
     /// Remove the item automatically when it is unlinked.
     pub fn set_auto_remove(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("auto_remove", v)
+        self.bound().setattr(intern!(self.bound().py(), "auto_remove"), v)
     }
 }

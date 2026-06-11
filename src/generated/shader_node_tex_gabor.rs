@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,7 +25,7 @@ impl<'py> IsNode<'py> for ShaderNodeTexGabor<'py> {}
 impl<'py> ShaderNodeTexGabor<'py> {
     /// Texture coordinate mapping settings.
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
-        let x = self.bound().getattr("texture_mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_mapping"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.texture_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -32,7 +33,7 @@ impl<'py> ShaderNodeTexGabor<'py> {
     }
     /// Color mapping settings.
     pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
-        let x = self.bound().getattr("color_mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_mapping"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.color_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -40,12 +41,12 @@ impl<'py> ShaderNodeTexGabor<'py> {
     }
     /// The type of Gabor noise to evaluate.
     pub fn get_gabor_type(&self) -> PyResult<ShaderNodeTexGaborGaborType> {
-        let x = self.bound().getattr("gabor_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gabor_type"))?;
         x.extract()
     }
     /// The type of Gabor noise to evaluate.
     pub fn set_gabor_type(&self, v: ShaderNodeTexGaborGaborType) -> PyResult<()> {
-        self.bound().setattr("gabor_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "gabor_type"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

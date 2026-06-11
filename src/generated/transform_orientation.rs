@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -19,19 +20,19 @@ bpy_struct!(
 );
 impl<'py> TransformOrientation<'py> {
     pub fn get_matrix(&self) -> PyResult<[[f32; 3]; 3]> {
-        let x = self.bound().getattr("matrix")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "matrix"))?;
         x.extract()
     }
     pub fn set_matrix(&self, v: [[f32; 3]; 3]) -> PyResult<()> {
-        self.bound().setattr("matrix", v)
+        self.bound().setattr(intern!(self.bound().py(), "matrix"), v)
     }
     /// Name of the custom transform orientation.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Name of the custom transform orientation.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,97 +21,97 @@ bpy_struct!(
 impl<'py> SequencerTimelineOverlay<'py> {
     /// How Waveforms are displayed.
     pub fn get_waveform_display_type(&self) -> PyResult<SequencerTimelineOverlayWaveformDisplayType> {
-        let x = self.bound().getattr("waveform_display_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "waveform_display_type"))?;
         x.extract()
     }
     /// How Waveforms are displayed.
     pub fn set_waveform_display_type(&self, v: SequencerTimelineOverlayWaveformDisplayType) -> PyResult<()> {
-        self.bound().setattr("waveform_display_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "waveform_display_type"), v)
     }
     /// How Waveforms are displayed.
     pub fn get_waveform_display_style(&self) -> PyResult<SequencerTimelineOverlayWaveformDisplayStyle> {
-        let x = self.bound().getattr("waveform_display_style")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "waveform_display_style"))?;
         x.extract()
     }
     /// How Waveforms are displayed.
     pub fn set_waveform_display_style(&self, v: SequencerTimelineOverlayWaveformDisplayStyle) -> PyResult<()> {
-        self.bound().setattr("waveform_display_style", v)
+        self.bound().setattr(intern!(self.bound().py(), "waveform_display_style"), v)
     }
     /// Display strip opacity/volume curve.
     pub fn get_show_fcurves(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_fcurves")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_fcurves"))?;
         x.extract()
     }
     /// Display strip opacity/volume curve.
     pub fn set_show_fcurves(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_fcurves", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_fcurves"), v)
     }
     pub fn get_show_strip_name(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_strip_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_strip_name"))?;
         x.extract()
     }
     pub fn set_show_strip_name(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_strip_name", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_strip_name"), v)
     }
     /// Display path to source file, or name of source data-block.
     pub fn get_show_strip_source(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_strip_source")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_strip_source"))?;
         x.extract()
     }
     /// Display path to source file, or name of source data-block.
     pub fn set_show_strip_source(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_strip_source", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_strip_source"), v)
     }
     pub fn get_show_strip_duration(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_strip_duration")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_strip_duration"))?;
         x.extract()
     }
     pub fn set_show_strip_duration(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_strip_duration", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_strip_duration"), v)
     }
     /// Show vertical grid lines.
     pub fn get_show_grid(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_grid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_grid"))?;
         x.extract()
     }
     /// Show vertical grid lines.
     pub fn set_show_grid(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_grid", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_grid"), v)
     }
     /// Display strip in/out offsets.
     pub fn get_show_strip_offset(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_strip_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_strip_offset"))?;
         x.extract()
     }
     /// Display strip in/out offsets.
     pub fn set_show_strip_offset(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_strip_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_strip_offset"), v)
     }
     /// Show strip thumbnails.
     pub fn get_show_thumbnails(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_thumbnails")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_thumbnails"))?;
         x.extract()
     }
     /// Show strip thumbnails.
     pub fn set_show_thumbnails(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_thumbnails", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_thumbnails"), v)
     }
     /// Display the strip color tags in the sequencer.
     pub fn get_show_strip_tag_color(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_strip_tag_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_strip_tag_color"))?;
         x.extract()
     }
     /// Display the strip color tags in the sequencer.
     pub fn set_show_strip_tag_color(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_strip_tag_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_strip_tag_color"), v)
     }
     /// Display retiming keys on top of strips.
     pub fn get_show_strip_retiming(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_strip_retiming")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_strip_retiming"))?;
         x.extract()
     }
     /// Display retiming keys on top of strips.
     pub fn set_show_strip_retiming(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_strip_retiming", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_strip_retiming"), v)
     }
 }

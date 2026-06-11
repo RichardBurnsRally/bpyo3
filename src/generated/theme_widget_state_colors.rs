@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,115 +22,115 @@ bpy_struct!(
 impl<'py> ThemeWidgetStateColors<'py> {
     /// Color for error items.
     pub fn get_error(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("error")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "error"))?;
         x.extract()
     }
     /// Color for error items.
     pub fn set_error(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("error", v)
+        self.bound().setattr(intern!(self.bound().py(), "error"), v)
     }
     /// Color for warning items.
     pub fn get_warning(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("warning")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "warning"))?;
         x.extract()
     }
     /// Color for warning items.
     pub fn set_warning(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("warning", v)
+        self.bound().setattr(intern!(self.bound().py(), "warning"), v)
     }
     /// Color for informational items.
     pub fn get_info(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("info")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "info"))?;
         x.extract()
     }
     /// Color for informational items.
     pub fn set_info(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("info", v)
+        self.bound().setattr(intern!(self.bound().py(), "info"), v)
     }
     /// Color for successful items.
     pub fn get_success(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("success")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "success"))?;
         x.extract()
     }
     /// Color for successful items.
     pub fn set_success(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("success", v)
+        self.bound().setattr(intern!(self.bound().py(), "success"), v)
     }
     pub fn get_inner_anim(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("inner_anim")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "inner_anim"))?;
         x.extract()
     }
     pub fn set_inner_anim(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("inner_anim", v)
+        self.bound().setattr(intern!(self.bound().py(), "inner_anim"), v)
     }
     pub fn get_inner_anim_sel(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("inner_anim_sel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "inner_anim_sel"))?;
         x.extract()
     }
     pub fn set_inner_anim_sel(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("inner_anim_sel", v)
+        self.bound().setattr(intern!(self.bound().py(), "inner_anim_sel"), v)
     }
     pub fn get_inner_key(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("inner_key")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "inner_key"))?;
         x.extract()
     }
     pub fn set_inner_key(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("inner_key", v)
+        self.bound().setattr(intern!(self.bound().py(), "inner_key"), v)
     }
     pub fn get_inner_key_sel(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("inner_key_sel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "inner_key_sel"))?;
         x.extract()
     }
     pub fn set_inner_key_sel(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("inner_key_sel", v)
+        self.bound().setattr(intern!(self.bound().py(), "inner_key_sel"), v)
     }
     pub fn get_inner_driven(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("inner_driven")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "inner_driven"))?;
         x.extract()
     }
     pub fn set_inner_driven(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("inner_driven", v)
+        self.bound().setattr(intern!(self.bound().py(), "inner_driven"), v)
     }
     pub fn get_inner_driven_sel(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("inner_driven_sel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "inner_driven_sel"))?;
         x.extract()
     }
     pub fn set_inner_driven_sel(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("inner_driven_sel", v)
+        self.bound().setattr(intern!(self.bound().py(), "inner_driven_sel"), v)
     }
     pub fn get_inner_overridden(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("inner_overridden")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "inner_overridden"))?;
         x.extract()
     }
     pub fn set_inner_overridden(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("inner_overridden", v)
+        self.bound().setattr(intern!(self.bound().py(), "inner_overridden"), v)
     }
     pub fn get_inner_overridden_sel(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("inner_overridden_sel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "inner_overridden_sel"))?;
         x.extract()
     }
     pub fn set_inner_overridden_sel(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("inner_overridden_sel", v)
+        self.bound().setattr(intern!(self.bound().py(), "inner_overridden_sel"), v)
     }
     pub fn get_inner_changed(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("inner_changed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "inner_changed"))?;
         x.extract()
     }
     pub fn set_inner_changed(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("inner_changed", v)
+        self.bound().setattr(intern!(self.bound().py(), "inner_changed"), v)
     }
     pub fn get_inner_changed_sel(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("inner_changed_sel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "inner_changed_sel"))?;
         x.extract()
     }
     pub fn set_inner_changed_sel(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("inner_changed_sel", v)
+        self.bound().setattr(intern!(self.bound().py(), "inner_changed_sel"), v)
     }
     pub fn get_blend(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("blend")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blend"))?;
         x.extract()
     }
     pub fn set_blend(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("blend", v)
+        self.bound().setattr(intern!(self.bound().py(), "blend"), v)
     }
 }

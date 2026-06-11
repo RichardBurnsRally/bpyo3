@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -238,114 +239,114 @@ bpy_struct!(
 impl<'py> MaskSplinePoint<'py> {
     /// Coordinates of the first handle.
     pub fn get_handle_left(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("handle_left")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "handle_left"))?;
         x.extract()
     }
     /// Coordinates of the first handle.
     pub fn set_handle_left(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("handle_left", v)
+        self.bound().setattr(intern!(self.bound().py(), "handle_left"), v)
     }
     /// Coordinates of the control point.
     pub fn get_co(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("co")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "co"))?;
         x.extract()
     }
     /// Coordinates of the control point.
     pub fn set_co(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("co", v)
+        self.bound().setattr(intern!(self.bound().py(), "co"), v)
     }
     /// Coordinates of the second handle.
     pub fn get_handle_right(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("handle_right")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "handle_right"))?;
         x.extract()
     }
     /// Coordinates of the second handle.
     pub fn set_handle_right(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("handle_right", v)
+        self.bound().setattr(intern!(self.bound().py(), "handle_right"), v)
     }
     /// Handle type.
     pub fn get_handle_type(&self) -> PyResult<MaskSplinePointHandleType> {
-        let x = self.bound().getattr("handle_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "handle_type"))?;
         x.extract()
     }
     /// Handle type.
     pub fn set_handle_type(&self, v: MaskSplinePointHandleType) -> PyResult<()> {
-        self.bound().setattr("handle_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "handle_type"), v)
     }
     /// Handle type.
     pub fn get_handle_left_type(&self) -> PyResult<MaskSplinePointHandleLeftType> {
-        let x = self.bound().getattr("handle_left_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "handle_left_type"))?;
         x.extract()
     }
     /// Handle type.
     pub fn set_handle_left_type(&self, v: MaskSplinePointHandleLeftType) -> PyResult<()> {
-        self.bound().setattr("handle_left_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "handle_left_type"), v)
     }
     /// Handle type.
     pub fn get_handle_right_type(&self) -> PyResult<MaskSplinePointHandleRightType> {
-        let x = self.bound().getattr("handle_right_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "handle_right_type"))?;
         x.extract()
     }
     /// Handle type.
     pub fn set_handle_right_type(&self, v: MaskSplinePointHandleRightType) -> PyResult<()> {
-        self.bound().setattr("handle_right_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "handle_right_type"), v)
     }
     /// Weight of the point.
     pub fn get_weight(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "weight"))?;
         x.extract()
     }
     /// Weight of the point.
     pub fn set_weight(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("weight", v)
+        self.bound().setattr(intern!(self.bound().py(), "weight"), v)
     }
     /// Selection status of the control point. (Deprecated: use Select Control Point instead).
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     /// Selection status of the control point. (Deprecated: use Select Control Point instead).
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     /// Selection status of the left handle.
     pub fn get_select_left_handle(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select_left_handle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_left_handle"))?;
         x.extract()
     }
     /// Selection status of the left handle.
     pub fn set_select_left_handle(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select_left_handle", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_left_handle"), v)
     }
     /// Selection status of the control point.
     pub fn get_select_control_point(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select_control_point")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_control_point"))?;
         x.extract()
     }
     /// Selection status of the control point.
     pub fn set_select_control_point(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select_control_point", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_control_point"), v)
     }
     /// Selection status of the right handle.
     pub fn get_select_right_handle(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select_right_handle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_right_handle"))?;
         x.extract()
     }
     /// Selection status of the right handle.
     pub fn set_select_right_handle(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select_right_handle", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_right_handle"), v)
     }
     /// Selection status of the Aligned Single handle.
     pub fn get_select_single_handle(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select_single_handle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_single_handle"))?;
         x.extract()
     }
     /// Selection status of the Aligned Single handle.
     pub fn set_select_single_handle(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select_single_handle", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_single_handle"), v)
     }
     pub fn get_parent(&self) -> PyResult<MaskParent<'py>> {
-        let x = self.bound().getattr("parent")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "parent"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.parent: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -353,7 +354,7 @@ impl<'py> MaskSplinePoint<'py> {
     }
     /// Points defining feather.
     pub fn get_feather_points(&self) -> PyResult<BpyPropCollection<'py, MaskSplinePointUW<'py>>> {
-        let x = self.bound().getattr("feather_points")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "feather_points"))?;
         x.extract()
     }
 }

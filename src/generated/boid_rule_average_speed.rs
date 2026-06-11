@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,29 +22,29 @@ impl<'py> IsBoidRule<'py> for BoidRuleAverageSpeed<'py> {}
 impl<'py> BoidRuleAverageSpeed<'py> {
     /// How fast velocity's direction is randomized.
     pub fn get_wander(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("wander")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wander"))?;
         x.extract()
     }
     /// How fast velocity's direction is randomized.
     pub fn set_wander(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("wander", v)
+        self.bound().setattr(intern!(self.bound().py(), "wander"), v)
     }
     /// How much velocity's z-component is kept constant.
     pub fn get_level(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("level")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "level"))?;
         x.extract()
     }
     /// How much velocity's z-component is kept constant.
     pub fn set_level(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("level", v)
+        self.bound().setattr(intern!(self.bound().py(), "level"), v)
     }
     /// Percentage of maximum speed.
     pub fn get_speed(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("speed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "speed"))?;
         x.extract()
     }
     /// Percentage of maximum speed.
     pub fn set_speed(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("speed", v)
+        self.bound().setattr(intern!(self.bound().py(), "speed"), v)
     }
 }

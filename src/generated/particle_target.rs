@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -138,55 +139,55 @@ bpy_struct!(
 impl<'py> ParticleTarget<'py> {
     /// Particle target name.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// The object that has the target particle system (empty if same object).
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object"))?;
         x.extract()
     }
     /// The object that has the target particle system (empty if same object).
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("object", v)
+        self.bound().setattr(intern!(self.bound().py(), "object"), v)
     }
     /// The index of particle system on the target object.
     pub fn get_system(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("system")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "system"))?;
         x.extract()
     }
     /// The index of particle system on the target object.
     pub fn set_system(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("system", v)
+        self.bound().setattr(intern!(self.bound().py(), "system"), v)
     }
     pub fn get_time(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("time")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "time"))?;
         x.extract()
     }
     pub fn set_time(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("time", v)
+        self.bound().setattr(intern!(self.bound().py(), "time"), v)
     }
     pub fn get_duration(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("duration")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "duration"))?;
         x.extract()
     }
     pub fn set_duration(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("duration", v)
+        self.bound().setattr(intern!(self.bound().py(), "duration"), v)
     }
     /// Keyed particles target is valid.
     pub fn get_is_valid(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_valid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_valid"))?;
         x.extract()
     }
     /// Keyed particles target is valid.
     pub fn set_is_valid(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_valid", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_valid"), v)
     }
     pub fn get_alliance(&self) -> PyResult<ParticleTargetAlliance> {
-        let x = self.bound().getattr("alliance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "alliance"))?;
         x.extract()
     }
     pub fn set_alliance(&self, v: ParticleTargetAlliance) -> PyResult<()> {
-        self.bound().setattr("alliance", v)
+        self.bound().setattr(intern!(self.bound().py(), "alliance"), v)
     }
 }

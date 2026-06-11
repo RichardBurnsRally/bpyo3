@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -51,11 +52,11 @@ bpy_struct!(
 );
 impl<'py> NodesModifierWarning<'py> {
     pub fn get_message(&self) -> PyResult<String> {
-        let x = self.bound().getattr("message")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "message"))?;
         x.extract()
     }
     pub fn get_type(&self) -> PyResult<NodeWarningTypeItems> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
 }

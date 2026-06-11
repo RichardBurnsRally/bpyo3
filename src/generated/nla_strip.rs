@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -527,286 +528,286 @@ bpy_struct!(
 );
 impl<'py> NlaStrip<'py> {
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Type of NLA Strip.
     pub fn get_type(&self) -> PyResult<NlaStripType> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Action to take for gaps past the strip extents.
     pub fn get_extrapolation(&self) -> PyResult<NlaStripExtrapolation> {
-        let x = self.bound().getattr("extrapolation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "extrapolation"))?;
         x.extract()
     }
     /// Action to take for gaps past the strip extents.
     pub fn set_extrapolation(&self, v: NlaStripExtrapolation) -> PyResult<()> {
-        self.bound().setattr("extrapolation", v)
+        self.bound().setattr(intern!(self.bound().py(), "extrapolation"), v)
     }
     /// Method used for combining strip's result with accumulated result.
     pub fn get_blend_type(&self) -> PyResult<NlaStripBlendType> {
-        let x = self.bound().getattr("blend_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blend_type"))?;
         x.extract()
     }
     /// Method used for combining strip's result with accumulated result.
     pub fn set_blend_type(&self, v: NlaStripBlendType) -> PyResult<()> {
-        self.bound().setattr("blend_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "blend_type"), v)
     }
     pub fn get_frame_start(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frame_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_start"))?;
         x.extract()
     }
     pub fn set_frame_start(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("frame_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_start"), v)
     }
     pub fn get_frame_end(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frame_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_end"))?;
         x.extract()
     }
     pub fn set_frame_end(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("frame_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_end"), v)
     }
     /// Same as frame_start, except that any value can be set, including ones that create an invalid state.
     pub fn get_frame_start_raw(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frame_start_raw")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_start_raw"))?;
         x.extract()
     }
     /// Same as frame_start, except that any value can be set, including ones that create an invalid state.
     pub fn set_frame_start_raw(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("frame_start_raw", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_start_raw"), v)
     }
     /// Same as frame_end, except that any value can be set, including ones that create an invalid state.
     pub fn get_frame_end_raw(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frame_end_raw")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_end_raw"))?;
         x.extract()
     }
     /// Same as frame_end, except that any value can be set, including ones that create an invalid state.
     pub fn set_frame_end_raw(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("frame_end_raw", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_end_raw"), v)
     }
     /// Start frame of the NLA strip. Note: changing this value also updates the value of the strip's end frame. If only the start frame should be changed, see the "frame_start" property instead..
     pub fn get_frame_start_ui(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frame_start_ui")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_start_ui"))?;
         x.extract()
     }
     /// Start frame of the NLA strip. Note: changing this value also updates the value of the strip's end frame. If only the start frame should be changed, see the "frame_start" property instead..
     pub fn set_frame_start_ui(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("frame_start_ui", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_start_ui"), v)
     }
     /// End frame of the NLA strip. Note: changing this value also updates the value of the strip's repeats or its action's end frame. If only the end frame should be changed, see the "frame_end" property instead..
     pub fn get_frame_end_ui(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frame_end_ui")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_end_ui"))?;
         x.extract()
     }
     /// End frame of the NLA strip. Note: changing this value also updates the value of the strip's repeats or its action's end frame. If only the end frame should be changed, see the "frame_end" property instead..
     pub fn set_frame_end_ui(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("frame_end_ui", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_end_ui"), v)
     }
     /// Number of frames at start of strip to fade in influence.
     pub fn get_blend_in(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("blend_in")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blend_in"))?;
         x.extract()
     }
     /// Number of frames at start of strip to fade in influence.
     pub fn set_blend_in(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("blend_in", v)
+        self.bound().setattr(intern!(self.bound().py(), "blend_in"), v)
     }
     pub fn get_blend_out(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("blend_out")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blend_out"))?;
         x.extract()
     }
     pub fn set_blend_out(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("blend_out", v)
+        self.bound().setattr(intern!(self.bound().py(), "blend_out"), v)
     }
     /// Number of frames for Blending In/Out is automatically determined from overlapping strips.
     pub fn get_use_auto_blend(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_auto_blend")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_auto_blend"))?;
         x.extract()
     }
     /// Number of frames for Blending In/Out is automatically determined from overlapping strips.
     pub fn set_use_auto_blend(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_auto_blend", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_auto_blend"), v)
     }
     /// Action referenced by this strip.
     pub fn get_action(&self) -> PyResult<Option<Action<'py>>> {
-        let x = self.bound().getattr("action")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "action"))?;
         x.extract()
     }
     /// Action referenced by this strip.
     pub fn set_action(&self, v: Option<&Action<'py>>) -> PyResult<()> {
-        self.bound().setattr("action", v)
+        self.bound().setattr(intern!(self.bound().py(), "action"), v)
     }
     /// A number that identifies which sub-set of the Action is considered to be for this NLA strip.
     pub fn get_action_slot_handle(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("action_slot_handle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "action_slot_handle"))?;
         x.extract()
     }
     /// A number that identifies which sub-set of the Action is considered to be for this NLA strip.
     pub fn set_action_slot_handle(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("action_slot_handle", v)
+        self.bound().setattr(intern!(self.bound().py(), "action_slot_handle"), v)
     }
     /// The identifier of the most recently assigned action slot. The slot identifies which sub-set of the Action is considered to be for this strip, and its identifier is used to find the right slot when assigning an Action..
     pub fn get_last_slot_identifier(&self) -> PyResult<String> {
-        let x = self.bound().getattr("last_slot_identifier")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "last_slot_identifier"))?;
         x.extract()
     }
     /// The identifier of the most recently assigned action slot. The slot identifies which sub-set of the Action is considered to be for this strip, and its identifier is used to find the right slot when assigning an Action..
     pub fn set_last_slot_identifier(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("last_slot_identifier", v)
+        self.bound().setattr(intern!(self.bound().py(), "last_slot_identifier"), v)
     }
     /// The slot identifies which sub-set of the Action is considered to be for this strip, and its name is used to find the right slot when assigning another Action.
     pub fn get_action_slot(&self) -> PyResult<Option<ActionSlot<'py>>> {
-        let x = self.bound().getattr("action_slot")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "action_slot"))?;
         x.extract()
     }
     /// The slot identifies which sub-set of the Action is considered to be for this strip, and its name is used to find the right slot when assigning another Action.
     pub fn set_action_slot(&self, v: Option<&ActionSlot<'py>>) -> PyResult<()> {
-        self.bound().setattr("action_slot", v)
+        self.bound().setattr(intern!(self.bound().py(), "action_slot"), v)
     }
     /// The list of action slots suitable for this NLA strip.
     pub fn get_action_suitable_slots(&self) -> PyResult<BpyPropCollection<'py, ActionSlot<'py>>> {
-        let x = self.bound().getattr("action_suitable_slots")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "action_suitable_slots"))?;
         x.extract()
     }
     /// First frame from action to use.
     pub fn get_action_frame_start(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("action_frame_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "action_frame_start"))?;
         x.extract()
     }
     /// First frame from action to use.
     pub fn set_action_frame_start(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("action_frame_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "action_frame_start"), v)
     }
     /// Last frame from action to use.
     pub fn get_action_frame_end(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("action_frame_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "action_frame_end"))?;
         x.extract()
     }
     /// Last frame from action to use.
     pub fn set_action_frame_end(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("action_frame_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "action_frame_end"), v)
     }
     /// Number of times to repeat the action range.
     pub fn get_repeat(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("repeat")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "repeat"))?;
         x.extract()
     }
     /// Number of times to repeat the action range.
     pub fn set_repeat(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("repeat", v)
+        self.bound().setattr(intern!(self.bound().py(), "repeat"), v)
     }
     /// Scaling factor for action.
     pub fn get_scale(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scale"))?;
         x.extract()
     }
     /// Scaling factor for action.
     pub fn set_scale(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "scale"), v)
     }
     /// F-Curves for controlling the strip's influence and timing.
     pub fn get_fcurves(&self) -> PyResult<NlaStripFCurves<'py>> {
-        let x = self.bound().getattr("fcurves")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fcurves"))?;
         x.extract()
     }
     /// Modifiers affecting all the F-Curves in the referenced Action.
     pub fn get_modifiers(&self) -> PyResult<BpyPropCollection<'py, SomeFModifier<'py>>> {
-        let x = self.bound().getattr("modifiers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "modifiers"))?;
         x.extract()
     }
     /// NLA Strips that this strip acts as a container for (if it is of type Meta).
     pub fn get_strips(&self) -> PyResult<BpyPropCollection<'py, NlaStrip<'py>>> {
-        let x = self.bound().getattr("strips")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "strips"))?;
         x.extract()
     }
     /// Amount the strip contributes to the current result.
     pub fn get_influence(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("influence")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "influence"))?;
         x.extract()
     }
     /// Amount the strip contributes to the current result.
     pub fn set_influence(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("influence", v)
+        self.bound().setattr(intern!(self.bound().py(), "influence"), v)
     }
     /// Frame of referenced Action to evaluate.
     pub fn get_strip_time(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("strip_time")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "strip_time"))?;
         x.extract()
     }
     /// Frame of referenced Action to evaluate.
     pub fn set_strip_time(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("strip_time", v)
+        self.bound().setattr(intern!(self.bound().py(), "strip_time"), v)
     }
     /// Influence setting is controlled by an F-Curve rather than automatically determined.
     pub fn get_use_animated_influence(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_animated_influence")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_animated_influence"))?;
         x.extract()
     }
     /// Influence setting is controlled by an F-Curve rather than automatically determined.
     pub fn set_use_animated_influence(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_animated_influence", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_animated_influence"), v)
     }
     /// Strip time is controlled by an F-Curve rather than automatically determined.
     pub fn get_use_animated_time(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_animated_time")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_animated_time"))?;
         x.extract()
     }
     /// Strip time is controlled by an F-Curve rather than automatically determined.
     pub fn set_use_animated_time(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_animated_time", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_animated_time"), v)
     }
     /// Cycle the animated time within the action start and end.
     pub fn get_use_animated_time_cyclic(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_animated_time_cyclic")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_animated_time_cyclic"))?;
         x.extract()
     }
     /// Cycle the animated time within the action start and end.
     pub fn set_use_animated_time_cyclic(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_animated_time_cyclic", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_animated_time_cyclic"), v)
     }
     /// NLA Strip is active.
     pub fn get_active(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// NLA Strip is selected.
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     /// NLA Strip is selected.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     /// Disable NLA Strip evaluation.
     pub fn get_mute(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("mute")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mute"))?;
         x.extract()
     }
     /// Disable NLA Strip evaluation.
     pub fn set_mute(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("mute", v)
+        self.bound().setattr(intern!(self.bound().py(), "mute"), v)
     }
     /// NLA Strip is played back in reverse order (only when timing is automatically determined).
     pub fn get_use_reverse(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_reverse")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_reverse"))?;
         x.extract()
     }
     /// NLA Strip is played back in reverse order (only when timing is automatically determined).
     pub fn set_use_reverse(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_reverse", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_reverse"), v)
     }
     /// Update range of frames referenced from action after tweaking strip and its keyframes.
     pub fn get_use_sync_length(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_sync_length")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_sync_length"))?;
         x.extract()
     }
     /// Update range of frames referenced from action after tweaking strip and its keyframes.
     pub fn set_use_sync_length(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_sync_length", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_sync_length"), v)
     }
 }

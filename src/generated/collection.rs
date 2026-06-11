@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -239,131 +240,131 @@ impl<'py> IsID<'py> for Collection<'py> {}
 impl<'py> Collection<'py> {
     /// Offset from the origin to use when instancing.
     pub fn get_instance_offset(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("instance_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "instance_offset"))?;
         x.extract()
     }
     /// Offset from the origin to use when instancing.
     pub fn set_instance_offset(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("instance_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "instance_offset"), v)
     }
     /// Objects that are directly in this collection.
     pub fn get_objects(&self) -> PyResult<CollectionObjects<'py>> {
-        let x = self.bound().getattr("objects")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "objects"))?;
         x.extract()
     }
     /// Objects that are in this collection and its child collections.
     pub fn get_all_objects(&self) -> PyResult<BpyPropCollection<'py, Object<'py>>> {
-        let x = self.bound().getattr("all_objects")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "all_objects"))?;
         x.extract()
     }
     /// Collections that are immediate children of this collection.
     pub fn get_children(&self) -> PyResult<CollectionChildren<'py>> {
-        let x = self.bound().getattr("children")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "children"))?;
         x.extract()
     }
     /// Objects of the collection with their parent-collection-specific settings.
     pub fn get_collection_objects(&self) -> PyResult<BpyPropCollection<'py, CollectionObject<'py>>> {
-        let x = self.bound().getattr("collection_objects")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "collection_objects"))?;
         x.extract()
     }
     /// Children collections with their parent-collection-specific settings.
     pub fn get_collection_children(&self) -> PyResult<BpyPropCollection<'py, CollectionChild<'py>>> {
-        let x = self.bound().getattr("collection_children")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "collection_children"))?;
         x.extract()
     }
     /// Export Handlers configured for the collection.
     pub fn get_exporters(&self) -> PyResult<CollectionExports<'py>> {
-        let x = self.bound().getattr("exporters")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "exporters"))?;
         x.extract()
     }
     /// Active index in the exporters list.
     pub fn get_active_exporter_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_exporter_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_exporter_index"))?;
         x.extract()
     }
     /// Active index in the exporters list.
     pub fn set_active_exporter_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_exporter_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_exporter_index"), v)
     }
     /// Disable selection in viewport.
     pub fn get_hide_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide_select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide_select"))?;
         x.extract()
     }
     /// Disable selection in viewport.
     pub fn set_hide_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide_select", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide_select"), v)
     }
     /// Globally disable in viewports.
     pub fn get_hide_viewport(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide_viewport")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide_viewport"))?;
         x.extract()
     }
     /// Globally disable in viewports.
     pub fn set_hide_viewport(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide_viewport", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide_viewport"), v)
     }
     /// Globally disable in renders.
     pub fn get_hide_render(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide_render")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide_render"))?;
         x.extract()
     }
     /// Globally disable in renders.
     pub fn set_hide_render(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide_render", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide_render"), v)
     }
     /// How to use this collection in Line Art calculation.
     pub fn get_lineart_usage(&self) -> PyResult<CollectionLineartUsage> {
-        let x = self.bound().getattr("lineart_usage")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lineart_usage"))?;
         x.extract()
     }
     /// How to use this collection in Line Art calculation.
     pub fn set_lineart_usage(&self, v: CollectionLineartUsage) -> PyResult<()> {
-        self.bound().setattr("lineart_usage", v)
+        self.bound().setattr(intern!(self.bound().py(), "lineart_usage"), v)
     }
     /// Use custom intersection mask for faces in this collection.
     pub fn get_lineart_use_intersection_mask(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lineart_use_intersection_mask")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lineart_use_intersection_mask"))?;
         x.extract()
     }
     /// Use custom intersection mask for faces in this collection.
     pub fn set_lineart_use_intersection_mask(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lineart_use_intersection_mask", v)
+        self.bound().setattr(intern!(self.bound().py(), "lineart_use_intersection_mask"), v)
     }
     /// Intersection generated by this collection will have this mask value.
     pub fn get_lineart_intersection_mask(&self) -> PyResult<[bool; 8]> {
-        let x = self.bound().getattr("lineart_intersection_mask")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lineart_intersection_mask"))?;
         x.extract()
     }
     /// Intersection generated by this collection will have this mask value.
     pub fn set_lineart_intersection_mask(&self, v: [bool; 8]) -> PyResult<()> {
-        self.bound().setattr("lineart_intersection_mask", v)
+        self.bound().setattr(intern!(self.bound().py(), "lineart_intersection_mask"), v)
     }
     /// The intersection line will be included into the object with the higher intersection priority value.
     pub fn get_lineart_intersection_priority(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("lineart_intersection_priority")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lineart_intersection_priority"))?;
         x.extract()
     }
     /// The intersection line will be included into the object with the higher intersection priority value.
     pub fn set_lineart_intersection_priority(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("lineart_intersection_priority", v)
+        self.bound().setattr(intern!(self.bound().py(), "lineart_intersection_priority"), v)
     }
     /// Assign intersection priority value for this collection.
     pub fn get_use_lineart_intersection_priority(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_lineart_intersection_priority")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_lineart_intersection_priority"))?;
         x.extract()
     }
     /// Assign intersection priority value for this collection.
     pub fn set_use_lineart_intersection_priority(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_lineart_intersection_priority", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_lineart_intersection_priority"), v)
     }
     /// Color tag for a collection.
     pub fn get_color_tag(&self) -> PyResult<CollectionColorItems> {
-        let x = self.bound().getattr("color_tag")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_tag"))?;
         x.extract()
     }
     /// Color tag for a collection.
     pub fn set_color_tag(&self, v: CollectionColorItems) -> PyResult<()> {
-        self.bound().setattr("color_tag", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_tag"), v)
     }
 }

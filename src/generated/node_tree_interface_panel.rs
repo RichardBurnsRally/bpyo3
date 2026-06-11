@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,39 +23,39 @@ impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfacePanel<'py> {}
 impl<'py> NodeTreeInterfacePanel<'py> {
     /// Panel name.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Panel name.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Panel description.
     pub fn get_description(&self) -> PyResult<String> {
-        let x = self.bound().getattr("description")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "description"))?;
         x.extract()
     }
     /// Panel description.
     pub fn set_description(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("description", v)
+        self.bound().setattr(intern!(self.bound().py(), "description"), v)
     }
     /// Panel is closed by default on new nodes.
     pub fn get_default_closed(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("default_closed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "default_closed"))?;
         x.extract()
     }
     /// Panel is closed by default on new nodes.
     pub fn set_default_closed(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("default_closed", v)
+        self.bound().setattr(intern!(self.bound().py(), "default_closed"), v)
     }
     /// Items in the node panel.
     pub fn get_interface_items(&self) -> PyResult<BpyPropCollection<'py, SomeNodeTreeInterfaceItem<'py>>> {
-        let x = self.bound().getattr("interface_items")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "interface_items"))?;
         x.extract()
     }
     /// Unique identifier for this panel within this node tree.
     pub fn get_persistent_uid(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("persistent_uid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "persistent_uid"))?;
         x.extract()
     }
 }

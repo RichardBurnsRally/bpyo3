@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,38 +23,38 @@ impl<'py> IsShaderFx<'py> for ShaderFxSwirl<'py> {}
 impl<'py> ShaderFxSwirl<'py> {
     /// Radius to apply.
     pub fn get_radius(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "radius"))?;
         x.extract()
     }
     /// Radius to apply.
     pub fn set_radius(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "radius"), v)
     }
     /// Angle of rotation.
     pub fn get_angle(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("angle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "angle"))?;
         x.extract()
     }
     /// Angle of rotation.
     pub fn set_angle(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("angle", v)
+        self.bound().setattr(intern!(self.bound().py(), "angle"), v)
     }
     /// Make image transparent outside of radius.
     pub fn get_use_transparent(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_transparent")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_transparent"))?;
         x.extract()
     }
     /// Make image transparent outside of radius.
     pub fn set_use_transparent(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_transparent", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_transparent"), v)
     }
     /// Object to determine center location.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object"))?;
         x.extract()
     }
     /// Object to determine center location.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("object", v)
+        self.bound().setattr(intern!(self.bound().py(), "object"), v)
     }
 }

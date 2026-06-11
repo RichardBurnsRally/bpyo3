@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,20 +24,20 @@ impl<'py> IsNodeInternal<'py> for ShaderNodeMath<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeMath<'py> {}
 impl<'py> ShaderNodeMath<'py> {
     pub fn get_operation(&self) -> PyResult<NodeMathItems> {
-        let x = self.bound().getattr("operation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "operation"))?;
         x.extract()
     }
     pub fn set_operation(&self, v: NodeMathItems) -> PyResult<()> {
-        self.bound().setattr("operation", v)
+        self.bound().setattr(intern!(self.bound().py(), "operation"), v)
     }
     /// Clamp result of the node to 0.0 to 1.0 range.
     pub fn get_use_clamp(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_clamp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_clamp"))?;
         x.extract()
     }
     /// Clamp result of the node to 0.0 to 1.0 range.
     pub fn set_use_clamp(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_clamp", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_clamp"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,12 +22,12 @@ bpy_struct!(
 impl<'py> MovieTrackingTracks<'py> {
     /// Active track in this tracking data object. Deprecated, use objects[name].tracks.active.
     pub fn get_active(&self) -> PyResult<Option<MovieTrackingTrack<'py>>> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// Active track in this tracking data object. Deprecated, use objects[name].tracks.active.
     pub fn set_active(&self, v: Option<&MovieTrackingTrack<'py>>) -> PyResult<()> {
-        self.bound().setattr("active", v)
+        self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
     /// Create new motion track in this movie clip.
     pub fn new(
@@ -40,12 +41,12 @@ impl<'py> MovieTrackingTracks<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = name {
-            kwargs.set_item("name", v)?;
+            kwargs.set_item(intern!(py, "name"), v)?;
         }
         if let Some(v) = frame {
-            kwargs.set_item("frame", v)?;
+            kwargs.set_item(intern!(py, "frame"), v)?;
         }
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

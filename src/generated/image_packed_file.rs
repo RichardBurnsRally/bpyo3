@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -73,25 +74,25 @@ bpy_struct!(
 );
 impl<'py> ImagePackedFile<'py> {
     pub fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
-        let x = self.bound().getattr("packed_file")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "packed_file"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.packed_file: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_filepath(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filepath")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filepath"))?;
         x.extract()
     }
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filepath", v)
+        self.bound().setattr(intern!(self.bound().py(), "filepath"), v)
     }
     pub fn get_view(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("view")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "view"))?;
         x.extract()
     }
     pub fn get_tile_number(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("tile_number")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tile_number"))?;
         x.extract()
     }
     /// Save the packed file to its filepath.
@@ -102,7 +103,7 @@ impl<'py> ImagePackedFile<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("save", args, None)?;
+        let result = self.bound().call_method(intern!(py, "save"), args, None)?;
         Ok(())
     }
 }

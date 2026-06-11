@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,30 +25,30 @@ impl<'py> IsNode<'py> for ShaderNodeTangent<'py> {}
 impl<'py> ShaderNodeTangent<'py> {
     /// Method to use for the tangent.
     pub fn get_direction_type(&self) -> PyResult<ShaderNodeTangentDirectionType> {
-        let x = self.bound().getattr("direction_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "direction_type"))?;
         x.extract()
     }
     /// Method to use for the tangent.
     pub fn set_direction_type(&self, v: ShaderNodeTangentDirectionType) -> PyResult<()> {
-        self.bound().setattr("direction_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "direction_type"), v)
     }
     /// Axis for radial tangents.
     pub fn get_axis(&self) -> PyResult<ShaderNodeTangentAxis> {
-        let x = self.bound().getattr("axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "axis"))?;
         x.extract()
     }
     /// Axis for radial tangents.
     pub fn set_axis(&self, v: ShaderNodeTangentAxis) -> PyResult<()> {
-        self.bound().setattr("axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "axis"), v)
     }
     /// UV Map for tangent generated from UV.
     pub fn get_uv_map(&self) -> PyResult<String> {
-        let x = self.bound().getattr("uv_map")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "uv_map"))?;
         x.extract()
     }
     /// UV Map for tangent generated from UV.
     pub fn set_uv_map(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("uv_map", v)
+        self.bound().setattr(intern!(self.bound().py(), "uv_map"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

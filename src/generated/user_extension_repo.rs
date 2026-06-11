@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -178,115 +179,115 @@ bpy_struct!(
 impl<'py> UserExtensionRepo<'py> {
     /// Unique repository name.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Unique repository name.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Unique module identifier.
     pub fn get_module(&self) -> PyResult<String> {
-        let x = self.bound().getattr("module")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "module"))?;
         x.extract()
     }
     /// Unique module identifier.
     pub fn set_module(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("module", v)
+        self.bound().setattr(intern!(self.bound().py(), "module"), v)
     }
     /// The local directory containing extensions.
     pub fn get_custom_directory(&self) -> PyResult<String> {
-        let x = self.bound().getattr("custom_directory")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "custom_directory"))?;
         x.extract()
     }
     /// The local directory containing extensions.
     pub fn set_custom_directory(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("custom_directory", v)
+        self.bound().setattr(intern!(self.bound().py(), "custom_directory"), v)
     }
     /// The local directory containing extensions.
     pub fn get_directory(&self) -> PyResult<String> {
-        let x = self.bound().getattr("directory")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "directory"))?;
         x.extract()
     }
     /// Remote URL to the extension repository, the file-system may be referenced using the file URI scheme: "file://".
     pub fn get_remote_url(&self) -> PyResult<String> {
-        let x = self.bound().getattr("remote_url")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "remote_url"))?;
         x.extract()
     }
     /// Remote URL to the extension repository, the file-system may be referenced using the file URI scheme: "file://".
     pub fn set_remote_url(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("remote_url", v)
+        self.bound().setattr(intern!(self.bound().py(), "remote_url"), v)
     }
     /// Personal access token, may be required by some repositories.
     pub fn get_access_token(&self) -> PyResult<String> {
-        let x = self.bound().getattr("access_token")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "access_token"))?;
         x.extract()
     }
     /// Personal access token, may be required by some repositories.
     pub fn set_access_token(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("access_token", v)
+        self.bound().setattr(intern!(self.bound().py(), "access_token"), v)
     }
     /// Select if the repository is in a user managed or system provided directory.
     pub fn get_source(&self) -> PyResult<UserExtensionRepoSource> {
-        let x = self.bound().getattr("source")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "source"))?;
         x.extract()
     }
     /// Select if the repository is in a user managed or system provided directory.
     pub fn set_source(&self, v: UserExtensionRepoSource) -> PyResult<()> {
-        self.bound().setattr("source", v)
+        self.bound().setattr(intern!(self.bound().py(), "source"), v)
     }
     /// Downloaded package files are deleted after installation.
     pub fn get_use_cache(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_cache")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_cache"))?;
         x.extract()
     }
     /// Downloaded package files are deleted after installation.
     pub fn set_use_cache(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_cache", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_cache"), v)
     }
     /// Enable the repository.
     pub fn get_enabled(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("enabled")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "enabled"))?;
         x.extract()
     }
     /// Enable the repository.
     pub fn set_enabled(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("enabled", v)
+        self.bound().setattr(intern!(self.bound().py(), "enabled"), v)
     }
     /// Allow Blender to check for updates upon launch.
     pub fn get_use_sync_on_startup(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_sync_on_startup")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_sync_on_startup"))?;
         x.extract()
     }
     /// Allow Blender to check for updates upon launch.
     pub fn set_use_sync_on_startup(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_sync_on_startup", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_sync_on_startup"), v)
     }
     /// Repository requires an access token.
     pub fn get_use_access_token(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_access_token")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_access_token"))?;
         x.extract()
     }
     /// Repository requires an access token.
     pub fn set_use_access_token(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_access_token", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_access_token"), v)
     }
     /// Manually set the path for extensions to be stored. When disabled a user's extensions directory is created..
     pub fn get_use_custom_directory(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_custom_directory")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_custom_directory"))?;
         x.extract()
     }
     /// Manually set the path for extensions to be stored. When disabled a user's extensions directory is created..
     pub fn set_use_custom_directory(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_custom_directory", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_custom_directory"), v)
     }
     /// Synchronize the repository with a remote URL.
     pub fn get_use_remote_url(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_remote_url")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_remote_url"))?;
         x.extract()
     }
     /// Synchronize the repository with a remote URL.
     pub fn set_use_remote_url(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_remote_url", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_remote_url"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,92 +23,92 @@ impl<'py> IsShaderFx<'py> for ShaderFxGlow<'py> {}
 impl<'py> ShaderFxGlow<'py> {
     /// Color used for generated glow.
     pub fn get_glow_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("glow_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "glow_color"))?;
         x.extract()
     }
     /// Color used for generated glow.
     pub fn set_glow_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("glow_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "glow_color"), v)
     }
     /// Effect Opacity.
     pub fn get_opacity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("opacity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "opacity"))?;
         x.extract()
     }
     /// Effect Opacity.
     pub fn set_opacity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("opacity", v)
+        self.bound().setattr(intern!(self.bound().py(), "opacity"), v)
     }
     /// Color selected to apply glow.
     pub fn get_select_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("select_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_color"))?;
         x.extract()
     }
     /// Color selected to apply glow.
     pub fn set_select_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("select_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_color"), v)
     }
     /// Glow mode.
     pub fn get_mode(&self) -> PyResult<ShaderFxGlowMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// Glow mode.
     pub fn set_mode(&self, v: ShaderFxGlowMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
     /// Limit to select color for glow effect.
     pub fn get_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "threshold"))?;
         x.extract()
     }
     /// Limit to select color for glow effect.
     pub fn set_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "threshold"), v)
     }
     /// Size of the effect.
     pub fn get_size(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "size"))?;
         x.extract()
     }
     /// Size of the effect.
     pub fn set_size(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("size", v)
+        self.bound().setattr(intern!(self.bound().py(), "size"), v)
     }
     /// Number of Blur Samples.
     pub fn get_samples(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("samples")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "samples"))?;
         x.extract()
     }
     /// Number of Blur Samples.
     pub fn set_samples(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("samples", v)
+        self.bound().setattr(intern!(self.bound().py(), "samples"), v)
     }
     /// Glow only areas with alpha (not supported with Regular blend mode).
     pub fn get_use_glow_under(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_glow_under")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_glow_under"))?;
         x.extract()
     }
     /// Glow only areas with alpha (not supported with Regular blend mode).
     pub fn set_use_glow_under(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_glow_under", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_glow_under"), v)
     }
     /// Rotation of the effect.
     pub fn get_rotation(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("rotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation"))?;
         x.extract()
     }
     /// Rotation of the effect.
     pub fn set_rotation(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("rotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation"), v)
     }
     /// Blend mode.
     pub fn get_blend_mode(&self) -> PyResult<ShaderFxGlowBlendMode> {
-        let x = self.bound().getattr("blend_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blend_mode"))?;
         x.extract()
     }
     /// Blend mode.
     pub fn set_blend_mode(&self, v: ShaderFxGlowBlendMode) -> PyResult<()> {
-        self.bound().setattr("blend_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "blend_mode"), v)
     }
 }

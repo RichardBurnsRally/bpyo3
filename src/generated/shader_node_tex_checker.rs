@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,7 +25,7 @@ impl<'py> IsNode<'py> for ShaderNodeTexChecker<'py> {}
 impl<'py> ShaderNodeTexChecker<'py> {
     /// Texture coordinate mapping settings.
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
-        let x = self.bound().getattr("texture_mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_mapping"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.texture_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -32,7 +33,7 @@ impl<'py> ShaderNodeTexChecker<'py> {
     }
     /// Color mapping settings.
     pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
-        let x = self.bound().getattr("color_mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_mapping"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.color_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

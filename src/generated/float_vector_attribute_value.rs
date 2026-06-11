@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -78,11 +79,11 @@ bpy_struct!(
 impl<'py> FloatVectorAttributeValue<'py> {
     /// 3D vector.
     pub fn get_vector(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("vector")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vector"))?;
         x.extract()
     }
     /// 3D vector.
     pub fn set_vector(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("vector", v)
+        self.bound().setattr(intern!(self.bound().py(), "vector"), v)
     }
 }

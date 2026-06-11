@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,38 +24,38 @@ impl<'py> IsNodeInternal<'py> for CompositorNodeOutputFile<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeOutputFile<'py> {}
 impl<'py> CompositorNodeOutputFile<'py> {
     pub fn get_file_output_items(&self) -> PyResult<NodeCompositorFileOutputItems<'py>> {
-        let x = self.bound().getattr("file_output_items")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "file_output_items"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn get_active_item_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_item_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_item_index"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn set_active_item_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_item_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_item_index"), v)
     }
     /// The directory where the image will be written.
     pub fn get_directory(&self) -> PyResult<String> {
-        let x = self.bound().getattr("directory")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "directory"))?;
         x.extract()
     }
     /// The directory where the image will be written.
     pub fn set_directory(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("directory", v)
+        self.bound().setattr(intern!(self.bound().py(), "directory"), v)
     }
     /// The base name of the file. Other information might be included in the final file name depending on the node options.
     pub fn get_file_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("file_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "file_name"))?;
         x.extract()
     }
     /// The base name of the file. Other information might be included in the final file name depending on the node options.
     pub fn set_file_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("file_name", v)
+        self.bound().setattr(intern!(self.bound().py(), "file_name"), v)
     }
     pub fn get_format(&self) -> PyResult<ImageFormatSettings<'py>> {
-        let x = self.bound().getattr("format")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "format"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.format: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -62,12 +63,12 @@ impl<'py> CompositorNodeOutputFile<'py> {
     }
     /// Apply render part of display transform when saving byte image.
     pub fn get_save_as_render(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("save_as_render")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "save_as_render"))?;
         x.extract()
     }
     /// Apply render part of display transform when saving byte image.
     pub fn set_save_as_render(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("save_as_render", v)
+        self.bound().setattr(intern!(self.bound().py(), "save_as_render"), v)
     }
     pub fn update(
         &self,
@@ -76,7 +77,7 @@ impl<'py> CompositorNodeOutputFile<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
 }

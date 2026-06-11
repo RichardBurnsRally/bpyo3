@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -65,25 +66,25 @@ bpy_struct!(
 impl<'py> KeyConfig<'py> {
     /// Name of the key configuration.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Name of the key configuration.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Key maps configured as part of this configuration.
     pub fn get_keymaps(&self) -> PyResult<KeyMaps<'py>> {
-        let x = self.bound().getattr("keymaps")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keymaps"))?;
         x.extract()
     }
     /// Indicates that a keyconfig was defined by the user.
     pub fn get_is_user_defined(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_user_defined")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_user_defined"))?;
         x.extract()
     }
     pub fn get_preferences(&self) -> PyResult<KeyConfigPreferences<'py>> {
-        let x = self.bound().getattr("preferences")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preferences"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.preferences: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

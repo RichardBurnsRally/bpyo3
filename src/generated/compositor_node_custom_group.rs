@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,14 +24,14 @@ impl<'py> IsNodeInternal<'py> for CompositorNodeCustomGroup<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeCustomGroup<'py> {}
 impl<'py> CompositorNodeCustomGroup<'py> {
     pub fn get_node_tree(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
-        let x = self.bound().getattr("node_tree")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "node_tree"))?;
         x.extract()
     }
     pub fn set_node_tree<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNodeTree<'py>,
     {
-        self.bound().setattr("node_tree", v.map(|x| x.bound()))
+        self.bound().setattr(intern!(self.bound().py(), "node_tree"), v.map(|x| x.bound()))
     }
     pub fn update(
         &self,
@@ -39,7 +40,7 @@ impl<'py> CompositorNodeCustomGroup<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
 }

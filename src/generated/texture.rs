@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -260,32 +261,32 @@ impl<'py> IsTexture<'py> for Texture<'py> {}
 /// Texture data-block used by materials, lights, worlds and brushes.
 pub trait IsTexture<'py>: IsID<'py> {
     fn get_type(&self) -> PyResult<TextureTypeItems> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     fn set_type(&self, v: TextureTypeItems) -> PyResult<()> {
-        self.bound().setattr("type", v)
+        self.bound().setattr(intern!(self.bound().py(), "type"), v)
     }
     /// Set negative texture RGB and intensity values to zero, for some uses like displacement this option can be disabled to get the full range.
     fn get_use_clamp(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_clamp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_clamp"))?;
         x.extract()
     }
     /// Set negative texture RGB and intensity values to zero, for some uses like displacement this option can be disabled to get the full range.
     fn set_use_clamp(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_clamp", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_clamp"), v)
     }
     /// Map the texture intensity to the color ramp. Note that the alpha value is used for image textures, enable "Calculate Alpha" for images without an alpha channel..
     fn get_use_color_ramp(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_color_ramp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_color_ramp"))?;
         x.extract()
     }
     /// Map the texture intensity to the color ramp. Note that the alpha value is used for image textures, enable "Calculate Alpha" for images without an alpha channel..
     fn set_use_color_ramp(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_color_ramp", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_color_ramp"), v)
     }
     fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
-        let x = self.bound().getattr("color_ramp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_ramp"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.color_ramp: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -293,73 +294,73 @@ pub trait IsTexture<'py>: IsID<'py> {
     }
     /// Adjust the brightness of the texture.
     fn get_intensity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("intensity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "intensity"))?;
         x.extract()
     }
     /// Adjust the brightness of the texture.
     fn set_intensity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("intensity", v)
+        self.bound().setattr(intern!(self.bound().py(), "intensity"), v)
     }
     /// Adjust the contrast of the texture.
     fn get_contrast(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("contrast")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "contrast"))?;
         x.extract()
     }
     /// Adjust the contrast of the texture.
     fn set_contrast(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("contrast", v)
+        self.bound().setattr(intern!(self.bound().py(), "contrast"), v)
     }
     /// Adjust the saturation of colors in the texture.
     fn get_saturation(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("saturation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "saturation"))?;
         x.extract()
     }
     /// Adjust the saturation of colors in the texture.
     fn set_saturation(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("saturation", v)
+        self.bound().setattr(intern!(self.bound().py(), "saturation"), v)
     }
     fn get_factor_red(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("factor_red")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "factor_red"))?;
         x.extract()
     }
     fn set_factor_red(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("factor_red", v)
+        self.bound().setattr(intern!(self.bound().py(), "factor_red"), v)
     }
     fn get_factor_green(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("factor_green")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "factor_green"))?;
         x.extract()
     }
     fn set_factor_green(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("factor_green", v)
+        self.bound().setattr(intern!(self.bound().py(), "factor_green"), v)
     }
     fn get_factor_blue(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("factor_blue")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "factor_blue"))?;
         x.extract()
     }
     fn set_factor_blue(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("factor_blue", v)
+        self.bound().setattr(intern!(self.bound().py(), "factor_blue"), v)
     }
     /// Show Alpha in Preview Render.
     fn get_use_preview_alpha(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_preview_alpha")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_preview_alpha"))?;
         x.extract()
     }
     /// Show Alpha in Preview Render.
     fn set_use_preview_alpha(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_preview_alpha", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_preview_alpha"), v)
     }
     /// Make this a node-based texture.
     fn get_use_nodes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_nodes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_nodes"))?;
         x.extract()
     }
     /// Make this a node-based texture.
     fn set_use_nodes(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_nodes", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_nodes"), v)
     }
     /// Node tree for node-based textures.
     fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
-        let x = self.bound().getattr("node_tree")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "node_tree"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.node_tree: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -367,7 +368,7 @@ pub trait IsTexture<'py>: IsID<'py> {
     }
     /// Animation data for this data-block.
     fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
-        let x = self.bound().getattr("animation_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -383,7 +384,7 @@ pub trait IsTexture<'py>: IsID<'py> {
         let args = (
             value,
         );
-        let result = self.bound().call_method("evaluate", args, None)?;
+        let result = self.bound().call_method(intern!(py, "evaluate"), args, None)?;
         Ok(result.extract()?)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,215 +23,215 @@ impl<'py> IsModifier<'py> for GreasePencilSmoothModifier<'py> {}
 impl<'py> GreasePencilSmoothModifier<'py> {
     /// Layer name.
     pub fn get_tree_node_filter(&self) -> PyResult<String> {
-        let x = self.bound().getattr("tree_node_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tree_node_filter"))?;
         x.extract()
     }
     /// Layer name.
     pub fn set_tree_node_filter(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("tree_node_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "tree_node_filter"), v)
     }
     /// Use layer pass filter.
     pub fn get_use_layer_pass_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_layer_pass_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_layer_pass_filter"))?;
         x.extract()
     }
     /// Use layer pass filter.
     pub fn set_use_layer_pass_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_layer_pass_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_layer_pass_filter"), v)
     }
     /// Layer pass filter.
     pub fn get_layer_pass_filter(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("layer_pass_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "layer_pass_filter"))?;
         x.extract()
     }
     /// Layer pass filter.
     pub fn set_layer_pass_filter(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("layer_pass_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "layer_pass_filter"), v)
     }
     /// Invert layer filter.
     pub fn get_invert_layer_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_layer_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_layer_filter"))?;
         x.extract()
     }
     /// Invert layer filter.
     pub fn set_invert_layer_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_layer_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_layer_filter"), v)
     }
     /// Invert layer pass filter.
     pub fn get_invert_layer_pass_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_layer_pass_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_layer_pass_filter"))?;
         x.extract()
     }
     /// Invert layer pass filter.
     pub fn set_invert_layer_pass_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_layer_pass_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_layer_pass_filter"), v)
     }
     /// Filter by layer group name.
     pub fn get_use_layer_group_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_layer_group_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_layer_group_filter"))?;
         x.extract()
     }
     /// Filter by layer group name.
     pub fn set_use_layer_group_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_layer_group_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_layer_group_filter"), v)
     }
     /// Material used for filtering.
     pub fn get_material_filter(&self) -> PyResult<Option<Material<'py>>> {
-        let x = self.bound().getattr("material_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "material_filter"))?;
         x.extract()
     }
     /// Material used for filtering.
     pub fn set_material_filter(&self, v: Option<&Material<'py>>) -> PyResult<()> {
-        self.bound().setattr("material_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "material_filter"), v)
     }
     /// Use material pass filter.
     pub fn get_use_material_pass_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_material_pass_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_material_pass_filter"))?;
         x.extract()
     }
     /// Use material pass filter.
     pub fn set_use_material_pass_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_material_pass_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_material_pass_filter"), v)
     }
     /// Material pass.
     pub fn get_material_pass_filter(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("material_pass_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "material_pass_filter"))?;
         x.extract()
     }
     /// Material pass.
     pub fn set_material_pass_filter(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("material_pass_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "material_pass_filter"), v)
     }
     /// Invert material filter.
     pub fn get_invert_material_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_material_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_material_filter"))?;
         x.extract()
     }
     /// Invert material filter.
     pub fn set_invert_material_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_material_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_material_filter"), v)
     }
     /// Invert material pass filter.
     pub fn get_invert_material_pass_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_material_pass_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_material_pass_filter"))?;
         x.extract()
     }
     /// Invert material pass filter.
     pub fn set_invert_material_pass_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_material_pass_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_material_pass_filter"), v)
     }
     /// Vertex group name for modulating the deform.
     pub fn get_vertex_group_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group_name"))?;
         x.extract()
     }
     /// Vertex group name for modulating the deform.
     pub fn set_vertex_group_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group_name", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group_name"), v)
     }
     /// Invert vertex group weights.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_vertex_group"))?;
         x.extract()
     }
     /// Invert vertex group weights.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_vertex_group"), v)
     }
     /// Use a custom curve to define a factor along the strokes.
     pub fn get_use_custom_curve(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_custom_curve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_custom_curve"))?;
         x.extract()
     }
     /// Use a custom curve to define a factor along the strokes.
     pub fn set_use_custom_curve(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_custom_curve", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_custom_curve"), v)
     }
     /// Custom curve to apply effect.
     pub fn get_custom_curve(&self) -> PyResult<CurveMapping<'py>> {
-        let x = self.bound().getattr("custom_curve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "custom_curve"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.custom_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_open_influence_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("open_influence_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_influence_panel"))?;
         x.extract()
     }
     pub fn set_open_influence_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("open_influence_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_influence_panel"), v)
     }
     /// Amount of smooth to apply.
     pub fn get_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "factor"))?;
         x.extract()
     }
     /// Amount of smooth to apply.
     pub fn set_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "factor"), v)
     }
     /// The modifier affects the position of the point.
     pub fn get_use_edit_position(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_edit_position")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_edit_position"))?;
         x.extract()
     }
     /// The modifier affects the position of the point.
     pub fn set_use_edit_position(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_edit_position", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_edit_position"), v)
     }
     /// The modifier affects the color strength of the point.
     pub fn get_use_edit_strength(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_edit_strength")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_edit_strength"))?;
         x.extract()
     }
     /// The modifier affects the color strength of the point.
     pub fn set_use_edit_strength(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_edit_strength", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_edit_strength"), v)
     }
     /// The modifier affects the thickness of the point.
     pub fn get_use_edit_thickness(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_edit_thickness")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_edit_thickness"))?;
         x.extract()
     }
     /// The modifier affects the thickness of the point.
     pub fn set_use_edit_thickness(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_edit_thickness", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_edit_thickness"), v)
     }
     /// The modifier affects the UV rotation factor of the point.
     pub fn get_use_edit_uv(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_edit_uv")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_edit_uv"))?;
         x.extract()
     }
     /// The modifier affects the UV rotation factor of the point.
     pub fn set_use_edit_uv(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_edit_uv", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_edit_uv"), v)
     }
     /// Number of times to apply smooth (high numbers can reduce fps).
     pub fn get_step(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("step")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "step"))?;
         x.extract()
     }
     /// Number of times to apply smooth (high numbers can reduce fps).
     pub fn set_step(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("step", v)
+        self.bound().setattr(intern!(self.bound().py(), "step"), v)
     }
     /// Smooth the details, but keep the overall shape.
     pub fn get_use_keep_shape(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_keep_shape")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_keep_shape"))?;
         x.extract()
     }
     /// Smooth the details, but keep the overall shape.
     pub fn set_use_keep_shape(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_keep_shape", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_keep_shape"), v)
     }
     /// Smooth ends of strokes.
     pub fn get_use_smooth_ends(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_smooth_ends")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_smooth_ends"))?;
         x.extract()
     }
     /// Smooth ends of strokes.
     pub fn set_use_smooth_ends(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_smooth_ends", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_smooth_ends"), v)
     }
 }

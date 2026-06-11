@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,12 +25,12 @@ impl<'py> IsNode<'py> for ShaderNodeBsdfAnisotropic<'py> {}
 impl<'py> ShaderNodeBsdfAnisotropic<'py> {
     /// Light scattering distribution on rough surface.
     pub fn get_distribution(&self) -> PyResult<ShaderNodeBsdfAnisotropicDistribution> {
-        let x = self.bound().getattr("distribution")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "distribution"))?;
         x.extract()
     }
     /// Light scattering distribution on rough surface.
     pub fn set_distribution(&self, v: ShaderNodeBsdfAnisotropicDistribution) -> PyResult<()> {
-        self.bound().setattr("distribution", v)
+        self.bound().setattr(intern!(self.bound().py(), "distribution"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

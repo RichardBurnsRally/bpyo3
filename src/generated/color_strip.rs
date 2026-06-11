@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,16 +23,16 @@ impl<'py> IsEffectStrip<'py> for ColorStrip<'py> {}
 impl<'py> IsStrip<'py> for ColorStrip<'py> {}
 impl<'py> ColorStrip<'py> {
     pub fn get_input_count(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("input_count")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "input_count"))?;
         x.extract()
     }
     /// Effect Strip color.
     pub fn get_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color"))?;
         x.extract()
     }
     /// Effect Strip color.
     pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("color", v)
+        self.bound().setattr(intern!(self.bound().py(), "color"), v)
     }
 }

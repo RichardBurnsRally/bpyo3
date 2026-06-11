@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -29,7 +30,7 @@ impl<'py> MaskSplinePoints<'py> {
         let args = (
             count,
         );
-        let result = self.bound().call_method("add", args, None)?;
+        let result = self.bound().call_method(intern!(py, "add"), args, None)?;
         Ok(())
     }
     /// Remove a point from a spline.
@@ -42,7 +43,7 @@ impl<'py> MaskSplinePoints<'py> {
         let args = (
             point,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
 }

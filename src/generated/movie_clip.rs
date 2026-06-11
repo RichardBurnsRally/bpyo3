@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -189,22 +190,22 @@ impl<'py> IsID<'py> for MovieClip<'py> {}
 impl<'py> MovieClip<'py> {
     /// Filename of the movie or sequence file.
     pub fn get_filepath(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filepath")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filepath"))?;
         x.extract()
     }
     /// Filename of the movie or sequence file.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filepath", v)
+        self.bound().setattr(intern!(self.bound().py(), "filepath"), v)
     }
     pub fn get_tracking(&self) -> PyResult<MovieTracking<'py>> {
-        let x = self.bound().getattr("tracking")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tracking"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.tracking: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_proxy(&self) -> PyResult<MovieClipProxy<'py>> {
-        let x = self.bound().getattr("proxy")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "proxy"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.proxy: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -212,81 +213,81 @@ impl<'py> MovieClip<'py> {
     }
     /// Use a preview proxy and/or timecode index for this clip.
     pub fn get_use_proxy(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_proxy")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_proxy"))?;
         x.extract()
     }
     /// Use a preview proxy and/or timecode index for this clip.
     pub fn set_use_proxy(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_proxy", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_proxy"), v)
     }
     /// Width and height in pixels, zero when image data cannot be loaded.
     pub fn get_size(&self) -> PyResult<[i32; 2]> {
-        let x = self.bound().getattr("size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "size"))?;
         x.extract()
     }
     /// Display Aspect for this clip, does not affect rendering.
     pub fn get_display_aspect(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("display_aspect")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "display_aspect"))?;
         x.extract()
     }
     /// Display Aspect for this clip, does not affect rendering.
     pub fn set_display_aspect(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("display_aspect", v)
+        self.bound().setattr(intern!(self.bound().py(), "display_aspect"), v)
     }
     /// Where the clip comes from.
     pub fn get_source(&self) -> PyResult<MovieClipSource> {
-        let x = self.bound().getattr("source")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "source"))?;
         x.extract()
     }
     /// Create proxy images in a custom directory (default is movie location).
     pub fn get_use_proxy_custom_directory(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_proxy_custom_directory")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_proxy_custom_directory"))?;
         x.extract()
     }
     /// Create proxy images in a custom directory (default is movie location).
     pub fn set_use_proxy_custom_directory(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_proxy_custom_directory", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_proxy_custom_directory"), v)
     }
     /// Annotation data for this movie clip.
     pub fn get_annotation(&self) -> PyResult<Option<Annotation<'py>>> {
-        let x = self.bound().getattr("annotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "annotation"))?;
         x.extract()
     }
     /// Annotation data for this movie clip.
     pub fn set_annotation(&self, v: Option<&Annotation<'py>>) -> PyResult<()> {
-        self.bound().setattr("annotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "annotation"), v)
     }
     /// Global scene frame number at which this movie starts playing (affects all data associated with a clip).
     pub fn get_frame_start(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_start"))?;
         x.extract()
     }
     /// Global scene frame number at which this movie starts playing (affects all data associated with a clip).
     pub fn set_frame_start(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_start"), v)
     }
     /// Offset of footage first frame relative to its file name (affects only how footage is loading, does not change data associated with a clip).
     pub fn get_frame_offset(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_offset"))?;
         x.extract()
     }
     /// Offset of footage first frame relative to its file name (affects only how footage is loading, does not change data associated with a clip).
     pub fn set_frame_offset(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_offset"), v)
     }
     /// Detected duration of movie clip in frames.
     pub fn get_frame_duration(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_duration")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_duration"))?;
         x.extract()
     }
     /// Detected frame rate of the movie clip in frames per second.
     pub fn get_fps(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("fps")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fps"))?;
         x.extract()
     }
     /// Input color space settings.
     pub fn get_colorspace_settings(&self) -> PyResult<ColorManagedInputColorspaceSettings<'py>> {
-        let x = self.bound().getattr("colorspace_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "colorspace_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.colorspace_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -294,7 +295,7 @@ impl<'py> MovieClip<'py> {
     }
     /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
-        let x = self.bound().getattr("animation_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -308,7 +309,7 @@ impl<'py> MovieClip<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("metadata", args, None)?;
+        let result = self.bound().call_method(intern!(py, "metadata"), args, None)?;
         Ok(result.extract()?)
     }
 }

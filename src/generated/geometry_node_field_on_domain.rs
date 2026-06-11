@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,19 +25,19 @@ impl<'py> IsNode<'py> for GeometryNodeFieldOnDomain<'py> {}
 impl<'py> GeometryNodeFieldOnDomain<'py> {
     /// Domain the field is evaluated in.
     pub fn get_domain(&self) -> PyResult<AttributeDomainItems> {
-        let x = self.bound().getattr("domain")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "domain"))?;
         x.extract()
     }
     /// Domain the field is evaluated in.
     pub fn set_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
-        self.bound().setattr("domain", v)
+        self.bound().setattr(intern!(self.bound().py(), "domain"), v)
     }
     pub fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
-        let x = self.bound().getattr("data_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "data_type"))?;
         x.extract()
     }
     pub fn set_data_type(&self, v: AttributeTypeItems) -> PyResult<()> {
-        self.bound().setattr("data_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "data_type"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

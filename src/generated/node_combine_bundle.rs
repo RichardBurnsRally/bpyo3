@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,25 +23,25 @@ impl<'py> IsNodeInternal<'py> for NodeCombineBundle<'py> {}
 impl<'py> IsNode<'py> for NodeCombineBundle<'py> {}
 impl<'py> NodeCombineBundle<'py> {
     pub fn get_bundle_items(&self) -> PyResult<NodeCombineBundleItems<'py>> {
-        let x = self.bound().getattr("bundle_items")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bundle_items"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn get_active_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_index"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn set_active_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_index"), v)
     }
     /// This node defines a bundle signature that should be used by other nodes.
     pub fn get_define_signature(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("define_signature")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "define_signature"))?;
         x.extract()
     }
     /// This node defines a bundle signature that should be used by other nodes.
     pub fn set_define_signature(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("define_signature", v)
+        self.bound().setattr(intern!(self.bound().py(), "define_signature"), v)
     }
 }

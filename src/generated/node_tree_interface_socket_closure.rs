@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -33,7 +34,7 @@ impl<'py> NodeTreeInterfaceSocketClosure<'py> {
             context,
             layout,
         );
-        let result = self.bound().call_method("draw", args, None)?;
+        let result = self.bound().call_method(intern!(py, "draw"), args, None)?;
         Ok(())
     }
     /// Initialize a node socket instance.
@@ -53,7 +54,7 @@ impl<'py> NodeTreeInterfaceSocketClosure<'py> {
             socket.bound(),
             data_path,
         );
-        let result = self.bound().call_method("init_socket", args, None)?;
+        let result = self.bound().call_method(intern!(py, "init_socket"), args, None)?;
         Ok(())
     }
     /// Setup template parameters from an existing socket.
@@ -71,7 +72,7 @@ impl<'py> NodeTreeInterfaceSocketClosure<'py> {
             node.bound(),
             socket.bound(),
         );
-        let result = self.bound().call_method("from_socket", args, None)?;
+        let result = self.bound().call_method(intern!(py, "from_socket"), args, None)?;
         Ok(())
     }
 }

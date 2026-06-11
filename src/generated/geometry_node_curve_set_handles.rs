@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,20 +24,20 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeCurveSetHandles<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCurveSetHandles<'py> {}
 impl<'py> GeometryNodeCurveSetHandles<'py> {
     pub fn get_handle_type(&self) -> PyResult<GeometryNodeCurveSetHandlesHandleType> {
-        let x = self.bound().getattr("handle_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "handle_type"))?;
         x.extract()
     }
     pub fn set_handle_type(&self, v: GeometryNodeCurveSetHandlesHandleType) -> PyResult<()> {
-        self.bound().setattr("handle_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "handle_type"), v)
     }
     /// Whether to update left and right handles.
     pub fn get_mode(&self) -> PyResult<HashSet<NodeGeometryCurveHandleSideItems>> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// Whether to update left and right handles.
     pub fn set_mode(&self, v: HashSet<NodeGeometryCurveHandleSideItems>) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,12 +22,12 @@ bpy_struct!(
 impl<'py> MovieTrackingPlaneTracks<'py> {
     /// Active plane track in this tracking data object. Deprecated, use objects[name].plane_tracks.active.
     pub fn get_active(&self) -> PyResult<Option<MovieTrackingPlaneTrack<'py>>> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// Active plane track in this tracking data object. Deprecated, use objects[name].plane_tracks.active.
     pub fn set_active(&self, v: Option<&MovieTrackingPlaneTrack<'py>>) -> PyResult<()> {
-        self.bound().setattr("active", v)
+        self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
 }
 impl<'py> IsBpyPropCollection<'py> for MovieTrackingPlaneTracks<'py> {

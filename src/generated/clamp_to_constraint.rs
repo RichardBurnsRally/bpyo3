@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,30 +23,30 @@ impl<'py> IsConstraint<'py> for ClampToConstraint<'py> {}
 impl<'py> ClampToConstraint<'py> {
     /// Target Object (Curves only).
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("target")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "target"))?;
         x.extract()
     }
     /// Target Object (Curves only).
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("target", v)
+        self.bound().setattr(intern!(self.bound().py(), "target"), v)
     }
     /// Main axis of movement.
     pub fn get_main_axis(&self) -> PyResult<ClampToConstraintMainAxis> {
-        let x = self.bound().getattr("main_axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "main_axis"))?;
         x.extract()
     }
     /// Main axis of movement.
     pub fn set_main_axis(&self, v: ClampToConstraintMainAxis) -> PyResult<()> {
-        self.bound().setattr("main_axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "main_axis"), v)
     }
     /// Treat curve as cyclic curve (no clamping to curve bounding box).
     pub fn get_use_cyclic(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_cyclic")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_cyclic"))?;
         x.extract()
     }
     /// Treat curve as cyclic curve (no clamping to curve bounding box).
     pub fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_cyclic", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_cyclic"), v)
     }
 }
 impl<'py> IntoItems<ConstraintTypeItems> for ClampToConstraint<'py> {

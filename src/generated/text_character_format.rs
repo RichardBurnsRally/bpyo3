@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -177,49 +178,49 @@ bpy_struct!(
 );
 impl<'py> TextCharacterFormat<'py> {
     pub fn get_use_bold(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_bold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_bold"))?;
         x.extract()
     }
     pub fn set_use_bold(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_bold", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_bold"), v)
     }
     pub fn get_use_italic(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_italic")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_italic"))?;
         x.extract()
     }
     pub fn set_use_italic(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_italic", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_italic"), v)
     }
     pub fn get_use_underline(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_underline")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_underline"))?;
         x.extract()
     }
     pub fn set_use_underline(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_underline", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_underline"), v)
     }
     pub fn get_use_small_caps(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_small_caps")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_small_caps"))?;
         x.extract()
     }
     pub fn set_use_small_caps(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_small_caps", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_small_caps"), v)
     }
     /// Material slot index of this character.
     pub fn get_material_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("material_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "material_index"))?;
         x.extract()
     }
     /// Material slot index of this character.
     pub fn set_material_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("material_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "material_index"), v)
     }
     /// Spacing between characters.
     pub fn get_kerning(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("kerning")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "kerning"))?;
         x.extract()
     }
     /// Spacing between characters.
     pub fn set_kerning(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("kerning", v)
+        self.bound().setattr(intern!(self.bound().py(), "kerning"), v)
     }
 }

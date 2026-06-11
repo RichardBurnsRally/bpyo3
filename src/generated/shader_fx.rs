@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -140,52 +141,52 @@ impl<'py> IsShaderFx<'py> for ShaderFx<'py> {}
 pub trait IsShaderFx<'py>: BpyStruct<'py> {
     /// Effect name.
     fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Effect name.
     fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     fn get_type(&self) -> PyResult<ObjectShaderfxTypeItems> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Display effect in viewport.
     fn get_show_viewport(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_viewport")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_viewport"))?;
         x.extract()
     }
     /// Display effect in viewport.
     fn set_show_viewport(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_viewport", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_viewport"), v)
     }
     /// Use effect during render.
     fn get_show_render(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_render")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_render"))?;
         x.extract()
     }
     /// Use effect during render.
     fn set_show_render(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_render", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_render"), v)
     }
     /// Display effect in Edit mode.
     fn get_show_in_editmode(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_in_editmode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_in_editmode"))?;
         x.extract()
     }
     /// Display effect in Edit mode.
     fn set_show_in_editmode(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_in_editmode", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_in_editmode"), v)
     }
     /// Set effect expansion in the user interface.
     fn get_show_expanded(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_expanded")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_expanded"))?;
         x.extract()
     }
     /// Set effect expansion in the user interface.
     fn set_show_expanded(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_expanded", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_expanded"), v)
     }
 }
 pub enum SomeShaderFx<'py> {

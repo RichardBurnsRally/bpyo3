@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,17 +21,17 @@ bpy_struct!(
 impl<'py> IsPropertyGroup<'py> for SelectedUvElement<'py> {}
 impl<'py> SelectedUvElement<'py> {
     pub fn get_element_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("element_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "element_index"))?;
         x.extract()
     }
     pub fn set_element_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("element_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "element_index"), v)
     }
     pub fn get_face_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("face_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "face_index"))?;
         x.extract()
     }
     pub fn set_face_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("face_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "face_index"), v)
     }
 }

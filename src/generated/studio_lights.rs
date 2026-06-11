@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -31,7 +32,7 @@ impl<'py> StudioLights<'py> {
             path,
             type_,
         );
-        let result = self.bound().call_method("load", args, None)?;
+        let result = self.bound().call_method(intern!(py, "load"), args, None)?;
         Ok(result.extract()?)
     }
     /// Create studiolight from default lighting.
@@ -44,7 +45,7 @@ impl<'py> StudioLights<'py> {
         let args = (
             path,
         );
-        let result = self.bound().call_method("new", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new"), args, None)?;
         Ok(result.extract()?)
     }
     /// Remove a studio light.
@@ -57,7 +58,7 @@ impl<'py> StudioLights<'py> {
         let args = (
             studio_light,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
     /// Refresh Studio Lights from disk.
@@ -68,7 +69,7 @@ impl<'py> StudioLights<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("refresh", args, None)?;
+        let result = self.bound().call_method(intern!(py, "refresh"), args, None)?;
         Ok(())
     }
 }

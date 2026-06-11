@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,237 +22,237 @@ bpy_struct!(
 impl<'py> IsSpace<'py> for SpaceSequenceEditor<'py> {}
 impl<'py> SpaceSequenceEditor<'py> {
     pub fn get_show_region_tool_header(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_tool_header")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_tool_header"))?;
         x.extract()
     }
     pub fn set_show_region_tool_header(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_tool_header", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_tool_header"), v)
     }
     pub fn get_show_region_footer(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_footer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_footer"))?;
         x.extract()
     }
     pub fn set_show_region_footer(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_footer", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_footer"), v)
     }
     pub fn get_show_region_toolbar(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_toolbar")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_toolbar"))?;
         x.extract()
     }
     pub fn set_show_region_toolbar(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_toolbar", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_toolbar"), v)
     }
     pub fn get_show_region_channels(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_channels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_channels"))?;
         x.extract()
     }
     pub fn set_show_region_channels(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_channels", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_channels"), v)
     }
     pub fn get_show_region_ui(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_ui")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_ui"))?;
         x.extract()
     }
     pub fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_ui", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_ui"), v)
     }
     pub fn get_show_region_hud(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_hud")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_hud"))?;
         x.extract()
     }
     pub fn set_show_region_hud(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_hud", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_hud"), v)
     }
     /// Type of the Sequencer view (sequencer, preview or both).
     pub fn get_view_type(&self) -> PyResult<SpaceSequencerViewTypeItems> {
-        let x = self.bound().getattr("view_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "view_type"))?;
         x.extract()
     }
     /// Type of the Sequencer view (sequencer, preview or both).
     pub fn set_view_type(&self, v: SpaceSequencerViewTypeItems) -> PyResult<()> {
-        self.bound().setattr("view_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "view_type"), v)
     }
     /// View mode to use for displaying sequencer output.
     pub fn get_display_mode(&self) -> PyResult<SpaceSequenceEditorDisplayMode> {
-        let x = self.bound().getattr("display_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "display_mode"))?;
         x.extract()
     }
     /// View mode to use for displaying sequencer output.
     pub fn set_display_mode(&self, v: SpaceSequenceEditorDisplayMode) -> PyResult<()> {
-        self.bound().setattr("display_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "display_mode"), v)
     }
     /// Display frames rather than seconds.
     pub fn get_show_frames(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_frames")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_frames"))?;
         x.extract()
     }
     /// Display frames rather than seconds.
     pub fn set_show_frames(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_frames", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_frames"), v)
     }
     /// Transform markers as well as strips.
     pub fn get_use_marker_sync(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_marker_sync")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_marker_sync"))?;
         x.extract()
     }
     /// Transform markers as well as strips.
     pub fn set_use_marker_sync(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_marker_sync", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_marker_sync"), v)
     }
     /// Show timing as a timecode instead of frames.
     pub fn get_show_seconds(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_seconds")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_seconds"))?;
         x.extract()
     }
     /// Show timing as a timecode instead of frames.
     pub fn set_show_seconds(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_seconds", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_seconds"), v)
     }
     /// If any exists, show markers in a separate row at the bottom of the editor.
     pub fn get_show_markers(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_markers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_markers"))?;
         x.extract()
     }
     /// If any exists, show markers in a separate row at the bottom of the editor.
     pub fn set_show_markers(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_markers", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_markers"), v)
     }
     /// Preview all channels less than or equal to this value. 0 shows every channel, and negative values climb that many meta-strip levels if applicable, showing every channel there..
     pub fn get_display_channel(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("display_channel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "display_channel"))?;
         x.extract()
     }
     /// Preview all channels less than or equal to this value. 0 shows every channel, and negative values climb that many meta-strip levels if applicable, showing every channel there..
     pub fn set_display_channel(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("display_channel", v)
+        self.bound().setattr(intern!(self.bound().py(), "display_channel"), v)
     }
     /// Channels of the preview to display.
     pub fn get_preview_channels(&self) -> PyResult<SpaceSequenceEditorPreviewChannels> {
-        let x = self.bound().getattr("preview_channels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preview_channels"))?;
         x.extract()
     }
     /// Channels of the preview to display.
     pub fn set_preview_channels(&self, v: SpaceSequenceEditorPreviewChannels) -> PyResult<()> {
-        self.bound().setattr("preview_channels", v)
+        self.bound().setattr(intern!(self.bound().py(), "preview_channels"), v)
     }
     /// Automatically zoom preview image to make it fully fit the region.
     pub fn get_use_zoom_to_fit(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_zoom_to_fit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_zoom_to_fit"))?;
         x.extract()
     }
     /// Automatically zoom preview image to make it fully fit the region.
     pub fn set_use_zoom_to_fit(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_zoom_to_fit", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_zoom_to_fit"), v)
     }
     /// Show overexposed areas with zebra stripes.
     pub fn get_show_overexposed(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("show_overexposed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_overexposed"))?;
         x.extract()
     }
     /// Show overexposed areas with zebra stripes.
     pub fn set_show_overexposed(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("show_overexposed", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_overexposed"), v)
     }
     /// Display preview using full resolution or different proxy resolutions.
     pub fn get_proxy_render_size(&self) -> PyResult<SpaceSequenceEditorProxyRenderSize> {
-        let x = self.bound().getattr("proxy_render_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "proxy_render_size"))?;
         x.extract()
     }
     /// Display preview using full resolution or different proxy resolutions.
     pub fn set_proxy_render_size(&self, v: SpaceSequenceEditorProxyRenderSize) -> PyResult<()> {
-        self.bound().setattr("proxy_render_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "proxy_render_size"), v)
     }
     /// Use optimized files for faster scrubbing when available.
     pub fn get_use_proxies(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_proxies")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_proxies"))?;
         x.extract()
     }
     /// Use optimized files for faster scrubbing when available.
     pub fn set_use_proxies(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_proxies", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_proxies"), v)
     }
     /// Limit timeline height to maximum used channel slot.
     pub fn get_use_clamp_view(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_clamp_view")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_clamp_view"))?;
         x.extract()
     }
     /// Limit timeline height to maximum used channel slot.
     pub fn set_use_clamp_view(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_clamp_view", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_clamp_view"), v)
     }
     /// Annotation data for this Preview region.
     pub fn get_annotation(&self) -> PyResult<Option<Annotation<'py>>> {
-        let x = self.bound().getattr("annotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "annotation"))?;
         x.extract()
     }
     /// Annotation data for this Preview region.
     pub fn set_annotation(&self, v: Option<&Annotation<'py>>) -> PyResult<()> {
-        self.bound().setattr("annotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "annotation"), v)
     }
     /// Overlay display method.
     pub fn get_overlay_frame_type(&self) -> PyResult<SpaceSequenceEditorOverlayFrameType> {
-        let x = self.bound().getattr("overlay_frame_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "overlay_frame_type"))?;
         x.extract()
     }
     /// Overlay display method.
     pub fn set_overlay_frame_type(&self, v: SpaceSequenceEditorOverlayFrameType) -> PyResult<()> {
-        self.bound().setattr("overlay_frame_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "overlay_frame_type"), v)
     }
     /// Show a preview of the start or end frame of a strip while transforming its respective handle.
     pub fn get_show_transform_preview(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_transform_preview")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_transform_preview"))?;
         x.extract()
     }
     /// Show a preview of the start or end frame of a strip while transforming its respective handle.
     pub fn set_show_transform_preview(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_transform_preview", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_transform_preview"), v)
     }
     /// Show gizmos of all types.
     pub fn get_show_gizmo(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_gizmo")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gizmo"))?;
         x.extract()
     }
     /// Show gizmos of all types.
     pub fn set_show_gizmo(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_gizmo", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_gizmo"), v)
     }
     /// Viewport navigation gizmo.
     pub fn get_show_gizmo_navigate(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_gizmo_navigate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gizmo_navigate"))?;
         x.extract()
     }
     /// Viewport navigation gizmo.
     pub fn set_show_gizmo_navigate(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_gizmo_navigate", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_gizmo_navigate"), v)
     }
     /// Context sensitive gizmos for the active item.
     pub fn get_show_gizmo_context(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_gizmo_context")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gizmo_context"))?;
         x.extract()
     }
     /// Context sensitive gizmos for the active item.
     pub fn set_show_gizmo_context(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_gizmo_context", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_gizmo_context"), v)
     }
     /// Active tool gizmo.
     pub fn get_show_gizmo_tool(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_gizmo_tool")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gizmo_tool"))?;
         x.extract()
     }
     /// Active tool gizmo.
     pub fn set_show_gizmo_tool(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_gizmo_tool", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_gizmo_tool"), v)
     }
     pub fn get_show_overlays(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_overlays")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_overlays"))?;
         x.extract()
     }
     pub fn set_show_overlays(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_overlays", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_overlays"), v)
     }
     /// Settings for display of overlays.
     pub fn get_preview_overlay(&self) -> PyResult<SequencerPreviewOverlay<'py>> {
-        let x = self.bound().getattr("preview_overlay")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preview_overlay"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.preview_overlay: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -259,7 +260,7 @@ impl<'py> SpaceSequenceEditor<'py> {
     }
     /// Settings for display of overlays.
     pub fn get_timeline_overlay(&self) -> PyResult<SequencerTimelineOverlay<'py>> {
-        let x = self.bound().getattr("timeline_overlay")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "timeline_overlay"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.timeline_overlay: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -267,7 +268,7 @@ impl<'py> SpaceSequenceEditor<'py> {
     }
     /// Settings for display of overlays.
     pub fn get_cache_overlay(&self) -> PyResult<SequencerCacheOverlay<'py>> {
-        let x = self.bound().getattr("cache_overlay")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cache_overlay"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.cache_overlay: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -275,20 +276,20 @@ impl<'py> SpaceSequenceEditor<'py> {
     }
     /// 2D cursor location for this view.
     pub fn get_cursor_location(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("cursor_location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cursor_location"))?;
         x.extract()
     }
     /// 2D cursor location for this view.
     pub fn set_cursor_location(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("cursor_location", v)
+        self.bound().setattr(intern!(self.bound().py(), "cursor_location"), v)
     }
     /// Zoom percentage.
     pub fn get_zoom_percentage(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("zoom_percentage")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "zoom_percentage"))?;
         x.extract()
     }
     /// Zoom percentage.
     pub fn set_zoom_percentage(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("zoom_percentage", v)
+        self.bound().setattr(intern!(self.bound().py(), "zoom_percentage"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,118 +21,118 @@ bpy_struct!(
 );
 impl<'py> StripColorBalanceData<'py> {
     pub fn get_correction_method(&self) -> PyResult<StripColorBalanceDataCorrectionMethod> {
-        let x = self.bound().getattr("correction_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "correction_method"))?;
         x.extract()
     }
     pub fn set_correction_method(&self, v: StripColorBalanceDataCorrectionMethod) -> PyResult<()> {
-        self.bound().setattr("correction_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "correction_method"), v)
     }
     /// Color balance lift (shadows).
     pub fn get_lift(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("lift")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lift"))?;
         x.extract()
     }
     /// Color balance lift (shadows).
     pub fn set_lift(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("lift", v)
+        self.bound().setattr(intern!(self.bound().py(), "lift"), v)
     }
     /// Color balance gamma (midtones).
     pub fn get_gamma(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("gamma")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gamma"))?;
         x.extract()
     }
     /// Color balance gamma (midtones).
     pub fn set_gamma(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("gamma", v)
+        self.bound().setattr(intern!(self.bound().py(), "gamma"), v)
     }
     /// Color balance gain (highlights).
     pub fn get_gain(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("gain")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gain"))?;
         x.extract()
     }
     /// Color balance gain (highlights).
     pub fn set_gain(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("gain", v)
+        self.bound().setattr(intern!(self.bound().py(), "gain"), v)
     }
     /// Correction for highlights.
     pub fn get_slope(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("slope")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "slope"))?;
         x.extract()
     }
     /// Correction for highlights.
     pub fn set_slope(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("slope", v)
+        self.bound().setattr(intern!(self.bound().py(), "slope"), v)
     }
     /// Correction for entire tonal range.
     pub fn get_offset(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset"))?;
         x.extract()
     }
     /// Correction for entire tonal range.
     pub fn set_offset(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset"), v)
     }
     /// Correction for midtones.
     pub fn get_power(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("power")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "power"))?;
         x.extract()
     }
     /// Correction for midtones.
     pub fn set_power(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("power", v)
+        self.bound().setattr(intern!(self.bound().py(), "power"), v)
     }
     /// Invert the lift color.
     pub fn get_invert_lift(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_lift")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_lift"))?;
         x.extract()
     }
     /// Invert the lift color.
     pub fn set_invert_lift(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_lift", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_lift"), v)
     }
     /// Invert the gamma color.
     pub fn get_invert_gamma(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_gamma")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_gamma"))?;
         x.extract()
     }
     /// Invert the gamma color.
     pub fn set_invert_gamma(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_gamma", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_gamma"), v)
     }
     /// Invert the gain color.
     pub fn get_invert_gain(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_gain")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_gain"))?;
         x.extract()
     }
     /// Invert the gain color.
     pub fn set_invert_gain(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_gain", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_gain"), v)
     }
     /// Invert the slope color.
     pub fn get_invert_slope(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_slope")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_slope"))?;
         x.extract()
     }
     /// Invert the slope color.
     pub fn set_invert_slope(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_slope", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_slope"), v)
     }
     /// Invert the offset color.
     pub fn get_invert_offset(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_offset"))?;
         x.extract()
     }
     /// Invert the offset color.
     pub fn set_invert_offset(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_offset"), v)
     }
     /// Invert the power color.
     pub fn get_invert_power(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_power")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_power"))?;
         x.extract()
     }
     /// Invert the power color.
     pub fn set_invert_power(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_power", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_power"), v)
     }
 }

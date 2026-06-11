@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -100,24 +101,24 @@ impl<'py> IsSpace<'py> for Space<'py> {}
 pub trait IsSpace<'py>: BpyStruct<'py> {
     /// Space data type.
     fn get_type(&self) -> PyResult<SpaceTypeItems> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Synchronize the visible timeline range with other time-based editors.
     fn get_show_locked_time(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_locked_time")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_locked_time"))?;
         x.extract()
     }
     /// Synchronize the visible timeline range with other time-based editors.
     fn set_show_locked_time(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_locked_time", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_locked_time"), v)
     }
     fn get_show_region_header(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_header")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_header"))?;
         x.extract()
     }
     fn set_show_region_header(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_header", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_header"), v)
     }
 }
 pub enum SomeSpace<'py> {

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,32 +23,32 @@ impl<'py> IsEffectStrip<'py> for MulticamStrip<'py> {}
 impl<'py> IsStrip<'py> for MulticamStrip<'py> {}
 impl<'py> MulticamStrip<'py> {
     pub fn get_input_count(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("input_count")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "input_count"))?;
         x.extract()
     }
     pub fn get_multicam_source(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("multicam_source")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "multicam_source"))?;
         x.extract()
     }
     pub fn set_multicam_source(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("multicam_source", v)
+        self.bound().setattr(intern!(self.bound().py(), "multicam_source"), v)
     }
     /// Animation start offset (trim start).
     pub fn get_animation_offset_start(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("animation_offset_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_offset_start"))?;
         x.extract()
     }
     /// Animation start offset (trim start).
     pub fn set_animation_offset_start(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("animation_offset_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "animation_offset_start"), v)
     }
     /// Animation end offset (trim end).
     pub fn get_animation_offset_end(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("animation_offset_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_offset_end"))?;
         x.extract()
     }
     /// Animation end offset (trim end).
     pub fn set_animation_offset_end(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("animation_offset_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "animation_offset_end"), v)
     }
 }

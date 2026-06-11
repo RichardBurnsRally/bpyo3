@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,7 +25,7 @@ impl<'py> IsNode<'py> for ShaderNodeTexMagic<'py> {}
 impl<'py> ShaderNodeTexMagic<'py> {
     /// Texture coordinate mapping settings.
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
-        let x = self.bound().getattr("texture_mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_mapping"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.texture_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -32,7 +33,7 @@ impl<'py> ShaderNodeTexMagic<'py> {
     }
     /// Color mapping settings.
     pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
-        let x = self.bound().getattr("color_mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_mapping"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.color_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -40,12 +41,12 @@ impl<'py> ShaderNodeTexMagic<'py> {
     }
     /// Level of detail in the added turbulent noise.
     pub fn get_turbulence_depth(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("turbulence_depth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "turbulence_depth"))?;
         x.extract()
     }
     /// Level of detail in the added turbulent noise.
     pub fn set_turbulence_depth(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("turbulence_depth", v)
+        self.bound().setattr(intern!(self.bound().py(), "turbulence_depth"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

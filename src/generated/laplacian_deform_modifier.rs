@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,33 +23,33 @@ impl<'py> IsModifier<'py> for LaplacianDeformModifier<'py> {}
 impl<'py> LaplacianDeformModifier<'py> {
     /// Name of Vertex Group which determines Anchors.
     pub fn get_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group"))?;
         x.extract()
     }
     /// Name of Vertex Group which determines Anchors.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group"), v)
     }
     pub fn get_iterations(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("iterations")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "iterations"))?;
         x.extract()
     }
     pub fn set_iterations(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("iterations", v)
+        self.bound().setattr(intern!(self.bound().py(), "iterations"), v)
     }
     /// Whether geometry has been bound to anchors.
     pub fn get_is_bind(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_bind")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_bind"))?;
         x.extract()
     }
     /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_vertex_group"))?;
         x.extract()
     }
     /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_vertex_group"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for LaplacianDeformModifier<'py> {

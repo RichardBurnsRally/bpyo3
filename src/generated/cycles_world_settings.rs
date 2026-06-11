@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,65 +22,65 @@ impl<'py> IsPropertyGroup<'py> for CyclesWorldSettings<'py> {}
 impl<'py> CyclesWorldSettings<'py> {
     /// Generate approximate caustics in shadows of refractive surfaces. Lights, caster and receiver objects must have shadow caustics options set to enable this.
     pub fn get_is_caustics_light(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_caustics_light")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_caustics_light"))?;
         x.extract()
     }
     /// Generate approximate caustics in shadows of refractive surfaces. Lights, caster and receiver objects must have shadow caustics options set to enable this.
     pub fn set_is_caustics_light(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_caustics_light", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_caustics_light"), v)
     }
     /// How to sample the background light.
     pub fn get_sampling_method(&self) -> PyResult<CyclesWorldSettingsSamplingMethod> {
-        let x = self.bound().getattr("sampling_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sampling_method"))?;
         x.extract()
     }
     /// How to sample the background light.
     pub fn set_sampling_method(&self, v: CyclesWorldSettingsSamplingMethod) -> PyResult<()> {
-        self.bound().setattr("sampling_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "sampling_method"), v)
     }
     /// Importance map size is resolution x resolution/2; higher values potentially produce less noise, at the cost of memory and speed.
     pub fn get_sample_map_resolution(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("sample_map_resolution")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sample_map_resolution"))?;
         x.extract()
     }
     /// Importance map size is resolution x resolution/2; higher values potentially produce less noise, at the cost of memory and speed.
     pub fn set_sample_map_resolution(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("sample_map_resolution", v)
+        self.bound().setattr(intern!(self.bound().py(), "sample_map_resolution"), v)
     }
     /// Maximum number of bounces the background light will contribute to the render.
     pub fn get_max_bounces(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("max_bounces")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "max_bounces"))?;
         x.extract()
     }
     /// Maximum number of bounces the background light will contribute to the render.
     pub fn set_max_bounces(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("max_bounces", v)
+        self.bound().setattr(intern!(self.bound().py(), "max_bounces"), v)
     }
     /// Sampling method to use for volumes.
     pub fn get_volume_sampling(&self) -> PyResult<CyclesWorldSettingsVolumeSampling> {
-        let x = self.bound().getattr("volume_sampling")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "volume_sampling"))?;
         x.extract()
     }
     /// Sampling method to use for volumes.
     pub fn set_volume_sampling(&self, v: CyclesWorldSettingsVolumeSampling) -> PyResult<()> {
-        self.bound().setattr("volume_sampling", v)
+        self.bound().setattr(intern!(self.bound().py(), "volume_sampling"), v)
     }
     /// Interpolation method to use for volumes.
     pub fn get_volume_interpolation(&self) -> PyResult<CyclesWorldSettingsVolumeInterpolation> {
-        let x = self.bound().getattr("volume_interpolation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "volume_interpolation"))?;
         x.extract()
     }
     /// Interpolation method to use for volumes.
     pub fn set_volume_interpolation(&self, v: CyclesWorldSettingsVolumeInterpolation) -> PyResult<()> {
-        self.bound().setattr("volume_interpolation", v)
+        self.bound().setattr(intern!(self.bound().py(), "volume_interpolation"), v)
     }
     /// Distance between volume shader samples when rendering the volume (lower values give more accurate and detailed results, but also increased render time).
     pub fn get_volume_step_size(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("volume_step_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "volume_step_size"))?;
         x.extract()
     }
     /// Distance between volume shader samples when rendering the volume (lower values give more accurate and detailed results, but also increased render time).
     pub fn set_volume_step_size(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("volume_step_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "volume_step_size"), v)
     }
 }

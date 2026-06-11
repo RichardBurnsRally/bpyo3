@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,126 +22,126 @@ bpy_struct!(
 impl<'py> Itasc<'py> {
     /// Precision of convergence in case of reiteration.
     pub fn get_precision(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("precision")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "precision"))?;
         x.extract()
     }
     /// Precision of convergence in case of reiteration.
     pub fn set_precision(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("precision", v)
+        self.bound().setattr(intern!(self.bound().py(), "precision"), v)
     }
     /// Maximum number of iterations for convergence in case of reiteration.
     pub fn get_iterations(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("iterations")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "iterations"))?;
         x.extract()
     }
     /// Maximum number of iterations for convergence in case of reiteration.
     pub fn set_iterations(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("iterations", v)
+        self.bound().setattr(intern!(self.bound().py(), "iterations"), v)
     }
     /// Divide the frame interval into this many steps.
     pub fn get_step_count(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("step_count")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "step_count"))?;
         x.extract()
     }
     /// Divide the frame interval into this many steps.
     pub fn set_step_count(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("step_count", v)
+        self.bound().setattr(intern!(self.bound().py(), "step_count"), v)
     }
     /// Translate root (i.e. parentless) bones to the armature origin.
     pub fn get_translate_root_bones(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("translate_root_bones")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "translate_root_bones"))?;
         x.extract()
     }
     /// Translate root (i.e. parentless) bones to the armature origin.
     pub fn set_translate_root_bones(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("translate_root_bones", v)
+        self.bound().setattr(intern!(self.bound().py(), "translate_root_bones"), v)
     }
     pub fn get_mode(&self) -> PyResult<ItascMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     pub fn set_mode(&self, v: ItascMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
     /// Defines if the solver is allowed to reiterate (converge until precision is met) on none, first or all frames.
     pub fn get_reiteration_method(&self) -> PyResult<ItascReiterationMethod> {
-        let x = self.bound().getattr("reiteration_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "reiteration_method"))?;
         x.extract()
     }
     /// Defines if the solver is allowed to reiterate (converge until precision is met) on none, first or all frames.
     pub fn set_reiteration_method(&self, v: ItascReiterationMethod) -> PyResult<()> {
-        self.bound().setattr("reiteration_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "reiteration_method"), v)
     }
     /// Automatically determine the optimal number of steps for best performance/accuracy trade off.
     pub fn get_use_auto_step(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_auto_step")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_auto_step"))?;
         x.extract()
     }
     /// Automatically determine the optimal number of steps for best performance/accuracy trade off.
     pub fn set_use_auto_step(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_auto_step", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_auto_step"), v)
     }
     /// Lower bound for timestep in second in case of automatic substeps.
     pub fn get_step_min(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("step_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "step_min"))?;
         x.extract()
     }
     /// Lower bound for timestep in second in case of automatic substeps.
     pub fn set_step_min(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("step_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "step_min"), v)
     }
     /// Higher bound for timestep in second in case of automatic substeps.
     pub fn get_step_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("step_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "step_max"))?;
         x.extract()
     }
     /// Higher bound for timestep in second in case of automatic substeps.
     pub fn set_step_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("step_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "step_max"), v)
     }
     /// Feedback coefficient for error correction, average response time is 1/feedback.
     pub fn get_feedback(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("feedback")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "feedback"))?;
         x.extract()
     }
     /// Feedback coefficient for error correction, average response time is 1/feedback.
     pub fn set_feedback(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("feedback", v)
+        self.bound().setattr(intern!(self.bound().py(), "feedback"), v)
     }
     /// Maximum joint velocity in radians/second.
     pub fn get_velocity_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("velocity_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "velocity_max"))?;
         x.extract()
     }
     /// Maximum joint velocity in radians/second.
     pub fn set_velocity_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("velocity_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "velocity_max"), v)
     }
     /// Solving method selection: automatic damping or manual damping.
     pub fn get_solver(&self) -> PyResult<ItascSolver> {
-        let x = self.bound().getattr("solver")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "solver"))?;
         x.extract()
     }
     /// Solving method selection: automatic damping or manual damping.
     pub fn set_solver(&self, v: ItascSolver) -> PyResult<()> {
-        self.bound().setattr("solver", v)
+        self.bound().setattr(intern!(self.bound().py(), "solver"), v)
     }
     /// Maximum damping coefficient when singular value is nearly 0 (higher values produce results with more stability, less reactivity).
     pub fn get_damping_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("damping_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "damping_max"))?;
         x.extract()
     }
     /// Maximum damping coefficient when singular value is nearly 0 (higher values produce results with more stability, less reactivity).
     pub fn set_damping_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("damping_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "damping_max"), v)
     }
     /// Singular value under which damping is progressively applied (higher values produce results with more stability, less reactivity).
     pub fn get_damping_epsilon(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("damping_epsilon")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "damping_epsilon"))?;
         x.extract()
     }
     /// Singular value under which damping is progressively applied (higher values produce results with more stability, less reactivity).
     pub fn set_damping_epsilon(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("damping_epsilon", v)
+        self.bound().setattr(intern!(self.bound().py(), "damping_epsilon"), v)
     }
 }

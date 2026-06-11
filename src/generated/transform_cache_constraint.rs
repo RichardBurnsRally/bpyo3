@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,20 +22,20 @@ bpy_struct!(
 impl<'py> IsConstraint<'py> for TransformCacheConstraint<'py> {}
 impl<'py> TransformCacheConstraint<'py> {
     pub fn get_cache_file(&self) -> PyResult<Option<CacheFile<'py>>> {
-        let x = self.bound().getattr("cache_file")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cache_file"))?;
         x.extract()
     }
     pub fn set_cache_file(&self, v: Option<&CacheFile<'py>>) -> PyResult<()> {
-        self.bound().setattr("cache_file", v)
+        self.bound().setattr(intern!(self.bound().py(), "cache_file"), v)
     }
     /// Path to the object in the Alembic archive used to lookup the transform matrix.
     pub fn get_object_path(&self) -> PyResult<String> {
-        let x = self.bound().getattr("object_path")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object_path"))?;
         x.extract()
     }
     /// Path to the object in the Alembic archive used to lookup the transform matrix.
     pub fn set_object_path(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("object_path", v)
+        self.bound().setattr(intern!(self.bound().py(), "object_path"), v)
     }
 }
 impl<'py> IntoItems<ConstraintTypeItems> for TransformCacheConstraint<'py> {

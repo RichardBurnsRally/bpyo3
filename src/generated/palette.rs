@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -51,7 +52,7 @@ bpy_struct!(
 impl<'py> IsID<'py> for Palette<'py> {}
 impl<'py> Palette<'py> {
     pub fn get_colors(&self) -> PyResult<PaletteColors<'py>> {
-        let x = self.bound().getattr("colors")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "colors"))?;
         x.extract()
     }
 }

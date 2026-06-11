@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -158,47 +159,47 @@ bpy_struct!(
 impl<'py> ParticleKey<'py> {
     /// Key location.
     pub fn get_location(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "location"))?;
         x.extract()
     }
     /// Key location.
     pub fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("location", v)
+        self.bound().setattr(intern!(self.bound().py(), "location"), v)
     }
     /// Key velocity.
     pub fn get_velocity(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("velocity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "velocity"))?;
         x.extract()
     }
     /// Key velocity.
     pub fn set_velocity(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("velocity", v)
+        self.bound().setattr(intern!(self.bound().py(), "velocity"), v)
     }
     /// Key rotation quaternion.
     pub fn get_rotation(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("rotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation"))?;
         x.extract()
     }
     /// Key rotation quaternion.
     pub fn set_rotation(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("rotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation"), v)
     }
     /// Key angular velocity.
     pub fn get_angular_velocity(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("angular_velocity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "angular_velocity"))?;
         x.extract()
     }
     /// Key angular velocity.
     pub fn set_angular_velocity(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("angular_velocity", v)
+        self.bound().setattr(intern!(self.bound().py(), "angular_velocity"), v)
     }
     /// Time of key over the simulation.
     pub fn get_time(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("time")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "time"))?;
         x.extract()
     }
     /// Time of key over the simulation.
     pub fn set_time(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("time", v)
+        self.bound().setattr(intern!(self.bound().py(), "time"), v)
     }
 }

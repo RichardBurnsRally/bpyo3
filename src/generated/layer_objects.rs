@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,16 +22,16 @@ bpy_struct!(
 impl<'py> LayerObjects<'py> {
     /// Active object for this layer.
     pub fn get_active(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// Active object for this layer.
     pub fn set_active(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("active", v)
+        self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
     /// All the selected objects of this layer.
     pub fn get_selected(&self) -> PyResult<BpyPropCollection<'py, Object<'py>>> {
-        let x = self.bound().getattr("selected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "selected"))?;
         x.extract()
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -118,29 +119,29 @@ bpy_struct!(
 impl<'py> MeshSkinVertex<'py> {
     /// Radius of the skin.
     pub fn get_radius(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "radius"))?;
         x.extract()
     }
     /// Radius of the skin.
     pub fn set_radius(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "radius"), v)
     }
     /// Vertex is a root for rotation calculations and armature generation, setting this flag does not clear other roots in the same mesh island.
     pub fn get_use_root(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_root")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_root"))?;
         x.extract()
     }
     /// Vertex is a root for rotation calculations and armature generation, setting this flag does not clear other roots in the same mesh island.
     pub fn set_use_root(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_root", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_root"), v)
     }
     /// If vertex has multiple adjacent edges, it is hulled to them directly.
     pub fn get_use_loose(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_loose")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_loose"))?;
         x.extract()
     }
     /// If vertex has multiple adjacent edges, it is hulled to them directly.
     pub fn set_use_loose(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_loose", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_loose"), v)
     }
 }

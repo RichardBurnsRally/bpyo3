@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,47 +23,47 @@ impl<'py> IsSpace<'py> for SpaceInfo<'py> {}
 impl<'py> SpaceInfo<'py> {
     /// Display debug reporting info.
     pub fn get_show_report_debug(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_report_debug")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_report_debug"))?;
         x.extract()
     }
     /// Display debug reporting info.
     pub fn set_show_report_debug(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_report_debug", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_report_debug"), v)
     }
     /// Display general information.
     pub fn get_show_report_info(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_report_info")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_report_info"))?;
         x.extract()
     }
     /// Display general information.
     pub fn set_show_report_info(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_report_info", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_report_info"), v)
     }
     /// Display the operator log.
     pub fn get_show_report_operator(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_report_operator")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_report_operator"))?;
         x.extract()
     }
     /// Display the operator log.
     pub fn set_show_report_operator(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_report_operator", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_report_operator"), v)
     }
     /// Display warnings.
     pub fn get_show_report_warning(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_report_warning")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_report_warning"))?;
         x.extract()
     }
     /// Display warnings.
     pub fn set_show_report_warning(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_report_warning", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_report_warning"), v)
     }
     /// Display error text.
     pub fn get_show_report_error(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_report_error")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_report_error"))?;
         x.extract()
     }
     /// Display error text.
     pub fn set_show_report_error(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_report_error", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_report_error"), v)
     }
 }

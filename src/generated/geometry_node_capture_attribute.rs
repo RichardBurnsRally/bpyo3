@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,35 +24,35 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeCaptureAttribute<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeCaptureAttribute<'py> {}
 impl<'py> GeometryNodeCaptureAttribute<'py> {
     pub fn get_capture_items(&self) -> PyResult<NodeGeometryCaptureAttributeItems<'py>> {
-        let x = self.bound().getattr("capture_items")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "capture_items"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn get_active_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_index"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn set_active_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_index"), v)
     }
     /// Index of the active item.
     pub fn get_active_item(&self) -> PyResult<Option<RepeatItem<'py>>> {
-        let x = self.bound().getattr("active_item")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_item"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn set_active_item(&self, v: Option<&RepeatItem<'py>>) -> PyResult<()> {
-        self.bound().setattr("active_item", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_item"), v)
     }
     /// Which domain to store the data in.
     pub fn get_domain(&self) -> PyResult<AttributeDomainItems> {
-        let x = self.bound().getattr("domain")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "domain"))?;
         x.extract()
     }
     /// Which domain to store the data in.
     pub fn set_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
-        self.bound().setattr("domain", v)
+        self.bound().setattr(intern!(self.bound().py(), "domain"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

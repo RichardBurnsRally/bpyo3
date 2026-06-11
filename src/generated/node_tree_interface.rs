@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -29,21 +30,21 @@ bpy_struct!(
 impl<'py> NodeTreeInterface<'py> {
     /// Items in the node interface.
     pub fn get_items_tree(&self) -> PyResult<BpyPropCollection<'py, SomeNodeTreeInterfaceItem<'py>>> {
-        let x = self.bound().getattr("items_tree")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "items_tree"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn get_active_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_index"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn set_active_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_index"), v)
     }
     /// Active item.
     pub fn get_active(&self) -> PyResult<Option<SomeNodeTreeInterfaceItem<'py>>> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// Active item.
@@ -51,7 +52,7 @@ impl<'py> NodeTreeInterface<'py> {
     where
         T: IsNodeTreeInterfaceItem<'py>,
     {
-        self.bound().setattr("active", v.map(|x| x.bound()))
+        self.bound().setattr(intern!(self.bound().py(), "active"), v.map(|x| x.bound()))
     }
     /// Add a new socket to the interface.
     pub fn new_socket(
@@ -66,18 +67,18 @@ impl<'py> NodeTreeInterface<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.description {
-            kwargs.set_item("description", v)?;
+            kwargs.set_item(intern!(py, "description"), v)?;
         }
         if let Some(v) = args.in_out {
-            kwargs.set_item("in_out", v)?;
+            kwargs.set_item(intern!(py, "in_out"), v)?;
         }
         if let Some(v) = args.socket_type {
-            kwargs.set_item("socket_type", v)?;
+            kwargs.set_item(intern!(py, "socket_type"), v)?;
         }
         if let Some(v) = args.parent {
-            kwargs.set_item("parent", v)?;
+            kwargs.set_item(intern!(py, "parent"), v)?;
         }
-        let result = self.bound().call_method("new_socket", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new_socket"), call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Add a new panel to the interface.
@@ -94,12 +95,12 @@ impl<'py> NodeTreeInterface<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = description {
-            kwargs.set_item("description", v)?;
+            kwargs.set_item(intern!(py, "description"), v)?;
         }
         if let Some(v) = default_closed {
-            kwargs.set_item("default_closed", v)?;
+            kwargs.set_item(intern!(py, "default_closed"), v)?;
         }
-        let result = self.bound().call_method("new_panel", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new_panel"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Add a copy of an item to the interface.
@@ -114,7 +115,7 @@ impl<'py> NodeTreeInterface<'py> {
         let args = (
             item.bound(),
         );
-        let result = self.bound().call_method("copy", args, None)?;
+        let result = self.bound().call_method(intern!(py, "copy"), args, None)?;
         Ok(result.extract()?)
     }
     /// Remove an item from the interface.
@@ -132,9 +133,9 @@ impl<'py> NodeTreeInterface<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = move_content_to_parent {
-            kwargs.set_item("move_content_to_parent", v)?;
+            kwargs.set_item(intern!(py, "move_content_to_parent"), v)?;
         }
-        let result = self.bound().call_method("remove", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Remove all items from the interface.
@@ -145,7 +146,7 @@ impl<'py> NodeTreeInterface<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("clear", args, None)?;
+        let result = self.bound().call_method(intern!(py, "clear"), args, None)?;
         Ok(())
     }
     /// Move an item to another position.
@@ -162,7 +163,7 @@ impl<'py> NodeTreeInterface<'py> {
             item.bound(),
             to_position,
         );
-        let result = self.bound().call_method("move", args, None)?;
+        let result = self.bound().call_method(intern!(py, "move"), args, None)?;
         Ok(())
     }
     /// Move an item to a new panel and/or position..
@@ -181,7 +182,7 @@ impl<'py> NodeTreeInterface<'py> {
             parent,
             to_position,
         );
-        let result = self.bound().call_method("move_to_parent", args, None)?;
+        let result = self.bound().call_method(intern!(py, "move_to_parent"), args, None)?;
         Ok(())
     }
 }

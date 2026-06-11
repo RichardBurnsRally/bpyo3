@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,11 +24,11 @@ impl<'py> IsNodeSocket<'py> for NodeSocketImage<'py> {}
 impl<'py> NodeSocketImage<'py> {
     /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<Option<Image<'py>>> {
-        let x = self.bound().getattr("default_value")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "default_value"))?;
         x.extract()
     }
     /// Input value used for unconnected socket.
     pub fn set_default_value(&self, v: Option<&Image<'py>>) -> PyResult<()> {
-        self.bound().setattr("default_value", v)
+        self.bound().setattr(intern!(self.bound().py(), "default_value"), v)
     }
 }

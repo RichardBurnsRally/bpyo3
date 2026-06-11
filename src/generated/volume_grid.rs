@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -86,27 +87,27 @@ bpy_struct!(
 impl<'py> VolumeGrid<'py> {
     /// Volume grid name.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Data type of voxel values.
     pub fn get_data_type(&self) -> PyResult<VolumeGridDataTypeItems> {
-        let x = self.bound().getattr("data_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "data_type"))?;
         x.extract()
     }
     /// Number of dimensions of the grid data type.
     pub fn get_channels(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("channels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "channels"))?;
         x.extract()
     }
     /// Transformation matrix from voxel index to object space.
     pub fn get_matrix_object(&self) -> PyResult<[[f32; 4]; 4]> {
-        let x = self.bound().getattr("matrix_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "matrix_object"))?;
         x.extract()
     }
     /// Grid tree is loaded in memory.
     pub fn get_is_loaded(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_loaded")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_loaded"))?;
         x.extract()
     }
     /// Load grid tree from file.
@@ -117,7 +118,7 @@ impl<'py> VolumeGrid<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("load", args, None)?;
+        let result = self.bound().call_method(intern!(py, "load"), args, None)?;
         Ok(result.extract()?)
     }
     /// Unload grid tree and voxel data from memory, leaving only metadata.
@@ -128,7 +129,7 @@ impl<'py> VolumeGrid<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("unload", args, None)?;
+        let result = self.bound().call_method(intern!(py, "unload"), args, None)?;
         Ok(())
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,99 +21,99 @@ bpy_struct!(
 impl<'py> MeshStatVis<'py> {
     /// Type of data to visualize/check.
     pub fn get_type(&self) -> PyResult<MeshStatVisType> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Type of data to visualize/check.
     pub fn set_type(&self, v: MeshStatVisType) -> PyResult<()> {
-        self.bound().setattr("type", v)
+        self.bound().setattr(intern!(self.bound().py(), "type"), v)
     }
     /// Minimum angle to display.
     pub fn get_overhang_min(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("overhang_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "overhang_min"))?;
         x.extract()
     }
     /// Minimum angle to display.
     pub fn set_overhang_min(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("overhang_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "overhang_min"), v)
     }
     /// Maximum angle to display.
     pub fn get_overhang_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("overhang_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "overhang_max"))?;
         x.extract()
     }
     /// Maximum angle to display.
     pub fn set_overhang_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("overhang_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "overhang_max"), v)
     }
     pub fn get_overhang_axis(&self) -> PyResult<ObjectAxisItems> {
-        let x = self.bound().getattr("overhang_axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "overhang_axis"))?;
         x.extract()
     }
     pub fn set_overhang_axis(&self, v: ObjectAxisItems) -> PyResult<()> {
-        self.bound().setattr("overhang_axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "overhang_axis"), v)
     }
     /// Minimum for measuring thickness.
     pub fn get_thickness_min(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("thickness_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "thickness_min"))?;
         x.extract()
     }
     /// Minimum for measuring thickness.
     pub fn set_thickness_min(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("thickness_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "thickness_min"), v)
     }
     /// Maximum for measuring thickness.
     pub fn get_thickness_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("thickness_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "thickness_max"))?;
         x.extract()
     }
     /// Maximum for measuring thickness.
     pub fn set_thickness_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("thickness_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "thickness_max"), v)
     }
     /// Number of samples to test per face.
     pub fn get_thickness_samples(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("thickness_samples")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "thickness_samples"))?;
         x.extract()
     }
     /// Number of samples to test per face.
     pub fn set_thickness_samples(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("thickness_samples", v)
+        self.bound().setattr(intern!(self.bound().py(), "thickness_samples"), v)
     }
     /// Minimum angle to display.
     pub fn get_distort_min(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("distort_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "distort_min"))?;
         x.extract()
     }
     /// Minimum angle to display.
     pub fn set_distort_min(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("distort_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "distort_min"), v)
     }
     /// Maximum angle to display.
     pub fn get_distort_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("distort_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "distort_max"))?;
         x.extract()
     }
     /// Maximum angle to display.
     pub fn set_distort_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("distort_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "distort_max"), v)
     }
     /// Minimum angle to display.
     pub fn get_sharp_min(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sharp_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sharp_min"))?;
         x.extract()
     }
     /// Minimum angle to display.
     pub fn set_sharp_min(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sharp_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "sharp_min"), v)
     }
     /// Maximum angle to display.
     pub fn get_sharp_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sharp_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sharp_max"))?;
         x.extract()
     }
     /// Maximum angle to display.
     pub fn set_sharp_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sharp_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "sharp_max"), v)
     }
 }

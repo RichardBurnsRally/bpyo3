@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,35 +24,35 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeFieldToGrid<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeFieldToGrid<'py> {}
 impl<'py> GeometryNodeFieldToGrid<'py> {
     pub fn get_grid_items(&self) -> PyResult<GeometryNodeFieldToGridItems<'py>> {
-        let x = self.bound().getattr("grid_items")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "grid_items"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn get_active_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_index"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn set_active_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_index"), v)
     }
     /// Index of the active item.
     pub fn get_active_item(&self) -> PyResult<Option<RepeatItem<'py>>> {
-        let x = self.bound().getattr("active_item")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_item"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn set_active_item(&self, v: Option<&RepeatItem<'py>>) -> PyResult<()> {
-        self.bound().setattr("active_item", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_item"), v)
     }
     /// Data type for topology grid.
     pub fn get_data_type(&self) -> PyResult<NodeSocketDataTypeItems> {
-        let x = self.bound().getattr("data_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "data_type"))?;
         x.extract()
     }
     /// Data type for topology grid.
     pub fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
-        self.bound().setattr("data_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "data_type"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

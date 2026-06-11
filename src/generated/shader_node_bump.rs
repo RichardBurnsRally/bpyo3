@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,12 +25,12 @@ impl<'py> IsNode<'py> for ShaderNodeBump<'py> {}
 impl<'py> ShaderNodeBump<'py> {
     /// Invert the bump mapping direction to push into the surface instead of out.
     pub fn get_invert(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert"))?;
         x.extract()
     }
     /// Invert the bump mapping direction to push into the surface instead of out.
     pub fn set_invert(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

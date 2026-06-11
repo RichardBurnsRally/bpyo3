@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,28 +25,28 @@ impl<'py> IsNode<'py> for GeometryNodeSampleCurve<'py> {}
 impl<'py> GeometryNodeSampleCurve<'py> {
     /// Method for sampling input.
     pub fn get_mode(&self) -> PyResult<GeometryNodeSampleCurveMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// Method for sampling input.
     pub fn set_mode(&self, v: GeometryNodeSampleCurveMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
     /// Sample lengths based on the total length of all curves, rather than using a length inside each selected curve.
     pub fn get_use_all_curves(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_all_curves")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_all_curves"))?;
         x.extract()
     }
     /// Sample lengths based on the total length of all curves, rather than using a length inside each selected curve.
     pub fn set_use_all_curves(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_all_curves", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_all_curves"), v)
     }
     pub fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
-        let x = self.bound().getattr("data_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "data_type"))?;
         x.extract()
     }
     pub fn set_data_type(&self, v: AttributeTypeItems) -> PyResult<()> {
-        self.bound().setattr("data_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "data_type"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

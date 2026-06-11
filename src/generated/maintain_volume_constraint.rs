@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,30 +23,30 @@ impl<'py> IsConstraint<'py> for MaintainVolumeConstraint<'py> {}
 impl<'py> MaintainVolumeConstraint<'py> {
     /// The free scaling axis of the object.
     pub fn get_free_axis(&self) -> PyResult<MaintainVolumeConstraintFreeAxis> {
-        let x = self.bound().getattr("free_axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "free_axis"))?;
         x.extract()
     }
     /// The free scaling axis of the object.
     pub fn set_free_axis(&self, v: MaintainVolumeConstraintFreeAxis) -> PyResult<()> {
-        self.bound().setattr("free_axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "free_axis"), v)
     }
     /// The way the constraint treats original non-free axis scaling.
     pub fn get_mode(&self) -> PyResult<MaintainVolumeConstraintMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// The way the constraint treats original non-free axis scaling.
     pub fn set_mode(&self, v: MaintainVolumeConstraintMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
     /// Volume of the bone at rest.
     pub fn get_volume(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("volume")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "volume"))?;
         x.extract()
     }
     /// Volume of the bone at rest.
     pub fn set_volume(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("volume", v)
+        self.bound().setattr(intern!(self.bound().py(), "volume"), v)
     }
 }
 impl<'py> IntoItems<ConstraintTypeItems> for MaintainVolumeConstraint<'py> {

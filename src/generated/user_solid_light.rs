@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -158,47 +159,47 @@ bpy_struct!(
 impl<'py> UserSolidLight<'py> {
     /// Enable this light in solid shading mode.
     pub fn get_use(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use"))?;
         x.extract()
     }
     /// Enable this light in solid shading mode.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use", v)
+        self.bound().setattr(intern!(self.bound().py(), "use"), v)
     }
     /// Smooth the lighting from this light.
     pub fn get_smooth(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("smooth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "smooth"))?;
         x.extract()
     }
     /// Smooth the lighting from this light.
     pub fn set_smooth(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("smooth", v)
+        self.bound().setattr(intern!(self.bound().py(), "smooth"), v)
     }
     /// Direction that the light is shining.
     pub fn get_direction(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("direction")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "direction"))?;
         x.extract()
     }
     /// Direction that the light is shining.
     pub fn set_direction(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("direction", v)
+        self.bound().setattr(intern!(self.bound().py(), "direction"), v)
     }
     /// Color of the light's specular highlight.
     pub fn get_specular_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("specular_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "specular_color"))?;
         x.extract()
     }
     /// Color of the light's specular highlight.
     pub fn set_specular_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("specular_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "specular_color"), v)
     }
     /// Color of the light's diffuse highlight.
     pub fn get_diffuse_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("diffuse_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "diffuse_color"))?;
         x.extract()
     }
     /// Color of the light's diffuse highlight.
     pub fn set_diffuse_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("diffuse_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "diffuse_color"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -77,12 +78,12 @@ impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceItem<'py> {}
 pub trait IsNodeTreeInterfaceItem<'py>: BpyStruct<'py> {
     /// Type of interface item.
     fn get_item_type(&self) -> PyResult<NodeTreeInterfaceItemTypeItems> {
-        let x = self.bound().getattr("item_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "item_type"))?;
         x.extract()
     }
     /// Panel that contains the item.
     fn get_parent(&self) -> PyResult<NodeTreeInterfacePanel<'py>> {
-        let x = self.bound().getattr("parent")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "parent"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.parent: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -90,12 +91,12 @@ pub trait IsNodeTreeInterfaceItem<'py>: BpyStruct<'py> {
     }
     /// Position of the item in its parent panel.
     fn get_position(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("position")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "position"))?;
         x.extract()
     }
     /// Global index of the item among all items in the interface.
     fn get_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "index"))?;
         x.extract()
     }
 }

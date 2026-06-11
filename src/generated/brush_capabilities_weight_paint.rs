@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,7 +21,7 @@ bpy_struct!(
 );
 impl<'py> BrushCapabilitiesWeightPaint<'py> {
     pub fn get_has_weight(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("has_weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_weight"))?;
         x.extract()
     }
 }

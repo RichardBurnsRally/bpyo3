@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,24 +22,24 @@ bpy_struct!(
 impl<'py> PreferencesExtensions<'py> {
     /// The user has been shown the "Online Access" prompt and made a choice.
     pub fn get_use_online_access_handled(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_online_access_handled")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_online_access_handled"))?;
         x.extract()
     }
     /// The user has been shown the "Online Access" prompt and made a choice.
     pub fn set_use_online_access_handled(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_online_access_handled", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_online_access_handled"), v)
     }
     pub fn get_repos(&self) -> PyResult<UserExtensionRepoCollection<'py>> {
-        let x = self.bound().getattr("repos")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "repos"))?;
         x.extract()
     }
     /// Index of the extensions repository being edited in the Preferences UI.
     pub fn get_active_repo(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_repo")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_repo"))?;
         x.extract()
     }
     /// Index of the extensions repository being edited in the Preferences UI.
     pub fn set_active_repo(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_repo", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_repo"), v)
     }
 }

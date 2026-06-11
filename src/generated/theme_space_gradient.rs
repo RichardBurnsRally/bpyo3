@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -19,52 +20,52 @@ bpy_struct!(
 );
 impl<'py> ThemeSpaceGradient<'py> {
     pub fn get_gradients(&self) -> PyResult<ThemeGradientColors<'py>> {
-        let x = self.bound().getattr("gradients")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gradients"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.gradients: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_title(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("title")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "title"))?;
         x.extract()
     }
     pub fn set_title(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("title", v)
+        self.bound().setattr(intern!(self.bound().py(), "title"), v)
     }
     pub fn get_text(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("text")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "text"))?;
         x.extract()
     }
     pub fn set_text(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("text", v)
+        self.bound().setattr(intern!(self.bound().py(), "text"), v)
     }
     pub fn get_text_hi(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("text_hi")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "text_hi"))?;
         x.extract()
     }
     pub fn set_text_hi(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("text_hi", v)
+        self.bound().setattr(intern!(self.bound().py(), "text_hi"), v)
     }
     pub fn get_header(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("header")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "header"))?;
         x.extract()
     }
     pub fn set_header(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("header", v)
+        self.bound().setattr(intern!(self.bound().py(), "header"), v)
     }
     pub fn get_header_text(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("header_text")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "header_text"))?;
         x.extract()
     }
     pub fn set_header_text(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("header_text", v)
+        self.bound().setattr(intern!(self.bound().py(), "header_text"), v)
     }
     pub fn get_header_text_hi(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("header_text_hi")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "header_text_hi"))?;
         x.extract()
     }
     pub fn set_header_text_hi(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("header_text_hi", v)
+        self.bound().setattr(intern!(self.bound().py(), "header_text_hi"), v)
     }
 }

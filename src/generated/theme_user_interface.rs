@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,154 +21,154 @@ bpy_struct!(
 );
 impl<'py> ThemeUserInterface<'py> {
     pub fn get_wcol_regular(&self) -> PyResult<ThemeWidgetColors<'py>> {
-        let x = self.bound().getattr("wcol_regular")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_regular"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_regular: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wcol_tool(&self) -> PyResult<ThemeWidgetColors<'py>> {
-        let x = self.bound().getattr("wcol_tool")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_tool"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_tool: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wcol_toolbar_item(&self) -> PyResult<ThemeWidgetColors<'py>> {
-        let x = self.bound().getattr("wcol_toolbar_item")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_toolbar_item"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_toolbar_item: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wcol_radio(&self) -> PyResult<ThemeWidgetColors<'py>> {
-        let x = self.bound().getattr("wcol_radio")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_radio"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_radio: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wcol_text(&self) -> PyResult<ThemeWidgetColors<'py>> {
-        let x = self.bound().getattr("wcol_text")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_text"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_text: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wcol_option(&self) -> PyResult<ThemeWidgetColors<'py>> {
-        let x = self.bound().getattr("wcol_option")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_option"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_option: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wcol_toggle(&self) -> PyResult<ThemeWidgetColors<'py>> {
-        let x = self.bound().getattr("wcol_toggle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_toggle"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_toggle: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wcol_num(&self) -> PyResult<ThemeWidgetColors<'py>> {
-        let x = self.bound().getattr("wcol_num")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_num"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_num: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wcol_numslider(&self) -> PyResult<ThemeWidgetColors<'py>> {
-        let x = self.bound().getattr("wcol_numslider")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_numslider"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_numslider: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wcol_box(&self) -> PyResult<ThemeWidgetColors<'py>> {
-        let x = self.bound().getattr("wcol_box")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_box"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_box: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wcol_curve(&self) -> PyResult<ThemeWidgetColors<'py>> {
-        let x = self.bound().getattr("wcol_curve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_curve"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wcol_menu(&self) -> PyResult<ThemeWidgetColors<'py>> {
-        let x = self.bound().getattr("wcol_menu")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_menu"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_menu: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wcol_pulldown(&self) -> PyResult<ThemeWidgetColors<'py>> {
-        let x = self.bound().getattr("wcol_pulldown")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_pulldown"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_pulldown: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wcol_menu_back(&self) -> PyResult<ThemeWidgetColors<'py>> {
-        let x = self.bound().getattr("wcol_menu_back")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_menu_back"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_menu_back: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wcol_pie_menu(&self) -> PyResult<ThemeWidgetColors<'py>> {
-        let x = self.bound().getattr("wcol_pie_menu")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_pie_menu"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_pie_menu: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wcol_tooltip(&self) -> PyResult<ThemeWidgetColors<'py>> {
-        let x = self.bound().getattr("wcol_tooltip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_tooltip"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_tooltip: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wcol_menu_item(&self) -> PyResult<ThemeWidgetColors<'py>> {
-        let x = self.bound().getattr("wcol_menu_item")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_menu_item"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_menu_item: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wcol_scroll(&self) -> PyResult<ThemeWidgetColors<'py>> {
-        let x = self.bound().getattr("wcol_scroll")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_scroll"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_scroll: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wcol_progress(&self) -> PyResult<ThemeWidgetColors<'py>> {
-        let x = self.bound().getattr("wcol_progress")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_progress"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_progress: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wcol_list_item(&self) -> PyResult<ThemeWidgetColors<'py>> {
-        let x = self.bound().getattr("wcol_list_item")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_list_item"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_list_item: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wcol_state(&self) -> PyResult<ThemeWidgetStateColors<'py>> {
-        let x = self.bound().getattr("wcol_state")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_state"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_state: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wcol_tab(&self) -> PyResult<ThemeWidgetColors<'py>> {
-        let x = self.bound().getattr("wcol_tab")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wcol_tab"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.wcol_tab: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -175,313 +176,313 @@ impl<'py> ThemeUserInterface<'py> {
     }
     /// Blending factor for panel and menu shadows.
     pub fn get_menu_shadow_fac(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("menu_shadow_fac")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "menu_shadow_fac"))?;
         x.extract()
     }
     /// Blending factor for panel and menu shadows.
     pub fn set_menu_shadow_fac(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("menu_shadow_fac", v)
+        self.bound().setattr(intern!(self.bound().py(), "menu_shadow_fac"), v)
     }
     /// Width of panel and menu shadows, set to zero to disable.
     pub fn get_menu_shadow_width(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("menu_shadow_width")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "menu_shadow_width"))?;
         x.extract()
     }
     /// Width of panel and menu shadows, set to zero to disable.
     pub fn set_menu_shadow_width(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("menu_shadow_width", v)
+        self.bound().setattr(intern!(self.bound().py(), "menu_shadow_width"), v)
     }
     /// Transparency of icons in the interface, to reduce contrast.
     pub fn get_icon_alpha(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("icon_alpha")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "icon_alpha"))?;
         x.extract()
     }
     /// Transparency of icons in the interface, to reduce contrast.
     pub fn set_icon_alpha(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("icon_alpha", v)
+        self.bound().setattr(intern!(self.bound().py(), "icon_alpha"), v)
     }
     /// Saturation of icons in the interface.
     pub fn get_icon_saturation(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("icon_saturation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "icon_saturation"))?;
         x.extract()
     }
     /// Saturation of icons in the interface.
     pub fn set_icon_saturation(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("icon_saturation", v)
+        self.bound().setattr(intern!(self.bound().py(), "icon_saturation"), v)
     }
     /// Color of the 1px shadow line underlying widgets.
     pub fn get_widget_emboss(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("widget_emboss")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "widget_emboss"))?;
         x.extract()
     }
     /// Color of the 1px shadow line underlying widgets.
     pub fn set_widget_emboss(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("widget_emboss", v)
+        self.bound().setattr(intern!(self.bound().py(), "widget_emboss"), v)
     }
     /// Color of the border between editors.
     pub fn get_editor_border(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("editor_border")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "editor_border"))?;
         x.extract()
     }
     /// Color of the border between editors.
     pub fn set_editor_border(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("editor_border", v)
+        self.bound().setattr(intern!(self.bound().py(), "editor_border"), v)
     }
     /// Color of the outline of each editor, except the active one.
     pub fn get_editor_outline(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("editor_outline")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "editor_outline"))?;
         x.extract()
     }
     /// Color of the outline of each editor, except the active one.
     pub fn set_editor_outline(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("editor_outline", v)
+        self.bound().setattr(intern!(self.bound().py(), "editor_outline"), v)
     }
     /// Color of the outline of the active editor.
     pub fn get_editor_outline_active(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("editor_outline_active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "editor_outline_active"))?;
         x.extract()
     }
     /// Color of the outline of the active editor.
     pub fn set_editor_outline_active(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("editor_outline_active", v)
+        self.bound().setattr(intern!(self.bound().py(), "editor_outline_active"), v)
     }
     /// Color of the text insertion cursor (caret).
     pub fn get_widget_text_cursor(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("widget_text_cursor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "widget_text_cursor"))?;
         x.extract()
     }
     /// Color of the text insertion cursor (caret).
     pub fn set_widget_text_cursor(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("widget_text_cursor", v)
+        self.bound().setattr(intern!(self.bound().py(), "widget_text_cursor"), v)
     }
     /// Roundness of the corners of panels and sub-panels.
     pub fn get_panel_roundness(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("panel_roundness")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "panel_roundness"))?;
         x.extract()
     }
     /// Roundness of the corners of panels and sub-panels.
     pub fn set_panel_roundness(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("panel_roundness", v)
+        self.bound().setattr(intern!(self.bound().py(), "panel_roundness"), v)
     }
     pub fn get_panel_header(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("panel_header")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "panel_header"))?;
         x.extract()
     }
     pub fn set_panel_header(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("panel_header", v)
+        self.bound().setattr(intern!(self.bound().py(), "panel_header"), v)
     }
     pub fn get_panel_title(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("panel_title")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "panel_title"))?;
         x.extract()
     }
     pub fn set_panel_title(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("panel_title", v)
+        self.bound().setattr(intern!(self.bound().py(), "panel_title"), v)
     }
     pub fn get_panel_text(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("panel_text")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "panel_text"))?;
         x.extract()
     }
     pub fn set_panel_text(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("panel_text", v)
+        self.bound().setattr(intern!(self.bound().py(), "panel_text"), v)
     }
     pub fn get_panel_back(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("panel_back")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "panel_back"))?;
         x.extract()
     }
     pub fn set_panel_back(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("panel_back", v)
+        self.bound().setattr(intern!(self.bound().py(), "panel_back"), v)
     }
     pub fn get_panel_sub_back(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("panel_sub_back")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "panel_sub_back"))?;
         x.extract()
     }
     pub fn set_panel_sub_back(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("panel_sub_back", v)
+        self.bound().setattr(intern!(self.bound().py(), "panel_sub_back"), v)
     }
     /// Color of the outline of top-level panels.
     pub fn get_panel_outline(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("panel_outline")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "panel_outline"))?;
         x.extract()
     }
     /// Color of the outline of top-level panels.
     pub fn set_panel_outline(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("panel_outline", v)
+        self.bound().setattr(intern!(self.bound().py(), "panel_outline"), v)
     }
     /// Color of the outline of top-level panels that are active.
     pub fn get_panel_active(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("panel_active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "panel_active"))?;
         x.extract()
     }
     /// Color of the outline of top-level panels that are active.
     pub fn set_panel_active(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("panel_active", v)
+        self.bound().setattr(intern!(self.bound().py(), "panel_active"), v)
     }
     /// Primary color of checkerboard pattern indicating transparent areas.
     pub fn get_transparent_checker_primary(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("transparent_checker_primary")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "transparent_checker_primary"))?;
         x.extract()
     }
     /// Primary color of checkerboard pattern indicating transparent areas.
     pub fn set_transparent_checker_primary(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("transparent_checker_primary", v)
+        self.bound().setattr(intern!(self.bound().py(), "transparent_checker_primary"), v)
     }
     /// Secondary color of checkerboard pattern indicating transparent areas.
     pub fn get_transparent_checker_secondary(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("transparent_checker_secondary")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "transparent_checker_secondary"))?;
         x.extract()
     }
     /// Secondary color of checkerboard pattern indicating transparent areas.
     pub fn set_transparent_checker_secondary(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("transparent_checker_secondary", v)
+        self.bound().setattr(intern!(self.bound().py(), "transparent_checker_secondary"), v)
     }
     /// Size of checkerboard pattern indicating transparent areas.
     pub fn get_transparent_checker_size(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("transparent_checker_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "transparent_checker_size"))?;
         x.extract()
     }
     /// Size of checkerboard pattern indicating transparent areas.
     pub fn set_transparent_checker_size(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("transparent_checker_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "transparent_checker_size"), v)
     }
     pub fn get_axis_x(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("axis_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "axis_x"))?;
         x.extract()
     }
     pub fn set_axis_x(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("axis_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "axis_x"), v)
     }
     pub fn get_axis_y(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("axis_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "axis_y"))?;
         x.extract()
     }
     pub fn set_axis_y(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("axis_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "axis_y"), v)
     }
     pub fn get_axis_z(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("axis_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "axis_z"))?;
         x.extract()
     }
     pub fn set_axis_z(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("axis_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "axis_z"), v)
     }
     /// W-axis for quaternion and axis-angle rotations.
     pub fn get_axis_w(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("axis_w")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "axis_w"))?;
         x.extract()
     }
     /// W-axis for quaternion and axis-angle rotations.
     pub fn set_axis_w(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("axis_w", v)
+        self.bound().setattr(intern!(self.bound().py(), "axis_w"), v)
     }
     pub fn get_gizmo_hi(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("gizmo_hi")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gizmo_hi"))?;
         x.extract()
     }
     pub fn set_gizmo_hi(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("gizmo_hi", v)
+        self.bound().setattr(intern!(self.bound().py(), "gizmo_hi"), v)
     }
     pub fn get_gizmo_primary(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("gizmo_primary")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gizmo_primary"))?;
         x.extract()
     }
     pub fn set_gizmo_primary(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("gizmo_primary", v)
+        self.bound().setattr(intern!(self.bound().py(), "gizmo_primary"), v)
     }
     pub fn get_gizmo_secondary(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("gizmo_secondary")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gizmo_secondary"))?;
         x.extract()
     }
     pub fn set_gizmo_secondary(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("gizmo_secondary", v)
+        self.bound().setattr(intern!(self.bound().py(), "gizmo_secondary"), v)
     }
     pub fn get_gizmo_view_align(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("gizmo_view_align")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gizmo_view_align"))?;
         x.extract()
     }
     pub fn set_gizmo_view_align(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("gizmo_view_align", v)
+        self.bound().setattr(intern!(self.bound().py(), "gizmo_view_align"), v)
     }
     pub fn get_gizmo_a(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("gizmo_a")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gizmo_a"))?;
         x.extract()
     }
     pub fn set_gizmo_a(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("gizmo_a", v)
+        self.bound().setattr(intern!(self.bound().py(), "gizmo_a"), v)
     }
     pub fn get_gizmo_b(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("gizmo_b")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gizmo_b"))?;
         x.extract()
     }
     pub fn set_gizmo_b(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("gizmo_b", v)
+        self.bound().setattr(intern!(self.bound().py(), "gizmo_b"), v)
     }
     pub fn get_icon_scene(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("icon_scene")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "icon_scene"))?;
         x.extract()
     }
     pub fn set_icon_scene(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("icon_scene", v)
+        self.bound().setattr(intern!(self.bound().py(), "icon_scene"), v)
     }
     pub fn get_icon_collection(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("icon_collection")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "icon_collection"))?;
         x.extract()
     }
     pub fn set_icon_collection(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("icon_collection", v)
+        self.bound().setattr(intern!(self.bound().py(), "icon_collection"), v)
     }
     pub fn get_icon_object(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("icon_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "icon_object"))?;
         x.extract()
     }
     pub fn set_icon_object(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("icon_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "icon_object"), v)
     }
     pub fn get_icon_object_data(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("icon_object_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "icon_object_data"))?;
         x.extract()
     }
     pub fn set_icon_object_data(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("icon_object_data", v)
+        self.bound().setattr(intern!(self.bound().py(), "icon_object_data"), v)
     }
     pub fn get_icon_modifier(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("icon_modifier")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "icon_modifier"))?;
         x.extract()
     }
     pub fn set_icon_modifier(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("icon_modifier", v)
+        self.bound().setattr(intern!(self.bound().py(), "icon_modifier"), v)
     }
     pub fn get_icon_shading(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("icon_shading")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "icon_shading"))?;
         x.extract()
     }
     pub fn set_icon_shading(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("icon_shading", v)
+        self.bound().setattr(intern!(self.bound().py(), "icon_shading"), v)
     }
     /// Color of folders in the file browser.
     pub fn get_icon_folder(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("icon_folder")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "icon_folder"))?;
         x.extract()
     }
     /// Color of folders in the file browser.
     pub fn set_icon_folder(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("icon_folder", v)
+        self.bound().setattr(intern!(self.bound().py(), "icon_folder"), v)
     }
     /// Color of Auto Keying indicator when enabled.
     pub fn get_icon_autokey(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("icon_autokey")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "icon_autokey"))?;
         x.extract()
     }
     /// Color of Auto Keying indicator when enabled.
     pub fn set_icon_autokey(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("icon_autokey", v)
+        self.bound().setattr(intern!(self.bound().py(), "icon_autokey"), v)
     }
     /// Control the intensity of the border around themes icons.
     pub fn get_icon_border_intensity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("icon_border_intensity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "icon_border_intensity"))?;
         x.extract()
     }
     /// Control the intensity of the border around themes icons.
     pub fn set_icon_border_intensity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("icon_border_intensity", v)
+        self.bound().setattr(intern!(self.bound().py(), "icon_border_intensity"), v)
     }
 }

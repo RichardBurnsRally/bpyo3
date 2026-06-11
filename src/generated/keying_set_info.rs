@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,37 +24,37 @@ impl<'py> IsKeyingSetInfo<'py> for KeyingSetInfo<'py> {}
 pub trait IsKeyingSetInfo<'py>: BpyStruct<'py> {
     /// If this is set, the Keying Set gets a custom ID, otherwise it takes the name of the class used to define the Keying Set (for example, if the class name is "BUILTIN_KSI_location", and bl_idname is not set by the script, then bl_idname = "BUILTIN_KSI_location").
     fn get_bl_idname(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_idname")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_idname"))?;
         x.extract()
     }
     /// If this is set, the Keying Set gets a custom ID, otherwise it takes the name of the class used to define the Keying Set (for example, if the class name is "BUILTIN_KSI_location", and bl_idname is not set by the script, then bl_idname = "BUILTIN_KSI_location").
     fn set_bl_idname(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_idname", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_idname"), v)
     }
     fn get_bl_label(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_label")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_label"))?;
         x.extract()
     }
     fn set_bl_label(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_label", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_label"), v)
     }
     /// A short description of the keying set.
     fn get_bl_description(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_description")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_description"))?;
         x.extract()
     }
     /// A short description of the keying set.
     fn set_bl_description(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_description", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_description"), v)
     }
     /// Keying Set options to use when inserting keyframes.
     fn get_bl_options(&self) -> PyResult<HashSet<KeyingFlagItems>> {
-        let x = self.bound().getattr("bl_options")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_options"))?;
         x.extract()
     }
     /// Keying Set options to use when inserting keyframes.
     fn set_bl_options(&self, v: HashSet<KeyingFlagItems>) -> PyResult<()> {
-        self.bound().setattr("bl_options", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_options"), v)
     }
     /// Test if Keying Set can be used or not.
     fn poll(
@@ -65,7 +66,7 @@ pub trait IsKeyingSetInfo<'py>: BpyStruct<'py> {
         let args = (
             context,
         );
-        let result = self.bound().call_method("poll", args, None)?;
+        let result = self.bound().call_method(intern!(py, "poll"), args, None)?;
         Ok(result.extract()?)
     }
     /// Call generate() on the structs which have properties to be keyframed.
@@ -80,7 +81,7 @@ pub trait IsKeyingSetInfo<'py>: BpyStruct<'py> {
             context,
             ks,
         );
-        let result = self.bound().call_method("iterator", args, None)?;
+        let result = self.bound().call_method(intern!(py, "iterator"), args, None)?;
         Ok(())
     }
     /// Add Paths to the Keying Set to keyframe the properties of the given data.
@@ -97,7 +98,7 @@ pub trait IsKeyingSetInfo<'py>: BpyStruct<'py> {
             ks,
             data,
         );
-        let result = self.bound().call_method("generate", args, None)?;
+        let result = self.bound().call_method(intern!(py, "generate"), args, None)?;
         Ok(())
     }
 }

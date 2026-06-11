@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -32,9 +33,9 @@ impl<'py> AnnotationFrames<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = active {
-            kwargs.set_item("active", v)?;
+            kwargs.set_item(intern!(py, "active"), v)?;
         }
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Remove an annotation frame.
@@ -47,7 +48,7 @@ impl<'py> AnnotationFrames<'py> {
         let args = (
             frame,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
     /// Copy an annotation frame.
@@ -60,7 +61,7 @@ impl<'py> AnnotationFrames<'py> {
         let args = (
             source,
         );
-        let result = self.bound().call_method("copy", args, None)?;
+        let result = self.bound().call_method(intern!(py, "copy"), args, None)?;
         Ok(result.extract()?)
     }
 }

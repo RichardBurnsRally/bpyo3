@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,146 +21,146 @@ bpy_struct!(
 impl<'py> CurvePaintSettings<'py> {
     /// Type of curve to use for new strokes.
     pub fn get_curve_type(&self) -> PyResult<CurvePaintSettingsCurveType> {
-        let x = self.bound().getattr("curve_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "curve_type"))?;
         x.extract()
     }
     /// Type of curve to use for new strokes.
     pub fn set_curve_type(&self, v: CurvePaintSettingsCurveType) -> PyResult<()> {
-        self.bound().setattr("curve_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "curve_type"), v)
     }
     /// Detect corners and use non-aligned handles.
     pub fn get_use_corners_detect(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_corners_detect")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_corners_detect"))?;
         x.extract()
     }
     /// Detect corners and use non-aligned handles.
     pub fn set_use_corners_detect(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_corners_detect", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_corners_detect"), v)
     }
     /// Map tablet pressure to curve radius.
     pub fn get_use_pressure_radius(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_pressure_radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_pressure_radius"))?;
         x.extract()
     }
     /// Map tablet pressure to curve radius.
     pub fn set_use_pressure_radius(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_pressure_radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_pressure_radius"), v)
     }
     /// Use the start of the stroke for the depth.
     pub fn get_use_stroke_endpoints(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_stroke_endpoints")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_stroke_endpoints"))?;
         x.extract()
     }
     /// Use the start of the stroke for the depth.
     pub fn set_use_stroke_endpoints(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_stroke_endpoints", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_stroke_endpoints"), v)
     }
     /// Apply a fixed offset (don't scale by the radius).
     pub fn get_use_offset_absolute(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_offset_absolute")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_offset_absolute"))?;
         x.extract()
     }
     /// Apply a fixed offset (don't scale by the radius).
     pub fn set_use_offset_absolute(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_offset_absolute", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_offset_absolute"), v)
     }
     /// Project the strokes only onto selected objects.
     pub fn get_use_project_only_selected(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_project_only_selected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_project_only_selected"))?;
         x.extract()
     }
     /// Project the strokes only onto selected objects.
     pub fn set_use_project_only_selected(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_project_only_selected", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_project_only_selected"), v)
     }
     /// Allow deviation for a smoother, less precise line.
     pub fn get_error_threshold(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("error_threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "error_threshold"))?;
         x.extract()
     }
     /// Allow deviation for a smoother, less precise line.
     pub fn set_error_threshold(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("error_threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "error_threshold"), v)
     }
     /// Curve fitting method.
     pub fn get_fit_method(&self) -> PyResult<CurveFitMethodItems> {
-        let x = self.bound().getattr("fit_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fit_method"))?;
         x.extract()
     }
     /// Curve fitting method.
     pub fn set_fit_method(&self, v: CurveFitMethodItems) -> PyResult<()> {
-        self.bound().setattr("fit_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "fit_method"), v)
     }
     /// Angles above this are considered corners.
     pub fn get_corner_angle(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("corner_angle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "corner_angle"))?;
         x.extract()
     }
     /// Angles above this are considered corners.
     pub fn set_corner_angle(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("corner_angle", v)
+        self.bound().setattr(intern!(self.bound().py(), "corner_angle"), v)
     }
     /// Minimum radius when the minimum pressure is applied (also the minimum when tapering).
     pub fn get_radius_min(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("radius_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "radius_min"))?;
         x.extract()
     }
     /// Minimum radius when the minimum pressure is applied (also the minimum when tapering).
     pub fn set_radius_min(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("radius_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "radius_min"), v)
     }
     /// Radius to use when the maximum pressure is applied (or when a tablet isn't used).
     pub fn get_radius_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("radius_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "radius_max"))?;
         x.extract()
     }
     /// Radius to use when the maximum pressure is applied (or when a tablet isn't used).
     pub fn set_radius_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("radius_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "radius_max"), v)
     }
     /// Taper factor for the radius of each point along the curve.
     pub fn get_radius_taper_start(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("radius_taper_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "radius_taper_start"))?;
         x.extract()
     }
     /// Taper factor for the radius of each point along the curve.
     pub fn set_radius_taper_start(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("radius_taper_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "radius_taper_start"), v)
     }
     /// Taper factor for the radius of each point along the curve.
     pub fn get_radius_taper_end(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("radius_taper_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "radius_taper_end"))?;
         x.extract()
     }
     /// Taper factor for the radius of each point along the curve.
     pub fn set_radius_taper_end(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("radius_taper_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "radius_taper_end"), v)
     }
     /// Offset the stroke from the surface.
     pub fn get_surface_offset(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("surface_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "surface_offset"))?;
         x.extract()
     }
     /// Offset the stroke from the surface.
     pub fn set_surface_offset(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("surface_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "surface_offset"), v)
     }
     /// Method of projecting depth.
     pub fn get_depth_mode(&self) -> PyResult<CurvePaintSettingsDepthMode> {
-        let x = self.bound().getattr("depth_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "depth_mode"))?;
         x.extract()
     }
     /// Method of projecting depth.
     pub fn set_depth_mode(&self, v: CurvePaintSettingsDepthMode) -> PyResult<()> {
-        self.bound().setattr("depth_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "depth_mode"), v)
     }
     /// Plane for projected stroke.
     pub fn get_surface_plane(&self) -> PyResult<CurvePaintSettingsSurfacePlane> {
-        let x = self.bound().getattr("surface_plane")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "surface_plane"))?;
         x.extract()
     }
     /// Plane for projected stroke.
     pub fn set_surface_plane(&self, v: CurvePaintSettingsSurfacePlane) -> PyResult<()> {
-        self.bound().setattr("surface_plane", v)
+        self.bound().setattr(intern!(self.bound().py(), "surface_plane"), v)
     }
 }

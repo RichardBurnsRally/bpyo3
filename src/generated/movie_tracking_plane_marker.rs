@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -120,29 +121,29 @@ bpy_struct!(
 impl<'py> MovieTrackingPlaneMarker<'py> {
     /// Frame number marker is keyframed on.
     pub fn get_frame(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame"))?;
         x.extract()
     }
     /// Frame number marker is keyframed on.
     pub fn set_frame(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame"), v)
     }
     /// Array of coordinates which represents UI rectangle corners in frame normalized coordinates.
     pub fn get_corners(&self) -> PyResult<[[f32; 2]; 4]> {
-        let x = self.bound().getattr("corners")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "corners"))?;
         x.extract()
     }
     /// Array of coordinates which represents UI rectangle corners in frame normalized coordinates.
     pub fn set_corners(&self, v: [[f32; 2]; 4]) -> PyResult<()> {
-        self.bound().setattr("corners", v)
+        self.bound().setattr(intern!(self.bound().py(), "corners"), v)
     }
     /// Is marker muted for current frame.
     pub fn get_mute(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("mute")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mute"))?;
         x.extract()
     }
     /// Is marker muted for current frame.
     pub fn set_mute(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("mute", v)
+        self.bound().setattr(intern!(self.bound().py(), "mute"), v)
     }
 }

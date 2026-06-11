@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,11 +24,11 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeMeshCylinder<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMeshCylinder<'py> {}
 impl<'py> GeometryNodeMeshCylinder<'py> {
     pub fn get_fill_type(&self) -> PyResult<NodeGeometryMeshCircleFillTypeItems> {
-        let x = self.bound().getattr("fill_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fill_type"))?;
         x.extract()
     }
     pub fn set_fill_type(&self, v: NodeGeometryMeshCircleFillTypeItems) -> PyResult<()> {
-        self.bound().setattr("fill_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "fill_type"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

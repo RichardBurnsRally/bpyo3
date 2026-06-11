@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,64 +25,64 @@ impl<'py> IsNode<'py> for CompositorNodeDefocus<'py> {}
 impl<'py> CompositorNodeDefocus<'py> {
     /// Scene from which to select the active camera (render scene if undefined).
     pub fn get_scene(&self) -> PyResult<Option<Scene<'py>>> {
-        let x = self.bound().getattr("scene")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scene"))?;
         x.extract()
     }
     /// Scene from which to select the active camera (render scene if undefined).
     pub fn set_scene(&self, v: Option<&Scene<'py>>) -> PyResult<()> {
-        self.bound().setattr("scene", v)
+        self.bound().setattr(intern!(self.bound().py(), "scene"), v)
     }
     pub fn get_bokeh(&self) -> PyResult<CompositorNodeDefocusBokeh> {
-        let x = self.bound().getattr("bokeh")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bokeh"))?;
         x.extract()
     }
     pub fn set_bokeh(&self, v: CompositorNodeDefocusBokeh) -> PyResult<()> {
-        self.bound().setattr("bokeh", v)
+        self.bound().setattr(intern!(self.bound().py(), "bokeh"), v)
     }
     /// Bokeh shape rotation offset.
     pub fn get_angle(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("angle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "angle"))?;
         x.extract()
     }
     /// Bokeh shape rotation offset.
     pub fn set_angle(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("angle", v)
+        self.bound().setattr(intern!(self.bound().py(), "angle"), v)
     }
     /// Amount of focal blur, 128 (infinity) is perfect focus, half the value doubles the blur radius.
     pub fn get_f_stop(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("f_stop")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "f_stop"))?;
         x.extract()
     }
     /// Amount of focal blur, 128 (infinity) is perfect focus, half the value doubles the blur radius.
     pub fn set_f_stop(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("f_stop", v)
+        self.bound().setattr(intern!(self.bound().py(), "f_stop"), v)
     }
     /// Blur limit, maximum CoC radius.
     pub fn get_blur_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("blur_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blur_max"))?;
         x.extract()
     }
     /// Blur limit, maximum CoC radius.
     pub fn set_blur_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("blur_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "blur_max"), v)
     }
     /// Disable when using an image as input instead of actual z-buffer (auto enabled if node not image based, eg. time node).
     pub fn get_use_zbuffer(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_zbuffer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_zbuffer"))?;
         x.extract()
     }
     /// Disable when using an image as input instead of actual z-buffer (auto enabled if node not image based, eg. time node).
     pub fn set_use_zbuffer(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_zbuffer", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_zbuffer"), v)
     }
     /// Scale the Z input when not using a z-buffer, controls maximum blur designated by the color white or input value 1.
     pub fn get_z_scale(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("z_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "z_scale"))?;
         x.extract()
     }
     /// Scale the Z input when not using a z-buffer, controls maximum blur designated by the color white or input value 1.
     pub fn set_z_scale(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("z_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "z_scale"), v)
     }
     pub fn update(
         &self,
@@ -90,7 +91,7 @@ impl<'py> CompositorNodeDefocus<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
 }

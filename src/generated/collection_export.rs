@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -76,24 +77,24 @@ bpy_struct!(
 );
 impl<'py> CollectionExport<'py> {
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Whether the panel is expanded or closed.
     pub fn get_is_open(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_open")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_open"))?;
         x.extract()
     }
     /// Whether the panel is expanded or closed.
     pub fn set_is_open(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_open", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_open"), v)
     }
     /// Properties associated with the configured exporter.
     pub fn get_export_properties(&self) -> PyResult<SomePropertyGroup<'py>> {
-        let x = self.bound().getattr("export_properties")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "export_properties"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.export_properties: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -101,11 +102,11 @@ impl<'py> CollectionExport<'py> {
     }
     /// The file path used for exporting.
     pub fn get_filepath(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filepath")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filepath"))?;
         x.extract()
     }
     /// The file path used for exporting.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filepath", v)
+        self.bound().setattr(intern!(self.bound().py(), "filepath"), v)
     }
 }

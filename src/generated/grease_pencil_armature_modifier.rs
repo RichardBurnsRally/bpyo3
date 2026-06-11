@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,63 +23,63 @@ impl<'py> IsModifier<'py> for GreasePencilArmatureModifier<'py> {}
 impl<'py> GreasePencilArmatureModifier<'py> {
     /// Vertex group name for modulating the deform.
     pub fn get_vertex_group_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group_name"))?;
         x.extract()
     }
     /// Vertex group name for modulating the deform.
     pub fn set_vertex_group_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group_name", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group_name"), v)
     }
     /// Invert vertex group weights.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_vertex_group"))?;
         x.extract()
     }
     /// Invert vertex group weights.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_vertex_group"), v)
     }
     pub fn get_open_influence_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("open_influence_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_influence_panel"))?;
         x.extract()
     }
     pub fn set_open_influence_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("open_influence_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_influence_panel"), v)
     }
     /// Armature object to deform with.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object"))?;
         x.extract()
     }
     /// Armature object to deform with.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("object", v)
+        self.bound().setattr(intern!(self.bound().py(), "object"), v)
     }
     /// Bind Bone envelopes to armature modifier.
     pub fn get_use_bone_envelopes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_bone_envelopes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_bone_envelopes"))?;
         x.extract()
     }
     /// Bind Bone envelopes to armature modifier.
     pub fn set_use_bone_envelopes(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_bone_envelopes", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_bone_envelopes"), v)
     }
     /// Bind vertex groups to armature modifier.
     pub fn get_use_vertex_groups(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_vertex_groups")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_vertex_groups"))?;
         x.extract()
     }
     /// Bind vertex groups to armature modifier.
     pub fn set_use_vertex_groups(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_vertex_groups", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_vertex_groups"), v)
     }
     /// Deform rotation interpolation with quaternions.
     pub fn get_use_deform_preserve_volume(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_deform_preserve_volume")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_deform_preserve_volume"))?;
         x.extract()
     }
     /// Deform rotation interpolation with quaternions.
     pub fn set_use_deform_preserve_volume(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_deform_preserve_volume", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_deform_preserve_volume"), v)
     }
 }

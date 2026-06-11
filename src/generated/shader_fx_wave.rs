@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,38 +23,38 @@ impl<'py> IsShaderFx<'py> for ShaderFxWave<'py> {}
 impl<'py> ShaderFxWave<'py> {
     /// Direction of the wave.
     pub fn get_orientation(&self) -> PyResult<ShaderFxWaveOrientation> {
-        let x = self.bound().getattr("orientation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "orientation"))?;
         x.extract()
     }
     /// Direction of the wave.
     pub fn set_orientation(&self, v: ShaderFxWaveOrientation) -> PyResult<()> {
-        self.bound().setattr("orientation", v)
+        self.bound().setattr(intern!(self.bound().py(), "orientation"), v)
     }
     /// Amplitude of Wave.
     pub fn get_amplitude(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("amplitude")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "amplitude"))?;
         x.extract()
     }
     /// Amplitude of Wave.
     pub fn set_amplitude(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("amplitude", v)
+        self.bound().setattr(intern!(self.bound().py(), "amplitude"), v)
     }
     /// Period of Wave.
     pub fn get_period(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("period")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "period"))?;
         x.extract()
     }
     /// Period of Wave.
     pub fn set_period(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("period", v)
+        self.bound().setattr(intern!(self.bound().py(), "period"), v)
     }
     /// Phase Shift of Wave.
     pub fn get_phase(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("phase")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "phase"))?;
         x.extract()
     }
     /// Phase Shift of Wave.
     pub fn set_phase(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("phase", v)
+        self.bound().setattr(intern!(self.bound().py(), "phase"), v)
     }
 }

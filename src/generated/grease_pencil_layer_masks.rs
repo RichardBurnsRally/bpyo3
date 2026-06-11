@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,12 +22,12 @@ bpy_struct!(
 impl<'py> GreasePencilLayerMasks<'py> {
     /// Active index in layer mask array.
     pub fn get_active_mask_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_mask_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_mask_index"))?;
         x.extract()
     }
     /// Active index in layer mask array.
     pub fn set_active_mask_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_mask_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_mask_index"), v)
     }
 }
 impl<'py> IsBpyPropCollection<'py> for GreasePencilLayerMasks<'py> {

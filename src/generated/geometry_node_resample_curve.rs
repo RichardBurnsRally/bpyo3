@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,12 +25,12 @@ impl<'py> IsNode<'py> for GeometryNodeResampleCurve<'py> {}
 impl<'py> GeometryNodeResampleCurve<'py> {
     /// Do not collapse curves to single points if they are shorter than the given length. The collapsing behavior exists for compatibility reasons..
     pub fn get_keep_last_segment(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("keep_last_segment")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keep_last_segment"))?;
         x.extract()
     }
     /// Do not collapse curves to single points if they are shorter than the given length. The collapsing behavior exists for compatibility reasons..
     pub fn set_keep_last_segment(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("keep_last_segment", v)
+        self.bound().setattr(intern!(self.bound().py(), "keep_last_segment"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

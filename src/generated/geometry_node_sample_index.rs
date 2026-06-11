@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,27 +24,27 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeSampleIndex<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSampleIndex<'py> {}
 impl<'py> GeometryNodeSampleIndex<'py> {
     pub fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
-        let x = self.bound().getattr("data_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "data_type"))?;
         x.extract()
     }
     pub fn set_data_type(&self, v: AttributeTypeItems) -> PyResult<()> {
-        self.bound().setattr("data_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "data_type"), v)
     }
     pub fn get_domain(&self) -> PyResult<AttributeDomainItems> {
-        let x = self.bound().getattr("domain")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "domain"))?;
         x.extract()
     }
     pub fn set_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
-        self.bound().setattr("domain", v)
+        self.bound().setattr(intern!(self.bound().py(), "domain"), v)
     }
     /// Clamp the indices to the size of the attribute domain instead of outputting a default value for invalid indices.
     pub fn get_clamp(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("clamp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clamp"))?;
         x.extract()
     }
     /// Clamp the indices to the size of the attribute domain instead of outputting a default value for invalid indices.
     pub fn set_clamp(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("clamp", v)
+        self.bound().setattr(intern!(self.bound().py(), "clamp"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

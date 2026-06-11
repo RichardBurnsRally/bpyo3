@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -88,34 +89,34 @@ bpy_struct!(
 impl<'py> GreasePencilFrame<'py> {
     /// A Grease Pencil drawing.
     pub fn get_drawing(&self) -> PyResult<Option<GreasePencilDrawing<'py>>> {
-        let x = self.bound().getattr("drawing")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "drawing"))?;
         x.extract()
     }
     /// A Grease Pencil drawing.
     pub fn set_drawing(&self, v: Option<&GreasePencilDrawing<'py>>) -> PyResult<()> {
-        self.bound().setattr("drawing", v)
+        self.bound().setattr(intern!(self.bound().py(), "drawing"), v)
     }
     /// The frame number in the scene.
     pub fn get_frame_number(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_number")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_number"))?;
         x.extract()
     }
     /// Frame Selection in the Dope Sheet.
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     /// Frame Selection in the Dope Sheet.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     /// Type of keyframe.
     pub fn get_keyframe_type(&self) -> PyResult<GreasePencilFrameKeyframeType> {
-        let x = self.bound().getattr("keyframe_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_type"))?;
         x.extract()
     }
     /// Type of keyframe.
     pub fn set_keyframe_type(&self, v: GreasePencilFrameKeyframeType) -> PyResult<()> {
-        self.bound().setattr("keyframe_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_type"), v)
     }
 }

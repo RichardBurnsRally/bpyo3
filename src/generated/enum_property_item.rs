@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -65,27 +66,27 @@ bpy_struct!(
 impl<'py> EnumPropertyItem<'py> {
     /// Human readable name.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Description of the item's purpose.
     pub fn get_description(&self) -> PyResult<String> {
-        let x = self.bound().getattr("description")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "description"))?;
         x.extract()
     }
     /// Unique name used in the code and scripting.
     pub fn get_identifier(&self) -> PyResult<String> {
-        let x = self.bound().getattr("identifier")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "identifier"))?;
         x.extract()
     }
     /// Value of the item.
     pub fn get_value(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("value")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "value"))?;
         x.extract()
     }
     /// Icon of the item.
     pub fn get_icon(&self) -> PyResult<IconItems> {
-        let x = self.bound().getattr("icon")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "icon"))?;
         x.extract()
     }
 }

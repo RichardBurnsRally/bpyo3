@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -317,111 +318,111 @@ bpy_struct!(
 );
 impl<'py> Particle<'py> {
     pub fn get_location(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "location"))?;
         x.extract()
     }
     pub fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("location", v)
+        self.bound().setattr(intern!(self.bound().py(), "location"), v)
     }
     pub fn get_velocity(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("velocity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "velocity"))?;
         x.extract()
     }
     pub fn set_velocity(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("velocity", v)
+        self.bound().setattr(intern!(self.bound().py(), "velocity"), v)
     }
     pub fn get_angular_velocity(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("angular_velocity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "angular_velocity"))?;
         x.extract()
     }
     pub fn set_angular_velocity(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("angular_velocity", v)
+        self.bound().setattr(intern!(self.bound().py(), "angular_velocity"), v)
     }
     pub fn get_rotation(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("rotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation"))?;
         x.extract()
     }
     pub fn set_rotation(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("rotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation"), v)
     }
     pub fn get_prev_location(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("prev_location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "prev_location"))?;
         x.extract()
     }
     pub fn set_prev_location(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("prev_location", v)
+        self.bound().setattr(intern!(self.bound().py(), "prev_location"), v)
     }
     pub fn get_prev_velocity(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("prev_velocity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "prev_velocity"))?;
         x.extract()
     }
     pub fn set_prev_velocity(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("prev_velocity", v)
+        self.bound().setattr(intern!(self.bound().py(), "prev_velocity"), v)
     }
     pub fn get_prev_angular_velocity(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("prev_angular_velocity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "prev_angular_velocity"))?;
         x.extract()
     }
     pub fn set_prev_angular_velocity(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("prev_angular_velocity", v)
+        self.bound().setattr(intern!(self.bound().py(), "prev_angular_velocity"), v)
     }
     pub fn get_prev_rotation(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("prev_rotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "prev_rotation"))?;
         x.extract()
     }
     pub fn set_prev_rotation(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("prev_rotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "prev_rotation"), v)
     }
     pub fn get_hair_keys(&self) -> PyResult<BpyPropCollection<'py, ParticleHairKey<'py>>> {
-        let x = self.bound().getattr("hair_keys")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hair_keys"))?;
         x.extract()
     }
     pub fn get_particle_keys(&self) -> PyResult<BpyPropCollection<'py, ParticleKey<'py>>> {
-        let x = self.bound().getattr("particle_keys")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "particle_keys"))?;
         x.extract()
     }
     pub fn get_birth_time(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("birth_time")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "birth_time"))?;
         x.extract()
     }
     pub fn set_birth_time(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("birth_time", v)
+        self.bound().setattr(intern!(self.bound().py(), "birth_time"), v)
     }
     pub fn get_lifetime(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("lifetime")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lifetime"))?;
         x.extract()
     }
     pub fn set_lifetime(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("lifetime", v)
+        self.bound().setattr(intern!(self.bound().py(), "lifetime"), v)
     }
     pub fn get_die_time(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("die_time")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "die_time"))?;
         x.extract()
     }
     pub fn set_die_time(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("die_time", v)
+        self.bound().setattr(intern!(self.bound().py(), "die_time"), v)
     }
     pub fn get_size(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "size"))?;
         x.extract()
     }
     pub fn set_size(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("size", v)
+        self.bound().setattr(intern!(self.bound().py(), "size"), v)
     }
     pub fn get_is_exist(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_exist")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_exist"))?;
         x.extract()
     }
     pub fn get_is_visible(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_visible")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_visible"))?;
         x.extract()
     }
     pub fn get_alive_state(&self) -> PyResult<ParticleAliveState> {
-        let x = self.bound().getattr("alive_state")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "alive_state"))?;
         x.extract()
     }
     pub fn set_alive_state(&self, v: ParticleAliveState) -> PyResult<()> {
-        self.bound().setattr("alive_state", v)
+        self.bound().setattr(intern!(self.bound().py(), "alive_state"), v)
     }
     /// Obtain UV coordinates for a particle on an evaluated mesh..
     pub fn uv_on_emitter(
@@ -433,7 +434,7 @@ impl<'py> Particle<'py> {
         let args = (
             modifier,
         );
-        let result = self.bound().call_method("uv_on_emitter", args, None)?;
+        let result = self.bound().call_method(intern!(py, "uv_on_emitter"), args, None)?;
         Ok(result.extract()?)
     }
 }

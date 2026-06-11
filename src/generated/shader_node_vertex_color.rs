@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,12 +25,12 @@ impl<'py> IsNode<'py> for ShaderNodeVertexColor<'py> {}
 impl<'py> ShaderNodeVertexColor<'py> {
     /// Color Attribute.
     pub fn get_layer_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("layer_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "layer_name"))?;
         x.extract()
     }
     /// Color Attribute.
     pub fn set_layer_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("layer_name", v)
+        self.bound().setattr(intern!(self.bound().py(), "layer_name"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

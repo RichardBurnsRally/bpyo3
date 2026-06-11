@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,19 +21,19 @@ bpy_struct!(
 );
 impl<'py> BrushCapabilities<'py> {
     pub fn get_has_overlay(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("has_overlay")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_overlay"))?;
         x.extract()
     }
     pub fn get_has_random_texture_angle(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("has_random_texture_angle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_random_texture_angle"))?;
         x.extract()
     }
     pub fn get_has_spacing(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("has_spacing")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_spacing"))?;
         x.extract()
     }
     pub fn get_has_smooth_stroke(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("has_smooth_stroke")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_smooth_stroke"))?;
         x.extract()
     }
 }

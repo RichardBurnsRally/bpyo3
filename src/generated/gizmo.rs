@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -574,226 +575,226 @@ bpy_struct!(
 );
 impl<'py> Gizmo<'py> {
     pub fn get_properties(&self) -> PyResult<GizmoProperties<'py>> {
-        let x = self.bound().getattr("properties")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "properties"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.properties: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_bl_idname(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_idname")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_idname"))?;
         x.extract()
     }
     pub fn set_bl_idname(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_idname", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_idname"), v)
     }
     /// Gizmo group this gizmo is a member of.
     pub fn get_group(&self) -> PyResult<GizmoGroup<'py>> {
-        let x = self.bound().getattr("group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "group"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.group: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color"))?;
         x.extract()
     }
     pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("color", v)
+        self.bound().setattr(intern!(self.bound().py(), "color"), v)
     }
     pub fn get_alpha(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("alpha")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "alpha"))?;
         x.extract()
     }
     pub fn set_alpha(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("alpha", v)
+        self.bound().setattr(intern!(self.bound().py(), "alpha"), v)
     }
     pub fn get_color_highlight(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("color_highlight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_highlight"))?;
         x.extract()
     }
     pub fn set_color_highlight(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("color_highlight", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_highlight"), v)
     }
     pub fn get_alpha_highlight(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("alpha_highlight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "alpha_highlight"))?;
         x.extract()
     }
     pub fn set_alpha_highlight(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("alpha_highlight", v)
+        self.bound().setattr(intern!(self.bound().py(), "alpha_highlight"), v)
     }
     pub fn get_matrix_space(&self) -> PyResult<[[f32; 4]; 4]> {
-        let x = self.bound().getattr("matrix_space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "matrix_space"))?;
         x.extract()
     }
     pub fn set_matrix_space(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
-        self.bound().setattr("matrix_space", v)
+        self.bound().setattr(intern!(self.bound().py(), "matrix_space"), v)
     }
     pub fn get_matrix_basis(&self) -> PyResult<[[f32; 4]; 4]> {
-        let x = self.bound().getattr("matrix_basis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "matrix_basis"))?;
         x.extract()
     }
     pub fn set_matrix_basis(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
-        self.bound().setattr("matrix_basis", v)
+        self.bound().setattr(intern!(self.bound().py(), "matrix_basis"), v)
     }
     pub fn get_matrix_offset(&self) -> PyResult<[[f32; 4]; 4]> {
-        let x = self.bound().getattr("matrix_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "matrix_offset"))?;
         x.extract()
     }
     pub fn set_matrix_offset(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
-        self.bound().setattr("matrix_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "matrix_offset"), v)
     }
     pub fn get_matrix_world(&self) -> PyResult<[[f32; 4]; 4]> {
-        let x = self.bound().getattr("matrix_world")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "matrix_world"))?;
         x.extract()
     }
     pub fn get_scale_basis(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("scale_basis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scale_basis"))?;
         x.extract()
     }
     pub fn set_scale_basis(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("scale_basis", v)
+        self.bound().setattr(intern!(self.bound().py(), "scale_basis"), v)
     }
     pub fn get_line_width(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("line_width")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "line_width"))?;
         x.extract()
     }
     pub fn set_line_width(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("line_width", v)
+        self.bound().setattr(intern!(self.bound().py(), "line_width"), v)
     }
     /// Depth bias used for selection.
     pub fn get_select_bias(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("select_bias")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_bias"))?;
         x.extract()
     }
     /// Depth bias used for selection.
     pub fn set_select_bias(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("select_bias", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_bias"), v)
     }
     pub fn get_hide(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide"))?;
         x.extract()
     }
     pub fn set_hide(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide"), v)
     }
     pub fn get_hide_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide_select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide_select"))?;
         x.extract()
     }
     pub fn set_hide_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide_select", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide_select"), v)
     }
     /// Ignore the key-map for this gizmo.
     pub fn get_hide_keymap(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide_keymap")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide_keymap"))?;
         x.extract()
     }
     /// Ignore the key-map for this gizmo.
     pub fn set_hide_keymap(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide_keymap", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide_keymap"), v)
     }
     pub fn get_use_grab_cursor(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_grab_cursor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_grab_cursor"))?;
         x.extract()
     }
     pub fn set_use_grab_cursor(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_grab_cursor", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_grab_cursor"), v)
     }
     pub fn get_use_draw_hover(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_draw_hover")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_draw_hover"))?;
         x.extract()
     }
     pub fn set_use_draw_hover(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_draw_hover", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_draw_hover"), v)
     }
     /// Show while dragging.
     pub fn get_use_draw_modal(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_draw_modal")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_draw_modal"))?;
         x.extract()
     }
     /// Show while dragging.
     pub fn set_use_draw_modal(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_draw_modal", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_draw_modal"), v)
     }
     /// Show an indicator for the current value while dragging.
     pub fn get_use_draw_value(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_draw_value")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_draw_value"))?;
         x.extract()
     }
     /// Show an indicator for the current value while dragging.
     pub fn set_use_draw_value(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_draw_value", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_draw_value"), v)
     }
     /// Scale the offset matrix (use to apply screen-space offset).
     pub fn get_use_draw_offset_scale(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_draw_offset_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_draw_offset_scale"))?;
         x.extract()
     }
     /// Scale the offset matrix (use to apply screen-space offset).
     pub fn set_use_draw_offset_scale(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_draw_offset_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_draw_offset_scale"), v)
     }
     /// Use scale when calculating the matrix.
     pub fn get_use_draw_scale(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_draw_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_draw_scale"))?;
         x.extract()
     }
     /// Use scale when calculating the matrix.
     pub fn set_use_draw_scale(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_draw_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_draw_scale"), v)
     }
     /// Don't write into the depth buffer.
     pub fn get_use_select_background(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_select_background")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_select_background"))?;
         x.extract()
     }
     /// Don't write into the depth buffer.
     pub fn set_use_select_background(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_select_background", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_select_background"), v)
     }
     /// Merge active tool properties on activation (does not overwrite existing).
     pub fn get_use_operator_tool_properties(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_operator_tool_properties")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_operator_tool_properties"))?;
         x.extract()
     }
     /// Merge active tool properties on activation (does not overwrite existing).
     pub fn set_use_operator_tool_properties(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_operator_tool_properties", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_operator_tool_properties"), v)
     }
     /// When highlighted, do not pass events through to be handled by other keymaps.
     pub fn get_use_event_handle_all(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_event_handle_all")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_event_handle_all"))?;
         x.extract()
     }
     /// When highlighted, do not pass events through to be handled by other keymaps.
     pub fn set_use_event_handle_all(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_event_handle_all", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_event_handle_all"), v)
     }
     /// Use tooltips when hovering over this gizmo.
     pub fn get_use_tooltip(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_tooltip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_tooltip"))?;
         x.extract()
     }
     /// Use tooltips when hovering over this gizmo.
     pub fn set_use_tooltip(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_tooltip", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_tooltip"), v)
     }
     pub fn get_is_highlight(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_highlight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_highlight"))?;
         x.extract()
     }
     pub fn get_is_modal(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_modal")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_modal"))?;
         x.extract()
     }
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     pub fn draw(
         &self,
@@ -804,7 +805,7 @@ impl<'py> Gizmo<'py> {
         let args = (
             context,
         );
-        let result = self.bound().call_method("draw", args, None)?;
+        let result = self.bound().call_method(intern!(py, "draw"), args, None)?;
         Ok(())
     }
     pub fn draw_select(
@@ -819,9 +820,9 @@ impl<'py> Gizmo<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = select_id {
-            kwargs.set_item("select_id", v)?;
+            kwargs.set_item(intern!(py, "select_id"), v)?;
         }
-        let result = self.bound().call_method("draw_select", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "draw_select"), args, Some(&kwargs))?;
         Ok(())
     }
     pub fn test_select(
@@ -835,7 +836,7 @@ impl<'py> Gizmo<'py> {
             context,
             location,
         );
-        let result = self.bound().call_method("test_select", args, None)?;
+        let result = self.bound().call_method(intern!(py, "test_select"), args, None)?;
         Ok(result.extract()?)
     }
     pub fn modal(
@@ -851,7 +852,7 @@ impl<'py> Gizmo<'py> {
             event,
             tweak,
         );
-        let result = self.bound().call_method("modal", args, None)?;
+        let result = self.bound().call_method(intern!(py, "modal"), args, None)?;
         Ok(result.extract()?)
     }
     pub fn setup(
@@ -861,7 +862,7 @@ impl<'py> Gizmo<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("setup", args, None)?;
+        let result = self.bound().call_method(intern!(py, "setup"), args, None)?;
         Ok(())
     }
     pub fn invoke(
@@ -875,7 +876,7 @@ impl<'py> Gizmo<'py> {
             context,
             event,
         );
-        let result = self.bound().call_method("invoke", args, None)?;
+        let result = self.bound().call_method(intern!(py, "invoke"), args, None)?;
         Ok(result.extract()?)
     }
     pub fn exit(
@@ -889,7 +890,7 @@ impl<'py> Gizmo<'py> {
             context,
             cancel,
         );
-        let result = self.bound().call_method("exit", args, None)?;
+        let result = self.bound().call_method(intern!(py, "exit"), args, None)?;
         Ok(())
     }
     pub fn select_refresh(
@@ -899,7 +900,7 @@ impl<'py> Gizmo<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("select_refresh", args, None)?;
+        let result = self.bound().call_method(intern!(py, "select_refresh"), args, None)?;
         Ok(())
     }
     /// Draw a box.
@@ -915,9 +916,9 @@ impl<'py> Gizmo<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = select_id {
-            kwargs.set_item("select_id", v)?;
+            kwargs.set_item(intern!(py, "select_id"), v)?;
         }
-        let result = self.bound().call_method("draw_preset_box", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "draw_preset_box"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Draw a box.
@@ -934,12 +935,12 @@ impl<'py> Gizmo<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = axis {
-            kwargs.set_item("axis", v)?;
+            kwargs.set_item(intern!(py, "axis"), v)?;
         }
         if let Some(v) = select_id {
-            kwargs.set_item("select_id", v)?;
+            kwargs.set_item(intern!(py, "select_id"), v)?;
         }
-        let result = self.bound().call_method("draw_preset_arrow", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "draw_preset_arrow"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Draw a box.
@@ -956,12 +957,12 @@ impl<'py> Gizmo<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = axis {
-            kwargs.set_item("axis", v)?;
+            kwargs.set_item(intern!(py, "axis"), v)?;
         }
         if let Some(v) = select_id {
-            kwargs.set_item("select_id", v)?;
+            kwargs.set_item(intern!(py, "select_id"), v)?;
         }
-        let result = self.bound().call_method("draw_preset_circle", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "draw_preset_circle"), args, Some(&kwargs))?;
         Ok(())
     }
     pub fn target_set_prop(
@@ -980,9 +981,9 @@ impl<'py> Gizmo<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = index {
-            kwargs.set_item("index", v)?;
+            kwargs.set_item(intern!(py, "index"), v)?;
         }
-        let result = self.bound().call_method("target_set_prop", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "target_set_prop"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Operator to run when activating the gizmo (overrides property targets).
@@ -998,9 +999,9 @@ impl<'py> Gizmo<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = index {
-            kwargs.set_item("index", v)?;
+            kwargs.set_item(intern!(py, "index"), v)?;
         }
-        let result = self.bound().call_method("target_set_operator", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "target_set_operator"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     pub fn target_is_valid(
@@ -1012,7 +1013,7 @@ impl<'py> Gizmo<'py> {
         let args = (
             property,
         );
-        let result = self.bound().call_method("target_is_valid", args, None)?;
+        let result = self.bound().call_method(intern!(py, "target_is_valid"), args, None)?;
         Ok(result.extract()?)
     }
 }

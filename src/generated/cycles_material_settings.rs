@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,47 +22,47 @@ impl<'py> IsPropertyGroup<'py> for CyclesMaterialSettings<'py> {}
 impl<'py> CyclesMaterialSettings<'py> {
     /// Sampling strategy for emissive surfaces.
     pub fn get_emission_sampling(&self) -> PyResult<CyclesMaterialSettingsEmissionSampling> {
-        let x = self.bound().getattr("emission_sampling")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "emission_sampling"))?;
         x.extract()
     }
     /// Sampling strategy for emissive surfaces.
     pub fn set_emission_sampling(&self, v: CyclesMaterialSettingsEmissionSampling) -> PyResult<()> {
-        self.bound().setattr("emission_sampling", v)
+        self.bound().setattr(intern!(self.bound().py(), "emission_sampling"), v)
     }
     /// Apply corrections to solve shadow terminator artifacts caused by bump mapping.
     pub fn get_use_bump_map_correction(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_bump_map_correction")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_bump_map_correction"))?;
         x.extract()
     }
     /// Apply corrections to solve shadow terminator artifacts caused by bump mapping.
     pub fn set_use_bump_map_correction(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_bump_map_correction", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_bump_map_correction"), v)
     }
     /// Sampling method to use for volumes.
     pub fn get_volume_sampling(&self) -> PyResult<CyclesMaterialSettingsVolumeSampling> {
-        let x = self.bound().getattr("volume_sampling")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "volume_sampling"))?;
         x.extract()
     }
     /// Sampling method to use for volumes.
     pub fn set_volume_sampling(&self, v: CyclesMaterialSettingsVolumeSampling) -> PyResult<()> {
-        self.bound().setattr("volume_sampling", v)
+        self.bound().setattr(intern!(self.bound().py(), "volume_sampling"), v)
     }
     /// Interpolation method to use for smoke/fire volumes.
     pub fn get_volume_interpolation(&self) -> PyResult<CyclesMaterialSettingsVolumeInterpolation> {
-        let x = self.bound().getattr("volume_interpolation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "volume_interpolation"))?;
         x.extract()
     }
     /// Interpolation method to use for smoke/fire volumes.
     pub fn set_volume_interpolation(&self, v: CyclesMaterialSettingsVolumeInterpolation) -> PyResult<()> {
-        self.bound().setattr("volume_interpolation", v)
+        self.bound().setattr(intern!(self.bound().py(), "volume_interpolation"), v)
     }
     /// Scale the distance between volume shader samples when rendering the volume (lower values give more accurate and detailed results, but also increased render time).
     pub fn get_volume_step_rate(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("volume_step_rate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "volume_step_rate"))?;
         x.extract()
     }
     /// Scale the distance between volume shader samples when rendering the volume (lower values give more accurate and detailed results, but also increased render time).
     pub fn set_volume_step_rate(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("volume_step_rate", v)
+        self.bound().setattr(intern!(self.bound().py(), "volume_step_rate"), v)
     }
 }

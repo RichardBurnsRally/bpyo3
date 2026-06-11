@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -86,17 +87,17 @@ bpy_struct!(
 impl<'py> MovieReconstructedCamera<'py> {
     /// Frame number marker is keyframed on.
     pub fn get_frame(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame"))?;
         x.extract()
     }
     /// Worldspace transformation matrix.
     pub fn get_matrix(&self) -> PyResult<[[f32; 4]; 4]> {
-        let x = self.bound().getattr("matrix")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "matrix"))?;
         x.extract()
     }
     /// Average error of reconstruction.
     pub fn get_average_error(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("average_error")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "average_error"))?;
         x.extract()
     }
 }

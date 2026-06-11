@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -70,36 +71,36 @@ impl<'py> KeyMapItems<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.any {
-            kwargs.set_item("any", v)?;
+            kwargs.set_item(intern!(py, "any"), v)?;
         }
         if let Some(v) = args.shift {
-            kwargs.set_item("shift", v)?;
+            kwargs.set_item(intern!(py, "shift"), v)?;
         }
         if let Some(v) = args.ctrl {
-            kwargs.set_item("ctrl", v)?;
+            kwargs.set_item(intern!(py, "ctrl"), v)?;
         }
         if let Some(v) = args.alt {
-            kwargs.set_item("alt", v)?;
+            kwargs.set_item(intern!(py, "alt"), v)?;
         }
         if let Some(v) = args.oskey {
-            kwargs.set_item("oskey", v)?;
+            kwargs.set_item(intern!(py, "oskey"), v)?;
         }
         if let Some(v) = args.hyper {
-            kwargs.set_item("hyper", v)?;
+            kwargs.set_item(intern!(py, "hyper"), v)?;
         }
         if let Some(v) = args.key_modifier {
-            kwargs.set_item("key_modifier", v)?;
+            kwargs.set_item(intern!(py, "key_modifier"), v)?;
         }
         if let Some(v) = args.direction {
-            kwargs.set_item("direction", v)?;
+            kwargs.set_item(intern!(py, "direction"), v)?;
         }
         if let Some(v) = args.repeat {
-            kwargs.set_item("repeat", v)?;
+            kwargs.set_item(intern!(py, "repeat"), v)?;
         }
         if let Some(v) = args.head {
-            kwargs.set_item("head", v)?;
+            kwargs.set_item(intern!(py, "head"), v)?;
         }
-        let result = self.bound().call_method("new", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new"), call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// new_modal.
@@ -119,33 +120,33 @@ impl<'py> KeyMapItems<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.any {
-            kwargs.set_item("any", v)?;
+            kwargs.set_item(intern!(py, "any"), v)?;
         }
         if let Some(v) = args.shift {
-            kwargs.set_item("shift", v)?;
+            kwargs.set_item(intern!(py, "shift"), v)?;
         }
         if let Some(v) = args.ctrl {
-            kwargs.set_item("ctrl", v)?;
+            kwargs.set_item(intern!(py, "ctrl"), v)?;
         }
         if let Some(v) = args.alt {
-            kwargs.set_item("alt", v)?;
+            kwargs.set_item(intern!(py, "alt"), v)?;
         }
         if let Some(v) = args.oskey {
-            kwargs.set_item("oskey", v)?;
+            kwargs.set_item(intern!(py, "oskey"), v)?;
         }
         if let Some(v) = args.hyper {
-            kwargs.set_item("hyper", v)?;
+            kwargs.set_item(intern!(py, "hyper"), v)?;
         }
         if let Some(v) = args.key_modifier {
-            kwargs.set_item("key_modifier", v)?;
+            kwargs.set_item(intern!(py, "key_modifier"), v)?;
         }
         if let Some(v) = args.direction {
-            kwargs.set_item("direction", v)?;
+            kwargs.set_item(intern!(py, "direction"), v)?;
         }
         if let Some(v) = args.repeat {
-            kwargs.set_item("repeat", v)?;
+            kwargs.set_item(intern!(py, "repeat"), v)?;
         }
-        let result = self.bound().call_method("new_modal", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new_modal"), call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// new_from_item.
@@ -161,9 +162,9 @@ impl<'py> KeyMapItems<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = head {
-            kwargs.set_item("head", v)?;
+            kwargs.set_item(intern!(py, "head"), v)?;
         }
-        let result = self.bound().call_method("new_from_item", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new_from_item"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// remove.
@@ -176,7 +177,7 @@ impl<'py> KeyMapItems<'py> {
         let args = (
             item,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
     /// from_id.
@@ -189,7 +190,7 @@ impl<'py> KeyMapItems<'py> {
         let args = (
             id,
         );
-        let result = self.bound().call_method("from_id", args, None)?;
+        let result = self.bound().call_method(intern!(py, "from_id"), args, None)?;
         Ok(result.extract()?)
     }
     /// find_from_operator.
@@ -205,15 +206,15 @@ impl<'py> KeyMapItems<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.properties {
-            kwargs.set_item("properties", v)?;
+            kwargs.set_item(intern!(py, "properties"), v)?;
         }
         if let Some(v) = args.include {
-            kwargs.set_item("include", v)?;
+            kwargs.set_item(intern!(py, "include"), v)?;
         }
         if let Some(v) = args.exclude {
-            kwargs.set_item("exclude", v)?;
+            kwargs.set_item(intern!(py, "exclude"), v)?;
         }
-        let result = self.bound().call_method("find_from_operator", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "find_from_operator"), call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// find_match.
@@ -228,7 +229,7 @@ impl<'py> KeyMapItems<'py> {
             keymap,
             item,
         );
-        let result = self.bound().call_method("find_match", args, None)?;
+        let result = self.bound().call_method(intern!(py, "find_match"), args, None)?;
         Ok(result.extract()?)
     }
     /// match_event.
@@ -241,7 +242,7 @@ impl<'py> KeyMapItems<'py> {
         let args = (
             event,
         );
-        let result = self.bound().call_method("match_event", args, None)?;
+        let result = self.bound().call_method(intern!(py, "match_event"), args, None)?;
         Ok(result.extract()?)
     }
 }

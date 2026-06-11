@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -35,12 +36,12 @@ impl<'py> FCurveKeyframePoints<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = options {
-            kwargs.set_item("options", v)?;
+            kwargs.set_item(intern!(py, "options"), v)?;
         }
         if let Some(v) = keyframe_type {
-            kwargs.set_item("keyframe_type", v)?;
+            kwargs.set_item(intern!(py, "keyframe_type"), v)?;
         }
-        let result = self.bound().call_method("insert", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "insert"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Add a keyframe point to a F-Curve.
@@ -53,7 +54,7 @@ impl<'py> FCurveKeyframePoints<'py> {
         let args = (
             count,
         );
-        let result = self.bound().call_method("add", args, None)?;
+        let result = self.bound().call_method(intern!(py, "add"), args, None)?;
         Ok(())
     }
     /// Remove keyframe from an F-Curve.
@@ -69,9 +70,9 @@ impl<'py> FCurveKeyframePoints<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = fast {
-            kwargs.set_item("fast", v)?;
+            kwargs.set_item(intern!(py, "fast"), v)?;
         }
-        let result = self.bound().call_method("remove", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Remove all keyframes from an F-Curve.
@@ -82,7 +83,7 @@ impl<'py> FCurveKeyframePoints<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("clear", args, None)?;
+        let result = self.bound().call_method(intern!(py, "clear"), args, None)?;
         Ok(())
     }
     /// Ensure all keyframe points are chronologically sorted.
@@ -93,7 +94,7 @@ impl<'py> FCurveKeyframePoints<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("sort", args, None)?;
+        let result = self.bound().call_method(intern!(py, "sort"), args, None)?;
         Ok(())
     }
     /// Ensure there are no duplicate keys. Assumes that the points have already been sorted.
@@ -104,7 +105,7 @@ impl<'py> FCurveKeyframePoints<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("deduplicate", args, None)?;
+        let result = self.bound().call_method(intern!(py, "deduplicate"), args, None)?;
         Ok(())
     }
     /// Update handles after modifications to the keyframe points, to update things like auto-clamping.
@@ -115,7 +116,7 @@ impl<'py> FCurveKeyframePoints<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("handles_recalc", args, None)?;
+        let result = self.bound().call_method(intern!(py, "handles_recalc"), args, None)?;
         Ok(())
     }
 }

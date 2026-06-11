@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -97,17 +98,17 @@ bpy_struct!(
 );
 impl<'py> MeshUVLoop<'py> {
     pub fn get_uv(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("uv")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "uv"))?;
         x.extract()
     }
     pub fn set_uv(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("uv", v)
+        self.bound().setattr(intern!(self.bound().py(), "uv"), v)
     }
     pub fn get_pin_uv(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("pin_uv")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pin_uv"))?;
         x.extract()
     }
     pub fn set_pin_uv(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("pin_uv", v)
+        self.bound().setattr(intern!(self.bound().py(), "pin_uv"), v)
     }
 }

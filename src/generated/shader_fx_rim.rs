@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,56 +23,56 @@ impl<'py> IsShaderFx<'py> for ShaderFxRim<'py> {}
 impl<'py> ShaderFxRim<'py> {
     /// Offset of the rim.
     pub fn get_offset(&self) -> PyResult<[i32; 2]> {
-        let x = self.bound().getattr("offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset"))?;
         x.extract()
     }
     /// Offset of the rim.
     pub fn set_offset(&self, v: [i32; 2]) -> PyResult<()> {
-        self.bound().setattr("offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset"), v)
     }
     /// Color used for Rim.
     pub fn get_rim_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("rim_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rim_color"))?;
         x.extract()
     }
     /// Color used for Rim.
     pub fn set_rim_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("rim_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "rim_color"), v)
     }
     /// Color that must be kept.
     pub fn get_mask_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("mask_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mask_color"))?;
         x.extract()
     }
     /// Color that must be kept.
     pub fn set_mask_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("mask_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "mask_color"), v)
     }
     /// Blend mode.
     pub fn get_mode(&self) -> PyResult<ShaderFxRimMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// Blend mode.
     pub fn set_mode(&self, v: ShaderFxRimMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
     /// Number of pixels for blurring rim (set to 0 to disable).
     pub fn get_blur(&self) -> PyResult<[i32; 2]> {
-        let x = self.bound().getattr("blur")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blur"))?;
         x.extract()
     }
     /// Number of pixels for blurring rim (set to 0 to disable).
     pub fn set_blur(&self, v: [i32; 2]) -> PyResult<()> {
-        self.bound().setattr("blur", v)
+        self.bound().setattr(intern!(self.bound().py(), "blur"), v)
     }
     /// Number of Blur Samples (zero, disable blur).
     pub fn get_samples(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("samples")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "samples"))?;
         x.extract()
     }
     /// Number of Blur Samples (zero, disable blur).
     pub fn set_samples(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("samples", v)
+        self.bound().setattr(intern!(self.bound().py(), "samples"), v)
     }
 }

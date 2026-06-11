@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -54,12 +55,12 @@ impl<'py> IsPropertyGroup<'py> for PropertyGroup<'py> {}
 pub trait IsPropertyGroup<'py>: BpyStruct<'py> {
     /// Unique name used in the code and scripting.
     fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Unique name used in the code and scripting.
     fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.
     fn bl_system_properties_get(
@@ -72,9 +73,9 @@ pub trait IsPropertyGroup<'py>: BpyStruct<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = do_create {
-            kwargs.set_item("do_create", v)?;
+            kwargs.set_item(intern!(py, "do_create"), v)?;
         }
-        let result = self.bound().call_method("bl_system_properties_get", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "bl_system_properties_get"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

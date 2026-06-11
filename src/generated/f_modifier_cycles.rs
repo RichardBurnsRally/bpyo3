@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,38 +23,38 @@ impl<'py> IsFModifier<'py> for FModifierCycles<'py> {}
 impl<'py> FModifierCycles<'py> {
     /// Cycling mode to use before first keyframe.
     pub fn get_mode_before(&self) -> PyResult<FModifierCyclesModeBefore> {
-        let x = self.bound().getattr("mode_before")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode_before"))?;
         x.extract()
     }
     /// Cycling mode to use before first keyframe.
     pub fn set_mode_before(&self, v: FModifierCyclesModeBefore) -> PyResult<()> {
-        self.bound().setattr("mode_before", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode_before"), v)
     }
     /// Maximum number of cycles to allow before first keyframe (0 = infinite).
     pub fn get_cycles_before(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("cycles_before")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cycles_before"))?;
         x.extract()
     }
     /// Maximum number of cycles to allow before first keyframe (0 = infinite).
     pub fn set_cycles_before(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("cycles_before", v)
+        self.bound().setattr(intern!(self.bound().py(), "cycles_before"), v)
     }
     /// Cycling mode to use after last keyframe.
     pub fn get_mode_after(&self) -> PyResult<FModifierCyclesModeAfter> {
-        let x = self.bound().getattr("mode_after")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode_after"))?;
         x.extract()
     }
     /// Cycling mode to use after last keyframe.
     pub fn set_mode_after(&self, v: FModifierCyclesModeAfter) -> PyResult<()> {
-        self.bound().setattr("mode_after", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode_after"), v)
     }
     /// Maximum number of cycles to allow after last keyframe (0 = infinite).
     pub fn get_cycles_after(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("cycles_after")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cycles_after"))?;
         x.extract()
     }
     /// Maximum number of cycles to allow after last keyframe (0 = infinite).
     pub fn set_cycles_after(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("cycles_after", v)
+        self.bound().setattr(intern!(self.bound().py(), "cycles_after"), v)
     }
 }

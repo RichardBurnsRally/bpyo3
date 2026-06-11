@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -30,9 +31,9 @@ impl<'py> MovieTrackingReconstructedCameras<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = frame {
-            kwargs.set_item("frame", v)?;
+            kwargs.set_item(intern!(py, "frame"), v)?;
         }
-        let result = self.bound().call_method("find_frame", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "find_frame"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Return interpolated camera matrix for a given frame.
@@ -46,9 +47,9 @@ impl<'py> MovieTrackingReconstructedCameras<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = frame {
-            kwargs.set_item("frame", v)?;
+            kwargs.set_item(intern!(py, "frame"), v)?;
         }
-        let result = self.bound().call_method("matrix_from_frame", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "matrix_from_frame"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

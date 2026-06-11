@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,65 +24,65 @@ impl<'py> IsID<'py> for LightProbeSphere<'py> {}
 impl<'py> LightProbeSphere<'py> {
     /// Type of influence volume.
     pub fn get_influence_type(&self) -> PyResult<LightProbeSphereInfluenceType> {
-        let x = self.bound().getattr("influence_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "influence_type"))?;
         x.extract()
     }
     /// Type of influence volume.
     pub fn set_influence_type(&self, v: LightProbeSphereInfluenceType) -> PyResult<()> {
-        self.bound().setattr("influence_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "influence_type"), v)
     }
     /// Control how fast the probe influence decreases.
     pub fn get_falloff(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("falloff")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "falloff"))?;
         x.extract()
     }
     /// Control how fast the probe influence decreases.
     pub fn set_falloff(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("falloff", v)
+        self.bound().setattr(intern!(self.bound().py(), "falloff"), v)
     }
     /// Probe clip end, beyond which objects will not appear in reflections.
     pub fn get_clip_end(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("clip_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clip_end"))?;
         x.extract()
     }
     /// Probe clip end, beyond which objects will not appear in reflections.
     pub fn set_clip_end(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("clip_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "clip_end"), v)
     }
     /// Enable custom settings for the parallax correction volume.
     pub fn get_use_custom_parallax(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_custom_parallax")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_custom_parallax"))?;
         x.extract()
     }
     /// Enable custom settings for the parallax correction volume.
     pub fn set_use_custom_parallax(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_custom_parallax", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_custom_parallax"), v)
     }
     /// Show the parallax correction volume in the 3D view.
     pub fn get_show_parallax(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_parallax")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_parallax"))?;
         x.extract()
     }
     /// Show the parallax correction volume in the 3D view.
     pub fn set_show_parallax(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_parallax", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_parallax"), v)
     }
     /// Type of parallax volume.
     pub fn get_parallax_type(&self) -> PyResult<LightProbeSphereParallaxType> {
-        let x = self.bound().getattr("parallax_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "parallax_type"))?;
         x.extract()
     }
     /// Type of parallax volume.
     pub fn set_parallax_type(&self, v: LightProbeSphereParallaxType) -> PyResult<()> {
-        self.bound().setattr("parallax_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "parallax_type"), v)
     }
     /// Lowest corner of the parallax bounding box.
     pub fn get_parallax_distance(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("parallax_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "parallax_distance"))?;
         x.extract()
     }
     /// Lowest corner of the parallax bounding box.
     pub fn set_parallax_distance(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("parallax_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "parallax_distance"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,20 +24,20 @@ impl<'py> IsID<'py> for BlendTexture<'py> {}
 impl<'py> BlendTexture<'py> {
     /// Style of the color blending.
     pub fn get_progression(&self) -> PyResult<BlendTextureProgression> {
-        let x = self.bound().getattr("progression")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "progression"))?;
         x.extract()
     }
     /// Style of the color blending.
     pub fn set_progression(&self, v: BlendTextureProgression) -> PyResult<()> {
-        self.bound().setattr("progression", v)
+        self.bound().setattr(intern!(self.bound().py(), "progression"), v)
     }
     /// Flip the texture's X and Y axis.
     pub fn get_use_flip_axis(&self) -> PyResult<BlendTextureUseFlipAxis> {
-        let x = self.bound().getattr("use_flip_axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_flip_axis"))?;
         x.extract()
     }
     /// Flip the texture's X and Y axis.
     pub fn set_use_flip_axis(&self, v: BlendTextureUseFlipAxis) -> PyResult<()> {
-        self.bound().setattr("use_flip_axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_flip_axis"), v)
     }
 }

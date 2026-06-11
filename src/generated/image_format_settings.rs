@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,178 +22,178 @@ bpy_struct!(
 impl<'py> ImageFormatSettings<'py> {
     /// The type of media to save.
     pub fn get_media_type(&self) -> PyResult<ImageFormatSettingsMediaType> {
-        let x = self.bound().getattr("media_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "media_type"))?;
         x.extract()
     }
     /// The type of media to save.
     pub fn set_media_type(&self, v: ImageFormatSettingsMediaType) -> PyResult<()> {
-        self.bound().setattr("media_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "media_type"), v)
     }
     /// File format to save the rendered images as.
     pub fn get_file_format(&self) -> PyResult<ImageTypeAllItems> {
-        let x = self.bound().getattr("file_format")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "file_format"))?;
         x.extract()
     }
     /// File format to save the rendered images as.
     pub fn set_file_format(&self, v: ImageTypeAllItems) -> PyResult<()> {
-        self.bound().setattr("file_format", v)
+        self.bound().setattr(intern!(self.bound().py(), "file_format"), v)
     }
     /// Choose BW for saving grayscale images, RGB for saving red, green and blue channels, and RGBA for saving red, green, blue and alpha channels.
     pub fn get_color_mode(&self) -> PyResult<ImageColorModeItems> {
-        let x = self.bound().getattr("color_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_mode"))?;
         x.extract()
     }
     /// Choose BW for saving grayscale images, RGB for saving red, green and blue channels, and RGBA for saving red, green, blue and alpha channels.
     pub fn set_color_mode(&self, v: ImageColorModeItems) -> PyResult<()> {
-        self.bound().setattr("color_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_mode"), v)
     }
     /// Bit depth per channel.
     pub fn get_color_depth(&self) -> PyResult<ImageColorDepthItems> {
-        let x = self.bound().getattr("color_depth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_depth"))?;
         x.extract()
     }
     /// Bit depth per channel.
     pub fn set_color_depth(&self, v: ImageColorDepthItems) -> PyResult<()> {
-        self.bound().setattr("color_depth", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_depth"), v)
     }
     /// Quality for image formats that support lossy compression.
     pub fn get_quality(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("quality")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "quality"))?;
         x.extract()
     }
     /// Quality for image formats that support lossy compression.
     pub fn set_quality(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("quality", v)
+        self.bound().setattr(intern!(self.bound().py(), "quality"), v)
     }
     /// Amount of time to determine best compression: 0 = no compression with fast file output, 100 = maximum lossless compression with slow file output.
     pub fn get_compression(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("compression")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "compression"))?;
         x.extract()
     }
     /// Amount of time to determine best compression: 0 = no compression with fast file output, 100 = maximum lossless compression with slow file output.
     pub fn set_compression(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("compression", v)
+        self.bound().setattr(intern!(self.bound().py(), "compression"), v)
     }
     /// When rendering animations, save JPG preview images in same directory.
     pub fn get_use_preview(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_preview")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_preview"))?;
         x.extract()
     }
     /// When rendering animations, save JPG preview images in same directory.
     pub fn set_use_preview(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_preview", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_preview"), v)
     }
     /// Compression codec settings for OpenEXR.
     pub fn get_exr_codec(&self) -> PyResult<ExrCodecItems> {
-        let x = self.bound().getattr("exr_codec")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "exr_codec"))?;
         x.extract()
     }
     /// Compression codec settings for OpenEXR.
     pub fn set_exr_codec(&self, v: ExrCodecItems) -> PyResult<()> {
-        self.bound().setattr("exr_codec", v)
+        self.bound().setattr(intern!(self.bound().py(), "exr_codec"), v)
     }
     /// Use legacy interleaved storage of views, layers and passes for compatibility with applications that do not support more efficient multi-part OpenEXR files..
     pub fn get_use_exr_interleave(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_exr_interleave")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_exr_interleave"))?;
         x.extract()
     }
     /// Use legacy interleaved storage of views, layers and passes for compatibility with applications that do not support more efficient multi-part OpenEXR files..
     pub fn set_use_exr_interleave(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_exr_interleave", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_exr_interleave"), v)
     }
     /// Save luminance-chrominance-chrominance channels instead of RGB colors.
     pub fn get_use_jpeg2k_ycc(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_jpeg2k_ycc")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_jpeg2k_ycc"))?;
         x.extract()
     }
     /// Save luminance-chrominance-chrominance channels instead of RGB colors.
     pub fn set_use_jpeg2k_ycc(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_jpeg2k_ycc", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_jpeg2k_ycc"), v)
     }
     /// Use OpenJPEG Cinema Preset.
     pub fn get_use_jpeg2k_cinema_preset(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_jpeg2k_cinema_preset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_jpeg2k_cinema_preset"))?;
         x.extract()
     }
     /// Use OpenJPEG Cinema Preset.
     pub fn set_use_jpeg2k_cinema_preset(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_jpeg2k_cinema_preset", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_jpeg2k_cinema_preset"), v)
     }
     /// Use OpenJPEG Cinema Preset (48fps).
     pub fn get_use_jpeg2k_cinema_48(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_jpeg2k_cinema_48")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_jpeg2k_cinema_48"))?;
         x.extract()
     }
     /// Use OpenJPEG Cinema Preset (48fps).
     pub fn set_use_jpeg2k_cinema_48(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_jpeg2k_cinema_48", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_jpeg2k_cinema_48"), v)
     }
     /// Codec settings for JPEG 2000.
     pub fn get_jpeg2k_codec(&self) -> PyResult<ImageFormatSettingsJpeg2KCodec> {
-        let x = self.bound().getattr("jpeg2k_codec")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "jpeg2k_codec"))?;
         x.extract()
     }
     /// Codec settings for JPEG 2000.
     pub fn set_jpeg2k_codec(&self, v: ImageFormatSettingsJpeg2KCodec) -> PyResult<()> {
-        self.bound().setattr("jpeg2k_codec", v)
+        self.bound().setattr(intern!(self.bound().py(), "jpeg2k_codec"), v)
     }
     /// Compression mode for TIFF.
     pub fn get_tiff_codec(&self) -> PyResult<ImageFormatSettingsTiffCodec> {
-        let x = self.bound().getattr("tiff_codec")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tiff_codec"))?;
         x.extract()
     }
     /// Compression mode for TIFF.
     pub fn set_tiff_codec(&self, v: ImageFormatSettingsTiffCodec) -> PyResult<()> {
-        self.bound().setattr("tiff_codec", v)
+        self.bound().setattr(intern!(self.bound().py(), "tiff_codec"), v)
     }
     /// Convert to logarithmic color space.
     pub fn get_use_cineon_log(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_cineon_log")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_cineon_log"))?;
         x.extract()
     }
     /// Convert to logarithmic color space.
     pub fn set_use_cineon_log(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_cineon_log", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_cineon_log"), v)
     }
     /// Log conversion reference blackpoint.
     pub fn get_cineon_black(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("cineon_black")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cineon_black"))?;
         x.extract()
     }
     /// Log conversion reference blackpoint.
     pub fn set_cineon_black(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("cineon_black", v)
+        self.bound().setattr(intern!(self.bound().py(), "cineon_black"), v)
     }
     /// Log conversion reference whitepoint.
     pub fn get_cineon_white(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("cineon_white")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cineon_white"))?;
         x.extract()
     }
     /// Log conversion reference whitepoint.
     pub fn set_cineon_white(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("cineon_white", v)
+        self.bound().setattr(intern!(self.bound().py(), "cineon_white"), v)
     }
     /// Log conversion gamma.
     pub fn get_cineon_gamma(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("cineon_gamma")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cineon_gamma"))?;
         x.extract()
     }
     /// Log conversion gamma.
     pub fn set_cineon_gamma(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("cineon_gamma", v)
+        self.bound().setattr(intern!(self.bound().py(), "cineon_gamma"), v)
     }
     /// Format of multiview media.
     pub fn get_views_format(&self) -> PyResult<ViewsFormatMultiviewItems> {
-        let x = self.bound().getattr("views_format")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "views_format"))?;
         x.extract()
     }
     /// Format of multiview media.
     pub fn set_views_format(&self, v: ViewsFormatMultiviewItems) -> PyResult<()> {
-        self.bound().setattr("views_format", v)
+        self.bound().setattr(intern!(self.bound().py(), "views_format"), v)
     }
     /// Settings for stereo 3D.
     pub fn get_stereo_3d_format(&self) -> PyResult<Stereo3dFormat<'py>> {
-        let x = self.bound().getattr("stereo_3d_format")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "stereo_3d_format"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.stereo_3d_format: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -200,16 +201,16 @@ impl<'py> ImageFormatSettings<'py> {
     }
     /// Which color management settings to use for file saving.
     pub fn get_color_management(&self) -> PyResult<ImageFormatSettingsColorManagement> {
-        let x = self.bound().getattr("color_management")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_management"))?;
         x.extract()
     }
     /// Which color management settings to use for file saving.
     pub fn set_color_management(&self, v: ImageFormatSettingsColorManagement) -> PyResult<()> {
-        self.bound().setattr("color_management", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_management"), v)
     }
     /// Color management settings applied on image before saving.
     pub fn get_view_settings(&self) -> PyResult<ColorManagedViewSettings<'py>> {
-        let x = self.bound().getattr("view_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "view_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.view_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -217,7 +218,7 @@ impl<'py> ImageFormatSettings<'py> {
     }
     /// Settings of device saved image would be displayed on.
     pub fn get_display_settings(&self) -> PyResult<ColorManagedDisplaySettings<'py>> {
-        let x = self.bound().getattr("display_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "display_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.display_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -225,7 +226,7 @@ impl<'py> ImageFormatSettings<'py> {
     }
     /// Output color space settings.
     pub fn get_linear_colorspace_settings(&self) -> PyResult<ColorManagedInputColorspaceSettings<'py>> {
-        let x = self.bound().getattr("linear_colorspace_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "linear_colorspace_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.linear_colorspace_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -233,7 +234,7 @@ impl<'py> ImageFormatSettings<'py> {
     }
     /// File format expects linear color space.
     pub fn get_has_linear_colorspace(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("has_linear_colorspace")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_linear_colorspace"))?;
         x.extract()
     }
 }

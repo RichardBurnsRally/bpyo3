@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,61 +24,61 @@ impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_2DOffset<'py> {
 impl<'py> LineStyleGeometryModifier_2DOffset<'py> {
     /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Enable or disable this modifier during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use"))?;
         x.extract()
     }
     /// Enable or disable this modifier during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use", v)
+        self.bound().setattr(intern!(self.bound().py(), "use"), v)
     }
     /// True if the modifier tab is expanded.
     pub fn get_expanded(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("expanded")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "expanded"))?;
         x.extract()
     }
     /// True if the modifier tab is expanded.
     pub fn set_expanded(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("expanded", v)
+        self.bound().setattr(intern!(self.bound().py(), "expanded"), v)
     }
     /// Displacement that is applied from the beginning of the stroke.
     pub fn get_start(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "start"))?;
         x.extract()
     }
     /// Displacement that is applied from the beginning of the stroke.
     pub fn set_start(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("start", v)
+        self.bound().setattr(intern!(self.bound().py(), "start"), v)
     }
     /// Displacement that is applied from the end of the stroke.
     pub fn get_end(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "end"))?;
         x.extract()
     }
     /// Displacement that is applied from the end of the stroke.
     pub fn set_end(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("end", v)
+        self.bound().setattr(intern!(self.bound().py(), "end"), v)
     }
     /// Displacement that is applied to the X coordinates of stroke vertices.
     pub fn get_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "x"))?;
         x.extract()
     }
     /// Displacement that is applied to the X coordinates of stroke vertices.
     pub fn set_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("x", v)
+        self.bound().setattr(intern!(self.bound().py(), "x"), v)
     }
     /// Displacement that is applied to the Y coordinates of stroke vertices.
     pub fn get_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "y"))?;
         x.extract()
     }
     /// Displacement that is applied to the Y coordinates of stroke vertices.
     pub fn set_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("y", v)
+        self.bound().setattr(intern!(self.bound().py(), "y"), v)
     }
 }

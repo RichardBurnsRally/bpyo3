@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,12 +23,12 @@ impl<'py> IsEffectStrip<'py> for GlowStrip<'py> {}
 impl<'py> IsStrip<'py> for GlowStrip<'py> {}
 impl<'py> GlowStrip<'py> {
     pub fn get_input_count(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("input_count")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "input_count"))?;
         x.extract()
     }
     /// First input for the effect strip.
     pub fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
-        let x = self.bound().getattr("input_1")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "input_1"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.input_1: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -38,60 +39,60 @@ impl<'py> GlowStrip<'py> {
     where
         T: IsStrip<'py>,
     {
-        self.bound().setattr("input_1", v.bound())
+        self.bound().setattr(intern!(self.bound().py(), "input_1"), v.bound())
     }
     /// Minimum intensity to trigger a glow.
     pub fn get_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "threshold"))?;
         x.extract()
     }
     /// Minimum intensity to trigger a glow.
     pub fn set_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "threshold"), v)
     }
     /// Brightness limit of intensity.
     pub fn get_clamp(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("clamp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clamp"))?;
         x.extract()
     }
     /// Brightness limit of intensity.
     pub fn set_clamp(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("clamp", v)
+        self.bound().setattr(intern!(self.bound().py(), "clamp"), v)
     }
     /// Brightness multiplier.
     pub fn get_boost_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("boost_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "boost_factor"))?;
         x.extract()
     }
     /// Brightness multiplier.
     pub fn set_boost_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("boost_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "boost_factor"), v)
     }
     /// Radius of glow effect.
     pub fn get_blur_radius(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("blur_radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blur_radius"))?;
         x.extract()
     }
     /// Radius of glow effect.
     pub fn set_blur_radius(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("blur_radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "blur_radius"), v)
     }
     /// Accuracy of the blur effect.
     pub fn get_quality(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("quality")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "quality"))?;
         x.extract()
     }
     /// Accuracy of the blur effect.
     pub fn set_quality(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("quality", v)
+        self.bound().setattr(intern!(self.bound().py(), "quality"), v)
     }
     /// Show the glow buffer only.
     pub fn get_use_only_boost(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_only_boost")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_only_boost"))?;
         x.extract()
     }
     /// Show the glow buffer only.
     pub fn set_use_only_boost(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_only_boost", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_only_boost"), v)
     }
 }

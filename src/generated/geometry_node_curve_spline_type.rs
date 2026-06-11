@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,12 +25,12 @@ impl<'py> IsNode<'py> for GeometryNodeCurveSplineType<'py> {}
 impl<'py> GeometryNodeCurveSplineType<'py> {
     /// The curve type to change the selected curves to.
     pub fn get_spline_type(&self) -> PyResult<CurvesTypeItems> {
-        let x = self.bound().getattr("spline_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "spline_type"))?;
         x.extract()
     }
     /// The curve type to change the selected curves to.
     pub fn set_spline_type(&self, v: CurvesTypeItems) -> PyResult<()> {
-        self.bound().setattr("spline_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "spline_type"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

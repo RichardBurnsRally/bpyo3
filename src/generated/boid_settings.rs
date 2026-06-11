@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,227 +22,227 @@ bpy_struct!(
 impl<'py> BoidSettings<'py> {
     /// How smoothly the boids land.
     pub fn get_land_smooth(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("land_smooth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "land_smooth"))?;
         x.extract()
     }
     /// How smoothly the boids land.
     pub fn set_land_smooth(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("land_smooth", v)
+        self.bound().setattr(intern!(self.bound().py(), "land_smooth"), v)
     }
     /// Amount of rotation around velocity vector on turns.
     pub fn get_bank(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bank")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bank"))?;
         x.extract()
     }
     /// Amount of rotation around velocity vector on turns.
     pub fn set_bank(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bank", v)
+        self.bound().setattr(intern!(self.bound().py(), "bank"), v)
     }
     /// Amount of rotation around side vector.
     pub fn get_pitch(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("pitch")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pitch"))?;
         x.extract()
     }
     /// Amount of rotation around side vector.
     pub fn set_pitch(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("pitch", v)
+        self.bound().setattr(intern!(self.bound().py(), "pitch"), v)
     }
     /// Boid height relative to particle size.
     pub fn get_height(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("height")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "height"))?;
         x.extract()
     }
     /// Boid height relative to particle size.
     pub fn set_height(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("height", v)
+        self.bound().setattr(intern!(self.bound().py(), "height"), v)
     }
     pub fn get_states(&self) -> PyResult<BpyPropCollection<'py, BoidState<'py>>> {
-        let x = self.bound().getattr("states")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "states"))?;
         x.extract()
     }
     pub fn get_active_boid_state(&self) -> PyResult<SomeBoidRule<'py>> {
-        let x = self.bound().getattr("active_boid_state")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_boid_state"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.active_boid_state: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_active_boid_state_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_boid_state_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_boid_state_index"))?;
         x.extract()
     }
     pub fn set_active_boid_state_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_boid_state_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_boid_state_index"), v)
     }
     /// Initial boid health when born.
     pub fn get_health(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("health")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "health"))?;
         x.extract()
     }
     /// Initial boid health when born.
     pub fn set_health(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("health", v)
+        self.bound().setattr(intern!(self.bound().py(), "health"), v)
     }
     /// Maximum caused damage on attack per second.
     pub fn get_strength(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("strength")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "strength"))?;
         x.extract()
     }
     /// Maximum caused damage on attack per second.
     pub fn set_strength(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("strength", v)
+        self.bound().setattr(intern!(self.bound().py(), "strength"), v)
     }
     /// Boid will fight this times stronger enemy.
     pub fn get_aggression(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("aggression")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "aggression"))?;
         x.extract()
     }
     /// Boid will fight this times stronger enemy.
     pub fn set_aggression(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("aggression", v)
+        self.bound().setattr(intern!(self.bound().py(), "aggression"), v)
     }
     /// Accuracy of attack.
     pub fn get_accuracy(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("accuracy")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "accuracy"))?;
         x.extract()
     }
     /// Accuracy of attack.
     pub fn set_accuracy(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("accuracy", v)
+        self.bound().setattr(intern!(self.bound().py(), "accuracy"), v)
     }
     /// Maximum distance from which a boid can attack.
     pub fn get_range(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("range")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "range"))?;
         x.extract()
     }
     /// Maximum distance from which a boid can attack.
     pub fn set_range(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("range", v)
+        self.bound().setattr(intern!(self.bound().py(), "range"), v)
     }
     /// Minimum speed in air (relative to maximum speed).
     pub fn get_air_speed_min(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("air_speed_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "air_speed_min"))?;
         x.extract()
     }
     /// Minimum speed in air (relative to maximum speed).
     pub fn set_air_speed_min(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("air_speed_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "air_speed_min"), v)
     }
     /// Maximum speed in air.
     pub fn get_air_speed_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("air_speed_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "air_speed_max"))?;
         x.extract()
     }
     /// Maximum speed in air.
     pub fn set_air_speed_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("air_speed_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "air_speed_max"), v)
     }
     /// Maximum acceleration in air (relative to maximum speed).
     pub fn get_air_acc_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("air_acc_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "air_acc_max"))?;
         x.extract()
     }
     /// Maximum acceleration in air (relative to maximum speed).
     pub fn set_air_acc_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("air_acc_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "air_acc_max"), v)
     }
     /// Maximum angular velocity in air (relative to 180 degrees).
     pub fn get_air_ave_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("air_ave_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "air_ave_max"))?;
         x.extract()
     }
     /// Maximum angular velocity in air (relative to 180 degrees).
     pub fn set_air_ave_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("air_ave_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "air_ave_max"), v)
     }
     /// Radius of boids personal space in air (% of particle size).
     pub fn get_air_personal_space(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("air_personal_space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "air_personal_space"))?;
         x.extract()
     }
     /// Radius of boids personal space in air (% of particle size).
     pub fn set_air_personal_space(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("air_personal_space", v)
+        self.bound().setattr(intern!(self.bound().py(), "air_personal_space"), v)
     }
     /// Maximum speed for jumping.
     pub fn get_land_jump_speed(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("land_jump_speed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "land_jump_speed"))?;
         x.extract()
     }
     /// Maximum speed for jumping.
     pub fn set_land_jump_speed(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("land_jump_speed", v)
+        self.bound().setattr(intern!(self.bound().py(), "land_jump_speed"), v)
     }
     /// Maximum speed on land.
     pub fn get_land_speed_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("land_speed_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "land_speed_max"))?;
         x.extract()
     }
     /// Maximum speed on land.
     pub fn set_land_speed_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("land_speed_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "land_speed_max"), v)
     }
     /// Maximum acceleration on land (relative to maximum speed).
     pub fn get_land_acc_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("land_acc_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "land_acc_max"))?;
         x.extract()
     }
     /// Maximum acceleration on land (relative to maximum speed).
     pub fn set_land_acc_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("land_acc_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "land_acc_max"), v)
     }
     /// Maximum angular velocity on land (relative to 180 degrees).
     pub fn get_land_ave_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("land_ave_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "land_ave_max"))?;
         x.extract()
     }
     /// Maximum angular velocity on land (relative to 180 degrees).
     pub fn set_land_ave_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("land_ave_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "land_ave_max"), v)
     }
     /// Radius of boids personal space on land (% of particle size).
     pub fn get_land_personal_space(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("land_personal_space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "land_personal_space"))?;
         x.extract()
     }
     /// Radius of boids personal space on land (% of particle size).
     pub fn set_land_personal_space(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("land_personal_space", v)
+        self.bound().setattr(intern!(self.bound().py(), "land_personal_space"), v)
     }
     /// How strong a force must be to start effecting a boid on land.
     pub fn get_land_stick_force(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("land_stick_force")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "land_stick_force"))?;
         x.extract()
     }
     /// How strong a force must be to start effecting a boid on land.
     pub fn set_land_stick_force(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("land_stick_force", v)
+        self.bound().setattr(intern!(self.bound().py(), "land_stick_force"), v)
     }
     /// Allow boids to move in air.
     pub fn get_use_flight(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_flight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_flight"))?;
         x.extract()
     }
     /// Allow boids to move in air.
     pub fn set_use_flight(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_flight", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_flight"), v)
     }
     /// Allow boids to move on land.
     pub fn get_use_land(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_land")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_land"))?;
         x.extract()
     }
     /// Allow boids to move on land.
     pub fn set_use_land(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_land", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_land"), v)
     }
     /// Allow boids to climb goal objects.
     pub fn get_use_climb(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_climb")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_climb"))?;
         x.extract()
     }
     /// Allow boids to climb goal objects.
     pub fn set_use_climb(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_climb", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_climb"), v)
     }
 }

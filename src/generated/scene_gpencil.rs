@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,38 +22,38 @@ bpy_struct!(
 impl<'py> SceneGpencil<'py> {
     /// Threshold for edge detection algorithm (higher values might over-blur some part of the image).
     pub fn get_antialias_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("antialias_threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "antialias_threshold"))?;
         x.extract()
     }
     /// Threshold for edge detection algorithm (higher values might over-blur some part of the image).
     pub fn set_antialias_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("antialias_threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "antialias_threshold"), v)
     }
     /// Threshold for edge detection algorithm (higher values might over-blur some part of the image). Only applies to final render.
     pub fn get_antialias_threshold_render(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("antialias_threshold_render")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "antialias_threshold_render"))?;
         x.extract()
     }
     /// Threshold for edge detection algorithm (higher values might over-blur some part of the image). Only applies to final render.
     pub fn set_antialias_threshold_render(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("antialias_threshold_render", v)
+        self.bound().setattr(intern!(self.bound().py(), "antialias_threshold_render"), v)
     }
     /// Number of supersampling anti-aliasing samples per pixel for final render.
     pub fn get_aa_samples(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("aa_samples")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "aa_samples"))?;
         x.extract()
     }
     /// Number of supersampling anti-aliasing samples per pixel for final render.
     pub fn set_aa_samples(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("aa_samples", v)
+        self.bound().setattr(intern!(self.bound().py(), "aa_samples"), v)
     }
     /// Controls accuracy of motion blur, more steps result in longer render time. Only used when Motion Blur is enabled. Set to 0 to disable motion blur for Grease Pencil.
     pub fn get_motion_blur_steps(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("motion_blur_steps")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "motion_blur_steps"))?;
         x.extract()
     }
     /// Controls accuracy of motion blur, more steps result in longer render time. Only used when Motion Blur is enabled. Set to 0 to disable motion blur for Grease Pencil.
     pub fn set_motion_blur_steps(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("motion_blur_steps", v)
+        self.bound().setattr(intern!(self.bound().py(), "motion_blur_steps"), v)
     }
 }

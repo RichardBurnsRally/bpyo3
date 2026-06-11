@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -118,45 +119,45 @@ bpy_struct!(
 impl<'py> GreasePencilTimeModifierSegment<'py> {
     /// Name of the dash segment.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Name of the dash segment.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// First frame of the segment.
     pub fn get_segment_start(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("segment_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "segment_start"))?;
         x.extract()
     }
     /// First frame of the segment.
     pub fn set_segment_start(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("segment_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "segment_start"), v)
     }
     /// Last frame of the segment.
     pub fn get_segment_end(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("segment_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "segment_end"))?;
         x.extract()
     }
     /// Last frame of the segment.
     pub fn set_segment_end(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("segment_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "segment_end"), v)
     }
     /// Number of cycle repeats.
     pub fn get_segment_repeat(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("segment_repeat")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "segment_repeat"))?;
         x.extract()
     }
     /// Number of cycle repeats.
     pub fn set_segment_repeat(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("segment_repeat", v)
+        self.bound().setattr(intern!(self.bound().py(), "segment_repeat"), v)
     }
     pub fn get_segment_mode(&self) -> PyResult<GreasePencilTimeModifierSegmentSegmentMode> {
-        let x = self.bound().getattr("segment_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "segment_mode"))?;
         x.extract()
     }
     pub fn set_segment_mode(&self, v: GreasePencilTimeModifierSegmentSegmentMode) -> PyResult<()> {
-        self.bound().setattr("segment_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "segment_mode"), v)
     }
 }

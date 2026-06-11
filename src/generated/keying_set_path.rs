@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -178,7 +179,7 @@ bpy_struct!(
 impl<'py> KeyingSetPath<'py> {
     /// ID-Block that keyframes for Keying Set should be added to (for Absolute Keying Sets only).
     pub fn get_id(&self) -> PyResult<Option<SomeID<'py>>> {
-        let x = self.bound().getattr("id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "id"))?;
         x.extract()
     }
     /// ID-Block that keyframes for Keying Set should be added to (for Absolute Keying Sets only).
@@ -186,96 +187,96 @@ impl<'py> KeyingSetPath<'py> {
     where
         T: IsID<'py>,
     {
-        self.bound().setattr("id", v.map(|x| x.bound()))
+        self.bound().setattr(intern!(self.bound().py(), "id"), v.map(|x| x.bound()))
     }
     /// Type of ID-block that can be used.
     pub fn get_id_type(&self) -> PyResult<IdTypeItems> {
-        let x = self.bound().getattr("id_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "id_type"))?;
         x.extract()
     }
     /// Type of ID-block that can be used.
     pub fn set_id_type(&self, v: IdTypeItems) -> PyResult<()> {
-        self.bound().setattr("id_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "id_type"), v)
     }
     /// Name of Action Group to assign setting(s) for this path to.
     pub fn get_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "group"))?;
         x.extract()
     }
     /// Name of Action Group to assign setting(s) for this path to.
     pub fn set_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("group", v)
+        self.bound().setattr(intern!(self.bound().py(), "group"), v)
     }
     /// Method used to define which Group-name to use.
     pub fn get_group_method(&self) -> PyResult<KeyingsetPathGroupingItems> {
-        let x = self.bound().getattr("group_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "group_method"))?;
         x.extract()
     }
     /// Method used to define which Group-name to use.
     pub fn set_group_method(&self, v: KeyingsetPathGroupingItems) -> PyResult<()> {
-        self.bound().setattr("group_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "group_method"), v)
     }
     /// Path to property setting.
     pub fn get_data_path(&self) -> PyResult<String> {
-        let x = self.bound().getattr("data_path")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "data_path"))?;
         x.extract()
     }
     /// Path to property setting.
     pub fn set_data_path(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("data_path", v)
+        self.bound().setattr(intern!(self.bound().py(), "data_path"), v)
     }
     /// Index to the specific setting if applicable.
     pub fn get_array_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("array_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "array_index"))?;
         x.extract()
     }
     /// Index to the specific setting if applicable.
     pub fn set_array_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("array_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "array_index"), v)
     }
     /// When an 'array/vector' type is chosen (Location, Rotation, Color, etc.), entire array is to be used.
     pub fn get_use_entire_array(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_entire_array")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_entire_array"))?;
         x.extract()
     }
     /// When an 'array/vector' type is chosen (Location, Rotation, Color, etc.), entire array is to be used.
     pub fn set_use_entire_array(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_entire_array", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_entire_array"), v)
     }
     /// Override default setting to only insert keyframes where they're needed in the relevant F-Curves.
     pub fn get_use_insertkey_override_needed(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_insertkey_override_needed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_insertkey_override_needed"))?;
         x.extract()
     }
     /// Override default setting to only insert keyframes where they're needed in the relevant F-Curves.
     pub fn set_use_insertkey_override_needed(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_insertkey_override_needed", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_insertkey_override_needed"), v)
     }
     /// Override default setting to insert keyframes based on 'visual transforms'.
     pub fn get_use_insertkey_override_visual(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_insertkey_override_visual")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_insertkey_override_visual"))?;
         x.extract()
     }
     /// Override default setting to insert keyframes based on 'visual transforms'.
     pub fn set_use_insertkey_override_visual(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_insertkey_override_visual", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_insertkey_override_visual"), v)
     }
     /// Only insert keyframes where they're needed in the relevant F-Curves.
     pub fn get_use_insertkey_needed(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_insertkey_needed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_insertkey_needed"))?;
         x.extract()
     }
     /// Only insert keyframes where they're needed in the relevant F-Curves.
     pub fn set_use_insertkey_needed(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_insertkey_needed", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_insertkey_needed"), v)
     }
     /// Insert keyframes based on 'visual transforms'.
     pub fn get_use_insertkey_visual(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_insertkey_visual")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_insertkey_visual"))?;
         x.extract()
     }
     /// Insert keyframes based on 'visual transforms'.
     pub fn set_use_insertkey_visual(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_insertkey_visual", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_insertkey_visual"), v)
     }
 }

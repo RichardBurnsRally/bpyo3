@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,7 +22,7 @@ impl<'py> IsPaint<'py> for Paint<'py> {}
 pub trait IsPaint<'py>: BpyStruct<'py> {
     /// Active brush.
     fn get_brush(&self) -> PyResult<Brush<'py>> {
-        let x = self.bound().getattr("brush")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "brush"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.brush: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -29,7 +30,7 @@ pub trait IsPaint<'py>: BpyStruct<'py> {
     }
     /// A weak reference to the matching brush asset, used e.g. to restore the last used brush on file load.
     fn get_brush_asset_reference(&self) -> PyResult<AssetWeakReference<'py>> {
-        let x = self.bound().getattr("brush_asset_reference")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "brush_asset_reference"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.brush_asset_reference: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -37,16 +38,16 @@ pub trait IsPaint<'py>: BpyStruct<'py> {
     }
     /// Default eraser brush for quickly alternating with the main brush.
     fn get_eraser_brush(&self) -> PyResult<Option<Brush<'py>>> {
-        let x = self.bound().getattr("eraser_brush")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "eraser_brush"))?;
         x.extract()
     }
     /// Default eraser brush for quickly alternating with the main brush.
     fn set_eraser_brush(&self, v: Option<&Brush<'py>>) -> PyResult<()> {
-        self.bound().setattr("eraser_brush", v)
+        self.bound().setattr(intern!(self.bound().py(), "eraser_brush"), v)
     }
     /// A weak reference to the matching brush asset, used e.g. to restore the last used brush on file load.
     fn get_eraser_brush_asset_reference(&self) -> PyResult<AssetWeakReference<'py>> {
-        let x = self.bound().getattr("eraser_brush_asset_reference")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "eraser_brush_asset_reference"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.eraser_brush_asset_reference: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -54,84 +55,84 @@ pub trait IsPaint<'py>: BpyStruct<'py> {
     }
     /// Active Palette.
     fn get_palette(&self) -> PyResult<Option<Palette<'py>>> {
-        let x = self.bound().getattr("palette")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "palette"))?;
         x.extract()
     }
     /// Active Palette.
     fn set_palette(&self, v: Option<&Palette<'py>>) -> PyResult<()> {
-        self.bound().setattr("palette", v)
+        self.bound().setattr(intern!(self.bound().py(), "palette"), v)
     }
     fn get_show_brush(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_brush")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_brush"))?;
         x.extract()
     }
     fn set_show_brush(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_brush", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_brush"), v)
     }
     fn get_show_brush_on_surface(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_brush_on_surface")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_brush_on_surface"))?;
         x.extract()
     }
     fn set_show_brush_on_surface(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_brush_on_surface", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_brush_on_surface"), v)
     }
     /// For multires, show low resolution while navigating the view.
     fn get_show_low_resolution(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_low_resolution")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_low_resolution"))?;
         x.extract()
     }
     /// For multires, show low resolution while navigating the view.
     fn set_show_low_resolution(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_low_resolution", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_low_resolution"), v)
     }
     /// Update the geometry when it enters the view, providing faster view navigation.
     fn get_use_sculpt_delay_updates(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_sculpt_delay_updates")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_sculpt_delay_updates"))?;
         x.extract()
     }
     /// Update the geometry when it enters the view, providing faster view navigation.
     fn set_use_sculpt_delay_updates(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_sculpt_delay_updates", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_sculpt_delay_updates"), v)
     }
     /// Mirror brush across the X axis.
     fn get_use_symmetry_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_symmetry_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_symmetry_x"))?;
         x.extract()
     }
     /// Mirror brush across the X axis.
     fn set_use_symmetry_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_symmetry_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_symmetry_x"), v)
     }
     /// Mirror brush across the Y axis.
     fn get_use_symmetry_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_symmetry_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_symmetry_y"))?;
         x.extract()
     }
     /// Mirror brush across the Y axis.
     fn set_use_symmetry_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_symmetry_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_symmetry_y"), v)
     }
     /// Mirror brush across the Z axis.
     fn get_use_symmetry_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_symmetry_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_symmetry_z"))?;
         x.extract()
     }
     /// Mirror brush across the Z axis.
     fn set_use_symmetry_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_symmetry_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_symmetry_z"), v)
     }
     /// Reduce the strength of the brush where it overlaps symmetrical daubs.
     fn get_use_symmetry_feather(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_symmetry_feather")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_symmetry_feather"))?;
         x.extract()
     }
     /// Reduce the strength of the brush where it overlaps symmetrical daubs.
     fn set_use_symmetry_feather(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_symmetry_feather", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_symmetry_feather"), v)
     }
     /// Editable cavity curve.
     fn get_cavity_curve(&self) -> PyResult<CurveMapping<'py>> {
-        let x = self.bound().getattr("cavity_curve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cavity_curve"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.cavity_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -139,72 +140,72 @@ pub trait IsPaint<'py>: BpyStruct<'py> {
     }
     /// Mask painting according to mesh geometry cavity.
     fn get_use_cavity(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_cavity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_cavity"))?;
         x.extract()
     }
     /// Mask painting according to mesh geometry cavity.
     fn set_use_cavity(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_cavity", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_cavity"), v)
     }
     /// Stride at which tiled strokes are copied.
     fn get_tile_offset(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("tile_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tile_offset"))?;
         x.extract()
     }
     /// Stride at which tiled strokes are copied.
     fn set_tile_offset(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("tile_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "tile_offset"), v)
     }
     /// Tile along X axis.
     fn get_tile_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("tile_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tile_x"))?;
         x.extract()
     }
     /// Tile along X axis.
     fn set_tile_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("tile_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "tile_x"), v)
     }
     /// Tile along Y axis.
     fn get_tile_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("tile_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tile_y"))?;
         x.extract()
     }
     /// Tile along Y axis.
     fn set_tile_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("tile_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "tile_y"), v)
     }
     /// Tile along Z axis.
     fn get_tile_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("tile_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tile_z"))?;
         x.extract()
     }
     /// Tile along Z axis.
     fn set_tile_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("tile_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "tile_z"), v)
     }
     fn get_show_strength_curve(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_strength_curve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_strength_curve"))?;
         x.extract()
     }
     fn set_show_strength_curve(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_strength_curve", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_strength_curve"), v)
     }
     fn get_show_size_curve(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_size_curve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_size_curve"))?;
         x.extract()
     }
     fn set_show_size_curve(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_size_curve", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_size_curve"), v)
     }
     fn get_show_jitter_curve(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_jitter_curve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_jitter_curve"))?;
         x.extract()
     }
     fn set_show_jitter_curve(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_jitter_curve", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_jitter_curve"), v)
     }
     fn get_unified_paint_settings(&self) -> PyResult<UnifiedPaintSettings<'py>> {
-        let x = self.bound().getattr("unified_paint_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "unified_paint_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.unified_paint_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

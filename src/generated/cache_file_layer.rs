@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -78,20 +79,20 @@ bpy_struct!(
 impl<'py> CacheFileLayer<'py> {
     /// Path to the archive.
     pub fn get_filepath(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filepath")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filepath"))?;
         x.extract()
     }
     /// Path to the archive.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filepath", v)
+        self.bound().setattr(intern!(self.bound().py(), "filepath"), v)
     }
     /// Do not load data from this layer.
     pub fn get_hide_layer(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide_layer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide_layer"))?;
         x.extract()
     }
     /// Do not load data from this layer.
     pub fn set_hide_layer(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide_layer", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide_layer"), v)
     }
 }

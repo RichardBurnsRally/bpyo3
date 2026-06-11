@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,11 +24,11 @@ impl<'py> IsNodeInternal<'py> for CompositorNodeViewer<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeViewer<'py> {}
 impl<'py> CompositorNodeViewer<'py> {
     pub fn get_ui_shortcut(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("ui_shortcut")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ui_shortcut"))?;
         x.extract()
     }
     pub fn set_ui_shortcut(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("ui_shortcut", v)
+        self.bound().setattr(intern!(self.bound().py(), "ui_shortcut"), v)
     }
     pub fn update(
         &self,
@@ -36,7 +37,7 @@ impl<'py> CompositorNodeViewer<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
 }

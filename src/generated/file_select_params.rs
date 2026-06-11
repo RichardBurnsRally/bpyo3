@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,213 +22,213 @@ bpy_struct!(
 impl<'py> FileSelectParams<'py> {
     /// Title for the file browser.
     pub fn get_title(&self) -> PyResult<String> {
-        let x = self.bound().getattr("title")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "title"))?;
         x.extract()
     }
     /// Directory displayed in the file browser.
     pub fn get_directory(&self) -> PyResult<String> {
-        let x = self.bound().getattr("directory")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "directory"))?;
         x.extract()
     }
     /// Directory displayed in the file browser.
     pub fn set_directory(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("directory", v)
+        self.bound().setattr(intern!(self.bound().py(), "directory"), v)
     }
     /// Active file in the file browser.
     pub fn get_filename(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filename")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filename"))?;
         x.extract()
     }
     /// Active file in the file browser.
     pub fn set_filename(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filename", v)
+        self.bound().setattr(intern!(self.bound().py(), "filename"), v)
     }
     /// Whether we may browse Blender files' content or not.
     pub fn get_use_library_browsing(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_library_browsing")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_library_browsing"))?;
         x.extract()
     }
     /// Display mode for the file list.
     pub fn get_display_type(&self) -> PyResult<FileSelectParamsDisplayType> {
-        let x = self.bound().getattr("display_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "display_type"))?;
         x.extract()
     }
     /// Display mode for the file list.
     pub fn set_display_type(&self, v: FileSelectParamsDisplayType) -> PyResult<()> {
-        self.bound().setattr("display_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "display_type"), v)
     }
     /// Numbers of dirtree levels to show simultaneously.
     pub fn get_recursion_level(&self) -> PyResult<FileSelectParamsRecursionLevel> {
-        let x = self.bound().getattr("recursion_level")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "recursion_level"))?;
         x.extract()
     }
     /// Numbers of dirtree levels to show simultaneously.
     pub fn set_recursion_level(&self, v: FileSelectParamsRecursionLevel) -> PyResult<()> {
-        self.bound().setattr("recursion_level", v)
+        self.bound().setattr(intern!(self.bound().py(), "recursion_level"), v)
     }
     /// Show a column listing the size of each file.
     pub fn get_show_details_size(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_details_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_details_size"))?;
         x.extract()
     }
     /// Show a column listing the size of each file.
     pub fn set_show_details_size(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_details_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_details_size"), v)
     }
     /// Show a column listing the date and time of modification for each file.
     pub fn get_show_details_datetime(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_details_datetime")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_details_datetime"))?;
         x.extract()
     }
     /// Show a column listing the date and time of modification for each file.
     pub fn set_show_details_datetime(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_details_datetime", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_details_datetime"), v)
     }
     /// Enable filtering of files.
     pub fn get_use_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter"))?;
         x.extract()
     }
     /// Enable filtering of files.
     pub fn set_use_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_filter"), v)
     }
     /// Show hidden dot files.
     pub fn get_show_hidden(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_hidden")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_hidden"))?;
         x.extract()
     }
     /// Show hidden dot files.
     pub fn set_show_hidden(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_hidden", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_hidden"), v)
     }
     pub fn get_sort_method(&self) -> PyResult<FileselectParamsSortItems> {
-        let x = self.bound().getattr("sort_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sort_method"))?;
         x.extract()
     }
     pub fn set_sort_method(&self, v: FileselectParamsSortItems) -> PyResult<()> {
-        self.bound().setattr("sort_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "sort_method"), v)
     }
     /// Sort items descending, from highest value to lowest.
     pub fn get_use_sort_invert(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_sort_invert")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_sort_invert"))?;
         x.extract()
     }
     /// Sort items descending, from highest value to lowest.
     pub fn set_use_sort_invert(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_sort_invert", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_sort_invert"), v)
     }
     /// Show image files.
     pub fn get_use_filter_image(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_filter_image")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_image"))?;
         x.extract()
     }
     /// Show image files.
     pub fn set_use_filter_image(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_filter_image", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_image"), v)
     }
     /// Show .blend files.
     pub fn get_use_filter_blender(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_filter_blender")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_blender"))?;
         x.extract()
     }
     /// Show .blend files.
     pub fn set_use_filter_blender(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_filter_blender", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_blender"), v)
     }
     /// Show .blend1, .blend2, etc. files.
     pub fn get_use_filter_backup(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_filter_backup")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_backup"))?;
         x.extract()
     }
     /// Show .blend1, .blend2, etc. files.
     pub fn set_use_filter_backup(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_filter_backup", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_backup"), v)
     }
     /// Show movie files.
     pub fn get_use_filter_movie(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_filter_movie")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_movie"))?;
         x.extract()
     }
     /// Show movie files.
     pub fn set_use_filter_movie(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_filter_movie", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_movie"), v)
     }
     /// Show script files.
     pub fn get_use_filter_script(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_filter_script")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_script"))?;
         x.extract()
     }
     /// Show script files.
     pub fn set_use_filter_script(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_filter_script", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_script"), v)
     }
     /// Show font files.
     pub fn get_use_filter_font(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_filter_font")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_font"))?;
         x.extract()
     }
     /// Show font files.
     pub fn set_use_filter_font(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_filter_font", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_font"), v)
     }
     /// Show sound files.
     pub fn get_use_filter_sound(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_filter_sound")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_sound"))?;
         x.extract()
     }
     /// Show sound files.
     pub fn set_use_filter_sound(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_filter_sound", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_sound"), v)
     }
     /// Show text files.
     pub fn get_use_filter_text(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_filter_text")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_text"))?;
         x.extract()
     }
     /// Show text files.
     pub fn set_use_filter_text(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_filter_text", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_text"), v)
     }
     /// Show 3D volume files.
     pub fn get_use_filter_volume(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_filter_volume")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_volume"))?;
         x.extract()
     }
     /// Show 3D volume files.
     pub fn set_use_filter_volume(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_filter_volume", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_volume"), v)
     }
     /// Show folders.
     pub fn get_use_filter_folder(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_filter_folder")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_folder"))?;
         x.extract()
     }
     /// Show folders.
     pub fn set_use_filter_folder(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_filter_folder", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_folder"), v)
     }
     /// Show .blend files items (objects, materials, etc.).
     pub fn get_use_filter_blendid(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_filter_blendid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_blendid"))?;
         x.extract()
     }
     /// Show .blend files items (objects, materials, etc.).
     pub fn set_use_filter_blendid(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_filter_blendid", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_blendid"), v)
     }
     /// Hide .blend files items that are not data-blocks with asset metadata.
     pub fn get_use_filter_asset_only(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_filter_asset_only")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_asset_only"))?;
         x.extract()
     }
     /// Hide .blend files items that are not data-blocks with asset metadata.
     pub fn set_use_filter_asset_only(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_filter_asset_only", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_asset_only"), v)
     }
     /// Which ID types to show/hide, when browsing a library.
     pub fn get_filter_id(&self) -> PyResult<FileSelectIDFilter<'py>> {
-        let x = self.bound().getattr("filter_id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filter_id"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.filter_id: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -235,56 +236,56 @@ impl<'py> FileSelectParams<'py> {
     }
     /// UNIX shell-like filename patterns matching, supports wildcards ('*') and list of patterns separated by ';'.
     pub fn get_filter_glob(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filter_glob")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filter_glob"))?;
         x.extract()
     }
     /// UNIX shell-like filename patterns matching, supports wildcards ('*') and list of patterns separated by ';'.
     pub fn set_filter_glob(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filter_glob", v)
+        self.bound().setattr(intern!(self.bound().py(), "filter_glob"), v)
     }
     /// Filter by name or tag, supports '*' wildcard.
     pub fn get_filter_search(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filter_search")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filter_search"))?;
         x.extract()
     }
     /// Filter by name or tag, supports '*' wildcard.
     pub fn set_filter_search(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filter_search", v)
+        self.bound().setattr(intern!(self.bound().py(), "filter_search"), v)
     }
     /// Change the size of thumbnails.
     pub fn get_display_size(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("display_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "display_size"))?;
         x.extract()
     }
     /// Change the size of thumbnails.
     pub fn set_display_size(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("display_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "display_size"), v)
     }
     /// Change the size of thumbnails in discrete steps.
     pub fn get_display_size_discrete(&self) -> PyResult<FileSelectParamsDisplaySizeDiscrete> {
-        let x = self.bound().getattr("display_size_discrete")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "display_size_discrete"))?;
         x.extract()
     }
     /// Change the size of thumbnails in discrete steps.
     pub fn set_display_size_discrete(&self, v: FileSelectParamsDisplaySizeDiscrete) -> PyResult<()> {
-        self.bound().setattr("display_size_discrete", v)
+        self.bound().setattr(intern!(self.bound().py(), "display_size_discrete"), v)
     }
     /// Change the size of thumbnails in list views.
     pub fn get_list_display_size(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("list_display_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "list_display_size"))?;
         x.extract()
     }
     /// Change the size of thumbnails in list views.
     pub fn set_list_display_size(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("list_display_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "list_display_size"), v)
     }
     /// The width of columns in horizontal list views.
     pub fn get_list_column_size(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("list_column_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "list_column_size"))?;
         x.extract()
     }
     /// The width of columns in horizontal list views.
     pub fn set_list_column_size(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("list_column_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "list_column_size"), v)
     }
 }

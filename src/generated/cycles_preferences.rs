@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,61 +22,61 @@ impl<'py> IsAddonPreferences<'py> for CyclesPreferences<'py> {}
 impl<'py> CyclesPreferences<'py> {
     /// Device to use for computation (rendering with Cycles).
     pub fn get_compute_device_type(&self) -> PyResult<DummyNullItems> {
-        let x = self.bound().getattr("compute_device_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "compute_device_type"))?;
         x.extract()
     }
     /// Device to use for computation (rendering with Cycles).
     pub fn set_compute_device_type(&self, v: DummyNullItems) -> PyResult<()> {
-        self.bound().setattr("compute_device_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "compute_device_type"), v)
     }
     pub fn get_devices(&self) -> PyResult<BpyPropCollection<'py, CyclesDeviceSettings<'py>>> {
-        let x = self.bound().getattr("devices")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "devices"))?;
         x.extract()
     }
     /// Make more room for large scenes to fit by distributing memory across interconnected devices (e.g. via NVLink) rather than duplicating it.
     pub fn get_peer_memory(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("peer_memory")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "peer_memory"))?;
         x.extract()
     }
     /// Make more room for large scenes to fit by distributing memory across interconnected devices (e.g. via NVLink) rather than duplicating it.
     pub fn set_peer_memory(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("peer_memory", v)
+        self.bound().setattr(intern!(self.bound().py(), "peer_memory"), v)
     }
     /// MetalRT for ray tracing uses less memory for scenes which use curves extensively, and can give better performance in specific cases.
     pub fn get_metalrt(&self) -> PyResult<CyclesPreferencesMetalrt> {
-        let x = self.bound().getattr("metalrt")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "metalrt"))?;
         x.extract()
     }
     /// MetalRT for ray tracing uses less memory for scenes which use curves extensively, and can give better performance in specific cases.
     pub fn set_metalrt(&self, v: CyclesPreferencesMetalrt) -> PyResult<()> {
-        self.bound().setattr("metalrt", v)
+        self.bound().setattr(intern!(self.bound().py(), "metalrt"), v)
     }
     /// HIP RT enables AMD hardware ray tracing on RDNA2 and above.
     pub fn get_use_hiprt(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_hiprt")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_hiprt"))?;
         x.extract()
     }
     /// HIP RT enables AMD hardware ray tracing on RDNA2 and above.
     pub fn set_use_hiprt(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_hiprt", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_hiprt"), v)
     }
     /// Embree on GPU enables the use of hardware ray tracing on Intel GPUs, providing better overall performance.
     pub fn get_use_oneapirt(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_oneapirt")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_oneapirt"))?;
         x.extract()
     }
     /// Embree on GPU enables the use of hardware ray tracing on Intel GPUs, providing better overall performance.
     pub fn set_use_oneapirt(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_oneapirt", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_oneapirt"), v)
     }
     /// Kernels can be optimized based on scene content. Optimized kernels are requested at the start of a render. If optimized kernels are not available, rendering will proceed using generic kernels until the optimized set is available in the cache. This can result in additional CPU usage for a brief time (tens of seconds).
     pub fn get_kernel_optimization_level(&self) -> PyResult<CyclesPreferencesKernelOptimizationLevel> {
-        let x = self.bound().getattr("kernel_optimization_level")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "kernel_optimization_level"))?;
         x.extract()
     }
     /// Kernels can be optimized based on scene content. Optimized kernels are requested at the start of a render. If optimized kernels are not available, rendering will proceed using generic kernels until the optimized set is available in the cache. This can result in additional CPU usage for a brief time (tens of seconds).
     pub fn set_kernel_optimization_level(&self, v: CyclesPreferencesKernelOptimizationLevel) -> PyResult<()> {
-        self.bound().setattr("kernel_optimization_level", v)
+        self.bound().setattr(intern!(self.bound().py(), "kernel_optimization_level"), v)
     }
     pub fn get_num_gpu_devices(
         &self,
@@ -84,7 +85,7 @@ impl<'py> CyclesPreferences<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("get_num_gpu_devices", args, None)?;
+        let result = self.bound().call_method(intern!(py, "get_num_gpu_devices"), args, None)?;
         Ok(())
     }
     pub fn has_active_device(
@@ -94,7 +95,7 @@ impl<'py> CyclesPreferences<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("has_active_device", args, None)?;
+        let result = self.bound().call_method(intern!(py, "has_active_device"), args, None)?;
         Ok(())
     }
     pub fn has_multi_device(
@@ -104,7 +105,7 @@ impl<'py> CyclesPreferences<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("has_multi_device", args, None)?;
+        let result = self.bound().call_method(intern!(py, "has_multi_device"), args, None)?;
         Ok(())
     }
     pub fn has_oidn_gpu_devices(
@@ -114,7 +115,7 @@ impl<'py> CyclesPreferences<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("has_oidn_gpu_devices", args, None)?;
+        let result = self.bound().call_method(intern!(py, "has_oidn_gpu_devices"), args, None)?;
         Ok(())
     }
     pub fn has_optixdenoiser_gpu_devices(
@@ -124,7 +125,7 @@ impl<'py> CyclesPreferences<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("has_optixdenoiser_gpu_devices", args, None)?;
+        let result = self.bound().call_method(intern!(py, "has_optixdenoiser_gpu_devices"), args, None)?;
         Ok(())
     }
     pub fn refresh_devices(
@@ -134,7 +135,7 @@ impl<'py> CyclesPreferences<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("refresh_devices", args, None)?;
+        let result = self.bound().call_method(intern!(py, "refresh_devices"), args, None)?;
         Ok(())
     }
 }

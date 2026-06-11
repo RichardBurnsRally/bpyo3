@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,20 +22,20 @@ bpy_struct!(
 impl<'py> Histogram<'py> {
     /// Channels to display in the histogram.
     pub fn get_mode(&self) -> PyResult<HistogramMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// Channels to display in the histogram.
     pub fn set_mode(&self, v: HistogramMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
     /// Display lines rather than filled shapes.
     pub fn get_show_line(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_line")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_line"))?;
         x.extract()
     }
     /// Display lines rather than filled shapes.
     pub fn set_show_line(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_line", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_line"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -111,110 +112,110 @@ impl<'py> IsNodeTree<'py> for NodeTree<'py> {}
 pub trait IsNodeTree<'py>: IsID<'py> {
     /// Color tag of the node group which influences the header color.
     fn get_color_tag(&self) -> PyResult<NodeTreeColorTag> {
-        let x = self.bound().getattr("color_tag")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_tag"))?;
         x.extract()
     }
     /// Color tag of the node group which influences the header color.
     fn set_color_tag(&self, v: NodeTreeColorTag) -> PyResult<()> {
-        self.bound().setattr("color_tag", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_tag"), v)
     }
     /// The width for newly created group nodes.
     fn get_default_group_node_width(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("default_group_node_width")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "default_group_node_width"))?;
         x.extract()
     }
     /// The width for newly created group nodes.
     fn set_default_group_node_width(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("default_group_node_width", v)
+        self.bound().setattr(intern!(self.bound().py(), "default_group_node_width"), v)
     }
     /// The current location (offset) of the view for this Node Tree.
     fn get_view_center(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("view_center")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "view_center"))?;
         x.extract()
     }
     /// Description of the node tree.
     fn get_description(&self) -> PyResult<String> {
-        let x = self.bound().getattr("description")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "description"))?;
         x.extract()
     }
     /// Description of the node tree.
     fn set_description(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("description", v)
+        self.bound().setattr(intern!(self.bound().py(), "description"), v)
     }
     /// Animation data for this data-block.
     fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
-        let x = self.bound().getattr("animation_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     fn get_links(&self) -> PyResult<NodeLinks<'py>> {
-        let x = self.bound().getattr("links")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "links"))?;
         x.extract()
     }
     /// Annotation data.
     fn get_annotation(&self) -> PyResult<Option<Annotation<'py>>> {
-        let x = self.bound().getattr("annotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "annotation"))?;
         x.extract()
     }
     /// Annotation data.
     fn set_annotation(&self, v: Option<&Annotation<'py>>) -> PyResult<()> {
-        self.bound().setattr("annotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "annotation"), v)
     }
     /// Node Tree type (deprecated, bl_idname is the actual node tree type identifier).
     fn get_type(&self) -> PyResult<NodeTreeType> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Interface declaration for this node tree.
     fn get_interface(&self) -> PyResult<NodeTreeInterface<'py>> {
-        let x = self.bound().getattr("interface")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "interface"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.interface: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     fn get_bl_idname(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_idname")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_idname"))?;
         x.extract()
     }
     fn set_bl_idname(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_idname", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_idname"), v)
     }
     /// The node tree label.
     fn get_bl_label(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_label")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_label"))?;
         x.extract()
     }
     /// The node tree label.
     fn set_bl_label(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_label", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_label"), v)
     }
     fn get_bl_description(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_description")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_description"))?;
         x.extract()
     }
     fn set_bl_description(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_description", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_description"), v)
     }
     /// The node tree icon.
     fn get_bl_icon(&self) -> PyResult<IconItems> {
-        let x = self.bound().getattr("bl_icon")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_icon"))?;
         x.extract()
     }
     /// The node tree icon.
     fn set_bl_icon(&self, v: IconItems) -> PyResult<()> {
-        self.bound().setattr("bl_icon", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_icon"), v)
     }
     /// Determines the visibility of some UI elements related to node groups.
     fn get_bl_use_group_interface(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("bl_use_group_interface")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_use_group_interface"))?;
         x.extract()
     }
     /// Determines the visibility of some UI elements related to node groups.
     fn set_bl_use_group_interface(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("bl_use_group_interface", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_use_group_interface"), v)
     }
     /// Updated node group interface.
     fn interface_update(
@@ -226,7 +227,7 @@ pub trait IsNodeTree<'py>: IsID<'py> {
         let args = (
             context,
         );
-        let result = self.bound().call_method("interface_update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "interface_update"), args, None)?;
         Ok(())
     }
     /// Check if the node tree contains another. Used to avoid creating recursive node groups..
@@ -241,7 +242,7 @@ pub trait IsNodeTree<'py>: IsID<'py> {
         let args = (
             sub_tree.bound(),
         );
-        let result = self.bound().call_method("contains_tree", args, None)?;
+        let result = self.bound().call_method(intern!(py, "contains_tree"), args, None)?;
         Ok(result.extract()?)
     }
     /// Update on editor changes.
@@ -252,7 +253,7 @@ pub trait IsNodeTree<'py>: IsID<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
     /// Get the internal lazy-function graph for this node tree.
@@ -263,7 +264,7 @@ pub trait IsNodeTree<'py>: IsID<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("debug_lazy_function_graph", args, None)?;
+        let result = self.bound().call_method(intern!(py, "debug_lazy_function_graph"), args, None)?;
         Ok(result.extract()?)
     }
 }

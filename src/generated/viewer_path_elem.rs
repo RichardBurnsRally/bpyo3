@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -54,12 +55,12 @@ impl<'py> IsViewerPathElem<'py> for ViewerPathElem<'py> {}
 pub trait IsViewerPathElem<'py>: BpyStruct<'py> {
     /// Type of the path element.
     fn get_type(&self) -> PyResult<ViewerPathElemType> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Name that can be displayed in the UI for this element.
     fn get_ui_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("ui_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ui_name"))?;
         x.extract()
     }
 }

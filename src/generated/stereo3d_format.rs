@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,51 +21,51 @@ bpy_struct!(
 );
 impl<'py> Stereo3dFormat<'py> {
     pub fn get_display_mode(&self) -> PyResult<Stereo3dFormatDisplayMode> {
-        let x = self.bound().getattr("display_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "display_mode"))?;
         x.extract()
     }
     pub fn set_display_mode(&self, v: Stereo3dFormatDisplayMode) -> PyResult<()> {
-        self.bound().setattr("display_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "display_mode"), v)
     }
     pub fn get_anaglyph_type(&self) -> PyResult<Stereo3DAnaglyphTypeItems> {
-        let x = self.bound().getattr("anaglyph_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "anaglyph_type"))?;
         x.extract()
     }
     pub fn set_anaglyph_type(&self, v: Stereo3DAnaglyphTypeItems) -> PyResult<()> {
-        self.bound().setattr("anaglyph_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "anaglyph_type"), v)
     }
     pub fn get_interlace_type(&self) -> PyResult<Stereo3DInterlaceTypeItems> {
-        let x = self.bound().getattr("interlace_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "interlace_type"))?;
         x.extract()
     }
     pub fn set_interlace_type(&self, v: Stereo3DInterlaceTypeItems) -> PyResult<()> {
-        self.bound().setattr("interlace_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "interlace_type"), v)
     }
     /// Swap left and right stereo channels.
     pub fn get_use_interlace_swap(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_interlace_swap")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_interlace_swap"))?;
         x.extract()
     }
     /// Swap left and right stereo channels.
     pub fn set_use_interlace_swap(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_interlace_swap", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_interlace_swap"), v)
     }
     /// Right eye should see left image and vice versa.
     pub fn get_use_sidebyside_crosseyed(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_sidebyside_crosseyed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_sidebyside_crosseyed"))?;
         x.extract()
     }
     /// Right eye should see left image and vice versa.
     pub fn set_use_sidebyside_crosseyed(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_sidebyside_crosseyed", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_sidebyside_crosseyed"), v)
     }
     /// Combine both views in a squeezed image.
     pub fn get_use_squeezed_frame(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_squeezed_frame")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_squeezed_frame"))?;
         x.extract()
     }
     /// Combine both views in a squeezed image.
     pub fn set_use_squeezed_frame(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_squeezed_frame", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_squeezed_frame"), v)
     }
 }

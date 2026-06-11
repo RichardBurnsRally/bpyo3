@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -138,59 +139,59 @@ bpy_struct!(
 impl<'py> BoidState<'py> {
     /// Boid state name.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Boid state name.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// How the rules in the list are evaluated.
     pub fn get_ruleset_type(&self) -> PyResult<BoidStateRulesetType> {
-        let x = self.bound().getattr("ruleset_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ruleset_type"))?;
         x.extract()
     }
     /// How the rules in the list are evaluated.
     pub fn set_ruleset_type(&self, v: BoidStateRulesetType) -> PyResult<()> {
-        self.bound().setattr("ruleset_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "ruleset_type"), v)
     }
     pub fn get_rules(&self) -> PyResult<BpyPropCollection<'py, SomeBoidRule<'py>>> {
-        let x = self.bound().getattr("rules")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rules"))?;
         x.extract()
     }
     pub fn get_active_boid_rule(&self) -> PyResult<SomeBoidRule<'py>> {
-        let x = self.bound().getattr("active_boid_rule")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_boid_rule"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.active_boid_rule: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_active_boid_rule_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_boid_rule_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_boid_rule_index"))?;
         x.extract()
     }
     pub fn set_active_boid_rule_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_boid_rule_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_boid_rule_index"), v)
     }
     pub fn get_rule_fuzzy(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("rule_fuzzy")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rule_fuzzy"))?;
         x.extract()
     }
     pub fn set_rule_fuzzy(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("rule_fuzzy", v)
+        self.bound().setattr(intern!(self.bound().py(), "rule_fuzzy"), v)
     }
     pub fn get_volume(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("volume")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "volume"))?;
         x.extract()
     }
     pub fn set_volume(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("volume", v)
+        self.bound().setattr(intern!(self.bound().py(), "volume"), v)
     }
     pub fn get_falloff(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("falloff")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "falloff"))?;
         x.extract()
     }
     pub fn set_falloff(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("falloff", v)
+        self.bound().setattr(intern!(self.bound().py(), "falloff"), v)
     }
 }

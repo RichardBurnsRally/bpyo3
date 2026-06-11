@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -32,9 +33,9 @@ impl<'py> MovieTrackingPlaneMarkers<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = exact {
-            kwargs.set_item("exact", v)?;
+            kwargs.set_item(intern!(py, "exact"), v)?;
         }
-        let result = self.bound().call_method("find_frame", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "find_frame"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Insert a new plane marker at the specified frame.
@@ -47,7 +48,7 @@ impl<'py> MovieTrackingPlaneMarkers<'py> {
         let args = (
             frame,
         );
-        let result = self.bound().call_method("insert_frame", args, None)?;
+        let result = self.bound().call_method(intern!(py, "insert_frame"), args, None)?;
         Ok(result.extract()?)
     }
     /// Delete plane marker at specified frame.
@@ -60,7 +61,7 @@ impl<'py> MovieTrackingPlaneMarkers<'py> {
         let args = (
             frame,
         );
-        let result = self.bound().call_method("delete_frame", args, None)?;
+        let result = self.bound().call_method(intern!(py, "delete_frame"), args, None)?;
         Ok(())
     }
 }

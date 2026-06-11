@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,20 +22,20 @@ impl<'py> IsBoidRule<'py> for BoidRuleFight<'py> {}
 impl<'py> BoidRuleFight<'py> {
     /// Attack boids at max this distance.
     pub fn get_distance(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "distance"))?;
         x.extract()
     }
     /// Attack boids at max this distance.
     pub fn set_distance(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "distance"), v)
     }
     /// Flee to this distance.
     pub fn get_flee_distance(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("flee_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "flee_distance"))?;
         x.extract()
     }
     /// Flee to this distance.
     pub fn set_flee_distance(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("flee_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "flee_distance"), v)
     }
 }

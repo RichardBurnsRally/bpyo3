@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,21 +25,21 @@ impl<'py> IsNode<'py> for GeometryNodeSetMeshNormal<'py> {}
 impl<'py> GeometryNodeSetMeshNormal<'py> {
     /// Storage mode for custom normal data.
     pub fn get_mode(&self) -> PyResult<GeometryNodeSetMeshNormalMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// Storage mode for custom normal data.
     pub fn set_mode(&self, v: GeometryNodeSetMeshNormalMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
     /// Attribute domain to store free custom normals.
     pub fn get_domain(&self) -> PyResult<AttributeDomainOnlyMeshNoEdgeItems> {
-        let x = self.bound().getattr("domain")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "domain"))?;
         x.extract()
     }
     /// Attribute domain to store free custom normals.
     pub fn set_domain(&self, v: AttributeDomainOnlyMeshNoEdgeItems) -> PyResult<()> {
-        self.bound().setattr("domain", v)
+        self.bound().setattr(intern!(self.bound().py(), "domain"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

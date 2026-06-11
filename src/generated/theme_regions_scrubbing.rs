@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -19,31 +20,31 @@ bpy_struct!(
 );
 impl<'py> ThemeRegionsScrubbing<'py> {
     pub fn get_back(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("back")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "back"))?;
         x.extract()
     }
     pub fn set_back(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("back", v)
+        self.bound().setattr(intern!(self.bound().py(), "back"), v)
     }
     pub fn get_text(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("text")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "text"))?;
         x.extract()
     }
     pub fn set_text(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("text", v)
+        self.bound().setattr(intern!(self.bound().py(), "text"), v)
     }
     pub fn get_time_marker(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("time_marker")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "time_marker"))?;
         x.extract()
     }
     pub fn set_time_marker(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("time_marker", v)
+        self.bound().setattr(intern!(self.bound().py(), "time_marker"), v)
     }
     pub fn get_time_marker_selected(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("time_marker_selected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "time_marker_selected"))?;
         x.extract()
     }
     pub fn set_time_marker_selected(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("time_marker_selected", v)
+        self.bound().setattr(intern!(self.bound().py(), "time_marker_selected"), v)
     }
 }

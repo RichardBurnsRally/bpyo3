@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,192 +22,192 @@ bpy_struct!(
 impl<'py> IsSpace<'py> for SpaceProperties<'py> {}
 impl<'py> SpaceProperties<'py> {
     pub fn get_context(&self) -> PyResult<SpacePropertiesContext> {
-        let x = self.bound().getattr("context")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "context"))?;
         x.extract()
     }
     pub fn set_context(&self, v: SpacePropertiesContext) -> PyResult<()> {
-        self.bound().setattr("context", v)
+        self.bound().setattr(intern!(self.bound().py(), "context"), v)
     }
     pub fn get_show_properties_tool(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_properties_tool")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_tool"))?;
         x.extract()
     }
     pub fn set_show_properties_tool(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_properties_tool", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_tool"), v)
     }
     pub fn get_show_properties_scene(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_properties_scene")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_scene"))?;
         x.extract()
     }
     pub fn set_show_properties_scene(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_properties_scene", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_scene"), v)
     }
     pub fn get_show_properties_render(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_properties_render")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_render"))?;
         x.extract()
     }
     pub fn set_show_properties_render(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_properties_render", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_render"), v)
     }
     pub fn get_show_properties_output(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_properties_output")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_output"))?;
         x.extract()
     }
     pub fn set_show_properties_output(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_properties_output", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_output"), v)
     }
     pub fn get_show_properties_view_layer(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_properties_view_layer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_view_layer"))?;
         x.extract()
     }
     pub fn set_show_properties_view_layer(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_properties_view_layer", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_view_layer"), v)
     }
     pub fn get_show_properties_world(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_properties_world")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_world"))?;
         x.extract()
     }
     pub fn set_show_properties_world(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_properties_world", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_world"), v)
     }
     pub fn get_show_properties_collection(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_properties_collection")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_collection"))?;
         x.extract()
     }
     pub fn set_show_properties_collection(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_properties_collection", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_collection"), v)
     }
     pub fn get_show_properties_object(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_properties_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_object"))?;
         x.extract()
     }
     pub fn set_show_properties_object(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_properties_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_object"), v)
     }
     pub fn get_show_properties_constraints(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_properties_constraints")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_constraints"))?;
         x.extract()
     }
     pub fn set_show_properties_constraints(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_properties_constraints", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_constraints"), v)
     }
     pub fn get_show_properties_modifiers(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_properties_modifiers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_modifiers"))?;
         x.extract()
     }
     pub fn set_show_properties_modifiers(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_properties_modifiers", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_modifiers"), v)
     }
     pub fn get_show_properties_data(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_properties_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_data"))?;
         x.extract()
     }
     pub fn set_show_properties_data(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_properties_data", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_data"), v)
     }
     pub fn get_show_properties_bone(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_properties_bone")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_bone"))?;
         x.extract()
     }
     pub fn set_show_properties_bone(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_properties_bone", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_bone"), v)
     }
     pub fn get_show_properties_bone_constraints(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_properties_bone_constraints")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_bone_constraints"))?;
         x.extract()
     }
     pub fn set_show_properties_bone_constraints(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_properties_bone_constraints", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_bone_constraints"), v)
     }
     pub fn get_show_properties_material(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_properties_material")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_material"))?;
         x.extract()
     }
     pub fn set_show_properties_material(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_properties_material", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_material"), v)
     }
     pub fn get_show_properties_texture(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_properties_texture")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_texture"))?;
         x.extract()
     }
     pub fn set_show_properties_texture(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_properties_texture", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_texture"), v)
     }
     pub fn get_show_properties_particles(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_properties_particles")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_particles"))?;
         x.extract()
     }
     pub fn set_show_properties_particles(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_properties_particles", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_particles"), v)
     }
     pub fn get_show_properties_physics(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_properties_physics")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_physics"))?;
         x.extract()
     }
     pub fn set_show_properties_physics(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_properties_physics", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_physics"), v)
     }
     pub fn get_show_properties_effects(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_properties_effects")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_effects"))?;
         x.extract()
     }
     pub fn set_show_properties_effects(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_properties_effects", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_effects"), v)
     }
     pub fn get_show_properties_strip(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_properties_strip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_strip"))?;
         x.extract()
     }
     pub fn set_show_properties_strip(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_properties_strip", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_strip"), v)
     }
     pub fn get_show_properties_strip_modifier(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_properties_strip_modifier")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_strip_modifier"))?;
         x.extract()
     }
     pub fn set_show_properties_strip_modifier(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_properties_strip_modifier", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_strip_modifier"), v)
     }
     pub fn get_pin_id(&self) -> PyResult<Option<SomeID<'py>>> {
-        let x = self.bound().getattr("pin_id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pin_id"))?;
         x.extract()
     }
     pub fn set_pin_id<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsID<'py>,
     {
-        self.bound().setattr("pin_id", v.map(|x| x.bound()))
+        self.bound().setattr(intern!(self.bound().py(), "pin_id"), v.map(|x| x.bound()))
     }
     /// Use the pinned context.
     pub fn get_use_pin_id(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_pin_id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_pin_id"))?;
         x.extract()
     }
     /// Use the pinned context.
     pub fn set_use_pin_id(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_pin_id", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_pin_id"), v)
     }
     /// Whether or not each visible tab has a search result.
     pub fn get_tab_search_results(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("tab_search_results")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tab_search_results"))?;
         x.extract()
     }
     /// Live search filtering string.
     pub fn get_search_filter(&self) -> PyResult<String> {
-        let x = self.bound().getattr("search_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "search_filter"))?;
         x.extract()
     }
     /// Live search filtering string.
     pub fn set_search_filter(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("search_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "search_filter"), v)
     }
     /// Change to the corresponding tab when outliner data icons are clicked.
     pub fn get_outliner_sync(&self) -> PyResult<SpacePropertiesOutlinerSync> {
-        let x = self.bound().getattr("outliner_sync")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "outliner_sync"))?;
         x.extract()
     }
     /// Change to the corresponding tab when outliner data icons are clicked.
     pub fn set_outliner_sync(&self, v: SpacePropertiesOutlinerSync) -> PyResult<()> {
-        self.bound().setattr("outliner_sync", v)
+        self.bound().setattr(intern!(self.bound().py(), "outliner_sync"), v)
     }
 }

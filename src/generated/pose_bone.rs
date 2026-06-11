@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -1140,19 +1141,19 @@ bpy_struct!(
 impl<'py> PoseBone<'py> {
     /// Constraints that act on this pose channel.
     pub fn get_constraints(&self) -> PyResult<PoseBoneConstraints<'py>> {
-        let x = self.bound().getattr("constraints")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "constraints"))?;
         x.extract()
     }
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Motion Path for this element.
     pub fn get_motion_path(&self) -> PyResult<MotionPath<'py>> {
-        let x = self.bound().getattr("motion_path")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "motion_path"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.motion_path: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -1160,7 +1161,7 @@ impl<'py> PoseBone<'py> {
     }
     /// Bone associated with this PoseBone.
     pub fn get_bone(&self) -> PyResult<Bone<'py>> {
-        let x = self.bound().getattr("bone")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bone"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.bone: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -1168,7 +1169,7 @@ impl<'py> PoseBone<'py> {
     }
     /// Parent of this pose bone.
     pub fn get_parent(&self) -> PyResult<PoseBone<'py>> {
-        let x = self.bound().getattr("parent")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "parent"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.parent: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -1176,155 +1177,155 @@ impl<'py> PoseBone<'py> {
     }
     /// Child of this pose bone.
     pub fn get_child(&self) -> PyResult<PoseBone<'py>> {
-        let x = self.bound().getattr("child")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "child"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.child: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_location(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "location"))?;
         x.extract()
     }
     pub fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("location", v)
+        self.bound().setattr(intern!(self.bound().py(), "location"), v)
     }
     pub fn get_scale(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scale"))?;
         x.extract()
     }
     pub fn set_scale(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "scale"), v)
     }
     /// Rotation in Quaternions.
     pub fn get_rotation_quaternion(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("rotation_quaternion")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation_quaternion"))?;
         x.extract()
     }
     /// Rotation in Quaternions.
     pub fn set_rotation_quaternion(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("rotation_quaternion", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation_quaternion"), v)
     }
     /// Angle of Rotation for Axis-Angle rotation representation.
     pub fn get_rotation_axis_angle(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("rotation_axis_angle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation_axis_angle"))?;
         x.extract()
     }
     /// Angle of Rotation for Axis-Angle rotation representation.
     pub fn set_rotation_axis_angle(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("rotation_axis_angle", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation_axis_angle"), v)
     }
     /// Rotation in Eulers.
     pub fn get_rotation_euler(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("rotation_euler")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation_euler"))?;
         x.extract()
     }
     /// Rotation in Eulers.
     pub fn set_rotation_euler(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("rotation_euler", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation_euler"), v)
     }
     /// The kind of rotation to apply, values from other rotation modes are not used.
     pub fn get_rotation_mode(&self) -> PyResult<ObjectRotationModeItems> {
-        let x = self.bound().getattr("rotation_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation_mode"))?;
         x.extract()
     }
     /// The kind of rotation to apply, values from other rotation modes are not used.
     pub fn set_rotation_mode(&self, v: ObjectRotationModeItems) -> PyResult<()> {
-        self.bound().setattr("rotation_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation_mode"), v)
     }
     /// Roll offset for the start of the B-Bone, adjusts twist.
     pub fn get_bbone_rollin(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bbone_rollin")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_rollin"))?;
         x.extract()
     }
     /// Roll offset for the start of the B-Bone, adjusts twist.
     pub fn set_bbone_rollin(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bbone_rollin", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_rollin"), v)
     }
     /// Roll offset for the end of the B-Bone, adjusts twist.
     pub fn get_bbone_rollout(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bbone_rollout")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_rollout"))?;
         x.extract()
     }
     /// Roll offset for the end of the B-Bone, adjusts twist.
     pub fn set_bbone_rollout(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bbone_rollout", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_rollout"), v)
     }
     /// X-axis handle offset for start of the B-Bone's curve, adjusts curvature.
     pub fn get_bbone_curveinx(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bbone_curveinx")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_curveinx"))?;
         x.extract()
     }
     /// X-axis handle offset for start of the B-Bone's curve, adjusts curvature.
     pub fn set_bbone_curveinx(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bbone_curveinx", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_curveinx"), v)
     }
     /// Z-axis handle offset for start of the B-Bone's curve, adjusts curvature.
     pub fn get_bbone_curveinz(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bbone_curveinz")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_curveinz"))?;
         x.extract()
     }
     /// Z-axis handle offset for start of the B-Bone's curve, adjusts curvature.
     pub fn set_bbone_curveinz(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bbone_curveinz", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_curveinz"), v)
     }
     /// X-axis handle offset for end of the B-Bone's curve, adjusts curvature.
     pub fn get_bbone_curveoutx(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bbone_curveoutx")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_curveoutx"))?;
         x.extract()
     }
     /// X-axis handle offset for end of the B-Bone's curve, adjusts curvature.
     pub fn set_bbone_curveoutx(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bbone_curveoutx", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_curveoutx"), v)
     }
     /// Z-axis handle offset for end of the B-Bone's curve, adjusts curvature.
     pub fn get_bbone_curveoutz(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bbone_curveoutz")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_curveoutz"))?;
         x.extract()
     }
     /// Z-axis handle offset for end of the B-Bone's curve, adjusts curvature.
     pub fn set_bbone_curveoutz(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bbone_curveoutz", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_curveoutz"), v)
     }
     /// Length of first Bézier Handle (for B-Bones only).
     pub fn get_bbone_easein(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bbone_easein")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_easein"))?;
         x.extract()
     }
     /// Length of first Bézier Handle (for B-Bones only).
     pub fn set_bbone_easein(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bbone_easein", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_easein"), v)
     }
     /// Length of second Bézier Handle (for B-Bones only).
     pub fn get_bbone_easeout(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bbone_easeout")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_easeout"))?;
         x.extract()
     }
     /// Length of second Bézier Handle (for B-Bones only).
     pub fn set_bbone_easeout(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bbone_easeout", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_easeout"), v)
     }
     /// Scale factors for the start of the B-Bone, adjusts thickness (for tapering effects).
     pub fn get_bbone_scalein(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("bbone_scalein")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_scalein"))?;
         x.extract()
     }
     /// Scale factors for the start of the B-Bone, adjusts thickness (for tapering effects).
     pub fn set_bbone_scalein(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("bbone_scalein", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_scalein"), v)
     }
     /// Scale factors for the end of the B-Bone, adjusts thickness (for tapering effects).
     pub fn get_bbone_scaleout(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("bbone_scaleout")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_scaleout"))?;
         x.extract()
     }
     /// Scale factors for the end of the B-Bone, adjusts thickness (for tapering effects).
     pub fn set_bbone_scaleout(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("bbone_scaleout", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_scaleout"), v)
     }
     /// Bone that serves as the start handle for the B-Bone curve.
     pub fn get_bbone_custom_handle_start(&self) -> PyResult<PoseBone<'py>> {
-        let x = self.bound().getattr("bbone_custom_handle_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_custom_handle_start"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.bbone_custom_handle_start: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -1332,7 +1333,7 @@ impl<'py> PoseBone<'py> {
     }
     /// Bone that serves as the end handle for the B-Bone curve.
     pub fn get_bbone_custom_handle_end(&self) -> PyResult<PoseBone<'py>> {
-        let x = self.bound().getattr("bbone_custom_handle_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_custom_handle_end"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.bbone_custom_handle_end: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -1340,328 +1341,328 @@ impl<'py> PoseBone<'py> {
     }
     /// 4×4 matrix of the bone's location/rotation/scale channels (including animation and drivers) and the effect of bone constraints.
     pub fn get_matrix_channel(&self) -> PyResult<[[f32; 4]; 4]> {
-        let x = self.bound().getattr("matrix_channel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "matrix_channel"))?;
         x.extract()
     }
     /// Alternative access to location/scale/rotation relative to the parent and own rest bone.
     pub fn get_matrix_basis(&self) -> PyResult<[[f32; 4]; 4]> {
-        let x = self.bound().getattr("matrix_basis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "matrix_basis"))?;
         x.extract()
     }
     /// Alternative access to location/scale/rotation relative to the parent and own rest bone.
     pub fn set_matrix_basis(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
-        self.bound().setattr("matrix_basis", v)
+        self.bound().setattr(intern!(self.bound().py(), "matrix_basis"), v)
     }
     /// Final 4×4 matrix after constraints and drivers are applied, in the armature object space.
     pub fn get_matrix(&self) -> PyResult<[[f32; 4]; 4]> {
-        let x = self.bound().getattr("matrix")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "matrix"))?;
         x.extract()
     }
     /// Final 4×4 matrix after constraints and drivers are applied, in the armature object space.
     pub fn set_matrix(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
-        self.bound().setattr("matrix", v)
+        self.bound().setattr(intern!(self.bound().py(), "matrix"), v)
     }
     /// Location of head of the channel's bone.
     pub fn get_head(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("head")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "head"))?;
         x.extract()
     }
     /// Location of tail of the channel's bone.
     pub fn get_tail(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("tail")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tail"))?;
         x.extract()
     }
     /// Length of the bone.
     pub fn get_length(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("length")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "length"))?;
         x.extract()
     }
     /// Is part of an IK chain.
     pub fn get_is_in_ik_chain(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_in_ik_chain")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_in_ik_chain"))?;
         x.extract()
     }
     /// Disallow movement around the X axis.
     pub fn get_lock_ik_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock_ik_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock_ik_x"))?;
         x.extract()
     }
     /// Disallow movement around the X axis.
     pub fn set_lock_ik_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock_ik_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock_ik_x"), v)
     }
     /// Disallow movement around the Y axis.
     pub fn get_lock_ik_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock_ik_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock_ik_y"))?;
         x.extract()
     }
     /// Disallow movement around the Y axis.
     pub fn set_lock_ik_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock_ik_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock_ik_y"), v)
     }
     /// Disallow movement around the Z axis.
     pub fn get_lock_ik_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock_ik_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock_ik_z"))?;
         x.extract()
     }
     /// Disallow movement around the Z axis.
     pub fn set_lock_ik_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock_ik_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock_ik_z"), v)
     }
     /// Limit movement around the X axis.
     pub fn get_use_ik_limit_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_ik_limit_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_ik_limit_x"))?;
         x.extract()
     }
     /// Limit movement around the X axis.
     pub fn set_use_ik_limit_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_ik_limit_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_ik_limit_x"), v)
     }
     /// Limit movement around the Y axis.
     pub fn get_use_ik_limit_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_ik_limit_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_ik_limit_y"))?;
         x.extract()
     }
     /// Limit movement around the Y axis.
     pub fn set_use_ik_limit_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_ik_limit_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_ik_limit_y"), v)
     }
     /// Limit movement around the Z axis.
     pub fn get_use_ik_limit_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_ik_limit_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_ik_limit_z"))?;
         x.extract()
     }
     /// Limit movement around the Z axis.
     pub fn set_use_ik_limit_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_ik_limit_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_ik_limit_z"), v)
     }
     /// Apply channel rotation as IK constraint.
     pub fn get_use_ik_rotation_control(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_ik_rotation_control")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_ik_rotation_control"))?;
         x.extract()
     }
     /// Apply channel rotation as IK constraint.
     pub fn set_use_ik_rotation_control(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_ik_rotation_control", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_ik_rotation_control"), v)
     }
     /// Apply channel size as IK constraint if stretching is enabled.
     pub fn get_use_ik_linear_control(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_ik_linear_control")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_ik_linear_control"))?;
         x.extract()
     }
     /// Apply channel size as IK constraint if stretching is enabled.
     pub fn set_use_ik_linear_control(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_ik_linear_control", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_ik_linear_control"), v)
     }
     /// Minimum angles for IK Limit.
     pub fn get_ik_min_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ik_min_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ik_min_x"))?;
         x.extract()
     }
     /// Minimum angles for IK Limit.
     pub fn set_ik_min_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ik_min_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "ik_min_x"), v)
     }
     /// Maximum angles for IK Limit.
     pub fn get_ik_max_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ik_max_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ik_max_x"))?;
         x.extract()
     }
     /// Maximum angles for IK Limit.
     pub fn set_ik_max_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ik_max_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "ik_max_x"), v)
     }
     /// Minimum angles for IK Limit.
     pub fn get_ik_min_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ik_min_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ik_min_y"))?;
         x.extract()
     }
     /// Minimum angles for IK Limit.
     pub fn set_ik_min_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ik_min_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "ik_min_y"), v)
     }
     /// Maximum angles for IK Limit.
     pub fn get_ik_max_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ik_max_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ik_max_y"))?;
         x.extract()
     }
     /// Maximum angles for IK Limit.
     pub fn set_ik_max_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ik_max_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "ik_max_y"), v)
     }
     /// Minimum angles for IK Limit.
     pub fn get_ik_min_z(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ik_min_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ik_min_z"))?;
         x.extract()
     }
     /// Minimum angles for IK Limit.
     pub fn set_ik_min_z(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ik_min_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "ik_min_z"), v)
     }
     /// Maximum angles for IK Limit.
     pub fn get_ik_max_z(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ik_max_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ik_max_z"))?;
         x.extract()
     }
     /// Maximum angles for IK Limit.
     pub fn set_ik_max_z(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ik_max_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "ik_max_z"), v)
     }
     /// IK stiffness around the X axis.
     pub fn get_ik_stiffness_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ik_stiffness_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ik_stiffness_x"))?;
         x.extract()
     }
     /// IK stiffness around the X axis.
     pub fn set_ik_stiffness_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ik_stiffness_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "ik_stiffness_x"), v)
     }
     /// IK stiffness around the Y axis.
     pub fn get_ik_stiffness_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ik_stiffness_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ik_stiffness_y"))?;
         x.extract()
     }
     /// IK stiffness around the Y axis.
     pub fn set_ik_stiffness_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ik_stiffness_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "ik_stiffness_y"), v)
     }
     /// IK stiffness around the Z axis.
     pub fn get_ik_stiffness_z(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ik_stiffness_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ik_stiffness_z"))?;
         x.extract()
     }
     /// IK stiffness around the Z axis.
     pub fn set_ik_stiffness_z(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ik_stiffness_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "ik_stiffness_z"), v)
     }
     /// Allow scaling of the bone for IK.
     pub fn get_ik_stretch(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ik_stretch")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ik_stretch"))?;
         x.extract()
     }
     /// Allow scaling of the bone for IK.
     pub fn set_ik_stretch(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ik_stretch", v)
+        self.bound().setattr(intern!(self.bound().py(), "ik_stretch"), v)
     }
     /// Weight of rotation constraint for IK.
     pub fn get_ik_rotation_weight(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ik_rotation_weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ik_rotation_weight"))?;
         x.extract()
     }
     /// Weight of rotation constraint for IK.
     pub fn set_ik_rotation_weight(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ik_rotation_weight", v)
+        self.bound().setattr(intern!(self.bound().py(), "ik_rotation_weight"), v)
     }
     /// Weight of scale constraint for IK.
     pub fn get_ik_linear_weight(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ik_linear_weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ik_linear_weight"))?;
         x.extract()
     }
     /// Weight of scale constraint for IK.
     pub fn set_ik_linear_weight(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ik_linear_weight", v)
+        self.bound().setattr(intern!(self.bound().py(), "ik_linear_weight"), v)
     }
     /// Object that defines custom display shape for this bone.
     pub fn get_custom_shape(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("custom_shape")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "custom_shape"))?;
         x.extract()
     }
     /// Object that defines custom display shape for this bone.
     pub fn set_custom_shape(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("custom_shape", v)
+        self.bound().setattr(intern!(self.bound().py(), "custom_shape"), v)
     }
     /// Adjust the size of the custom shape.
     pub fn get_custom_shape_scale_xyz(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("custom_shape_scale_xyz")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "custom_shape_scale_xyz"))?;
         x.extract()
     }
     /// Adjust the size of the custom shape.
     pub fn set_custom_shape_scale_xyz(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("custom_shape_scale_xyz", v)
+        self.bound().setattr(intern!(self.bound().py(), "custom_shape_scale_xyz"), v)
     }
     /// Adjust the location of the custom shape.
     pub fn get_custom_shape_translation(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("custom_shape_translation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "custom_shape_translation"))?;
         x.extract()
     }
     /// Adjust the location of the custom shape.
     pub fn set_custom_shape_translation(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("custom_shape_translation", v)
+        self.bound().setattr(intern!(self.bound().py(), "custom_shape_translation"), v)
     }
     /// Adjust the rotation of the custom shape.
     pub fn get_custom_shape_rotation_euler(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("custom_shape_rotation_euler")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "custom_shape_rotation_euler"))?;
         x.extract()
     }
     /// Adjust the rotation of the custom shape.
     pub fn set_custom_shape_rotation_euler(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("custom_shape_rotation_euler", v)
+        self.bound().setattr(intern!(self.bound().py(), "custom_shape_rotation_euler"), v)
     }
     /// The location and orientation of the Custom Shape Transform bone will be used for transform gizmos and for other transform operators in the 3D Viewport. When disabled, the 3D Viewport will still use the actual bone transform for these, even when the custom bone shape transform is overridden..
     pub fn get_use_transform_at_custom_shape(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_transform_at_custom_shape")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_transform_at_custom_shape"))?;
         x.extract()
     }
     /// The location and orientation of the Custom Shape Transform bone will be used for transform gizmos and for other transform operators in the 3D Viewport. When disabled, the 3D Viewport will still use the actual bone transform for these, even when the custom bone shape transform is overridden..
     pub fn set_use_transform_at_custom_shape(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_transform_at_custom_shape", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_transform_at_custom_shape"), v)
     }
     /// Transform the bone as if it was a child of the Custom Shape Transform bone. This can be useful when combining shape-key and armature deformations..
     pub fn get_use_transform_around_custom_shape(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_transform_around_custom_shape")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_transform_around_custom_shape"))?;
         x.extract()
     }
     /// Transform the bone as if it was a child of the Custom Shape Transform bone. This can be useful when combining shape-key and armature deformations..
     pub fn set_use_transform_around_custom_shape(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_transform_around_custom_shape", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_transform_around_custom_shape"), v)
     }
     /// Scale the custom object by the bone length.
     pub fn get_use_custom_shape_bone_size(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_custom_shape_bone_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_custom_shape_bone_size"))?;
         x.extract()
     }
     /// Scale the custom object by the bone length.
     pub fn set_use_custom_shape_bone_size(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_custom_shape_bone_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_custom_shape_bone_size"), v)
     }
     /// Bone is not visible except for Edit Mode.
     pub fn get_hide(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide"))?;
         x.extract()
     }
     /// Bone is not visible except for Edit Mode.
     pub fn set_hide(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide"), v)
     }
     /// Bone is selected in Pose Mode.
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     /// Bone is selected in Pose Mode.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     /// Bone that defines the display transform of this custom shape.
     pub fn get_custom_shape_transform(&self) -> PyResult<Option<PoseBone<'py>>> {
-        let x = self.bound().getattr("custom_shape_transform")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "custom_shape_transform"))?;
         x.extract()
     }
     /// Bone that defines the display transform of this custom shape.
     pub fn set_custom_shape_transform(&self, v: Option<&PoseBone<'py>>) -> PyResult<()> {
-        self.bound().setattr("custom_shape_transform", v)
+        self.bound().setattr(intern!(self.bound().py(), "custom_shape_transform"), v)
     }
     /// Adjust the line thickness of custom shapes.
     pub fn get_custom_shape_wire_width(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("custom_shape_wire_width")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "custom_shape_wire_width"))?;
         x.extract()
     }
     /// Adjust the line thickness of custom shapes.
     pub fn set_custom_shape_wire_width(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("custom_shape_wire_width", v)
+        self.bound().setattr(intern!(self.bound().py(), "custom_shape_wire_width"), v)
     }
     pub fn get_color(&self) -> PyResult<BoneColor<'py>> {
-        let x = self.bound().getattr("color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.color: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -1669,48 +1670,48 @@ impl<'py> PoseBone<'py> {
     }
     /// Lock editing of location when transforming.
     pub fn get_lock_location(&self) -> PyResult<[bool; 3]> {
-        let x = self.bound().getattr("lock_location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock_location"))?;
         x.extract()
     }
     /// Lock editing of location when transforming.
     pub fn set_lock_location(&self, v: [bool; 3]) -> PyResult<()> {
-        self.bound().setattr("lock_location", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock_location"), v)
     }
     /// Lock editing of rotation when transforming.
     pub fn get_lock_rotation(&self) -> PyResult<[bool; 3]> {
-        let x = self.bound().getattr("lock_rotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock_rotation"))?;
         x.extract()
     }
     /// Lock editing of rotation when transforming.
     pub fn set_lock_rotation(&self, v: [bool; 3]) -> PyResult<()> {
-        self.bound().setattr("lock_rotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock_rotation"), v)
     }
     /// Lock editing of 'angle' component of four-component rotations when transforming.
     pub fn get_lock_rotation_w(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock_rotation_w")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock_rotation_w"))?;
         x.extract()
     }
     /// Lock editing of 'angle' component of four-component rotations when transforming.
     pub fn set_lock_rotation_w(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock_rotation_w", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock_rotation_w"), v)
     }
     /// Lock editing of four component rotations by components (instead of as Eulers).
     pub fn get_lock_rotations_4d(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock_rotations_4d")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock_rotations_4d"))?;
         x.extract()
     }
     /// Lock editing of four component rotations by components (instead of as Eulers).
     pub fn set_lock_rotations_4d(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock_rotations_4d", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock_rotations_4d"), v)
     }
     /// Lock editing of scale when transforming.
     pub fn get_lock_scale(&self) -> PyResult<[bool; 3]> {
-        let x = self.bound().getattr("lock_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock_scale"))?;
         x.extract()
     }
     /// Lock editing of scale when transforming.
     pub fn set_lock_scale(&self, v: [bool; 3]) -> PyResult<()> {
-        self.bound().setattr("lock_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock_scale"), v)
     }
     /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.
     pub fn bl_system_properties_get(
@@ -1723,9 +1724,9 @@ impl<'py> PoseBone<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = do_create {
-            kwargs.set_item("do_create", v)?;
+            kwargs.set_item(intern!(py, "do_create"), v)?;
         }
-        let result = self.bound().call_method("bl_system_properties_get", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "bl_system_properties_get"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Calculate bone envelope at given point.
@@ -1738,7 +1739,7 @@ impl<'py> PoseBone<'py> {
         let args = (
             point,
         );
-        let result = self.bound().call_method("evaluate_envelope", args, None)?;
+        let result = self.bound().call_method(intern!(py, "evaluate_envelope"), args, None)?;
         Ok(result.extract()?)
     }
     /// Retrieve the index and blend factor of the B-Bone segments based on vertex position.
@@ -1751,7 +1752,7 @@ impl<'py> PoseBone<'py> {
         let args = (
             point,
         );
-        let result = self.bound().call_method("bbone_segment_index", args, None)?;
+        let result = self.bound().call_method(intern!(py, "bbone_segment_index"), args, None)?;
         Ok(result.extract()?)
     }
     /// Retrieve the matrix of the joint between B-Bone segments if available.
@@ -1767,9 +1768,9 @@ impl<'py> PoseBone<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = rest {
-            kwargs.set_item("rest", v)?;
+            kwargs.set_item(intern!(py, "rest"), v)?;
         }
-        let result = self.bound().call_method("bbone_segment_matrix", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "bbone_segment_matrix"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Retrieve the vectors and rolls coming from B-Bone custom handles.
@@ -1783,15 +1784,15 @@ impl<'py> PoseBone<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.rest {
-            kwargs.set_item("rest", v)?;
+            kwargs.set_item(intern!(py, "rest"), v)?;
         }
         if let Some(v) = args.ease {
-            kwargs.set_item("ease", v)?;
+            kwargs.set_item(intern!(py, "ease"), v)?;
         }
         if let Some(v) = args.offsets {
-            kwargs.set_item("offsets", v)?;
+            kwargs.set_item(intern!(py, "offsets"), v)?;
         }
-        let result = self.bound().call_method("compute_bbone_handles", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "compute_bbone_handles"), call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

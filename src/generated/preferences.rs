@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,48 +22,48 @@ bpy_struct!(
 impl<'py> Preferences<'py> {
     /// Preferences.
     pub fn get_active_section(&self) -> PyResult<PreferenceSectionItems> {
-        let x = self.bound().getattr("active_section")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_section"))?;
         x.extract()
     }
     /// Preferences.
     pub fn set_active_section(&self, v: PreferenceSectionItems) -> PyResult<()> {
-        self.bound().setattr("active_section", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_section"), v)
     }
     pub fn get_app_template(&self) -> PyResult<String> {
-        let x = self.bound().getattr("app_template")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "app_template"))?;
         x.extract()
     }
     pub fn set_app_template(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("app_template", v)
+        self.bound().setattr(intern!(self.bound().py(), "app_template"), v)
     }
     pub fn get_themes(&self) -> PyResult<BpyPropCollection<'py, Theme<'py>>> {
-        let x = self.bound().getattr("themes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "themes"))?;
         x.extract()
     }
     pub fn get_ui_styles(&self) -> PyResult<BpyPropCollection<'py, ThemeStyle<'py>>> {
-        let x = self.bound().getattr("ui_styles")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ui_styles"))?;
         x.extract()
     }
     pub fn get_addons(&self) -> PyResult<Addons<'py>> {
-        let x = self.bound().getattr("addons")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "addons"))?;
         x.extract()
     }
     pub fn get_autoexec_paths(&self) -> PyResult<PathCompareCollection<'py>> {
-        let x = self.bound().getattr("autoexec_paths")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "autoexec_paths"))?;
         x.extract()
     }
     /// Sort the recently searched items at the top.
     pub fn get_use_recent_searches(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_recent_searches")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_recent_searches"))?;
         x.extract()
     }
     /// Sort the recently searched items at the top.
     pub fn set_use_recent_searches(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_recent_searches", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_recent_searches"), v)
     }
     /// Preferences related to viewing data.
     pub fn get_view(&self) -> PyResult<PreferencesView<'py>> {
-        let x = self.bound().getattr("view")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "view"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.view: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -70,7 +71,7 @@ impl<'py> Preferences<'py> {
     }
     /// Settings for interacting with Blender data.
     pub fn get_edit(&self) -> PyResult<PreferencesEdit<'py>> {
-        let x = self.bound().getattr("edit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "edit"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.edit: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -78,7 +79,7 @@ impl<'py> Preferences<'py> {
     }
     /// Settings for input devices.
     pub fn get_inputs(&self) -> PyResult<PreferencesInput<'py>> {
-        let x = self.bound().getattr("inputs")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "inputs"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.inputs: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -86,7 +87,7 @@ impl<'py> Preferences<'py> {
     }
     /// Shortcut setup for keyboards and other input devices.
     pub fn get_keymap(&self) -> PyResult<PreferencesKeymap<'py>> {
-        let x = self.bound().getattr("keymap")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keymap"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.keymap: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -94,7 +95,7 @@ impl<'py> Preferences<'py> {
     }
     /// Default paths for external files.
     pub fn get_filepaths(&self) -> PyResult<PreferencesFilePaths<'py>> {
-        let x = self.bound().getattr("filepaths")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filepaths"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.filepaths: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -102,7 +103,7 @@ impl<'py> Preferences<'py> {
     }
     /// Settings for extensions.
     pub fn get_extensions(&self) -> PyResult<PreferencesExtensions<'py>> {
-        let x = self.bound().getattr("extensions")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "extensions"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.extensions: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -110,7 +111,7 @@ impl<'py> Preferences<'py> {
     }
     /// Graphics driver and operating system settings.
     pub fn get_system(&self) -> PyResult<PreferencesSystem<'py>> {
-        let x = self.bound().getattr("system")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "system"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.system: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -118,7 +119,7 @@ impl<'py> Preferences<'py> {
     }
     /// Preferences that work only for apps.
     pub fn get_apps(&self) -> PyResult<PreferencesApps<'py>> {
-        let x = self.bound().getattr("apps")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "apps"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.apps: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -126,7 +127,7 @@ impl<'py> Preferences<'py> {
     }
     /// Settings for features that are still early in their development stage.
     pub fn get_experimental(&self) -> PyResult<PreferencesExperimental<'py>> {
-        let x = self.bound().getattr("experimental")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "experimental"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.experimental: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -134,29 +135,29 @@ impl<'py> Preferences<'py> {
     }
     /// Version of Blender the userpref.blend was saved with.
     pub fn get_version(&self) -> PyResult<[i32; 3]> {
-        let x = self.bound().getattr("version")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "version"))?;
         x.extract()
     }
     pub fn get_studio_lights(&self) -> PyResult<StudioLights<'py>> {
-        let x = self.bound().getattr("studio_lights")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "studio_lights"))?;
         x.extract()
     }
     /// Save preferences on exit when modified (unless factory settings have been loaded).
     pub fn get_use_preferences_save(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_preferences_save")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_preferences_save"))?;
         x.extract()
     }
     /// Save preferences on exit when modified (unless factory settings have been loaded).
     pub fn set_use_preferences_save(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_preferences_save", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_preferences_save"), v)
     }
     /// Preferences have changed.
     pub fn get_is_dirty(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_dirty")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_dirty"))?;
         x.extract()
     }
     /// Preferences have changed.
     pub fn set_is_dirty(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_dirty", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_dirty"), v)
     }
 }

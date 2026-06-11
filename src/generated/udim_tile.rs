@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -188,80 +189,80 @@ bpy_struct!(
 impl<'py> UDIMTile<'py> {
     /// Tile label.
     pub fn get_label(&self) -> PyResult<String> {
-        let x = self.bound().getattr("label")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "label"))?;
         x.extract()
     }
     /// Tile label.
     pub fn set_label(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("label", v)
+        self.bound().setattr(intern!(self.bound().py(), "label"), v)
     }
     /// Number of the position that this tile covers.
     pub fn get_number(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("number")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "number"))?;
         x.extract()
     }
     /// Number of the position that this tile covers.
     pub fn set_number(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("number", v)
+        self.bound().setattr(intern!(self.bound().py(), "number"), v)
     }
     /// Width and height of the tile buffer in pixels, zero when image data cannot be loaded.
     pub fn get_size(&self) -> PyResult<[i32; 2]> {
-        let x = self.bound().getattr("size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "size"))?;
         x.extract()
     }
     /// Number of channels in the tile pixels buffer.
     pub fn get_channels(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("channels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "channels"))?;
         x.extract()
     }
     /// Generated image type.
     pub fn get_generated_type(&self) -> PyResult<ImageGeneratedTypeItems> {
-        let x = self.bound().getattr("generated_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "generated_type"))?;
         x.extract()
     }
     /// Generated image type.
     pub fn set_generated_type(&self, v: ImageGeneratedTypeItems) -> PyResult<()> {
-        self.bound().setattr("generated_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "generated_type"), v)
     }
     /// Generated image width.
     pub fn get_generated_width(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("generated_width")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "generated_width"))?;
         x.extract()
     }
     /// Generated image width.
     pub fn set_generated_width(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("generated_width", v)
+        self.bound().setattr(intern!(self.bound().py(), "generated_width"), v)
     }
     /// Generated image height.
     pub fn get_generated_height(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("generated_height")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "generated_height"))?;
         x.extract()
     }
     /// Generated image height.
     pub fn set_generated_height(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("generated_height", v)
+        self.bound().setattr(intern!(self.bound().py(), "generated_height"), v)
     }
     /// Generate floating-point buffer.
     pub fn get_use_generated_float(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_generated_float")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_generated_float"))?;
         x.extract()
     }
     /// Generate floating-point buffer.
     pub fn set_use_generated_float(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_generated_float", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_generated_float"), v)
     }
     /// Is this image tile generated.
     pub fn get_is_generated_tile(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_generated_tile")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_generated_tile"))?;
         x.extract()
     }
     /// Fill color for the generated image.
     pub fn get_generated_color(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("generated_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "generated_color"))?;
         x.extract()
     }
     /// Fill color for the generated image.
     pub fn set_generated_color(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("generated_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "generated_color"), v)
     }
 }

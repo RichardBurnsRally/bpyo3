@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -40,18 +41,18 @@ impl<'py> KeyMaps<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.space_type {
-            kwargs.set_item("space_type", v)?;
+            kwargs.set_item(intern!(py, "space_type"), v)?;
         }
         if let Some(v) = args.region_type {
-            kwargs.set_item("region_type", v)?;
+            kwargs.set_item(intern!(py, "region_type"), v)?;
         }
         if let Some(v) = args.modal {
-            kwargs.set_item("modal", v)?;
+            kwargs.set_item(intern!(py, "modal"), v)?;
         }
         if let Some(v) = args.tool {
-            kwargs.set_item("tool", v)?;
+            kwargs.set_item(intern!(py, "tool"), v)?;
         }
-        let result = self.bound().call_method("new", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new"), call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// remove.
@@ -64,7 +65,7 @@ impl<'py> KeyMaps<'py> {
         let args = (
             keymap,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
     /// Remove all keymaps..
@@ -75,7 +76,7 @@ impl<'py> KeyMaps<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("clear", args, None)?;
+        let result = self.bound().call_method(intern!(py, "clear"), args, None)?;
         Ok(())
     }
     /// find.
@@ -92,12 +93,12 @@ impl<'py> KeyMaps<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = space_type {
-            kwargs.set_item("space_type", v)?;
+            kwargs.set_item(intern!(py, "space_type"), v)?;
         }
         if let Some(v) = region_type {
-            kwargs.set_item("region_type", v)?;
+            kwargs.set_item(intern!(py, "region_type"), v)?;
         }
-        let result = self.bound().call_method("find", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "find"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// find_match.
@@ -110,7 +111,7 @@ impl<'py> KeyMaps<'py> {
         let args = (
             keymap,
         );
-        let result = self.bound().call_method("find_match", args, None)?;
+        let result = self.bound().call_method(intern!(py, "find_match"), args, None)?;
         Ok(result.extract()?)
     }
     /// find_modal.
@@ -123,7 +124,7 @@ impl<'py> KeyMaps<'py> {
         let args = (
             name,
         );
-        let result = self.bound().call_method("find_modal", args, None)?;
+        let result = self.bound().call_method(intern!(py, "find_modal"), args, None)?;
         Ok(result.extract()?)
     }
 }

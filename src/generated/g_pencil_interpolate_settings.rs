@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,7 +22,7 @@ bpy_struct!(
 impl<'py> GPencilInterpolateSettings<'py> {
     /// Custom curve to control 'sequence' interpolation between Grease Pencil frames.
     pub fn get_interpolation_curve(&self) -> PyResult<CurveMapping<'py>> {
-        let x = self.bound().getattr("interpolation_curve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "interpolation_curve"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.interpolation_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

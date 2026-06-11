@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,14 +21,14 @@ bpy_struct!(
 );
 impl<'py> ThemeCommon<'py> {
     pub fn get_anim(&self) -> PyResult<ThemeCommonAnim<'py>> {
-        let x = self.bound().getattr("anim")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "anim"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.anim: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_curves(&self) -> PyResult<ThemeCommonCurves<'py>> {
-        let x = self.bound().getattr("curves")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "curves"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.curves: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

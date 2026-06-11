@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,7 +21,7 @@ bpy_struct!(
 );
 impl<'py> SpaceNodeEditorPath<'py> {
     pub fn get_to_string(&self) -> PyResult<String> {
-        let x = self.bound().getattr("to_string")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "to_string"))?;
         x.extract()
     }
     /// Reset the node tree path.
@@ -31,7 +32,7 @@ impl<'py> SpaceNodeEditorPath<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("clear", args, None)?;
+        let result = self.bound().call_method(intern!(py, "clear"), args, None)?;
         Ok(())
     }
     /// Set the root node tree.
@@ -46,7 +47,7 @@ impl<'py> SpaceNodeEditorPath<'py> {
         let args = (
             node_tree.bound(),
         );
-        let result = self.bound().call_method("start", args, None)?;
+        let result = self.bound().call_method(intern!(py, "start"), args, None)?;
         Ok(())
     }
     /// Append a node group tree to the path.
@@ -65,9 +66,9 @@ impl<'py> SpaceNodeEditorPath<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = node {
-            kwargs.set_item("node", v.bound())?;
+            kwargs.set_item(intern!(py, "node"), v.bound())?;
         }
-        let result = self.bound().call_method("append", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "append"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Remove the last node tree from the path.
@@ -78,7 +79,7 @@ impl<'py> SpaceNodeEditorPath<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("pop", args, None)?;
+        let result = self.bound().call_method(intern!(py, "pop"), args, None)?;
         Ok(())
     }
 }

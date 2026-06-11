@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,14 +22,14 @@ bpy_struct!(
 impl<'py> IsModifier<'py> for SoftBodyModifier<'py> {}
 impl<'py> SoftBodyModifier<'py> {
     pub fn get_settings(&self) -> PyResult<SoftBodySettings<'py>> {
-        let x = self.bound().getattr("settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_point_cache(&self) -> PyResult<PointCache<'py>> {
-        let x = self.bound().getattr("point_cache")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "point_cache"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.point_cache: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

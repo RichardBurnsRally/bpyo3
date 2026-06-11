@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -25,12 +26,12 @@ impl<'py> IsGeometryNode<'py> for FunctionNodeFloatToInt<'py> {}
 impl<'py> FunctionNodeFloatToInt<'py> {
     /// Method used to convert the float to an integer.
     pub fn get_rounding_mode(&self) -> PyResult<NodeFloatToIntItems> {
-        let x = self.bound().getattr("rounding_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rounding_mode"))?;
         x.extract()
     }
     /// Method used to convert the float to an integer.
     pub fn set_rounding_mode(&self, v: NodeFloatToIntItems) -> PyResult<()> {
-        self.bound().setattr("rounding_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "rounding_mode"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

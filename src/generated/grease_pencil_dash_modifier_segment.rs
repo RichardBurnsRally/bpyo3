@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -178,65 +179,65 @@ bpy_struct!(
 impl<'py> GreasePencilDashModifierSegment<'py> {
     /// Name of the dash segment.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Name of the dash segment.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// The number of consecutive points from the original stroke to include in this segment.
     pub fn get_dash(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("dash")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "dash"))?;
         x.extract()
     }
     /// The number of consecutive points from the original stroke to include in this segment.
     pub fn set_dash(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("dash", v)
+        self.bound().setattr(intern!(self.bound().py(), "dash"), v)
     }
     /// The number of points skipped after this segment.
     pub fn get_gap(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("gap")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gap"))?;
         x.extract()
     }
     /// The number of points skipped after this segment.
     pub fn set_gap(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("gap", v)
+        self.bound().setattr(intern!(self.bound().py(), "gap"), v)
     }
     /// The factor to apply to the original point's radius for the new points.
     pub fn get_radius(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "radius"))?;
         x.extract()
     }
     /// The factor to apply to the original point's radius for the new points.
     pub fn set_radius(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "radius"), v)
     }
     /// The factor to apply to the original point's opacity for the new points.
     pub fn get_opacity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("opacity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "opacity"))?;
         x.extract()
     }
     /// The factor to apply to the original point's opacity for the new points.
     pub fn set_opacity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("opacity", v)
+        self.bound().setattr(intern!(self.bound().py(), "opacity"), v)
     }
     /// Use this index on generated segment. -1 means using the existing material..
     pub fn get_material_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("material_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "material_index"))?;
         x.extract()
     }
     /// Use this index on generated segment. -1 means using the existing material..
     pub fn set_material_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("material_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "material_index"), v)
     }
     /// Enable cyclic on individual stroke dashes.
     pub fn get_use_cyclic(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_cyclic")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_cyclic"))?;
         x.extract()
     }
     /// Enable cyclic on individual stroke dashes.
     pub fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_cyclic", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_cyclic"), v)
     }
 }

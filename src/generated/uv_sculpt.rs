@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -19,31 +20,31 @@ bpy_struct!(
 );
 impl<'py> UvSculpt<'py> {
     pub fn get_size(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "size"))?;
         x.extract()
     }
     pub fn set_size(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("size", v)
+        self.bound().setattr(intern!(self.bound().py(), "size"), v)
     }
     pub fn get_strength(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("strength")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "strength"))?;
         x.extract()
     }
     pub fn set_strength(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("strength", v)
+        self.bound().setattr(intern!(self.bound().py(), "strength"), v)
     }
     pub fn get_curve_distance_falloff(&self) -> PyResult<CurveMapping<'py>> {
-        let x = self.bound().getattr("curve_distance_falloff")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "curve_distance_falloff"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.curve_distance_falloff: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_curve_distance_falloff_preset(&self) -> PyResult<BrushCurvePresetItems> {
-        let x = self.bound().getattr("curve_distance_falloff_preset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "curve_distance_falloff_preset"))?;
         x.extract()
     }
     pub fn set_curve_distance_falloff_preset(&self, v: BrushCurvePresetItems) -> PyResult<()> {
-        self.bound().setattr("curve_distance_falloff_preset", v)
+        self.bound().setattr(intern!(self.bound().py(), "curve_distance_falloff_preset"), v)
     }
 }

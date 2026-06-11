@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,470 +22,470 @@ bpy_struct!(
 impl<'py> RigidBodyConstraint<'py> {
     /// Type of Rigid Body Constraint.
     pub fn get_type(&self) -> PyResult<RigidbodyConstraintTypeItems> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Type of Rigid Body Constraint.
     pub fn set_type(&self, v: RigidbodyConstraintTypeItems) -> PyResult<()> {
-        self.bound().setattr("type", v)
+        self.bound().setattr(intern!(self.bound().py(), "type"), v)
     }
     /// Which implementation of spring to use.
     pub fn get_spring_type(&self) -> PyResult<RigidBodyConstraintSpringType> {
-        let x = self.bound().getattr("spring_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "spring_type"))?;
         x.extract()
     }
     /// Which implementation of spring to use.
     pub fn set_spring_type(&self, v: RigidBodyConstraintSpringType) -> PyResult<()> {
-        self.bound().setattr("spring_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "spring_type"), v)
     }
     /// Enable this constraint.
     pub fn get_enabled(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("enabled")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "enabled"))?;
         x.extract()
     }
     /// Enable this constraint.
     pub fn set_enabled(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("enabled", v)
+        self.bound().setattr(intern!(self.bound().py(), "enabled"), v)
     }
     /// Disable collisions between constrained rigid bodies.
     pub fn get_disable_collisions(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("disable_collisions")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "disable_collisions"))?;
         x.extract()
     }
     /// Disable collisions between constrained rigid bodies.
     pub fn set_disable_collisions(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("disable_collisions", v)
+        self.bound().setattr(intern!(self.bound().py(), "disable_collisions"), v)
     }
     /// First Rigid Body Object to be constrained.
     pub fn get_object1(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("object1")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object1"))?;
         x.extract()
     }
     /// First Rigid Body Object to be constrained.
     pub fn set_object1(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("object1", v)
+        self.bound().setattr(intern!(self.bound().py(), "object1"), v)
     }
     /// Second Rigid Body Object to be constrained.
     pub fn get_object2(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("object2")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object2"))?;
         x.extract()
     }
     /// Second Rigid Body Object to be constrained.
     pub fn set_object2(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("object2", v)
+        self.bound().setattr(intern!(self.bound().py(), "object2"), v)
     }
     /// Constraint can be broken if it receives an impulse above the threshold.
     pub fn get_use_breaking(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_breaking")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_breaking"))?;
         x.extract()
     }
     /// Constraint can be broken if it receives an impulse above the threshold.
     pub fn set_use_breaking(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_breaking", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_breaking"), v)
     }
     /// Impulse threshold that must be reached for the constraint to break.
     pub fn get_breaking_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("breaking_threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "breaking_threshold"))?;
         x.extract()
     }
     /// Impulse threshold that must be reached for the constraint to break.
     pub fn set_breaking_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("breaking_threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "breaking_threshold"), v)
     }
     /// Override the number of solver iterations for this constraint.
     pub fn get_use_override_solver_iterations(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_override_solver_iterations")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_override_solver_iterations"))?;
         x.extract()
     }
     /// Override the number of solver iterations for this constraint.
     pub fn set_use_override_solver_iterations(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_override_solver_iterations", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_override_solver_iterations"), v)
     }
     /// Number of constraint solver iterations made per simulation step (higher values are more accurate but slower).
     pub fn get_solver_iterations(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("solver_iterations")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "solver_iterations"))?;
         x.extract()
     }
     /// Number of constraint solver iterations made per simulation step (higher values are more accurate but slower).
     pub fn set_solver_iterations(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("solver_iterations", v)
+        self.bound().setattr(intern!(self.bound().py(), "solver_iterations"), v)
     }
     /// Limit translation on X axis.
     pub fn get_use_limit_lin_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_limit_lin_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_limit_lin_x"))?;
         x.extract()
     }
     /// Limit translation on X axis.
     pub fn set_use_limit_lin_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_limit_lin_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_limit_lin_x"), v)
     }
     /// Limit translation on Y axis.
     pub fn get_use_limit_lin_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_limit_lin_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_limit_lin_y"))?;
         x.extract()
     }
     /// Limit translation on Y axis.
     pub fn set_use_limit_lin_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_limit_lin_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_limit_lin_y"), v)
     }
     /// Limit translation on Z axis.
     pub fn get_use_limit_lin_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_limit_lin_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_limit_lin_z"))?;
         x.extract()
     }
     /// Limit translation on Z axis.
     pub fn set_use_limit_lin_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_limit_lin_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_limit_lin_z"), v)
     }
     /// Limit rotation around X axis.
     pub fn get_use_limit_ang_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_limit_ang_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_limit_ang_x"))?;
         x.extract()
     }
     /// Limit rotation around X axis.
     pub fn set_use_limit_ang_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_limit_ang_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_limit_ang_x"), v)
     }
     /// Limit rotation around Y axis.
     pub fn get_use_limit_ang_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_limit_ang_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_limit_ang_y"))?;
         x.extract()
     }
     /// Limit rotation around Y axis.
     pub fn set_use_limit_ang_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_limit_ang_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_limit_ang_y"), v)
     }
     /// Limit rotation around Z axis.
     pub fn get_use_limit_ang_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_limit_ang_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_limit_ang_z"))?;
         x.extract()
     }
     /// Limit rotation around Z axis.
     pub fn set_use_limit_ang_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_limit_ang_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_limit_ang_z"), v)
     }
     /// Enable spring on X axis.
     pub fn get_use_spring_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_spring_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_spring_x"))?;
         x.extract()
     }
     /// Enable spring on X axis.
     pub fn set_use_spring_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_spring_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_spring_x"), v)
     }
     /// Enable spring on Y axis.
     pub fn get_use_spring_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_spring_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_spring_y"))?;
         x.extract()
     }
     /// Enable spring on Y axis.
     pub fn set_use_spring_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_spring_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_spring_y"), v)
     }
     /// Enable spring on Z axis.
     pub fn get_use_spring_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_spring_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_spring_z"))?;
         x.extract()
     }
     /// Enable spring on Z axis.
     pub fn set_use_spring_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_spring_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_spring_z"), v)
     }
     /// Enable spring on X rotational axis.
     pub fn get_use_spring_ang_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_spring_ang_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_spring_ang_x"))?;
         x.extract()
     }
     /// Enable spring on X rotational axis.
     pub fn set_use_spring_ang_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_spring_ang_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_spring_ang_x"), v)
     }
     /// Enable spring on Y rotational axis.
     pub fn get_use_spring_ang_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_spring_ang_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_spring_ang_y"))?;
         x.extract()
     }
     /// Enable spring on Y rotational axis.
     pub fn set_use_spring_ang_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_spring_ang_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_spring_ang_y"), v)
     }
     /// Enable spring on Z rotational axis.
     pub fn get_use_spring_ang_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_spring_ang_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_spring_ang_z"))?;
         x.extract()
     }
     /// Enable spring on Z rotational axis.
     pub fn set_use_spring_ang_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_spring_ang_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_spring_ang_z"), v)
     }
     /// Enable linear motor.
     pub fn get_use_motor_lin(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_motor_lin")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_motor_lin"))?;
         x.extract()
     }
     /// Enable linear motor.
     pub fn set_use_motor_lin(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_motor_lin", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_motor_lin"), v)
     }
     /// Enable angular motor.
     pub fn get_use_motor_ang(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_motor_ang")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_motor_ang"))?;
         x.extract()
     }
     /// Enable angular motor.
     pub fn set_use_motor_ang(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_motor_ang", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_motor_ang"), v)
     }
     /// Lower limit of X axis translation.
     pub fn get_limit_lin_x_lower(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("limit_lin_x_lower")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "limit_lin_x_lower"))?;
         x.extract()
     }
     /// Lower limit of X axis translation.
     pub fn set_limit_lin_x_lower(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("limit_lin_x_lower", v)
+        self.bound().setattr(intern!(self.bound().py(), "limit_lin_x_lower"), v)
     }
     /// Upper limit of X axis translation.
     pub fn get_limit_lin_x_upper(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("limit_lin_x_upper")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "limit_lin_x_upper"))?;
         x.extract()
     }
     /// Upper limit of X axis translation.
     pub fn set_limit_lin_x_upper(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("limit_lin_x_upper", v)
+        self.bound().setattr(intern!(self.bound().py(), "limit_lin_x_upper"), v)
     }
     /// Lower limit of Y axis translation.
     pub fn get_limit_lin_y_lower(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("limit_lin_y_lower")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "limit_lin_y_lower"))?;
         x.extract()
     }
     /// Lower limit of Y axis translation.
     pub fn set_limit_lin_y_lower(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("limit_lin_y_lower", v)
+        self.bound().setattr(intern!(self.bound().py(), "limit_lin_y_lower"), v)
     }
     /// Upper limit of Y axis translation.
     pub fn get_limit_lin_y_upper(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("limit_lin_y_upper")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "limit_lin_y_upper"))?;
         x.extract()
     }
     /// Upper limit of Y axis translation.
     pub fn set_limit_lin_y_upper(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("limit_lin_y_upper", v)
+        self.bound().setattr(intern!(self.bound().py(), "limit_lin_y_upper"), v)
     }
     /// Lower limit of Z axis translation.
     pub fn get_limit_lin_z_lower(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("limit_lin_z_lower")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "limit_lin_z_lower"))?;
         x.extract()
     }
     /// Lower limit of Z axis translation.
     pub fn set_limit_lin_z_lower(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("limit_lin_z_lower", v)
+        self.bound().setattr(intern!(self.bound().py(), "limit_lin_z_lower"), v)
     }
     /// Upper limit of Z axis translation.
     pub fn get_limit_lin_z_upper(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("limit_lin_z_upper")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "limit_lin_z_upper"))?;
         x.extract()
     }
     /// Upper limit of Z axis translation.
     pub fn set_limit_lin_z_upper(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("limit_lin_z_upper", v)
+        self.bound().setattr(intern!(self.bound().py(), "limit_lin_z_upper"), v)
     }
     /// Lower limit of X axis rotation.
     pub fn get_limit_ang_x_lower(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("limit_ang_x_lower")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "limit_ang_x_lower"))?;
         x.extract()
     }
     /// Lower limit of X axis rotation.
     pub fn set_limit_ang_x_lower(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("limit_ang_x_lower", v)
+        self.bound().setattr(intern!(self.bound().py(), "limit_ang_x_lower"), v)
     }
     /// Upper limit of X axis rotation.
     pub fn get_limit_ang_x_upper(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("limit_ang_x_upper")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "limit_ang_x_upper"))?;
         x.extract()
     }
     /// Upper limit of X axis rotation.
     pub fn set_limit_ang_x_upper(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("limit_ang_x_upper", v)
+        self.bound().setattr(intern!(self.bound().py(), "limit_ang_x_upper"), v)
     }
     /// Lower limit of Y axis rotation.
     pub fn get_limit_ang_y_lower(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("limit_ang_y_lower")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "limit_ang_y_lower"))?;
         x.extract()
     }
     /// Lower limit of Y axis rotation.
     pub fn set_limit_ang_y_lower(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("limit_ang_y_lower", v)
+        self.bound().setattr(intern!(self.bound().py(), "limit_ang_y_lower"), v)
     }
     /// Upper limit of Y axis rotation.
     pub fn get_limit_ang_y_upper(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("limit_ang_y_upper")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "limit_ang_y_upper"))?;
         x.extract()
     }
     /// Upper limit of Y axis rotation.
     pub fn set_limit_ang_y_upper(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("limit_ang_y_upper", v)
+        self.bound().setattr(intern!(self.bound().py(), "limit_ang_y_upper"), v)
     }
     /// Lower limit of Z axis rotation.
     pub fn get_limit_ang_z_lower(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("limit_ang_z_lower")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "limit_ang_z_lower"))?;
         x.extract()
     }
     /// Lower limit of Z axis rotation.
     pub fn set_limit_ang_z_lower(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("limit_ang_z_lower", v)
+        self.bound().setattr(intern!(self.bound().py(), "limit_ang_z_lower"), v)
     }
     /// Upper limit of Z axis rotation.
     pub fn get_limit_ang_z_upper(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("limit_ang_z_upper")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "limit_ang_z_upper"))?;
         x.extract()
     }
     /// Upper limit of Z axis rotation.
     pub fn set_limit_ang_z_upper(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("limit_ang_z_upper", v)
+        self.bound().setattr(intern!(self.bound().py(), "limit_ang_z_upper"), v)
     }
     /// Stiffness on the X axis.
     pub fn get_spring_stiffness_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("spring_stiffness_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "spring_stiffness_x"))?;
         x.extract()
     }
     /// Stiffness on the X axis.
     pub fn set_spring_stiffness_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("spring_stiffness_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "spring_stiffness_x"), v)
     }
     /// Stiffness on the Y axis.
     pub fn get_spring_stiffness_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("spring_stiffness_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "spring_stiffness_y"))?;
         x.extract()
     }
     /// Stiffness on the Y axis.
     pub fn set_spring_stiffness_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("spring_stiffness_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "spring_stiffness_y"), v)
     }
     /// Stiffness on the Z axis.
     pub fn get_spring_stiffness_z(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("spring_stiffness_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "spring_stiffness_z"))?;
         x.extract()
     }
     /// Stiffness on the Z axis.
     pub fn set_spring_stiffness_z(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("spring_stiffness_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "spring_stiffness_z"), v)
     }
     /// Stiffness on the X rotational axis.
     pub fn get_spring_stiffness_ang_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("spring_stiffness_ang_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "spring_stiffness_ang_x"))?;
         x.extract()
     }
     /// Stiffness on the X rotational axis.
     pub fn set_spring_stiffness_ang_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("spring_stiffness_ang_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "spring_stiffness_ang_x"), v)
     }
     /// Stiffness on the Y rotational axis.
     pub fn get_spring_stiffness_ang_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("spring_stiffness_ang_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "spring_stiffness_ang_y"))?;
         x.extract()
     }
     /// Stiffness on the Y rotational axis.
     pub fn set_spring_stiffness_ang_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("spring_stiffness_ang_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "spring_stiffness_ang_y"), v)
     }
     /// Stiffness on the Z rotational axis.
     pub fn get_spring_stiffness_ang_z(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("spring_stiffness_ang_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "spring_stiffness_ang_z"))?;
         x.extract()
     }
     /// Stiffness on the Z rotational axis.
     pub fn set_spring_stiffness_ang_z(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("spring_stiffness_ang_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "spring_stiffness_ang_z"), v)
     }
     /// Damping on the X axis.
     pub fn get_spring_damping_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("spring_damping_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "spring_damping_x"))?;
         x.extract()
     }
     /// Damping on the X axis.
     pub fn set_spring_damping_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("spring_damping_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "spring_damping_x"), v)
     }
     /// Damping on the Y axis.
     pub fn get_spring_damping_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("spring_damping_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "spring_damping_y"))?;
         x.extract()
     }
     /// Damping on the Y axis.
     pub fn set_spring_damping_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("spring_damping_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "spring_damping_y"), v)
     }
     /// Damping on the Z axis.
     pub fn get_spring_damping_z(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("spring_damping_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "spring_damping_z"))?;
         x.extract()
     }
     /// Damping on the Z axis.
     pub fn set_spring_damping_z(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("spring_damping_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "spring_damping_z"), v)
     }
     /// Damping on the X rotational axis.
     pub fn get_spring_damping_ang_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("spring_damping_ang_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "spring_damping_ang_x"))?;
         x.extract()
     }
     /// Damping on the X rotational axis.
     pub fn set_spring_damping_ang_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("spring_damping_ang_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "spring_damping_ang_x"), v)
     }
     /// Damping on the Y rotational axis.
     pub fn get_spring_damping_ang_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("spring_damping_ang_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "spring_damping_ang_y"))?;
         x.extract()
     }
     /// Damping on the Y rotational axis.
     pub fn set_spring_damping_ang_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("spring_damping_ang_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "spring_damping_ang_y"), v)
     }
     /// Damping on the Z rotational axis.
     pub fn get_spring_damping_ang_z(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("spring_damping_ang_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "spring_damping_ang_z"))?;
         x.extract()
     }
     /// Damping on the Z rotational axis.
     pub fn set_spring_damping_ang_z(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("spring_damping_ang_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "spring_damping_ang_z"), v)
     }
     /// Target linear motor velocity.
     pub fn get_motor_lin_target_velocity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("motor_lin_target_velocity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "motor_lin_target_velocity"))?;
         x.extract()
     }
     /// Target linear motor velocity.
     pub fn set_motor_lin_target_velocity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("motor_lin_target_velocity", v)
+        self.bound().setattr(intern!(self.bound().py(), "motor_lin_target_velocity"), v)
     }
     /// Maximum linear motor impulse.
     pub fn get_motor_lin_max_impulse(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("motor_lin_max_impulse")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "motor_lin_max_impulse"))?;
         x.extract()
     }
     /// Maximum linear motor impulse.
     pub fn set_motor_lin_max_impulse(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("motor_lin_max_impulse", v)
+        self.bound().setattr(intern!(self.bound().py(), "motor_lin_max_impulse"), v)
     }
     /// Target angular motor velocity.
     pub fn get_motor_ang_target_velocity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("motor_ang_target_velocity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "motor_ang_target_velocity"))?;
         x.extract()
     }
     /// Target angular motor velocity.
     pub fn set_motor_ang_target_velocity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("motor_ang_target_velocity", v)
+        self.bound().setattr(intern!(self.bound().py(), "motor_ang_target_velocity"), v)
     }
     /// Maximum angular motor impulse.
     pub fn get_motor_ang_max_impulse(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("motor_ang_max_impulse")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "motor_ang_max_impulse"))?;
         x.extract()
     }
     /// Maximum angular motor impulse.
     pub fn set_motor_ang_max_impulse(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("motor_ang_max_impulse", v)
+        self.bound().setattr(intern!(self.bound().py(), "motor_ang_max_impulse"), v)
     }
 }

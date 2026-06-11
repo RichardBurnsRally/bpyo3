@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -30,9 +31,9 @@ impl<'py> ActionStrips<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = type_ {
-            kwargs.set_item("type", v)?;
+            kwargs.set_item(intern!(py, "type"), v)?;
         }
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Remove the strip from the animation layer.
@@ -45,7 +46,7 @@ impl<'py> ActionStrips<'py> {
         let args = (
             anim_strip,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
 }

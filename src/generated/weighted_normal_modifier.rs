@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,66 +22,66 @@ impl<'py> IsModifier<'py> for WeightedNormalModifier<'py> {}
 impl<'py> WeightedNormalModifier<'py> {
     /// Corrective factor applied to faces' weights, 50 is neutral, lower values increase weight of weak faces, higher values increase weight of strong faces.
     pub fn get_weight(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "weight"))?;
         x.extract()
     }
     /// Corrective factor applied to faces' weights, 50 is neutral, lower values increase weight of weak faces, higher values increase weight of strong faces.
     pub fn set_weight(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("weight", v)
+        self.bound().setattr(intern!(self.bound().py(), "weight"), v)
     }
     /// Weighted vertex normal mode to use.
     pub fn get_mode(&self) -> PyResult<WeightedNormalModifierMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// Weighted vertex normal mode to use.
     pub fn set_mode(&self, v: WeightedNormalModifierMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
     /// Threshold value for different weights to be considered equal.
     pub fn get_thresh(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("thresh")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "thresh"))?;
         x.extract()
     }
     /// Threshold value for different weights to be considered equal.
     pub fn set_thresh(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("thresh", v)
+        self.bound().setattr(intern!(self.bound().py(), "thresh"), v)
     }
     /// Keep sharp edges as computed for default custom normals, instead of setting a single weighted normal for each vertex.
     pub fn get_keep_sharp(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("keep_sharp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keep_sharp"))?;
         x.extract()
     }
     /// Keep sharp edges as computed for default custom normals, instead of setting a single weighted normal for each vertex.
     pub fn set_keep_sharp(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("keep_sharp", v)
+        self.bound().setattr(intern!(self.bound().py(), "keep_sharp"), v)
     }
     /// Vertex group name for modifying the selected areas.
     pub fn get_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group"))?;
         x.extract()
     }
     /// Vertex group name for modifying the selected areas.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group"), v)
     }
     /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_vertex_group"))?;
         x.extract()
     }
     /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_vertex_group"), v)
     }
     /// Use influence of face for weighting.
     pub fn get_use_face_influence(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_face_influence")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_face_influence"))?;
         x.extract()
     }
     /// Use influence of face for weighting.
     pub fn set_use_face_influence(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_face_influence", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_face_influence"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for WeightedNormalModifier<'py> {

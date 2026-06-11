@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,21 +22,21 @@ bpy_struct!(
 impl<'py> MaskSplines<'py> {
     /// Active spline of masking layer.
     pub fn get_active(&self) -> PyResult<Option<MaskSpline<'py>>> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// Active spline of masking layer.
     pub fn set_active(&self, v: Option<&MaskSpline<'py>>) -> PyResult<()> {
-        self.bound().setattr("active", v)
+        self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
     /// Active point of masking layer.
     pub fn get_active_point(&self) -> PyResult<Option<MaskSplinePoint<'py>>> {
-        let x = self.bound().getattr("active_point")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_point"))?;
         x.extract()
     }
     /// Active point of masking layer.
     pub fn set_active_point(&self, v: Option<&MaskSplinePoint<'py>>) -> PyResult<()> {
-        self.bound().setattr("active_point", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_point"), v)
     }
     /// Add a new spline to the layer.
     pub fn new(
@@ -45,7 +46,7 @@ impl<'py> MaskSplines<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("new", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new"), args, None)?;
         Ok(result.extract()?)
     }
     /// Remove a spline from a layer.
@@ -58,7 +59,7 @@ impl<'py> MaskSplines<'py> {
         let args = (
             spline,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
 }

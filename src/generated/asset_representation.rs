@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,12 +21,12 @@ bpy_struct!(
 );
 impl<'py> AssetRepresentation<'py> {
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Additional information about the asset.
     pub fn get_metadata(&self) -> PyResult<AssetMetaData<'py>> {
-        let x = self.bound().getattr("metadata")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "metadata"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.metadata: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -33,12 +34,12 @@ impl<'py> AssetRepresentation<'py> {
     }
     /// The type of the data-block, if the asset represents one ('NONE' otherwise).
     pub fn get_id_type(&self) -> PyResult<IdTypeItems> {
-        let x = self.bound().getattr("id_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "id_type"))?;
         x.extract()
     }
     /// The local data-block this asset represents; only valid if that is a data-block in this file.
     pub fn get_local_id(&self) -> PyResult<SomeID<'py>> {
-        let x = self.bound().getattr("local_id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "local_id"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.local_id: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -46,12 +47,12 @@ impl<'py> AssetRepresentation<'py> {
     }
     /// Absolute path to the .blend file containing this asset.
     pub fn get_full_library_path(&self) -> PyResult<String> {
-        let x = self.bound().getattr("full_library_path")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "full_library_path"))?;
         x.extract()
     }
     /// Absolute path to the .blend file containing this asset extended with the path of the asset inside the file.
     pub fn get_full_path(&self) -> PyResult<String> {
-        let x = self.bound().getattr("full_path")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "full_path"))?;
         x.extract()
     }
 }

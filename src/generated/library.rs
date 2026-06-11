@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -109,22 +110,22 @@ impl<'py> IsID<'py> for Library<'py> {}
 impl<'py> Library<'py> {
     /// Path to the library .blend file.
     pub fn get_filepath(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filepath")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filepath"))?;
         x.extract()
     }
     /// Path to the library .blend file.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filepath", v)
+        self.bound().setattr(intern!(self.bound().py(), "filepath"), v)
     }
     pub fn get_parent(&self) -> PyResult<Library<'py>> {
-        let x = self.bound().getattr("parent")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "parent"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.parent: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
-        let x = self.bound().getattr("packed_file")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "packed_file"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.packed_file: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -132,31 +133,31 @@ impl<'py> Library<'py> {
     }
     /// Version of Blender the library .blend was saved with.
     pub fn get_version(&self) -> PyResult<[i32; 3]> {
-        let x = self.bound().getattr("version")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "version"))?;
         x.extract()
     }
     /// True if this library contains library overrides that are linked in current blendfile, and that had to be recursively resynced on load (it is recommended to open and re-save that library blendfile then).
     pub fn get_needs_liboverride_resync(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("needs_liboverride_resync")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "needs_liboverride_resync"))?;
         x.extract()
     }
     /// True if this library contains library overrides that are linked in current blendfile, and that had to be recursively resynced on load (it is recommended to open and re-save that library blendfile then).
     pub fn set_needs_liboverride_resync(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("needs_liboverride_resync", v)
+        self.bound().setattr(intern!(self.bound().py(), "needs_liboverride_resync"), v)
     }
     /// Data-blocks in this library are editable despite being linked. Used by brush assets and their dependencies..
     pub fn get_is_editable(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_editable")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_editable"))?;
         x.extract()
     }
     /// This library is an 'archive' storage for packed linked IDs originally linked from its 'archive parent' library..
     pub fn get_is_archive(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_archive")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_archive"))?;
         x.extract()
     }
     /// Source library from which this archive of packed IDs was generated.
     pub fn get_archive_parent_library(&self) -> PyResult<Library<'py>> {
-        let x = self.bound().getattr("archive_parent_library")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "archive_parent_library"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.archive_parent_library: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -164,7 +165,7 @@ impl<'py> Library<'py> {
     }
     /// Archive libraries of packed IDs, generated (and owned) by this source library.
     pub fn get_archive_libraries(&self) -> PyResult<BpyPropCollection<'py, Library<'py>>> {
-        let x = self.bound().getattr("archive_libraries")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "archive_libraries"))?;
         x.extract()
     }
     /// Reload this library and all its linked data-blocks.
@@ -175,7 +176,7 @@ impl<'py> Library<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("reload", args, None)?;
+        let result = self.bound().call_method(intern!(py, "reload"), args, None)?;
         Ok(())
     }
 }

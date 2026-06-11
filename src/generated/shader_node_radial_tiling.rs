@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,12 +25,12 @@ impl<'py> IsNode<'py> for ShaderNodeRadialTiling<'py> {}
 impl<'py> ShaderNodeRadialTiling<'py> {
     /// Normalize the X coordinate of the Segment Coordinates output to a [0, 1] interval and offset the Y coordinate into a [0, infinity) interval. When checked, the textures are stretched to fit into each angular segment. When not checked, the parts of the textures that don't fit into each angular segment are cropped.
     pub fn get_normalize(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("normalize")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "normalize"))?;
         x.extract()
     }
     /// Normalize the X coordinate of the Segment Coordinates output to a [0, 1] interval and offset the Y coordinate into a [0, infinity) interval. When checked, the textures are stretched to fit into each angular segment. When not checked, the parts of the textures that don't fit into each angular segment are cropped.
     pub fn set_normalize(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("normalize", v)
+        self.bound().setattr(intern!(self.bound().py(), "normalize"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

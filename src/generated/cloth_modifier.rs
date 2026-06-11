@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,43 +22,43 @@ bpy_struct!(
 impl<'py> IsModifier<'py> for ClothModifier<'py> {}
 impl<'py> ClothModifier<'py> {
     pub fn get_settings(&self) -> PyResult<ClothSettings<'py>> {
-        let x = self.bound().getattr("settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_collision_settings(&self) -> PyResult<ClothCollisionSettings<'py>> {
-        let x = self.bound().getattr("collision_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "collision_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.collision_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_solver_result(&self) -> PyResult<ClothSolverResult<'py>> {
-        let x = self.bound().getattr("solver_result")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "solver_result"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.solver_result: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_point_cache(&self) -> PyResult<PointCache<'py>> {
-        let x = self.bound().getattr("point_cache")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "point_cache"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.point_cache: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_hair_grid_min(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("hair_grid_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hair_grid_min"))?;
         x.extract()
     }
     pub fn get_hair_grid_max(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("hair_grid_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hair_grid_max"))?;
         x.extract()
     }
     pub fn get_hair_grid_resolution(&self) -> PyResult<[i32; 3]> {
-        let x = self.bound().getattr("hair_grid_resolution")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hair_grid_resolution"))?;
         x.extract()
     }
 }

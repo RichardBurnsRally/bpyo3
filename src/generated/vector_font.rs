@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -52,14 +53,14 @@ bpy_struct!(
 impl<'py> IsID<'py> for VectorFont<'py> {}
 impl<'py> VectorFont<'py> {
     pub fn get_filepath(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filepath")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filepath"))?;
         x.extract()
     }
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filepath", v)
+        self.bound().setattr(intern!(self.bound().py(), "filepath"), v)
     }
     pub fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
-        let x = self.bound().getattr("packed_file")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "packed_file"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.packed_file: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -73,7 +74,7 @@ impl<'py> VectorFont<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("pack", args, None)?;
+        let result = self.bound().call_method(intern!(py, "pack"), args, None)?;
         Ok(())
     }
     /// Unpack the font to the samples filename.
@@ -87,9 +88,9 @@ impl<'py> VectorFont<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = method {
-            kwargs.set_item("method", v)?;
+            kwargs.set_item(intern!(py, "method"), v)?;
         }
-        let result = self.bound().call_method("unpack", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "unpack"), args, Some(&kwargs))?;
         Ok(())
     }
 }

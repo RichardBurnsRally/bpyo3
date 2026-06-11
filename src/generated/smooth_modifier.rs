@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,64 +23,64 @@ impl<'py> IsModifier<'py> for SmoothModifier<'py> {}
 impl<'py> SmoothModifier<'py> {
     /// Smooth object along X axis.
     pub fn get_use_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_x"))?;
         x.extract()
     }
     /// Smooth object along X axis.
     pub fn set_use_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_x"), v)
     }
     /// Smooth object along Y axis.
     pub fn get_use_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_y"))?;
         x.extract()
     }
     /// Smooth object along Y axis.
     pub fn set_use_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_y"), v)
     }
     /// Smooth object along Z axis.
     pub fn get_use_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_z"))?;
         x.extract()
     }
     /// Smooth object along Z axis.
     pub fn set_use_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_z"), v)
     }
     /// Strength of modifier effect.
     pub fn get_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "factor"))?;
         x.extract()
     }
     /// Strength of modifier effect.
     pub fn set_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "factor"), v)
     }
     pub fn get_iterations(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("iterations")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "iterations"))?;
         x.extract()
     }
     pub fn set_iterations(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("iterations", v)
+        self.bound().setattr(intern!(self.bound().py(), "iterations"), v)
     }
     /// Name of Vertex Group which determines influence of modifier per point.
     pub fn get_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group"))?;
         x.extract()
     }
     /// Name of Vertex Group which determines influence of modifier per point.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group"), v)
     }
     /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_vertex_group"))?;
         x.extract()
     }
     /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_vertex_group"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for SmoothModifier<'py> {

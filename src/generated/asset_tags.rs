@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -32,9 +33,9 @@ impl<'py> AssetTags<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = skip_if_exists {
-            kwargs.set_item("skip_if_exists", v)?;
+            kwargs.set_item(intern!(py, "skip_if_exists"), v)?;
         }
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Remove an existing tag from this asset.
@@ -47,7 +48,7 @@ impl<'py> AssetTags<'py> {
         let args = (
             tag,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
 }

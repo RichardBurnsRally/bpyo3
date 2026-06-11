@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,11 +24,11 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeCurvePrimitiveQuadrilateral<'py> {
 impl<'py> IsNode<'py> for GeometryNodeCurvePrimitiveQuadrilateral<'py> {}
 impl<'py> GeometryNodeCurvePrimitiveQuadrilateral<'py> {
     pub fn get_mode(&self) -> PyResult<GeometryNodeCurvePrimitiveQuadrilateralMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     pub fn set_mode(&self, v: GeometryNodeCurvePrimitiveQuadrilateralMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

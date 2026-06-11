@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -25,21 +26,21 @@ impl<'py> IsGeometryNode<'py> for FunctionNodeAxesToRotation<'py> {}
 impl<'py> FunctionNodeAxesToRotation<'py> {
     /// Axis that is aligned exactly to the provided primary direction.
     pub fn get_primary_axis(&self) -> PyResult<FunctionNodeAxesToRotationPrimaryAxis> {
-        let x = self.bound().getattr("primary_axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "primary_axis"))?;
         x.extract()
     }
     /// Axis that is aligned exactly to the provided primary direction.
     pub fn set_primary_axis(&self, v: FunctionNodeAxesToRotationPrimaryAxis) -> PyResult<()> {
-        self.bound().setattr("primary_axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "primary_axis"), v)
     }
     /// Axis that is aligned as well as possible given the alignment of the primary axis.
     pub fn get_secondary_axis(&self) -> PyResult<FunctionNodeAxesToRotationPrimaryAxis> {
-        let x = self.bound().getattr("secondary_axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "secondary_axis"))?;
         x.extract()
     }
     /// Axis that is aligned as well as possible given the alignment of the primary axis.
     pub fn set_secondary_axis(&self, v: FunctionNodeAxesToRotationPrimaryAxis) -> PyResult<()> {
-        self.bound().setattr("secondary_axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "secondary_axis"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

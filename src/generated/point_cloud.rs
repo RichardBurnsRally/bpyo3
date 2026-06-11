@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -52,26 +53,26 @@ bpy_struct!(
 impl<'py> IsID<'py> for PointCloud<'py> {}
 impl<'py> PointCloud<'py> {
     pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, Point<'py>>> {
-        let x = self.bound().getattr("points")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "points"))?;
         x.extract()
     }
     pub fn get_materials(&self) -> PyResult<IDMaterials<'py>> {
-        let x = self.bound().getattr("materials")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "materials"))?;
         x.extract()
     }
     /// Geometry attributes.
     pub fn get_attributes(&self) -> PyResult<AttributeGroupPointCloud<'py>> {
-        let x = self.bound().getattr("attributes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "attributes"))?;
         x.extract()
     }
     /// Geometry color attributes.
     pub fn get_color_attributes(&self) -> PyResult<AttributeGroupPointCloud<'py>> {
-        let x = self.bound().getattr("color_attributes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_attributes"))?;
         x.extract()
     }
     /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
-        let x = self.bound().getattr("animation_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,31 +22,31 @@ bpy_struct!(
 impl<'py> VolumeGrids<'py> {
     /// Index of active volume grid.
     pub fn get_active_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_index"))?;
         x.extract()
     }
     /// Index of active volume grid.
     pub fn set_active_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_index"), v)
     }
     /// If loading grids failed, error message with details.
     pub fn get_error_message(&self) -> PyResult<String> {
-        let x = self.bound().getattr("error_message")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "error_message"))?;
         x.extract()
     }
     /// List of grids and metadata are loaded in memory.
     pub fn get_is_loaded(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_loaded")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_loaded"))?;
         x.extract()
     }
     /// Frame number that volume grids will be loaded at, based on scene time and volume parameters.
     pub fn get_frame(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame"))?;
         x.extract()
     }
     /// Volume file used for loading the volume at the current frame. Empty if the volume has not be loaded or the frame only exists in memory..
     pub fn get_frame_filepath(&self) -> PyResult<String> {
-        let x = self.bound().getattr("frame_filepath")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_filepath"))?;
         x.extract()
     }
     /// Load list of grids and metadata from file.
@@ -56,7 +57,7 @@ impl<'py> VolumeGrids<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("load", args, None)?;
+        let result = self.bound().call_method(intern!(py, "load"), args, None)?;
         Ok(result.extract()?)
     }
     /// Unload all grid and voxel data from memory.
@@ -67,7 +68,7 @@ impl<'py> VolumeGrids<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("unload", args, None)?;
+        let result = self.bound().call_method(intern!(py, "unload"), args, None)?;
         Ok(())
     }
     /// Save grids and metadata to file.
@@ -80,7 +81,7 @@ impl<'py> VolumeGrids<'py> {
         let args = (
             filepath,
         );
-        let result = self.bound().call_method("save", args, None)?;
+        let result = self.bound().call_method(intern!(py, "save"), args, None)?;
         Ok(result.extract()?)
     }
 }

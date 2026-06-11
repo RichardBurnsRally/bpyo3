@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,287 +23,287 @@ impl<'py> IsModifier<'py> for OceanModifier<'py> {}
 impl<'py> OceanModifier<'py> {
     /// Method of modifying geometry.
     pub fn get_geometry_mode(&self) -> PyResult<OceanModifierGeometryMode> {
-        let x = self.bound().getattr("geometry_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "geometry_mode"))?;
         x.extract()
     }
     /// Method of modifying geometry.
     pub fn set_geometry_mode(&self, v: OceanModifierGeometryMode) -> PyResult<()> {
-        self.bound().setattr("geometry_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "geometry_mode"), v)
     }
     /// Surface scale factor (does not affect the height of the waves).
     pub fn get_size(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "size"))?;
         x.extract()
     }
     /// Surface scale factor (does not affect the height of the waves).
     pub fn set_size(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("size", v)
+        self.bound().setattr(intern!(self.bound().py(), "size"), v)
     }
     /// Repetitions of the generated surface in X.
     pub fn get_repeat_x(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("repeat_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "repeat_x"))?;
         x.extract()
     }
     /// Repetitions of the generated surface in X.
     pub fn set_repeat_x(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("repeat_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "repeat_x"), v)
     }
     /// Repetitions of the generated surface in Y.
     pub fn get_repeat_y(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("repeat_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "repeat_y"))?;
         x.extract()
     }
     /// Repetitions of the generated surface in Y.
     pub fn set_repeat_y(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("repeat_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "repeat_y"), v)
     }
     /// Output normals for bump mapping - disabling can speed up performance if it's not needed.
     pub fn get_use_normals(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_normals")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_normals"))?;
         x.extract()
     }
     /// Output normals for bump mapping - disabling can speed up performance if it's not needed.
     pub fn set_use_normals(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_normals", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_normals"), v)
     }
     /// Generate foam mask as a vertex color channel.
     pub fn get_use_foam(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_foam")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_foam"))?;
         x.extract()
     }
     /// Generate foam mask as a vertex color channel.
     pub fn set_use_foam(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_foam", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_foam"), v)
     }
     /// Generate map of spray direction as a vertex color channel.
     pub fn get_use_spray(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_spray")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_spray"))?;
         x.extract()
     }
     /// Generate map of spray direction as a vertex color channel.
     pub fn set_use_spray(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_spray", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_spray"), v)
     }
     /// Invert the spray direction map.
     pub fn get_invert_spray(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_spray")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_spray"))?;
         x.extract()
     }
     /// Invert the spray direction map.
     pub fn set_invert_spray(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_spray", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_spray"), v)
     }
     /// Name of the vertex color layer used for the spray direction map.
     pub fn get_spray_layer_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("spray_layer_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "spray_layer_name"))?;
         x.extract()
     }
     /// Name of the vertex color layer used for the spray direction map.
     pub fn set_spray_layer_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("spray_layer_name", v)
+        self.bound().setattr(intern!(self.bound().py(), "spray_layer_name"), v)
     }
     /// Resolution of the generated surface for rendering and baking.
     pub fn get_resolution(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("resolution")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "resolution"))?;
         x.extract()
     }
     /// Resolution of the generated surface for rendering and baking.
     pub fn set_resolution(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("resolution", v)
+        self.bound().setattr(intern!(self.bound().py(), "resolution"), v)
     }
     /// Viewport resolution of the generated surface.
     pub fn get_viewport_resolution(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("viewport_resolution")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "viewport_resolution"))?;
         x.extract()
     }
     /// Viewport resolution of the generated surface.
     pub fn set_viewport_resolution(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("viewport_resolution", v)
+        self.bound().setattr(intern!(self.bound().py(), "viewport_resolution"), v)
     }
     /// Size of the simulation domain (in meters), and of the generated geometry (in BU).
     pub fn get_spatial_size(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("spatial_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "spatial_size"))?;
         x.extract()
     }
     /// Size of the simulation domain (in meters), and of the generated geometry (in BU).
     pub fn set_spatial_size(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("spatial_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "spatial_size"), v)
     }
     /// Wind speed.
     pub fn get_wind_velocity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("wind_velocity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wind_velocity"))?;
         x.extract()
     }
     /// Wind speed.
     pub fn set_wind_velocity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("wind_velocity", v)
+        self.bound().setattr(intern!(self.bound().py(), "wind_velocity"), v)
     }
     /// Damp reflected waves going in opposite direction to the wind.
     pub fn get_damping(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("damping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "damping"))?;
         x.extract()
     }
     /// Damp reflected waves going in opposite direction to the wind.
     pub fn set_damping(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("damping", v)
+        self.bound().setattr(intern!(self.bound().py(), "damping"), v)
     }
     /// Shortest allowed wavelength.
     pub fn get_wave_scale_min(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("wave_scale_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wave_scale_min"))?;
         x.extract()
     }
     /// Shortest allowed wavelength.
     pub fn set_wave_scale_min(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("wave_scale_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "wave_scale_min"), v)
     }
     /// How much the waves are aligned to each other.
     pub fn get_wave_alignment(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("wave_alignment")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wave_alignment"))?;
         x.extract()
     }
     /// How much the waves are aligned to each other.
     pub fn set_wave_alignment(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("wave_alignment", v)
+        self.bound().setattr(intern!(self.bound().py(), "wave_alignment"), v)
     }
     /// Main direction of the waves when they are (partially) aligned.
     pub fn get_wave_direction(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("wave_direction")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wave_direction"))?;
         x.extract()
     }
     /// Main direction of the waves when they are (partially) aligned.
     pub fn set_wave_direction(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("wave_direction", v)
+        self.bound().setattr(intern!(self.bound().py(), "wave_direction"), v)
     }
     /// Scale of the displacement effect.
     pub fn get_wave_scale(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("wave_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wave_scale"))?;
         x.extract()
     }
     /// Scale of the displacement effect.
     pub fn set_wave_scale(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("wave_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "wave_scale"), v)
     }
     /// Depth of the solid ground below the water surface.
     pub fn get_depth(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("depth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "depth"))?;
         x.extract()
     }
     /// Depth of the solid ground below the water surface.
     pub fn set_depth(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("depth", v)
+        self.bound().setattr(intern!(self.bound().py(), "depth"), v)
     }
     /// Amount of generated foam.
     pub fn get_foam_coverage(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("foam_coverage")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "foam_coverage"))?;
         x.extract()
     }
     /// Amount of generated foam.
     pub fn set_foam_coverage(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("foam_coverage", v)
+        self.bound().setattr(intern!(self.bound().py(), "foam_coverage"), v)
     }
     /// How much foam accumulates over time (baked ocean only).
     pub fn get_bake_foam_fade(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bake_foam_fade")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bake_foam_fade"))?;
         x.extract()
     }
     /// How much foam accumulates over time (baked ocean only).
     pub fn set_bake_foam_fade(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bake_foam_fade", v)
+        self.bound().setattr(intern!(self.bound().py(), "bake_foam_fade"), v)
     }
     /// Name of the vertex color layer used for foam.
     pub fn get_foam_layer_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("foam_layer_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "foam_layer_name"))?;
         x.extract()
     }
     /// Name of the vertex color layer used for foam.
     pub fn set_foam_layer_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("foam_layer_name", v)
+        self.bound().setattr(intern!(self.bound().py(), "foam_layer_name"), v)
     }
     /// Choppiness of the wave's crest (adds some horizontal component to the displacement).
     pub fn get_choppiness(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("choppiness")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "choppiness"))?;
         x.extract()
     }
     /// Choppiness of the wave's crest (adds some horizontal component to the displacement).
     pub fn set_choppiness(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("choppiness", v)
+        self.bound().setattr(intern!(self.bound().py(), "choppiness"), v)
     }
     /// Current time of the simulation.
     pub fn get_time(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("time")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "time"))?;
         x.extract()
     }
     /// Current time of the simulation.
     pub fn set_time(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("time", v)
+        self.bound().setattr(intern!(self.bound().py(), "time"), v)
     }
     /// Spectrum to use.
     pub fn get_spectrum(&self) -> PyResult<OceanModifierSpectrum> {
-        let x = self.bound().getattr("spectrum")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "spectrum"))?;
         x.extract()
     }
     /// Spectrum to use.
     pub fn set_spectrum(&self, v: OceanModifierSpectrum) -> PyResult<()> {
-        self.bound().setattr("spectrum", v)
+        self.bound().setattr(intern!(self.bound().py(), "spectrum"), v)
     }
     /// This is the distance from a lee shore, called the fetch, or the distance over which the wind blows with constant velocity. Used by 'JONSWAP' and 'TMA' models..
     pub fn get_fetch_jonswap(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("fetch_jonswap")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fetch_jonswap"))?;
         x.extract()
     }
     /// This is the distance from a lee shore, called the fetch, or the distance over which the wind blows with constant velocity. Used by 'JONSWAP' and 'TMA' models..
     pub fn set_fetch_jonswap(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("fetch_jonswap", v)
+        self.bound().setattr(intern!(self.bound().py(), "fetch_jonswap"), v)
     }
     /// Peak sharpening for 'JONSWAP' and 'TMA' models.
     pub fn get_sharpen_peak_jonswap(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sharpen_peak_jonswap")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sharpen_peak_jonswap"))?;
         x.extract()
     }
     /// Peak sharpening for 'JONSWAP' and 'TMA' models.
     pub fn set_sharpen_peak_jonswap(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sharpen_peak_jonswap", v)
+        self.bound().setattr(intern!(self.bound().py(), "sharpen_peak_jonswap"), v)
     }
     /// Seed of the random generator.
     pub fn get_random_seed(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("random_seed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "random_seed"))?;
         x.extract()
     }
     /// Seed of the random generator.
     pub fn set_random_seed(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("random_seed", v)
+        self.bound().setattr(intern!(self.bound().py(), "random_seed"), v)
     }
     /// Start frame of the ocean baking.
     pub fn get_frame_start(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_start"))?;
         x.extract()
     }
     /// Start frame of the ocean baking.
     pub fn set_frame_start(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_start"), v)
     }
     /// End frame of the ocean baking.
     pub fn get_frame_end(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_end"))?;
         x.extract()
     }
     /// End frame of the ocean baking.
     pub fn set_frame_end(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_end"), v)
     }
     /// Whether the ocean is using cached data or simulating.
     pub fn get_is_cached(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_cached")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_cached"))?;
         x.extract()
     }
     /// Path to a folder to store external baked images.
     pub fn get_filepath(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filepath")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filepath"))?;
         x.extract()
     }
     /// Path to a folder to store external baked images.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filepath", v)
+        self.bound().setattr(intern!(self.bound().py(), "filepath"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for OceanModifier<'py> {

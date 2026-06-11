@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -296,110 +297,110 @@ bpy_struct!(
 );
 impl<'py> SpreadsheetRowFilter<'py> {
     pub fn get_enabled(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("enabled")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "enabled"))?;
         x.extract()
     }
     pub fn set_enabled(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("enabled", v)
+        self.bound().setattr(intern!(self.bound().py(), "enabled"), v)
     }
     pub fn get_show_expanded(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_expanded")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_expanded"))?;
         x.extract()
     }
     pub fn set_show_expanded(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_expanded", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_expanded"), v)
     }
     pub fn get_column_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("column_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "column_name"))?;
         x.extract()
     }
     pub fn set_column_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("column_name", v)
+        self.bound().setattr(intern!(self.bound().py(), "column_name"), v)
     }
     pub fn get_operation(&self) -> PyResult<SpreadsheetRowFilterOperation> {
-        let x = self.bound().getattr("operation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "operation"))?;
         x.extract()
     }
     pub fn set_operation(&self, v: SpreadsheetRowFilterOperation) -> PyResult<()> {
-        self.bound().setattr("operation", v)
+        self.bound().setattr(intern!(self.bound().py(), "operation"), v)
     }
     pub fn get_value_float(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("value_float")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "value_float"))?;
         x.extract()
     }
     pub fn set_value_float(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("value_float", v)
+        self.bound().setattr(intern!(self.bound().py(), "value_float"), v)
     }
     pub fn get_value_float2(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("value_float2")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "value_float2"))?;
         x.extract()
     }
     pub fn set_value_float2(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("value_float2", v)
+        self.bound().setattr(intern!(self.bound().py(), "value_float2"), v)
     }
     pub fn get_value_float3(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("value_float3")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "value_float3"))?;
         x.extract()
     }
     pub fn set_value_float3(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("value_float3", v)
+        self.bound().setattr(intern!(self.bound().py(), "value_float3"), v)
     }
     pub fn get_value_color(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("value_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "value_color"))?;
         x.extract()
     }
     pub fn set_value_color(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("value_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "value_color"), v)
     }
     pub fn get_value_string(&self) -> PyResult<String> {
-        let x = self.bound().getattr("value_string")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "value_string"))?;
         x.extract()
     }
     pub fn set_value_string(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("value_string", v)
+        self.bound().setattr(intern!(self.bound().py(), "value_string"), v)
     }
     /// How close float values need to be to be equal.
     pub fn get_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "threshold"))?;
         x.extract()
     }
     /// How close float values need to be to be equal.
     pub fn set_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "threshold"), v)
     }
     pub fn get_value_int(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("value_int")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "value_int"))?;
         x.extract()
     }
     pub fn set_value_int(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("value_int", v)
+        self.bound().setattr(intern!(self.bound().py(), "value_int"), v)
     }
     pub fn get_value_int8(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("value_int8")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "value_int8"))?;
         x.extract()
     }
     pub fn set_value_int8(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("value_int8", v)
+        self.bound().setattr(intern!(self.bound().py(), "value_int8"), v)
     }
     pub fn get_value_int2(&self) -> PyResult<[i32; 2]> {
-        let x = self.bound().getattr("value_int2")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "value_int2"))?;
         x.extract()
     }
     pub fn set_value_int2(&self, v: [i32; 2]) -> PyResult<()> {
-        self.bound().setattr("value_int2", v)
+        self.bound().setattr(intern!(self.bound().py(), "value_int2"), v)
     }
     pub fn get_value_int3(&self) -> PyResult<[i32; 3]> {
-        let x = self.bound().getattr("value_int3")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "value_int3"))?;
         x.extract()
     }
     pub fn set_value_int3(&self, v: [i32; 3]) -> PyResult<()> {
-        self.bound().setattr("value_int3", v)
+        self.bound().setattr(intern!(self.bound().py(), "value_int3"), v)
     }
     pub fn get_value_boolean(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("value_boolean")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "value_boolean"))?;
         x.extract()
     }
     pub fn set_value_boolean(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("value_boolean", v)
+        self.bound().setattr(intern!(self.bound().py(), "value_boolean"), v)
     }
 }

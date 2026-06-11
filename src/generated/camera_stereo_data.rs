@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,71 +21,71 @@ bpy_struct!(
 );
 impl<'py> CameraStereoData<'py> {
     pub fn get_convergence_mode(&self) -> PyResult<CameraStereoDataConvergenceMode> {
-        let x = self.bound().getattr("convergence_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "convergence_mode"))?;
         x.extract()
     }
     pub fn set_convergence_mode(&self, v: CameraStereoDataConvergenceMode) -> PyResult<()> {
-        self.bound().setattr("convergence_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "convergence_mode"), v)
     }
     pub fn get_pivot(&self) -> PyResult<CameraStereoDataPivot> {
-        let x = self.bound().getattr("pivot")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pivot"))?;
         x.extract()
     }
     pub fn set_pivot(&self, v: CameraStereoDataPivot) -> PyResult<()> {
-        self.bound().setattr("pivot", v)
+        self.bound().setattr(intern!(self.bound().py(), "pivot"), v)
     }
     /// Set the distance between the eyes - the stereo plane distance / 30 should be fine.
     pub fn get_interocular_distance(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("interocular_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "interocular_distance"))?;
         x.extract()
     }
     /// Set the distance between the eyes - the stereo plane distance / 30 should be fine.
     pub fn set_interocular_distance(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("interocular_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "interocular_distance"), v)
     }
     /// The converge point for the stereo cameras (often the distance between a projector and the projection screen).
     pub fn get_convergence_distance(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("convergence_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "convergence_distance"))?;
         x.extract()
     }
     /// The converge point for the stereo cameras (often the distance between a projector and the projection screen).
     pub fn set_convergence_distance(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("convergence_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "convergence_distance"), v)
     }
     /// Render every pixel rotating the camera around the middle of the interocular distance.
     pub fn get_use_spherical_stereo(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_spherical_stereo")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_spherical_stereo"))?;
         x.extract()
     }
     /// Render every pixel rotating the camera around the middle of the interocular distance.
     pub fn set_use_spherical_stereo(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_spherical_stereo", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_spherical_stereo"), v)
     }
     /// Fade interocular distance to 0 after the given cutoff angle.
     pub fn get_use_pole_merge(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_pole_merge")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_pole_merge"))?;
         x.extract()
     }
     /// Fade interocular distance to 0 after the given cutoff angle.
     pub fn set_use_pole_merge(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_pole_merge", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_pole_merge"), v)
     }
     /// Angle at which interocular distance starts to fade to 0.
     pub fn get_pole_merge_angle_from(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("pole_merge_angle_from")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pole_merge_angle_from"))?;
         x.extract()
     }
     /// Angle at which interocular distance starts to fade to 0.
     pub fn set_pole_merge_angle_from(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("pole_merge_angle_from", v)
+        self.bound().setattr(intern!(self.bound().py(), "pole_merge_angle_from"), v)
     }
     /// Angle at which interocular distance is 0.
     pub fn get_pole_merge_angle_to(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("pole_merge_angle_to")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pole_merge_angle_to"))?;
         x.extract()
     }
     /// Angle at which interocular distance is 0.
     pub fn set_pole_merge_angle_to(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("pole_merge_angle_to", v)
+        self.bound().setattr(intern!(self.bound().py(), "pole_merge_angle_to"), v)
     }
 }

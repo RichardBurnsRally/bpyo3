@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,60 +22,60 @@ bpy_struct!(
 impl<'py> Scopes<'py> {
     /// Sample every pixel of the image.
     pub fn get_use_full_resolution(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_full_resolution")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_full_resolution"))?;
         x.extract()
     }
     /// Sample every pixel of the image.
     pub fn set_use_full_resolution(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_full_resolution", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_full_resolution"), v)
     }
     /// Proportion of original image source pixel lines to sample.
     pub fn get_accuracy(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("accuracy")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "accuracy"))?;
         x.extract()
     }
     /// Proportion of original image source pixel lines to sample.
     pub fn set_accuracy(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("accuracy", v)
+        self.bound().setattr(intern!(self.bound().py(), "accuracy"), v)
     }
     /// Histogram for viewing image statistics.
     pub fn get_histogram(&self) -> PyResult<Histogram<'py>> {
-        let x = self.bound().getattr("histogram")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "histogram"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.histogram: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_waveform_mode(&self) -> PyResult<ScopesWaveformMode> {
-        let x = self.bound().getattr("waveform_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "waveform_mode"))?;
         x.extract()
     }
     pub fn set_waveform_mode(&self, v: ScopesWaveformMode) -> PyResult<()> {
-        self.bound().setattr("waveform_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "waveform_mode"), v)
     }
     /// Opacity of the points.
     pub fn get_waveform_alpha(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("waveform_alpha")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "waveform_alpha"))?;
         x.extract()
     }
     /// Opacity of the points.
     pub fn set_waveform_alpha(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("waveform_alpha", v)
+        self.bound().setattr(intern!(self.bound().py(), "waveform_alpha"), v)
     }
     pub fn get_vectorscope_mode(&self) -> PyResult<ScopesVectorscopeMode> {
-        let x = self.bound().getattr("vectorscope_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vectorscope_mode"))?;
         x.extract()
     }
     pub fn set_vectorscope_mode(&self, v: ScopesVectorscopeMode) -> PyResult<()> {
-        self.bound().setattr("vectorscope_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "vectorscope_mode"), v)
     }
     /// Opacity of the points.
     pub fn get_vectorscope_alpha(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("vectorscope_alpha")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vectorscope_alpha"))?;
         x.extract()
     }
     /// Opacity of the points.
     pub fn set_vectorscope_alpha(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("vectorscope_alpha", v)
+        self.bound().setattr(intern!(self.bound().py(), "vectorscope_alpha"), v)
     }
 }

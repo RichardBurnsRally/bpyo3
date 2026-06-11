@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -35,7 +36,7 @@ impl<'py> StripsMeta<'py> {
             channel,
             frame_start,
         );
-        let result = self.bound().call_method("new_clip", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new_clip"), args, None)?;
         Ok(result.extract()?)
     }
     /// Add a new mask strip.
@@ -54,7 +55,7 @@ impl<'py> StripsMeta<'py> {
             channel,
             frame_start,
         );
-        let result = self.bound().call_method("new_mask", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new_mask"), args, None)?;
         Ok(result.extract()?)
     }
     /// Add a new scene strip.
@@ -73,7 +74,7 @@ impl<'py> StripsMeta<'py> {
             channel,
             frame_start,
         );
-        let result = self.bound().call_method("new_scene", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new_scene"), args, None)?;
         Ok(result.extract()?)
     }
     /// Add a new image strip.
@@ -95,9 +96,9 @@ impl<'py> StripsMeta<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = fit_method {
-            kwargs.set_item("fit_method", v)?;
+            kwargs.set_item(intern!(py, "fit_method"), v)?;
         }
-        let result = self.bound().call_method("new_image", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new_image"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Add a new movie strip.
@@ -119,9 +120,9 @@ impl<'py> StripsMeta<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = fit_method {
-            kwargs.set_item("fit_method", v)?;
+            kwargs.set_item(intern!(py, "fit_method"), v)?;
         }
-        let result = self.bound().call_method("new_movie", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new_movie"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Add a new sound strip.
@@ -140,7 +141,7 @@ impl<'py> StripsMeta<'py> {
             channel,
             frame_start,
         );
-        let result = self.bound().call_method("new_sound", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new_sound"), args, None)?;
         Ok(result.extract()?)
     }
     /// Add a new meta strip.
@@ -157,7 +158,7 @@ impl<'py> StripsMeta<'py> {
             channel,
             frame_start,
         );
-        let result = self.bound().call_method("new_meta", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new_meta"), args, None)?;
         Ok(result.extract()?)
     }
     /// Add a new effect strip.
@@ -184,15 +185,15 @@ impl<'py> StripsMeta<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = length {
-            kwargs.set_item("length", v)?;
+            kwargs.set_item(intern!(py, "length"), v)?;
         }
         if let Some(v) = input1 {
-            kwargs.set_item("input1", v.bound())?;
+            kwargs.set_item(intern!(py, "input1"), v.bound())?;
         }
         if let Some(v) = input2 {
-            kwargs.set_item("input2", v.bound())?;
+            kwargs.set_item(intern!(py, "input2"), v.bound())?;
         }
-        let result = self.bound().call_method("new_effect", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new_effect"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Remove a Strip.
@@ -207,7 +208,7 @@ impl<'py> StripsMeta<'py> {
         let args = (
             sequence.bound(),
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
 }

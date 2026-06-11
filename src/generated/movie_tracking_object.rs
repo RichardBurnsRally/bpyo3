@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -128,30 +129,30 @@ bpy_struct!(
 impl<'py> MovieTrackingObject<'py> {
     /// Unique name of object.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Unique name of object.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Object is used for camera tracking.
     pub fn get_is_camera(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_camera")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_camera"))?;
         x.extract()
     }
     /// Collection of tracks in this tracking data object.
     pub fn get_tracks(&self) -> PyResult<MovieTrackingObjectTracks<'py>> {
-        let x = self.bound().getattr("tracks")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tracks"))?;
         x.extract()
     }
     /// Collection of plane tracks in this tracking data object.
     pub fn get_plane_tracks(&self) -> PyResult<MovieTrackingObjectPlaneTracks<'py>> {
-        let x = self.bound().getattr("plane_tracks")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "plane_tracks"))?;
         x.extract()
     }
     pub fn get_reconstruction(&self) -> PyResult<MovieTrackingReconstruction<'py>> {
-        let x = self.bound().getattr("reconstruction")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "reconstruction"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.reconstruction: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -159,29 +160,29 @@ impl<'py> MovieTrackingObject<'py> {
     }
     /// Scale of object solution in camera space.
     pub fn get_scale(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scale"))?;
         x.extract()
     }
     /// Scale of object solution in camera space.
     pub fn set_scale(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "scale"), v)
     }
     /// First keyframe used for reconstruction initialization.
     pub fn get_keyframe_a(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("keyframe_a")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_a"))?;
         x.extract()
     }
     /// First keyframe used for reconstruction initialization.
     pub fn set_keyframe_a(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("keyframe_a", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_a"), v)
     }
     /// Second keyframe used for reconstruction initialization.
     pub fn get_keyframe_b(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("keyframe_b")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_b"))?;
         x.extract()
     }
     /// Second keyframe used for reconstruction initialization.
     pub fn set_keyframe_b(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("keyframe_b", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_b"), v)
     }
 }

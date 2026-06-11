@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,12 +21,12 @@ bpy_struct!(
 impl<'py> Depsgraph<'py> {
     /// Evaluation mode.
     pub fn get_mode(&self) -> PyResult<DepsgraphMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// Original scene dependency graph is built for.
     pub fn get_scene(&self) -> PyResult<Scene<'py>> {
-        let x = self.bound().getattr("scene")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scene"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.scene: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -33,7 +34,7 @@ impl<'py> Depsgraph<'py> {
     }
     /// Original view layer dependency graph is built for.
     pub fn get_view_layer(&self) -> PyResult<ViewLayer<'py>> {
-        let x = self.bound().getattr("view_layer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "view_layer"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.view_layer: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -41,7 +42,7 @@ impl<'py> Depsgraph<'py> {
     }
     /// Scene at its evaluated state.
     pub fn get_scene_eval(&self) -> PyResult<Scene<'py>> {
-        let x = self.bound().getattr("scene_eval")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scene_eval"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.scene_eval: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -49,7 +50,7 @@ impl<'py> Depsgraph<'py> {
     }
     /// View layer at its evaluated state.
     pub fn get_view_layer_eval(&self) -> PyResult<ViewLayer<'py>> {
-        let x = self.bound().getattr("view_layer_eval")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "view_layer_eval"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.view_layer_eval: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -57,22 +58,22 @@ impl<'py> Depsgraph<'py> {
     }
     /// All evaluated data-blocks.
     pub fn get_ids(&self) -> PyResult<BpyPropCollection<'py, SomeID<'py>>> {
-        let x = self.bound().getattr("ids")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ids"))?;
         x.extract()
     }
     /// Evaluated objects in the dependency graph.
     pub fn get_objects(&self) -> PyResult<BpyPropCollection<'py, Object<'py>>> {
-        let x = self.bound().getattr("objects")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "objects"))?;
         x.extract()
     }
     /// All object instances to display or render (Warning: Only use this as an iterator, never as a sequence, and do not keep any references to its items).
     pub fn get_object_instances(&self) -> PyResult<BpyPropCollection<'py, DepsgraphObjectInstance<'py>>> {
-        let x = self.bound().getattr("object_instances")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object_instances"))?;
         x.extract()
     }
     /// Updates to data-blocks.
     pub fn get_updates(&self) -> PyResult<BpyPropCollection<'py, DepsgraphUpdate<'py>>> {
-        let x = self.bound().getattr("updates")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "updates"))?;
         x.extract()
     }
     /// debug_relations_graphviz.
@@ -86,9 +87,9 @@ impl<'py> Depsgraph<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = filepath {
-            kwargs.set_item("filepath", v)?;
+            kwargs.set_item(intern!(py, "filepath"), v)?;
         }
-        let result = self.bound().call_method("debug_relations_graphviz", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "debug_relations_graphviz"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// debug_stats_gnuplot.
@@ -103,7 +104,7 @@ impl<'py> Depsgraph<'py> {
             filepath,
             output_filepath,
         );
-        let result = self.bound().call_method("debug_stats_gnuplot", args, None)?;
+        let result = self.bound().call_method(intern!(py, "debug_stats_gnuplot"), args, None)?;
         Ok(())
     }
     /// debug_tag_update.
@@ -114,7 +115,7 @@ impl<'py> Depsgraph<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("debug_tag_update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "debug_tag_update"), args, None)?;
         Ok(())
     }
     /// Report the number of elements in the Dependency Graph.
@@ -125,7 +126,7 @@ impl<'py> Depsgraph<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("debug_stats", args, None)?;
+        let result = self.bound().call_method(intern!(py, "debug_stats"), args, None)?;
         Ok(result.extract()?)
     }
     /// Re-evaluate any modified data-blocks, for example for animation or modifiers. This invalidates all references to evaluated data-blocks from this dependency graph..
@@ -136,7 +137,7 @@ impl<'py> Depsgraph<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
     /// id_eval_get.
@@ -151,7 +152,7 @@ impl<'py> Depsgraph<'py> {
         let args = (
             id.bound(),
         );
-        let result = self.bound().call_method("id_eval_get", args, None)?;
+        let result = self.bound().call_method(intern!(py, "id_eval_get"), args, None)?;
         Ok(result.extract()?)
     }
     /// id_type_updated.
@@ -164,7 +165,7 @@ impl<'py> Depsgraph<'py> {
         let args = (
             id_type,
         );
-        let result = self.bound().call_method("id_type_updated", args, None)?;
+        let result = self.bound().call_method(intern!(py, "id_type_updated"), args, None)?;
         Ok(result.extract()?)
     }
 }

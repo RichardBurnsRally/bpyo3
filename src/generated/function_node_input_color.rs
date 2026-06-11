@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,11 +25,11 @@ impl<'py> IsNode<'py> for FunctionNodeInputColor<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeInputColor<'py> {}
 impl<'py> FunctionNodeInputColor<'py> {
     pub fn get_value(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("value")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "value"))?;
         x.extract()
     }
     pub fn set_value(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("value", v)
+        self.bound().setattr(intern!(self.bound().py(), "value"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

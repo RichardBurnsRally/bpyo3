@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -97,38 +98,38 @@ bpy_struct!(
 );
 impl<'py> TimelineMarker<'py> {
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// The frame on which the timeline marker appears.
     pub fn get_frame(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame"))?;
         x.extract()
     }
     /// The frame on which the timeline marker appears.
     pub fn set_frame(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame"), v)
     }
     /// Marker selection state.
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     /// Marker selection state.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     /// Camera that becomes active on this frame.
     pub fn get_camera(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("camera")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "camera"))?;
         x.extract()
     }
     /// Camera that becomes active on this frame.
     pub fn set_camera(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("camera", v)
+        self.bound().setattr(intern!(self.bound().py(), "camera"), v)
     }
     /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.
     pub fn bl_system_properties_get(
@@ -141,9 +142,9 @@ impl<'py> TimelineMarker<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = do_create {
-            kwargs.set_item("do_create", v)?;
+            kwargs.set_item(intern!(py, "do_create"), v)?;
         }
-        let result = self.bound().call_method("bl_system_properties_get", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "bl_system_properties_get"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

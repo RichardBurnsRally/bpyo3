@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -79,18 +80,18 @@ impl<'py> IsGreasePencilTreeNode<'py> for GreasePencilLayerGroup<'py> {}
 impl<'py> GreasePencilLayerGroup<'py> {
     /// The layer group is expanded in the UI.
     pub fn get_is_expanded(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_expanded")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_expanded"))?;
         x.extract()
     }
     /// The layer group is expanded in the UI.
     pub fn set_is_expanded(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_expanded", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_expanded"), v)
     }
     pub fn get_color_tag(&self) -> PyResult<GreasePencilLayerGroupColorTag> {
-        let x = self.bound().getattr("color_tag")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_tag"))?;
         x.extract()
     }
     pub fn set_color_tag(&self, v: GreasePencilLayerGroupColorTag) -> PyResult<()> {
-        self.bound().setattr("color_tag", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_tag"), v)
     }
 }

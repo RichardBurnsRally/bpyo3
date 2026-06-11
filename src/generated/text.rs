@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -189,54 +190,54 @@ impl<'py> IsID<'py> for Text<'py> {}
 impl<'py> Text<'py> {
     /// Filename of the text file.
     pub fn get_filepath(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filepath")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filepath"))?;
         x.extract()
     }
     /// Filename of the text file.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filepath", v)
+        self.bound().setattr(intern!(self.bound().py(), "filepath"), v)
     }
     /// Text file has been edited since last save.
     pub fn get_is_dirty(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_dirty")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_dirty"))?;
         x.extract()
     }
     /// Text file on disk is different than the one in memory.
     pub fn get_is_modified(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_modified")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_modified"))?;
         x.extract()
     }
     /// Text file is in memory, without a corresponding file on disk.
     pub fn get_is_in_memory(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_in_memory")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_in_memory"))?;
         x.extract()
     }
     /// Run this text as a Python script on loading.
     pub fn get_use_module(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_module")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_module"))?;
         x.extract()
     }
     /// Run this text as a Python script on loading.
     pub fn set_use_module(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_module", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_module"), v)
     }
     /// Use tabs or spaces for indentation.
     pub fn get_indentation(&self) -> PyResult<TextIndentation> {
-        let x = self.bound().getattr("indentation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "indentation"))?;
         x.extract()
     }
     /// Use tabs or spaces for indentation.
     pub fn set_indentation(&self, v: TextIndentation) -> PyResult<()> {
-        self.bound().setattr("indentation", v)
+        self.bound().setattr(intern!(self.bound().py(), "indentation"), v)
     }
     /// Lines of text.
     pub fn get_lines(&self) -> PyResult<BpyPropCollection<'py, TextLine<'py>>> {
-        let x = self.bound().getattr("lines")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lines"))?;
         x.extract()
     }
     /// Current line, and start line of selection if one exists.
     pub fn get_current_line(&self) -> PyResult<TextLine<'py>> {
-        let x = self.bound().getattr("current_line")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "current_line"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.current_line: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -244,25 +245,25 @@ impl<'py> Text<'py> {
     }
     /// Index of current character in current line, and also start index of character in selection if one exists.
     pub fn get_current_character(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("current_character")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "current_character"))?;
         x.extract()
     }
     /// Index of current character in current line, and also start index of character in selection if one exists.
     pub fn set_current_character(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("current_character", v)
+        self.bound().setattr(intern!(self.bound().py(), "current_character"), v)
     }
     /// Index of current TextLine in TextLine collection.
     pub fn get_current_line_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("current_line_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "current_line_index"))?;
         x.extract()
     }
     /// Index of current TextLine in TextLine collection.
     pub fn set_current_line_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("current_line_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "current_line_index"), v)
     }
     /// End line of selection.
     pub fn get_select_end_line(&self) -> PyResult<TextLine<'py>> {
-        let x = self.bound().getattr("select_end_line")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_end_line"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.select_end_line: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -270,21 +271,21 @@ impl<'py> Text<'py> {
     }
     /// Index of last TextLine in selection.
     pub fn get_select_end_line_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("select_end_line_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_end_line_index"))?;
         x.extract()
     }
     /// Index of last TextLine in selection.
     pub fn set_select_end_line_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("select_end_line_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_end_line_index"), v)
     }
     /// Index of character after end of selection in the selection end line.
     pub fn get_select_end_character(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("select_end_character")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_end_character"))?;
         x.extract()
     }
     /// Index of character after end of selection in the selection end line.
     pub fn set_select_end_character(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("select_end_character", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_end_character"), v)
     }
     /// clear the text block.
     pub fn clear(
@@ -294,7 +295,7 @@ impl<'py> Text<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("clear", args, None)?;
+        let result = self.bound().call_method(intern!(py, "clear"), args, None)?;
         Ok(())
     }
     /// write text at the cursor location and advance to the end of the text block.
@@ -307,7 +308,7 @@ impl<'py> Text<'py> {
         let args = (
             text,
         );
-        let result = self.bound().call_method("write", args, None)?;
+        let result = self.bound().call_method(intern!(py, "write"), args, None)?;
         Ok(())
     }
     /// Replace text with this string..
@@ -320,7 +321,7 @@ impl<'py> Text<'py> {
         let args = (
             text,
         );
-        let result = self.bound().call_method("from_string", args, None)?;
+        let result = self.bound().call_method(intern!(py, "from_string"), args, None)?;
         Ok(())
     }
     /// Return the text as a string.
@@ -331,7 +332,7 @@ impl<'py> Text<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("as_string", args, None)?;
+        let result = self.bound().call_method(intern!(py, "as_string"), args, None)?;
         Ok(result.extract()?)
     }
     /// Returns True if the editor supports syntax highlighting for the current text data-block.
@@ -342,7 +343,7 @@ impl<'py> Text<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("is_syntax_highlight_supported", args, None)?;
+        let result = self.bound().call_method(intern!(py, "is_syntax_highlight_supported"), args, None)?;
         Ok(result.extract()?)
     }
     /// Set selection range by line and character index.
@@ -361,7 +362,7 @@ impl<'py> Text<'py> {
             line_end,
             char_end,
         );
-        let result = self.bound().call_method("select_set", args, None)?;
+        let result = self.bound().call_method(intern!(py, "select_set"), args, None)?;
         Ok(())
     }
     /// Set cursor by line and (optionally) character index.
@@ -378,12 +379,12 @@ impl<'py> Text<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = character {
-            kwargs.set_item("character", v)?;
+            kwargs.set_item(intern!(py, "character"), v)?;
         }
         if let Some(v) = select {
-            kwargs.set_item("select", v)?;
+            kwargs.set_item(intern!(py, "select"), v)?;
         }
-        let result = self.bound().call_method("cursor_set", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "cursor_set"), args, Some(&kwargs))?;
         Ok(())
     }
     pub fn as_module(
@@ -393,7 +394,7 @@ impl<'py> Text<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("as_module", args, None)?;
+        let result = self.bound().call_method(intern!(py, "as_module"), args, None)?;
         Ok(())
     }
 }

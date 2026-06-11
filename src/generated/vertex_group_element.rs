@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -87,16 +88,16 @@ bpy_struct!(
 );
 impl<'py> VertexGroupElement<'py> {
     pub fn get_group(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "group"))?;
         x.extract()
     }
     /// Vertex Weight.
     pub fn get_weight(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "weight"))?;
         x.extract()
     }
     /// Vertex Weight.
     pub fn set_weight(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("weight", v)
+        self.bound().setattr(intern!(self.bound().py(), "weight"), v)
     }
 }

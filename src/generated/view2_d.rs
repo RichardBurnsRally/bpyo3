@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -31,7 +32,7 @@ impl<'py> View2D<'py> {
             x,
             y,
         );
-        let result = self.bound().call_method("region_to_view", args, None)?;
+        let result = self.bound().call_method(intern!(py, "region_to_view"), args, None)?;
         Ok(result.extract()?)
     }
     /// Transform 2D view coordinates to region.
@@ -49,9 +50,9 @@ impl<'py> View2D<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = clip {
-            kwargs.set_item("clip", v)?;
+            kwargs.set_item(intern!(py, "clip"), v)?;
         }
-        let result = self.bound().call_method("view_to_region", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "view_to_region"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

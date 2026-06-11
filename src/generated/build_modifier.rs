@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,48 +23,48 @@ impl<'py> IsModifier<'py> for BuildModifier<'py> {}
 impl<'py> BuildModifier<'py> {
     /// Start frame of the effect.
     pub fn get_frame_start(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frame_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_start"))?;
         x.extract()
     }
     /// Start frame of the effect.
     pub fn set_frame_start(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("frame_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_start"), v)
     }
     /// Total time the build effect requires.
     pub fn get_frame_duration(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frame_duration")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_duration"))?;
         x.extract()
     }
     /// Total time the build effect requires.
     pub fn set_frame_duration(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("frame_duration", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_duration"), v)
     }
     /// Deconstruct the mesh instead of building it.
     pub fn get_use_reverse(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_reverse")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_reverse"))?;
         x.extract()
     }
     /// Deconstruct the mesh instead of building it.
     pub fn set_use_reverse(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_reverse", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_reverse"), v)
     }
     /// Randomize the faces or edges during build.
     pub fn get_use_random_order(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_random_order")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_random_order"))?;
         x.extract()
     }
     /// Randomize the faces or edges during build.
     pub fn set_use_random_order(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_random_order", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_random_order"), v)
     }
     /// Seed for random if used.
     pub fn get_seed(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("seed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "seed"))?;
         x.extract()
     }
     /// Seed for random if used.
     pub fn set_seed(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("seed", v)
+        self.bound().setattr(intern!(self.bound().py(), "seed"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for BuildModifier<'py> {

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,11 +24,11 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeSetGreasePencilDepth<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetGreasePencilDepth<'py> {}
 impl<'py> GeometryNodeSetGreasePencilDepth<'py> {
     pub fn get_depth_order(&self) -> PyResult<StrokeDepthOrderItems> {
-        let x = self.bound().getattr("depth_order")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "depth_order"))?;
         x.extract()
     }
     pub fn set_depth_order(&self, v: StrokeDepthOrderItems) -> PyResult<()> {
-        self.bound().setattr("depth_order", v)
+        self.bound().setattr(intern!(self.bound().py(), "depth_order"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

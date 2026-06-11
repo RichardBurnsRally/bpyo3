@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,128 +23,128 @@ impl<'py> IsStrip<'py> for MovieClipStrip<'py> {}
 impl<'py> MovieClipStrip<'py> {
     /// Movie clip that this strip uses.
     pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
-        let x = self.bound().getattr("clip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clip"))?;
         x.extract()
     }
     /// Movie clip that this strip uses.
     pub fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
-        self.bound().setattr("clip", v)
+        self.bound().setattr(intern!(self.bound().py(), "clip"), v)
     }
     /// Use the undistorted version of the clip.
     pub fn get_undistort(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("undistort")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "undistort"))?;
         x.extract()
     }
     /// Use the undistorted version of the clip.
     pub fn set_undistort(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("undistort", v)
+        self.bound().setattr(intern!(self.bound().py(), "undistort"), v)
     }
     /// Use the 2D stabilized version of the clip.
     pub fn get_stabilize2d(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("stabilize2d")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "stabilize2d"))?;
         x.extract()
     }
     /// Use the 2D stabilized version of the clip.
     pub fn set_stabilize2d(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("stabilize2d", v)
+        self.bound().setattr(intern!(self.bound().py(), "stabilize2d"), v)
     }
     /// Remove fields from video movies.
     pub fn get_use_deinterlace(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_deinterlace")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_deinterlace"))?;
         x.extract()
     }
     /// Remove fields from video movies.
     pub fn set_use_deinterlace(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_deinterlace", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_deinterlace"), v)
     }
     /// Representation of alpha information in the RGBA pixels.
     pub fn get_alpha_mode(&self) -> PyResult<MovieClipStripAlphaMode> {
-        let x = self.bound().getattr("alpha_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "alpha_mode"))?;
         x.extract()
     }
     /// Representation of alpha information in the RGBA pixels.
     pub fn set_alpha_mode(&self, v: MovieClipStripAlphaMode) -> PyResult<()> {
-        self.bound().setattr("alpha_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "alpha_mode"), v)
     }
     /// Flip on the X axis.
     pub fn get_use_flip_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_flip_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_flip_x"))?;
         x.extract()
     }
     /// Flip on the X axis.
     pub fn set_use_flip_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_flip_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_flip_x"), v)
     }
     /// Flip on the Y axis.
     pub fn get_use_flip_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_flip_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_flip_y"))?;
         x.extract()
     }
     /// Flip on the Y axis.
     pub fn set_use_flip_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_flip_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_flip_y"), v)
     }
     /// Convert input to float data.
     pub fn get_use_float(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_float")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_float"))?;
         x.extract()
     }
     /// Convert input to float data.
     pub fn set_use_float(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_float", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_float"), v)
     }
     /// Reverse frame order.
     pub fn get_use_reverse_frames(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_reverse_frames")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_reverse_frames"))?;
         x.extract()
     }
     /// Reverse frame order.
     pub fn set_use_reverse_frames(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_reverse_frames", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_reverse_frames"), v)
     }
     pub fn get_color_multiply(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("color_multiply")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_multiply"))?;
         x.extract()
     }
     pub fn set_color_multiply(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("color_multiply", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_multiply"), v)
     }
     /// Multiply alpha along with color channels.
     pub fn get_multiply_alpha(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("multiply_alpha")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "multiply_alpha"))?;
         x.extract()
     }
     /// Multiply alpha along with color channels.
     pub fn set_multiply_alpha(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("multiply_alpha", v)
+        self.bound().setattr(intern!(self.bound().py(), "multiply_alpha"), v)
     }
     /// Adjust the intensity of the input's color.
     pub fn get_color_saturation(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("color_saturation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_saturation"))?;
         x.extract()
     }
     /// Adjust the intensity of the input's color.
     pub fn set_color_saturation(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("color_saturation", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_saturation"), v)
     }
     /// Only display every nth frame.
     pub fn get_strobe(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("strobe")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "strobe"))?;
         x.extract()
     }
     /// Only display every nth frame.
     pub fn set_strobe(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("strobe", v)
+        self.bound().setattr(intern!(self.bound().py(), "strobe"), v)
     }
     pub fn get_transform(&self) -> PyResult<StripTransform<'py>> {
-        let x = self.bound().getattr("transform")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "transform"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.transform: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_crop(&self) -> PyResult<StripCrop<'py>> {
-        let x = self.bound().getattr("crop")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "crop"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.crop: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -151,25 +152,25 @@ impl<'py> MovieClipStrip<'py> {
     }
     /// Animation start offset (trim start).
     pub fn get_animation_offset_start(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("animation_offset_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_offset_start"))?;
         x.extract()
     }
     /// Animation start offset (trim start).
     pub fn set_animation_offset_start(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("animation_offset_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "animation_offset_start"), v)
     }
     /// Animation end offset (trim end).
     pub fn get_animation_offset_end(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("animation_offset_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_offset_end"))?;
         x.extract()
     }
     /// Animation end offset (trim end).
     pub fn set_animation_offset_end(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("animation_offset_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "animation_offset_end"), v)
     }
     /// Frames per second.
     pub fn get_fps(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("fps")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fps"))?;
         x.extract()
     }
 }

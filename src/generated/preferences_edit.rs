@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,497 +22,497 @@ bpy_struct!(
 impl<'py> PreferencesEdit<'py> {
     /// Toggle whether the material is linked to object data or the object block.
     pub fn get_material_link(&self) -> PyResult<PreferencesEditMaterialLink> {
-        let x = self.bound().getattr("material_link")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "material_link"))?;
         x.extract()
     }
     /// Toggle whether the material is linked to object data or the object block.
     pub fn set_material_link(&self, v: PreferencesEditMaterialLink) -> PyResult<()> {
-        self.bound().setattr("material_link", v)
+        self.bound().setattr(intern!(self.bound().py(), "material_link"), v)
     }
     /// The default alignment for objects added from a 3D viewport menu.
     pub fn get_object_align(&self) -> PyResult<PreferencesEditObjectAlign> {
-        let x = self.bound().getattr("object_align")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object_align"))?;
         x.extract()
     }
     /// The default alignment for objects added from a 3D viewport menu.
     pub fn set_object_align(&self, v: PreferencesEditObjectAlign) -> PyResult<()> {
-        self.bound().setattr("object_align", v)
+        self.bound().setattr(intern!(self.bound().py(), "object_align"), v)
     }
     /// Enter edit mode automatically after adding a new object.
     pub fn get_use_enter_edit_mode(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_enter_edit_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_enter_edit_mode"))?;
         x.extract()
     }
     /// Enter edit mode automatically after adding a new object.
     pub fn set_use_enter_edit_mode(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_enter_edit_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_enter_edit_mode"), v)
     }
     /// Display size of the empty when new collection instances are created.
     pub fn get_collection_instance_empty_size(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("collection_instance_empty_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "collection_instance_empty_size"))?;
         x.extract()
     }
     /// Display size of the empty when new collection instances are created.
     pub fn set_collection_instance_empty_size(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("collection_instance_empty_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "collection_instance_empty_size"), v)
     }
     /// Automatically close relevant character pairs when typing in the text editor.
     pub fn get_use_text_edit_auto_close(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_text_edit_auto_close")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_text_edit_auto_close"))?;
         x.extract()
     }
     /// Automatically close relevant character pairs when typing in the text editor.
     pub fn set_use_text_edit_auto_close(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_text_edit_auto_close", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_text_edit_auto_close"), v)
     }
     /// Number of undo steps available (smaller values conserve memory).
     pub fn get_undo_steps(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("undo_steps")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "undo_steps"))?;
         x.extract()
     }
     /// Number of undo steps available (smaller values conserve memory).
     pub fn set_undo_steps(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("undo_steps", v)
+        self.bound().setattr(intern!(self.bound().py(), "undo_steps"), v)
     }
     /// Maximum memory usage in megabytes (0 means unlimited).
     pub fn get_undo_memory_limit(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("undo_memory_limit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "undo_memory_limit"))?;
         x.extract()
     }
     /// Maximum memory usage in megabytes (0 means unlimited).
     pub fn set_undo_memory_limit(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("undo_memory_limit", v)
+        self.bound().setattr(intern!(self.bound().py(), "undo_memory_limit"), v)
     }
     /// Global undo works by keeping a full copy of the file itself in memory, so takes extra memory.
     pub fn get_use_global_undo(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_global_undo")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_global_undo"))?;
         x.extract()
     }
     /// Global undo works by keeping a full copy of the file itself in memory, so takes extra memory.
     pub fn set_use_global_undo(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_global_undo", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_global_undo"), v)
     }
     /// Automatic keyframe insertion for Objects and Bones (default setting used for new Scenes).
     pub fn get_use_auto_keying(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_auto_keying")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_auto_keying"))?;
         x.extract()
     }
     /// Automatic keyframe insertion for Objects and Bones (default setting used for new Scenes).
     pub fn set_use_auto_keying(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_auto_keying", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_auto_keying"), v)
     }
     /// Mode of automatic keyframe insertion for Objects and Bones (default setting used for new Scenes).
     pub fn get_auto_keying_mode(&self) -> PyResult<PreferencesEditAutoKeyingMode> {
-        let x = self.bound().getattr("auto_keying_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "auto_keying_mode"))?;
         x.extract()
     }
     /// Mode of automatic keyframe insertion for Objects and Bones (default setting used for new Scenes).
     pub fn set_auto_keying_mode(&self, v: PreferencesEditAutoKeyingMode) -> PyResult<()> {
-        self.bound().setattr("auto_keying_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "auto_keying_mode"), v)
     }
     /// Insert Keyframes only for properties that are already animated.
     pub fn get_use_keyframe_insert_available(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_keyframe_insert_available")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_keyframe_insert_available"))?;
         x.extract()
     }
     /// Insert Keyframes only for properties that are already animated.
     pub fn set_use_keyframe_insert_available(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_keyframe_insert_available", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_keyframe_insert_available"), v)
     }
     /// Show warning indicators when transforming objects and bones if auto keying is enabled.
     pub fn get_use_auto_keying_warning(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_auto_keying_warning")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_auto_keying_warning"))?;
         x.extract()
     }
     /// Show warning indicators when transforming objects and bones if auto keying is enabled.
     pub fn set_use_auto_keying_warning(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_auto_keying_warning", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_auto_keying_warning"), v)
     }
     /// Which channels to insert keys at when no keying set is active.
     pub fn get_key_insert_channels(&self) -> PyResult<HashSet<PreferencesEditKeyInsertChannels>> {
-        let x = self.bound().getattr("key_insert_channels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "key_insert_channels"))?;
         x.extract()
     }
     /// Which channels to insert keys at when no keying set is active.
     pub fn set_key_insert_channels(&self, v: HashSet<PreferencesEditKeyInsertChannels>) -> PyResult<()> {
-        self.bound().setattr("key_insert_channels", v)
+        self.bound().setattr(intern!(self.bound().py(), "key_insert_channels"), v)
     }
     /// Auto-Keying will skip inserting keys that don't affect the animation.
     pub fn get_use_auto_keyframe_insert_needed(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_auto_keyframe_insert_needed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_auto_keyframe_insert_needed"))?;
         x.extract()
     }
     /// Auto-Keying will skip inserting keys that don't affect the animation.
     pub fn set_use_auto_keyframe_insert_needed(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_auto_keyframe_insert_needed", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_auto_keyframe_insert_needed"), v)
     }
     /// When keying manually, skip inserting keys that don't affect the animation.
     pub fn get_use_keyframe_insert_needed(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_keyframe_insert_needed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_keyframe_insert_needed"))?;
         x.extract()
     }
     /// When keying manually, skip inserting keys that don't affect the animation.
     pub fn set_use_keyframe_insert_needed(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_keyframe_insert_needed", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_keyframe_insert_needed"), v)
     }
     /// Use Visual keying automatically for constrained objects.
     pub fn get_use_visual_keying(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_visual_keying")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_visual_keying"))?;
         x.extract()
     }
     /// Use Visual keying automatically for constrained objects.
     pub fn set_use_visual_keying(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_visual_keying", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_visual_keying"), v)
     }
     /// Color for newly added transformation F-Curves (Location, Rotation, Scale) and also Color is based on the transform axis.
     pub fn get_use_insertkey_xyz_to_rgb(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_insertkey_xyz_to_rgb")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_insertkey_xyz_to_rgb"))?;
         x.extract()
     }
     /// Color for newly added transformation F-Curves (Location, Rotation, Scale) and also Color is based on the transform axis.
     pub fn set_use_insertkey_xyz_to_rgb(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_insertkey_xyz_to_rgb", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_insertkey_xyz_to_rgb"), v)
     }
     /// Use animation channel group colors; generally this is used to show bone group colors.
     pub fn get_use_anim_channel_group_colors(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_anim_channel_group_colors")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_anim_channel_group_colors"))?;
         x.extract()
     }
     /// Use animation channel group colors; generally this is used to show bone group colors.
     pub fn set_use_anim_channel_group_colors(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_anim_channel_group_colors", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_anim_channel_group_colors"), v)
     }
     /// Auto Handle Smoothing mode used for newly added F-Curves.
     pub fn get_fcurve_new_auto_smoothing(&self) -> PyResult<FcurveAutoSmoothingItems> {
-        let x = self.bound().getattr("fcurve_new_auto_smoothing")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fcurve_new_auto_smoothing"))?;
         x.extract()
     }
     /// Auto Handle Smoothing mode used for newly added F-Curves.
     pub fn set_fcurve_new_auto_smoothing(&self, v: FcurveAutoSmoothingItems) -> PyResult<()> {
-        self.bound().setattr("fcurve_new_auto_smoothing", v)
+        self.bound().setattr(intern!(self.bound().py(), "fcurve_new_auto_smoothing"), v)
     }
     /// Interpolation mode used for first keyframe on newly added F-Curves (subsequent keyframes take interpolation from preceding keyframe).
     pub fn get_keyframe_new_interpolation_type(&self) -> PyResult<BeztripleInterpolationModeItems> {
-        let x = self.bound().getattr("keyframe_new_interpolation_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_new_interpolation_type"))?;
         x.extract()
     }
     /// Interpolation mode used for first keyframe on newly added F-Curves (subsequent keyframes take interpolation from preceding keyframe).
     pub fn set_keyframe_new_interpolation_type(&self, v: BeztripleInterpolationModeItems) -> PyResult<()> {
-        self.bound().setattr("keyframe_new_interpolation_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_new_interpolation_type"), v)
     }
     /// Handle type for handles of new keyframes.
     pub fn get_keyframe_new_handle_type(&self) -> PyResult<KeyframeHandleTypeItems> {
-        let x = self.bound().getattr("keyframe_new_handle_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_new_handle_type"))?;
         x.extract()
     }
     /// Handle type for handles of new keyframes.
     pub fn set_keyframe_new_handle_type(&self, v: KeyframeHandleTypeItems) -> PyResult<()> {
-        self.bound().setattr("keyframe_new_handle_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_new_handle_type"), v)
     }
     /// Current frame number can be manually set to a negative value.
     pub fn get_use_negative_frames(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_negative_frames")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_negative_frames"))?;
         x.extract()
     }
     /// Current frame number can be manually set to a negative value.
     pub fn set_use_negative_frames(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_negative_frames", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_negative_frames"), v)
     }
     /// The opacity of unselected F-Curves against the background of the Graph Editor.
     pub fn get_fcurve_unselected_alpha(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("fcurve_unselected_alpha")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fcurve_unselected_alpha"))?;
         x.extract()
     }
     /// The opacity of unselected F-Curves against the background of the Graph Editor.
     pub fn set_fcurve_unselected_alpha(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("fcurve_unselected_alpha", v)
+        self.bound().setattr(intern!(self.bound().py(), "fcurve_unselected_alpha"), v)
     }
     /// Only keyframes of selected F-Curves are visible and editable.
     pub fn get_show_only_selected_curve_keyframes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_only_selected_curve_keyframes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_only_selected_curve_keyframes"))?;
         x.extract()
     }
     /// Only keyframes of selected F-Curves are visible and editable.
     pub fn set_show_only_selected_curve_keyframes(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_only_selected_curve_keyframes", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_only_selected_curve_keyframes"), v)
     }
     /// Draw F-Curves using Anti-Aliasing (disable for better performance).
     pub fn get_use_fcurve_high_quality_drawing(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_fcurve_high_quality_drawing")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_fcurve_high_quality_drawing"))?;
         x.extract()
     }
     /// Draw F-Curves using Anti-Aliasing (disable for better performance).
     pub fn set_use_fcurve_high_quality_drawing(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_fcurve_high_quality_drawing", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_fcurve_high_quality_drawing"), v)
     }
     /// Pixels moved by mouse per axis when drawing stroke.
     pub fn get_grease_pencil_manhattan_distance(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("grease_pencil_manhattan_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "grease_pencil_manhattan_distance"))?;
         x.extract()
     }
     /// Pixels moved by mouse per axis when drawing stroke.
     pub fn set_grease_pencil_manhattan_distance(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("grease_pencil_manhattan_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "grease_pencil_manhattan_distance"), v)
     }
     /// Distance moved by mouse when drawing stroke to include.
     pub fn get_grease_pencil_euclidean_distance(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("grease_pencil_euclidean_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "grease_pencil_euclidean_distance"))?;
         x.extract()
     }
     /// Distance moved by mouse when drawing stroke to include.
     pub fn set_grease_pencil_euclidean_distance(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("grease_pencil_euclidean_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "grease_pencil_euclidean_distance"), v)
     }
     /// Radius of eraser 'brush'.
     pub fn get_grease_pencil_eraser_radius(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("grease_pencil_eraser_radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "grease_pencil_eraser_radius"))?;
         x.extract()
     }
     /// Radius of eraser 'brush'.
     pub fn set_grease_pencil_eraser_radius(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("grease_pencil_eraser_radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "grease_pencil_eraser_radius"), v)
     }
     /// Color of new annotation layers.
     pub fn get_grease_pencil_default_color(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("grease_pencil_default_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "grease_pencil_default_color"))?;
         x.extract()
     }
     /// Color of new annotation layers.
     pub fn set_grease_pencil_default_color(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("grease_pencil_default_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "grease_pencil_default_color"), v)
     }
     /// Color of texture overlay.
     pub fn get_sculpt_paint_overlay_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("sculpt_paint_overlay_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sculpt_paint_overlay_color"))?;
         x.extract()
     }
     /// Color of texture overlay.
     pub fn set_sculpt_paint_overlay_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("sculpt_paint_overlay_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "sculpt_paint_overlay_color"), v)
     }
     /// Connect newly added movie strips by default if they have multiple channels.
     pub fn get_connect_strips_by_default(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("connect_strips_by_default")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "connect_strips_by_default"))?;
         x.extract()
     }
     /// Connect newly added movie strips by default if they have multiple channels.
     pub fn set_connect_strips_by_default(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("connect_strips_by_default", v)
+        self.bound().setattr(intern!(self.bound().py(), "connect_strips_by_default"), v)
     }
     /// Causes mesh data to be duplicated with the object.
     pub fn get_use_duplicate_mesh(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_duplicate_mesh")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_duplicate_mesh"))?;
         x.extract()
     }
     /// Causes mesh data to be duplicated with the object.
     pub fn set_use_duplicate_mesh(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_duplicate_mesh", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_duplicate_mesh"), v)
     }
     /// Causes surface data to be duplicated with the object.
     pub fn get_use_duplicate_surface(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_duplicate_surface")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_duplicate_surface"))?;
         x.extract()
     }
     /// Causes surface data to be duplicated with the object.
     pub fn set_use_duplicate_surface(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_duplicate_surface", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_duplicate_surface"), v)
     }
     /// Causes curve data to be duplicated with the object.
     pub fn get_use_duplicate_curve(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_duplicate_curve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_duplicate_curve"))?;
         x.extract()
     }
     /// Causes curve data to be duplicated with the object.
     pub fn set_use_duplicate_curve(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_duplicate_curve", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_duplicate_curve"), v)
     }
     /// Causes lattice data to be duplicated with the object.
     pub fn get_use_duplicate_lattice(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_duplicate_lattice")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_duplicate_lattice"))?;
         x.extract()
     }
     /// Causes lattice data to be duplicated with the object.
     pub fn set_use_duplicate_lattice(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_duplicate_lattice", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_duplicate_lattice"), v)
     }
     /// Causes text data to be duplicated with the object.
     pub fn get_use_duplicate_text(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_duplicate_text")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_duplicate_text"))?;
         x.extract()
     }
     /// Causes text data to be duplicated with the object.
     pub fn set_use_duplicate_text(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_duplicate_text", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_duplicate_text"), v)
     }
     /// Causes metaball data to be duplicated with the object.
     pub fn get_use_duplicate_metaball(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_duplicate_metaball")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_duplicate_metaball"))?;
         x.extract()
     }
     /// Causes metaball data to be duplicated with the object.
     pub fn set_use_duplicate_metaball(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_duplicate_metaball", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_duplicate_metaball"), v)
     }
     /// Causes armature data to be duplicated with the object.
     pub fn get_use_duplicate_armature(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_duplicate_armature")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_duplicate_armature"))?;
         x.extract()
     }
     /// Causes armature data to be duplicated with the object.
     pub fn set_use_duplicate_armature(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_duplicate_armature", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_duplicate_armature"), v)
     }
     /// Causes camera data to be duplicated with the object.
     pub fn get_use_duplicate_camera(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_duplicate_camera")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_duplicate_camera"))?;
         x.extract()
     }
     /// Causes camera data to be duplicated with the object.
     pub fn set_use_duplicate_camera(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_duplicate_camera", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_duplicate_camera"), v)
     }
     /// Causes speaker data to be duplicated with the object.
     pub fn get_use_duplicate_speaker(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_duplicate_speaker")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_duplicate_speaker"))?;
         x.extract()
     }
     /// Causes speaker data to be duplicated with the object.
     pub fn set_use_duplicate_speaker(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_duplicate_speaker", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_duplicate_speaker"), v)
     }
     /// Causes light data to be duplicated with the object.
     pub fn get_use_duplicate_light(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_duplicate_light")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_duplicate_light"))?;
         x.extract()
     }
     /// Causes light data to be duplicated with the object.
     pub fn set_use_duplicate_light(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_duplicate_light", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_duplicate_light"), v)
     }
     /// Causes material data to be duplicated with the object.
     pub fn get_use_duplicate_material(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_duplicate_material")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_duplicate_material"))?;
         x.extract()
     }
     /// Causes material data to be duplicated with the object.
     pub fn set_use_duplicate_material(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_duplicate_material", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_duplicate_material"), v)
     }
     /// Causes actions to be duplicated with the data-blocks.
     pub fn get_use_duplicate_action(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_duplicate_action")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_duplicate_action"))?;
         x.extract()
     }
     /// Causes actions to be duplicated with the data-blocks.
     pub fn set_use_duplicate_action(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_duplicate_action", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_duplicate_action"), v)
     }
     /// Causes particle systems to be duplicated with the object.
     pub fn get_use_duplicate_particle(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_duplicate_particle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_duplicate_particle"))?;
         x.extract()
     }
     /// Causes particle systems to be duplicated with the object.
     pub fn set_use_duplicate_particle(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_duplicate_particle", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_duplicate_particle"), v)
     }
     /// Causes light probe data to be duplicated with the object.
     pub fn get_use_duplicate_lightprobe(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_duplicate_lightprobe")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_duplicate_lightprobe"))?;
         x.extract()
     }
     /// Causes light probe data to be duplicated with the object.
     pub fn set_use_duplicate_lightprobe(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_duplicate_lightprobe", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_duplicate_lightprobe"), v)
     }
     /// Causes Grease Pencil data to be duplicated with the object.
     pub fn get_use_duplicate_grease_pencil(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_duplicate_grease_pencil")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_duplicate_grease_pencil"))?;
         x.extract()
     }
     /// Causes Grease Pencil data to be duplicated with the object.
     pub fn set_use_duplicate_grease_pencil(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_duplicate_grease_pencil", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_duplicate_grease_pencil"), v)
     }
     /// Causes curves data to be duplicated with the object.
     pub fn get_use_duplicate_curves(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_duplicate_curves")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_duplicate_curves"))?;
         x.extract()
     }
     /// Causes curves data to be duplicated with the object.
     pub fn set_use_duplicate_curves(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_duplicate_curves", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_duplicate_curves"), v)
     }
     /// Causes point cloud data to be duplicated with the object.
     pub fn get_use_duplicate_pointcloud(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_duplicate_pointcloud")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_duplicate_pointcloud"))?;
         x.extract()
     }
     /// Causes point cloud data to be duplicated with the object.
     pub fn set_use_duplicate_pointcloud(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_duplicate_pointcloud", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_duplicate_pointcloud"), v)
     }
     /// Causes volume data to be duplicated with the object.
     pub fn get_use_duplicate_volume(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_duplicate_volume")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_duplicate_volume"))?;
         x.extract()
     }
     /// Causes volume data to be duplicated with the object.
     pub fn set_use_duplicate_volume(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_duplicate_volume", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_duplicate_volume"), v)
     }
     /// Make copies of node groups when duplicating nodes in the node editor.
     pub fn get_use_duplicate_node_tree(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_duplicate_node_tree")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_duplicate_node_tree"))?;
         x.extract()
     }
     /// Make copies of node groups when duplicating nodes in the node editor.
     pub fn set_use_duplicate_node_tree(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_duplicate_node_tree", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_duplicate_node_tree"), v)
     }
     /// Automatically offset the following or previous nodes in a chain when inserting a new node.
     pub fn get_node_use_insert_offset(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("node_use_insert_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "node_use_insert_offset"))?;
         x.extract()
     }
     /// Automatically offset the following or previous nodes in a chain when inserting a new node.
     pub fn set_node_use_insert_offset(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("node_use_insert_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "node_use_insert_offset"), v)
     }
     /// Minimum distance between nodes for Auto-offsetting nodes.
     pub fn get_node_margin(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("node_margin")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "node_margin"))?;
         x.extract()
     }
     /// Minimum distance between nodes for Auto-offsetting nodes.
     pub fn set_node_margin(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("node_margin", v)
+        self.bound().setattr(intern!(self.bound().py(), "node_margin"), v)
     }
     /// Resolution used for Shader node previews (should be changed for performance convenience).
     pub fn get_node_preview_resolution(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("node_preview_resolution")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "node_preview_resolution"))?;
         x.extract()
     }
     /// Resolution used for Shader node previews (should be changed for performance convenience).
     pub fn set_node_preview_resolution(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("node_preview_resolution", v)
+        self.bound().setattr(intern!(self.bound().py(), "node_preview_resolution"), v)
     }
     /// Place the cursor without 'jumping' to the new location (when lock-to-cursor is used).
     pub fn get_use_cursor_lock_adjust(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_cursor_lock_adjust")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_cursor_lock_adjust"))?;
         x.extract()
     }
     /// Place the cursor without 'jumping' to the new location (when lock-to-cursor is used).
     pub fn set_use_cursor_lock_adjust(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_cursor_lock_adjust", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_cursor_lock_adjust"), v)
     }
     /// Use the surface depth for cursor placement.
     pub fn get_use_mouse_depth_cursor(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_mouse_depth_cursor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_mouse_depth_cursor"))?;
         x.extract()
     }
     /// Use the surface depth for cursor placement.
     pub fn set_use_mouse_depth_cursor(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_mouse_depth_cursor", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_mouse_depth_cursor"), v)
     }
 }

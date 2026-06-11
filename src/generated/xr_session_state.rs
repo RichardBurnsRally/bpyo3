@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,57 +22,57 @@ bpy_struct!(
 impl<'py> XrSessionState<'py> {
     /// Last known location of the viewer pose (center between the eyes) in world space.
     pub fn get_viewer_pose_location(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("viewer_pose_location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "viewer_pose_location"))?;
         x.extract()
     }
     /// Last known rotation of the viewer pose (center between the eyes) in world space.
     pub fn get_viewer_pose_rotation(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("viewer_pose_rotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "viewer_pose_rotation"))?;
         x.extract()
     }
     /// Location offset to apply to base pose when determining viewer location.
     pub fn get_navigation_location(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("navigation_location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "navigation_location"))?;
         x.extract()
     }
     /// Location offset to apply to base pose when determining viewer location.
     pub fn set_navigation_location(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("navigation_location", v)
+        self.bound().setattr(intern!(self.bound().py(), "navigation_location"), v)
     }
     /// Rotation offset to apply to base pose when determining viewer rotation.
     pub fn get_navigation_rotation(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("navigation_rotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "navigation_rotation"))?;
         x.extract()
     }
     /// Rotation offset to apply to base pose when determining viewer rotation.
     pub fn set_navigation_rotation(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("navigation_rotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "navigation_rotation"), v)
     }
     /// Additional scale multiplier to apply to base scale when determining viewer scale.
     pub fn get_navigation_scale(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("navigation_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "navigation_scale"))?;
         x.extract()
     }
     /// Additional scale multiplier to apply to base scale when determining viewer scale.
     pub fn set_navigation_scale(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("navigation_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "navigation_scale"), v)
     }
     pub fn get_actionmaps(&self) -> PyResult<XrActionMaps<'py>> {
-        let x = self.bound().getattr("actionmaps")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "actionmaps"))?;
         x.extract()
     }
     pub fn get_active_actionmap(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_actionmap")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_actionmap"))?;
         x.extract()
     }
     pub fn set_active_actionmap(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_actionmap", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_actionmap"), v)
     }
     pub fn get_selected_actionmap(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("selected_actionmap")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "selected_actionmap"))?;
         x.extract()
     }
     pub fn set_selected_actionmap(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("selected_actionmap", v)
+        self.bound().setattr(intern!(self.bound().py(), "selected_actionmap"), v)
     }
 }

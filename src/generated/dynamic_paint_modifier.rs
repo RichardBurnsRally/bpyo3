@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,25 +22,25 @@ bpy_struct!(
 impl<'py> IsModifier<'py> for DynamicPaintModifier<'py> {}
 impl<'py> DynamicPaintModifier<'py> {
     pub fn get_canvas_settings(&self) -> PyResult<DynamicPaintCanvasSettings<'py>> {
-        let x = self.bound().getattr("canvas_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "canvas_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.canvas_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_brush_settings(&self) -> PyResult<DynamicPaintBrushSettings<'py>> {
-        let x = self.bound().getattr("brush_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "brush_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.brush_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_ui_type(&self) -> PyResult<PropDynamicpaintTypeItems> {
-        let x = self.bound().getattr("ui_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ui_type"))?;
         x.extract()
     }
     pub fn set_ui_type(&self, v: PropDynamicpaintTypeItems) -> PyResult<()> {
-        self.bound().setattr("ui_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "ui_type"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for DynamicPaintModifier<'py> {

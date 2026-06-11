@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -52,12 +53,12 @@ bpy_struct!(
 impl<'py> SpreadsheetColumn<'py> {
     /// The data type of the corresponding column visible in the spreadsheet.
     pub fn get_data_type(&self) -> PyResult<SpreadsheetColumnDataType> {
-        let x = self.bound().getattr("data_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "data_type"))?;
         x.extract()
     }
     /// Data used to identify the corresponding data from the data source.
     pub fn get_id(&self) -> PyResult<SpreadsheetColumnID<'py>> {
-        let x = self.bound().getattr("id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "id"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.id: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

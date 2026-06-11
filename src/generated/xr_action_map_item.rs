@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -217,44 +218,44 @@ bpy_struct!(
 impl<'py> XrActionMapItem<'py> {
     /// Name of the action map item.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Name of the action map item.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Action type.
     pub fn get_type(&self) -> PyResult<XrActionMapItemType> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Action type.
     pub fn set_type(&self, v: XrActionMapItemType) -> PyResult<()> {
-        self.bound().setattr("type", v)
+        self.bound().setattr(intern!(self.bound().py(), "type"), v)
     }
     /// OpenXR user paths.
     pub fn get_user_paths(&self) -> PyResult<XrUserPaths<'py>> {
-        let x = self.bound().getattr("user_paths")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "user_paths"))?;
         x.extract()
     }
     /// Identifier of operator to call on action event.
     pub fn get_op(&self) -> PyResult<String> {
-        let x = self.bound().getattr("op")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "op"))?;
         x.extract()
     }
     /// Identifier of operator to call on action event.
     pub fn set_op(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("op", v)
+        self.bound().setattr(intern!(self.bound().py(), "op"), v)
     }
     /// Name of operator (translated) to call on action event.
     pub fn get_op_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("op_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "op_name"))?;
         x.extract()
     }
     /// Properties to set when the operator is called.
     pub fn get_op_properties(&self) -> PyResult<OperatorProperties<'py>> {
-        let x = self.bound().getattr("op_properties")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "op_properties"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.op_properties: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -262,106 +263,106 @@ impl<'py> XrActionMapItem<'py> {
     }
     /// Operator execution mode.
     pub fn get_op_mode(&self) -> PyResult<XrActionMapItemOpMode> {
-        let x = self.bound().getattr("op_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "op_mode"))?;
         x.extract()
     }
     /// Operator execution mode.
     pub fn set_op_mode(&self, v: XrActionMapItemOpMode) -> PyResult<()> {
-        self.bound().setattr("op_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "op_mode"), v)
     }
     /// The action depends on the states/poses of both user paths.
     pub fn get_bimanual(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("bimanual")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bimanual"))?;
         x.extract()
     }
     /// The action depends on the states/poses of both user paths.
     pub fn set_bimanual(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("bimanual", v)
+        self.bound().setattr(intern!(self.bound().py(), "bimanual"), v)
     }
     /// The action poses will be used for the VR controller grips.
     pub fn get_pose_is_controller_grip(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("pose_is_controller_grip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pose_is_controller_grip"))?;
         x.extract()
     }
     /// The action poses will be used for the VR controller grips.
     pub fn set_pose_is_controller_grip(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("pose_is_controller_grip", v)
+        self.bound().setattr(intern!(self.bound().py(), "pose_is_controller_grip"), v)
     }
     /// The action poses will be used for the VR controller aims.
     pub fn get_pose_is_controller_aim(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("pose_is_controller_aim")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pose_is_controller_aim"))?;
         x.extract()
     }
     /// The action poses will be used for the VR controller aims.
     pub fn set_pose_is_controller_aim(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("pose_is_controller_aim", v)
+        self.bound().setattr(intern!(self.bound().py(), "pose_is_controller_aim"), v)
     }
     /// Name of the haptic action to apply when executing this action.
     pub fn get_haptic_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("haptic_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "haptic_name"))?;
         x.extract()
     }
     /// Name of the haptic action to apply when executing this action.
     pub fn set_haptic_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("haptic_name", v)
+        self.bound().setattr(intern!(self.bound().py(), "haptic_name"), v)
     }
     /// Apply haptics to the same user paths for the haptic action and this action.
     pub fn get_haptic_match_user_paths(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("haptic_match_user_paths")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "haptic_match_user_paths"))?;
         x.extract()
     }
     /// Apply haptics to the same user paths for the haptic action and this action.
     pub fn set_haptic_match_user_paths(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("haptic_match_user_paths", v)
+        self.bound().setattr(intern!(self.bound().py(), "haptic_match_user_paths"), v)
     }
     /// Haptic duration in seconds. 0.0 is the minimum supported duration..
     pub fn get_haptic_duration(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("haptic_duration")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "haptic_duration"))?;
         x.extract()
     }
     /// Haptic duration in seconds. 0.0 is the minimum supported duration..
     pub fn set_haptic_duration(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("haptic_duration", v)
+        self.bound().setattr(intern!(self.bound().py(), "haptic_duration"), v)
     }
     /// Frequency of the haptic vibration in hertz. 0.0 specifies the OpenXR runtime's default frequency..
     pub fn get_haptic_frequency(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("haptic_frequency")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "haptic_frequency"))?;
         x.extract()
     }
     /// Frequency of the haptic vibration in hertz. 0.0 specifies the OpenXR runtime's default frequency..
     pub fn set_haptic_frequency(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("haptic_frequency", v)
+        self.bound().setattr(intern!(self.bound().py(), "haptic_frequency"), v)
     }
     /// Intensity of the haptic vibration, ranging from 0.0 to 1.0.
     pub fn get_haptic_amplitude(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("haptic_amplitude")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "haptic_amplitude"))?;
         x.extract()
     }
     /// Intensity of the haptic vibration, ranging from 0.0 to 1.0.
     pub fn set_haptic_amplitude(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("haptic_amplitude", v)
+        self.bound().setattr(intern!(self.bound().py(), "haptic_amplitude"), v)
     }
     /// Haptic application mode.
     pub fn get_haptic_mode(&self) -> PyResult<XrActionMapItemHapticMode> {
-        let x = self.bound().getattr("haptic_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "haptic_mode"))?;
         x.extract()
     }
     /// Haptic application mode.
     pub fn set_haptic_mode(&self, v: XrActionMapItemHapticMode) -> PyResult<()> {
-        self.bound().setattr("haptic_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "haptic_mode"), v)
     }
     /// Bindings for the action map item, mapping the action to an XR input.
     pub fn get_bindings(&self) -> PyResult<XrActionMapBindings<'py>> {
-        let x = self.bound().getattr("bindings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bindings"))?;
         x.extract()
     }
     /// Currently selected binding.
     pub fn get_selected_binding(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("selected_binding")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "selected_binding"))?;
         x.extract()
     }
     /// Currently selected binding.
     pub fn set_selected_binding(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("selected_binding", v)
+        self.bound().setattr(intern!(self.bound().py(), "selected_binding"), v)
     }
 }

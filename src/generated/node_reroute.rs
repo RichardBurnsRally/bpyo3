@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,10 +23,10 @@ impl<'py> IsNodeInternal<'py> for NodeReroute<'py> {}
 impl<'py> IsNode<'py> for NodeReroute<'py> {}
 impl<'py> NodeReroute<'py> {
     pub fn get_socket_idname(&self) -> PyResult<String> {
-        let x = self.bound().getattr("socket_idname")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "socket_idname"))?;
         x.extract()
     }
     pub fn set_socket_idname(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("socket_idname", v)
+        self.bound().setattr(intern!(self.bound().py(), "socket_idname"), v)
     }
 }

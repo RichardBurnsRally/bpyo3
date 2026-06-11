@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,92 +22,92 @@ impl<'py> IsPropertyGroup<'py> for CyclesRenderLayerSettings<'py> {}
 impl<'py> CyclesRenderLayerSettings<'py> {
     /// Number of samples per pixel taken, divided by the maximum number of samples. To analyze adaptive sampling.
     pub fn get_pass_debug_sample_count(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("pass_debug_sample_count")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pass_debug_sample_count"))?;
         x.extract()
     }
     /// Number of samples per pixel taken, divided by the maximum number of samples. To analyze adaptive sampling.
     pub fn set_pass_debug_sample_count(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("pass_debug_sample_count", v)
+        self.bound().setattr(intern!(self.bound().py(), "pass_debug_sample_count"), v)
     }
     /// Reports time per pixel in milliseconds. Supported only on CPU render devices.
     pub fn get_pass_render_time(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("pass_render_time")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pass_render_time"))?;
         x.extract()
     }
     /// Reports time per pixel in milliseconds. Supported only on CPU render devices.
     pub fn set_pass_render_time(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("pass_render_time", v)
+        self.bound().setattr(intern!(self.bound().py(), "pass_render_time"), v)
     }
     /// Deliver direct volumetric scattering pass.
     pub fn get_use_pass_volume_direct(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_pass_volume_direct")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_pass_volume_direct"))?;
         x.extract()
     }
     /// Deliver direct volumetric scattering pass.
     pub fn set_use_pass_volume_direct(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_pass_volume_direct", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_pass_volume_direct"), v)
     }
     /// Deliver indirect volumetric scattering pass.
     pub fn get_use_pass_volume_indirect(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_pass_volume_indirect")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_pass_volume_indirect"))?;
         x.extract()
     }
     /// Deliver indirect volumetric scattering pass.
     pub fn set_use_pass_volume_indirect(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_pass_volume_indirect", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_pass_volume_indirect"), v)
     }
     /// Contribution of paths that scattered in the volume at the primary ray.
     pub fn get_use_pass_volume_scatter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_pass_volume_scatter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_pass_volume_scatter"))?;
         x.extract()
     }
     /// Contribution of paths that scattered in the volume at the primary ray.
     pub fn set_use_pass_volume_scatter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_pass_volume_scatter", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_pass_volume_scatter"), v)
     }
     /// Contribution of paths that transmitted through the volume at the primary ray.
     pub fn get_use_pass_volume_transmit(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_pass_volume_transmit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_pass_volume_transmit"))?;
         x.extract()
     }
     /// Contribution of paths that transmitted through the volume at the primary ray.
     pub fn set_use_pass_volume_transmit(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_pass_volume_transmit", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_pass_volume_transmit"), v)
     }
     /// Majorant transmittance of the volume.
     pub fn get_use_pass_volume_majorant(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_pass_volume_majorant")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_pass_volume_majorant"))?;
         x.extract()
     }
     /// Majorant transmittance of the volume.
     pub fn set_use_pass_volume_majorant(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_pass_volume_majorant", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_pass_volume_majorant"), v)
     }
     /// Pass containing shadows and light which is to be multiplied into backdrop.
     pub fn get_use_pass_shadow_catcher(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_pass_shadow_catcher")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_pass_shadow_catcher"))?;
         x.extract()
     }
     /// Pass containing shadows and light which is to be multiplied into backdrop.
     pub fn set_use_pass_shadow_catcher(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_pass_shadow_catcher", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_pass_shadow_catcher"), v)
     }
     /// Denoise the rendered image.
     pub fn get_use_denoising(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_denoising")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_denoising"))?;
         x.extract()
     }
     /// Denoise the rendered image.
     pub fn set_use_denoising(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_denoising", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_denoising"), v)
     }
     /// Store the denoising feature passes and the noisy image. The passes adapt to the denoiser selected for rendering.
     pub fn get_denoising_store_passes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("denoising_store_passes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "denoising_store_passes"))?;
         x.extract()
     }
     /// Store the denoising feature passes and the noisy image. The passes adapt to the denoiser selected for rendering.
     pub fn set_denoising_store_passes(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("denoising_store_passes", v)
+        self.bound().setattr(intern!(self.bound().py(), "denoising_store_passes"), v)
     }
 }

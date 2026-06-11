@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,21 +25,21 @@ impl<'py> IsNode<'py> for ShaderNodeBsdfPrincipled<'py> {}
 impl<'py> ShaderNodeBsdfPrincipled<'py> {
     /// Light scattering distribution on rough surface.
     pub fn get_distribution(&self) -> PyResult<ShaderNodeBsdfPrincipledDistribution> {
-        let x = self.bound().getattr("distribution")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "distribution"))?;
         x.extract()
     }
     /// Light scattering distribution on rough surface.
     pub fn set_distribution(&self, v: ShaderNodeBsdfPrincipledDistribution) -> PyResult<()> {
-        self.bound().setattr("distribution", v)
+        self.bound().setattr(intern!(self.bound().py(), "distribution"), v)
     }
     /// Method for rendering subsurface scattering.
     pub fn get_subsurface_method(&self) -> PyResult<ShaderNodeBsdfPrincipledSubsurfaceMethod> {
-        let x = self.bound().getattr("subsurface_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "subsurface_method"))?;
         x.extract()
     }
     /// Method for rendering subsurface scattering.
     pub fn set_subsurface_method(&self, v: ShaderNodeBsdfPrincipledSubsurfaceMethod) -> PyResult<()> {
-        self.bound().setattr("subsurface_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "subsurface_method"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

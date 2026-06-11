@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,47 +21,47 @@ bpy_struct!(
 );
 impl<'py> CurveProfile<'py> {
     pub fn get_preset(&self) -> PyResult<CurveProfilePreset> {
-        let x = self.bound().getattr("preset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preset"))?;
         x.extract()
     }
     pub fn set_preset(&self, v: CurveProfilePreset) -> PyResult<()> {
-        self.bound().setattr("preset", v)
+        self.bound().setattr(intern!(self.bound().py(), "preset"), v)
     }
     /// Force the path view to fit a defined boundary.
     pub fn get_use_clip(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_clip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_clip"))?;
         x.extract()
     }
     /// Force the path view to fit a defined boundary.
     pub fn set_use_clip(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_clip", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_clip"), v)
     }
     /// Sample edges with vector handles.
     pub fn get_use_sample_straight_edges(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_sample_straight_edges")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_sample_straight_edges"))?;
         x.extract()
     }
     /// Sample edges with vector handles.
     pub fn set_use_sample_straight_edges(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_sample_straight_edges", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_sample_straight_edges"), v)
     }
     /// Sample edges with even lengths.
     pub fn get_use_sample_even_lengths(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_sample_even_lengths")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_sample_even_lengths"))?;
         x.extract()
     }
     /// Sample edges with even lengths.
     pub fn set_use_sample_even_lengths(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_sample_even_lengths", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_sample_even_lengths"), v)
     }
     /// Profile control points.
     pub fn get_points(&self) -> PyResult<CurveProfilePoints<'py>> {
-        let x = self.bound().getattr("points")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "points"))?;
         x.extract()
     }
     /// Segments sampled from control points.
     pub fn get_segments(&self) -> PyResult<BpyPropCollection<'py, CurveProfilePoint<'py>>> {
-        let x = self.bound().getattr("segments")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "segments"))?;
         x.extract()
     }
     /// Refresh internal data, remove doubles and clip points.
@@ -71,7 +72,7 @@ impl<'py> CurveProfile<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
     /// Reset the curve profile grid to its clipping size.
@@ -82,7 +83,7 @@ impl<'py> CurveProfile<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("reset_view", args, None)?;
+        let result = self.bound().call_method(intern!(py, "reset_view"), args, None)?;
         Ok(())
     }
     /// Set the number of display segments and fill tables.
@@ -95,7 +96,7 @@ impl<'py> CurveProfile<'py> {
         let args = (
             totsegments,
         );
-        let result = self.bound().call_method("initialize", args, None)?;
+        let result = self.bound().call_method(intern!(py, "initialize"), args, None)?;
         Ok(())
     }
     /// Evaluate the at the given portion of the path length.
@@ -108,7 +109,7 @@ impl<'py> CurveProfile<'py> {
         let args = (
             length_portion,
         );
-        let result = self.bound().call_method("evaluate", args, None)?;
+        let result = self.bound().call_method(intern!(py, "evaluate"), args, None)?;
         Ok(result.extract()?)
     }
 }

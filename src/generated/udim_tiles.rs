@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,16 +22,16 @@ bpy_struct!(
 impl<'py> UDIMTiles<'py> {
     /// Active index in tiles array.
     pub fn get_active_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_index"))?;
         x.extract()
     }
     /// Active index in tiles array.
     pub fn set_active_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_index"), v)
     }
     /// Active Image Tile.
     pub fn get_active(&self) -> PyResult<UDIMTile<'py>> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.active: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -38,7 +39,7 @@ impl<'py> UDIMTiles<'py> {
     }
     /// Active Image Tile.
     pub fn set_active(&self, v: &UDIMTile<'py>) -> PyResult<()> {
-        self.bound().setattr("active", v)
+        self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
     /// Add a tile to the image.
     pub fn new(
@@ -53,9 +54,9 @@ impl<'py> UDIMTiles<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = label {
-            kwargs.set_item("label", v)?;
+            kwargs.set_item(intern!(py, "label"), v)?;
         }
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Get a tile based on its tile number.
@@ -68,7 +69,7 @@ impl<'py> UDIMTiles<'py> {
         let args = (
             tile_number,
         );
-        let result = self.bound().call_method("get", args, None)?;
+        let result = self.bound().call_method(intern!(py, "get"), args, None)?;
         Ok(result.extract()?)
     }
     /// Remove an image tile.
@@ -81,7 +82,7 @@ impl<'py> UDIMTiles<'py> {
         let args = (
             tile,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
 }

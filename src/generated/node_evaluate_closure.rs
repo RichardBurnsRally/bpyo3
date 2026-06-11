@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,38 +23,38 @@ impl<'py> IsNodeInternal<'py> for NodeEvaluateClosure<'py> {}
 impl<'py> IsNode<'py> for NodeEvaluateClosure<'py> {}
 impl<'py> NodeEvaluateClosure<'py> {
     pub fn get_input_items(&self) -> PyResult<NodeEvaluateClosureInputItems<'py>> {
-        let x = self.bound().getattr("input_items")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "input_items"))?;
         x.extract()
     }
     pub fn get_output_items(&self) -> PyResult<NodeEvaluateClosureOutputItems<'py>> {
-        let x = self.bound().getattr("output_items")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "output_items"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn get_active_input_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_input_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_input_index"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn set_active_input_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_input_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_input_index"), v)
     }
     /// Index of the active item.
     pub fn get_active_output_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_output_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_output_index"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn set_active_output_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_output_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_output_index"), v)
     }
     /// This node defines a closure signature that should be used by other nodes.
     pub fn get_define_signature(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("define_signature")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "define_signature"))?;
         x.extract()
     }
     /// This node defines a closure signature that should be used by other nodes.
     pub fn set_define_signature(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("define_signature", v)
+        self.bound().setattr(intern!(self.bound().py(), "define_signature"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,37 +22,37 @@ bpy_struct!(
 impl<'py> ClothSolverResult<'py> {
     /// Status of the solver iteration.
     pub fn get_status(&self) -> PyResult<HashSet<ClothSolverResultStatus>> {
-        let x = self.bound().getattr("status")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "status"))?;
         x.extract()
     }
     /// Maximum error during substeps.
     pub fn get_max_error(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("max_error")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "max_error"))?;
         x.extract()
     }
     /// Minimum error during substeps.
     pub fn get_min_error(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("min_error")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "min_error"))?;
         x.extract()
     }
     /// Average error during substeps.
     pub fn get_avg_error(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("avg_error")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "avg_error"))?;
         x.extract()
     }
     /// Maximum iterations during substeps.
     pub fn get_max_iterations(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("max_iterations")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "max_iterations"))?;
         x.extract()
     }
     /// Minimum iterations during substeps.
     pub fn get_min_iterations(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("min_iterations")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "min_iterations"))?;
         x.extract()
     }
     /// Average iterations during substeps.
     pub fn get_avg_iterations(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("avg_iterations")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "avg_iterations"))?;
         x.extract()
     }
 }

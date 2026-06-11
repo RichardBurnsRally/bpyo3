@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -137,31 +138,31 @@ bpy_struct!(
 );
 impl<'py> TextBox<'py> {
     pub fn get_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "x"))?;
         x.extract()
     }
     pub fn set_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("x", v)
+        self.bound().setattr(intern!(self.bound().py(), "x"), v)
     }
     pub fn get_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "y"))?;
         x.extract()
     }
     pub fn set_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("y", v)
+        self.bound().setattr(intern!(self.bound().py(), "y"), v)
     }
     pub fn get_width(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("width")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "width"))?;
         x.extract()
     }
     pub fn set_width(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("width", v)
+        self.bound().setattr(intern!(self.bound().py(), "width"), v)
     }
     pub fn get_height(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("height")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "height"))?;
         x.extract()
     }
     pub fn set_height(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("height", v)
+        self.bound().setattr(intern!(self.bound().py(), "height"), v)
     }
 }

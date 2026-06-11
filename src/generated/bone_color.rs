@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,21 +22,21 @@ bpy_struct!(
 impl<'py> BoneColor<'py> {
     /// Color palette to use.
     pub fn get_palette(&self) -> PyResult<BoneColorPalette> {
-        let x = self.bound().getattr("palette")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "palette"))?;
         x.extract()
     }
     /// Color palette to use.
     pub fn set_palette(&self, v: BoneColorPalette) -> PyResult<()> {
-        self.bound().setattr("palette", v)
+        self.bound().setattr(intern!(self.bound().py(), "palette"), v)
     }
     /// A color palette is user-defined, instead of using a theme-defined one.
     pub fn get_is_custom(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_custom")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_custom"))?;
         x.extract()
     }
     /// The custom bone colors, used when palette is 'CUSTOM'.
     pub fn get_custom(&self) -> PyResult<ThemeBoneColorSet<'py>> {
-        let x = self.bound().getattr("custom")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "custom"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.custom: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

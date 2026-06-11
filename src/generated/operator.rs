@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -64,11 +65,11 @@ bpy_struct!(
 );
 impl<'py> Operator<'py> {
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     pub fn get_properties(&self) -> PyResult<OperatorProperties<'py>> {
-        let x = self.bound().getattr("properties")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "properties"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.properties: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -76,64 +77,64 @@ impl<'py> Operator<'py> {
     }
     /// Operator has a set of reports (warnings and errors) from last execution.
     pub fn get_has_reports(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("has_reports")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_reports"))?;
         x.extract()
     }
     pub fn get_bl_idname(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_idname")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_idname"))?;
         x.extract()
     }
     pub fn set_bl_idname(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_idname", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_idname"), v)
     }
     pub fn get_bl_label(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_label")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_label"))?;
         x.extract()
     }
     pub fn set_bl_label(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_label", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_label"), v)
     }
     pub fn get_bl_translation_context(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_translation_context")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_translation_context"))?;
         x.extract()
     }
     pub fn set_bl_translation_context(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_translation_context", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_translation_context"), v)
     }
     pub fn get_bl_description(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_description")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_description"))?;
         x.extract()
     }
     pub fn set_bl_description(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_description", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_description"), v)
     }
     pub fn get_bl_undo_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_undo_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_undo_group"))?;
         x.extract()
     }
     pub fn set_bl_undo_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_undo_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_undo_group"), v)
     }
     /// Options for this operator type.
     pub fn get_bl_options(&self) -> PyResult<HashSet<OperatorTypeFlagItems>> {
-        let x = self.bound().getattr("bl_options")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_options"))?;
         x.extract()
     }
     /// Options for this operator type.
     pub fn set_bl_options(&self, v: HashSet<OperatorTypeFlagItems>) -> PyResult<()> {
-        self.bound().setattr("bl_options", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_options"), v)
     }
     /// Cursor to use when waiting for the user to select a location to activate the operator (when ``bl_options`` has ``DEPENDS_ON_CURSOR`` set).
     pub fn get_bl_cursor_pending(&self) -> PyResult<WindowCursorItems> {
-        let x = self.bound().getattr("bl_cursor_pending")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_cursor_pending"))?;
         x.extract()
     }
     /// Cursor to use when waiting for the user to select a location to activate the operator (when ``bl_options`` has ``DEPENDS_ON_CURSOR`` set).
     pub fn set_bl_cursor_pending(&self, v: WindowCursorItems) -> PyResult<()> {
-        self.bound().setattr("bl_cursor_pending", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_cursor_pending"), v)
     }
     pub fn get_layout(&self) -> PyResult<UILayout<'py>> {
-        let x = self.bound().getattr("layout")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "layout"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.layout: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -141,14 +142,14 @@ impl<'py> Operator<'py> {
     }
     /// Runtime options.
     pub fn get_options(&self) -> PyResult<OperatorOptions<'py>> {
-        let x = self.bound().getattr("options")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "options"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.options: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_macros(&self) -> PyResult<BpyPropCollection<'py, Macro<'py>>> {
-        let x = self.bound().getattr("macros")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "macros"))?;
         x.extract()
     }
     /// report.
@@ -163,7 +164,7 @@ impl<'py> Operator<'py> {
             type_,
             message,
         );
-        let result = self.bound().call_method("report", args, None)?;
+        let result = self.bound().call_method(intern!(py, "report"), args, None)?;
         Ok(())
     }
     /// is_repeat.
@@ -174,7 +175,7 @@ impl<'py> Operator<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("is_repeat", args, None)?;
+        let result = self.bound().call_method(intern!(py, "is_repeat"), args, None)?;
         Ok(result.extract()?)
     }
     /// Execute the operator.
@@ -187,7 +188,7 @@ impl<'py> Operator<'py> {
         let args = (
             context,
         );
-        let result = self.bound().call_method("execute", args, None)?;
+        let result = self.bound().call_method(intern!(py, "execute"), args, None)?;
         Ok(result.extract()?)
     }
     /// Check the operator settings, return True to signal a change to redraw.
@@ -200,7 +201,7 @@ impl<'py> Operator<'py> {
         let args = (
             context,
         );
-        let result = self.bound().call_method("check", args, None)?;
+        let result = self.bound().call_method(intern!(py, "check"), args, None)?;
         Ok(result.extract()?)
     }
     /// Invoke the operator.
@@ -215,7 +216,7 @@ impl<'py> Operator<'py> {
             context,
             event,
         );
-        let result = self.bound().call_method("invoke", args, None)?;
+        let result = self.bound().call_method(intern!(py, "invoke"), args, None)?;
         Ok(result.extract()?)
     }
     /// Modal operator function.
@@ -230,7 +231,7 @@ impl<'py> Operator<'py> {
             context,
             event,
         );
-        let result = self.bound().call_method("modal", args, None)?;
+        let result = self.bound().call_method(intern!(py, "modal"), args, None)?;
         Ok(result.extract()?)
     }
     /// Draw function for the operator.
@@ -243,7 +244,7 @@ impl<'py> Operator<'py> {
         let args = (
             context,
         );
-        let result = self.bound().call_method("draw", args, None)?;
+        let result = self.bound().call_method(intern!(py, "draw"), args, None)?;
         Ok(())
     }
     /// Called when the operator is canceled.
@@ -256,7 +257,7 @@ impl<'py> Operator<'py> {
         let args = (
             context,
         );
-        let result = self.bound().call_method("cancel", args, None)?;
+        let result = self.bound().call_method(intern!(py, "cancel"), args, None)?;
         Ok(())
     }
 }

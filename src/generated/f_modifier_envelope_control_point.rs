@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -118,29 +119,29 @@ bpy_struct!(
 impl<'py> FModifierEnvelopeControlPoint<'py> {
     /// Lower bound of envelope at this control-point.
     pub fn get_min(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "min"))?;
         x.extract()
     }
     /// Lower bound of envelope at this control-point.
     pub fn set_min(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("min", v)
+        self.bound().setattr(intern!(self.bound().py(), "min"), v)
     }
     /// Upper bound of envelope at this control-point.
     pub fn get_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "max"))?;
         x.extract()
     }
     /// Upper bound of envelope at this control-point.
     pub fn set_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("max", v)
+        self.bound().setattr(intern!(self.bound().py(), "max"), v)
     }
     /// Frame this control-point occurs on.
     pub fn get_frame(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frame")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame"))?;
         x.extract()
     }
     /// Frame this control-point occurs on.
     pub fn set_frame(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("frame", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame"), v)
     }
 }

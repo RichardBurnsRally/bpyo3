@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,83 +23,83 @@ impl<'py> IsFModifier<'py> for FModifierNoise<'py> {}
 impl<'py> FModifierNoise<'py> {
     /// Method of modifying the existing F-Curve.
     pub fn get_blend_type(&self) -> PyResult<FModifierNoiseBlendType> {
-        let x = self.bound().getattr("blend_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blend_type"))?;
         x.extract()
     }
     /// Method of modifying the existing F-Curve.
     pub fn set_blend_type(&self, v: FModifierNoiseBlendType) -> PyResult<()> {
-        self.bound().setattr("blend_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "blend_type"), v)
     }
     /// Scaling (in time) of the noise.
     pub fn get_scale(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scale"))?;
         x.extract()
     }
     /// Scaling (in time) of the noise.
     pub fn set_scale(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "scale"), v)
     }
     /// Amplitude of the noise - the amount that it modifies the underlying curve.
     pub fn get_strength(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("strength")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "strength"))?;
         x.extract()
     }
     /// Amplitude of the noise - the amount that it modifies the underlying curve.
     pub fn set_strength(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("strength", v)
+        self.bound().setattr(intern!(self.bound().py(), "strength"), v)
     }
     /// A random seed for the noise effect.
     pub fn get_phase(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("phase")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "phase"))?;
         x.extract()
     }
     /// A random seed for the noise effect.
     pub fn set_phase(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("phase", v)
+        self.bound().setattr(intern!(self.bound().py(), "phase"), v)
     }
     /// Time offset for the noise effect.
     pub fn get_offset(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset"))?;
         x.extract()
     }
     /// Time offset for the noise effect.
     pub fn set_offset(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset"), v)
     }
     /// Gap between successive frequencies. Depth needs to be greater than 0 for this to have an effect.
     pub fn get_lacunarity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("lacunarity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lacunarity"))?;
         x.extract()
     }
     /// Gap between successive frequencies. Depth needs to be greater than 0 for this to have an effect.
     pub fn set_lacunarity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("lacunarity", v)
+        self.bound().setattr(intern!(self.bound().py(), "lacunarity"), v)
     }
     /// Amount of high frequency detail. Depth needs to be greater than 0 for this to have an effect.
     pub fn get_roughness(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("roughness")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "roughness"))?;
         x.extract()
     }
     /// Amount of high frequency detail. Depth needs to be greater than 0 for this to have an effect.
     pub fn set_roughness(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("roughness", v)
+        self.bound().setattr(intern!(self.bound().py(), "roughness"), v)
     }
     /// Amount of fine level detail present in the noise.
     pub fn get_depth(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("depth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "depth"))?;
         x.extract()
     }
     /// Amount of fine level detail present in the noise.
     pub fn set_depth(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("depth", v)
+        self.bound().setattr(intern!(self.bound().py(), "depth"), v)
     }
     /// Use the legacy way of generating noise. Has the issue that it can produce values outside of -1/1.
     pub fn get_use_legacy_noise(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_legacy_noise")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_legacy_noise"))?;
         x.extract()
     }
     /// Use the legacy way of generating noise. Has the issue that it can produce values outside of -1/1.
     pub fn set_use_legacy_noise(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_legacy_noise", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_legacy_noise"), v)
     }
 }

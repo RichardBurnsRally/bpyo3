@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -78,16 +79,16 @@ bpy_struct!(
 impl<'py> ParticleDupliWeight<'py> {
     /// Particle instance object name.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// The number of times this object is repeated with respect to other objects.
     pub fn get_count(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("count")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "count"))?;
         x.extract()
     }
     /// The number of times this object is repeated with respect to other objects.
     pub fn set_count(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("count", v)
+        self.bound().setattr(intern!(self.bound().py(), "count"), v)
     }
 }

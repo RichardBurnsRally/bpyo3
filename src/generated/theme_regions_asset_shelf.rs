@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,17 +21,17 @@ bpy_struct!(
 );
 impl<'py> ThemeRegionsAssetShelf<'py> {
     pub fn get_back(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("back")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "back"))?;
         x.extract()
     }
     pub fn set_back(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("back", v)
+        self.bound().setattr(intern!(self.bound().py(), "back"), v)
     }
     pub fn get_header_back(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("header_back")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "header_back"))?;
         x.extract()
     }
     pub fn set_header_back(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("header_back", v)
+        self.bound().setattr(intern!(self.bound().py(), "header_back"), v)
     }
 }

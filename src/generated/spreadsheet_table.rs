@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -52,7 +53,7 @@ bpy_struct!(
 impl<'py> SpreadsheetTable<'py> {
     /// Data used to identify the table.
     pub fn get_id(&self) -> PyResult<SpreadsheetTableID<'py>> {
-        let x = self.bound().getattr("id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "id"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.id: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -60,7 +61,7 @@ impl<'py> SpreadsheetTable<'py> {
     }
     /// Columns within the table.
     pub fn get_columns(&self) -> PyResult<BpyPropCollection<'py, SpreadsheetColumn<'py>>> {
-        let x = self.bound().getattr("columns")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "columns"))?;
         x.extract()
     }
 }

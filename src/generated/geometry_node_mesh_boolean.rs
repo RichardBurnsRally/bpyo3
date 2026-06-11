@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,18 +24,18 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeMeshBoolean<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMeshBoolean<'py> {}
 impl<'py> GeometryNodeMeshBoolean<'py> {
     pub fn get_operation(&self) -> PyResult<GeometryNodeMeshBooleanOperation> {
-        let x = self.bound().getattr("operation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "operation"))?;
         x.extract()
     }
     pub fn set_operation(&self, v: GeometryNodeMeshBooleanOperation) -> PyResult<()> {
-        self.bound().setattr("operation", v)
+        self.bound().setattr(intern!(self.bound().py(), "operation"), v)
     }
     pub fn get_solver(&self) -> PyResult<GeometryNodeMeshBooleanSolver> {
-        let x = self.bound().getattr("solver")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "solver"))?;
         x.extract()
     }
     pub fn set_solver(&self, v: GeometryNodeMeshBooleanSolver) -> PyResult<()> {
-        self.bound().setattr("solver", v)
+        self.bound().setattr(intern!(self.bound().py(), "solver"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

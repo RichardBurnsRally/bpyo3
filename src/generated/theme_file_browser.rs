@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,26 +22,26 @@ bpy_struct!(
 impl<'py> ThemeFileBrowser<'py> {
     /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
-        let x = self.bound().getattr("space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "space"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.space: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_selected_file(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("selected_file")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "selected_file"))?;
         x.extract()
     }
     pub fn set_selected_file(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("selected_file", v)
+        self.bound().setattr(intern!(self.bound().py(), "selected_file"), v)
     }
     /// Overlay color on every other row.
     pub fn get_row_alternate(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("row_alternate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "row_alternate"))?;
         x.extract()
     }
     /// Overlay color on every other row.
     pub fn set_row_alternate(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("row_alternate", v)
+        self.bound().setattr(intern!(self.bound().py(), "row_alternate"), v)
     }
 }

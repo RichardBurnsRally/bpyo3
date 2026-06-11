@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,10 +21,10 @@ bpy_struct!(
 impl<'py> IsViewerPathElem<'py> for ViewerNodeViewerPathElem<'py> {}
 impl<'py> ViewerNodeViewerPathElem<'py> {
     pub fn get_node_id(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("node_id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "node_id"))?;
         x.extract()
     }
     pub fn set_node_id(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("node_id", v)
+        self.bound().setattr(intern!(self.bound().py(), "node_id"), v)
     }
 }

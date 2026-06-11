@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -51,26 +52,26 @@ bpy_struct!(
 impl<'py> NodesModifierDataBlock<'py> {
     /// Name that is mapped to the referenced data-block.
     pub fn get_id_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("id_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "id_name"))?;
         x.extract()
     }
     /// Used when the data block is not local to the current .blend file but is linked from some library.
     pub fn get_lib_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("lib_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lib_name"))?;
         x.extract()
     }
     pub fn get_id(&self) -> PyResult<Option<SomeID<'py>>> {
-        let x = self.bound().getattr("id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "id"))?;
         x.extract()
     }
     pub fn set_id<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsID<'py>,
     {
-        self.bound().setattr("id", v.map(|x| x.bound()))
+        self.bound().setattr(intern!(self.bound().py(), "id"), v.map(|x| x.bound()))
     }
     pub fn get_id_type(&self) -> PyResult<IdTypeItems> {
-        let x = self.bound().getattr("id_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "id_type"))?;
         x.extract()
     }
 }

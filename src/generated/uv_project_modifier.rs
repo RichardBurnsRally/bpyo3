@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,61 +23,61 @@ impl<'py> IsModifier<'py> for UVProjectModifier<'py> {}
 impl<'py> UVProjectModifier<'py> {
     /// UV map name.
     pub fn get_uv_layer(&self) -> PyResult<String> {
-        let x = self.bound().getattr("uv_layer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "uv_layer"))?;
         x.extract()
     }
     /// UV map name.
     pub fn set_uv_layer(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("uv_layer", v)
+        self.bound().setattr(intern!(self.bound().py(), "uv_layer"), v)
     }
     /// Number of projectors to use.
     pub fn get_projector_count(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("projector_count")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "projector_count"))?;
         x.extract()
     }
     /// Number of projectors to use.
     pub fn set_projector_count(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("projector_count", v)
+        self.bound().setattr(intern!(self.bound().py(), "projector_count"), v)
     }
     pub fn get_projectors(&self) -> PyResult<BpyPropCollection<'py, UVProjector<'py>>> {
-        let x = self.bound().getattr("projectors")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "projectors"))?;
         x.extract()
     }
     /// Horizontal aspect ratio (only used for camera projectors).
     pub fn get_aspect_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("aspect_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "aspect_x"))?;
         x.extract()
     }
     /// Horizontal aspect ratio (only used for camera projectors).
     pub fn set_aspect_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("aspect_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "aspect_x"), v)
     }
     /// Vertical aspect ratio (only used for camera projectors).
     pub fn get_aspect_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("aspect_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "aspect_y"))?;
         x.extract()
     }
     /// Vertical aspect ratio (only used for camera projectors).
     pub fn set_aspect_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("aspect_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "aspect_y"), v)
     }
     /// Horizontal scale (only used for camera projectors).
     pub fn get_scale_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("scale_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scale_x"))?;
         x.extract()
     }
     /// Horizontal scale (only used for camera projectors).
     pub fn set_scale_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("scale_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "scale_x"), v)
     }
     /// Vertical scale (only used for camera projectors).
     pub fn get_scale_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("scale_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scale_y"))?;
         x.extract()
     }
     /// Vertical scale (only used for camera projectors).
     pub fn set_scale_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("scale_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "scale_y"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for UVProjectModifier<'py> {

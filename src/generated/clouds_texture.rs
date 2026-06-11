@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,54 +24,54 @@ impl<'py> IsID<'py> for CloudsTexture<'py> {}
 impl<'py> CloudsTexture<'py> {
     /// Scaling for noise input.
     pub fn get_noise_scale(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("noise_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "noise_scale"))?;
         x.extract()
     }
     /// Scaling for noise input.
     pub fn set_noise_scale(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("noise_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "noise_scale"), v)
     }
     /// Depth of the cloud calculation.
     pub fn get_noise_depth(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("noise_depth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "noise_depth"))?;
         x.extract()
     }
     /// Depth of the cloud calculation.
     pub fn set_noise_depth(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("noise_depth", v)
+        self.bound().setattr(intern!(self.bound().py(), "noise_depth"), v)
     }
     /// Noise basis used for turbulence.
     pub fn get_noise_basis(&self) -> PyResult<CloudsTextureNoiseBasis> {
-        let x = self.bound().getattr("noise_basis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "noise_basis"))?;
         x.extract()
     }
     /// Noise basis used for turbulence.
     pub fn set_noise_basis(&self, v: CloudsTextureNoiseBasis) -> PyResult<()> {
-        self.bound().setattr("noise_basis", v)
+        self.bound().setattr(intern!(self.bound().py(), "noise_basis"), v)
     }
     pub fn get_noise_type(&self) -> PyResult<CloudsTextureNoiseType> {
-        let x = self.bound().getattr("noise_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "noise_type"))?;
         x.extract()
     }
     pub fn set_noise_type(&self, v: CloudsTextureNoiseType) -> PyResult<()> {
-        self.bound().setattr("noise_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "noise_type"), v)
     }
     /// Determine whether Noise returns grayscale or RGB values.
     pub fn get_cloud_type(&self) -> PyResult<CloudsTextureCloudType> {
-        let x = self.bound().getattr("cloud_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cloud_type"))?;
         x.extract()
     }
     /// Determine whether Noise returns grayscale or RGB values.
     pub fn set_cloud_type(&self, v: CloudsTextureCloudType) -> PyResult<()> {
-        self.bound().setattr("cloud_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "cloud_type"), v)
     }
     /// Size of derivative offset used for calculating normal.
     pub fn get_nabla(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("nabla")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "nabla"))?;
         x.extract()
     }
     /// Size of derivative offset used for calculating normal.
     pub fn set_nabla(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("nabla", v)
+        self.bound().setattr(intern!(self.bound().py(), "nabla"), v)
     }
 }

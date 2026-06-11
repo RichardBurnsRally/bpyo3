@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,212 +23,212 @@ impl<'py> IsModifier<'py> for BevelModifier<'py> {}
 impl<'py> BevelModifier<'py> {
     /// Bevel amount.
     pub fn get_width(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("width")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "width"))?;
         x.extract()
     }
     /// Bevel amount.
     pub fn set_width(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("width", v)
+        self.bound().setattr(intern!(self.bound().py(), "width"), v)
     }
     /// Bevel amount for percentage method.
     pub fn get_width_pct(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("width_pct")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "width_pct"))?;
         x.extract()
     }
     /// Bevel amount for percentage method.
     pub fn set_width_pct(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("width_pct", v)
+        self.bound().setattr(intern!(self.bound().py(), "width_pct"), v)
     }
     /// Number of segments for round edges/verts.
     pub fn get_segments(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("segments")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "segments"))?;
         x.extract()
     }
     /// Number of segments for round edges/verts.
     pub fn set_segments(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("segments", v)
+        self.bound().setattr(intern!(self.bound().py(), "segments"), v)
     }
     /// Affect edges or vertices.
     pub fn get_affect(&self) -> PyResult<BevelModifierAffect> {
-        let x = self.bound().getattr("affect")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "affect"))?;
         x.extract()
     }
     /// Affect edges or vertices.
     pub fn set_affect(&self, v: BevelModifierAffect) -> PyResult<()> {
-        self.bound().setattr("affect", v)
+        self.bound().setattr(intern!(self.bound().py(), "affect"), v)
     }
     pub fn get_limit_method(&self) -> PyResult<BevelModifierLimitMethod> {
-        let x = self.bound().getattr("limit_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "limit_method"))?;
         x.extract()
     }
     pub fn set_limit_method(&self, v: BevelModifierLimitMethod) -> PyResult<()> {
-        self.bound().setattr("limit_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "limit_method"), v)
     }
     /// Attribute name for edge weight.
     pub fn get_edge_weight(&self) -> PyResult<String> {
-        let x = self.bound().getattr("edge_weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "edge_weight"))?;
         x.extract()
     }
     /// Attribute name for edge weight.
     pub fn set_edge_weight(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("edge_weight", v)
+        self.bound().setattr(intern!(self.bound().py(), "edge_weight"), v)
     }
     /// Attribute name for vertex weight.
     pub fn get_vertex_weight(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_weight"))?;
         x.extract()
     }
     /// Attribute name for vertex weight.
     pub fn set_vertex_weight(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_weight", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_weight"), v)
     }
     /// Angle above which to bevel edges.
     pub fn get_angle_limit(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("angle_limit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "angle_limit"))?;
         x.extract()
     }
     /// Angle above which to bevel edges.
     pub fn set_angle_limit(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("angle_limit", v)
+        self.bound().setattr(intern!(self.bound().py(), "angle_limit"), v)
     }
     /// Vertex group name.
     pub fn get_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group"))?;
         x.extract()
     }
     /// Vertex group name.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group"), v)
     }
     /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_vertex_group"))?;
         x.extract()
     }
     /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_vertex_group"), v)
     }
     /// Clamp the width to avoid overlap.
     pub fn get_use_clamp_overlap(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_clamp_overlap")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_clamp_overlap"))?;
         x.extract()
     }
     /// Clamp the width to avoid overlap.
     pub fn set_use_clamp_overlap(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_clamp_overlap", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_clamp_overlap"), v)
     }
     /// What distance Width measures.
     pub fn get_offset_type(&self) -> PyResult<BevelModifierOffsetType> {
-        let x = self.bound().getattr("offset_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset_type"))?;
         x.extract()
     }
     /// What distance Width measures.
     pub fn set_offset_type(&self, v: BevelModifierOffsetType) -> PyResult<()> {
-        self.bound().setattr("offset_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset_type"), v)
     }
     /// The type of shape used to rebuild a beveled section.
     pub fn get_profile_type(&self) -> PyResult<BevelModifierProfileType> {
-        let x = self.bound().getattr("profile_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "profile_type"))?;
         x.extract()
     }
     /// The type of shape used to rebuild a beveled section.
     pub fn set_profile_type(&self, v: BevelModifierProfileType) -> PyResult<()> {
-        self.bound().setattr("profile_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "profile_type"), v)
     }
     /// The profile shape (0.5 = round).
     pub fn get_profile(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("profile")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "profile"))?;
         x.extract()
     }
     /// The profile shape (0.5 = round).
     pub fn set_profile(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("profile", v)
+        self.bound().setattr(intern!(self.bound().py(), "profile"), v)
     }
     /// Material index of generated faces, -1 for automatic.
     pub fn get_material(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("material")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "material"))?;
         x.extract()
     }
     /// Material index of generated faces, -1 for automatic.
     pub fn set_material(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("material", v)
+        self.bound().setattr(intern!(self.bound().py(), "material"), v)
     }
     /// Prefer sliding along edges to having even widths.
     pub fn get_loop_slide(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("loop_slide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "loop_slide"))?;
         x.extract()
     }
     /// Prefer sliding along edges to having even widths.
     pub fn set_loop_slide(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("loop_slide", v)
+        self.bound().setattr(intern!(self.bound().py(), "loop_slide"), v)
     }
     /// Mark Seams along beveled edges.
     pub fn get_mark_seam(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("mark_seam")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mark_seam"))?;
         x.extract()
     }
     /// Mark Seams along beveled edges.
     pub fn set_mark_seam(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("mark_seam", v)
+        self.bound().setattr(intern!(self.bound().py(), "mark_seam"), v)
     }
     /// Mark beveled edges as sharp.
     pub fn get_mark_sharp(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("mark_sharp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mark_sharp"))?;
         x.extract()
     }
     /// Mark beveled edges as sharp.
     pub fn set_mark_sharp(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("mark_sharp", v)
+        self.bound().setattr(intern!(self.bound().py(), "mark_sharp"), v)
     }
     /// Match normals of new faces to adjacent faces.
     pub fn get_harden_normals(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("harden_normals")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "harden_normals"))?;
         x.extract()
     }
     /// Match normals of new faces to adjacent faces.
     pub fn set_harden_normals(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("harden_normals", v)
+        self.bound().setattr(intern!(self.bound().py(), "harden_normals"), v)
     }
     /// Whether to set face strength, and which faces to set it on.
     pub fn get_face_strength_mode(&self) -> PyResult<BevelModifierFaceStrengthMode> {
-        let x = self.bound().getattr("face_strength_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "face_strength_mode"))?;
         x.extract()
     }
     /// Whether to set face strength, and which faces to set it on.
     pub fn set_face_strength_mode(&self, v: BevelModifierFaceStrengthMode) -> PyResult<()> {
-        self.bound().setattr("face_strength_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "face_strength_mode"), v)
     }
     /// Pattern to use for outside of miters.
     pub fn get_miter_outer(&self) -> PyResult<BevelModifierMiterOuter> {
-        let x = self.bound().getattr("miter_outer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "miter_outer"))?;
         x.extract()
     }
     /// Pattern to use for outside of miters.
     pub fn set_miter_outer(&self, v: BevelModifierMiterOuter) -> PyResult<()> {
-        self.bound().setattr("miter_outer", v)
+        self.bound().setattr(intern!(self.bound().py(), "miter_outer"), v)
     }
     /// Pattern to use for inside of miters.
     pub fn get_miter_inner(&self) -> PyResult<BevelModifierMiterInner> {
-        let x = self.bound().getattr("miter_inner")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "miter_inner"))?;
         x.extract()
     }
     /// Pattern to use for inside of miters.
     pub fn set_miter_inner(&self, v: BevelModifierMiterInner) -> PyResult<()> {
-        self.bound().setattr("miter_inner", v)
+        self.bound().setattr(intern!(self.bound().py(), "miter_inner"), v)
     }
     /// Spread distance for inner miter arcs.
     pub fn get_spread(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("spread")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "spread"))?;
         x.extract()
     }
     /// Spread distance for inner miter arcs.
     pub fn set_spread(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("spread", v)
+        self.bound().setattr(intern!(self.bound().py(), "spread"), v)
     }
     /// The path for the custom profile.
     pub fn get_custom_profile(&self) -> PyResult<CurveProfile<'py>> {
-        let x = self.bound().getattr("custom_profile")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "custom_profile"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.custom_profile: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -235,12 +236,12 @@ impl<'py> BevelModifier<'py> {
     }
     /// The method to use to create the mesh at intersections.
     pub fn get_vmesh_method(&self) -> PyResult<BevelModifierVmeshMethod> {
-        let x = self.bound().getattr("vmesh_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vmesh_method"))?;
         x.extract()
     }
     /// The method to use to create the mesh at intersections.
     pub fn set_vmesh_method(&self, v: BevelModifierVmeshMethod) -> PyResult<()> {
-        self.bound().setattr("vmesh_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "vmesh_method"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for BevelModifier<'py> {

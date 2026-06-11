@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -32,9 +33,9 @@ impl<'py> NlaStripFCurves<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = index {
-            kwargs.set_item("index", v)?;
+            kwargs.set_item(intern!(py, "index"), v)?;
         }
-        let result = self.bound().call_method("find", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "find"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

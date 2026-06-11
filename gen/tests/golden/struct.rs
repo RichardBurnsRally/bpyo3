@@ -5,23 +5,23 @@ bpy_struct!(
 impl<'py> Widget<'py> {
     /// Where it is.
     pub fn get_location(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "location"))?;
         x.extract()
     }
     /// Where it is.
     pub fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("location", v)
+        self.bound().setattr(intern!(self.bound().py(), "location"), v)
     }
     pub fn get_count(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("count")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "count"))?;
         x.extract()
     }
     pub fn get_type(&self) -> PyResult<String> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     pub fn get_thing(&self) -> PyResult<SomeThing<'py>> {
-        let x = self.bound().getattr("thing")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "thing"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.thing: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -31,17 +31,17 @@ impl<'py> Widget<'py> {
     where
         T: IsThing<'py>,
     {
-        self.bound().setattr("thing", v.bound())
+        self.bound().setattr(intern!(self.bound().py(), "thing"), v.bound())
     }
     pub fn get_gadget(&self) -> PyResult<Option<Gadget<'py>>> {
-        let x = self.bound().getattr("gadget")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gadget"))?;
         x.extract()
     }
     pub fn set_gadget(&self, v: Option<&Gadget<'py>>) -> PyResult<()> {
-        self.bound().setattr("gadget", v)
+        self.bound().setattr(intern!(self.bound().py(), "gadget"), v)
     }
     pub fn get_gadgets(&self) -> PyResult<BpyPropCollection<'py, Gadget<'py>>> {
-        let x = self.bound().getattr("gadgets")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gadgets"))?;
         x.extract()
     }
     /// Frob the widget.
@@ -61,9 +61,9 @@ impl<'py> Widget<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = strength {
-            kwargs.set_item("strength", v)?;
+            kwargs.set_item(intern!(py, "strength"), v)?;
         }
-        let result = self.bound().call_method("frob", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "frob"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

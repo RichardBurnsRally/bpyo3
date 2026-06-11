@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -65,29 +66,29 @@ bpy_struct!(
 impl<'py> MaterialSlot<'py> {
     /// Link material to object or the object's data.
     pub fn get_link(&self) -> PyResult<MaterialSlotLink> {
-        let x = self.bound().getattr("link")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "link"))?;
         x.extract()
     }
     /// Link material to object or the object's data.
     pub fn set_link(&self, v: MaterialSlotLink) -> PyResult<()> {
-        self.bound().setattr("link", v)
+        self.bound().setattr(intern!(self.bound().py(), "link"), v)
     }
     /// Material data-block used by this material slot.
     pub fn get_material(&self) -> PyResult<Option<Material<'py>>> {
-        let x = self.bound().getattr("material")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "material"))?;
         x.extract()
     }
     /// Material data-block used by this material slot.
     pub fn set_material(&self, v: Option<&Material<'py>>) -> PyResult<()> {
-        self.bound().setattr("material", v)
+        self.bound().setattr(intern!(self.bound().py(), "material"), v)
     }
     pub fn get_slot_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("slot_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "slot_index"))?;
         x.extract()
     }
     /// Material slot name.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
 }

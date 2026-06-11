@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -77,21 +78,21 @@ bpy_struct!(
 impl<'py> IsPropertyGroup<'py> for SelectionSet<'py> {}
 impl<'py> SelectionSet<'py> {
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     pub fn get_bone_ids(&self) -> PyResult<BpyPropCollection<'py, SelectionEntry<'py>>> {
-        let x = self.bound().getattr("bone_ids")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bone_ids"))?;
         x.extract()
     }
     pub fn get_is_selected(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_selected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_selected"))?;
         x.extract()
     }
     pub fn set_is_selected(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_selected", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_selected"), v)
     }
 }

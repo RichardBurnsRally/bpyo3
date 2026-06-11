@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,11 +21,11 @@ bpy_struct!(
 );
 impl<'py> PaletteColors<'py> {
     pub fn get_active(&self) -> PyResult<Option<PaletteColor<'py>>> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     pub fn set_active(&self, v: Option<&PaletteColor<'py>>) -> PyResult<()> {
-        self.bound().setattr("active", v)
+        self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
     /// Add a new color to the palette.
     pub fn new(
@@ -34,7 +35,7 @@ impl<'py> PaletteColors<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("new", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new"), args, None)?;
         Ok(result.extract()?)
     }
     /// Remove a color from the palette.
@@ -47,7 +48,7 @@ impl<'py> PaletteColors<'py> {
         let args = (
             color,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
     /// Remove all colors from the palette.
@@ -58,7 +59,7 @@ impl<'py> PaletteColors<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("clear", args, None)?;
+        let result = self.bound().call_method(intern!(py, "clear"), args, None)?;
         Ok(())
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -149,72 +150,72 @@ impl<'py> IsID<'py> for Lattice<'py> {}
 impl<'py> Lattice<'py> {
     /// Points in U direction (cannot be changed when there are shape keys).
     pub fn get_points_u(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("points_u")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "points_u"))?;
         x.extract()
     }
     /// Points in U direction (cannot be changed when there are shape keys).
     pub fn set_points_u(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("points_u", v)
+        self.bound().setattr(intern!(self.bound().py(), "points_u"), v)
     }
     /// Points in V direction (cannot be changed when there are shape keys).
     pub fn get_points_v(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("points_v")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "points_v"))?;
         x.extract()
     }
     /// Points in V direction (cannot be changed when there are shape keys).
     pub fn set_points_v(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("points_v", v)
+        self.bound().setattr(intern!(self.bound().py(), "points_v"), v)
     }
     /// Points in W direction (cannot be changed when there are shape keys).
     pub fn get_points_w(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("points_w")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "points_w"))?;
         x.extract()
     }
     /// Points in W direction (cannot be changed when there are shape keys).
     pub fn set_points_w(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("points_w", v)
+        self.bound().setattr(intern!(self.bound().py(), "points_w"), v)
     }
     pub fn get_interpolation_type_u(&self) -> PyResult<LatticeInterpolationTypeU> {
-        let x = self.bound().getattr("interpolation_type_u")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "interpolation_type_u"))?;
         x.extract()
     }
     pub fn set_interpolation_type_u(&self, v: LatticeInterpolationTypeU) -> PyResult<()> {
-        self.bound().setattr("interpolation_type_u", v)
+        self.bound().setattr(intern!(self.bound().py(), "interpolation_type_u"), v)
     }
     pub fn get_interpolation_type_v(&self) -> PyResult<LatticeInterpolationTypeV> {
-        let x = self.bound().getattr("interpolation_type_v")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "interpolation_type_v"))?;
         x.extract()
     }
     pub fn set_interpolation_type_v(&self, v: LatticeInterpolationTypeV) -> PyResult<()> {
-        self.bound().setattr("interpolation_type_v", v)
+        self.bound().setattr(intern!(self.bound().py(), "interpolation_type_v"), v)
     }
     pub fn get_interpolation_type_w(&self) -> PyResult<LatticeInterpolationTypeW> {
-        let x = self.bound().getattr("interpolation_type_w")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "interpolation_type_w"))?;
         x.extract()
     }
     pub fn set_interpolation_type_w(&self, v: LatticeInterpolationTypeW) -> PyResult<()> {
-        self.bound().setattr("interpolation_type_w", v)
+        self.bound().setattr(intern!(self.bound().py(), "interpolation_type_w"), v)
     }
     /// Only display and take into account the outer vertices.
     pub fn get_use_outside(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_outside")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_outside"))?;
         x.extract()
     }
     /// Only display and take into account the outer vertices.
     pub fn set_use_outside(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_outside", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_outside"), v)
     }
     /// Vertex group to apply the influence of the lattice.
     pub fn get_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group"))?;
         x.extract()
     }
     /// Vertex group to apply the influence of the lattice.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group"), v)
     }
     pub fn get_shape_keys(&self) -> PyResult<Key<'py>> {
-        let x = self.bound().getattr("shape_keys")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shape_keys"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.shape_keys: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -222,17 +223,17 @@ impl<'py> Lattice<'py> {
     }
     /// Points of the lattice.
     pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, LatticePoint<'py>>> {
-        let x = self.bound().getattr("points")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "points"))?;
         x.extract()
     }
     /// True when used in editmode.
     pub fn get_is_editmode(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_editmode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_editmode"))?;
         x.extract()
     }
     /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
-        let x = self.bound().getattr("animation_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -251,9 +252,9 @@ impl<'py> Lattice<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = shape_keys {
-            kwargs.set_item("shape_keys", v)?;
+            kwargs.set_item(intern!(py, "shape_keys"), v)?;
         }
-        let result = self.bound().call_method("transform", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "transform"), args, Some(&kwargs))?;
         Ok(())
     }
     /// update_gpu_tag.
@@ -264,7 +265,7 @@ impl<'py> Lattice<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update_gpu_tag", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update_gpu_tag"), args, None)?;
         Ok(())
     }
     /// unit_test_compare.
@@ -279,12 +280,12 @@ impl<'py> Lattice<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = lattice {
-            kwargs.set_item("lattice", v)?;
+            kwargs.set_item(intern!(py, "lattice"), v)?;
         }
         if let Some(v) = threshold {
-            kwargs.set_item("threshold", v)?;
+            kwargs.set_item(intern!(py, "threshold"), v)?;
         }
-        let result = self.bound().call_method("unit_test_compare", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "unit_test_compare"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

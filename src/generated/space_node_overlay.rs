@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,74 +22,74 @@ bpy_struct!(
 impl<'py> SpaceNodeOverlay<'py> {
     /// Display overlays like colored or dashed wires.
     pub fn get_show_overlays(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_overlays")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_overlays"))?;
         x.extract()
     }
     /// Display overlays like colored or dashed wires.
     pub fn set_show_overlays(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_overlays", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_overlays"), v)
     }
     /// Color node links based on their connected sockets.
     pub fn get_show_wire_color(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_wire_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_wire_color"))?;
         x.extract()
     }
     /// Color node links based on their connected sockets.
     pub fn set_show_wire_color(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_wire_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_wire_color"), v)
     }
     /// Label reroute nodes based on the label of connected reroute nodes.
     pub fn get_show_reroute_auto_labels(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_reroute_auto_labels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_reroute_auto_labels"))?;
         x.extract()
     }
     /// Label reroute nodes based on the label of connected reroute nodes.
     pub fn set_show_reroute_auto_labels(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_reroute_auto_labels", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_reroute_auto_labels"), v)
     }
     /// Display each node's last execution time.
     pub fn get_show_timing(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_timing")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_timing"))?;
         x.extract()
     }
     /// Display each node's last execution time.
     pub fn set_show_timing(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_timing", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_timing"), v)
     }
     /// Display breadcrumbs for the editor's context.
     pub fn get_show_context_path(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_context_path")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_context_path"))?;
         x.extract()
     }
     /// Display breadcrumbs for the editor's context.
     pub fn set_show_context_path(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_context_path", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_context_path"), v)
     }
     /// Show when nodes are using named attributes.
     pub fn get_show_named_attributes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_named_attributes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_named_attributes"))?;
         x.extract()
     }
     /// Show when nodes are using named attributes.
     pub fn set_show_named_attributes(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_named_attributes", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_named_attributes"), v)
     }
     /// Display each node's preview if node is toggled.
     pub fn get_show_previews(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_previews")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_previews"))?;
         x.extract()
     }
     /// Display each node's preview if node is toggled.
     pub fn set_show_previews(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_previews", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_previews"), v)
     }
     /// Preview shape used by the node previews.
     pub fn get_preview_shape(&self) -> PyResult<SpaceNodeOverlayPreviewShape> {
-        let x = self.bound().getattr("preview_shape")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preview_shape"))?;
         x.extract()
     }
     /// Preview shape used by the node previews.
     pub fn set_preview_shape(&self, v: SpaceNodeOverlayPreviewShape) -> PyResult<()> {
-        self.bound().setattr("preview_shape", v)
+        self.bound().setattr(intern!(self.bound().py(), "preview_shape"), v)
     }
 }

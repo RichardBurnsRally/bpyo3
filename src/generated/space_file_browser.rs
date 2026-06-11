@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,52 +22,52 @@ bpy_struct!(
 impl<'py> IsSpace<'py> for SpaceFileBrowser<'py> {}
 impl<'py> SpaceFileBrowser<'py> {
     pub fn get_show_region_toolbar(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_toolbar")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_toolbar"))?;
         x.extract()
     }
     pub fn set_show_region_toolbar(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_toolbar", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_toolbar"), v)
     }
     pub fn get_show_region_tool_props(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_tool_props")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_tool_props"))?;
         x.extract()
     }
     pub fn set_show_region_tool_props(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_tool_props", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_tool_props"), v)
     }
     pub fn get_show_region_ui(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_ui")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_ui"))?;
         x.extract()
     }
     pub fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_ui", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_ui"), v)
     }
     /// Type of the File Editor view (regular file browsing or asset browsing).
     pub fn get_browse_mode(&self) -> PyResult<SpaceFileBrowseModeItems> {
-        let x = self.bound().getattr("browse_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "browse_mode"))?;
         x.extract()
     }
     /// Type of the File Editor view (regular file browsing or asset browsing).
     pub fn set_browse_mode(&self, v: SpaceFileBrowseModeItems) -> PyResult<()> {
-        self.bound().setattr("browse_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "browse_mode"), v)
     }
     /// Parameters and Settings for the Filebrowser.
     pub fn get_params(&self) -> PyResult<FileSelectParams<'py>> {
-        let x = self.bound().getattr("params")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "params"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.params: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_active_operator(&self) -> PyResult<Operator<'py>> {
-        let x = self.bound().getattr("active_operator")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_operator"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.active_operator: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_operator(&self) -> PyResult<Operator<'py>> {
-        let x = self.bound().getattr("operator")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "operator"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.operator: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -74,65 +75,65 @@ impl<'py> SpaceFileBrowser<'py> {
     }
     /// System's folders (usually root, available hard drives, etc).
     pub fn get_system_folders(&self) -> PyResult<BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>> {
-        let x = self.bound().getattr("system_folders")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "system_folders"))?;
         x.extract()
     }
     /// Index of active system folder (-1 if none).
     pub fn get_system_folders_active(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("system_folders_active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "system_folders_active"))?;
         x.extract()
     }
     /// Index of active system folder (-1 if none).
     pub fn set_system_folders_active(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("system_folders_active", v)
+        self.bound().setattr(intern!(self.bound().py(), "system_folders_active"), v)
     }
     /// System's bookmarks.
     pub fn get_system_bookmarks(&self) -> PyResult<BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>> {
-        let x = self.bound().getattr("system_bookmarks")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "system_bookmarks"))?;
         x.extract()
     }
     /// Index of active system bookmark (-1 if none).
     pub fn get_system_bookmarks_active(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("system_bookmarks_active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "system_bookmarks_active"))?;
         x.extract()
     }
     /// Index of active system bookmark (-1 if none).
     pub fn set_system_bookmarks_active(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("system_bookmarks_active", v)
+        self.bound().setattr(intern!(self.bound().py(), "system_bookmarks_active"), v)
     }
     /// User's bookmarks.
     pub fn get_bookmarks(&self) -> PyResult<Option<BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>>> {
-        let x = self.bound().getattr("bookmarks")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bookmarks"))?;
         x.extract()
     }
     /// User's bookmarks.
     pub fn set_bookmarks(&self, v: Option<&BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>>) -> PyResult<()> {
-        self.bound().setattr("bookmarks", v)
+        self.bound().setattr(intern!(self.bound().py(), "bookmarks"), v)
     }
     /// Index of active bookmark (-1 if none).
     pub fn get_bookmarks_active(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("bookmarks_active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bookmarks_active"))?;
         x.extract()
     }
     /// Index of active bookmark (-1 if none).
     pub fn set_bookmarks_active(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("bookmarks_active", v)
+        self.bound().setattr(intern!(self.bound().py(), "bookmarks_active"), v)
     }
     pub fn get_recent_folders(&self) -> PyResult<Option<BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>>> {
-        let x = self.bound().getattr("recent_folders")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "recent_folders"))?;
         x.extract()
     }
     pub fn set_recent_folders(&self, v: Option<&BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>>) -> PyResult<()> {
-        self.bound().setattr("recent_folders", v)
+        self.bound().setattr(intern!(self.bound().py(), "recent_folders"), v)
     }
     /// Index of active recent folder (-1 if none).
     pub fn get_recent_folders_active(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("recent_folders_active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "recent_folders_active"))?;
         x.extract()
     }
     /// Index of active recent folder (-1 if none).
     pub fn set_recent_folders_active(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("recent_folders_active", v)
+        self.bound().setattr(intern!(self.bound().py(), "recent_folders_active"), v)
     }
     /// Activate and select the asset entry that represents the given ID.
     pub fn activate_asset_by_id<T0>(
@@ -149,9 +150,9 @@ impl<'py> SpaceFileBrowser<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = deferred {
-            kwargs.set_item("deferred", v)?;
+            kwargs.set_item(intern!(py, "deferred"), v)?;
         }
-        let result = self.bound().call_method("activate_asset_by_id", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "activate_asset_by_id"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Set active file and add to selection based on relative path to current File Browser directory.
@@ -165,9 +166,9 @@ impl<'py> SpaceFileBrowser<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = relative_path {
-            kwargs.set_item("relative_path", v)?;
+            kwargs.set_item(intern!(py, "relative_path"), v)?;
         }
-        let result = self.bound().call_method("activate_file_by_relative_path", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "activate_file_by_relative_path"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Deselect all files.
@@ -178,7 +179,7 @@ impl<'py> SpaceFileBrowser<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("deselect_all", args, None)?;
+        let result = self.bound().call_method(intern!(py, "deselect_all"), args, None)?;
         Ok(())
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,34 +22,34 @@ bpy_struct!(
 impl<'py> BoneCollections<'py> {
     /// Armature's active bone collection.
     pub fn get_active(&self) -> PyResult<Option<BoneCollection<'py>>> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// Armature's active bone collection.
     pub fn set_active(&self, v: Option<&BoneCollection<'py>>) -> PyResult<()> {
-        self.bound().setattr("active", v)
+        self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
     /// The index of the Armature's active bone collection; -1 when there is no active collection. Note that this is indexing the underlying array of bone collections, which may not be in the order you expect. Root collections are listed first, and siblings are always sequential. Apart from that, bone collections can be in any order, and thus incrementing or decrementing this index can make the active bone collection jump around in unexpected ways. For a more predictable interface, use ``active`` or ``active_name``..
     pub fn get_active_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_index"))?;
         x.extract()
     }
     /// The index of the Armature's active bone collection; -1 when there is no active collection. Note that this is indexing the underlying array of bone collections, which may not be in the order you expect. Root collections are listed first, and siblings are always sequential. Apart from that, bone collections can be in any order, and thus incrementing or decrementing this index can make the active bone collection jump around in unexpected ways. For a more predictable interface, use ``active`` or ``active_name``..
     pub fn set_active_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_index"), v)
     }
     /// The name of the Armature's active bone collection; empty when there is no active collection.
     pub fn get_active_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("active_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_name"))?;
         x.extract()
     }
     /// The name of the Armature's active bone collection; empty when there is no active collection.
     pub fn set_active_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("active_name", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_name"), v)
     }
     /// Read-only flag that indicates there is at least one bone collection marked as 'solo'.
     pub fn get_is_solo_active(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_solo_active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_solo_active"))?;
         x.extract()
     }
     /// Add a new empty bone collection to the armature.
@@ -64,9 +65,9 @@ impl<'py> BoneCollections<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = parent {
-            kwargs.set_item("parent", v)?;
+            kwargs.set_item(intern!(py, "parent"), v)?;
         }
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Remove the bone collection from the armature. If this bone collection has any children, they will be reassigned to their grandparent; in other words, the children will take the place of the removed bone collection..
@@ -79,7 +80,7 @@ impl<'py> BoneCollections<'py> {
         let args = (
             bone_collection,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
     /// Move a bone collection to a different position in the collection list. This can only be used to reorder siblings, and not to change parent-child relationships..
@@ -94,7 +95,7 @@ impl<'py> BoneCollections<'py> {
             from_index,
             to_index,
         );
-        let result = self.bound().call_method("move", args, None)?;
+        let result = self.bound().call_method(intern!(py, "move"), args, None)?;
         Ok(())
     }
 }

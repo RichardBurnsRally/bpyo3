@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,88 +24,88 @@ impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_2DTransform<'py
 impl<'py> LineStyleGeometryModifier_2DTransform<'py> {
     /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Enable or disable this modifier during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use"))?;
         x.extract()
     }
     /// Enable or disable this modifier during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use", v)
+        self.bound().setattr(intern!(self.bound().py(), "use"), v)
     }
     /// True if the modifier tab is expanded.
     pub fn get_expanded(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("expanded")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "expanded"))?;
         x.extract()
     }
     /// True if the modifier tab is expanded.
     pub fn set_expanded(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("expanded", v)
+        self.bound().setattr(intern!(self.bound().py(), "expanded"), v)
     }
     /// Pivot of scaling and rotation operations.
     pub fn get_pivot(&self) -> PyResult<LineStyleGeometryModifier_2DTransformPivot> {
-        let x = self.bound().getattr("pivot")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pivot"))?;
         x.extract()
     }
     /// Pivot of scaling and rotation operations.
     pub fn set_pivot(&self, v: LineStyleGeometryModifier_2DTransformPivot) -> PyResult<()> {
-        self.bound().setattr("pivot", v)
+        self.bound().setattr(intern!(self.bound().py(), "pivot"), v)
     }
     /// Scaling factor that is applied along the X axis.
     pub fn get_scale_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("scale_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scale_x"))?;
         x.extract()
     }
     /// Scaling factor that is applied along the X axis.
     pub fn set_scale_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("scale_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "scale_x"), v)
     }
     /// Scaling factor that is applied along the Y axis.
     pub fn get_scale_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("scale_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scale_y"))?;
         x.extract()
     }
     /// Scaling factor that is applied along the Y axis.
     pub fn set_scale_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("scale_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "scale_y"), v)
     }
     /// Rotation angle.
     pub fn get_angle(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("angle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "angle"))?;
         x.extract()
     }
     /// Rotation angle.
     pub fn set_angle(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("angle", v)
+        self.bound().setattr(intern!(self.bound().py(), "angle"), v)
     }
     /// Pivot in terms of the stroke point parameter u (0 <= u <= 1).
     pub fn get_pivot_u(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("pivot_u")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pivot_u"))?;
         x.extract()
     }
     /// Pivot in terms of the stroke point parameter u (0 <= u <= 1).
     pub fn set_pivot_u(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("pivot_u", v)
+        self.bound().setattr(intern!(self.bound().py(), "pivot_u"), v)
     }
     /// 2D X coordinate of the absolute pivot.
     pub fn get_pivot_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("pivot_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pivot_x"))?;
         x.extract()
     }
     /// 2D X coordinate of the absolute pivot.
     pub fn set_pivot_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("pivot_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "pivot_x"), v)
     }
     /// 2D Y coordinate of the absolute pivot.
     pub fn get_pivot_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("pivot_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pivot_y"))?;
         x.extract()
     }
     /// 2D Y coordinate of the absolute pivot.
     pub fn set_pivot_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("pivot_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "pivot_y"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -188,91 +189,91 @@ bpy_struct!(
 impl<'py> BoneCollection<'py> {
     /// Unique within the Armature.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Unique within the Armature.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// This bone collection is expanded in the bone collections tree view.
     pub fn get_is_expanded(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_expanded")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_expanded"))?;
         x.extract()
     }
     /// This bone collection is expanded in the bone collections tree view.
     pub fn set_is_expanded(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_expanded", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_expanded"), v)
     }
     /// Bones in this collection will be visible in pose/object mode.
     pub fn get_is_visible(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_visible")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_visible"))?;
         x.extract()
     }
     /// Bones in this collection will be visible in pose/object mode.
     pub fn set_is_visible(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_visible", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_visible"), v)
     }
     /// True when all of the ancestors of this bone collection are marked as visible; always True for root bone collections.
     pub fn get_is_visible_ancestors(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_visible_ancestors")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_visible_ancestors"))?;
         x.extract()
     }
     /// Whether this bone collection is effectively visible in the viewport. This is True when this bone collection and all of its ancestors are visible, or when it is marked as 'solo'..
     pub fn get_is_visible_effectively(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_visible_effectively")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_visible_effectively"))?;
         x.extract()
     }
     /// Show only this bone collection, and others also marked as 'solo'.
     pub fn get_is_solo(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_solo")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_solo"))?;
         x.extract()
     }
     /// Show only this bone collection, and others also marked as 'solo'.
     pub fn set_is_solo(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_solo", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_solo"), v)
     }
     /// This collection was added via a library override in the current blend file.
     pub fn get_is_local_override(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_local_override")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_local_override"))?;
         x.extract()
     }
     /// This collection is owned by a local Armature, or was added via a library override in the current blend file.
     pub fn get_is_editable(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_editable")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_editable"))?;
         x.extract()
     }
     /// Bones assigned to this bone collection. In armature edit mode this will always return an empty list of bones, as the bone collection memberships are only synchronized when exiting edit mode..
     pub fn get_bones(&self) -> PyResult<BpyPropCollection<'py, Bone<'py>>> {
-        let x = self.bound().getattr("bones")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bones"))?;
         x.extract()
     }
     pub fn get_children(&self) -> PyResult<BpyPropCollection<'py, BoneCollection<'py>>> {
-        let x = self.bound().getattr("children")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "children"))?;
         x.extract()
     }
     /// Parent bone collection. Note that accessing this requires a scan of all the bone collections to find the parent..
     pub fn get_parent(&self) -> PyResult<Option<BoneCollection<'py>>> {
-        let x = self.bound().getattr("parent")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "parent"))?;
         x.extract()
     }
     /// Parent bone collection. Note that accessing this requires a scan of all the bone collections to find the parent..
     pub fn set_parent(&self, v: Option<&BoneCollection<'py>>) -> PyResult<()> {
-        self.bound().setattr("parent", v)
+        self.bound().setattr(intern!(self.bound().py(), "parent"), v)
     }
     /// Index of this bone collection in the armature.collections_all array. Note that finding this index requires a scan of all the bone collections, so do access this with care..
     pub fn get_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "index"))?;
         x.extract()
     }
     /// Index of this collection into its parent's list of children. Note that finding this index requires a scan of all the bone collections, so do access this with care..
     pub fn get_child_number(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("child_number")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "child_number"))?;
         x.extract()
     }
     /// Index of this collection into its parent's list of children. Note that finding this index requires a scan of all the bone collections, so do access this with care..
     pub fn set_child_number(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("child_number", v)
+        self.bound().setattr(intern!(self.bound().py(), "child_number"), v)
     }
     /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.
     pub fn bl_system_properties_get(
@@ -285,9 +286,9 @@ impl<'py> BoneCollection<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = do_create {
-            kwargs.set_item("do_create", v)?;
+            kwargs.set_item(intern!(py, "do_create"), v)?;
         }
-        let result = self.bound().call_method("bl_system_properties_get", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "bl_system_properties_get"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Assign the given bone to this collection.
@@ -300,7 +301,7 @@ impl<'py> BoneCollection<'py> {
         let args = (
             bone,
         );
-        let result = self.bound().call_method("assign", args, None)?;
+        let result = self.bound().call_method(intern!(py, "assign"), args, None)?;
         Ok(result.extract()?)
     }
     /// Remove the given bone from this collection.
@@ -313,7 +314,7 @@ impl<'py> BoneCollection<'py> {
         let args = (
             bone,
         );
-        let result = self.bound().call_method("unassign", args, None)?;
+        let result = self.bound().call_method(intern!(py, "unassign"), args, None)?;
         Ok(result.extract()?)
     }
 }

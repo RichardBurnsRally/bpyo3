@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,81 +22,81 @@ bpy_struct!(
 impl<'py> IsModifier<'py> for RemeshModifier<'py> {}
 impl<'py> RemeshModifier<'py> {
     pub fn get_mode(&self) -> PyResult<RemeshModifierMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     pub fn set_mode(&self, v: RemeshModifierMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
     /// The ratio of the largest dimension of the model over the size of the grid.
     pub fn get_scale(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scale"))?;
         x.extract()
     }
     /// The ratio of the largest dimension of the model over the size of the grid.
     pub fn set_scale(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "scale"), v)
     }
     /// If removing disconnected pieces, minimum size of components to preserve as a ratio of the number of polygons in the largest component.
     pub fn get_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "threshold"))?;
         x.extract()
     }
     /// If removing disconnected pieces, minimum size of components to preserve as a ratio of the number of polygons in the largest component.
     pub fn set_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "threshold"), v)
     }
     /// Resolution of the octree; higher values give finer details.
     pub fn get_octree_depth(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("octree_depth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "octree_depth"))?;
         x.extract()
     }
     /// Resolution of the octree; higher values give finer details.
     pub fn set_octree_depth(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("octree_depth", v)
+        self.bound().setattr(intern!(self.bound().py(), "octree_depth"), v)
     }
     /// Tolerance for outliers; lower values filter noise while higher values will reproduce edges closer to the input.
     pub fn get_sharpness(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sharpness")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sharpness"))?;
         x.extract()
     }
     /// Tolerance for outliers; lower values filter noise while higher values will reproduce edges closer to the input.
     pub fn set_sharpness(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sharpness", v)
+        self.bound().setattr(intern!(self.bound().py(), "sharpness"), v)
     }
     /// Size of the voxel in object space used for volume evaluation. Lower values preserve finer details..
     pub fn get_voxel_size(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("voxel_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "voxel_size"))?;
         x.extract()
     }
     /// Size of the voxel in object space used for volume evaluation. Lower values preserve finer details..
     pub fn set_voxel_size(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("voxel_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "voxel_size"), v)
     }
     /// Reduces the final face count by simplifying geometry where detail is not needed, generating triangles. A value greater than 0 disables Fix Poles..
     pub fn get_adaptivity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("adaptivity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "adaptivity"))?;
         x.extract()
     }
     /// Reduces the final face count by simplifying geometry where detail is not needed, generating triangles. A value greater than 0 disables Fix Poles..
     pub fn set_adaptivity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("adaptivity", v)
+        self.bound().setattr(intern!(self.bound().py(), "adaptivity"), v)
     }
     pub fn get_use_remove_disconnected(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_remove_disconnected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_remove_disconnected"))?;
         x.extract()
     }
     pub fn set_use_remove_disconnected(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_remove_disconnected", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_remove_disconnected"), v)
     }
     /// Output faces with smooth shading rather than flat shaded.
     pub fn get_use_smooth_shade(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_smooth_shade")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_smooth_shade"))?;
         x.extract()
     }
     /// Output faces with smooth shading rather than flat shaded.
     pub fn set_use_smooth_shade(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_smooth_shade", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_smooth_shade"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for RemeshModifier<'py> {

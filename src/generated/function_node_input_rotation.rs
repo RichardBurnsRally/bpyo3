@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -25,12 +26,12 @@ impl<'py> IsGeometryNode<'py> for FunctionNodeInputRotation<'py> {}
 impl<'py> FunctionNodeInputRotation<'py> {
     /// Input value used for unconnected socket.
     pub fn get_rotation_euler(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("rotation_euler")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation_euler"))?;
         x.extract()
     }
     /// Input value used for unconnected socket.
     pub fn set_rotation_euler(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("rotation_euler", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation_euler"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

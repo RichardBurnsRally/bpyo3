@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -98,29 +99,29 @@ bpy_struct!(
 impl<'py> CurveMapPoint<'py> {
     /// X/Y coordinates of the curve point.
     pub fn get_location(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "location"))?;
         x.extract()
     }
     /// X/Y coordinates of the curve point.
     pub fn set_location(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("location", v)
+        self.bound().setattr(intern!(self.bound().py(), "location"), v)
     }
     /// Curve interpolation at this point: Bézier or vector.
     pub fn get_handle_type(&self) -> PyResult<CurveMapPointHandleType> {
-        let x = self.bound().getattr("handle_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "handle_type"))?;
         x.extract()
     }
     /// Curve interpolation at this point: Bézier or vector.
     pub fn set_handle_type(&self, v: CurveMapPointHandleType) -> PyResult<()> {
-        self.bound().setattr("handle_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "handle_type"), v)
     }
     /// Selection state of the curve point.
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     /// Selection state of the curve point.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
 }

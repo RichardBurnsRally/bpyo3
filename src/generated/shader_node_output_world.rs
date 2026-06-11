@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,21 +25,21 @@ impl<'py> IsNode<'py> for ShaderNodeOutputWorld<'py> {}
 impl<'py> ShaderNodeOutputWorld<'py> {
     /// True if this node is used as the active output.
     pub fn get_is_active_output(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_active_output")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_active_output"))?;
         x.extract()
     }
     /// True if this node is used as the active output.
     pub fn set_is_active_output(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_active_output", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_active_output"), v)
     }
     /// Which renderer and viewport shading types to use the shaders for.
     pub fn get_target(&self) -> PyResult<ShaderNodeOutputWorldTarget> {
-        let x = self.bound().getattr("target")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "target"))?;
         x.extract()
     }
     /// Which renderer and viewport shading types to use the shaders for.
     pub fn set_target(&self, v: ShaderNodeOutputWorldTarget) -> PyResult<()> {
-        self.bound().setattr("target", v)
+        self.bound().setattr(intern!(self.bound().py(), "target"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

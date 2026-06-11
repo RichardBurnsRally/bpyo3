@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,7 +22,7 @@ bpy_struct!(
 impl<'py> FCurveModifiers<'py> {
     /// Active F-Curve Modifier.
     pub fn get_active(&self) -> PyResult<Option<SomeFModifier<'py>>> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// Active F-Curve Modifier.
@@ -29,7 +30,7 @@ impl<'py> FCurveModifiers<'py> {
     where
         T: IsFModifier<'py>,
     {
-        self.bound().setattr("active", v.map(|x| x.bound()))
+        self.bound().setattr(intern!(self.bound().py(), "active"), v.map(|x| x.bound()))
     }
     /// Add a constraint to this object.
     pub fn new(
@@ -41,7 +42,7 @@ impl<'py> FCurveModifiers<'py> {
         let args = (
             type_,
         );
-        let result = self.bound().call_method("new", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new"), args, None)?;
         Ok(result.extract()?)
     }
     /// Remove a modifier from this F-Curve.
@@ -56,7 +57,7 @@ impl<'py> FCurveModifiers<'py> {
         let args = (
             modifier.bound(),
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
 }

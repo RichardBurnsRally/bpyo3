@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -38,7 +39,7 @@ pub trait IsNodeSocketStandard<'py>: IsNodeSocket<'py> {
             node.bound(),
             text,
         );
-        let result = self.bound().call_method("draw", args, None)?;
+        let result = self.bound().call_method(intern!(py, "draw"), args, None)?;
         Ok(())
     }
     /// Color of the socket icon.
@@ -55,7 +56,7 @@ pub trait IsNodeSocketStandard<'py>: IsNodeSocket<'py> {
             context,
             node.bound(),
         );
-        let result = self.bound().call_method("draw_color", args, None)?;
+        let result = self.bound().call_method(intern!(py, "draw_color"), args, None)?;
         Ok(result.extract()?)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,12 +22,12 @@ bpy_struct!(
 impl<'py> GreasePencilv3Layers<'py> {
     /// Active Grease Pencil layer.
     pub fn get_active(&self) -> PyResult<Option<GreasePencilLayer<'py>>> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// Active Grease Pencil layer.
     pub fn set_active(&self, v: Option<&GreasePencilLayer<'py>>) -> PyResult<()> {
-        self.bound().setattr("active", v)
+        self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
     /// Add a new Grease Pencil layer.
     pub fn new(
@@ -42,12 +43,12 @@ impl<'py> GreasePencilv3Layers<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = set_active {
-            kwargs.set_item("set_active", v)?;
+            kwargs.set_item(intern!(py, "set_active"), v)?;
         }
         if let Some(v) = layer_group {
-            kwargs.set_item("layer_group", v)?;
+            kwargs.set_item(intern!(py, "layer_group"), v)?;
         }
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Remove a Grease Pencil layer.
@@ -60,7 +61,7 @@ impl<'py> GreasePencilv3Layers<'py> {
         let args = (
             layer,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
     /// Move a Grease Pencil layer in the layer group or main stack.
@@ -75,7 +76,7 @@ impl<'py> GreasePencilv3Layers<'py> {
             layer,
             type_,
         );
-        let result = self.bound().call_method("move", args, None)?;
+        let result = self.bound().call_method(intern!(py, "move"), args, None)?;
         Ok(())
     }
     /// Move a Grease Pencil layer to the top of the layer group or main stack.
@@ -88,7 +89,7 @@ impl<'py> GreasePencilv3Layers<'py> {
         let args = (
             layer,
         );
-        let result = self.bound().call_method("move_top", args, None)?;
+        let result = self.bound().call_method(intern!(py, "move_top"), args, None)?;
         Ok(())
     }
     /// Move a Grease Pencil layer to the bottom of the layer group or main stack.
@@ -101,7 +102,7 @@ impl<'py> GreasePencilv3Layers<'py> {
         let args = (
             layer,
         );
-        let result = self.bound().call_method("move_bottom", args, None)?;
+        let result = self.bound().call_method(intern!(py, "move_bottom"), args, None)?;
         Ok(())
     }
     /// Move a Grease Pencil layer into a layer group.
@@ -116,7 +117,7 @@ impl<'py> GreasePencilv3Layers<'py> {
             layer,
             layer_group,
         );
-        let result = self.bound().call_method("move_to_layer_group", args, None)?;
+        let result = self.bound().call_method(intern!(py, "move_to_layer_group"), args, None)?;
         Ok(())
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -118,29 +119,29 @@ bpy_struct!(
 impl<'py> ColorRampElement<'py> {
     /// Set color of selected color stop.
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color"))?;
         x.extract()
     }
     /// Set color of selected color stop.
     pub fn set_color(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("color", v)
+        self.bound().setattr(intern!(self.bound().py(), "color"), v)
     }
     /// Set alpha of selected color stop.
     pub fn get_alpha(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("alpha")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "alpha"))?;
         x.extract()
     }
     /// Set alpha of selected color stop.
     pub fn set_alpha(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("alpha", v)
+        self.bound().setattr(intern!(self.bound().py(), "alpha"), v)
     }
     /// Set position of selected color stop.
     pub fn get_position(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("position")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "position"))?;
         x.extract()
     }
     /// Set position of selected color stop.
     pub fn set_position(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("position", v)
+        self.bound().setattr(intern!(self.bound().py(), "position"), v)
     }
 }

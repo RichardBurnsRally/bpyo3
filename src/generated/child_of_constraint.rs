@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,120 +23,120 @@ impl<'py> IsConstraint<'py> for ChildOfConstraint<'py> {}
 impl<'py> ChildOfConstraint<'py> {
     /// Target object.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("target")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "target"))?;
         x.extract()
     }
     /// Target object.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("target", v)
+        self.bound().setattr(intern!(self.bound().py(), "target"), v)
     }
     /// Armature bone, mesh or lattice vertex group, ....
     pub fn get_subtarget(&self) -> PyResult<String> {
-        let x = self.bound().getattr("subtarget")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "subtarget"))?;
         x.extract()
     }
     /// Armature bone, mesh or lattice vertex group, ....
     pub fn set_subtarget(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("subtarget", v)
+        self.bound().setattr(intern!(self.bound().py(), "subtarget"), v)
     }
     /// Use X Location of Parent.
     pub fn get_use_location_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_location_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_location_x"))?;
         x.extract()
     }
     /// Use X Location of Parent.
     pub fn set_use_location_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_location_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_location_x"), v)
     }
     /// Use Y Location of Parent.
     pub fn get_use_location_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_location_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_location_y"))?;
         x.extract()
     }
     /// Use Y Location of Parent.
     pub fn set_use_location_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_location_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_location_y"), v)
     }
     /// Use Z Location of Parent.
     pub fn get_use_location_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_location_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_location_z"))?;
         x.extract()
     }
     /// Use Z Location of Parent.
     pub fn set_use_location_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_location_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_location_z"), v)
     }
     /// Use X Rotation of Parent.
     pub fn get_use_rotation_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_rotation_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_rotation_x"))?;
         x.extract()
     }
     /// Use X Rotation of Parent.
     pub fn set_use_rotation_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_rotation_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_rotation_x"), v)
     }
     /// Use Y Rotation of Parent.
     pub fn get_use_rotation_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_rotation_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_rotation_y"))?;
         x.extract()
     }
     /// Use Y Rotation of Parent.
     pub fn set_use_rotation_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_rotation_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_rotation_y"), v)
     }
     /// Use Z Rotation of Parent.
     pub fn get_use_rotation_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_rotation_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_rotation_z"))?;
         x.extract()
     }
     /// Use Z Rotation of Parent.
     pub fn set_use_rotation_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_rotation_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_rotation_z"), v)
     }
     /// Use X Scale of Parent.
     pub fn get_use_scale_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_scale_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_scale_x"))?;
         x.extract()
     }
     /// Use X Scale of Parent.
     pub fn set_use_scale_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_scale_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_scale_x"), v)
     }
     /// Use Y Scale of Parent.
     pub fn get_use_scale_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_scale_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_scale_y"))?;
         x.extract()
     }
     /// Use Y Scale of Parent.
     pub fn set_use_scale_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_scale_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_scale_y"), v)
     }
     /// Use Z Scale of Parent.
     pub fn get_use_scale_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_scale_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_scale_z"))?;
         x.extract()
     }
     /// Use Z Scale of Parent.
     pub fn set_use_scale_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_scale_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_scale_z"), v)
     }
     /// Set to true to request recalculation of the inverse matrix.
     pub fn get_set_inverse_pending(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("set_inverse_pending")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "set_inverse_pending"))?;
         x.extract()
     }
     /// Set to true to request recalculation of the inverse matrix.
     pub fn set_set_inverse_pending(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("set_inverse_pending", v)
+        self.bound().setattr(intern!(self.bound().py(), "set_inverse_pending"), v)
     }
     /// Transformation matrix to apply before.
     pub fn get_inverse_matrix(&self) -> PyResult<[[f32; 4]; 4]> {
-        let x = self.bound().getattr("inverse_matrix")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "inverse_matrix"))?;
         x.extract()
     }
     /// Transformation matrix to apply before.
     pub fn set_inverse_matrix(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
-        self.bound().setattr("inverse_matrix", v)
+        self.bound().setattr(intern!(self.bound().py(), "inverse_matrix"), v)
     }
 }
 impl<'py> IntoItems<ConstraintTypeItems> for ChildOfConstraint<'py> {

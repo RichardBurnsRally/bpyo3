@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,29 +22,29 @@ bpy_struct!(
 impl<'py> MovieClipUser<'py> {
     /// Current frame number in movie or image sequence.
     pub fn get_frame_current(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_current")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_current"))?;
         x.extract()
     }
     /// Current frame number in movie or image sequence.
     pub fn set_frame_current(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_current", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_current"), v)
     }
     /// Display preview using full resolution or different proxy resolutions.
     pub fn get_proxy_render_size(&self) -> PyResult<MovieClipUserProxyRenderSize> {
-        let x = self.bound().getattr("proxy_render_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "proxy_render_size"))?;
         x.extract()
     }
     /// Display preview using full resolution or different proxy resolutions.
     pub fn set_proxy_render_size(&self, v: MovieClipUserProxyRenderSize) -> PyResult<()> {
-        self.bound().setattr("proxy_render_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "proxy_render_size"), v)
     }
     /// Render preview using undistorted proxy.
     pub fn get_use_render_undistorted(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_render_undistorted")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_render_undistorted"))?;
         x.extract()
     }
     /// Render preview using undistorted proxy.
     pub fn set_use_render_undistorted(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_render_undistorted", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_render_undistorted"), v)
     }
 }

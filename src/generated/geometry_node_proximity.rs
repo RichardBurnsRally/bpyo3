@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,12 +25,12 @@ impl<'py> IsNode<'py> for GeometryNodeProximity<'py> {}
 impl<'py> GeometryNodeProximity<'py> {
     /// Element of the target geometry to calculate the distance from.
     pub fn get_target_element(&self) -> PyResult<GeometryNodeProximityTargetElement> {
-        let x = self.bound().getattr("target_element")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "target_element"))?;
         x.extract()
     }
     /// Element of the target geometry to calculate the distance from.
     pub fn set_target_element(&self, v: GeometryNodeProximityTargetElement) -> PyResult<()> {
-        self.bound().setattr("target_element", v)
+        self.bound().setattr(intern!(self.bound().py(), "target_element"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

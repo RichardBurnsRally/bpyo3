@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,52 +24,52 @@ impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_SinusDisplaceme
 impl<'py> LineStyleGeometryModifier_SinusDisplacement<'py> {
     /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Enable or disable this modifier during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use"))?;
         x.extract()
     }
     /// Enable or disable this modifier during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use", v)
+        self.bound().setattr(intern!(self.bound().py(), "use"), v)
     }
     /// True if the modifier tab is expanded.
     pub fn get_expanded(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("expanded")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "expanded"))?;
         x.extract()
     }
     /// True if the modifier tab is expanded.
     pub fn set_expanded(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("expanded", v)
+        self.bound().setattr(intern!(self.bound().py(), "expanded"), v)
     }
     /// Wavelength of the sinus displacement.
     pub fn get_wavelength(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("wavelength")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wavelength"))?;
         x.extract()
     }
     /// Wavelength of the sinus displacement.
     pub fn set_wavelength(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("wavelength", v)
+        self.bound().setattr(intern!(self.bound().py(), "wavelength"), v)
     }
     /// Amplitude of the sinus displacement.
     pub fn get_amplitude(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("amplitude")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "amplitude"))?;
         x.extract()
     }
     /// Amplitude of the sinus displacement.
     pub fn set_amplitude(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("amplitude", v)
+        self.bound().setattr(intern!(self.bound().py(), "amplitude"), v)
     }
     /// Phase of the sinus displacement.
     pub fn get_phase(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("phase")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "phase"))?;
         x.extract()
     }
     /// Phase of the sinus displacement.
     pub fn set_phase(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("phase", v)
+        self.bound().setattr(intern!(self.bound().py(), "phase"), v)
     }
 }

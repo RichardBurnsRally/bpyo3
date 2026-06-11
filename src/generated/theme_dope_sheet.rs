@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,69 +22,69 @@ bpy_struct!(
 impl<'py> ThemeDopeSheet<'py> {
     /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
-        let x = self.bound().getattr("space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "space"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.space: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_grid(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("grid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "grid"))?;
         x.extract()
     }
     pub fn set_grid(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("grid", v)
+        self.bound().setattr(intern!(self.bound().py(), "grid"), v)
     }
     /// Color of keyframe border.
     pub fn get_keyframe_border(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("keyframe_border")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_border"))?;
         x.extract()
     }
     /// Color of keyframe border.
     pub fn set_keyframe_border(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("keyframe_border", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_border"), v)
     }
     /// Color of selected keyframe border.
     pub fn get_keyframe_border_selected(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("keyframe_border_selected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_border_selected"))?;
         x.extract()
     }
     /// Color of selected keyframe border.
     pub fn set_keyframe_border_selected(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("keyframe_border_selected", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_border_selected"), v)
     }
     /// Scale factor for adjusting the height of keyframes.
     pub fn get_keyframe_scale_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("keyframe_scale_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_scale_factor"))?;
         x.extract()
     }
     /// Scale factor for adjusting the height of keyframes.
     pub fn set_keyframe_scale_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("keyframe_scale_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_scale_factor"), v)
     }
     /// Color of summary channel.
     pub fn get_summary(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("summary")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "summary"))?;
         x.extract()
     }
     /// Color of summary channel.
     pub fn set_summary(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("summary", v)
+        self.bound().setattr(intern!(self.bound().py(), "summary"), v)
     }
     /// Color of lines showing non-Bézier interpolation modes.
     pub fn get_interpolation_line(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("interpolation_line")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "interpolation_line"))?;
         x.extract()
     }
     /// Color of lines showing non-Bézier interpolation modes.
     pub fn set_interpolation_line(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("interpolation_line", v)
+        self.bound().setattr(intern!(self.bound().py(), "interpolation_line"), v)
     }
     pub fn get_simulated_frames(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("simulated_frames")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "simulated_frames"))?;
         x.extract()
     }
     pub fn set_simulated_frames(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("simulated_frames", v)
+        self.bound().setattr(intern!(self.bound().py(), "simulated_frames"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -25,21 +26,21 @@ impl<'py> IsGeometryNode<'py> for FunctionNodeAlignEulerToVector<'py> {}
 impl<'py> FunctionNodeAlignEulerToVector<'py> {
     /// Axis to align to the vector.
     pub fn get_axis(&self) -> PyResult<FunctionNodeAlignEulerToVectorAxis> {
-        let x = self.bound().getattr("axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "axis"))?;
         x.extract()
     }
     /// Axis to align to the vector.
     pub fn set_axis(&self, v: FunctionNodeAlignEulerToVectorAxis) -> PyResult<()> {
-        self.bound().setattr("axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "axis"), v)
     }
     /// Axis to rotate around.
     pub fn get_pivot_axis(&self) -> PyResult<FunctionNodeAlignEulerToVectorPivotAxis> {
-        let x = self.bound().getattr("pivot_axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pivot_axis"))?;
         x.extract()
     }
     /// Axis to rotate around.
     pub fn set_pivot_axis(&self, v: FunctionNodeAlignEulerToVectorPivotAxis) -> PyResult<()> {
-        self.bound().setattr("pivot_axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "pivot_axis"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

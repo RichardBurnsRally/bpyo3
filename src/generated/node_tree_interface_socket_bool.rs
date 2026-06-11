@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,12 +24,12 @@ impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketBool<'py> {}
 impl<'py> NodeTreeInterfaceSocketBool<'py> {
     /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("default_value")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "default_value"))?;
         x.extract()
     }
     /// Input value used for unconnected socket.
     pub fn set_default_value(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("default_value", v)
+        self.bound().setattr(intern!(self.bound().py(), "default_value"), v)
     }
     /// Draw interface socket settings.
     pub fn draw(
@@ -42,7 +43,7 @@ impl<'py> NodeTreeInterfaceSocketBool<'py> {
             context,
             layout,
         );
-        let result = self.bound().call_method("draw", args, None)?;
+        let result = self.bound().call_method(intern!(py, "draw"), args, None)?;
         Ok(())
     }
     /// Initialize a node socket instance.
@@ -62,7 +63,7 @@ impl<'py> NodeTreeInterfaceSocketBool<'py> {
             socket.bound(),
             data_path,
         );
-        let result = self.bound().call_method("init_socket", args, None)?;
+        let result = self.bound().call_method(intern!(py, "init_socket"), args, None)?;
         Ok(())
     }
     /// Setup template parameters from an existing socket.
@@ -80,7 +81,7 @@ impl<'py> NodeTreeInterfaceSocketBool<'py> {
             node.bound(),
             socket.bound(),
         );
-        let result = self.bound().call_method("from_socket", args, None)?;
+        let result = self.bound().call_method(intern!(py, "from_socket"), args, None)?;
         Ok(())
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,20 +21,20 @@ bpy_struct!(
 impl<'py> SpaceDopeSheetOverlay<'py> {
     /// Display overlays.
     pub fn get_show_overlays(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_overlays")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_overlays"))?;
         x.extract()
     }
     /// Display overlays.
     pub fn set_show_overlays(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_overlays", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_overlays"), v)
     }
     /// When using scene time synchronization in the sequence editor, display the range of the current scene strip.
     pub fn get_show_scene_strip_range(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_scene_strip_range")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_scene_strip_range"))?;
         x.extract()
     }
     /// When using scene time synchronization in the sequence editor, display the range of the current scene strip.
     pub fn set_show_scene_strip_range(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_scene_strip_range", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_scene_strip_range"), v)
     }
 }

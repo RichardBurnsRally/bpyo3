@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,61 +22,61 @@ bpy_struct!(
 impl<'py> IsSpace<'py> for SpaceSpreadsheet<'py> {}
 impl<'py> SpaceSpreadsheet<'py> {
     pub fn get_show_region_footer(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_footer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_footer"))?;
         x.extract()
     }
     pub fn set_show_region_footer(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_footer", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_footer"), v)
     }
     pub fn get_show_region_toolbar(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_toolbar")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_toolbar"))?;
         x.extract()
     }
     pub fn set_show_region_toolbar(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_toolbar", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_toolbar"), v)
     }
     pub fn get_show_region_channels(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_channels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_channels"))?;
         x.extract()
     }
     pub fn set_show_region_channels(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_channels", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_channels"), v)
     }
     pub fn get_show_region_ui(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_ui")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_ui"))?;
         x.extract()
     }
     pub fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_ui", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_ui"), v)
     }
     /// Context path is pinned.
     pub fn get_is_pinned(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_pinned")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_pinned"))?;
         x.extract()
     }
     /// Context path is pinned.
     pub fn set_is_pinned(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_pinned", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_pinned"), v)
     }
     /// Display attributes with names starting with a period that are meant for internal use.
     pub fn get_show_internal_attributes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_internal_attributes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_internal_attributes"))?;
         x.extract()
     }
     /// Display attributes with names starting with a period that are meant for internal use.
     pub fn set_show_internal_attributes(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_internal_attributes", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_internal_attributes"), v)
     }
     pub fn get_use_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter"))?;
         x.extract()
     }
     pub fn set_use_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_filter"), v)
     }
     /// Path to the data that is displayed in the spreadsheet.
     pub fn get_viewer_path(&self) -> PyResult<ViewerPath<'py>> {
-        let x = self.bound().getattr("viewer_path")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "viewer_path"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.viewer_path: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -83,46 +84,46 @@ impl<'py> SpaceSpreadsheet<'py> {
     }
     /// Only include rows that correspond to selected elements.
     pub fn get_show_only_selected(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_only_selected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_only_selected"))?;
         x.extract()
     }
     /// Only include rows that correspond to selected elements.
     pub fn set_show_only_selected(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_only_selected", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_only_selected"), v)
     }
     /// Part of the geometry to display data from.
     pub fn get_geometry_component_type(&self) -> PyResult<GeometryComponentTypeItems> {
-        let x = self.bound().getattr("geometry_component_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "geometry_component_type"))?;
         x.extract()
     }
     /// Part of the geometry to display data from.
     pub fn set_geometry_component_type(&self, v: GeometryComponentTypeItems) -> PyResult<()> {
-        self.bound().setattr("geometry_component_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "geometry_component_type"), v)
     }
     /// Attribute domain to display.
     pub fn get_attribute_domain(&self) -> PyResult<AttributeDomainItems> {
-        let x = self.bound().getattr("attribute_domain")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "attribute_domain"))?;
         x.extract()
     }
     /// Attribute domain to display.
     pub fn set_attribute_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
-        self.bound().setattr("attribute_domain", v)
+        self.bound().setattr(intern!(self.bound().py(), "attribute_domain"), v)
     }
     pub fn get_object_eval_state(&self) -> PyResult<SpaceSpreadsheetObjectEvalState> {
-        let x = self.bound().getattr("object_eval_state")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object_eval_state"))?;
         x.extract()
     }
     pub fn set_object_eval_state(&self, v: SpaceSpreadsheetObjectEvalState) -> PyResult<()> {
-        self.bound().setattr("object_eval_state", v)
+        self.bound().setattr(intern!(self.bound().py(), "object_eval_state"), v)
     }
     /// Persistent data for the tables shown in this spreadsheet editor.
     pub fn get_tables(&self) -> PyResult<SpreadsheetTables<'py>> {
-        let x = self.bound().getattr("tables")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tables"))?;
         x.extract()
     }
     /// Filters to remove rows from the displayed data.
     pub fn get_row_filters(&self) -> PyResult<BpyPropCollection<'py, SpreadsheetRowFilter<'py>>> {
-        let x = self.bound().getattr("row_filters")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "row_filters"))?;
         x.extract()
     }
 }

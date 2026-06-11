@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,111 +23,111 @@ impl<'py> IsModifier<'py> for WireframeModifier<'py> {}
 impl<'py> WireframeModifier<'py> {
     /// Thickness factor.
     pub fn get_thickness(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("thickness")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "thickness"))?;
         x.extract()
     }
     /// Thickness factor.
     pub fn set_thickness(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("thickness", v)
+        self.bound().setattr(intern!(self.bound().py(), "thickness"), v)
     }
     /// Thickness factor to use for zero vertex group influence.
     pub fn get_thickness_vertex_group(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("thickness_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "thickness_vertex_group"))?;
         x.extract()
     }
     /// Thickness factor to use for zero vertex group influence.
     pub fn set_thickness_vertex_group(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("thickness_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "thickness_vertex_group"), v)
     }
     /// Offset the thickness from the center.
     pub fn get_offset(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset"))?;
         x.extract()
     }
     /// Offset the thickness from the center.
     pub fn set_offset(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset"), v)
     }
     /// Remove original geometry.
     pub fn get_use_replace(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_replace")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_replace"))?;
         x.extract()
     }
     /// Remove original geometry.
     pub fn set_use_replace(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_replace", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_replace"), v)
     }
     /// Support face boundaries.
     pub fn get_use_boundary(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_boundary")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_boundary"))?;
         x.extract()
     }
     /// Support face boundaries.
     pub fn set_use_boundary(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_boundary", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_boundary"), v)
     }
     /// Scale the offset to give more even thickness.
     pub fn get_use_even_offset(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_even_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_even_offset"))?;
         x.extract()
     }
     /// Scale the offset to give more even thickness.
     pub fn set_use_even_offset(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_even_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_even_offset"), v)
     }
     /// Scale the offset by surrounding geometry.
     pub fn get_use_relative_offset(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_relative_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_relative_offset"))?;
         x.extract()
     }
     /// Scale the offset by surrounding geometry.
     pub fn set_use_relative_offset(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_relative_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_relative_offset"), v)
     }
     /// Crease hub edges for improved subdivision surface.
     pub fn get_use_crease(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_crease")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_crease"))?;
         x.extract()
     }
     /// Crease hub edges for improved subdivision surface.
     pub fn set_use_crease(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_crease", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_crease"), v)
     }
     /// Crease weight (if active).
     pub fn get_crease_weight(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("crease_weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "crease_weight"))?;
         x.extract()
     }
     /// Crease weight (if active).
     pub fn set_crease_weight(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("crease_weight", v)
+        self.bound().setattr(intern!(self.bound().py(), "crease_weight"), v)
     }
     /// Offset material index of generated faces.
     pub fn get_material_offset(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("material_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "material_offset"))?;
         x.extract()
     }
     /// Offset material index of generated faces.
     pub fn set_material_offset(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("material_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "material_offset"), v)
     }
     /// Vertex group name for selecting the affected areas.
     pub fn get_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group"))?;
         x.extract()
     }
     /// Vertex group name for selecting the affected areas.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group"), v)
     }
     /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_vertex_group"))?;
         x.extract()
     }
     /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_vertex_group"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for WireframeModifier<'py> {

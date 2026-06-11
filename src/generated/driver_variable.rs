@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -65,30 +66,30 @@ bpy_struct!(
 impl<'py> DriverVariable<'py> {
     /// Name to use in scripted expressions/functions (no spaces or dots are allowed, and must start with a letter).
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Name to use in scripted expressions/functions (no spaces or dots are allowed, and must start with a letter).
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Driver variable type.
     pub fn get_type(&self) -> PyResult<DriverVariableType> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Driver variable type.
     pub fn set_type(&self, v: DriverVariableType) -> PyResult<()> {
-        self.bound().setattr("type", v)
+        self.bound().setattr(intern!(self.bound().py(), "type"), v)
     }
     /// Sources of input data for evaluating this variable.
     pub fn get_targets(&self) -> PyResult<BpyPropCollection<'py, DriverTarget<'py>>> {
-        let x = self.bound().getattr("targets")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "targets"))?;
         x.extract()
     }
     /// Is this a valid name for a driver variable.
     pub fn get_is_name_valid(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_name_valid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_name_valid"))?;
         x.extract()
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,75 +22,75 @@ impl<'py> IsModifier<'py> for VolumeToMeshModifier<'py> {}
 impl<'py> VolumeToMeshModifier<'py> {
     /// Object.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object"))?;
         x.extract()
     }
     /// Object.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("object", v)
+        self.bound().setattr(intern!(self.bound().py(), "object"), v)
     }
     /// Voxels with a larger value are inside the generated mesh.
     pub fn get_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "threshold"))?;
         x.extract()
     }
     /// Voxels with a larger value are inside the generated mesh.
     pub fn set_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "threshold"), v)
     }
     /// Reduces the final face count by simplifying geometry where detail is not needed.
     pub fn get_adaptivity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("adaptivity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "adaptivity"))?;
         x.extract()
     }
     /// Reduces the final face count by simplifying geometry where detail is not needed.
     pub fn set_adaptivity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("adaptivity", v)
+        self.bound().setattr(intern!(self.bound().py(), "adaptivity"), v)
     }
     /// Output faces with smooth shading rather than flat shaded.
     pub fn get_use_smooth_shade(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_smooth_shade")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_smooth_shade"))?;
         x.extract()
     }
     /// Output faces with smooth shading rather than flat shaded.
     pub fn set_use_smooth_shade(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_smooth_shade", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_smooth_shade"), v)
     }
     /// Grid in the volume object that is converted to a mesh.
     pub fn get_grid_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("grid_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "grid_name"))?;
         x.extract()
     }
     /// Grid in the volume object that is converted to a mesh.
     pub fn set_grid_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("grid_name", v)
+        self.bound().setattr(intern!(self.bound().py(), "grid_name"), v)
     }
     /// Mode for how the desired voxel size is specified.
     pub fn get_resolution_mode(&self) -> PyResult<VolumeToMeshModifierResolutionMode> {
-        let x = self.bound().getattr("resolution_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "resolution_mode"))?;
         x.extract()
     }
     /// Mode for how the desired voxel size is specified.
     pub fn set_resolution_mode(&self, v: VolumeToMeshModifierResolutionMode) -> PyResult<()> {
-        self.bound().setattr("resolution_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "resolution_mode"), v)
     }
     /// Smaller values result in a higher resolution output.
     pub fn get_voxel_size(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("voxel_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "voxel_size"))?;
         x.extract()
     }
     /// Smaller values result in a higher resolution output.
     pub fn set_voxel_size(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("voxel_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "voxel_size"), v)
     }
     /// Approximate number of voxels along one axis.
     pub fn get_voxel_amount(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("voxel_amount")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "voxel_amount"))?;
         x.extract()
     }
     /// Approximate number of voxels along one axis.
     pub fn set_voxel_amount(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("voxel_amount", v)
+        self.bound().setattr(intern!(self.bound().py(), "voxel_amount"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for VolumeToMeshModifier<'py> {

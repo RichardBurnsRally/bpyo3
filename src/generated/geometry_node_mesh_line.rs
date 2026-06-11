@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,18 +24,18 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeMeshLine<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMeshLine<'py> {}
 impl<'py> GeometryNodeMeshLine<'py> {
     pub fn get_mode(&self) -> PyResult<GeometryNodeMeshLineMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     pub fn set_mode(&self, v: GeometryNodeMeshLineMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
     pub fn get_count_mode(&self) -> PyResult<GeometryNodeMeshLineCountMode> {
-        let x = self.bound().getattr("count_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "count_mode"))?;
         x.extract()
     }
     pub fn set_count_mode(&self, v: GeometryNodeMeshLineCountMode) -> PyResult<()> {
-        self.bound().setattr("count_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "count_mode"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

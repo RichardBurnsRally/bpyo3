@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,28 +22,28 @@ bpy_struct!(
 impl<'py> IsSpace<'py> for SpacePreferences<'py> {}
 impl<'py> SpacePreferences<'py> {
     pub fn get_show_region_ui(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_region_ui")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_region_ui"))?;
         x.extract()
     }
     pub fn set_show_region_ui(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_region_ui", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_region_ui"), v)
     }
     /// Filter method.
     pub fn get_filter_type(&self) -> PyResult<SpacePreferencesFilterType> {
-        let x = self.bound().getattr("filter_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filter_type"))?;
         x.extract()
     }
     /// Filter method.
     pub fn set_filter_type(&self, v: SpacePreferencesFilterType) -> PyResult<()> {
-        self.bound().setattr("filter_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "filter_type"), v)
     }
     /// Search term for filtering in the UI.
     pub fn get_filter_text(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filter_text")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filter_text"))?;
         x.extract()
     }
     /// Search term for filtering in the UI.
     pub fn set_filter_text(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filter_text", v)
+        self.bound().setattr(intern!(self.bound().py(), "filter_text"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,18 +24,18 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeGizmoLinear<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGizmoLinear<'py> {}
 impl<'py> GeometryNodeGizmoLinear<'py> {
     pub fn get_color_id(&self) -> PyResult<GeometryNodesGizmoColorItems> {
-        let x = self.bound().getattr("color_id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_id"))?;
         x.extract()
     }
     pub fn set_color_id(&self, v: GeometryNodesGizmoColorItems) -> PyResult<()> {
-        self.bound().setattr("color_id", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_id"), v)
     }
     pub fn get_draw_style(&self) -> PyResult<GeometryNodesLinearGizmoDrawStyleItems> {
-        let x = self.bound().getattr("draw_style")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "draw_style"))?;
         x.extract()
     }
     pub fn set_draw_style(&self, v: GeometryNodesLinearGizmoDrawStyleItems) -> PyResult<()> {
-        self.bound().setattr("draw_style", v)
+        self.bound().setattr(intern!(self.bound().py(), "draw_style"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

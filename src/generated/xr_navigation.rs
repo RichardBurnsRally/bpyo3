@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,47 +22,47 @@ bpy_struct!(
 impl<'py> XrNavigation<'py> {
     /// Intensity of vignette that appears when moving.
     pub fn get_vignette_intensity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("vignette_intensity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vignette_intensity"))?;
         x.extract()
     }
     /// Intensity of vignette that appears when moving.
     pub fn set_vignette_intensity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("vignette_intensity", v)
+        self.bound().setattr(intern!(self.bound().py(), "vignette_intensity"), v)
     }
     /// Turn speed in degrees per second.
     pub fn get_turn_speed(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("turn_speed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "turn_speed"))?;
         x.extract()
     }
     /// Turn speed in degrees per second.
     pub fn set_turn_speed(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("turn_speed", v)
+        self.bound().setattr(intern!(self.bound().py(), "turn_speed"), v)
     }
     /// Amount in degrees per turn when using snap turn.
     pub fn get_turn_amount(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("turn_amount")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "turn_amount"))?;
         x.extract()
     }
     /// Amount in degrees per turn when using snap turn.
     pub fn set_turn_amount(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("turn_amount", v)
+        self.bound().setattr(intern!(self.bound().py(), "turn_amount"), v)
     }
     /// Instantly rotates the camera by a fixed angle instead of smoothly turning.
     pub fn get_snap_turn(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("snap_turn")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "snap_turn"))?;
         x.extract()
     }
     /// Instantly rotates the camera by a fixed angle instead of smoothly turning.
     pub fn set_snap_turn(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("snap_turn", v)
+        self.bound().setattr(intern!(self.bound().py(), "snap_turn"), v)
     }
     /// Reverses the direction of rotation input.
     pub fn get_invert_rotation(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_rotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_rotation"))?;
         x.extract()
     }
     /// Reverses the direction of rotation input.
     pub fn set_invert_rotation(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_rotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_rotation"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,11 +24,11 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeGizmoDial<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGizmoDial<'py> {}
 impl<'py> GeometryNodeGizmoDial<'py> {
     pub fn get_color_id(&self) -> PyResult<GeometryNodesGizmoColorItems> {
-        let x = self.bound().getattr("color_id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_id"))?;
         x.extract()
     }
     pub fn set_color_id(&self, v: GeometryNodesGizmoColorItems) -> PyResult<()> {
-        self.bound().setattr("color_id", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_id"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

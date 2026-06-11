@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -78,12 +79,12 @@ bpy_struct!(
 impl<'py> RetimingKey<'py> {
     /// Position of retiming key in timeline.
     pub fn get_timeline_frame(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("timeline_frame")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "timeline_frame"))?;
         x.extract()
     }
     /// Position of retiming key in timeline.
     pub fn set_timeline_frame(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("timeline_frame", v)
+        self.bound().setattr(intern!(self.bound().py(), "timeline_frame"), v)
     }
     /// Remove retiming key.
     pub fn remove(
@@ -93,7 +94,7 @@ impl<'py> RetimingKey<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
 }

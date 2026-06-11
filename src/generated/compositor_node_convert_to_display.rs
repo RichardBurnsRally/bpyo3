@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,7 +25,7 @@ impl<'py> IsNode<'py> for CompositorNodeConvertToDisplay<'py> {}
 impl<'py> CompositorNodeConvertToDisplay<'py> {
     /// Color management view transform settings.
     pub fn get_view_settings(&self) -> PyResult<ColorManagedViewSettings<'py>> {
-        let x = self.bound().getattr("view_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "view_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.view_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -32,7 +33,7 @@ impl<'py> CompositorNodeConvertToDisplay<'py> {
     }
     /// Color management display device settings.
     pub fn get_display_settings(&self) -> PyResult<ColorManagedDisplaySettings<'py>> {
-        let x = self.bound().getattr("display_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "display_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.display_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -45,7 +46,7 @@ impl<'py> CompositorNodeConvertToDisplay<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
 }

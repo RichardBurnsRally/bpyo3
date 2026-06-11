@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,111 +23,111 @@ impl<'py> IsConstraint<'py> for LimitRotationConstraint<'py> {}
 impl<'py> LimitRotationConstraint<'py> {
     /// Use the minimum X value.
     pub fn get_use_limit_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_limit_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_limit_x"))?;
         x.extract()
     }
     /// Use the minimum X value.
     pub fn set_use_limit_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_limit_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_limit_x"), v)
     }
     /// Use the minimum Y value.
     pub fn get_use_limit_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_limit_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_limit_y"))?;
         x.extract()
     }
     /// Use the minimum Y value.
     pub fn set_use_limit_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_limit_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_limit_y"), v)
     }
     /// Use the minimum Z value.
     pub fn get_use_limit_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_limit_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_limit_z"))?;
         x.extract()
     }
     /// Use the minimum Z value.
     pub fn set_use_limit_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_limit_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_limit_z"), v)
     }
     /// Lower X angle bound.
     pub fn get_min_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("min_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "min_x"))?;
         x.extract()
     }
     /// Lower X angle bound.
     pub fn set_min_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("min_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "min_x"), v)
     }
     /// Lower Y angle bound.
     pub fn get_min_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("min_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "min_y"))?;
         x.extract()
     }
     /// Lower Y angle bound.
     pub fn set_min_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("min_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "min_y"), v)
     }
     /// Lower Z angle bound.
     pub fn get_min_z(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("min_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "min_z"))?;
         x.extract()
     }
     /// Lower Z angle bound.
     pub fn set_min_z(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("min_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "min_z"), v)
     }
     /// Upper X angle bound.
     pub fn get_max_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("max_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "max_x"))?;
         x.extract()
     }
     /// Upper X angle bound.
     pub fn set_max_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("max_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "max_x"), v)
     }
     /// Upper Y angle bound.
     pub fn get_max_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("max_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "max_y"))?;
         x.extract()
     }
     /// Upper Y angle bound.
     pub fn set_max_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("max_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "max_y"), v)
     }
     /// Upper Z angle bound.
     pub fn get_max_z(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("max_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "max_z"))?;
         x.extract()
     }
     /// Upper Z angle bound.
     pub fn set_max_z(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("max_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "max_z"), v)
     }
     /// Explicitly specify the euler rotation order.
     pub fn get_euler_order(&self) -> PyResult<LimitRotationConstraintEulerOrder> {
-        let x = self.bound().getattr("euler_order")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "euler_order"))?;
         x.extract()
     }
     /// Explicitly specify the euler rotation order.
     pub fn set_euler_order(&self, v: LimitRotationConstraintEulerOrder) -> PyResult<()> {
-        self.bound().setattr("euler_order", v)
+        self.bound().setattr(intern!(self.bound().py(), "euler_order"), v)
     }
     /// Transform tools are affected by this constraint as well.
     pub fn get_use_transform_limit(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_transform_limit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_transform_limit"))?;
         x.extract()
     }
     /// Transform tools are affected by this constraint as well.
     pub fn set_use_transform_limit(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_transform_limit", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_transform_limit"), v)
     }
     /// Use the old semi-broken behavior that does not understand that rotations loop around.
     pub fn get_use_legacy_behavior(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_legacy_behavior")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_legacy_behavior"))?;
         x.extract()
     }
     /// Use the old semi-broken behavior that does not understand that rotations loop around.
     pub fn set_use_legacy_behavior(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_legacy_behavior", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_legacy_behavior"), v)
     }
 }
 impl<'py> IntoItems<ConstraintTypeItems> for LimitRotationConstraint<'py> {

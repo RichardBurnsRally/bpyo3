@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -227,36 +228,36 @@ impl<'py> IsID<'py> for ID<'py> {}
 pub trait IsID<'py>: BpyStruct<'py> {
     /// Unique data-block ID name (within a same type and library).
     fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Unique data-block ID name (within a same type and library).
     fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Unique data-block ID name, including library one if any.
     fn get_name_full(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name_full")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name_full"))?;
         x.extract()
     }
     /// Type identifier of this data-block.
     fn get_id_type(&self) -> PyResult<IdTypeItems> {
-        let x = self.bound().getattr("id_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "id_type"))?;
         x.extract()
     }
     /// A session-wide unique identifier for the data block that remains the same across renames and internal reallocations, unchanged when reloading the file.
     fn get_session_uid(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("session_uid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "session_uid"))?;
         x.extract()
     }
     /// Whether this ID is runtime-only, evaluated data-block, or actual data from .blend file.
     fn get_is_evaluated(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_evaluated")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_evaluated"))?;
         x.extract()
     }
     /// Actual data-block from .blend file (Main database) that generated that evaluated one.
     fn get_original(&self) -> PyResult<SomeID<'py>> {
-        let x = self.bound().getattr("original")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "original"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.original: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -264,73 +265,73 @@ pub trait IsID<'py>: BpyStruct<'py> {
     }
     /// Number of times this data-block is referenced.
     fn get_users(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("users")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "users"))?;
         x.extract()
     }
     /// Save this data-block even if it has no users.
     fn get_use_fake_user(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_fake_user")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_fake_user"))?;
         x.extract()
     }
     /// Save this data-block even if it has no users.
     fn set_use_fake_user(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_fake_user", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_fake_user"), v)
     }
     /// Indicates whether an extra user is set or not (mainly for internal/debug usages).
     fn get_use_extra_user(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_extra_user")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_extra_user"))?;
         x.extract()
     }
     /// Indicates whether an extra user is set or not (mainly for internal/debug usages).
     fn set_use_extra_user(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_extra_user", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_extra_user"), v)
     }
     /// This data-block is not an independent one, but is actually a sub-data of another ID (typical example: root node trees or master collections).
     fn get_is_embedded_data(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_embedded_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_embedded_data"))?;
         x.extract()
     }
     /// This data-block is linked and packed into the .blend file.
     fn get_is_linked_packed(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_linked_packed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_linked_packed"))?;
         x.extract()
     }
     /// This data-block is a place-holder for missing linked data (i.e. it is [an override of] a linked data that could not be found anymore).
     fn get_is_missing(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_missing")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_missing"))?;
         x.extract()
     }
     /// This data-block is runtime data, i.e. it won't be saved in .blend file. Note that e.g. evaluated IDs are always runtime, so this value is only editable for data-blocks in Main data-base..
     fn get_is_runtime_data(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_runtime_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_runtime_data"))?;
         x.extract()
     }
     /// This data-block is runtime data, i.e. it won't be saved in .blend file. Note that e.g. evaluated IDs are always runtime, so this value is only editable for data-blocks in Main data-base..
     fn set_is_runtime_data(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_runtime_data", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_runtime_data"), v)
     }
     /// This data-block is editable in the user interface. Linked data-blocks are not editable, except if they were loaded as editable assets..
     fn get_is_editable(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_editable")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_editable"))?;
         x.extract()
     }
     /// Tools can use this to tag data for their own purposes (initial state is undefined).
     fn get_tag(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("tag")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tag"))?;
         x.extract()
     }
     /// Tools can use this to tag data for their own purposes (initial state is undefined).
     fn set_tag(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("tag", v)
+        self.bound().setattr(intern!(self.bound().py(), "tag"), v)
     }
     /// Is this ID block linked indirectly.
     fn get_is_library_indirect(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_library_indirect")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_library_indirect"))?;
         x.extract()
     }
     /// Library file the data-block is linked from.
     fn get_library(&self) -> PyResult<Library<'py>> {
-        let x = self.bound().getattr("library")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "library"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.library: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -338,7 +339,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
     }
     /// Weak reference to a data-block in another library .blend file (used to re-use already appended data instead of appending new copies).
     fn get_library_weak_reference(&self) -> PyResult<LibraryWeakReference<'py>> {
-        let x = self.bound().getattr("library_weak_reference")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "library_weak_reference"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.library_weak_reference: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -346,16 +347,16 @@ pub trait IsID<'py>: BpyStruct<'py> {
     }
     /// Additional data for an asset data-block.
     fn get_asset_data(&self) -> PyResult<Option<AssetMetaData<'py>>> {
-        let x = self.bound().getattr("asset_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "asset_data"))?;
         x.extract()
     }
     /// Additional data for an asset data-block.
     fn set_asset_data(&self, v: Option<&AssetMetaData<'py>>) -> PyResult<()> {
-        self.bound().setattr("asset_data", v)
+        self.bound().setattr(intern!(self.bound().py(), "asset_data"), v)
     }
     /// Library override data.
     fn get_override_library(&self) -> PyResult<IDOverrideLibrary<'py>> {
-        let x = self.bound().getattr("override_library")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "override_library"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.override_library: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -363,7 +364,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
     }
     /// Preview image and icon of this data-block (always None if not supported for this type of data).
     fn get_preview(&self) -> PyResult<ImagePreview<'py>> {
-        let x = self.bound().getattr("preview")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preview"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.preview: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -380,9 +381,9 @@ pub trait IsID<'py>: BpyStruct<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = do_create {
-            kwargs.set_item("do_create", v)?;
+            kwargs.set_item(intern!(py, "do_create"), v)?;
         }
-        let result = self.bound().call_method("bl_system_properties_get", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "bl_system_properties_get"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// More refined handling in case the new name collides with another ID's name.
@@ -398,9 +399,9 @@ pub trait IsID<'py>: BpyStruct<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = mode {
-            kwargs.set_item("mode", v)?;
+            kwargs.set_item(intern!(py, "mode"), v)?;
         }
-        let result = self.bound().call_method("rename", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "rename"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Get corresponding evaluated ID from the given dependency graph. Note that this does not ensure the dependency graph is fully evaluated, it just returns the result of the last evaluation..
@@ -413,7 +414,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let args = (
             depsgraph,
         );
-        let result = self.bound().call_method("evaluated_get", args, None)?;
+        let result = self.bound().call_method(intern!(py, "evaluated_get"), args, None)?;
         Ok(result.extract()?)
     }
     /// Create a copy of this data-block (not supported for all data-blocks). The result is added to the Blend-File Data (Main database), with all references to other data-blocks ensured to be from within the same Blend-File Data..
@@ -424,7 +425,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("copy", args, None)?;
+        let result = self.bound().call_method(intern!(py, "copy"), args, None)?;
         Ok(result.extract()?)
     }
     /// Enable easier reuse of the data-block through the Asset Browser, with the help of customizable metadata (like previews, descriptions and tags).
@@ -435,7 +436,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("asset_mark", args, None)?;
+        let result = self.bound().call_method(intern!(py, "asset_mark"), args, None)?;
         Ok(())
     }
     /// Delete all asset metadata and turn the asset data-block back into a normal data-block.
@@ -446,7 +447,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("asset_clear", args, None)?;
+        let result = self.bound().call_method(intern!(py, "asset_clear"), args, None)?;
         Ok(())
     }
     /// Generate preview image (might be scheduled in a background thread).
@@ -457,7 +458,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("asset_generate_preview", args, None)?;
+        let result = self.bound().call_method(intern!(py, "asset_generate_preview"), args, None)?;
         Ok(())
     }
     /// Create an overridden local copy of this linked data-block (not supported for all data-blocks).
@@ -471,9 +472,9 @@ pub trait IsID<'py>: BpyStruct<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = remap_local_usages {
-            kwargs.set_item("remap_local_usages", v)?;
+            kwargs.set_item(intern!(py, "remap_local_usages"), v)?;
         }
-        let result = self.bound().call_method("override_create", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "override_create"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Create an overridden local copy of this linked data-block, and most of its dependencies when it is a Collection or and Object.
@@ -494,12 +495,12 @@ pub trait IsID<'py>: BpyStruct<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = reference {
-            kwargs.set_item("reference", v.bound())?;
+            kwargs.set_item(intern!(py, "reference"), v.bound())?;
         }
         if let Some(v) = do_fully_editable {
-            kwargs.set_item("do_fully_editable", v)?;
+            kwargs.set_item(intern!(py, "do_fully_editable"), v)?;
         }
-        let result = self.bound().call_method("override_hierarchy_create", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "override_hierarchy_create"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Clear the user count of a data-block so its not saved, on reload the data will be removed.
@@ -510,7 +511,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("user_clear", args, None)?;
+        let result = self.bound().call_method(intern!(py, "user_clear"), args, None)?;
         Ok(())
     }
     /// Replace all usage in the .blend file of this ID by new given one.
@@ -525,7 +526,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let args = (
             new_id.bound(),
         );
-        let result = self.bound().call_method("user_remap", args, None)?;
+        let result = self.bound().call_method(intern!(py, "user_remap"), args, None)?;
         Ok(())
     }
     /// Make this data-block local, return local one (may be a copy of the original, in case it is also indirectly used).
@@ -539,15 +540,15 @@ pub trait IsID<'py>: BpyStruct<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.clear_proxy {
-            kwargs.set_item("clear_proxy", v)?;
+            kwargs.set_item(intern!(py, "clear_proxy"), v)?;
         }
         if let Some(v) = args.clear_liboverride {
-            kwargs.set_item("clear_liboverride", v)?;
+            kwargs.set_item(intern!(py, "clear_liboverride"), v)?;
         }
         if let Some(v) = args.clear_asset_data {
-            kwargs.set_item("clear_asset_data", v)?;
+            kwargs.set_item(intern!(py, "clear_asset_data"), v)?;
         }
-        let result = self.bound().call_method("make_local", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "make_local"), call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Count the number of times that ID uses/references given one.
@@ -562,7 +563,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let args = (
             id.bound(),
         );
-        let result = self.bound().call_method("user_of_id", args, None)?;
+        let result = self.bound().call_method(intern!(py, "user_of_id"), args, None)?;
         Ok(result.extract()?)
     }
     /// Create animation data to this ID, note that not all ID types support this.
@@ -573,7 +574,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("animation_data_create", args, None)?;
+        let result = self.bound().call_method(intern!(py, "animation_data_create"), args, None)?;
         Ok(result.extract()?)
     }
     /// Clear animation on this ID.
@@ -584,7 +585,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("animation_data_clear", args, None)?;
+        let result = self.bound().call_method(intern!(py, "animation_data_clear"), args, None)?;
         Ok(())
     }
     /// Tag the ID to update its display data, e.g. when calling :class:`bpy.types.Scene.update`.
@@ -598,9 +599,9 @@ pub trait IsID<'py>: BpyStruct<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = refresh {
-            kwargs.set_item("refresh", v)?;
+            kwargs.set_item(intern!(py, "refresh"), v)?;
         }
-        let result = self.bound().call_method("update_tag", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "update_tag"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Ensure that this ID has preview data (if ID type supports it).
@@ -611,7 +612,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("preview_ensure", args, None)?;
+        let result = self.bound().call_method(intern!(py, "preview_ensure"), args, None)?;
         Ok(result.extract()?)
     }
 }

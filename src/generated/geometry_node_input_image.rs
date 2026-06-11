@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,11 +24,11 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeInputImage<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeInputImage<'py> {}
 impl<'py> GeometryNodeInputImage<'py> {
     pub fn get_image(&self) -> PyResult<Option<Image<'py>>> {
-        let x = self.bound().getattr("image")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "image"))?;
         x.extract()
     }
     pub fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
-        self.bound().setattr("image", v)
+        self.bound().setattr(intern!(self.bound().py(), "image"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

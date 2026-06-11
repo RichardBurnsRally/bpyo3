@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,21 +25,21 @@ impl<'py> IsNode<'py> for ShaderNodeTexCoord<'py> {}
 impl<'py> ShaderNodeTexCoord<'py> {
     /// Use coordinates from this object (for object texture coordinates output).
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object"))?;
         x.extract()
     }
     /// Use coordinates from this object (for object texture coordinates output).
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("object", v)
+        self.bound().setattr(intern!(self.bound().py(), "object"), v)
     }
     /// Use the parent of the instance object if possible.
     pub fn get_from_instancer(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("from_instancer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "from_instancer"))?;
         x.extract()
     }
     /// Use the parent of the instance object if possible.
     pub fn set_from_instancer(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("from_instancer", v)
+        self.bound().setattr(intern!(self.bound().py(), "from_instancer"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

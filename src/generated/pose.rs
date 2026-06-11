@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,21 +22,21 @@ bpy_struct!(
 impl<'py> Pose<'py> {
     /// Individual pose bones for the armature.
     pub fn get_bones(&self) -> PyResult<BpyPropCollection<'py, PoseBone<'py>>> {
-        let x = self.bound().getattr("bones")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bones"))?;
         x.extract()
     }
     /// Selection of IK solver for IK chain.
     pub fn get_ik_solver(&self) -> PyResult<PoseIkSolver> {
-        let x = self.bound().getattr("ik_solver")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ik_solver"))?;
         x.extract()
     }
     /// Selection of IK solver for IK chain.
     pub fn set_ik_solver(&self, v: PoseIkSolver) -> PyResult<()> {
-        self.bound().setattr("ik_solver", v)
+        self.bound().setattr(intern!(self.bound().py(), "ik_solver"), v)
     }
     /// Parameters for IK solver.
     pub fn get_ik_param(&self) -> PyResult<IKParam<'py>> {
-        let x = self.bound().getattr("ik_param")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ik_param"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.ik_param: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -43,34 +44,34 @@ impl<'py> Pose<'py> {
     }
     /// Apply changes to matching bone on opposite side of X-Axis.
     pub fn get_use_mirror_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_mirror_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_mirror_x"))?;
         x.extract()
     }
     /// Apply changes to matching bone on opposite side of X-Axis.
     pub fn set_use_mirror_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_mirror_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_mirror_x"), v)
     }
     /// Apply relative transformations in X-mirror mode (not supported with Auto IK).
     pub fn get_use_mirror_relative(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_mirror_relative")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_mirror_relative"))?;
         x.extract()
     }
     /// Apply relative transformations in X-mirror mode (not supported with Auto IK).
     pub fn set_use_mirror_relative(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_mirror_relative", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_mirror_relative"), v)
     }
     /// Add temporary IK constraints while grabbing bones in Pose Mode.
     pub fn get_use_auto_ik(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_auto_ik")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_auto_ik"))?;
         x.extract()
     }
     /// Add temporary IK constraints while grabbing bones in Pose Mode.
     pub fn set_use_auto_ik(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_auto_ik", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_auto_ik"), v)
     }
     /// Animation data for this data-block.
     pub fn get_animation_visualization(&self) -> PyResult<AnimViz<'py>> {
-        let x = self.bound().getattr("animation_visualization")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_visualization"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.animation_visualization: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,174 +22,174 @@ bpy_struct!(
 impl<'py> ThemeSequenceEditor<'py> {
     /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
-        let x = self.bound().getattr("space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "space"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.space: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_grid(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("grid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "grid"))?;
         x.extract()
     }
     pub fn set_grid(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("grid", v)
+        self.bound().setattr(intern!(self.bound().py(), "grid"), v)
     }
     pub fn get_movie_strip(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("movie_strip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "movie_strip"))?;
         x.extract()
     }
     pub fn set_movie_strip(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("movie_strip", v)
+        self.bound().setattr(intern!(self.bound().py(), "movie_strip"), v)
     }
     pub fn get_movieclip_strip(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("movieclip_strip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "movieclip_strip"))?;
         x.extract()
     }
     pub fn set_movieclip_strip(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("movieclip_strip", v)
+        self.bound().setattr(intern!(self.bound().py(), "movieclip_strip"), v)
     }
     pub fn get_image_strip(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("image_strip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "image_strip"))?;
         x.extract()
     }
     pub fn set_image_strip(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("image_strip", v)
+        self.bound().setattr(intern!(self.bound().py(), "image_strip"), v)
     }
     pub fn get_scene_strip(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("scene_strip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scene_strip"))?;
         x.extract()
     }
     pub fn set_scene_strip(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("scene_strip", v)
+        self.bound().setattr(intern!(self.bound().py(), "scene_strip"), v)
     }
     pub fn get_audio_strip(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("audio_strip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "audio_strip"))?;
         x.extract()
     }
     pub fn set_audio_strip(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("audio_strip", v)
+        self.bound().setattr(intern!(self.bound().py(), "audio_strip"), v)
     }
     pub fn get_effect_strip(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("effect_strip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "effect_strip"))?;
         x.extract()
     }
     pub fn set_effect_strip(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("effect_strip", v)
+        self.bound().setattr(intern!(self.bound().py(), "effect_strip"), v)
     }
     pub fn get_transition_strip(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("transition_strip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "transition_strip"))?;
         x.extract()
     }
     pub fn set_transition_strip(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("transition_strip", v)
+        self.bound().setattr(intern!(self.bound().py(), "transition_strip"), v)
     }
     pub fn get_color_strip(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("color_strip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_strip"))?;
         x.extract()
     }
     pub fn set_color_strip(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("color_strip", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_strip"), v)
     }
     pub fn get_meta_strip(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("meta_strip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "meta_strip"))?;
         x.extract()
     }
     pub fn set_meta_strip(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("meta_strip", v)
+        self.bound().setattr(intern!(self.bound().py(), "meta_strip"), v)
     }
     pub fn get_mask_strip(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("mask_strip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mask_strip"))?;
         x.extract()
     }
     pub fn set_mask_strip(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("mask_strip", v)
+        self.bound().setattr(intern!(self.bound().py(), "mask_strip"), v)
     }
     pub fn get_text_strip(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("text_strip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "text_strip"))?;
         x.extract()
     }
     pub fn set_text_strip(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("text_strip", v)
+        self.bound().setattr(intern!(self.bound().py(), "text_strip"), v)
     }
     pub fn get_active_strip(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("active_strip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_strip"))?;
         x.extract()
     }
     pub fn set_active_strip(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("active_strip", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_strip"), v)
     }
     pub fn get_selected_strip(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("selected_strip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "selected_strip"))?;
         x.extract()
     }
     pub fn set_selected_strip(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("selected_strip", v)
+        self.bound().setattr(intern!(self.bound().py(), "selected_strip"), v)
     }
     /// Color of keyframe border.
     pub fn get_keyframe_border(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("keyframe_border")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_border"))?;
         x.extract()
     }
     /// Color of keyframe border.
     pub fn set_keyframe_border(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("keyframe_border", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_border"), v)
     }
     /// Color of selected keyframe border.
     pub fn get_keyframe_border_selected(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("keyframe_border_selected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_border_selected"))?;
         x.extract()
     }
     /// Color of selected keyframe border.
     pub fn set_keyframe_border_selected(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("keyframe_border_selected", v)
+        self.bound().setattr(intern!(self.bound().py(), "keyframe_border_selected"), v)
     }
     pub fn get_preview_back(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("preview_back")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preview_back"))?;
         x.extract()
     }
     pub fn set_preview_back(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("preview_back", v)
+        self.bound().setattr(intern!(self.bound().py(), "preview_back"), v)
     }
     pub fn get_metadatabg(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("metadatabg")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "metadatabg"))?;
         x.extract()
     }
     pub fn set_metadatabg(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("metadatabg", v)
+        self.bound().setattr(intern!(self.bound().py(), "metadatabg"), v)
     }
     pub fn get_metadatatext(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("metadatatext")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "metadatatext"))?;
         x.extract()
     }
     pub fn set_metadatatext(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("metadatatext", v)
+        self.bound().setattr(intern!(self.bound().py(), "metadatatext"), v)
     }
     /// Overlay color on every other row.
     pub fn get_row_alternate(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("row_alternate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "row_alternate"))?;
         x.extract()
     }
     /// Overlay color on every other row.
     pub fn set_row_alternate(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("row_alternate", v)
+        self.bound().setattr(intern!(self.bound().py(), "row_alternate"), v)
     }
     /// Text strip editing cursor.
     pub fn get_text_strip_cursor(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("text_strip_cursor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "text_strip_cursor"))?;
         x.extract()
     }
     /// Text strip editing cursor.
     pub fn set_text_strip_cursor(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("text_strip_cursor", v)
+        self.bound().setattr(intern!(self.bound().py(), "text_strip_cursor"), v)
     }
     /// Text strip editing selection.
     pub fn get_selected_text(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("selected_text")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "selected_text"))?;
         x.extract()
     }
     /// Text strip editing selection.
     pub fn set_selected_text(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("selected_text", v)
+        self.bound().setattr(intern!(self.bound().py(), "selected_text"), v)
     }
 }

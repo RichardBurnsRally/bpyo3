@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,63 +22,63 @@ bpy_struct!(
 impl<'py> ThemeFontStyle<'py> {
     /// Font size in points.
     pub fn get_points(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("points")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "points"))?;
         x.extract()
     }
     /// Font size in points.
     pub fn set_points(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("points", v)
+        self.bound().setattr(intern!(self.bound().py(), "points"), v)
     }
     /// Weight of the characters. 100-900, 400 is normal..
     pub fn get_character_weight(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("character_weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "character_weight"))?;
         x.extract()
     }
     /// Weight of the characters. 100-900, 400 is normal..
     pub fn set_character_weight(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("character_weight", v)
+        self.bound().setattr(intern!(self.bound().py(), "character_weight"), v)
     }
     /// Shadow type (0 none, 3, 5 blur, 6 outline).
     pub fn get_shadow(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("shadow")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shadow"))?;
         x.extract()
     }
     /// Shadow type (0 none, 3, 5 blur, 6 outline).
     pub fn set_shadow(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("shadow", v)
+        self.bound().setattr(intern!(self.bound().py(), "shadow"), v)
     }
     /// Shadow offset in pixels.
     pub fn get_shadow_offset_x(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("shadow_offset_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shadow_offset_x"))?;
         x.extract()
     }
     /// Shadow offset in pixels.
     pub fn set_shadow_offset_x(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("shadow_offset_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "shadow_offset_x"), v)
     }
     /// Shadow offset in pixels.
     pub fn get_shadow_offset_y(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("shadow_offset_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shadow_offset_y"))?;
         x.extract()
     }
     /// Shadow offset in pixels.
     pub fn set_shadow_offset_y(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("shadow_offset_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "shadow_offset_y"), v)
     }
     pub fn get_shadow_alpha(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("shadow_alpha")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shadow_alpha"))?;
         x.extract()
     }
     pub fn set_shadow_alpha(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("shadow_alpha", v)
+        self.bound().setattr(intern!(self.bound().py(), "shadow_alpha"), v)
     }
     /// Shadow color in gray value.
     pub fn get_shadow_value(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("shadow_value")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shadow_value"))?;
         x.extract()
     }
     /// Shadow color in gray value.
     pub fn set_shadow_value(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("shadow_value", v)
+        self.bound().setattr(intern!(self.bound().py(), "shadow_value"), v)
     }
 }

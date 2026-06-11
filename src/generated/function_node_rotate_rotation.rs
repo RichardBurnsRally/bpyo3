@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -25,12 +26,12 @@ impl<'py> IsGeometryNode<'py> for FunctionNodeRotateRotation<'py> {}
 impl<'py> FunctionNodeRotateRotation<'py> {
     /// Base orientation for the rotation.
     pub fn get_rotation_space(&self) -> PyResult<FunctionNodeRotateRotationRotationSpace> {
-        let x = self.bound().getattr("rotation_space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation_space"))?;
         x.extract()
     }
     /// Base orientation for the rotation.
     pub fn set_rotation_space(&self, v: FunctionNodeRotateRotationRotationSpace) -> PyResult<()> {
-        self.bound().setattr("rotation_space", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation_space"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

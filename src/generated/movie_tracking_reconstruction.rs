@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,17 +22,17 @@ bpy_struct!(
 impl<'py> MovieTrackingReconstruction<'py> {
     /// Whether the tracking data contains valid reconstruction information.
     pub fn get_is_valid(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_valid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_valid"))?;
         x.extract()
     }
     /// Average error of reconstruction.
     pub fn get_average_error(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("average_error")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "average_error"))?;
         x.extract()
     }
     /// Collection of solved cameras.
     pub fn get_cameras(&self) -> PyResult<MovieTrackingReconstructedCameras<'py>> {
-        let x = self.bound().getattr("cameras")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cameras"))?;
         x.extract()
     }
 }

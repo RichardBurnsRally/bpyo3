@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,79 +22,79 @@ bpy_struct!(
 impl<'py> SceneDisplay<'py> {
     /// Direction of the light for shadows and highlights.
     pub fn get_light_direction(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("light_direction")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "light_direction"))?;
         x.extract()
     }
     /// Direction of the light for shadows and highlights.
     pub fn set_light_direction(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("light_direction", v)
+        self.bound().setattr(intern!(self.bound().py(), "light_direction"), v)
     }
     /// Shadow termination angle.
     pub fn get_shadow_shift(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("shadow_shift")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shadow_shift"))?;
         x.extract()
     }
     /// Shadow termination angle.
     pub fn set_shadow_shift(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("shadow_shift", v)
+        self.bound().setattr(intern!(self.bound().py(), "shadow_shift"), v)
     }
     /// Shadow factor hardness.
     pub fn get_shadow_focus(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("shadow_focus")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shadow_focus"))?;
         x.extract()
     }
     /// Shadow factor hardness.
     pub fn set_shadow_focus(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("shadow_focus", v)
+        self.bound().setattr(intern!(self.bound().py(), "shadow_focus"), v)
     }
     /// Distance of object that contribute to the cavity/edge effect.
     pub fn get_matcap_ssao_distance(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("matcap_ssao_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "matcap_ssao_distance"))?;
         x.extract()
     }
     /// Distance of object that contribute to the cavity/edge effect.
     pub fn set_matcap_ssao_distance(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("matcap_ssao_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "matcap_ssao_distance"), v)
     }
     /// Attenuation constant.
     pub fn get_matcap_ssao_attenuation(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("matcap_ssao_attenuation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "matcap_ssao_attenuation"))?;
         x.extract()
     }
     /// Attenuation constant.
     pub fn set_matcap_ssao_attenuation(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("matcap_ssao_attenuation", v)
+        self.bound().setattr(intern!(self.bound().py(), "matcap_ssao_attenuation"), v)
     }
     /// Number of samples.
     pub fn get_matcap_ssao_samples(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("matcap_ssao_samples")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "matcap_ssao_samples"))?;
         x.extract()
     }
     /// Number of samples.
     pub fn set_matcap_ssao_samples(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("matcap_ssao_samples", v)
+        self.bound().setattr(intern!(self.bound().py(), "matcap_ssao_samples"), v)
     }
     /// Method of anti-aliasing when rendering final image.
     pub fn get_render_aa(&self) -> PyResult<SceneDisplayRenderAa> {
-        let x = self.bound().getattr("render_aa")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "render_aa"))?;
         x.extract()
     }
     /// Method of anti-aliasing when rendering final image.
     pub fn set_render_aa(&self, v: SceneDisplayRenderAa) -> PyResult<()> {
-        self.bound().setattr("render_aa", v)
+        self.bound().setattr(intern!(self.bound().py(), "render_aa"), v)
     }
     /// Method of anti-aliasing when rendering 3d viewport.
     pub fn get_viewport_aa(&self) -> PyResult<SceneDisplayViewportAa> {
-        let x = self.bound().getattr("viewport_aa")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "viewport_aa"))?;
         x.extract()
     }
     /// Method of anti-aliasing when rendering 3d viewport.
     pub fn set_viewport_aa(&self, v: SceneDisplayViewportAa) -> PyResult<()> {
-        self.bound().setattr("viewport_aa", v)
+        self.bound().setattr(intern!(self.bound().py(), "viewport_aa"), v)
     }
     /// Shading settings for OpenGL render engine.
     pub fn get_shading(&self) -> PyResult<View3DShading<'py>> {
-        let x = self.bound().getattr("shading")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shading"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.shading: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

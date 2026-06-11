@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -52,11 +53,11 @@ bpy_struct!(
 impl<'py> CacheObjectPath<'py> {
     /// Object path.
     pub fn get_path(&self) -> PyResult<String> {
-        let x = self.bound().getattr("path")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "path"))?;
         x.extract()
     }
     /// Object path.
     pub fn set_path(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("path", v)
+        self.bound().setattr(intern!(self.bound().py(), "path"), v)
     }
 }

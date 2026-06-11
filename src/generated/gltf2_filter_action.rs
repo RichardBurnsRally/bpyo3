@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,17 +21,17 @@ bpy_struct!(
 impl<'py> IsPropertyGroup<'py> for GLTF2_filter_action<'py> {}
 impl<'py> GLTF2_filter_action<'py> {
     pub fn get_keep(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("keep")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keep"))?;
         x.extract()
     }
     pub fn set_keep(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("keep", v)
+        self.bound().setattr(intern!(self.bound().py(), "keep"), v)
     }
     pub fn get_action(&self) -> PyResult<Option<Action<'py>>> {
-        let x = self.bound().getattr("action")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "action"))?;
         x.extract()
     }
     pub fn set_action(&self, v: Option<&Action<'py>>) -> PyResult<()> {
-        self.bound().setattr("action", v)
+        self.bound().setattr(intern!(self.bound().py(), "action"), v)
     }
 }

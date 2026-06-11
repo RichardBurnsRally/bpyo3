@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,38 +22,38 @@ bpy_struct!(
 impl<'py> StripCrop<'py> {
     /// Number of pixels to crop from the top.
     pub fn get_max_y(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("max_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "max_y"))?;
         x.extract()
     }
     /// Number of pixels to crop from the top.
     pub fn set_max_y(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("max_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "max_y"), v)
     }
     /// Number of pixels to crop from the bottom.
     pub fn get_min_y(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("min_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "min_y"))?;
         x.extract()
     }
     /// Number of pixels to crop from the bottom.
     pub fn set_min_y(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("min_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "min_y"), v)
     }
     /// Number of pixels to crop from the left side.
     pub fn get_min_x(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("min_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "min_x"))?;
         x.extract()
     }
     /// Number of pixels to crop from the left side.
     pub fn set_min_x(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("min_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "min_x"), v)
     }
     /// Number of pixels to crop from the right side.
     pub fn get_max_x(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("max_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "max_x"))?;
         x.extract()
     }
     /// Number of pixels to crop from the right side.
     pub fn set_max_x(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("max_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "max_x"), v)
     }
 }

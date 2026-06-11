@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,15 +24,15 @@ impl<'py> IsNodeInternal<'py> for ShaderNodeTexImage<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexImage<'py> {}
 impl<'py> ShaderNodeTexImage<'py> {
     pub fn get_image(&self) -> PyResult<Option<Image<'py>>> {
-        let x = self.bound().getattr("image")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "image"))?;
         x.extract()
     }
     pub fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
-        self.bound().setattr("image", v)
+        self.bound().setattr(intern!(self.bound().py(), "image"), v)
     }
     /// Texture coordinate mapping settings.
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
-        let x = self.bound().getattr("texture_mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_mapping"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.texture_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -39,7 +40,7 @@ impl<'py> ShaderNodeTexImage<'py> {
     }
     /// Color mapping settings.
     pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
-        let x = self.bound().getattr("color_mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_mapping"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.color_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -47,43 +48,43 @@ impl<'py> ShaderNodeTexImage<'py> {
     }
     /// Method to project 2D image on object with a 3D texture vector.
     pub fn get_projection(&self) -> PyResult<ShaderNodeTexImageProjection> {
-        let x = self.bound().getattr("projection")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "projection"))?;
         x.extract()
     }
     /// Method to project 2D image on object with a 3D texture vector.
     pub fn set_projection(&self, v: ShaderNodeTexImageProjection) -> PyResult<()> {
-        self.bound().setattr("projection", v)
+        self.bound().setattr(intern!(self.bound().py(), "projection"), v)
     }
     /// Texture interpolation.
     pub fn get_interpolation(&self) -> PyResult<ShaderNodeTexImageInterpolation> {
-        let x = self.bound().getattr("interpolation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "interpolation"))?;
         x.extract()
     }
     /// Texture interpolation.
     pub fn set_interpolation(&self, v: ShaderNodeTexImageInterpolation) -> PyResult<()> {
-        self.bound().setattr("interpolation", v)
+        self.bound().setattr(intern!(self.bound().py(), "interpolation"), v)
     }
     /// For box projection, amount of blend to use between sides.
     pub fn get_projection_blend(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("projection_blend")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "projection_blend"))?;
         x.extract()
     }
     /// For box projection, amount of blend to use between sides.
     pub fn set_projection_blend(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("projection_blend", v)
+        self.bound().setattr(intern!(self.bound().py(), "projection_blend"), v)
     }
     /// How the image is extrapolated past its original bounds.
     pub fn get_extension(&self) -> PyResult<ShaderNodeTexImageExtension> {
-        let x = self.bound().getattr("extension")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "extension"))?;
         x.extract()
     }
     /// How the image is extrapolated past its original bounds.
     pub fn set_extension(&self, v: ShaderNodeTexImageExtension) -> PyResult<()> {
-        self.bound().setattr("extension", v)
+        self.bound().setattr(intern!(self.bound().py(), "extension"), v)
     }
     /// Parameters defining which layer, pass and frame of the image is displayed.
     pub fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
-        let x = self.bound().getattr("image_user")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "image_user"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.image_user: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

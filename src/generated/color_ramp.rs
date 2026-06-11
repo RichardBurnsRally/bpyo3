@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,35 +21,35 @@ bpy_struct!(
 );
 impl<'py> ColorRamp<'py> {
     pub fn get_elements(&self) -> PyResult<ColorRampElements<'py>> {
-        let x = self.bound().getattr("elements")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "elements"))?;
         x.extract()
     }
     /// Set interpolation between color stops.
     pub fn get_interpolation(&self) -> PyResult<ColorRampInterpolation> {
-        let x = self.bound().getattr("interpolation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "interpolation"))?;
         x.extract()
     }
     /// Set interpolation between color stops.
     pub fn set_interpolation(&self, v: ColorRampInterpolation) -> PyResult<()> {
-        self.bound().setattr("interpolation", v)
+        self.bound().setattr(intern!(self.bound().py(), "interpolation"), v)
     }
     /// Set color interpolation.
     pub fn get_hue_interpolation(&self) -> PyResult<ColorRampHueInterpolation> {
-        let x = self.bound().getattr("hue_interpolation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hue_interpolation"))?;
         x.extract()
     }
     /// Set color interpolation.
     pub fn set_hue_interpolation(&self, v: ColorRampHueInterpolation) -> PyResult<()> {
-        self.bound().setattr("hue_interpolation", v)
+        self.bound().setattr(intern!(self.bound().py(), "hue_interpolation"), v)
     }
     /// Set color mode to use for interpolation.
     pub fn get_color_mode(&self) -> PyResult<ColorRampColorMode> {
-        let x = self.bound().getattr("color_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_mode"))?;
         x.extract()
     }
     /// Set color mode to use for interpolation.
     pub fn set_color_mode(&self, v: ColorRampColorMode) -> PyResult<()> {
-        self.bound().setattr("color_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_mode"), v)
     }
     /// Evaluate Color Ramp.
     pub fn evaluate(
@@ -60,7 +61,7 @@ impl<'py> ColorRamp<'py> {
         let args = (
             position,
         );
-        let result = self.bound().call_method("evaluate", args, None)?;
+        let result = self.bound().call_method(intern!(py, "evaluate"), args, None)?;
         Ok(result.extract()?)
     }
 }

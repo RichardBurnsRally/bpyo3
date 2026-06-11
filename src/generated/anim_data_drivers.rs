@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -32,9 +33,9 @@ impl<'py> AnimDataDrivers<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = index {
-            kwargs.set_item("index", v)?;
+            kwargs.set_item(intern!(py, "index"), v)?;
         }
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// remove.
@@ -47,7 +48,7 @@ impl<'py> AnimDataDrivers<'py> {
         let args = (
             driver,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
     /// Add a new driver given an existing one.
@@ -61,9 +62,9 @@ impl<'py> AnimDataDrivers<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = src_driver {
-            kwargs.set_item("src_driver", v)?;
+            kwargs.set_item(intern!(py, "src_driver"), v)?;
         }
-        let result = self.bound().call_method("from_existing", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "from_existing"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Find a driver F-Curve. Note that this function performs a linear scan of all driver F-Curves..
@@ -79,9 +80,9 @@ impl<'py> AnimDataDrivers<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = index {
-            kwargs.set_item("index", v)?;
+            kwargs.set_item(intern!(py, "index"), v)?;
         }
-        let result = self.bound().call_method("find", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "find"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

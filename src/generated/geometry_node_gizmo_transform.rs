@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,67 +24,67 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeGizmoTransform<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeGizmoTransform<'py> {}
 impl<'py> GeometryNodeGizmoTransform<'py> {
     pub fn get_use_translation_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_translation_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_translation_x"))?;
         x.extract()
     }
     pub fn set_use_translation_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_translation_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_translation_x"), v)
     }
     pub fn get_use_translation_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_translation_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_translation_y"))?;
         x.extract()
     }
     pub fn set_use_translation_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_translation_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_translation_y"), v)
     }
     pub fn get_use_translation_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_translation_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_translation_z"))?;
         x.extract()
     }
     pub fn set_use_translation_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_translation_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_translation_z"), v)
     }
     pub fn get_use_rotation_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_rotation_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_rotation_x"))?;
         x.extract()
     }
     pub fn set_use_rotation_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_rotation_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_rotation_x"), v)
     }
     pub fn get_use_rotation_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_rotation_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_rotation_y"))?;
         x.extract()
     }
     pub fn set_use_rotation_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_rotation_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_rotation_y"), v)
     }
     pub fn get_use_rotation_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_rotation_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_rotation_z"))?;
         x.extract()
     }
     pub fn set_use_rotation_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_rotation_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_rotation_z"), v)
     }
     pub fn get_use_scale_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_scale_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_scale_x"))?;
         x.extract()
     }
     pub fn set_use_scale_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_scale_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_scale_x"), v)
     }
     pub fn get_use_scale_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_scale_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_scale_y"))?;
         x.extract()
     }
     pub fn set_use_scale_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_scale_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_scale_y"), v)
     }
     pub fn get_use_scale_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_scale_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_scale_z"))?;
         x.extract()
     }
     pub fn set_use_scale_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_scale_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_scale_z"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

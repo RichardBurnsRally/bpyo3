@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,12 +25,12 @@ impl<'py> IsNode<'py> for ShaderNodeBsdfSheen<'py> {}
 impl<'py> ShaderNodeBsdfSheen<'py> {
     /// Sheen shading model.
     pub fn get_distribution(&self) -> PyResult<ShaderNodeBsdfSheenDistribution> {
-        let x = self.bound().getattr("distribution")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "distribution"))?;
         x.extract()
     }
     /// Sheen shading model.
     pub fn set_distribution(&self, v: ShaderNodeBsdfSheenDistribution) -> PyResult<()> {
-        self.bound().setattr("distribution", v)
+        self.bound().setattr(intern!(self.bound().py(), "distribution"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

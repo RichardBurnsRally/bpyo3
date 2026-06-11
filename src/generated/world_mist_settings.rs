@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,56 +22,56 @@ bpy_struct!(
 impl<'py> WorldMistSettings<'py> {
     /// Occlude objects with the environment color as they are further away.
     pub fn get_use_mist(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_mist")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_mist"))?;
         x.extract()
     }
     /// Occlude objects with the environment color as they are further away.
     pub fn set_use_mist(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_mist", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_mist"), v)
     }
     /// Overall minimum intensity of the mist effect.
     pub fn get_intensity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("intensity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "intensity"))?;
         x.extract()
     }
     /// Overall minimum intensity of the mist effect.
     pub fn set_intensity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("intensity", v)
+        self.bound().setattr(intern!(self.bound().py(), "intensity"), v)
     }
     /// Starting distance of the mist, measured from the camera.
     pub fn get_start(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "start"))?;
         x.extract()
     }
     /// Starting distance of the mist, measured from the camera.
     pub fn set_start(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("start", v)
+        self.bound().setattr(intern!(self.bound().py(), "start"), v)
     }
     /// Distance over which the mist effect fades in.
     pub fn get_depth(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("depth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "depth"))?;
         x.extract()
     }
     /// Distance over which the mist effect fades in.
     pub fn set_depth(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("depth", v)
+        self.bound().setattr(intern!(self.bound().py(), "depth"), v)
     }
     /// Control how much mist density decreases with height.
     pub fn get_height(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("height")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "height"))?;
         x.extract()
     }
     /// Control how much mist density decreases with height.
     pub fn set_height(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("height", v)
+        self.bound().setattr(intern!(self.bound().py(), "height"), v)
     }
     /// Type of transition used to fade mist.
     pub fn get_falloff(&self) -> PyResult<WorldMistSettingsFalloff> {
-        let x = self.bound().getattr("falloff")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "falloff"))?;
         x.extract()
     }
     /// Type of transition used to fade mist.
     pub fn set_falloff(&self, v: WorldMistSettingsFalloff) -> PyResult<()> {
-        self.bound().setattr("falloff", v)
+        self.bound().setattr(intern!(self.bound().py(), "falloff"), v)
     }
 }

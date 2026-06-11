@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,59 +24,59 @@ impl<'py> IsID<'py> for WoodTexture<'py> {}
 impl<'py> WoodTexture<'py> {
     /// Scaling for noise input.
     pub fn get_noise_scale(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("noise_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "noise_scale"))?;
         x.extract()
     }
     /// Scaling for noise input.
     pub fn set_noise_scale(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("noise_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "noise_scale"), v)
     }
     /// Turbulence of the bandnoise and ringnoise types.
     pub fn get_turbulence(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("turbulence")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "turbulence"))?;
         x.extract()
     }
     /// Turbulence of the bandnoise and ringnoise types.
     pub fn set_turbulence(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("turbulence", v)
+        self.bound().setattr(intern!(self.bound().py(), "turbulence"), v)
     }
     /// Noise basis used for turbulence.
     pub fn get_noise_basis(&self) -> PyResult<WoodTextureNoiseBasis> {
-        let x = self.bound().getattr("noise_basis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "noise_basis"))?;
         x.extract()
     }
     /// Noise basis used for turbulence.
     pub fn set_noise_basis(&self, v: WoodTextureNoiseBasis) -> PyResult<()> {
-        self.bound().setattr("noise_basis", v)
+        self.bound().setattr(intern!(self.bound().py(), "noise_basis"), v)
     }
     pub fn get_noise_type(&self) -> PyResult<WoodTextureNoiseType> {
-        let x = self.bound().getattr("noise_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "noise_type"))?;
         x.extract()
     }
     pub fn set_noise_type(&self, v: WoodTextureNoiseType) -> PyResult<()> {
-        self.bound().setattr("noise_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "noise_type"), v)
     }
     pub fn get_wood_type(&self) -> PyResult<WoodTextureWoodType> {
-        let x = self.bound().getattr("wood_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wood_type"))?;
         x.extract()
     }
     pub fn set_wood_type(&self, v: WoodTextureWoodType) -> PyResult<()> {
-        self.bound().setattr("wood_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "wood_type"), v)
     }
     pub fn get_noise_basis_2(&self) -> PyResult<WoodTextureNoiseBasis2> {
-        let x = self.bound().getattr("noise_basis_2")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "noise_basis_2"))?;
         x.extract()
     }
     pub fn set_noise_basis_2(&self, v: WoodTextureNoiseBasis2) -> PyResult<()> {
-        self.bound().setattr("noise_basis_2", v)
+        self.bound().setattr(intern!(self.bound().py(), "noise_basis_2"), v)
     }
     /// Size of derivative offset used for calculating normal.
     pub fn get_nabla(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("nabla")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "nabla"))?;
         x.extract()
     }
     /// Size of derivative offset used for calculating normal.
     pub fn set_nabla(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("nabla", v)
+        self.bound().setattr(intern!(self.bound().py(), "nabla"), v)
     }
 }

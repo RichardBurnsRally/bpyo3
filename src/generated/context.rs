@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,35 +21,35 @@ bpy_struct!(
 );
 impl<'py> Context<'py> {
     pub fn get_window_manager(&self) -> PyResult<WindowManager<'py>> {
-        let x = self.bound().getattr("window_manager")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "window_manager"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.window_manager: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_window(&self) -> PyResult<Window<'py>> {
-        let x = self.bound().getattr("window")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "window"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.window: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_workspace(&self) -> PyResult<WorkSpace<'py>> {
-        let x = self.bound().getattr("workspace")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "workspace"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.workspace: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_screen(&self) -> PyResult<Screen<'py>> {
-        let x = self.bound().getattr("screen")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "screen"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.screen: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_area(&self) -> PyResult<Area<'py>> {
-        let x = self.bound().getattr("area")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "area"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.area: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -56,14 +57,14 @@ impl<'py> Context<'py> {
     }
     /// The current space, may be None in background-mode, when the cursor is outside the window or when using menu-search.
     pub fn get_space_data(&self) -> PyResult<SomeSpace<'py>> {
-        let x = self.bound().getattr("space_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "space_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.space_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_region(&self) -> PyResult<Region<'py>> {
-        let x = self.bound().getattr("region")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "region"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.region: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -71,88 +72,88 @@ impl<'py> Context<'py> {
     }
     /// The temporary region for pop-ups (including menus and pop-overs).
     pub fn get_region_popup(&self) -> PyResult<Region<'py>> {
-        let x = self.bound().getattr("region_popup")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "region_popup"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.region_popup: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_region_data(&self) -> PyResult<RegionView3D<'py>> {
-        let x = self.bound().getattr("region_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "region_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.region_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_gizmo_group(&self) -> PyResult<GizmoGroup<'py>> {
-        let x = self.bound().getattr("gizmo_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gizmo_group"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.gizmo_group: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_asset(&self) -> PyResult<AssetRepresentation<'py>> {
-        let x = self.bound().getattr("asset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "asset"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.asset: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_blend_data(&self) -> PyResult<BlendData<'py>> {
-        let x = self.bound().getattr("blend_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blend_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.blend_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_scene(&self) -> PyResult<Scene<'py>> {
-        let x = self.bound().getattr("scene")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scene"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.scene: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_view_layer(&self) -> PyResult<ViewLayer<'py>> {
-        let x = self.bound().getattr("view_layer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "view_layer"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.view_layer: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_engine(&self) -> PyResult<String> {
-        let x = self.bound().getattr("engine")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "engine"))?;
         x.extract()
     }
     pub fn get_collection(&self) -> PyResult<Collection<'py>> {
-        let x = self.bound().getattr("collection")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "collection"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.collection: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_layer_collection(&self) -> PyResult<LayerCollection<'py>> {
-        let x = self.bound().getattr("layer_collection")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "layer_collection"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.layer_collection: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_tool_settings(&self) -> PyResult<ToolSettings<'py>> {
-        let x = self.bound().getattr("tool_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tool_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.tool_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_preferences(&self) -> PyResult<Preferences<'py>> {
-        let x = self.bound().getattr("preferences")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preferences"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.preferences: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_mode(&self) -> PyResult<ContextModeItems> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// Get the dependency graph for the current scene and view layer, to access to data-blocks with animation and modifiers applied. If any data-blocks have been edited, the dependency graph will be updated. This invalidates all references to evaluated data-blocks from the dependency graph..
@@ -163,7 +164,7 @@ impl<'py> Context<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("evaluated_depsgraph_get", args, None)?;
+        let result = self.bound().call_method(intern!(py, "evaluated_depsgraph_get"), args, None)?;
         Ok(result.extract()?)
     }
     pub fn copy(
@@ -173,7 +174,7 @@ impl<'py> Context<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("copy", args, None)?;
+        let result = self.bound().call_method(intern!(py, "copy"), args, None)?;
         Ok(())
     }
 }

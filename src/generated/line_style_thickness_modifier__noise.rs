@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,79 +24,79 @@ impl<'py> IsLineStyleModifier<'py> for LineStyleThicknessModifier_Noise<'py> {}
 impl<'py> LineStyleThicknessModifier_Noise<'py> {
     /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleThicknessModifierTypeItems> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Specify how the modifier value is blended into the base value.
     pub fn get_blend(&self) -> PyResult<LineStyleThicknessModifier_NoiseBlend> {
-        let x = self.bound().getattr("blend")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blend"))?;
         x.extract()
     }
     /// Specify how the modifier value is blended into the base value.
     pub fn set_blend(&self, v: LineStyleThicknessModifier_NoiseBlend) -> PyResult<()> {
-        self.bound().setattr("blend", v)
+        self.bound().setattr(intern!(self.bound().py(), "blend"), v)
     }
     /// Influence factor by which the modifier changes the property.
     pub fn get_influence(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("influence")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "influence"))?;
         x.extract()
     }
     /// Influence factor by which the modifier changes the property.
     pub fn set_influence(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("influence", v)
+        self.bound().setattr(intern!(self.bound().py(), "influence"), v)
     }
     /// Enable or disable this modifier during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use"))?;
         x.extract()
     }
     /// Enable or disable this modifier during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use", v)
+        self.bound().setattr(intern!(self.bound().py(), "use"), v)
     }
     /// True if the modifier tab is expanded.
     pub fn get_expanded(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("expanded")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "expanded"))?;
         x.extract()
     }
     /// True if the modifier tab is expanded.
     pub fn set_expanded(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("expanded", v)
+        self.bound().setattr(intern!(self.bound().py(), "expanded"), v)
     }
     /// Amplitude of the noise.
     pub fn get_amplitude(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("amplitude")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "amplitude"))?;
         x.extract()
     }
     /// Amplitude of the noise.
     pub fn set_amplitude(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("amplitude", v)
+        self.bound().setattr(intern!(self.bound().py(), "amplitude"), v)
     }
     /// Period of the noise.
     pub fn get_period(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("period")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "period"))?;
         x.extract()
     }
     /// Period of the noise.
     pub fn set_period(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("period", v)
+        self.bound().setattr(intern!(self.bound().py(), "period"), v)
     }
     /// Seed for the noise generation.
     pub fn get_seed(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("seed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "seed"))?;
         x.extract()
     }
     /// Seed for the noise generation.
     pub fn set_seed(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("seed", v)
+        self.bound().setattr(intern!(self.bound().py(), "seed"), v)
     }
     /// Allow thickness to be assigned asymmetrically.
     pub fn get_use_asymmetric(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_asymmetric")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_asymmetric"))?;
         x.extract()
     }
     /// Allow thickness to be assigned asymmetrically.
     pub fn set_use_asymmetric(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_asymmetric", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_asymmetric"), v)
     }
 }

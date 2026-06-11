@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -239,142 +240,142 @@ impl<'py> IsID<'py> for GreasePencil<'py> {}
 impl<'py> GreasePencil<'py> {
     /// Geometry attributes.
     pub fn get_attributes(&self) -> PyResult<AttributeGroupGreasePencil<'py>> {
-        let x = self.bound().getattr("attributes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "attributes"))?;
         x.extract()
     }
     /// Geometry color attributes.
     pub fn get_color_attributes(&self) -> PyResult<AttributeGroupGreasePencil<'py>> {
-        let x = self.bound().getattr("color_attributes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_attributes"))?;
         x.extract()
     }
     /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
-        let x = self.bound().getattr("animation_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_materials(&self) -> PyResult<IDMaterials<'py>> {
-        let x = self.bound().getattr("materials")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "materials"))?;
         x.extract()
     }
     /// Grease Pencil layers.
     pub fn get_layers(&self) -> PyResult<GreasePencilv3Layers<'py>> {
-        let x = self.bound().getattr("layers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "layers"))?;
         x.extract()
     }
     /// Grease Pencil layer groups.
     pub fn get_layer_groups(&self) -> PyResult<GreasePencilv3LayerGroup<'py>> {
-        let x = self.bound().getattr("layer_groups")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "layer_groups"))?;
         x.extract()
     }
     /// Automatically lock all layers except the active one to avoid accidental changes.
     pub fn get_use_autolock_layers(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_autolock_layers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_autolock_layers"))?;
         x.extract()
     }
     /// Automatically lock all layers except the active one to avoid accidental changes.
     pub fn set_use_autolock_layers(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_autolock_layers", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_autolock_layers"), v)
     }
     /// Defines how the strokes are ordered in 3D space (for objects not displayed 'In Front').
     pub fn get_stroke_depth_order(&self) -> PyResult<StrokeDepthOrderItems> {
-        let x = self.bound().getattr("stroke_depth_order")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "stroke_depth_order"))?;
         x.extract()
     }
     /// Defines how the strokes are ordered in 3D space (for objects not displayed 'In Front').
     pub fn set_stroke_depth_order(&self, v: StrokeDepthOrderItems) -> PyResult<()> {
-        self.bound().setattr("stroke_depth_order", v)
+        self.bound().setattr(intern!(self.bound().py(), "stroke_depth_order"), v)
     }
     /// Maximum number of frames to show before current frame (0 = don't show any frames before current).
     pub fn get_ghost_before_range(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("ghost_before_range")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ghost_before_range"))?;
         x.extract()
     }
     /// Maximum number of frames to show before current frame (0 = don't show any frames before current).
     pub fn set_ghost_before_range(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("ghost_before_range", v)
+        self.bound().setattr(intern!(self.bound().py(), "ghost_before_range"), v)
     }
     /// Maximum number of frames to show after current frame (0 = don't show any frames after current).
     pub fn get_ghost_after_range(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("ghost_after_range")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ghost_after_range"))?;
         x.extract()
     }
     /// Maximum number of frames to show after current frame (0 = don't show any frames after current).
     pub fn set_ghost_after_range(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("ghost_after_range", v)
+        self.bound().setattr(intern!(self.bound().py(), "ghost_after_range"), v)
     }
     /// Use custom colors for ghost frames.
     pub fn get_use_ghost_custom_colors(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_ghost_custom_colors")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_ghost_custom_colors"))?;
         x.extract()
     }
     /// Use custom colors for ghost frames.
     pub fn set_use_ghost_custom_colors(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_ghost_custom_colors", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_ghost_custom_colors"), v)
     }
     /// Base color for ghosts before the active frame.
     pub fn get_before_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("before_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "before_color"))?;
         x.extract()
     }
     /// Base color for ghosts before the active frame.
     pub fn set_before_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("before_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "before_color"), v)
     }
     /// Base color for ghosts after the active frame.
     pub fn get_after_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("after_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "after_color"))?;
         x.extract()
     }
     /// Base color for ghosts after the active frame.
     pub fn set_after_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("after_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "after_color"), v)
     }
     /// Mode to display frames.
     pub fn get_onion_mode(&self) -> PyResult<GreasePencilOnionMode> {
-        let x = self.bound().getattr("onion_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "onion_mode"))?;
         x.extract()
     }
     /// Mode to display frames.
     pub fn set_onion_mode(&self, v: GreasePencilOnionMode) -> PyResult<()> {
-        self.bound().setattr("onion_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "onion_mode"), v)
     }
     /// Type of keyframe (for filtering).
     pub fn get_onion_keyframe_type(&self) -> PyResult<GreasePencilOnionKeyframeType> {
-        let x = self.bound().getattr("onion_keyframe_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "onion_keyframe_type"))?;
         x.extract()
     }
     /// Type of keyframe (for filtering).
     pub fn set_onion_keyframe_type(&self, v: GreasePencilOnionKeyframeType) -> PyResult<()> {
-        self.bound().setattr("onion_keyframe_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "onion_keyframe_type"), v)
     }
     /// Display onion keyframes with a fade in color transparency.
     pub fn get_use_onion_fade(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_onion_fade")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_onion_fade"))?;
         x.extract()
     }
     /// Display onion keyframes with a fade in color transparency.
     pub fn set_use_onion_fade(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_onion_fade", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_onion_fade"), v)
     }
     /// Display onion keyframes for looping animations.
     pub fn get_use_onion_loop(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_onion_loop")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_onion_loop"))?;
         x.extract()
     }
     /// Display onion keyframes for looping animations.
     pub fn set_use_onion_loop(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_onion_loop", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_onion_loop"), v)
     }
     /// Change fade opacity of displayed onion frames.
     pub fn get_onion_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("onion_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "onion_factor"))?;
         x.extract()
     }
     /// Change fade opacity of displayed onion frames.
     pub fn set_onion_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("onion_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "onion_factor"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,20 +22,20 @@ bpy_struct!(
 impl<'py> PaintModeSettings<'py> {
     /// Source to select canvas from.
     pub fn get_canvas_source(&self) -> PyResult<PaintModeSettingsCanvasSource> {
-        let x = self.bound().getattr("canvas_source")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "canvas_source"))?;
         x.extract()
     }
     /// Source to select canvas from.
     pub fn set_canvas_source(&self, v: PaintModeSettingsCanvasSource) -> PyResult<()> {
-        self.bound().setattr("canvas_source", v)
+        self.bound().setattr(intern!(self.bound().py(), "canvas_source"), v)
     }
     /// Image used as painting target.
     pub fn get_canvas_image(&self) -> PyResult<Option<Image<'py>>> {
-        let x = self.bound().getattr("canvas_image")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "canvas_image"))?;
         x.extract()
     }
     /// Image used as painting target.
     pub fn set_canvas_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
-        self.bound().setattr("canvas_image", v)
+        self.bound().setattr(intern!(self.bound().py(), "canvas_image"), v)
     }
 }

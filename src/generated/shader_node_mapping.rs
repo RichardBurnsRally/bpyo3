@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,12 +25,12 @@ impl<'py> IsNode<'py> for ShaderNodeMapping<'py> {}
 impl<'py> ShaderNodeMapping<'py> {
     /// Type of vector that the mapping transforms.
     pub fn get_vector_type(&self) -> PyResult<MappingTypeItems> {
-        let x = self.bound().getattr("vector_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vector_type"))?;
         x.extract()
     }
     /// Type of vector that the mapping transforms.
     pub fn set_vector_type(&self, v: MappingTypeItems) -> PyResult<()> {
-        self.bound().setattr("vector_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "vector_type"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

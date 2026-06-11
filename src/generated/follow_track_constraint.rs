@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,84 +23,84 @@ impl<'py> IsConstraint<'py> for FollowTrackConstraint<'py> {}
 impl<'py> FollowTrackConstraint<'py> {
     /// Movie Clip to get tracking data from.
     pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
-        let x = self.bound().getattr("clip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clip"))?;
         x.extract()
     }
     /// Movie Clip to get tracking data from.
     pub fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
-        self.bound().setattr("clip", v)
+        self.bound().setattr(intern!(self.bound().py(), "clip"), v)
     }
     /// Movie tracking track to follow.
     pub fn get_track(&self) -> PyResult<String> {
-        let x = self.bound().getattr("track")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "track"))?;
         x.extract()
     }
     /// Movie tracking track to follow.
     pub fn set_track(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("track", v)
+        self.bound().setattr(intern!(self.bound().py(), "track"), v)
     }
     /// Use active clip defined in scene.
     pub fn get_use_active_clip(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_active_clip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_active_clip"))?;
         x.extract()
     }
     /// Use active clip defined in scene.
     pub fn set_use_active_clip(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_active_clip", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_active_clip"), v)
     }
     /// Use 3D position of track to parent to.
     pub fn get_use_3d_position(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_3d_position")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_3d_position"))?;
         x.extract()
     }
     /// Use 3D position of track to parent to.
     pub fn set_use_3d_position(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_3d_position", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_3d_position"), v)
     }
     /// Movie tracking object to follow (if empty, camera object is used).
     pub fn get_object(&self) -> PyResult<String> {
-        let x = self.bound().getattr("object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object"))?;
         x.extract()
     }
     /// Movie tracking object to follow (if empty, camera object is used).
     pub fn set_object(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("object", v)
+        self.bound().setattr(intern!(self.bound().py(), "object"), v)
     }
     /// Camera to which motion is parented (if empty active scene camera is used).
     pub fn get_camera(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("camera")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "camera"))?;
         x.extract()
     }
     /// Camera to which motion is parented (if empty active scene camera is used).
     pub fn set_camera(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("camera", v)
+        self.bound().setattr(intern!(self.bound().py(), "camera"), v)
     }
     /// Object used to define depth in camera space by projecting onto surface of this object.
     pub fn get_depth_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("depth_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "depth_object"))?;
         x.extract()
     }
     /// Object used to define depth in camera space by projecting onto surface of this object.
     pub fn set_depth_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("depth_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "depth_object"), v)
     }
     /// How the footage fits in the camera frame.
     pub fn get_frame_method(&self) -> PyResult<FollowTrackConstraintFrameMethod> {
-        let x = self.bound().getattr("frame_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_method"))?;
         x.extract()
     }
     /// How the footage fits in the camera frame.
     pub fn set_frame_method(&self, v: FollowTrackConstraintFrameMethod) -> PyResult<()> {
-        self.bound().setattr("frame_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_method"), v)
     }
     /// Parent to undistorted position of 2D track.
     pub fn get_use_undistorted_position(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_undistorted_position")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_undistorted_position"))?;
         x.extract()
     }
     /// Parent to undistorted position of 2D track.
     pub fn set_use_undistorted_position(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_undistorted_position", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_undistorted_position"), v)
     }
 }
 impl<'py> IntoItems<ConstraintTypeItems> for FollowTrackConstraint<'py> {

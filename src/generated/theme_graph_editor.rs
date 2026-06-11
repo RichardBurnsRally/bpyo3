@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,45 +22,45 @@ bpy_struct!(
 impl<'py> ThemeGraphEditor<'py> {
     /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
-        let x = self.bound().getattr("space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "space"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.space: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_grid(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("grid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "grid"))?;
         x.extract()
     }
     pub fn set_grid(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("grid", v)
+        self.bound().setattr(intern!(self.bound().py(), "grid"), v)
     }
     pub fn get_vertex(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("vertex")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex"))?;
         x.extract()
     }
     pub fn set_vertex(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("vertex", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex"), v)
     }
     pub fn get_vertex_select(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("vertex_select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_select"))?;
         x.extract()
     }
     pub fn set_vertex_select(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("vertex_select", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_select"), v)
     }
     pub fn get_vertex_active(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("vertex_active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_active"))?;
         x.extract()
     }
     pub fn set_vertex_active(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("vertex_active", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_active"), v)
     }
     pub fn get_vertex_size(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("vertex_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_size"))?;
         x.extract()
     }
     pub fn set_vertex_size(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("vertex_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_size"), v)
     }
 }

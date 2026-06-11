@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -52,12 +53,12 @@ bpy_struct!(
 impl<'py> IDOverrideLibraryProperty<'py> {
     /// RNA path leading to that property, from owning ID.
     pub fn get_rna_path(&self) -> PyResult<String> {
-        let x = self.bound().getattr("rna_path")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rna_path"))?;
         x.extract()
     }
     /// List of overriding operations for a property.
     pub fn get_operations(&self) -> PyResult<IDOverrideLibraryPropertyOperations<'py>> {
-        let x = self.bound().getattr("operations")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "operations"))?;
         x.extract()
     }
 }

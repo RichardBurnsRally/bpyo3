@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,15 +23,15 @@ impl<'py> IsNodeInternal<'py> for TextureNodeImage<'py> {}
 impl<'py> IsNode<'py> for TextureNodeImage<'py> {}
 impl<'py> TextureNodeImage<'py> {
     pub fn get_image(&self) -> PyResult<Option<Image<'py>>> {
-        let x = self.bound().getattr("image")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "image"))?;
         x.extract()
     }
     pub fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
-        self.bound().setattr("image", v)
+        self.bound().setattr(intern!(self.bound().py(), "image"), v)
     }
     /// Parameters defining the image duration, offset and related settings.
     pub fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
-        let x = self.bound().getattr("image_user")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "image_user"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.image_user: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

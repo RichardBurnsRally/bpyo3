@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -30,9 +31,9 @@ impl<'py> RetimingKeys<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = timeline_frame {
-            kwargs.set_item("timeline_frame", v)?;
+            kwargs.set_item(intern!(py, "timeline_frame"), v)?;
         }
-        let result = self.bound().call_method("add", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "add"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Remove all retiming keys.
@@ -43,7 +44,7 @@ impl<'py> RetimingKeys<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("reset", args, None)?;
+        let result = self.bound().call_method(intern!(py, "reset"), args, None)?;
         Ok(())
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,12 +22,12 @@ bpy_struct!(
 impl<'py> ActionSlots<'py> {
     /// Active slot for this action.
     pub fn get_active(&self) -> PyResult<Option<ActionSlot<'py>>> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// Active slot for this action.
     pub fn set_active(&self, v: Option<&ActionSlot<'py>>) -> PyResult<()> {
-        self.bound().setattr("active", v)
+        self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
     /// Add a slot to the Action.
     pub fn new(
@@ -40,7 +41,7 @@ impl<'py> ActionSlots<'py> {
             id_type,
             name,
         );
-        let result = self.bound().call_method("new", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new"), args, None)?;
         Ok(result.extract()?)
     }
     /// Remove the slot from the Action, including all animation that is associated with that slot.
@@ -53,7 +54,7 @@ impl<'py> ActionSlots<'py> {
         let args = (
             action_slot,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
 }

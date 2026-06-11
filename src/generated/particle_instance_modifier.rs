@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,188 +23,188 @@ impl<'py> IsModifier<'py> for ParticleInstanceModifier<'py> {}
 impl<'py> ParticleInstanceModifier<'py> {
     /// Object that has the particle system.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object"))?;
         x.extract()
     }
     /// Object that has the particle system.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("object", v)
+        self.bound().setattr(intern!(self.bound().py(), "object"), v)
     }
     pub fn get_particle_system_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("particle_system_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "particle_system_index"))?;
         x.extract()
     }
     pub fn set_particle_system_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("particle_system_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "particle_system_index"), v)
     }
     pub fn get_particle_system(&self) -> PyResult<Option<ParticleSystem<'py>>> {
-        let x = self.bound().getattr("particle_system")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "particle_system"))?;
         x.extract()
     }
     pub fn set_particle_system(&self, v: Option<&ParticleSystem<'py>>) -> PyResult<()> {
-        self.bound().setattr("particle_system", v)
+        self.bound().setattr(intern!(self.bound().py(), "particle_system"), v)
     }
     /// Pole axis for rotation.
     pub fn get_axis(&self) -> PyResult<AxisXyzItems> {
-        let x = self.bound().getattr("axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "axis"))?;
         x.extract()
     }
     /// Pole axis for rotation.
     pub fn set_axis(&self, v: AxisXyzItems) -> PyResult<()> {
-        self.bound().setattr("axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "axis"), v)
     }
     /// Space to use for copying mesh data.
     pub fn get_space(&self) -> PyResult<ParticleInstanceModifierSpace> {
-        let x = self.bound().getattr("space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "space"))?;
         x.extract()
     }
     /// Space to use for copying mesh data.
     pub fn set_space(&self, v: ParticleInstanceModifierSpace) -> PyResult<()> {
-        self.bound().setattr("space", v)
+        self.bound().setattr(intern!(self.bound().py(), "space"), v)
     }
     /// Create instances from normal particles.
     pub fn get_use_normal(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_normal")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_normal"))?;
         x.extract()
     }
     /// Create instances from normal particles.
     pub fn set_use_normal(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_normal", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_normal"), v)
     }
     /// Create instances from child particles.
     pub fn get_use_children(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_children")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_children"))?;
         x.extract()
     }
     /// Create instances from child particles.
     pub fn set_use_children(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_children", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_children"), v)
     }
     /// Create instances along particle paths.
     pub fn get_use_path(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_path")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_path"))?;
         x.extract()
     }
     /// Create instances along particle paths.
     pub fn set_use_path(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_path", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_path"), v)
     }
     /// Show instances when particles are unborn.
     pub fn get_show_unborn(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_unborn")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_unborn"))?;
         x.extract()
     }
     /// Show instances when particles are unborn.
     pub fn set_show_unborn(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_unborn", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_unborn"), v)
     }
     /// Show instances when particles are alive.
     pub fn get_show_alive(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_alive")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_alive"))?;
         x.extract()
     }
     /// Show instances when particles are alive.
     pub fn set_show_alive(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_alive", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_alive"), v)
     }
     /// Show instances when particles are dead.
     pub fn get_show_dead(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_dead")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_dead"))?;
         x.extract()
     }
     /// Show instances when particles are dead.
     pub fn set_show_dead(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_dead", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_dead"), v)
     }
     /// Don't stretch the object.
     pub fn get_use_preserve_shape(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_preserve_shape")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_preserve_shape"))?;
         x.extract()
     }
     /// Don't stretch the object.
     pub fn set_use_preserve_shape(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_preserve_shape", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_preserve_shape"), v)
     }
     /// Use particle size to scale the instances.
     pub fn get_use_size(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_size"))?;
         x.extract()
     }
     /// Use particle size to scale the instances.
     pub fn set_use_size(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_size"), v)
     }
     /// Position along path.
     pub fn get_position(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("position")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "position"))?;
         x.extract()
     }
     /// Position along path.
     pub fn set_position(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("position", v)
+        self.bound().setattr(intern!(self.bound().py(), "position"), v)
     }
     /// Randomize position along path.
     pub fn get_random_position(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("random_position")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "random_position"))?;
         x.extract()
     }
     /// Randomize position along path.
     pub fn set_random_position(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("random_position", v)
+        self.bound().setattr(intern!(self.bound().py(), "random_position"), v)
     }
     /// Rotation around path.
     pub fn get_rotation(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("rotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation"))?;
         x.extract()
     }
     /// Rotation around path.
     pub fn set_rotation(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("rotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation"), v)
     }
     /// Randomize rotation around path.
     pub fn get_random_rotation(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("random_rotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "random_rotation"))?;
         x.extract()
     }
     /// Randomize rotation around path.
     pub fn set_random_rotation(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("random_rotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "random_rotation"), v)
     }
     /// Amount of particles to use for instancing.
     pub fn get_particle_amount(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("particle_amount")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "particle_amount"))?;
         x.extract()
     }
     /// Amount of particles to use for instancing.
     pub fn set_particle_amount(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("particle_amount", v)
+        self.bound().setattr(intern!(self.bound().py(), "particle_amount"), v)
     }
     /// Relative offset of particles to use for instancing, to avoid overlap of multiple instances.
     pub fn get_particle_offset(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("particle_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "particle_offset"))?;
         x.extract()
     }
     /// Relative offset of particles to use for instancing, to avoid overlap of multiple instances.
     pub fn set_particle_offset(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("particle_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "particle_offset"), v)
     }
     /// Custom data layer name for the index.
     pub fn get_index_layer_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("index_layer_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "index_layer_name"))?;
         x.extract()
     }
     /// Custom data layer name for the index.
     pub fn set_index_layer_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("index_layer_name", v)
+        self.bound().setattr(intern!(self.bound().py(), "index_layer_name"), v)
     }
     /// Custom data layer name for the randomized value.
     pub fn get_value_layer_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("value_layer_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "value_layer_name"))?;
         x.extract()
     }
     /// Custom data layer name for the randomized value.
     pub fn set_value_layer_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("value_layer_name", v)
+        self.bound().setattr(intern!(self.bound().py(), "value_layer_name"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for ParticleInstanceModifier<'py> {

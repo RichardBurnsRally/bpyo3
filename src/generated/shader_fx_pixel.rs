@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,20 +23,20 @@ impl<'py> IsShaderFx<'py> for ShaderFxPixel<'py> {}
 impl<'py> ShaderFxPixel<'py> {
     /// Pixel size.
     pub fn get_size(&self) -> PyResult<[i32; 2]> {
-        let x = self.bound().getattr("size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "size"))?;
         x.extract()
     }
     /// Pixel size.
     pub fn set_size(&self, v: [i32; 2]) -> PyResult<()> {
-        self.bound().setattr("size", v)
+        self.bound().setattr(intern!(self.bound().py(), "size"), v)
     }
     /// Antialias pixels.
     pub fn get_use_antialiasing(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_antialiasing")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_antialiasing"))?;
         x.extract()
     }
     /// Antialias pixels.
     pub fn set_use_antialiasing(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_antialiasing", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_antialiasing"), v)
     }
 }

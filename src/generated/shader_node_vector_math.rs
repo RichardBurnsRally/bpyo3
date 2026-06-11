@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,11 +24,11 @@ impl<'py> IsNodeInternal<'py> for ShaderNodeVectorMath<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeVectorMath<'py> {}
 impl<'py> ShaderNodeVectorMath<'py> {
     pub fn get_operation(&self) -> PyResult<NodeVecMathItems> {
-        let x = self.bound().getattr("operation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "operation"))?;
         x.extract()
     }
     pub fn set_operation(&self, v: NodeVecMathItems) -> PyResult<()> {
-        self.bound().setattr("operation", v)
+        self.bound().setattr(intern!(self.bound().py(), "operation"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

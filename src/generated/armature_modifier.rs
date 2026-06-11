@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,66 +23,66 @@ impl<'py> IsModifier<'py> for ArmatureModifier<'py> {}
 impl<'py> ArmatureModifier<'py> {
     /// Armature object to deform with.
     pub fn get_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object"))?;
         x.extract()
     }
     /// Armature object to deform with.
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("object", v)
+        self.bound().setattr(intern!(self.bound().py(), "object"), v)
     }
     /// Bind Bone envelopes to armature modifier.
     pub fn get_use_bone_envelopes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_bone_envelopes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_bone_envelopes"))?;
         x.extract()
     }
     /// Bind Bone envelopes to armature modifier.
     pub fn set_use_bone_envelopes(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_bone_envelopes", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_bone_envelopes"), v)
     }
     /// Bind vertex groups to armature modifier.
     pub fn get_use_vertex_groups(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_vertex_groups")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_vertex_groups"))?;
         x.extract()
     }
     /// Bind vertex groups to armature modifier.
     pub fn set_use_vertex_groups(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_vertex_groups", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_vertex_groups"), v)
     }
     /// Deform rotation interpolation with quaternions.
     pub fn get_use_deform_preserve_volume(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_deform_preserve_volume")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_deform_preserve_volume"))?;
         x.extract()
     }
     /// Deform rotation interpolation with quaternions.
     pub fn set_use_deform_preserve_volume(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_deform_preserve_volume", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_deform_preserve_volume"), v)
     }
     /// Use same input as previous modifier, and mix results using overall vgroup.
     pub fn get_use_multi_modifier(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_multi_modifier")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_multi_modifier"))?;
         x.extract()
     }
     /// Use same input as previous modifier, and mix results using overall vgroup.
     pub fn set_use_multi_modifier(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_multi_modifier", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_multi_modifier"), v)
     }
     /// Name of Vertex Group which determines influence of modifier per point.
     pub fn get_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group"))?;
         x.extract()
     }
     /// Name of Vertex Group which determines influence of modifier per point.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group"), v)
     }
     /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_vertex_group"))?;
         x.extract()
     }
     /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_vertex_group"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for ArmatureModifier<'py> {

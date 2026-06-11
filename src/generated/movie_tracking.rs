@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,14 +21,14 @@ bpy_struct!(
 );
 impl<'py> MovieTracking<'py> {
     pub fn get_settings(&self) -> PyResult<MovieTrackingSettings<'py>> {
-        let x = self.bound().getattr("settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_camera(&self) -> PyResult<MovieTrackingCamera<'py>> {
-        let x = self.bound().getattr("camera")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "camera"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.camera: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -35,23 +36,23 @@ impl<'py> MovieTracking<'py> {
     }
     /// Collection of tracks in this tracking data object. Deprecated, use objects[name].tracks.
     pub fn get_tracks(&self) -> PyResult<MovieTrackingTracks<'py>> {
-        let x = self.bound().getattr("tracks")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tracks"))?;
         x.extract()
     }
     /// Collection of plane tracks in this tracking data object. Deprecated, use objects[name].plane_tracks.
     pub fn get_plane_tracks(&self) -> PyResult<MovieTrackingPlaneTracks<'py>> {
-        let x = self.bound().getattr("plane_tracks")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "plane_tracks"))?;
         x.extract()
     }
     pub fn get_stabilization(&self) -> PyResult<MovieTrackingStabilization<'py>> {
-        let x = self.bound().getattr("stabilization")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "stabilization"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.stabilization: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_reconstruction(&self) -> PyResult<MovieTrackingReconstruction<'py>> {
-        let x = self.bound().getattr("reconstruction")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "reconstruction"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.reconstruction: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -59,20 +60,20 @@ impl<'py> MovieTracking<'py> {
     }
     /// Collection of objects in this tracking data object.
     pub fn get_objects(&self) -> PyResult<MovieTrackingObjects<'py>> {
-        let x = self.bound().getattr("objects")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "objects"))?;
         x.extract()
     }
     /// Index of active object.
     pub fn get_active_object_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_object_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_object_index"))?;
         x.extract()
     }
     /// Index of active object.
     pub fn set_active_object_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_object_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_object_index"), v)
     }
     pub fn get_dopesheet(&self) -> PyResult<MovieTrackingDopesheet<'py>> {
-        let x = self.bound().getattr("dopesheet")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "dopesheet"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.dopesheet: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

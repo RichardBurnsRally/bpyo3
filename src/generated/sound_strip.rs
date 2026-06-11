@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,78 +23,78 @@ impl<'py> IsStrip<'py> for SoundStrip<'py> {}
 impl<'py> SoundStrip<'py> {
     /// Sound data-block used by this strip.
     pub fn get_sound(&self) -> PyResult<Option<Sound<'py>>> {
-        let x = self.bound().getattr("sound")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sound"))?;
         x.extract()
     }
     /// Sound data-block used by this strip.
     pub fn set_sound(&self, v: Option<&Sound<'py>>) -> PyResult<()> {
-        self.bound().setattr("sound", v)
+        self.bound().setattr(intern!(self.bound().py(), "sound"), v)
     }
     /// Playback volume of the sound.
     pub fn get_volume(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("volume")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "volume"))?;
         x.extract()
     }
     /// Playback volume of the sound.
     pub fn set_volume(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("volume", v)
+        self.bound().setattr(intern!(self.bound().py(), "volume"), v)
     }
     /// Playback panning of the sound (only for Mono sources).
     pub fn get_pan(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("pan")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pan"))?;
         x.extract()
     }
     /// Playback panning of the sound (only for Mono sources).
     pub fn set_pan(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("pan", v)
+        self.bound().setattr(intern!(self.bound().py(), "pan"), v)
     }
     /// Offset of the sound from the beginning of the strip, expressed in seconds.
     pub fn get_sound_offset(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sound_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sound_offset"))?;
         x.extract()
     }
     /// Offset of the sound from the beginning of the strip, expressed in seconds.
     pub fn set_sound_offset(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sound_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "sound_offset"), v)
     }
     /// Display the audio waveform inside the strip.
     pub fn get_show_waveform(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_waveform")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_waveform"))?;
         x.extract()
     }
     /// Display the audio waveform inside the strip.
     pub fn set_show_waveform(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_waveform", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_waveform"), v)
     }
     /// Maintain the original pitch of the audio when changing playback speed.
     pub fn get_pitch_correction(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("pitch_correction")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pitch_correction"))?;
         x.extract()
     }
     /// Maintain the original pitch of the audio when changing playback speed.
     pub fn set_pitch_correction(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("pitch_correction", v)
+        self.bound().setattr(intern!(self.bound().py(), "pitch_correction"), v)
     }
     pub fn get_retiming_keys(&self) -> PyResult<RetimingKeys<'py>> {
-        let x = self.bound().getattr("retiming_keys")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "retiming_keys"))?;
         x.extract()
     }
     /// Animation start offset (trim start).
     pub fn get_animation_offset_start(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("animation_offset_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_offset_start"))?;
         x.extract()
     }
     /// Animation start offset (trim start).
     pub fn set_animation_offset_start(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("animation_offset_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "animation_offset_start"), v)
     }
     /// Animation end offset (trim end).
     pub fn get_animation_offset_end(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("animation_offset_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_offset_end"))?;
         x.extract()
     }
     /// Animation end offset (trim end).
     pub fn set_animation_offset_end(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("animation_offset_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "animation_offset_end"), v)
     }
 }

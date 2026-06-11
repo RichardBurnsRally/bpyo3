@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,47 +24,47 @@ impl<'py> IsID<'py> for DistortedNoiseTexture<'py> {}
 impl<'py> DistortedNoiseTexture<'py> {
     /// Amount of distortion.
     pub fn get_distortion(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("distortion")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "distortion"))?;
         x.extract()
     }
     /// Amount of distortion.
     pub fn set_distortion(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("distortion", v)
+        self.bound().setattr(intern!(self.bound().py(), "distortion"), v)
     }
     /// Scaling for noise input.
     pub fn get_noise_scale(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("noise_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "noise_scale"))?;
         x.extract()
     }
     /// Scaling for noise input.
     pub fn set_noise_scale(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("noise_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "noise_scale"), v)
     }
     /// Noise basis used for turbulence.
     pub fn get_noise_basis(&self) -> PyResult<DistortedNoiseTextureNoiseBasis> {
-        let x = self.bound().getattr("noise_basis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "noise_basis"))?;
         x.extract()
     }
     /// Noise basis used for turbulence.
     pub fn set_noise_basis(&self, v: DistortedNoiseTextureNoiseBasis) -> PyResult<()> {
-        self.bound().setattr("noise_basis", v)
+        self.bound().setattr(intern!(self.bound().py(), "noise_basis"), v)
     }
     /// Noise basis for the distortion.
     pub fn get_noise_distortion(&self) -> PyResult<DistortedNoiseTextureNoiseDistortion> {
-        let x = self.bound().getattr("noise_distortion")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "noise_distortion"))?;
         x.extract()
     }
     /// Noise basis for the distortion.
     pub fn set_noise_distortion(&self, v: DistortedNoiseTextureNoiseDistortion) -> PyResult<()> {
-        self.bound().setattr("noise_distortion", v)
+        self.bound().setattr(intern!(self.bound().py(), "noise_distortion"), v)
     }
     /// Size of derivative offset used for calculating normal.
     pub fn get_nabla(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("nabla")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "nabla"))?;
         x.extract()
     }
     /// Size of derivative offset used for calculating normal.
     pub fn set_nabla(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("nabla", v)
+        self.bound().setattr(intern!(self.bound().py(), "nabla"), v)
     }
 }

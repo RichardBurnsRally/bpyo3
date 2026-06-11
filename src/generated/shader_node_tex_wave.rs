@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,7 +25,7 @@ impl<'py> IsNode<'py> for ShaderNodeTexWave<'py> {}
 impl<'py> ShaderNodeTexWave<'py> {
     /// Texture coordinate mapping settings.
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
-        let x = self.bound().getattr("texture_mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_mapping"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.texture_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -32,39 +33,39 @@ impl<'py> ShaderNodeTexWave<'py> {
     }
     /// Color mapping settings.
     pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
-        let x = self.bound().getattr("color_mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_mapping"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.color_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_wave_type(&self) -> PyResult<ShaderNodeTexWaveWaveType> {
-        let x = self.bound().getattr("wave_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wave_type"))?;
         x.extract()
     }
     pub fn set_wave_type(&self, v: ShaderNodeTexWaveWaveType) -> PyResult<()> {
-        self.bound().setattr("wave_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "wave_type"), v)
     }
     pub fn get_bands_direction(&self) -> PyResult<ShaderNodeTexWaveBandsDirection> {
-        let x = self.bound().getattr("bands_direction")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bands_direction"))?;
         x.extract()
     }
     pub fn set_bands_direction(&self, v: ShaderNodeTexWaveBandsDirection) -> PyResult<()> {
-        self.bound().setattr("bands_direction", v)
+        self.bound().setattr(intern!(self.bound().py(), "bands_direction"), v)
     }
     pub fn get_rings_direction(&self) -> PyResult<ShaderNodeTexWaveRingsDirection> {
-        let x = self.bound().getattr("rings_direction")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rings_direction"))?;
         x.extract()
     }
     pub fn set_rings_direction(&self, v: ShaderNodeTexWaveRingsDirection) -> PyResult<()> {
-        self.bound().setattr("rings_direction", v)
+        self.bound().setattr(intern!(self.bound().py(), "rings_direction"), v)
     }
     pub fn get_wave_profile(&self) -> PyResult<ShaderNodeTexWaveWaveProfile> {
-        let x = self.bound().getattr("wave_profile")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wave_profile"))?;
         x.extract()
     }
     pub fn set_wave_profile(&self, v: ShaderNodeTexWaveWaveProfile) -> PyResult<()> {
-        self.bound().setattr("wave_profile", v)
+        self.bound().setattr(intern!(self.bound().py(), "wave_profile"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

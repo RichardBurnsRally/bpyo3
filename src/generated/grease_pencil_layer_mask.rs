@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -98,29 +99,29 @@ bpy_struct!(
 impl<'py> GreasePencilLayerMask<'py> {
     /// Mask layer name.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Mask layer name.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Set mask Visibility.
     pub fn get_hide(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide"))?;
         x.extract()
     }
     /// Set mask Visibility.
     pub fn set_hide(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide"), v)
     }
     /// Invert mask.
     pub fn get_invert(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert"))?;
         x.extract()
     }
     /// Invert mask.
     pub fn set_invert(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert"), v)
     }
 }

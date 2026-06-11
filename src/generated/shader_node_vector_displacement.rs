@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,12 +25,12 @@ impl<'py> IsNode<'py> for ShaderNodeVectorDisplacement<'py> {}
 impl<'py> ShaderNodeVectorDisplacement<'py> {
     /// Space of the input height.
     pub fn get_space(&self) -> PyResult<ShaderNodeVectorDisplacementSpace> {
-        let x = self.bound().getattr("space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "space"))?;
         x.extract()
     }
     /// Space of the input height.
     pub fn set_space(&self, v: ShaderNodeVectorDisplacementSpace) -> PyResult<()> {
-        self.bound().setattr("space", v)
+        self.bound().setattr(intern!(self.bound().py(), "space"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

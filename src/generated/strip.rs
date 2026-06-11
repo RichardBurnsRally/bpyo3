@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -409,186 +410,186 @@ impl<'py> IsStrip<'py> for Strip<'py> {}
 /// Sequence strip in the sequence editor.
 pub trait IsStrip<'py>: BpyStruct<'py> {
     fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     fn get_type(&self) -> PyResult<StripType> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     fn get_select_left_handle(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select_left_handle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_left_handle"))?;
         x.extract()
     }
     fn set_select_left_handle(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select_left_handle", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_left_handle"), v)
     }
     fn get_select_right_handle(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select_right_handle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_right_handle"))?;
         x.extract()
     }
     fn set_select_right_handle(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select_right_handle", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_right_handle"), v)
     }
     /// Disable strip so that it cannot be viewed in the output.
     fn get_mute(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("mute")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mute"))?;
         x.extract()
     }
     /// Disable strip so that it cannot be viewed in the output.
     fn set_mute(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("mute", v)
+        self.bound().setattr(intern!(self.bound().py(), "mute"), v)
     }
     /// Lock strip so that it cannot be transformed.
     fn get_lock(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock"))?;
         x.extract()
     }
     /// Lock strip so that it cannot be transformed.
     fn set_lock(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock"), v)
     }
     /// The length of the contents of this strip after the handles are applied.
     fn get_frame_final_duration(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_final_duration")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_final_duration"))?;
         x.extract()
     }
     /// The length of the contents of this strip after the handles are applied.
     fn set_frame_final_duration(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_final_duration", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_final_duration"), v)
     }
     /// The length of the contents of this strip before the handles are applied.
     fn get_frame_duration(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_duration")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_duration"))?;
         x.extract()
     }
     /// X position where the strip begins.
     fn get_frame_start(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frame_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_start"))?;
         x.extract()
     }
     /// X position where the strip begins.
     fn set_frame_start(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("frame_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_start"), v)
     }
     /// Start frame displayed in the sequence editor after offsets are applied, setting this is equivalent to moving the handle, not the actual start frame.
     fn get_frame_final_start(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_final_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_final_start"))?;
         x.extract()
     }
     /// Start frame displayed in the sequence editor after offsets are applied, setting this is equivalent to moving the handle, not the actual start frame.
     fn set_frame_final_start(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_final_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_final_start"), v)
     }
     /// End frame displayed in the sequence editor after offsets are applied.
     fn get_frame_final_end(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_final_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_final_end"))?;
         x.extract()
     }
     /// End frame displayed in the sequence editor after offsets are applied.
     fn set_frame_final_end(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_final_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_final_end"), v)
     }
     fn get_frame_offset_start(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frame_offset_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_offset_start"))?;
         x.extract()
     }
     fn set_frame_offset_start(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("frame_offset_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_offset_start"), v)
     }
     fn get_frame_offset_end(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frame_offset_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_offset_end"))?;
         x.extract()
     }
     fn set_frame_offset_end(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("frame_offset_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_offset_end"), v)
     }
     /// Y position of the sequence strip.
     fn get_channel(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("channel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "channel"))?;
         x.extract()
     }
     /// Y position of the sequence strip.
     fn set_channel(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("channel", v)
+        self.bound().setattr(intern!(self.bound().py(), "channel"), v)
     }
     /// Calculate modifiers in linear space instead of sequencer's space.
     fn get_use_linear_modifiers(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_linear_modifiers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_linear_modifiers"))?;
         x.extract()
     }
     /// Calculate modifiers in linear space instead of sequencer's space.
     fn set_use_linear_modifiers(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_linear_modifiers", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_linear_modifiers"), v)
     }
     /// Method for controlling how the strip combines with other strips.
     fn get_blend_type(&self) -> PyResult<StripBlendType> {
-        let x = self.bound().getattr("blend_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blend_type"))?;
         x.extract()
     }
     /// Method for controlling how the strip combines with other strips.
     fn set_blend_type(&self, v: StripBlendType) -> PyResult<()> {
-        self.bound().setattr("blend_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "blend_type"), v)
     }
     /// Percentage of how much the strip's colors affect other strips.
     fn get_blend_alpha(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("blend_alpha")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blend_alpha"))?;
         x.extract()
     }
     /// Percentage of how much the strip's colors affect other strips.
     fn set_blend_alpha(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("blend_alpha", v)
+        self.bound().setattr(intern!(self.bound().py(), "blend_alpha"), v)
     }
     /// Custom fade value.
     fn get_effect_fader(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("effect_fader")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "effect_fader"))?;
         x.extract()
     }
     /// Custom fade value.
     fn set_effect_fader(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("effect_fader", v)
+        self.bound().setattr(intern!(self.bound().py(), "effect_fader"), v)
     }
     /// Fade effect using the built-in default (usually makes the transition as long as the effect strip).
     fn get_use_default_fade(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_default_fade")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_default_fade"))?;
         x.extract()
     }
     /// Fade effect using the built-in default (usually makes the transition as long as the effect strip).
     fn set_use_default_fade(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_default_fade", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_default_fade"), v)
     }
     /// Color tag for a strip.
     fn get_color_tag(&self) -> PyResult<StripColorItems> {
-        let x = self.bound().getattr("color_tag")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_tag"))?;
         x.extract()
     }
     /// Color tag for a strip.
     fn set_color_tag(&self, v: StripColorItems) -> PyResult<()> {
-        self.bound().setattr("color_tag", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_tag"), v)
     }
     /// Modifiers affecting this strip.
     fn get_modifiers(&self) -> PyResult<StripModifiers<'py>> {
-        let x = self.bound().getattr("modifiers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "modifiers"))?;
         x.extract()
     }
     /// Show retiming keys, so they can be moved.
     fn get_show_retiming_keys(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_retiming_keys")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_retiming_keys"))?;
         x.extract()
     }
     /// Show retiming keys, so they can be moved.
     fn set_show_retiming_keys(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_retiming_keys", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_retiming_keys"), v)
     }
     /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.
     fn bl_system_properties_get(
@@ -601,9 +602,9 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = do_create {
-            kwargs.set_item("do_create", v)?;
+            kwargs.set_item(intern!(py, "do_create"), v)?;
         }
-        let result = self.bound().call_method("bl_system_properties_get", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "bl_system_properties_get"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Return the strip element from a given frame or None.
@@ -616,7 +617,7 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         let args = (
             frame,
         );
-        let result = self.bound().call_method("strip_elem_from_frame", args, None)?;
+        let result = self.bound().call_method(intern!(py, "strip_elem_from_frame"), args, None)?;
         Ok(result.extract()?)
     }
     /// swap.
@@ -631,7 +632,7 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         let args = (
             other.bound(),
         );
-        let result = self.bound().call_method("swap", args, None)?;
+        let result = self.bound().call_method(intern!(py, "swap"), args, None)?;
         Ok(())
     }
     /// move_to_meta.
@@ -646,7 +647,7 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         let args = (
             meta_sequence.bound(),
         );
-        let result = self.bound().call_method("move_to_meta", args, None)?;
+        let result = self.bound().call_method(intern!(py, "move_to_meta"), args, None)?;
         Ok(())
     }
     /// Parent meta.
@@ -657,7 +658,7 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("parent_meta", args, None)?;
+        let result = self.bound().call_method(intern!(py, "parent_meta"), args, None)?;
         Ok(result.extract()?)
     }
     /// Invalidate cached images for strip and all dependent strips.
@@ -670,7 +671,7 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         let args = (
             type_,
         );
-        let result = self.bound().call_method("invalidate_cache", args, None)?;
+        let result = self.bound().call_method(intern!(py, "invalidate_cache"), args, None)?;
         Ok(())
     }
     /// Split Strip.
@@ -688,9 +689,9 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = ignore_connections {
-            kwargs.set_item("ignore_connections", v)?;
+            kwargs.set_item(intern!(py, "ignore_connections"), v)?;
         }
-        let result = self.bound().call_method("split", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "split"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

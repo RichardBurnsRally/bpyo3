@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,48 +23,48 @@ impl<'py> IsConstraint<'py> for ObjectSolverConstraint<'py> {}
 impl<'py> ObjectSolverConstraint<'py> {
     /// Movie Clip to get tracking data from.
     pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
-        let x = self.bound().getattr("clip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clip"))?;
         x.extract()
     }
     /// Movie Clip to get tracking data from.
     pub fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
-        self.bound().setattr("clip", v)
+        self.bound().setattr(intern!(self.bound().py(), "clip"), v)
     }
     /// Use active clip defined in scene.
     pub fn get_use_active_clip(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_active_clip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_active_clip"))?;
         x.extract()
     }
     /// Use active clip defined in scene.
     pub fn set_use_active_clip(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_active_clip", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_active_clip"), v)
     }
     /// Set to true to request recalculation of the inverse matrix.
     pub fn get_set_inverse_pending(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("set_inverse_pending")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "set_inverse_pending"))?;
         x.extract()
     }
     /// Set to true to request recalculation of the inverse matrix.
     pub fn set_set_inverse_pending(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("set_inverse_pending", v)
+        self.bound().setattr(intern!(self.bound().py(), "set_inverse_pending"), v)
     }
     /// Movie tracking object to follow.
     pub fn get_object(&self) -> PyResult<String> {
-        let x = self.bound().getattr("object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object"))?;
         x.extract()
     }
     /// Movie tracking object to follow.
     pub fn set_object(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("object", v)
+        self.bound().setattr(intern!(self.bound().py(), "object"), v)
     }
     /// Camera to which motion is parented (if empty active scene camera is used).
     pub fn get_camera(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("camera")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "camera"))?;
         x.extract()
     }
     /// Camera to which motion is parented (if empty active scene camera is used).
     pub fn set_camera(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("camera", v)
+        self.bound().setattr(intern!(self.bound().py(), "camera"), v)
     }
 }
 impl<'py> IntoItems<ConstraintTypeItems> for ObjectSolverConstraint<'py> {

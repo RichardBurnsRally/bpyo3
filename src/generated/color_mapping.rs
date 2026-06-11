@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,15 +22,15 @@ bpy_struct!(
 impl<'py> ColorMapping<'py> {
     /// Toggle color ramp operations.
     pub fn get_use_color_ramp(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_color_ramp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_color_ramp"))?;
         x.extract()
     }
     /// Toggle color ramp operations.
     pub fn set_use_color_ramp(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_color_ramp", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_color_ramp"), v)
     }
     pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
-        let x = self.bound().getattr("color_ramp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_ramp"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.color_ramp: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -37,54 +38,54 @@ impl<'py> ColorMapping<'py> {
     }
     /// Adjust the brightness of the texture.
     pub fn get_brightness(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("brightness")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "brightness"))?;
         x.extract()
     }
     /// Adjust the brightness of the texture.
     pub fn set_brightness(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("brightness", v)
+        self.bound().setattr(intern!(self.bound().py(), "brightness"), v)
     }
     /// Adjust the contrast of the texture.
     pub fn get_contrast(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("contrast")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "contrast"))?;
         x.extract()
     }
     /// Adjust the contrast of the texture.
     pub fn set_contrast(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("contrast", v)
+        self.bound().setattr(intern!(self.bound().py(), "contrast"), v)
     }
     /// Adjust the saturation of colors in the texture.
     pub fn get_saturation(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("saturation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "saturation"))?;
         x.extract()
     }
     /// Adjust the saturation of colors in the texture.
     pub fn set_saturation(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("saturation", v)
+        self.bound().setattr(intern!(self.bound().py(), "saturation"), v)
     }
     /// Mode used to mix with texture output color.
     pub fn get_blend_type(&self) -> PyResult<ColorMappingBlendType> {
-        let x = self.bound().getattr("blend_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blend_type"))?;
         x.extract()
     }
     /// Mode used to mix with texture output color.
     pub fn set_blend_type(&self, v: ColorMappingBlendType) -> PyResult<()> {
-        self.bound().setattr("blend_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "blend_type"), v)
     }
     /// Blend color to mix with texture output color.
     pub fn get_blend_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("blend_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blend_color"))?;
         x.extract()
     }
     /// Blend color to mix with texture output color.
     pub fn set_blend_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("blend_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "blend_color"), v)
     }
     pub fn get_blend_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("blend_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blend_factor"))?;
         x.extract()
     }
     pub fn set_blend_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("blend_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "blend_factor"), v)
     }
 }

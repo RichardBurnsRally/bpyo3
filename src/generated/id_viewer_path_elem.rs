@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,7 +21,7 @@ bpy_struct!(
 impl<'py> IsViewerPathElem<'py> for IDViewerPathElem<'py> {}
 impl<'py> IDViewerPathElem<'py> {
     pub fn get_id(&self) -> PyResult<SomeID<'py>> {
-        let x = self.bound().getattr("id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "id"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.id: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

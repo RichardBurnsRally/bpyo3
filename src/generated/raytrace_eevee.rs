@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,74 +22,74 @@ bpy_struct!(
 impl<'py> RaytraceEEVEE<'py> {
     /// Determines the number of rays per pixel. Higher resolution uses more memory..
     pub fn get_resolution_scale(&self) -> PyResult<RaytraceEEVEEResolutionScale> {
-        let x = self.bound().getattr("resolution_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "resolution_scale"))?;
         x.extract()
     }
     /// Determines the number of rays per pixel. Higher resolution uses more memory..
     pub fn set_resolution_scale(&self, v: RaytraceEEVEEResolutionScale) -> PyResult<()> {
-        self.bound().setattr("resolution_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "resolution_scale"), v)
     }
     /// Enable noise reduction techniques for raytraced effects.
     pub fn get_use_denoise(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_denoise")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_denoise"))?;
         x.extract()
     }
     /// Enable noise reduction techniques for raytraced effects.
     pub fn set_use_denoise(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_denoise", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_denoise"), v)
     }
     /// Reuse neighbor pixels' rays.
     pub fn get_denoise_spatial(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("denoise_spatial")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "denoise_spatial"))?;
         x.extract()
     }
     /// Reuse neighbor pixels' rays.
     pub fn set_denoise_spatial(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("denoise_spatial", v)
+        self.bound().setattr(intern!(self.bound().py(), "denoise_spatial"), v)
     }
     /// Accumulate samples by reprojecting last tracing results.
     pub fn get_denoise_temporal(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("denoise_temporal")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "denoise_temporal"))?;
         x.extract()
     }
     /// Accumulate samples by reprojecting last tracing results.
     pub fn set_denoise_temporal(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("denoise_temporal", v)
+        self.bound().setattr(intern!(self.bound().py(), "denoise_temporal"), v)
     }
     /// Blur the resolved radiance using a bilateral filter.
     pub fn get_denoise_bilateral(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("denoise_bilateral")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "denoise_bilateral"))?;
         x.extract()
     }
     /// Blur the resolved radiance using a bilateral filter.
     pub fn set_denoise_bilateral(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("denoise_bilateral", v)
+        self.bound().setattr(intern!(self.bound().py(), "denoise_bilateral"), v)
     }
     /// Surface thickness used to detect intersection when using screen-tracing.
     pub fn get_screen_trace_thickness(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("screen_trace_thickness")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "screen_trace_thickness"))?;
         x.extract()
     }
     /// Surface thickness used to detect intersection when using screen-tracing.
     pub fn set_screen_trace_thickness(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("screen_trace_thickness", v)
+        self.bound().setattr(intern!(self.bound().py(), "screen_trace_thickness"), v)
     }
     /// Maximum roughness to use the tracing pipeline for. Higher roughness surfaces will use fast GI approximation. A value of 1 will disable fast GI approximation..
     pub fn get_trace_max_roughness(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("trace_max_roughness")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "trace_max_roughness"))?;
         x.extract()
     }
     /// Maximum roughness to use the tracing pipeline for. Higher roughness surfaces will use fast GI approximation. A value of 1 will disable fast GI approximation..
     pub fn set_trace_max_roughness(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("trace_max_roughness", v)
+        self.bound().setattr(intern!(self.bound().py(), "trace_max_roughness"), v)
     }
     /// Precision of the screen space ray-tracing.
     pub fn get_screen_trace_quality(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("screen_trace_quality")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "screen_trace_quality"))?;
         x.extract()
     }
     /// Precision of the screen space ray-tracing.
     pub fn set_screen_trace_quality(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("screen_trace_quality", v)
+        self.bound().setattr(intern!(self.bound().py(), "screen_trace_quality"), v)
     }
 }

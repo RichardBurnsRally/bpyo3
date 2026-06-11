@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,20 +22,20 @@ impl<'py> IsPropertyGroup<'py> for CyclesView3DShadingSettings<'py> {}
 impl<'py> CyclesView3DShadingSettings<'py> {
     /// Render pass to show in the 3D Viewport.
     pub fn get_render_pass(&self) -> PyResult<CyclesView3DShadingSettingsRenderPass> {
-        let x = self.bound().getattr("render_pass")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "render_pass"))?;
         x.extract()
     }
     /// Render pass to show in the 3D Viewport.
     pub fn set_render_pass(&self, v: CyclesView3DShadingSettingsRenderPass) -> PyResult<()> {
-        self.bound().setattr("render_pass", v)
+        self.bound().setattr(intern!(self.bound().py(), "render_pass"), v)
     }
     /// When using adaptive sampling highlight pixels which are being sampled.
     pub fn get_show_active_pixels(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_active_pixels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_active_pixels"))?;
         x.extract()
     }
     /// When using adaptive sampling highlight pixels which are being sampled.
     pub fn set_show_active_pixels(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_active_pixels", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_active_pixels"), v)
     }
 }

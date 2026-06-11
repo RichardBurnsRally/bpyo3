@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -88,25 +89,25 @@ bpy_struct!(
 impl<'py> VertexGroup<'py> {
     /// Vertex group name.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Vertex group name.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Maintain the relative weights for the group.
     pub fn get_lock_weight(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock_weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock_weight"))?;
         x.extract()
     }
     /// Maintain the relative weights for the group.
     pub fn set_lock_weight(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock_weight", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock_weight"), v)
     }
     /// Index number of the vertex group.
     pub fn get_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "index"))?;
         x.extract()
     }
     /// Add vertices to the group.
@@ -123,7 +124,7 @@ impl<'py> VertexGroup<'py> {
             weight,
             type_,
         );
-        let result = self.bound().call_method("add", args, None)?;
+        let result = self.bound().call_method(intern!(py, "add"), args, None)?;
         Ok(())
     }
     /// Remove vertices from the group.
@@ -136,7 +137,7 @@ impl<'py> VertexGroup<'py> {
         let args = (
             index,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
     /// Get a vertex weight from the group.
@@ -149,7 +150,7 @@ impl<'py> VertexGroup<'py> {
         let args = (
             index,
         );
-        let result = self.bound().call_method("weight", args, None)?;
+        let result = self.bound().call_method(intern!(py, "weight"), args, None)?;
         Ok(result.extract()?)
     }
 }

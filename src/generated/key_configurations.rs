@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -29,16 +30,16 @@ bpy_struct!(
 impl<'py> KeyConfigurations<'py> {
     /// Active key configuration (preset).
     pub fn get_active(&self) -> PyResult<Option<KeyConfig<'py>>> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// Active key configuration (preset).
     pub fn set_active(&self, v: Option<&KeyConfig<'py>>) -> PyResult<()> {
-        self.bound().setattr("active", v)
+        self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
     /// Default builtin key configuration.
     pub fn get_default(&self) -> PyResult<KeyConfig<'py>> {
-        let x = self.bound().getattr("default")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "default"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.default: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -46,7 +47,7 @@ impl<'py> KeyConfigurations<'py> {
     }
     /// Key configuration that can be extended by add-ons, and is added to the active configuration when handling events.
     pub fn get_addon(&self) -> PyResult<KeyConfig<'py>> {
-        let x = self.bound().getattr("addon")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "addon"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.addon: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -54,7 +55,7 @@ impl<'py> KeyConfigurations<'py> {
     }
     /// Final key configuration that combines keymaps from the active and add-on configurations, and can be edited by the user.
     pub fn get_user(&self) -> PyResult<KeyConfig<'py>> {
-        let x = self.bound().getattr("user")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "user"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.user: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -70,7 +71,7 @@ impl<'py> KeyConfigurations<'py> {
         let args = (
             name,
         );
-        let result = self.bound().call_method("new", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new"), args, None)?;
         Ok(result.extract()?)
     }
     /// remove.
@@ -83,7 +84,7 @@ impl<'py> KeyConfigurations<'py> {
         let args = (
             keyconfig,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
     /// find_item_from_operator.
@@ -99,18 +100,18 @@ impl<'py> KeyConfigurations<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.context {
-            kwargs.set_item("context", v)?;
+            kwargs.set_item(intern!(py, "context"), v)?;
         }
         if let Some(v) = args.properties {
-            kwargs.set_item("properties", v)?;
+            kwargs.set_item(intern!(py, "properties"), v)?;
         }
         if let Some(v) = args.include {
-            kwargs.set_item("include", v)?;
+            kwargs.set_item(intern!(py, "include"), v)?;
         }
         if let Some(v) = args.exclude {
-            kwargs.set_item("exclude", v)?;
+            kwargs.set_item(intern!(py, "exclude"), v)?;
         }
-        let result = self.bound().call_method("find_item_from_operator", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "find_item_from_operator"), call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// update.
@@ -124,9 +125,9 @@ impl<'py> KeyConfigurations<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = keep_properties {
-            kwargs.set_item("keep_properties", v)?;
+            kwargs.set_item(intern!(py, "keep_properties"), v)?;
         }
-        let result = self.bound().call_method("update", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "update"), args, Some(&kwargs))?;
         Ok(())
     }
 }

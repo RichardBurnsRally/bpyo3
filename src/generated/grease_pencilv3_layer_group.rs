@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,12 +22,12 @@ bpy_struct!(
 impl<'py> GreasePencilv3LayerGroup<'py> {
     /// Active Grease Pencil layer group.
     pub fn get_active(&self) -> PyResult<Option<GreasePencilLayerGroup<'py>>> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// Active Grease Pencil layer group.
     pub fn set_active(&self, v: Option<&GreasePencilLayerGroup<'py>>) -> PyResult<()> {
-        self.bound().setattr("active", v)
+        self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
     /// Add a new Grease Pencil layer group.
     pub fn new(
@@ -41,9 +42,9 @@ impl<'py> GreasePencilv3LayerGroup<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = parent_group {
-            kwargs.set_item("parent_group", v)?;
+            kwargs.set_item(intern!(py, "parent_group"), v)?;
         }
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Remove a new Grease Pencil layer group.
@@ -59,9 +60,9 @@ impl<'py> GreasePencilv3LayerGroup<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = keep_children {
-            kwargs.set_item("keep_children", v)?;
+            kwargs.set_item(intern!(py, "keep_children"), v)?;
         }
-        let result = self.bound().call_method("remove", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Move a layer group in the parent layer group or main stack.
@@ -76,7 +77,7 @@ impl<'py> GreasePencilv3LayerGroup<'py> {
             layer_group,
             type_,
         );
-        let result = self.bound().call_method("move", args, None)?;
+        let result = self.bound().call_method(intern!(py, "move"), args, None)?;
         Ok(())
     }
     /// Move a layer group to the top of the parent layer group or main stack.
@@ -89,7 +90,7 @@ impl<'py> GreasePencilv3LayerGroup<'py> {
         let args = (
             layer_group,
         );
-        let result = self.bound().call_method("move_top", args, None)?;
+        let result = self.bound().call_method(intern!(py, "move_top"), args, None)?;
         Ok(())
     }
     /// Move a layer group to the bottom of the parent layer group or main stack.
@@ -102,7 +103,7 @@ impl<'py> GreasePencilv3LayerGroup<'py> {
         let args = (
             layer_group,
         );
-        let result = self.bound().call_method("move_bottom", args, None)?;
+        let result = self.bound().call_method(intern!(py, "move_bottom"), args, None)?;
         Ok(())
     }
     /// Move a layer group into a parent layer group.
@@ -117,7 +118,7 @@ impl<'py> GreasePencilv3LayerGroup<'py> {
             layer_group,
             parent_group,
         );
-        let result = self.bound().call_method("move_to_layer_group", args, None)?;
+        let result = self.bound().call_method(intern!(py, "move_to_layer_group"), args, None)?;
         Ok(())
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,39 +24,39 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeViewer<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeViewer<'py> {}
 impl<'py> GeometryNodeViewer<'py> {
     pub fn get_ui_shortcut(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("ui_shortcut")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ui_shortcut"))?;
         x.extract()
     }
     pub fn set_ui_shortcut(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("ui_shortcut", v)
+        self.bound().setattr(intern!(self.bound().py(), "ui_shortcut"), v)
     }
     pub fn get_viewer_items(&self) -> PyResult<NodeGeometryViewerItems<'py>> {
-        let x = self.bound().getattr("viewer_items")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "viewer_items"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn get_active_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_index"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn set_active_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_index"), v)
     }
     pub fn get_active_item(&self) -> PyResult<Option<NodeGeometryViewerItem<'py>>> {
-        let x = self.bound().getattr("active_item")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_item"))?;
         x.extract()
     }
     pub fn set_active_item(&self, v: Option<&NodeGeometryViewerItem<'py>>) -> PyResult<()> {
-        self.bound().setattr("active_item", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_item"), v)
     }
     /// Domain to evaluate fields on.
     pub fn get_domain(&self) -> PyResult<AttributeDomainWithAutoItems> {
-        let x = self.bound().getattr("domain")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "domain"))?;
         x.extract()
     }
     /// Domain to evaluate fields on.
     pub fn set_domain(&self, v: AttributeDomainWithAutoItems) -> PyResult<()> {
-        self.bound().setattr("domain", v)
+        self.bound().setattr(intern!(self.bound().py(), "domain"), v)
     }
 }

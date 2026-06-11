@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -52,12 +53,12 @@ bpy_struct!(
 impl<'py> IsID<'py> for Annotation<'py> {}
 impl<'py> Annotation<'py> {
     pub fn get_layers(&self) -> PyResult<AnnotationLayers<'py>> {
-        let x = self.bound().getattr("layers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "layers"))?;
         x.extract()
     }
     /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
-        let x = self.bound().getattr("animation_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

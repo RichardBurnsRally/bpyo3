@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,7 +24,7 @@ impl<'py> IsNode<'py> for GeometryNodeForeachGeometryElementInput<'py> {}
 impl<'py> GeometryNodeForeachGeometryElementInput<'py> {
     /// Zone output node that this input node is paired with.
     pub fn get_paired_output(&self) -> PyResult<SomeNode<'py>> {
-        let x = self.bound().getattr("paired_output")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "paired_output"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.paired_output: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -41,7 +42,7 @@ impl<'py> GeometryNodeForeachGeometryElementInput<'py> {
         let args = (
             output_node.bound(),
         );
-        let result = self.bound().call_method("pair_with_output", args, None)?;
+        let result = self.bound().call_method(intern!(py, "pair_with_output"), args, None)?;
         Ok(result.extract()?)
     }
 }

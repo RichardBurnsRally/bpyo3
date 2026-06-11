@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,228 +23,228 @@ impl<'py> IsModifier<'py> for SolidifyModifier<'py> {}
 impl<'py> SolidifyModifier<'py> {
     /// Selects the used algorithm.
     pub fn get_solidify_mode(&self) -> PyResult<SolidifyModifierSolidifyMode> {
-        let x = self.bound().getattr("solidify_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "solidify_mode"))?;
         x.extract()
     }
     /// Selects the used algorithm.
     pub fn set_solidify_mode(&self, v: SolidifyModifierSolidifyMode) -> PyResult<()> {
-        self.bound().setattr("solidify_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "solidify_mode"), v)
     }
     /// Thickness of the shell.
     pub fn get_thickness(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("thickness")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "thickness"))?;
         x.extract()
     }
     /// Thickness of the shell.
     pub fn set_thickness(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("thickness", v)
+        self.bound().setattr(intern!(self.bound().py(), "thickness"), v)
     }
     /// Offset clamp based on geometry scale.
     pub fn get_thickness_clamp(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("thickness_clamp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "thickness_clamp"))?;
         x.extract()
     }
     /// Offset clamp based on geometry scale.
     pub fn set_thickness_clamp(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("thickness_clamp", v)
+        self.bound().setattr(intern!(self.bound().py(), "thickness_clamp"), v)
     }
     /// Clamp thickness based on angles.
     pub fn get_use_thickness_angle_clamp(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_thickness_angle_clamp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_thickness_angle_clamp"))?;
         x.extract()
     }
     /// Clamp thickness based on angles.
     pub fn set_use_thickness_angle_clamp(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_thickness_angle_clamp", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_thickness_angle_clamp"), v)
     }
     /// Thickness factor to use for zero vertex group influence.
     pub fn get_thickness_vertex_group(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("thickness_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "thickness_vertex_group"))?;
         x.extract()
     }
     /// Thickness factor to use for zero vertex group influence.
     pub fn set_thickness_vertex_group(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("thickness_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "thickness_vertex_group"), v)
     }
     /// Offset the thickness from the center.
     pub fn get_offset(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset"))?;
         x.extract()
     }
     /// Offset the thickness from the center.
     pub fn set_offset(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset"), v)
     }
     /// Assign a crease to inner edges.
     pub fn get_edge_crease_inner(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("edge_crease_inner")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "edge_crease_inner"))?;
         x.extract()
     }
     /// Assign a crease to inner edges.
     pub fn set_edge_crease_inner(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("edge_crease_inner", v)
+        self.bound().setattr(intern!(self.bound().py(), "edge_crease_inner"), v)
     }
     /// Assign a crease to outer edges.
     pub fn get_edge_crease_outer(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("edge_crease_outer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "edge_crease_outer"))?;
         x.extract()
     }
     /// Assign a crease to outer edges.
     pub fn set_edge_crease_outer(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("edge_crease_outer", v)
+        self.bound().setattr(intern!(self.bound().py(), "edge_crease_outer"), v)
     }
     /// Assign a crease to the edges making up the rim.
     pub fn get_edge_crease_rim(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("edge_crease_rim")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "edge_crease_rim"))?;
         x.extract()
     }
     /// Assign a crease to the edges making up the rim.
     pub fn set_edge_crease_rim(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("edge_crease_rim", v)
+        self.bound().setattr(intern!(self.bound().py(), "edge_crease_rim"), v)
     }
     /// Offset material index of generated faces.
     pub fn get_material_offset(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("material_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "material_offset"))?;
         x.extract()
     }
     /// Offset material index of generated faces.
     pub fn set_material_offset(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("material_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "material_offset"), v)
     }
     /// Offset material index of generated rim faces.
     pub fn get_material_offset_rim(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("material_offset_rim")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "material_offset_rim"))?;
         x.extract()
     }
     /// Offset material index of generated rim faces.
     pub fn set_material_offset_rim(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("material_offset_rim", v)
+        self.bound().setattr(intern!(self.bound().py(), "material_offset_rim"), v)
     }
     /// Vertex group name.
     pub fn get_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group"))?;
         x.extract()
     }
     /// Vertex group name.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group"), v)
     }
     /// Vertex group that the generated shell geometry will be weighted to.
     pub fn get_shell_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("shell_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shell_vertex_group"))?;
         x.extract()
     }
     /// Vertex group that the generated shell geometry will be weighted to.
     pub fn set_shell_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("shell_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "shell_vertex_group"), v)
     }
     /// Vertex group that the generated rim geometry will be weighted to.
     pub fn get_rim_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("rim_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rim_vertex_group"))?;
         x.extract()
     }
     /// Vertex group that the generated rim geometry will be weighted to.
     pub fn set_rim_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("rim_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "rim_vertex_group"), v)
     }
     /// Create edge loops between the inner and outer surfaces on face edges (slow, disable when not needed).
     pub fn get_use_rim(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_rim")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_rim"))?;
         x.extract()
     }
     /// Create edge loops between the inner and outer surfaces on face edges (slow, disable when not needed).
     pub fn set_use_rim(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_rim", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_rim"), v)
     }
     /// Maintain thickness by adjusting for sharp corners (slow, disable when not needed).
     pub fn get_use_even_offset(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_even_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_even_offset"))?;
         x.extract()
     }
     /// Maintain thickness by adjusting for sharp corners (slow, disable when not needed).
     pub fn set_use_even_offset(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_even_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_even_offset"), v)
     }
     /// Calculate normals which result in more even thickness (slow, disable when not needed).
     pub fn get_use_quality_normals(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_quality_normals")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_quality_normals"))?;
         x.extract()
     }
     /// Calculate normals which result in more even thickness (slow, disable when not needed).
     pub fn set_use_quality_normals(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_quality_normals", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_quality_normals"), v)
     }
     /// Invert the vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_vertex_group"))?;
         x.extract()
     }
     /// Invert the vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_vertex_group"), v)
     }
     /// Make faces use the minimal vertex weight assigned to their vertices (ensures new faces remain parallel to their original ones, slow, disable when not needed).
     pub fn get_use_flat_faces(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_flat_faces")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_flat_faces"))?;
         x.extract()
     }
     /// Make faces use the minimal vertex weight assigned to their vertices (ensures new faces remain parallel to their original ones, slow, disable when not needed).
     pub fn set_use_flat_faces(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_flat_faces", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_flat_faces"), v)
     }
     /// Invert the face direction.
     pub fn get_use_flip_normals(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_flip_normals")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_flip_normals"))?;
         x.extract()
     }
     /// Invert the face direction.
     pub fn set_use_flip_normals(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_flip_normals", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_flip_normals"), v)
     }
     /// Only add the rim to the original data.
     pub fn get_use_rim_only(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_rim_only")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_rim_only"))?;
         x.extract()
     }
     /// Only add the rim to the original data.
     pub fn set_use_rim_only(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_rim_only", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_rim_only"), v)
     }
     /// Selects the used thickness algorithm.
     pub fn get_nonmanifold_thickness_mode(&self) -> PyResult<SolidifyModifierNonmanifoldThicknessMode> {
-        let x = self.bound().getattr("nonmanifold_thickness_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "nonmanifold_thickness_mode"))?;
         x.extract()
     }
     /// Selects the used thickness algorithm.
     pub fn set_nonmanifold_thickness_mode(&self, v: SolidifyModifierNonmanifoldThicknessMode) -> PyResult<()> {
-        self.bound().setattr("nonmanifold_thickness_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "nonmanifold_thickness_mode"), v)
     }
     /// Selects the boundary adjustment algorithm.
     pub fn get_nonmanifold_boundary_mode(&self) -> PyResult<SolidifyModifierNonmanifoldBoundaryMode> {
-        let x = self.bound().getattr("nonmanifold_boundary_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "nonmanifold_boundary_mode"))?;
         x.extract()
     }
     /// Selects the boundary adjustment algorithm.
     pub fn set_nonmanifold_boundary_mode(&self, v: SolidifyModifierNonmanifoldBoundaryMode) -> PyResult<()> {
-        self.bound().setattr("nonmanifold_boundary_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "nonmanifold_boundary_mode"), v)
     }
     /// Distance within which degenerated geometry is merged.
     pub fn get_nonmanifold_merge_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("nonmanifold_merge_threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "nonmanifold_merge_threshold"))?;
         x.extract()
     }
     /// Distance within which degenerated geometry is merged.
     pub fn set_nonmanifold_merge_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("nonmanifold_merge_threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "nonmanifold_merge_threshold"), v)
     }
     /// Edge bevel weight to be added to outside edges.
     pub fn get_bevel_convex(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bevel_convex")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bevel_convex"))?;
         x.extract()
     }
     /// Edge bevel weight to be added to outside edges.
     pub fn set_bevel_convex(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bevel_convex", v)
+        self.bound().setattr(intern!(self.bound().py(), "bevel_convex"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for SolidifyModifier<'py> {

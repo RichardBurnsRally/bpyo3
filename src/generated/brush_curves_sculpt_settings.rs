@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,124 +21,124 @@ bpy_struct!(
 impl<'py> BrushCurvesSculptSettings<'py> {
     /// Number of curves added by the Add brush.
     pub fn get_add_amount(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("add_amount")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "add_amount"))?;
         x.extract()
     }
     /// Number of curves added by the Add brush.
     pub fn set_add_amount(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("add_amount", v)
+        self.bound().setattr(intern!(self.bound().py(), "add_amount"), v)
     }
     /// Number of control points in a newly added curve.
     pub fn get_points_per_curve(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("points_per_curve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "points_per_curve"))?;
         x.extract()
     }
     /// Number of control points in a newly added curve.
     pub fn set_points_per_curve(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("points_per_curve", v)
+        self.bound().setattr(intern!(self.bound().py(), "points_per_curve"), v)
     }
     /// Grow or shrink curves by changing their size uniformly instead of using trimming or extrapolation.
     pub fn get_use_uniform_scale(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_uniform_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_uniform_scale"))?;
         x.extract()
     }
     /// Grow or shrink curves by changing their size uniformly instead of using trimming or extrapolation.
     pub fn set_use_uniform_scale(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_uniform_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_uniform_scale"), v)
     }
     /// Avoid shrinking curves shorter than this length.
     pub fn get_minimum_length(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("minimum_length")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "minimum_length"))?;
         x.extract()
     }
     /// Avoid shrinking curves shorter than this length.
     pub fn set_minimum_length(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("minimum_length", v)
+        self.bound().setattr(intern!(self.bound().py(), "minimum_length"), v)
     }
     /// Use length of the curves in close proximity.
     pub fn get_use_length_interpolate(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_length_interpolate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_length_interpolate"))?;
         x.extract()
     }
     /// Use length of the curves in close proximity.
     pub fn set_use_length_interpolate(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_length_interpolate", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_length_interpolate"), v)
     }
     /// Use radius of the curves in close proximity.
     pub fn get_use_radius_interpolate(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_radius_interpolate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_radius_interpolate"))?;
         x.extract()
     }
     /// Use radius of the curves in close proximity.
     pub fn set_use_radius_interpolate(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_radius_interpolate", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_radius_interpolate"), v)
     }
     /// Use the number of points from the curves in close proximity.
     pub fn get_use_point_count_interpolate(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_point_count_interpolate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_point_count_interpolate"))?;
         x.extract()
     }
     /// Use the number of points from the curves in close proximity.
     pub fn set_use_point_count_interpolate(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_point_count_interpolate", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_point_count_interpolate"), v)
     }
     /// Use shape of the curves in close proximity.
     pub fn get_use_shape_interpolate(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_shape_interpolate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_shape_interpolate"))?;
         x.extract()
     }
     /// Use shape of the curves in close proximity.
     pub fn set_use_shape_interpolate(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_shape_interpolate", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_shape_interpolate"), v)
     }
     /// Length of newly added curves when it is not interpolated from other curves.
     pub fn get_curve_length(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("curve_length")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "curve_length"))?;
         x.extract()
     }
     /// Length of newly added curves when it is not interpolated from other curves.
     pub fn set_curve_length(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("curve_length", v)
+        self.bound().setattr(intern!(self.bound().py(), "curve_length"), v)
     }
     /// Goal distance between curve roots for the Density brush.
     pub fn get_minimum_distance(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("minimum_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "minimum_distance"))?;
         x.extract()
     }
     /// Goal distance between curve roots for the Density brush.
     pub fn set_minimum_distance(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("minimum_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "minimum_distance"), v)
     }
     /// Radius of newly added curves when it is not interpolated from other curves.
     pub fn get_curve_radius(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("curve_radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "curve_radius"))?;
         x.extract()
     }
     /// Radius of newly added curves when it is not interpolated from other curves.
     pub fn set_curve_radius(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("curve_radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "curve_radius"), v)
     }
     /// How many times the Density brush tries to add a new curve.
     pub fn get_density_add_attempts(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("density_add_attempts")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "density_add_attempts"))?;
         x.extract()
     }
     /// How many times the Density brush tries to add a new curve.
     pub fn set_density_add_attempts(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("density_add_attempts", v)
+        self.bound().setattr(intern!(self.bound().py(), "density_add_attempts"), v)
     }
     /// Determines whether the brush adds or removes curves.
     pub fn get_density_mode(&self) -> PyResult<BrushCurvesSculptSettingsDensityMode> {
-        let x = self.bound().getattr("density_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "density_mode"))?;
         x.extract()
     }
     /// Determines whether the brush adds or removes curves.
     pub fn set_density_mode(&self, v: BrushCurvesSculptSettingsDensityMode) -> PyResult<()> {
-        self.bound().setattr("density_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "density_mode"), v)
     }
     /// Falloff that is applied from the tip to the root of each curve.
     pub fn get_curve_parameter_falloff(&self) -> PyResult<CurveMapping<'py>> {
-        let x = self.bound().getattr("curve_parameter_falloff")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "curve_parameter_falloff"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.curve_parameter_falloff: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

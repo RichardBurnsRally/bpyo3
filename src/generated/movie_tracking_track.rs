@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -528,256 +529,256 @@ bpy_struct!(
 impl<'py> MovieTrackingTrack<'py> {
     /// Unique name of track.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Unique name of track.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Every tracking cycle, this number of frames are tracked.
     pub fn get_frames_limit(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frames_limit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frames_limit"))?;
         x.extract()
     }
     /// Every tracking cycle, this number of frames are tracked.
     pub fn set_frames_limit(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frames_limit", v)
+        self.bound().setattr(intern!(self.bound().py(), "frames_limit"), v)
     }
     /// Track pattern from given frame when tracking marker to next frame.
     pub fn get_pattern_match(&self) -> PyResult<MovieTrackingTrackPatternMatch> {
-        let x = self.bound().getattr("pattern_match")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pattern_match"))?;
         x.extract()
     }
     /// Track pattern from given frame when tracking marker to next frame.
     pub fn set_pattern_match(&self, v: MovieTrackingTrackPatternMatch) -> PyResult<()> {
-        self.bound().setattr("pattern_match", v)
+        self.bound().setattr(intern!(self.bound().py(), "pattern_match"), v)
     }
     /// Distance from image boundary at which marker stops tracking.
     pub fn get_margin(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("margin")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "margin"))?;
         x.extract()
     }
     /// Distance from image boundary at which marker stops tracking.
     pub fn set_margin(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("margin", v)
+        self.bound().setattr(intern!(self.bound().py(), "margin"), v)
     }
     /// Default motion model to use for tracking.
     pub fn get_motion_model(&self) -> PyResult<MovieTrackingTrackMotionModel> {
-        let x = self.bound().getattr("motion_model")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "motion_model"))?;
         x.extract()
     }
     /// Default motion model to use for tracking.
     pub fn set_motion_model(&self, v: MovieTrackingTrackMotionModel) -> PyResult<()> {
-        self.bound().setattr("motion_model", v)
+        self.bound().setattr(intern!(self.bound().py(), "motion_model"), v)
     }
     /// Minimal value of correlation between matched pattern and reference that is still treated as successful tracking.
     pub fn get_correlation_min(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("correlation_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "correlation_min"))?;
         x.extract()
     }
     /// Minimal value of correlation between matched pattern and reference that is still treated as successful tracking.
     pub fn set_correlation_min(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("correlation_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "correlation_min"), v)
     }
     /// Use a brute-force translation only pre-track before refinement.
     pub fn get_use_brute(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_brute")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_brute"))?;
         x.extract()
     }
     /// Use a brute-force translation only pre-track before refinement.
     pub fn set_use_brute(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_brute", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_brute"), v)
     }
     /// Use a Grease Pencil data-block as a mask to use only specified areas of pattern when tracking.
     pub fn get_use_mask(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_mask")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_mask"))?;
         x.extract()
     }
     /// Use a Grease Pencil data-block as a mask to use only specified areas of pattern when tracking.
     pub fn set_use_mask(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_mask", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_mask"), v)
     }
     /// Normalize light intensities while tracking (slower).
     pub fn get_use_normalization(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_normalization")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_normalization"))?;
         x.extract()
     }
     /// Normalize light intensities while tracking (slower).
     pub fn set_use_normalization(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_normalization", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_normalization"), v)
     }
     /// Collection of markers in track.
     pub fn get_markers(&self) -> PyResult<MovieTrackingMarkers<'py>> {
-        let x = self.bound().getattr("markers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "markers"))?;
         x.extract()
     }
     /// Use red channel from footage for tracking.
     pub fn get_use_red_channel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_red_channel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_red_channel"))?;
         x.extract()
     }
     /// Use red channel from footage for tracking.
     pub fn set_use_red_channel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_red_channel", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_red_channel"), v)
     }
     /// Use green channel from footage for tracking.
     pub fn get_use_green_channel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_green_channel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_green_channel"))?;
         x.extract()
     }
     /// Use green channel from footage for tracking.
     pub fn set_use_green_channel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_green_channel", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_green_channel"), v)
     }
     /// Use blue channel from footage for tracking.
     pub fn get_use_blue_channel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_blue_channel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_blue_channel"))?;
         x.extract()
     }
     /// Use blue channel from footage for tracking.
     pub fn set_use_blue_channel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_blue_channel", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_blue_channel"), v)
     }
     /// Display what the tracking algorithm sees in the preview.
     pub fn get_use_grayscale_preview(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_grayscale_preview")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_grayscale_preview"))?;
         x.extract()
     }
     /// Display what the tracking algorithm sees in the preview.
     pub fn set_use_grayscale_preview(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_grayscale_preview", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_grayscale_preview"), v)
     }
     /// Apply track's mask on displaying preview.
     pub fn get_use_alpha_preview(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_alpha_preview")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_alpha_preview"))?;
         x.extract()
     }
     /// Apply track's mask on displaying preview.
     pub fn set_use_alpha_preview(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_alpha_preview", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_alpha_preview"), v)
     }
     /// True if track has a valid bundle.
     pub fn get_has_bundle(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("has_bundle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_bundle"))?;
         x.extract()
     }
     /// Position of bundle reconstructed from this track.
     pub fn get_bundle(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("bundle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bundle"))?;
         x.extract()
     }
     /// Track is hidden.
     pub fn get_hide(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide"))?;
         x.extract()
     }
     /// Track is hidden.
     pub fn set_hide(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide"), v)
     }
     /// Track is selected.
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     /// Track is selected.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     /// Track's anchor point is selected.
     pub fn get_select_anchor(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select_anchor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_anchor"))?;
         x.extract()
     }
     /// Track's anchor point is selected.
     pub fn set_select_anchor(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select_anchor", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_anchor"), v)
     }
     /// Track's pattern area is selected.
     pub fn get_select_pattern(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select_pattern")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_pattern"))?;
         x.extract()
     }
     /// Track's pattern area is selected.
     pub fn set_select_pattern(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select_pattern", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_pattern"), v)
     }
     /// Track's search area is selected.
     pub fn get_select_search(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select_search")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_search"))?;
         x.extract()
     }
     /// Track's search area is selected.
     pub fn set_select_search(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select_search", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_search"), v)
     }
     /// Track is locked and all changes to it are disabled.
     pub fn get_lock(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock"))?;
         x.extract()
     }
     /// Track is locked and all changes to it are disabled.
     pub fn set_lock(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock"), v)
     }
     /// Use custom color instead of theme-defined.
     pub fn get_use_custom_color(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_custom_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_custom_color"))?;
         x.extract()
     }
     /// Use custom color instead of theme-defined.
     pub fn set_use_custom_color(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_custom_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_custom_color"), v)
     }
     /// Color of the track in the Movie Clip Editor and the 3D viewport after a solve.
     pub fn get_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color"))?;
         x.extract()
     }
     /// Color of the track in the Movie Clip Editor and the 3D viewport after a solve.
     pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("color", v)
+        self.bound().setattr(intern!(self.bound().py(), "color"), v)
     }
     /// Average error of re-projection.
     pub fn get_average_error(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("average_error")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "average_error"))?;
         x.extract()
     }
     /// Annotation data for this track.
     pub fn get_annotation(&self) -> PyResult<Option<Annotation<'py>>> {
-        let x = self.bound().getattr("annotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "annotation"))?;
         x.extract()
     }
     /// Annotation data for this track.
     pub fn set_annotation(&self, v: Option<&Annotation<'py>>) -> PyResult<()> {
-        self.bound().setattr("annotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "annotation"), v)
     }
     /// Influence of this track on a final solution.
     pub fn get_weight(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "weight"))?;
         x.extract()
     }
     /// Influence of this track on a final solution.
     pub fn set_weight(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("weight", v)
+        self.bound().setattr(intern!(self.bound().py(), "weight"), v)
     }
     /// Influence of this track on 2D stabilization.
     pub fn get_weight_stab(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("weight_stab")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "weight_stab"))?;
         x.extract()
     }
     /// Influence of this track on 2D stabilization.
     pub fn set_weight_stab(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("weight_stab", v)
+        self.bound().setattr(intern!(self.bound().py(), "weight_stab"), v)
     }
     /// Offset of track from the parenting point.
     pub fn get_offset(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset"))?;
         x.extract()
     }
     /// Offset of track from the parenting point.
     pub fn set_offset(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset"), v)
     }
 }

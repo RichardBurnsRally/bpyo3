@@ -1,5 +1,6 @@
 use std::marker::PhantomData;
 
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyList;
 use pyo3::exceptions::{PyIndexError, PyRuntimeError, PyStopIteration};
@@ -27,7 +28,7 @@ pub trait BpyStruct<'py>: IntoPyObject<'py>
     }
 
     fn as_pointer(&self) -> PyResult<usize> {
-        self.bound().call_method0("as_pointer")?.extract()
+        self.bound().call_method0(intern!(self.bound().py(), "as_pointer"))?.extract()
     }
 }
 
@@ -137,11 +138,11 @@ impl<'py, A: BpyStruct<'py>> Iterator for BpyPropCollectionIterator<'py, A> {
         loop {
             match std::mem::replace(&mut self.state, IterState::Done) {
                 IterState::Done => return None,
-                IterState::Pending(collection) => match collection.call_method0("__iter__") {
+                IterState::Pending(collection) => match collection.call_method0(intern!(collection.py(), "__iter__")) {
                     Ok(iterator) => self.state = IterState::Active(iterator),
                     Err(e) => return Some(Err(e)),
                 },
-                IterState::Active(iterator) => match iterator.call_method0("__next__") {
+                IterState::Active(iterator) => match iterator.call_method0(intern!(iterator.py(), "__next__")) {
                     Ok(x) => {
                         self.state = IterState::Active(iterator);
                         return Some(Ok(A::unchecked_from_bound(x)));
@@ -312,14 +313,14 @@ pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
     type Item: BpyStruct<'py>;
 
     fn get(&self, key: &str) -> PyResult<Option<Self::Item>> {
-        match self.bound().call_method1("get", (key,))?.extract()? {
+        match self.bound().call_method1(intern!(self.bound().py(), "get"), (key,))?.extract()? {
             None => Ok(None),
             Some(i) => Ok(Some(Self::Item::unchecked_from_bound(i))),
         }
     }
 
     fn get_index(&self, index: usize) -> PyResult<Option<Self::Item>> {
-        match self.bound().call_method1("__getitem__", (index,)) {
+        match self.bound().call_method1(intern!(self.bound().py(), "__getitem__"), (index,)) {
             Ok(a) => Ok(Some(Self::Item::unchecked_from_bound(a.extract()?))),
             Err(e) if e.is_instance_of::<PyIndexError>(self.bound().py()) => Ok(None),
             Err(e) => Err(e),
@@ -348,7 +349,7 @@ pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
         // Zero-copy fast path: blender reads straight out of our memory
         // (rust bools are single 0/1 bytes so they can be exposed as '?').
         let call = |buf: &Bound<'py, PyAny>| {
-            self.bound().call_method1("foreach_set", (&attr, buf)).map(|_| ())
+            self.bound().call_method1(intern!(py, "foreach_set"), (&attr, buf)).map(|_| ())
         };
         let result = match &values {
             TargetValues::F32(v) => {
@@ -371,7 +372,7 @@ pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
         // Fallback: boxed list for props whose raw type isn't f32/i32/bool
         // (blender rejects buffers of mismatched item size).
         let list = foreach_list(py, &values)?;
-        self.bound().call_method1("foreach_set", (&attr, &list)).map_err(|e| {
+        self.bound().call_method1(intern!(py, "foreach_set"), (&attr, &list)).map_err(|e| {
             PyRuntimeError::new_err(format!(
                 "BpyPropCollection::foreach_set {attr}: {e} (buffer fast path failed: {buffer_err})"
             ))
@@ -387,7 +388,7 @@ pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
         let attr = target.attribute_name();
         // Zero-copy fast path: blender writes straight into rust memory.
         let call = |buf: &Bound<'py, PyAny>| {
-            self.bound().call_method1("foreach_get", (&attr, buf)).map(|_| ())
+            self.bound().call_method1(intern!(py, "foreach_get"), (&attr, buf)).map(|_| ())
         };
         let fast: Result<OwnedTargetValues, PyErr> = match target.values() {
             TargetValues::F32(v) => {
@@ -417,7 +418,7 @@ pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
         };
         // Fallback: boxed list for props whose raw type isn't f32/i32/bool.
         let list = foreach_list(py, &target.values())?;
-        self.bound().call_method1("foreach_get", (&attr, &list)).map_err(|e| {
+        self.bound().call_method1(intern!(py, "foreach_get"), (&attr, &list)).map_err(|e| {
             PyRuntimeError::new_err(format!(
                 "BpyPropCollection::foreach_get {attr}: {e} (buffer fast path failed: {buffer_err})"
             ))

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,104 +21,104 @@ bpy_struct!(
 );
 impl<'py> ParticleEdit<'py> {
     pub fn get_tool(&self) -> PyResult<ParticleEditTool> {
-        let x = self.bound().getattr("tool")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tool"))?;
         x.extract()
     }
     pub fn set_tool(&self, v: ParticleEditTool) -> PyResult<()> {
-        self.bound().setattr("tool", v)
+        self.bound().setattr(intern!(self.bound().py(), "tool"), v)
     }
     /// Particle select and display mode.
     pub fn get_select_mode(&self) -> PyResult<ParticleEditSelectMode> {
-        let x = self.bound().getattr("select_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_mode"))?;
         x.extract()
     }
     /// Particle select and display mode.
     pub fn set_select_mode(&self, v: ParticleEditSelectMode) -> PyResult<()> {
-        self.bound().setattr("select_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_mode"), v)
     }
     /// Keep path lengths constant.
     pub fn get_use_preserve_length(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_preserve_length")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_preserve_length"))?;
         x.extract()
     }
     /// Keep path lengths constant.
     pub fn set_use_preserve_length(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_preserve_length", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_preserve_length"), v)
     }
     /// Keep root keys unmodified.
     pub fn get_use_preserve_root(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_preserve_root")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_preserve_root"))?;
         x.extract()
     }
     /// Keep root keys unmodified.
     pub fn set_use_preserve_root(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_preserve_root", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_preserve_root"), v)
     }
     /// Keep paths from intersecting the emitter.
     pub fn get_use_emitter_deflect(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_emitter_deflect")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_emitter_deflect"))?;
         x.extract()
     }
     /// Keep paths from intersecting the emitter.
     pub fn set_use_emitter_deflect(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_emitter_deflect", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_emitter_deflect"), v)
     }
     /// Distance to keep particles away from the emitter.
     pub fn get_emitter_distance(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("emitter_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "emitter_distance"))?;
         x.extract()
     }
     /// Distance to keep particles away from the emitter.
     pub fn set_emitter_distance(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("emitter_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "emitter_distance"), v)
     }
     /// Fade paths and keys further away from current frame.
     pub fn get_use_fade_time(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_fade_time")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_fade_time"))?;
         x.extract()
     }
     /// Fade paths and keys further away from current frame.
     pub fn set_use_fade_time(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_fade_time", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_fade_time"), v)
     }
     /// Calculate point velocities automatically.
     pub fn get_use_auto_velocity(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_auto_velocity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_auto_velocity"))?;
         x.extract()
     }
     /// Calculate point velocities automatically.
     pub fn set_use_auto_velocity(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_auto_velocity", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_auto_velocity"), v)
     }
     /// Display actual particles.
     pub fn get_show_particles(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_particles")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_particles"))?;
         x.extract()
     }
     /// Display actual particles.
     pub fn set_show_particles(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_particles", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_particles"), v)
     }
     /// Interpolate new particles from the existing ones.
     pub fn get_use_default_interpolate(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_default_interpolate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_default_interpolate"))?;
         x.extract()
     }
     /// Interpolate new particles from the existing ones.
     pub fn set_use_default_interpolate(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_default_interpolate", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_default_interpolate"), v)
     }
     /// How many keys to make new particles with.
     pub fn get_default_key_count(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("default_key_count")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "default_key_count"))?;
         x.extract()
     }
     /// How many keys to make new particles with.
     pub fn set_default_key_count(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("default_key_count", v)
+        self.bound().setattr(intern!(self.bound().py(), "default_key_count"), v)
     }
     pub fn get_brush(&self) -> PyResult<ParticleBrush<'py>> {
-        let x = self.bound().getattr("brush")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "brush"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.brush: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -125,42 +126,42 @@ impl<'py> ParticleEdit<'py> {
     }
     /// How many steps to display the path with.
     pub fn get_display_step(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("display_step")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "display_step"))?;
         x.extract()
     }
     /// How many steps to display the path with.
     pub fn set_display_step(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("display_step", v)
+        self.bound().setattr(intern!(self.bound().py(), "display_step"), v)
     }
     /// How many frames to fade.
     pub fn get_fade_frames(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("fade_frames")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fade_frames"))?;
         x.extract()
     }
     /// How many frames to fade.
     pub fn set_fade_frames(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("fade_frames", v)
+        self.bound().setattr(intern!(self.bound().py(), "fade_frames"), v)
     }
     pub fn get_type(&self) -> PyResult<ParticleEditType> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     pub fn set_type(&self, v: ParticleEditType) -> PyResult<()> {
-        self.bound().setattr("type", v)
+        self.bound().setattr(intern!(self.bound().py(), "type"), v)
     }
     /// A valid edit mode exists.
     pub fn get_is_editable(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_editable")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_editable"))?;
         x.extract()
     }
     /// Editing hair.
     pub fn get_is_hair(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_hair")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_hair"))?;
         x.extract()
     }
     /// The edited object.
     pub fn get_object(&self) -> PyResult<Object<'py>> {
-        let x = self.bound().getattr("object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.object: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -168,11 +169,11 @@ impl<'py> ParticleEdit<'py> {
     }
     /// Outer shape to use for tools.
     pub fn get_shape_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("shape_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shape_object"))?;
         x.extract()
     }
     /// Outer shape to use for tools.
     pub fn set_shape_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("shape_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "shape_object"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,7 +21,7 @@ bpy_struct!(
 );
 impl<'py> ActionKeyframeStrip<'py> {
     pub fn get_channelbags(&self) -> PyResult<ActionChannelbags<'py>> {
-        let x = self.bound().getattr("channelbags")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "channelbags"))?;
         x.extract()
     }
     /// Find the ActionChannelbag for a specific Slot.
@@ -36,9 +37,9 @@ impl<'py> ActionKeyframeStrip<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = ensure {
-            kwargs.set_item("ensure", v)?;
+            kwargs.set_item(intern!(py, "ensure"), v)?;
         }
-        let result = self.bound().call_method("channelbag", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "channelbag"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// key_insert.
@@ -59,7 +60,7 @@ impl<'py> ActionKeyframeStrip<'py> {
             value,
             time,
         );
-        let result = self.bound().call_method("key_insert", args, None)?;
+        let result = self.bound().call_method(intern!(py, "key_insert"), args, None)?;
         Ok(result.extract()?)
     }
 }

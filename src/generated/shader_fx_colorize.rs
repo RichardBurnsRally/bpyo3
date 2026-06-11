@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,38 +23,38 @@ impl<'py> IsShaderFx<'py> for ShaderFxColorize<'py> {}
 impl<'py> ShaderFxColorize<'py> {
     /// Mix factor.
     pub fn get_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "factor"))?;
         x.extract()
     }
     /// Mix factor.
     pub fn set_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "factor"), v)
     }
     /// First color used for effect.
     pub fn get_low_color(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("low_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "low_color"))?;
         x.extract()
     }
     /// First color used for effect.
     pub fn set_low_color(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("low_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "low_color"), v)
     }
     /// Second color used for effect.
     pub fn get_high_color(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("high_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "high_color"))?;
         x.extract()
     }
     /// Second color used for effect.
     pub fn set_high_color(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("high_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "high_color"), v)
     }
     /// Effect mode.
     pub fn get_mode(&self) -> PyResult<ShaderFxColorizeMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// Effect mode.
     pub fn set_mode(&self, v: ShaderFxColorizeMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
 }

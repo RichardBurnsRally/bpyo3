@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -78,36 +79,36 @@ impl<'py> IsPropertyGroup<'py> for CyclesDeviceSettings<'py> {}
 impl<'py> CyclesDeviceSettings<'py> {
     /// Unique identifier of the device.
     pub fn get_id(&self) -> PyResult<String> {
-        let x = self.bound().getattr("id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "id"))?;
         x.extract()
     }
     /// Unique identifier of the device.
     pub fn set_id(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("id", v)
+        self.bound().setattr(intern!(self.bound().py(), "id"), v)
     }
     /// Name of the device.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Name of the device.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Use device for rendering.
     pub fn get_use(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use"))?;
         x.extract()
     }
     /// Use device for rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use", v)
+        self.bound().setattr(intern!(self.bound().py(), "use"), v)
     }
     pub fn get_type(&self) -> PyResult<CyclesDeviceSettingsType> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     pub fn set_type(&self, v: CyclesDeviceSettingsType) -> PyResult<()> {
-        self.bound().setattr("type", v)
+        self.bound().setattr(intern!(self.bound().py(), "type"), v)
     }
 }

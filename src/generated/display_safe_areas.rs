@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,38 +22,38 @@ bpy_struct!(
 impl<'py> DisplaySafeAreas<'py> {
     /// Safe area for text and graphics.
     pub fn get_title(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("title")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "title"))?;
         x.extract()
     }
     /// Safe area for text and graphics.
     pub fn set_title(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("title", v)
+        self.bound().setattr(intern!(self.bound().py(), "title"), v)
     }
     /// Safe area for general elements.
     pub fn get_action(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("action")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "action"))?;
         x.extract()
     }
     /// Safe area for general elements.
     pub fn set_action(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("action", v)
+        self.bound().setattr(intern!(self.bound().py(), "action"), v)
     }
     /// Safe area for text and graphics in a different aspect ratio.
     pub fn get_title_center(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("title_center")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "title_center"))?;
         x.extract()
     }
     /// Safe area for text and graphics in a different aspect ratio.
     pub fn set_title_center(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("title_center", v)
+        self.bound().setattr(intern!(self.bound().py(), "title_center"), v)
     }
     /// Safe area for general elements in a different aspect ratio.
     pub fn get_action_center(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("action_center")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "action_center"))?;
         x.extract()
     }
     /// Safe area for general elements in a different aspect ratio.
     pub fn set_action_center(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("action_center", v)
+        self.bound().setattr(intern!(self.bound().py(), "action_center"), v)
     }
 }

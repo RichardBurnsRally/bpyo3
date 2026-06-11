@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,66 +24,66 @@ impl<'py> IsLineStyleModifier<'py> for LineStyleThicknessModifier_CreaseAngle<'p
 impl<'py> LineStyleThicknessModifier_CreaseAngle<'py> {
     /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleThicknessModifierTypeItems> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Specify how the modifier value is blended into the base value.
     pub fn get_blend(&self) -> PyResult<LineStyleThicknessModifier_CreaseAngleBlend> {
-        let x = self.bound().getattr("blend")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blend"))?;
         x.extract()
     }
     /// Specify how the modifier value is blended into the base value.
     pub fn set_blend(&self, v: LineStyleThicknessModifier_CreaseAngleBlend) -> PyResult<()> {
-        self.bound().setattr("blend", v)
+        self.bound().setattr(intern!(self.bound().py(), "blend"), v)
     }
     /// Influence factor by which the modifier changes the property.
     pub fn get_influence(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("influence")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "influence"))?;
         x.extract()
     }
     /// Influence factor by which the modifier changes the property.
     pub fn set_influence(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("influence", v)
+        self.bound().setattr(intern!(self.bound().py(), "influence"), v)
     }
     /// Enable or disable this modifier during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use"))?;
         x.extract()
     }
     /// Enable or disable this modifier during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use", v)
+        self.bound().setattr(intern!(self.bound().py(), "use"), v)
     }
     /// True if the modifier tab is expanded.
     pub fn get_expanded(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("expanded")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "expanded"))?;
         x.extract()
     }
     /// True if the modifier tab is expanded.
     pub fn set_expanded(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("expanded", v)
+        self.bound().setattr(intern!(self.bound().py(), "expanded"), v)
     }
     /// Select the mapping type.
     pub fn get_mapping(&self) -> PyResult<LineStyleThicknessModifier_CreaseAngleMapping> {
-        let x = self.bound().getattr("mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mapping"))?;
         x.extract()
     }
     /// Select the mapping type.
     pub fn set_mapping(&self, v: LineStyleThicknessModifier_CreaseAngleMapping) -> PyResult<()> {
-        self.bound().setattr("mapping", v)
+        self.bound().setattr(intern!(self.bound().py(), "mapping"), v)
     }
     /// Invert the fade-out direction of the linear mapping.
     pub fn get_invert(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert"))?;
         x.extract()
     }
     /// Invert the fade-out direction of the linear mapping.
     pub fn set_invert(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert"), v)
     }
     /// Curve used for the curve mapping.
     pub fn get_curve(&self) -> PyResult<CurveMapping<'py>> {
-        let x = self.bound().getattr("curve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "curve"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -90,38 +91,38 @@ impl<'py> LineStyleThicknessModifier_CreaseAngle<'py> {
     }
     /// Minimum angle to modify thickness.
     pub fn get_angle_min(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("angle_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "angle_min"))?;
         x.extract()
     }
     /// Minimum angle to modify thickness.
     pub fn set_angle_min(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("angle_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "angle_min"), v)
     }
     /// Maximum angle to modify thickness.
     pub fn get_angle_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("angle_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "angle_max"))?;
         x.extract()
     }
     /// Maximum angle to modify thickness.
     pub fn set_angle_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("angle_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "angle_max"), v)
     }
     /// Minimum thickness.
     pub fn get_thickness_min(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("thickness_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "thickness_min"))?;
         x.extract()
     }
     /// Minimum thickness.
     pub fn set_thickness_min(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("thickness_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "thickness_min"), v)
     }
     /// Maximum thickness.
     pub fn get_thickness_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("thickness_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "thickness_max"))?;
         x.extract()
     }
     /// Maximum thickness.
     pub fn set_thickness_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("thickness_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "thickness_max"), v)
     }
 }

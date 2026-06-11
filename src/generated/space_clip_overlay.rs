@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,20 +22,20 @@ bpy_struct!(
 impl<'py> SpaceClipOverlay<'py> {
     /// Display overlays like cursor and annotations.
     pub fn get_show_overlays(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_overlays")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_overlays"))?;
         x.extract()
     }
     /// Display overlays like cursor and annotations.
     pub fn set_show_overlays(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_overlays", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_overlays"), v)
     }
     /// Display 2D cursor.
     pub fn get_show_cursor(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_cursor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_cursor"))?;
         x.extract()
     }
     /// Display 2D cursor.
     pub fn set_show_cursor(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_cursor", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_cursor"), v)
     }
 }

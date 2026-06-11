@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,38 +22,38 @@ impl<'py> IsPropertyGroup<'py> for CyclesLightSettings<'py> {}
 impl<'py> CyclesLightSettings<'py> {
     /// Maximum number of bounces the light will contribute to the render.
     pub fn get_max_bounces(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("max_bounces")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "max_bounces"))?;
         x.extract()
     }
     /// Maximum number of bounces the light will contribute to the render.
     pub fn set_max_bounces(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("max_bounces", v)
+        self.bound().setattr(intern!(self.bound().py(), "max_bounces"), v)
     }
     /// Use multiple importance sampling for the light, reduces noise for area lights and sharp glossy materials.
     pub fn get_use_multiple_importance_sampling(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_multiple_importance_sampling")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_multiple_importance_sampling"))?;
         x.extract()
     }
     /// Use multiple importance sampling for the light, reduces noise for area lights and sharp glossy materials.
     pub fn set_use_multiple_importance_sampling(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_multiple_importance_sampling", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_multiple_importance_sampling"), v)
     }
     /// Use this area light to guide sampling of the background, note that this will make the light invisible.
     pub fn get_is_portal(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_portal")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_portal"))?;
         x.extract()
     }
     /// Use this area light to guide sampling of the background, note that this will make the light invisible.
     pub fn set_is_portal(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_portal", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_portal"), v)
     }
     /// Generate approximate caustics in shadows of refractive surfaces. Lights, caster and receiver objects must have shadow caustics options set to enable this.
     pub fn get_is_caustics_light(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_caustics_light")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_caustics_light"))?;
         x.extract()
     }
     /// Generate approximate caustics in shadows of refractive surfaces. Lights, caster and receiver objects must have shadow caustics options set to enable this.
     pub fn set_is_caustics_light(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_caustics_light", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_caustics_light"), v)
     }
 }

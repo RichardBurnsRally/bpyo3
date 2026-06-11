@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,54 +25,54 @@ impl<'py> IsNode<'py> for ShaderNodeScript<'py> {}
 impl<'py> ShaderNodeScript<'py> {
     /// Internal shader script to define the shader.
     pub fn get_script(&self) -> PyResult<Option<Text<'py>>> {
-        let x = self.bound().getattr("script")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "script"))?;
         x.extract()
     }
     /// Internal shader script to define the shader.
     pub fn set_script(&self, v: Option<&Text<'py>>) -> PyResult<()> {
-        self.bound().setattr("script", v)
+        self.bound().setattr(intern!(self.bound().py(), "script"), v)
     }
     /// Shader script path.
     pub fn get_filepath(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filepath")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filepath"))?;
         x.extract()
     }
     /// Shader script path.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filepath", v)
+        self.bound().setattr(intern!(self.bound().py(), "filepath"), v)
     }
     pub fn get_mode(&self) -> PyResult<ShaderNodeScriptMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     pub fn set_mode(&self, v: ShaderNodeScriptMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
     /// Automatically update the shader when the .osl file changes (external scripts only).
     pub fn get_use_auto_update(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_auto_update")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_auto_update"))?;
         x.extract()
     }
     /// Automatically update the shader when the .osl file changes (external scripts only).
     pub fn set_use_auto_update(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_auto_update", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_auto_update"), v)
     }
     /// Compile bytecode for shader script node.
     pub fn get_bytecode(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bytecode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bytecode"))?;
         x.extract()
     }
     /// Compile bytecode for shader script node.
     pub fn set_bytecode(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bytecode", v)
+        self.bound().setattr(intern!(self.bound().py(), "bytecode"), v)
     }
     /// Hash of compile bytecode, for quick equality checking.
     pub fn get_bytecode_hash(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bytecode_hash")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bytecode_hash"))?;
         x.extract()
     }
     /// Hash of compile bytecode, for quick equality checking.
     pub fn set_bytecode_hash(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bytecode_hash", v)
+        self.bound().setattr(intern!(self.bound().py(), "bytecode_hash"), v)
     }
 }

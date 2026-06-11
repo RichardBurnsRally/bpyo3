@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,48 +24,48 @@ impl<'py> IsLineStyleModifier<'py> for LineStyleColorModifier_DistanceFromObject
 impl<'py> LineStyleColorModifier_DistanceFromObject<'py> {
     /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleColorModifierTypeItems> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Specify how the modifier value is blended into the base value.
     pub fn get_blend(&self) -> PyResult<RampBlendItems> {
-        let x = self.bound().getattr("blend")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blend"))?;
         x.extract()
     }
     /// Specify how the modifier value is blended into the base value.
     pub fn set_blend(&self, v: RampBlendItems) -> PyResult<()> {
-        self.bound().setattr("blend", v)
+        self.bound().setattr(intern!(self.bound().py(), "blend"), v)
     }
     /// Influence factor by which the modifier changes the property.
     pub fn get_influence(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("influence")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "influence"))?;
         x.extract()
     }
     /// Influence factor by which the modifier changes the property.
     pub fn set_influence(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("influence", v)
+        self.bound().setattr(intern!(self.bound().py(), "influence"), v)
     }
     /// Enable or disable this modifier during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use"))?;
         x.extract()
     }
     /// Enable or disable this modifier during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use", v)
+        self.bound().setattr(intern!(self.bound().py(), "use"), v)
     }
     /// True if the modifier tab is expanded.
     pub fn get_expanded(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("expanded")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "expanded"))?;
         x.extract()
     }
     /// True if the modifier tab is expanded.
     pub fn set_expanded(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("expanded", v)
+        self.bound().setattr(intern!(self.bound().py(), "expanded"), v)
     }
     /// Color ramp used to change line color.
     pub fn get_color_ramp(&self) -> PyResult<ColorRamp<'py>> {
-        let x = self.bound().getattr("color_ramp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_ramp"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.color_ramp: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -72,29 +73,29 @@ impl<'py> LineStyleColorModifier_DistanceFromObject<'py> {
     }
     /// Lower bound of the input range the mapping is applied.
     pub fn get_range_min(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("range_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "range_min"))?;
         x.extract()
     }
     /// Lower bound of the input range the mapping is applied.
     pub fn set_range_min(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("range_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "range_min"), v)
     }
     /// Upper bound of the input range the mapping is applied.
     pub fn get_range_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("range_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "range_max"))?;
         x.extract()
     }
     /// Upper bound of the input range the mapping is applied.
     pub fn set_range_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("range_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "range_max"), v)
     }
     /// Target object from which the distance is measured.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("target")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "target"))?;
         x.extract()
     }
     /// Target object from which the distance is measured.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("target", v)
+        self.bound().setattr(intern!(self.bound().py(), "target"), v)
     }
 }

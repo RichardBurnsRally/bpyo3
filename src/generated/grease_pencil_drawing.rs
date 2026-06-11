@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,27 +22,27 @@ bpy_struct!(
 impl<'py> GreasePencilDrawing<'py> {
     /// Drawing type.
     pub fn get_type(&self) -> PyResult<GreasePencilDrawingType> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// The number of keyframes this drawing is used by.
     pub fn get_user_count(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("user_count")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "user_count"))?;
         x.extract()
     }
     /// Offset indices of the first point of each curve.
     pub fn get_curve_offsets(&self) -> PyResult<BpyPropCollection<'py, IntAttributeValue<'py>>> {
-        let x = self.bound().getattr("curve_offsets")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "curve_offsets"))?;
         x.extract()
     }
     /// Geometry attributes.
     pub fn get_attributes(&self) -> PyResult<AttributeGroupGreasePencilDrawing<'py>> {
-        let x = self.bound().getattr("attributes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "attributes"))?;
         x.extract()
     }
     /// Geometry color attributes.
     pub fn get_color_attributes(&self) -> PyResult<AttributeGroupGreasePencilDrawing<'py>> {
-        let x = self.bound().getattr("color_attributes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_attributes"))?;
         x.extract()
     }
     /// Add new strokes with provided sizes at the end.
@@ -54,7 +55,7 @@ impl<'py> GreasePencilDrawing<'py> {
         let args = (
             sizes,
         );
-        let result = self.bound().call_method("add_strokes", args, None)?;
+        let result = self.bound().call_method(intern!(py, "add_strokes"), args, None)?;
         Ok(())
     }
     /// Remove all strokes. If indices are provided, remove only the strokes with the given indices..
@@ -68,9 +69,9 @@ impl<'py> GreasePencilDrawing<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = indices {
-            kwargs.set_item("indices", v)?;
+            kwargs.set_item(intern!(py, "indices"), v)?;
         }
-        let result = self.bound().call_method("remove_strokes", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "remove_strokes"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Resize all existing strokes. If indices are provided, resize only the strokes with the given indices. If the new size for a stroke is smaller, the stroke is trimmed. If the new size for a stroke is larger, the new end values are default initialized..
@@ -86,9 +87,9 @@ impl<'py> GreasePencilDrawing<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = indices {
-            kwargs.set_item("indices", v)?;
+            kwargs.set_item(intern!(py, "indices"), v)?;
         }
-        let result = self.bound().call_method("resize_strokes", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "resize_strokes"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Reorder the strokes by the new indices..
@@ -101,7 +102,7 @@ impl<'py> GreasePencilDrawing<'py> {
         let args = (
             new_indices,
         );
-        let result = self.bound().call_method("reorder_strokes", args, None)?;
+        let result = self.bound().call_method(intern!(py, "reorder_strokes"), args, None)?;
         Ok(())
     }
     /// Set the curve type. If indices are provided, set only the types with the given curve indices..
@@ -116,12 +117,12 @@ impl<'py> GreasePencilDrawing<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = type_ {
-            kwargs.set_item("type", v)?;
+            kwargs.set_item(intern!(py, "type"), v)?;
         }
         if let Some(v) = indices {
-            kwargs.set_item("indices", v)?;
+            kwargs.set_item(intern!(py, "indices"), v)?;
         }
-        let result = self.bound().call_method("set_types", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "set_types"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Indicate that the positions of points in the drawing have changed.
@@ -132,7 +133,7 @@ impl<'py> GreasePencilDrawing<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("tag_positions_changed", args, None)?;
+        let result = self.bound().call_method(intern!(py, "tag_positions_changed"), args, None)?;
         Ok(())
     }
     /// Assign points to vertex group.
@@ -149,7 +150,7 @@ impl<'py> GreasePencilDrawing<'py> {
             indices_ptr,
             weight,
         );
-        let result = self.bound().call_method("vertex_group_assign", args, None)?;
+        let result = self.bound().call_method(intern!(py, "vertex_group_assign"), args, None)?;
         Ok(())
     }
     /// Remove points from vertex group.
@@ -164,7 +165,7 @@ impl<'py> GreasePencilDrawing<'py> {
             vgroup_name,
             indices_ptr,
         );
-        let result = self.bound().call_method("vertex_group_remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "vertex_group_remove"), args, None)?;
         Ok(())
     }
     /// Set the weights of vertices in a grease pencil drawing.
@@ -184,9 +185,9 @@ impl<'py> GreasePencilDrawing<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = assign_mode {
-            kwargs.set_item("assign_mode", v)?;
+            kwargs.set_item(intern!(py, "assign_mode"), v)?;
         }
-        let result = self.bound().call_method("set_vertex_weights", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "set_vertex_weights"), args, Some(&kwargs))?;
         Ok(())
     }
 }

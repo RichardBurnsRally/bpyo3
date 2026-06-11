@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,20 +23,20 @@ impl<'py> IsShaderFx<'py> for ShaderFxFlip<'py> {}
 impl<'py> ShaderFxFlip<'py> {
     /// Flip image horizontally.
     pub fn get_use_flip_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_flip_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_flip_x"))?;
         x.extract()
     }
     /// Flip image horizontally.
     pub fn set_use_flip_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_flip_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_flip_x"), v)
     }
     /// Flip image vertically.
     pub fn get_use_flip_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_flip_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_flip_y"))?;
         x.extract()
     }
     /// Flip image vertically.
     pub fn set_use_flip_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_flip_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_flip_y"), v)
     }
 }

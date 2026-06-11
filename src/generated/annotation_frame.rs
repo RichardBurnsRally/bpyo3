@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -98,25 +99,25 @@ bpy_struct!(
 impl<'py> AnnotationFrame<'py> {
     /// Freehand curves defining the sketch on this frame.
     pub fn get_strokes(&self) -> PyResult<BpyPropCollection<'py, AnnotationStroke<'py>>> {
-        let x = self.bound().getattr("strokes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "strokes"))?;
         x.extract()
     }
     /// The frame on which this sketch appears.
     pub fn get_frame_number(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_number")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_number"))?;
         x.extract()
     }
     /// The frame on which this sketch appears.
     pub fn set_frame_number(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_number", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_number"), v)
     }
     /// Frame is selected for editing in the Dope Sheet.
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     /// Frame is selected for editing in the Dope Sheet.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,393 +22,393 @@ bpy_struct!(
 impl<'py> SoftBodySettings<'py> {
     /// General media friction for point movements.
     pub fn get_friction(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("friction")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "friction"))?;
         x.extract()
     }
     /// General media friction for point movements.
     pub fn set_friction(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("friction", v)
+        self.bound().setattr(intern!(self.bound().py(), "friction"), v)
     }
     /// General Mass value.
     pub fn get_mass(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("mass")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mass"))?;
         x.extract()
     }
     /// General Mass value.
     pub fn set_mass(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("mass", v)
+        self.bound().setattr(intern!(self.bound().py(), "mass"), v)
     }
     /// Control point mass values.
     pub fn get_vertex_group_mass(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group_mass")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group_mass"))?;
         x.extract()
     }
     /// Control point mass values.
     pub fn set_vertex_group_mass(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group_mass", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group_mass"), v)
     }
     /// Apply gravitation to point movement.
     pub fn get_gravity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("gravity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gravity"))?;
         x.extract()
     }
     /// Apply gravitation to point movement.
     pub fn set_gravity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("gravity", v)
+        self.bound().setattr(intern!(self.bound().py(), "gravity"), v)
     }
     /// Tweak timing for physics to control frequency and speed.
     pub fn get_speed(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("speed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "speed"))?;
         x.extract()
     }
     /// Tweak timing for physics to control frequency and speed.
     pub fn set_speed(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("speed", v)
+        self.bound().setattr(intern!(self.bound().py(), "speed"), v)
     }
     /// Control point weight values.
     pub fn get_vertex_group_goal(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group_goal")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group_goal"))?;
         x.extract()
     }
     /// Control point weight values.
     pub fn set_vertex_group_goal(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group_goal", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group_goal"), v)
     }
     /// Goal minimum, vertex weights are scaled to match this range.
     pub fn get_goal_min(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("goal_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "goal_min"))?;
         x.extract()
     }
     /// Goal minimum, vertex weights are scaled to match this range.
     pub fn set_goal_min(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("goal_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "goal_min"), v)
     }
     /// Goal maximum, vertex weights are scaled to match this range.
     pub fn get_goal_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("goal_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "goal_max"))?;
         x.extract()
     }
     /// Goal maximum, vertex weights are scaled to match this range.
     pub fn set_goal_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("goal_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "goal_max"), v)
     }
     /// Default Goal (vertex target position) value.
     pub fn get_goal_default(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("goal_default")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "goal_default"))?;
         x.extract()
     }
     /// Default Goal (vertex target position) value.
     pub fn set_goal_default(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("goal_default", v)
+        self.bound().setattr(intern!(self.bound().py(), "goal_default"), v)
     }
     /// Goal (vertex target position) spring stiffness.
     pub fn get_goal_spring(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("goal_spring")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "goal_spring"))?;
         x.extract()
     }
     /// Goal (vertex target position) spring stiffness.
     pub fn set_goal_spring(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("goal_spring", v)
+        self.bound().setattr(intern!(self.bound().py(), "goal_spring"), v)
     }
     /// Goal (vertex target position) friction.
     pub fn get_goal_friction(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("goal_friction")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "goal_friction"))?;
         x.extract()
     }
     /// Goal (vertex target position) friction.
     pub fn set_goal_friction(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("goal_friction", v)
+        self.bound().setattr(intern!(self.bound().py(), "goal_friction"), v)
     }
     /// Edge spring stiffness when longer than rest length.
     pub fn get_pull(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("pull")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pull"))?;
         x.extract()
     }
     /// Edge spring stiffness when longer than rest length.
     pub fn set_pull(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("pull", v)
+        self.bound().setattr(intern!(self.bound().py(), "pull"), v)
     }
     /// Edge spring stiffness when shorter than rest length.
     pub fn get_push(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("push")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "push"))?;
         x.extract()
     }
     /// Edge spring stiffness when shorter than rest length.
     pub fn set_push(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("push", v)
+        self.bound().setattr(intern!(self.bound().py(), "push"), v)
     }
     /// Edge spring friction.
     pub fn get_damping(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("damping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "damping"))?;
         x.extract()
     }
     /// Edge spring friction.
     pub fn set_damping(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("damping", v)
+        self.bound().setattr(intern!(self.bound().py(), "damping"), v)
     }
     /// Alter spring length to shrink/blow up (unit %) 0 to disable.
     pub fn get_spring_length(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("spring_length")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "spring_length"))?;
         x.extract()
     }
     /// Alter spring length to shrink/blow up (unit %) 0 to disable.
     pub fn set_spring_length(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("spring_length", v)
+        self.bound().setattr(intern!(self.bound().py(), "spring_length"), v)
     }
     /// Make edges 'sail'.
     pub fn get_aero(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("aero")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "aero"))?;
         x.extract()
     }
     /// Make edges 'sail'.
     pub fn set_aero(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("aero", v)
+        self.bound().setattr(intern!(self.bound().py(), "aero"), v)
     }
     /// Permanent deform.
     pub fn get_plastic(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("plastic")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "plastic"))?;
         x.extract()
     }
     /// Permanent deform.
     pub fn set_plastic(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("plastic", v)
+        self.bound().setattr(intern!(self.bound().py(), "plastic"), v)
     }
     /// Bending Stiffness.
     pub fn get_bend(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bend")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bend"))?;
         x.extract()
     }
     /// Bending Stiffness.
     pub fn set_bend(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bend", v)
+        self.bound().setattr(intern!(self.bound().py(), "bend"), v)
     }
     /// Shear Stiffness.
     pub fn get_shear(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("shear")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shear"))?;
         x.extract()
     }
     /// Shear Stiffness.
     pub fn set_shear(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("shear", v)
+        self.bound().setattr(intern!(self.bound().py(), "shear"), v)
     }
     /// Control point spring strength values.
     pub fn get_vertex_group_spring(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group_spring")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group_spring"))?;
         x.extract()
     }
     /// Control point spring strength values.
     pub fn set_vertex_group_spring(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group_spring", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group_spring"), v)
     }
     /// Choose Collision Type.
     pub fn get_collision_type(&self) -> PyResult<SoftBodySettingsCollisionType> {
-        let x = self.bound().getattr("collision_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "collision_type"))?;
         x.extract()
     }
     /// Choose Collision Type.
     pub fn set_collision_type(&self, v: SoftBodySettingsCollisionType) -> PyResult<()> {
-        self.bound().setattr("collision_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "collision_type"), v)
     }
     /// Absolute ball size or factor if not manually adjusted.
     pub fn get_ball_size(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ball_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ball_size"))?;
         x.extract()
     }
     /// Absolute ball size or factor if not manually adjusted.
     pub fn set_ball_size(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ball_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "ball_size"), v)
     }
     /// Ball inflating pressure.
     pub fn get_ball_stiff(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ball_stiff")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ball_stiff"))?;
         x.extract()
     }
     /// Ball inflating pressure.
     pub fn set_ball_stiff(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ball_stiff", v)
+        self.bound().setattr(intern!(self.bound().py(), "ball_stiff"), v)
     }
     /// Blending to inelastic collision.
     pub fn get_ball_damp(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ball_damp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ball_damp"))?;
         x.extract()
     }
     /// Blending to inelastic collision.
     pub fn set_ball_damp(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ball_damp", v)
+        self.bound().setattr(intern!(self.bound().py(), "ball_damp"), v)
     }
     /// The Runge-Kutta ODE solver error limit, low value gives more precision, high values speed.
     pub fn get_error_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("error_threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "error_threshold"))?;
         x.extract()
     }
     /// The Runge-Kutta ODE solver error limit, low value gives more precision, high values speed.
     pub fn set_error_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("error_threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "error_threshold"), v)
     }
     /// Minimal # solver steps/frame.
     pub fn get_step_min(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("step_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "step_min"))?;
         x.extract()
     }
     /// Minimal # solver steps/frame.
     pub fn set_step_min(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("step_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "step_min"), v)
     }
     /// Maximal # solver steps/frame.
     pub fn get_step_max(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("step_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "step_max"))?;
         x.extract()
     }
     /// Maximal # solver steps/frame.
     pub fn set_step_max(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("step_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "step_max"), v)
     }
     /// 'Viscosity' inside collision target.
     pub fn get_choke(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("choke")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "choke"))?;
         x.extract()
     }
     /// 'Viscosity' inside collision target.
     pub fn set_choke(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("choke", v)
+        self.bound().setattr(intern!(self.bound().py(), "choke"), v)
     }
     /// Fuzziness while on collision, high values make collision handling faster but less stable.
     pub fn get_fuzzy(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("fuzzy")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fuzzy"))?;
         x.extract()
     }
     /// Fuzziness while on collision, high values make collision handling faster but less stable.
     pub fn set_fuzzy(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("fuzzy", v)
+        self.bound().setattr(intern!(self.bound().py(), "fuzzy"), v)
     }
     /// Use velocities for automagic step sizes.
     pub fn get_use_auto_step(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_auto_step")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_auto_step"))?;
         x.extract()
     }
     /// Use velocities for automagic step sizes.
     pub fn set_use_auto_step(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_auto_step", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_auto_step"), v)
     }
     /// Turn on SB diagnose console prints.
     pub fn get_use_diagnose(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_diagnose")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_diagnose"))?;
         x.extract()
     }
     /// Turn on SB diagnose console prints.
     pub fn set_use_diagnose(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_diagnose", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_diagnose"), v)
     }
     /// Store the estimated transforms in the soft body settings.
     pub fn get_use_estimate_matrix(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_estimate_matrix")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_estimate_matrix"))?;
         x.extract()
     }
     /// Store the estimated transforms in the soft body settings.
     pub fn set_use_estimate_matrix(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_estimate_matrix", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_estimate_matrix"), v)
     }
     /// Location of center of mass.
     pub fn get_location_mass_center(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("location_mass_center")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "location_mass_center"))?;
         x.extract()
     }
     /// Location of center of mass.
     pub fn set_location_mass_center(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("location_mass_center", v)
+        self.bound().setattr(intern!(self.bound().py(), "location_mass_center"), v)
     }
     /// Estimated rotation matrix.
     pub fn get_rotation_estimate(&self) -> PyResult<[[f32; 3]; 3]> {
-        let x = self.bound().getattr("rotation_estimate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation_estimate"))?;
         x.extract()
     }
     /// Estimated rotation matrix.
     pub fn set_rotation_estimate(&self, v: [[f32; 3]; 3]) -> PyResult<()> {
-        self.bound().setattr("rotation_estimate", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation_estimate"), v)
     }
     /// Estimated scale matrix.
     pub fn get_scale_estimate(&self) -> PyResult<[[f32; 3]; 3]> {
-        let x = self.bound().getattr("scale_estimate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scale_estimate"))?;
         x.extract()
     }
     /// Estimated scale matrix.
     pub fn set_scale_estimate(&self, v: [[f32; 3]; 3]) -> PyResult<()> {
-        self.bound().setattr("scale_estimate", v)
+        self.bound().setattr(intern!(self.bound().py(), "scale_estimate"), v)
     }
     /// Define forces for vertices to stick to animated position.
     pub fn get_use_goal(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_goal")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_goal"))?;
         x.extract()
     }
     /// Define forces for vertices to stick to animated position.
     pub fn set_use_goal(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_goal", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_goal"), v)
     }
     /// Use Edges as springs.
     pub fn get_use_edges(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_edges")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_edges"))?;
         x.extract()
     }
     /// Use Edges as springs.
     pub fn set_use_edges(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_edges", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_edges"), v)
     }
     /// Add diagonal springs on 4-gons.
     pub fn get_use_stiff_quads(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_stiff_quads")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_stiff_quads"))?;
         x.extract()
     }
     /// Add diagonal springs on 4-gons.
     pub fn set_use_stiff_quads(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_stiff_quads", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_stiff_quads"), v)
     }
     /// Edges collide too.
     pub fn get_use_edge_collision(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_edge_collision")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_edge_collision"))?;
         x.extract()
     }
     /// Edges collide too.
     pub fn set_use_edge_collision(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_edge_collision", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_edge_collision"), v)
     }
     /// Faces collide too, can be very slow.
     pub fn get_use_face_collision(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_face_collision")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_face_collision"))?;
         x.extract()
     }
     /// Faces collide too, can be very slow.
     pub fn set_use_face_collision(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_face_collision", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_face_collision"), v)
     }
     /// Method of calculating aerodynamic interaction.
     pub fn get_aerodynamics_type(&self) -> PyResult<SoftBodySettingsAerodynamicsType> {
-        let x = self.bound().getattr("aerodynamics_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "aerodynamics_type"))?;
         x.extract()
     }
     /// Method of calculating aerodynamic interaction.
     pub fn set_aerodynamics_type(&self, v: SoftBodySettingsAerodynamicsType) -> PyResult<()> {
-        self.bound().setattr("aerodynamics_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "aerodynamics_type"), v)
     }
     /// Enable naive vertex ball self collision.
     pub fn get_use_self_collision(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_self_collision")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_self_collision"))?;
         x.extract()
     }
     /// Enable naive vertex ball self collision.
     pub fn set_use_self_collision(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_self_collision", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_self_collision"), v)
     }
     /// Limit colliders to this collection.
     pub fn get_collision_collection(&self) -> PyResult<Option<Collection<'py>>> {
-        let x = self.bound().getattr("collision_collection")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "collision_collection"))?;
         x.extract()
     }
     /// Limit colliders to this collection.
     pub fn set_collision_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
-        self.bound().setattr("collision_collection", v)
+        self.bound().setattr(intern!(self.bound().py(), "collision_collection"), v)
     }
     pub fn get_effector_weights(&self) -> PyResult<EffectorWeights<'py>> {
-        let x = self.bound().getattr("effector_weights")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "effector_weights"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.effector_weights: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

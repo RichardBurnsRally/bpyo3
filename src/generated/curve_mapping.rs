@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,80 +22,80 @@ bpy_struct!(
 impl<'py> CurveMapping<'py> {
     /// Tone of the curve.
     pub fn get_tone(&self) -> PyResult<CurveMappingTone> {
-        let x = self.bound().getattr("tone")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tone"))?;
         x.extract()
     }
     /// Tone of the curve.
     pub fn set_tone(&self, v: CurveMappingTone) -> PyResult<()> {
-        self.bound().setattr("tone", v)
+        self.bound().setattr(intern!(self.bound().py(), "tone"), v)
     }
     /// Force the curve view to fit a defined boundary.
     pub fn get_use_clip(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_clip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_clip"))?;
         x.extract()
     }
     /// Force the curve view to fit a defined boundary.
     pub fn set_use_clip(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_clip", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_clip"), v)
     }
     pub fn get_clip_min_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("clip_min_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clip_min_x"))?;
         x.extract()
     }
     pub fn set_clip_min_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("clip_min_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "clip_min_x"), v)
     }
     pub fn get_clip_min_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("clip_min_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clip_min_y"))?;
         x.extract()
     }
     pub fn set_clip_min_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("clip_min_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "clip_min_y"), v)
     }
     pub fn get_clip_max_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("clip_max_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clip_max_x"))?;
         x.extract()
     }
     pub fn set_clip_max_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("clip_max_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "clip_max_x"), v)
     }
     pub fn get_clip_max_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("clip_max_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clip_max_y"))?;
         x.extract()
     }
     pub fn set_clip_max_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("clip_max_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "clip_max_y"), v)
     }
     /// Extrapolate the curve or extend it horizontally.
     pub fn get_extend(&self) -> PyResult<CurveMappingExtend> {
-        let x = self.bound().getattr("extend")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "extend"))?;
         x.extract()
     }
     /// Extrapolate the curve or extend it horizontally.
     pub fn set_extend(&self, v: CurveMappingExtend) -> PyResult<()> {
-        self.bound().setattr("extend", v)
+        self.bound().setattr(intern!(self.bound().py(), "extend"), v)
     }
     pub fn get_curves(&self) -> PyResult<BpyPropCollection<'py, CurveMap<'py>>> {
-        let x = self.bound().getattr("curves")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "curves"))?;
         x.extract()
     }
     /// For RGB curves, the color that black is mapped to.
     pub fn get_black_level(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("black_level")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "black_level"))?;
         x.extract()
     }
     /// For RGB curves, the color that black is mapped to.
     pub fn set_black_level(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("black_level", v)
+        self.bound().setattr(intern!(self.bound().py(), "black_level"), v)
     }
     /// For RGB curves, the color that white is mapped to.
     pub fn get_white_level(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("white_level")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "white_level"))?;
         x.extract()
     }
     /// For RGB curves, the color that white is mapped to.
     pub fn set_white_level(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("white_level", v)
+        self.bound().setattr(intern!(self.bound().py(), "white_level"), v)
     }
     /// Update curve mapping after making changes.
     pub fn update(
@@ -104,7 +105,7 @@ impl<'py> CurveMapping<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
     /// Reset the curve mapping grid to its clipping size.
@@ -115,7 +116,7 @@ impl<'py> CurveMapping<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("reset_view", args, None)?;
+        let result = self.bound().call_method(intern!(py, "reset_view"), args, None)?;
         Ok(())
     }
     /// Initialize curve.
@@ -126,7 +127,7 @@ impl<'py> CurveMapping<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("initialize", args, None)?;
+        let result = self.bound().call_method(intern!(py, "initialize"), args, None)?;
         Ok(())
     }
     /// Evaluate curve at given location.
@@ -141,7 +142,7 @@ impl<'py> CurveMapping<'py> {
             curve,
             position,
         );
-        let result = self.bound().call_method("evaluate", args, None)?;
+        let result = self.bound().call_method(intern!(py, "evaluate"), args, None)?;
         Ok(result.extract()?)
     }
 }

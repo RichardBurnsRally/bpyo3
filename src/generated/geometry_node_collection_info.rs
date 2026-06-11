@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,12 +25,12 @@ impl<'py> IsNode<'py> for GeometryNodeCollectionInfo<'py> {}
 impl<'py> GeometryNodeCollectionInfo<'py> {
     /// The transformation of the instances output. Does not affect the internal geometry.
     pub fn get_transform_space(&self) -> PyResult<GeometryNodeCollectionInfoTransformSpace> {
-        let x = self.bound().getattr("transform_space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "transform_space"))?;
         x.extract()
     }
     /// The transformation of the instances output. Does not affect the internal geometry.
     pub fn set_transform_space(&self, v: GeometryNodeCollectionInfoTransformSpace) -> PyResult<()> {
-        self.bound().setattr("transform_space", v)
+        self.bound().setattr(intern!(self.bound().py(), "transform_space"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

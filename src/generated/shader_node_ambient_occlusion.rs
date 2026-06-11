@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,30 +25,30 @@ impl<'py> IsNode<'py> for ShaderNodeAmbientOcclusion<'py> {}
 impl<'py> ShaderNodeAmbientOcclusion<'py> {
     /// Number of rays to trace per shader evaluation.
     pub fn get_samples(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("samples")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "samples"))?;
         x.extract()
     }
     /// Number of rays to trace per shader evaluation.
     pub fn set_samples(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("samples", v)
+        self.bound().setattr(intern!(self.bound().py(), "samples"), v)
     }
     /// Trace rays towards the inside of the object.
     pub fn get_inside(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("inside")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "inside"))?;
         x.extract()
     }
     /// Trace rays towards the inside of the object.
     pub fn set_inside(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("inside", v)
+        self.bound().setattr(intern!(self.bound().py(), "inside"), v)
     }
     /// Only consider the object itself when computing AO.
     pub fn get_only_local(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("only_local")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "only_local"))?;
         x.extract()
     }
     /// Only consider the object itself when computing AO.
     pub fn set_only_local(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("only_local", v)
+        self.bound().setattr(intern!(self.bound().py(), "only_local"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,7 +25,7 @@ impl<'py> IsNode<'py> for ShaderNodeTexVoronoi<'py> {}
 impl<'py> ShaderNodeTexVoronoi<'py> {
     /// Texture coordinate mapping settings.
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
-        let x = self.bound().getattr("texture_mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_mapping"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.texture_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -32,7 +33,7 @@ impl<'py> ShaderNodeTexVoronoi<'py> {
     }
     /// Color mapping settings.
     pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
-        let x = self.bound().getattr("color_mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_mapping"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.color_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -40,39 +41,39 @@ impl<'py> ShaderNodeTexVoronoi<'py> {
     }
     /// Number of dimensions to output noise for.
     pub fn get_voronoi_dimensions(&self) -> PyResult<ShaderNodeTexVoronoiVoronoiDimensions> {
-        let x = self.bound().getattr("voronoi_dimensions")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "voronoi_dimensions"))?;
         x.extract()
     }
     /// Number of dimensions to output noise for.
     pub fn set_voronoi_dimensions(&self, v: ShaderNodeTexVoronoiVoronoiDimensions) -> PyResult<()> {
-        self.bound().setattr("voronoi_dimensions", v)
+        self.bound().setattr(intern!(self.bound().py(), "voronoi_dimensions"), v)
     }
     /// The distance metric used to compute the texture.
     pub fn get_distance(&self) -> PyResult<ShaderNodeTexVoronoiDistance> {
-        let x = self.bound().getattr("distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "distance"))?;
         x.extract()
     }
     /// The distance metric used to compute the texture.
     pub fn set_distance(&self, v: ShaderNodeTexVoronoiDistance) -> PyResult<()> {
-        self.bound().setattr("distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "distance"), v)
     }
     /// The Voronoi feature that the node will compute.
     pub fn get_feature(&self) -> PyResult<ShaderNodeTexVoronoiFeature> {
-        let x = self.bound().getattr("feature")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "feature"))?;
         x.extract()
     }
     /// The Voronoi feature that the node will compute.
     pub fn set_feature(&self, v: ShaderNodeTexVoronoiFeature) -> PyResult<()> {
-        self.bound().setattr("feature", v)
+        self.bound().setattr(intern!(self.bound().py(), "feature"), v)
     }
     /// Normalize output Distance to 0.0 to 1.0 range.
     pub fn get_normalize(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("normalize")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "normalize"))?;
         x.extract()
     }
     /// Normalize output Distance to 0.0 to 1.0 range.
     pub fn set_normalize(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("normalize", v)
+        self.bound().setattr(intern!(self.bound().py(), "normalize"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

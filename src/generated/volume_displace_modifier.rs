@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,56 +22,56 @@ impl<'py> IsModifier<'py> for VolumeDisplaceModifier<'py> {}
 impl<'py> VolumeDisplaceModifier<'py> {
     /// Strength of the displacement.
     pub fn get_strength(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("strength")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "strength"))?;
         x.extract()
     }
     /// Strength of the displacement.
     pub fn set_strength(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("strength", v)
+        self.bound().setattr(intern!(self.bound().py(), "strength"), v)
     }
     pub fn get_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
-        let x = self.bound().getattr("texture")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture"))?;
         x.extract()
     }
     pub fn set_texture<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
     {
-        self.bound().setattr("texture", v.map(|x| x.bound()))
+        self.bound().setattr(intern!(self.bound().py(), "texture"), v.map(|x| x.bound()))
     }
     pub fn get_texture_map_mode(&self) -> PyResult<VolumeDisplaceModifierTextureMapMode> {
-        let x = self.bound().getattr("texture_map_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_map_mode"))?;
         x.extract()
     }
     pub fn set_texture_map_mode(&self, v: VolumeDisplaceModifierTextureMapMode) -> PyResult<()> {
-        self.bound().setattr("texture_map_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "texture_map_mode"), v)
     }
     /// Object to use for texture mapping.
     pub fn get_texture_map_object(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("texture_map_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_map_object"))?;
         x.extract()
     }
     /// Object to use for texture mapping.
     pub fn set_texture_map_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("texture_map_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "texture_map_object"), v)
     }
     /// Subtracted from the texture color to get a displacement vector.
     pub fn get_texture_mid_level(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("texture_mid_level")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_mid_level"))?;
         x.extract()
     }
     /// Subtracted from the texture color to get a displacement vector.
     pub fn set_texture_mid_level(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("texture_mid_level", v)
+        self.bound().setattr(intern!(self.bound().py(), "texture_mid_level"), v)
     }
     /// Smaller values result in better performance but might cut off the volume.
     pub fn get_texture_sample_radius(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("texture_sample_radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_sample_radius"))?;
         x.extract()
     }
     /// Smaller values result in better performance but might cut off the volume.
     pub fn set_texture_sample_radius(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("texture_sample_radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "texture_sample_radius"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for VolumeDisplaceModifier<'py> {

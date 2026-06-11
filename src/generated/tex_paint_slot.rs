@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -75,26 +76,26 @@ bpy_struct!(
 impl<'py> TexPaintSlot<'py> {
     /// Name of the slot.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Paint slot icon.
     pub fn get_icon_value(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("icon_value")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "icon_value"))?;
         x.extract()
     }
     /// Name of UV map.
     pub fn get_uv_layer(&self) -> PyResult<String> {
-        let x = self.bound().getattr("uv_layer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "uv_layer"))?;
         x.extract()
     }
     /// Name of UV map.
     pub fn set_uv_layer(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("uv_layer", v)
+        self.bound().setattr(intern!(self.bound().py(), "uv_layer"), v)
     }
     /// Slot has a valid image and UV map.
     pub fn get_is_valid(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_valid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_valid"))?;
         x.extract()
     }
 }

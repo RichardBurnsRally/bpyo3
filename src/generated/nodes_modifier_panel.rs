@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -77,11 +78,11 @@ bpy_struct!(
 impl<'py> NodesModifierPanel<'py> {
     /// Whether the panel is expanded or closed.
     pub fn get_is_open(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_open")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_open"))?;
         x.extract()
     }
     /// Whether the panel is expanded or closed.
     pub fn set_is_open(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_open", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_open"), v)
     }
 }

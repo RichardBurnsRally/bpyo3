@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,98 +21,98 @@ bpy_struct!(
 impl<'py> IsPropertyGroup<'py> for BatchRenameAction<'py> {}
 impl<'py> BatchRenameAction<'py> {
     pub fn get_type(&self) -> PyResult<BatchRenameActionType> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     pub fn set_type(&self, v: BatchRenameActionType) -> PyResult<()> {
-        self.bound().setattr("type", v)
+        self.bound().setattr(intern!(self.bound().py(), "type"), v)
     }
     pub fn get_set_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("set_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "set_name"))?;
         x.extract()
     }
     pub fn set_set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("set_name", v)
+        self.bound().setattr(intern!(self.bound().py(), "set_name"), v)
     }
     pub fn get_set_method(&self) -> PyResult<BatchRenameActionSetMethod> {
-        let x = self.bound().getattr("set_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "set_method"))?;
         x.extract()
     }
     pub fn set_set_method(&self, v: BatchRenameActionSetMethod) -> PyResult<()> {
-        self.bound().setattr("set_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "set_method"), v)
     }
     pub fn get_strip_chars(&self) -> PyResult<HashSet<BatchRenameActionStripChars>> {
-        let x = self.bound().getattr("strip_chars")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "strip_chars"))?;
         x.extract()
     }
     pub fn set_strip_chars(&self, v: HashSet<BatchRenameActionStripChars>) -> PyResult<()> {
-        self.bound().setattr("strip_chars", v)
+        self.bound().setattr(intern!(self.bound().py(), "strip_chars"), v)
     }
     pub fn get_strip_part(&self) -> PyResult<HashSet<BatchRenameActionStripPart>> {
-        let x = self.bound().getattr("strip_part")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "strip_part"))?;
         x.extract()
     }
     pub fn set_strip_part(&self, v: HashSet<BatchRenameActionStripPart>) -> PyResult<()> {
-        self.bound().setattr("strip_part", v)
+        self.bound().setattr(intern!(self.bound().py(), "strip_part"), v)
     }
     pub fn get_replace_src(&self) -> PyResult<String> {
-        let x = self.bound().getattr("replace_src")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "replace_src"))?;
         x.extract()
     }
     pub fn set_replace_src(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("replace_src", v)
+        self.bound().setattr(intern!(self.bound().py(), "replace_src"), v)
     }
     pub fn get_replace_dst(&self) -> PyResult<String> {
-        let x = self.bound().getattr("replace_dst")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "replace_dst"))?;
         x.extract()
     }
     pub fn set_replace_dst(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("replace_dst", v)
+        self.bound().setattr(intern!(self.bound().py(), "replace_dst"), v)
     }
     pub fn get_replace_match_case(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("replace_match_case")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "replace_match_case"))?;
         x.extract()
     }
     pub fn set_replace_match_case(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("replace_match_case", v)
+        self.bound().setattr(intern!(self.bound().py(), "replace_match_case"), v)
     }
     /// Use regular expressions to match text in the 'Find' field.
     pub fn get_use_replace_regex_src(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_replace_regex_src")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_replace_regex_src"))?;
         x.extract()
     }
     /// Use regular expressions to match text in the 'Find' field.
     pub fn set_use_replace_regex_src(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_replace_regex_src", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_replace_regex_src"), v)
     }
     /// Use regular expression for the replacement text (supporting groups).
     pub fn get_use_replace_regex_dst(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_replace_regex_dst")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_replace_regex_dst"))?;
         x.extract()
     }
     /// Use regular expression for the replacement text (supporting groups).
     pub fn set_use_replace_regex_dst(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_replace_regex_dst", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_replace_regex_dst"), v)
     }
     pub fn get_case_method(&self) -> PyResult<BatchRenameActionCaseMethod> {
-        let x = self.bound().getattr("case_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "case_method"))?;
         x.extract()
     }
     pub fn set_case_method(&self, v: BatchRenameActionCaseMethod) -> PyResult<()> {
-        self.bound().setattr("case_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "case_method"), v)
     }
     pub fn get_op_add(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("op_add")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "op_add"))?;
         x.extract()
     }
     pub fn set_op_add(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("op_add", v)
+        self.bound().setattr(intern!(self.bound().py(), "op_add"), v)
     }
     pub fn get_op_remove(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("op_remove")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "op_remove"))?;
         x.extract()
     }
     pub fn set_op_remove(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("op_remove", v)
+        self.bound().setattr(intern!(self.bound().py(), "op_remove"), v)
     }
 }

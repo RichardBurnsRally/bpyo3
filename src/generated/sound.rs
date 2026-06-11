@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -109,15 +110,15 @@ impl<'py> IsID<'py> for Sound<'py> {}
 impl<'py> Sound<'py> {
     /// Sound sample file used by this Sound data-block.
     pub fn get_filepath(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filepath")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filepath"))?;
         x.extract()
     }
     /// Sound sample file used by this Sound data-block.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filepath", v)
+        self.bound().setattr(intern!(self.bound().py(), "filepath"), v)
     }
     pub fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
-        let x = self.bound().getattr("packed_file")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "packed_file"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.packed_file: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -125,30 +126,30 @@ impl<'py> Sound<'py> {
     }
     /// The sound file is decoded and loaded into RAM.
     pub fn get_use_memory_cache(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_memory_cache")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_memory_cache"))?;
         x.extract()
     }
     /// The sound file is decoded and loaded into RAM.
     pub fn set_use_memory_cache(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_memory_cache", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_memory_cache"), v)
     }
     /// If the file contains multiple audio channels they are rendered to a single one.
     pub fn get_use_mono(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_mono")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_mono"))?;
         x.extract()
     }
     /// If the file contains multiple audio channels they are rendered to a single one.
     pub fn set_use_mono(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_mono", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_mono"), v)
     }
     /// Sample rate of the audio in Hz.
     pub fn get_samplerate(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("samplerate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "samplerate"))?;
         x.extract()
     }
     /// Definition of audio channels.
     pub fn get_channels(&self) -> PyResult<SoundChannels> {
-        let x = self.bound().getattr("channels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "channels"))?;
         x.extract()
     }
     /// Pack the sound into the current blend file.
@@ -159,7 +160,7 @@ impl<'py> Sound<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("pack", args, None)?;
+        let result = self.bound().call_method(intern!(py, "pack"), args, None)?;
         Ok(())
     }
     /// Unpack the sound to the samples filename.
@@ -173,9 +174,9 @@ impl<'py> Sound<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = method {
-            kwargs.set_item("method", v)?;
+            kwargs.set_item(intern!(py, "method"), v)?;
         }
-        let result = self.bound().call_method("unpack", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "unpack"), args, Some(&kwargs))?;
         Ok(())
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,7 +24,7 @@ impl<'py> IsNodeSocket<'py> for NodeSocketTexture<'py> {}
 impl<'py> NodeSocketTexture<'py> {
     /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<Option<SomeTexture<'py>>> {
-        let x = self.bound().getattr("default_value")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "default_value"))?;
         x.extract()
     }
     /// Input value used for unconnected socket.
@@ -31,6 +32,6 @@ impl<'py> NodeSocketTexture<'py> {
     where
         T: IsTexture<'py>,
     {
-        self.bound().setattr("default_value", v.map(|x| x.bound()))
+        self.bound().setattr(intern!(self.bound().py(), "default_value"), v.map(|x| x.bound()))
     }
 }

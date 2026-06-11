@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,101 +22,101 @@ bpy_struct!(
 impl<'py> IsModifier<'py> for SimpleDeformModifier<'py> {}
 impl<'py> SimpleDeformModifier<'py> {
     pub fn get_deform_method(&self) -> PyResult<SimpleDeformModifierDeformMethod> {
-        let x = self.bound().getattr("deform_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "deform_method"))?;
         x.extract()
     }
     pub fn set_deform_method(&self, v: SimpleDeformModifierDeformMethod) -> PyResult<()> {
-        self.bound().setattr("deform_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "deform_method"), v)
     }
     /// Vertex group name.
     pub fn get_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group"))?;
         x.extract()
     }
     /// Vertex group name.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group"), v)
     }
     /// Deform around local axis.
     pub fn get_deform_axis(&self) -> PyResult<AxisXyzItems> {
-        let x = self.bound().getattr("deform_axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "deform_axis"))?;
         x.extract()
     }
     /// Deform around local axis.
     pub fn set_deform_axis(&self, v: AxisXyzItems) -> PyResult<()> {
-        self.bound().setattr("deform_axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "deform_axis"), v)
     }
     /// Offset the origin and orientation of the deformation.
     pub fn get_origin(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("origin")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "origin"))?;
         x.extract()
     }
     /// Offset the origin and orientation of the deformation.
     pub fn set_origin(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("origin", v)
+        self.bound().setattr(intern!(self.bound().py(), "origin"), v)
     }
     /// Amount to deform object.
     pub fn get_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "factor"))?;
         x.extract()
     }
     /// Amount to deform object.
     pub fn set_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "factor"), v)
     }
     /// Angle of deformation.
     pub fn get_angle(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("angle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "angle"))?;
         x.extract()
     }
     /// Angle of deformation.
     pub fn set_angle(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("angle", v)
+        self.bound().setattr(intern!(self.bound().py(), "angle"), v)
     }
     /// Lower/Upper limits for deform.
     pub fn get_limits(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("limits")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "limits"))?;
         x.extract()
     }
     /// Lower/Upper limits for deform.
     pub fn set_limits(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("limits", v)
+        self.bound().setattr(intern!(self.bound().py(), "limits"), v)
     }
     /// Do not allow deformation along the X axis.
     pub fn get_lock_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock_x"))?;
         x.extract()
     }
     /// Do not allow deformation along the X axis.
     pub fn set_lock_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock_x"), v)
     }
     /// Do not allow deformation along the Y axis.
     pub fn get_lock_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock_y"))?;
         x.extract()
     }
     /// Do not allow deformation along the Y axis.
     pub fn set_lock_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock_y"), v)
     }
     /// Do not allow deformation along the Z axis.
     pub fn get_lock_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock_z"))?;
         x.extract()
     }
     /// Do not allow deformation along the Z axis.
     pub fn set_lock_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock_z"), v)
     }
     /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_vertex_group"))?;
         x.extract()
     }
     /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_vertex_group"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for SimpleDeformModifier<'py> {

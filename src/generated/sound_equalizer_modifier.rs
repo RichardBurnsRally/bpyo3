@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,7 +23,7 @@ impl<'py> IsStripModifier<'py> for SoundEqualizerModifier<'py> {}
 impl<'py> SoundEqualizerModifier<'py> {
     /// Graphical definition equalization.
     pub fn get_graphics(&self) -> PyResult<BpyPropCollection<'py, EQCurveMappingData<'py>>> {
-        let x = self.bound().getattr("graphics")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "graphics"))?;
         x.extract()
     }
     /// Add a new EQ band.
@@ -37,7 +38,7 @@ impl<'py> SoundEqualizerModifier<'py> {
             min_freq,
             max_freq,
         );
-        let result = self.bound().call_method("new_graphic", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new_graphic"), args, None)?;
         Ok(result.extract()?)
     }
     /// Remove all graphical equalizers from the Equalizer modifier.
@@ -48,7 +49,7 @@ impl<'py> SoundEqualizerModifier<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("clear_soundeqs", args, None)?;
+        let result = self.bound().call_method(intern!(py, "clear_soundeqs"), args, None)?;
         Ok(())
     }
 }

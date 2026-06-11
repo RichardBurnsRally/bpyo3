@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,7 +24,7 @@ impl<'py> IsTextureSlot<'py> for TextureSlot<'py> {}
 pub trait IsTextureSlot<'py>: BpyStruct<'py> {
     /// Texture data-block used by this texture slot.
     fn get_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
-        let x = self.bound().getattr("texture")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture"))?;
         x.extract()
     }
     /// Texture data-block used by this texture slot.
@@ -31,66 +32,66 @@ pub trait IsTextureSlot<'py>: BpyStruct<'py> {
     where
         T: IsTexture<'py>,
     {
-        self.bound().setattr("texture", v.map(|x| x.bound()))
+        self.bound().setattr(intern!(self.bound().py(), "texture"), v.map(|x| x.bound()))
     }
     /// Texture slot name.
     fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Fine tune of the texture mapping X, Y and Z locations.
     fn get_offset(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset"))?;
         x.extract()
     }
     /// Fine tune of the texture mapping X, Y and Z locations.
     fn set_offset(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset"), v)
     }
     /// Set scaling for the texture's X, Y and Z sizes.
     fn get_scale(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scale"))?;
         x.extract()
     }
     /// Set scaling for the texture's X, Y and Z sizes.
     fn set_scale(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "scale"), v)
     }
     /// Default color for textures that don't return RGB or when RGB to intensity is enabled.
     fn get_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color"))?;
         x.extract()
     }
     /// Default color for textures that don't return RGB or when RGB to intensity is enabled.
     fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("color", v)
+        self.bound().setattr(intern!(self.bound().py(), "color"), v)
     }
     /// Mode used to apply the texture.
     fn get_blend_type(&self) -> PyResult<TextureSlotBlendType> {
-        let x = self.bound().getattr("blend_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blend_type"))?;
         x.extract()
     }
     /// Mode used to apply the texture.
     fn set_blend_type(&self, v: TextureSlotBlendType) -> PyResult<()> {
-        self.bound().setattr("blend_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "blend_type"), v)
     }
     /// Value to use for Ref, Spec, Amb, Emit, Alpha, RayMir, TransLu and Hard.
     fn get_default_value(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("default_value")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "default_value"))?;
         x.extract()
     }
     /// Value to use for Ref, Spec, Amb, Emit, Alpha, RayMir, TransLu and Hard.
     fn set_default_value(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("default_value", v)
+        self.bound().setattr(intern!(self.bound().py(), "default_value"), v)
     }
     /// Which output node to use, for node-based textures.
     fn get_output_node(&self) -> PyResult<AnnotationLayersActiveNote> {
-        let x = self.bound().getattr("output_node")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "output_node"))?;
         x.extract()
     }
     /// Which output node to use, for node-based textures.
     fn set_output_node(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
-        self.bound().setattr("output_node", v)
+        self.bound().setattr(intern!(self.bound().py(), "output_node"), v)
     }
 }
 pub enum SomeTextureSlot<'py> {

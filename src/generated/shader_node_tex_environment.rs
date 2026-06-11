@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,15 +24,15 @@ impl<'py> IsNodeInternal<'py> for ShaderNodeTexEnvironment<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeTexEnvironment<'py> {}
 impl<'py> ShaderNodeTexEnvironment<'py> {
     pub fn get_image(&self) -> PyResult<Option<Image<'py>>> {
-        let x = self.bound().getattr("image")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "image"))?;
         x.extract()
     }
     pub fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
-        self.bound().setattr("image", v)
+        self.bound().setattr(intern!(self.bound().py(), "image"), v)
     }
     /// Texture coordinate mapping settings.
     pub fn get_texture_mapping(&self) -> PyResult<TexMapping<'py>> {
-        let x = self.bound().getattr("texture_mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_mapping"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.texture_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -39,7 +40,7 @@ impl<'py> ShaderNodeTexEnvironment<'py> {
     }
     /// Color mapping settings.
     pub fn get_color_mapping(&self) -> PyResult<ColorMapping<'py>> {
-        let x = self.bound().getattr("color_mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_mapping"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.color_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -47,25 +48,25 @@ impl<'py> ShaderNodeTexEnvironment<'py> {
     }
     /// Projection of the input image.
     pub fn get_projection(&self) -> PyResult<ShaderNodeTexEnvironmentProjection> {
-        let x = self.bound().getattr("projection")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "projection"))?;
         x.extract()
     }
     /// Projection of the input image.
     pub fn set_projection(&self, v: ShaderNodeTexEnvironmentProjection) -> PyResult<()> {
-        self.bound().setattr("projection", v)
+        self.bound().setattr(intern!(self.bound().py(), "projection"), v)
     }
     /// Texture interpolation.
     pub fn get_interpolation(&self) -> PyResult<ShaderNodeTexEnvironmentInterpolation> {
-        let x = self.bound().getattr("interpolation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "interpolation"))?;
         x.extract()
     }
     /// Texture interpolation.
     pub fn set_interpolation(&self, v: ShaderNodeTexEnvironmentInterpolation) -> PyResult<()> {
-        self.bound().setattr("interpolation", v)
+        self.bound().setattr(intern!(self.bound().py(), "interpolation"), v)
     }
     /// Parameters defining which layer, pass and frame of the image is displayed.
     pub fn get_image_user(&self) -> PyResult<ImageUser<'py>> {
-        let x = self.bound().getattr("image_user")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "image_user"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.image_user: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

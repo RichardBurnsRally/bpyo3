@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -19,55 +20,55 @@ bpy_struct!(
 );
 impl<'py> View3DCursor<'py> {
     pub fn get_location(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "location"))?;
         x.extract()
     }
     pub fn set_location(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("location", v)
+        self.bound().setattr(intern!(self.bound().py(), "location"), v)
     }
     /// Rotation in quaternions (keep normalized).
     pub fn get_rotation_quaternion(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("rotation_quaternion")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation_quaternion"))?;
         x.extract()
     }
     /// Rotation in quaternions (keep normalized).
     pub fn set_rotation_quaternion(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("rotation_quaternion", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation_quaternion"), v)
     }
     /// Angle of Rotation for Axis-Angle rotation representation.
     pub fn get_rotation_axis_angle(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("rotation_axis_angle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation_axis_angle"))?;
         x.extract()
     }
     /// Angle of Rotation for Axis-Angle rotation representation.
     pub fn set_rotation_axis_angle(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("rotation_axis_angle", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation_axis_angle"), v)
     }
     /// 3D rotation.
     pub fn get_rotation_euler(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("rotation_euler")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation_euler"))?;
         x.extract()
     }
     /// 3D rotation.
     pub fn set_rotation_euler(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("rotation_euler", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation_euler"), v)
     }
     /// The kind of rotation to apply, values from other rotation modes are not used.
     pub fn get_rotation_mode(&self) -> PyResult<ObjectRotationModeItems> {
-        let x = self.bound().getattr("rotation_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation_mode"))?;
         x.extract()
     }
     /// The kind of rotation to apply, values from other rotation modes are not used.
     pub fn set_rotation_mode(&self, v: ObjectRotationModeItems) -> PyResult<()> {
-        self.bound().setattr("rotation_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation_mode"), v)
     }
     /// Matrix combining location and rotation of the cursor.
     pub fn get_matrix(&self) -> PyResult<[[f32; 4]; 4]> {
-        let x = self.bound().getattr("matrix")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "matrix"))?;
         x.extract()
     }
     /// Matrix combining location and rotation of the cursor.
     pub fn set_matrix(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
-        self.bound().setattr("matrix", v)
+        self.bound().setattr(intern!(self.bound().py(), "matrix"), v)
     }
 }

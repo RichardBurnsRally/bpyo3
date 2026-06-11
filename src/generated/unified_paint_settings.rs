@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,205 +22,205 @@ bpy_struct!(
 impl<'py> UnifiedPaintSettings<'py> {
     /// Instead of per-brush size, the size is shared across brushes.
     pub fn get_use_unified_size(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_unified_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_unified_size"))?;
         x.extract()
     }
     /// Instead of per-brush size, the size is shared across brushes.
     pub fn set_use_unified_size(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_unified_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_unified_size"), v)
     }
     /// Instead of per-brush strength, the strength is shared across brushes.
     pub fn get_use_unified_strength(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_unified_strength")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_unified_strength"))?;
         x.extract()
     }
     /// Instead of per-brush strength, the strength is shared across brushes.
     pub fn set_use_unified_strength(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_unified_strength", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_unified_strength"), v)
     }
     /// Instead of per-brush weight, the weight is shared across brushes.
     pub fn get_use_unified_weight(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_unified_weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_unified_weight"))?;
         x.extract()
     }
     /// Instead of per-brush weight, the weight is shared across brushes.
     pub fn set_use_unified_weight(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_unified_weight", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_unified_weight"), v)
     }
     /// Instead of per-brush color, the color is shared across brushes.
     pub fn get_use_unified_color(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_unified_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_unified_color"))?;
         x.extract()
     }
     /// Instead of per-brush color, the color is shared across brushes.
     pub fn set_use_unified_color(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_unified_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_unified_color"), v)
     }
     /// Instead of per-brush input samples, the value is shared across brushes.
     pub fn get_use_unified_input_samples(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_unified_input_samples")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_unified_input_samples"))?;
         x.extract()
     }
     /// Instead of per-brush input samples, the value is shared across brushes.
     pub fn set_use_unified_input_samples(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_unified_input_samples", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_unified_input_samples"), v)
     }
     /// Diameter of the brush.
     pub fn get_size(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "size"))?;
         x.extract()
     }
     /// Diameter of the brush.
     pub fn set_size(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("size", v)
+        self.bound().setattr(intern!(self.bound().py(), "size"), v)
     }
     /// Diameter of brush in Blender units.
     pub fn get_unprojected_size(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("unprojected_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "unprojected_size"))?;
         x.extract()
     }
     /// Diameter of brush in Blender units.
     pub fn set_unprojected_size(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("unprojected_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "unprojected_size"), v)
     }
     /// How powerful the effect of the brush is when applied.
     pub fn get_strength(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("strength")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "strength"))?;
         x.extract()
     }
     /// How powerful the effect of the brush is when applied.
     pub fn set_strength(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("strength", v)
+        self.bound().setattr(intern!(self.bound().py(), "strength"), v)
     }
     /// Weight to assign in vertex groups.
     pub fn get_weight(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "weight"))?;
         x.extract()
     }
     /// Weight to assign in vertex groups.
     pub fn set_weight(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("weight", v)
+        self.bound().setattr(intern!(self.bound().py(), "weight"), v)
     }
     pub fn get_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color"))?;
         x.extract()
     }
     pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("color", v)
+        self.bound().setattr(intern!(self.bound().py(), "color"), v)
     }
     pub fn get_secondary_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("secondary_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "secondary_color"))?;
         x.extract()
     }
     pub fn set_secondary_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("secondary_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "secondary_color"), v)
     }
     /// Jitter brush color.
     pub fn get_use_color_jitter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_color_jitter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_color_jitter"))?;
         x.extract()
     }
     /// Jitter brush color.
     pub fn set_use_color_jitter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_color_jitter", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_color_jitter"), v)
     }
     /// Color jitter effect on hue.
     pub fn get_hue_jitter(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("hue_jitter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hue_jitter"))?;
         x.extract()
     }
     /// Color jitter effect on hue.
     pub fn set_hue_jitter(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("hue_jitter", v)
+        self.bound().setattr(intern!(self.bound().py(), "hue_jitter"), v)
     }
     /// Color jitter effect on saturation.
     pub fn get_saturation_jitter(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("saturation_jitter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "saturation_jitter"))?;
         x.extract()
     }
     /// Color jitter effect on saturation.
     pub fn set_saturation_jitter(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("saturation_jitter", v)
+        self.bound().setattr(intern!(self.bound().py(), "saturation_jitter"), v)
     }
     /// Color jitter effect on value.
     pub fn get_value_jitter(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("value_jitter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "value_jitter"))?;
         x.extract()
     }
     /// Color jitter effect on value.
     pub fn set_value_jitter(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("value_jitter", v)
+        self.bound().setattr(intern!(self.bound().py(), "value_jitter"), v)
     }
     /// Use randomness at stroke level.
     pub fn get_use_stroke_random_hue(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_stroke_random_hue")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_stroke_random_hue"))?;
         x.extract()
     }
     /// Use randomness at stroke level.
     pub fn set_use_stroke_random_hue(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_stroke_random_hue", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_stroke_random_hue"), v)
     }
     /// Use randomness at stroke level.
     pub fn get_use_stroke_random_sat(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_stroke_random_sat")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_stroke_random_sat"))?;
         x.extract()
     }
     /// Use randomness at stroke level.
     pub fn set_use_stroke_random_sat(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_stroke_random_sat", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_stroke_random_sat"), v)
     }
     /// Use randomness at stroke level.
     pub fn get_use_stroke_random_val(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_stroke_random_val")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_stroke_random_val"))?;
         x.extract()
     }
     /// Use randomness at stroke level.
     pub fn set_use_stroke_random_val(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_stroke_random_val", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_stroke_random_val"), v)
     }
     /// Use pressure to modulate randomness.
     pub fn get_use_random_press_hue(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_random_press_hue")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_random_press_hue"))?;
         x.extract()
     }
     /// Use pressure to modulate randomness.
     pub fn set_use_random_press_hue(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_random_press_hue", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_random_press_hue"), v)
     }
     /// Use pressure to modulate randomness.
     pub fn get_use_random_press_sat(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_random_press_sat")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_random_press_sat"))?;
         x.extract()
     }
     /// Use pressure to modulate randomness.
     pub fn set_use_random_press_sat(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_random_press_sat", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_random_press_sat"), v)
     }
     /// Use pressure to modulate randomness.
     pub fn get_use_random_press_val(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_random_press_val")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_random_press_val"))?;
         x.extract()
     }
     /// Use pressure to modulate randomness.
     pub fn set_use_random_press_val(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_random_press_val", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_random_press_val"), v)
     }
     /// Number of input samples to average together to smooth the brush stroke.
     pub fn get_input_samples(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("input_samples")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "input_samples"))?;
         x.extract()
     }
     /// Number of input samples to average together to smooth the brush stroke.
     pub fn set_input_samples(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("input_samples", v)
+        self.bound().setattr(intern!(self.bound().py(), "input_samples"), v)
     }
     /// Measure brush size relative to the view or the scene.
     pub fn get_use_locked_size(&self) -> PyResult<UnifiedPaintSettingsUseLockedSize> {
-        let x = self.bound().getattr("use_locked_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_locked_size"))?;
         x.extract()
     }
     /// Measure brush size relative to the view or the scene.
     pub fn set_use_locked_size(&self, v: UnifiedPaintSettingsUseLockedSize) -> PyResult<()> {
-        self.bound().setattr("use_locked_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_locked_size"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,12 +25,12 @@ impl<'py> IsNode<'py> for ShaderNodeUVAlongStroke<'py> {}
 impl<'py> ShaderNodeUVAlongStroke<'py> {
     /// Lower half of the texture is for tips of the stroke.
     pub fn get_use_tips(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_tips")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_tips"))?;
         x.extract()
     }
     /// Lower half of the texture is for tips of the stroke.
     pub fn set_use_tips(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_tips", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_tips"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

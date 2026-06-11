@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -77,15 +78,15 @@ bpy_struct!(
 impl<'py> TransformOrientationSlot<'py> {
     /// Transformation orientation.
     pub fn get_type(&self) -> PyResult<TransformOrientationItems> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Transformation orientation.
     pub fn set_type(&self, v: TransformOrientationItems) -> PyResult<()> {
-        self.bound().setattr("type", v)
+        self.bound().setattr(intern!(self.bound().py(), "type"), v)
     }
     pub fn get_custom_orientation(&self) -> PyResult<TransformOrientation<'py>> {
-        let x = self.bound().getattr("custom_orientation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "custom_orientation"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.custom_orientation: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -93,11 +94,11 @@ impl<'py> TransformOrientationSlot<'py> {
     }
     /// Use scene orientation instead of a custom setting.
     pub fn get_use(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use"))?;
         x.extract()
     }
     /// Use scene orientation instead of a custom setting.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use", v)
+        self.bound().setattr(intern!(self.bound().py(), "use"), v)
     }
 }

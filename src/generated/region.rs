@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -95,32 +96,32 @@ bpy_struct!(
 impl<'py> Region<'py> {
     /// Type of this region.
     pub fn get_type(&self) -> PyResult<RegionTypeItems> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// The window relative vertical location of the region.
     pub fn get_x(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "x"))?;
         x.extract()
     }
     /// The window relative horizontal location of the region.
     pub fn get_y(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "y"))?;
         x.extract()
     }
     /// Region width.
     pub fn get_width(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("width")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "width"))?;
         x.extract()
     }
     /// Region height.
     pub fn get_height(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("height")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "height"))?;
         x.extract()
     }
     /// 2D view of the region.
     pub fn get_view2d(&self) -> PyResult<View2D<'py>> {
-        let x = self.bound().getattr("view2d")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "view2d"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.view2d: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -128,12 +129,12 @@ impl<'py> Region<'py> {
     }
     /// Alignment of the region within the area.
     pub fn get_alignment(&self) -> PyResult<RegionAlignment> {
-        let x = self.bound().getattr("alignment")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "alignment"))?;
         x.extract()
     }
     /// Region specific data (the type depends on the region type).
     pub fn get_data(&self) -> PyResult<AnyType<'py>> {
-        let x = self.bound().getattr("data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -141,12 +142,12 @@ impl<'py> Region<'py> {
     }
     /// The current active panel category, may be Null if the region does not support this feature (NOTE: these categories are generated at runtime, so list may be empty at initialization, before any drawing took place).
     pub fn get_active_panel_category(&self) -> PyResult<RegionActivePanelCategory> {
-        let x = self.bound().getattr("active_panel_category")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_panel_category"))?;
         x.extract()
     }
     /// The current active panel category, may be Null if the region does not support this feature (NOTE: these categories are generated at runtime, so list may be empty at initialization, before any drawing took place).
     pub fn set_active_panel_category(&self, v: RegionActivePanelCategory) -> PyResult<()> {
-        self.bound().setattr("active_panel_category", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_panel_category"), v)
     }
     /// tag_redraw.
     pub fn tag_redraw(
@@ -156,7 +157,7 @@ impl<'py> Region<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("tag_redraw", args, None)?;
+        let result = self.bound().call_method(intern!(py, "tag_redraw"), args, None)?;
         Ok(())
     }
     /// tag_refresh_ui.
@@ -167,7 +168,7 @@ impl<'py> Region<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("tag_refresh_ui", args, None)?;
+        let result = self.bound().call_method(intern!(py, "tag_refresh_ui"), args, None)?;
         Ok(())
     }
 }

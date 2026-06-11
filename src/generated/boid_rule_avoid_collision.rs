@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,29 +22,29 @@ impl<'py> IsBoidRule<'py> for BoidRuleAvoidCollision<'py> {}
 impl<'py> BoidRuleAvoidCollision<'py> {
     /// Avoid collision with other boids.
     pub fn get_use_avoid(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_avoid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_avoid"))?;
         x.extract()
     }
     /// Avoid collision with other boids.
     pub fn set_use_avoid(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_avoid", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_avoid"), v)
     }
     /// Avoid collision with deflector objects.
     pub fn get_use_avoid_collision(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_avoid_collision")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_avoid_collision"))?;
         x.extract()
     }
     /// Avoid collision with deflector objects.
     pub fn set_use_avoid_collision(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_avoid_collision", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_avoid_collision"), v)
     }
     /// Time to look ahead in seconds.
     pub fn get_look_ahead(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("look_ahead")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "look_ahead"))?;
         x.extract()
     }
     /// Time to look ahead in seconds.
     pub fn set_look_ahead(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("look_ahead", v)
+        self.bound().setattr(intern!(self.bound().py(), "look_ahead"), v)
     }
 }

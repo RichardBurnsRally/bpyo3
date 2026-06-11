@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,48 +24,48 @@ impl<'py> IsNodeTreeInterfaceItem<'py> for NodeTreeInterfaceSocketVectorVelocity
 impl<'py> NodeTreeInterfaceSocketVectorVelocity<'py> {
     /// Subtype of the default value.
     pub fn get_subtype(&self) -> PyResult<AnnotationLayersActiveNote> {
-        let x = self.bound().getattr("subtype")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "subtype"))?;
         x.extract()
     }
     /// Subtype of the default value.
     pub fn set_subtype(&self, v: AnnotationLayersActiveNote) -> PyResult<()> {
-        self.bound().setattr("subtype", v)
+        self.bound().setattr(intern!(self.bound().py(), "subtype"), v)
     }
     /// Dimensions of the vector socket.
     pub fn get_dimensions(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("dimensions")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "dimensions"))?;
         x.extract()
     }
     /// Dimensions of the vector socket.
     pub fn set_dimensions(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("dimensions", v)
+        self.bound().setattr(intern!(self.bound().py(), "dimensions"), v)
     }
     /// Input value used for unconnected socket.
     pub fn get_default_value(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("default_value")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "default_value"))?;
         x.extract()
     }
     /// Input value used for unconnected socket.
     pub fn set_default_value(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("default_value", v)
+        self.bound().setattr(intern!(self.bound().py(), "default_value"), v)
     }
     /// Minimum value.
     pub fn get_min_value(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("min_value")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "min_value"))?;
         x.extract()
     }
     /// Minimum value.
     pub fn set_min_value(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("min_value", v)
+        self.bound().setattr(intern!(self.bound().py(), "min_value"), v)
     }
     /// Maximum value.
     pub fn get_max_value(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("max_value")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "max_value"))?;
         x.extract()
     }
     /// Maximum value.
     pub fn set_max_value(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("max_value", v)
+        self.bound().setattr(intern!(self.bound().py(), "max_value"), v)
     }
     /// Draw interface socket settings.
     pub fn draw(
@@ -78,7 +79,7 @@ impl<'py> NodeTreeInterfaceSocketVectorVelocity<'py> {
             context,
             layout,
         );
-        let result = self.bound().call_method("draw", args, None)?;
+        let result = self.bound().call_method(intern!(py, "draw"), args, None)?;
         Ok(())
     }
     /// Initialize a node socket instance.
@@ -98,7 +99,7 @@ impl<'py> NodeTreeInterfaceSocketVectorVelocity<'py> {
             socket.bound(),
             data_path,
         );
-        let result = self.bound().call_method("init_socket", args, None)?;
+        let result = self.bound().call_method(intern!(py, "init_socket"), args, None)?;
         Ok(())
     }
     /// Setup template parameters from an existing socket.
@@ -116,7 +117,7 @@ impl<'py> NodeTreeInterfaceSocketVectorVelocity<'py> {
             node.bound(),
             socket.bound(),
         );
-        let result = self.bound().call_method("from_socket", args, None)?;
+        let result = self.bound().call_method(intern!(py, "from_socket"), args, None)?;
         Ok(())
     }
 }

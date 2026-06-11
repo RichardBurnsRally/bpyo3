@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,52 +22,52 @@ bpy_struct!(
 impl<'py> ThemeConsole<'py> {
     /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
-        let x = self.bound().getattr("space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "space"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.space: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_line_output(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("line_output")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "line_output"))?;
         x.extract()
     }
     pub fn set_line_output(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("line_output", v)
+        self.bound().setattr(intern!(self.bound().py(), "line_output"), v)
     }
     pub fn get_line_input(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("line_input")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "line_input"))?;
         x.extract()
     }
     pub fn set_line_input(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("line_input", v)
+        self.bound().setattr(intern!(self.bound().py(), "line_input"), v)
     }
     pub fn get_line_info(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("line_info")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "line_info"))?;
         x.extract()
     }
     pub fn set_line_info(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("line_info", v)
+        self.bound().setattr(intern!(self.bound().py(), "line_info"), v)
     }
     pub fn get_line_error(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("line_error")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "line_error"))?;
         x.extract()
     }
     pub fn set_line_error(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("line_error", v)
+        self.bound().setattr(intern!(self.bound().py(), "line_error"), v)
     }
     pub fn get_cursor(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("cursor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cursor"))?;
         x.extract()
     }
     pub fn set_cursor(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("cursor", v)
+        self.bound().setattr(intern!(self.bound().py(), "cursor"), v)
     }
     pub fn get_select(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     pub fn set_select(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
 }

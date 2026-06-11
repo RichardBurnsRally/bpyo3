@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -279,115 +280,115 @@ impl<'py> IsID<'py> for Speaker<'py> {}
 impl<'py> Speaker<'py> {
     /// Mute the speaker.
     pub fn get_muted(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("muted")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "muted"))?;
         x.extract()
     }
     /// Mute the speaker.
     pub fn set_muted(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("muted", v)
+        self.bound().setattr(intern!(self.bound().py(), "muted"), v)
     }
     /// Sound data-block used by this speaker.
     pub fn get_sound(&self) -> PyResult<Option<Sound<'py>>> {
-        let x = self.bound().getattr("sound")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sound"))?;
         x.extract()
     }
     /// Sound data-block used by this speaker.
     pub fn set_sound(&self, v: Option<&Sound<'py>>) -> PyResult<()> {
-        self.bound().setattr("sound", v)
+        self.bound().setattr(intern!(self.bound().py(), "sound"), v)
     }
     /// Maximum volume, no matter how near the object is.
     pub fn get_volume_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("volume_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "volume_max"))?;
         x.extract()
     }
     /// Maximum volume, no matter how near the object is.
     pub fn set_volume_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("volume_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "volume_max"), v)
     }
     /// Minimum volume, no matter how far away the object is.
     pub fn get_volume_min(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("volume_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "volume_min"))?;
         x.extract()
     }
     /// Minimum volume, no matter how far away the object is.
     pub fn set_volume_min(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("volume_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "volume_min"), v)
     }
     /// Maximum distance for volume calculation, no matter how far away the object is.
     pub fn get_distance_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("distance_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "distance_max"))?;
         x.extract()
     }
     /// Maximum distance for volume calculation, no matter how far away the object is.
     pub fn set_distance_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("distance_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "distance_max"), v)
     }
     /// Reference distance at which volume is 100%.
     pub fn get_distance_reference(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("distance_reference")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "distance_reference"))?;
         x.extract()
     }
     /// Reference distance at which volume is 100%.
     pub fn set_distance_reference(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("distance_reference", v)
+        self.bound().setattr(intern!(self.bound().py(), "distance_reference"), v)
     }
     /// How strong the distance affects volume, depending on distance model.
     pub fn get_attenuation(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("attenuation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "attenuation"))?;
         x.extract()
     }
     /// How strong the distance affects volume, depending on distance model.
     pub fn set_attenuation(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("attenuation", v)
+        self.bound().setattr(intern!(self.bound().py(), "attenuation"), v)
     }
     /// Angle of the outer cone, in degrees, outside this cone the volume is the outer cone volume, between inner and outer cone the volume is interpolated.
     pub fn get_cone_angle_outer(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("cone_angle_outer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cone_angle_outer"))?;
         x.extract()
     }
     /// Angle of the outer cone, in degrees, outside this cone the volume is the outer cone volume, between inner and outer cone the volume is interpolated.
     pub fn set_cone_angle_outer(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("cone_angle_outer", v)
+        self.bound().setattr(intern!(self.bound().py(), "cone_angle_outer"), v)
     }
     /// Angle of the inner cone, in degrees, inside the cone the volume is 100%.
     pub fn get_cone_angle_inner(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("cone_angle_inner")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cone_angle_inner"))?;
         x.extract()
     }
     /// Angle of the inner cone, in degrees, inside the cone the volume is 100%.
     pub fn set_cone_angle_inner(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("cone_angle_inner", v)
+        self.bound().setattr(intern!(self.bound().py(), "cone_angle_inner"), v)
     }
     /// Volume outside the outer cone.
     pub fn get_cone_volume_outer(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("cone_volume_outer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cone_volume_outer"))?;
         x.extract()
     }
     /// Volume outside the outer cone.
     pub fn set_cone_volume_outer(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("cone_volume_outer", v)
+        self.bound().setattr(intern!(self.bound().py(), "cone_volume_outer"), v)
     }
     /// How loud the sound is.
     pub fn get_volume(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("volume")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "volume"))?;
         x.extract()
     }
     /// How loud the sound is.
     pub fn set_volume(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("volume", v)
+        self.bound().setattr(intern!(self.bound().py(), "volume"), v)
     }
     /// Playback pitch of the sound.
     pub fn get_pitch(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("pitch")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pitch"))?;
         x.extract()
     }
     /// Playback pitch of the sound.
     pub fn set_pitch(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("pitch", v)
+        self.bound().setattr(intern!(self.bound().py(), "pitch"), v)
     }
     /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
-        let x = self.bound().getattr("animation_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

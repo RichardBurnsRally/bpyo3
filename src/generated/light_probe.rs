@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -281,120 +282,120 @@ impl<'py> IsLightProbe<'py> for LightProbe<'py> {}
 pub trait IsLightProbe<'py>: IsID<'py> {
     /// Type of light probe.
     fn get_type(&self) -> PyResult<LightProbeType> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Probe clip start, below which objects will not appear in reflections.
     fn get_clip_start(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("clip_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clip_start"))?;
         x.extract()
     }
     /// Probe clip start, below which objects will not appear in reflections.
     fn set_clip_start(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("clip_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "clip_start"), v)
     }
     /// Show the clipping distances in the 3D view.
     fn get_show_clip(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_clip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_clip"))?;
         x.extract()
     }
     /// Show the clipping distances in the 3D view.
     fn set_show_clip(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_clip", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_clip"), v)
     }
     /// Show the influence volume in the 3D view.
     fn get_show_influence(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_influence")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_influence"))?;
         x.extract()
     }
     /// Show the influence volume in the 3D view.
     fn set_show_influence(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_influence", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_influence"), v)
     }
     /// Influence distance of the probe.
     fn get_influence_distance(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("influence_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "influence_distance"))?;
         x.extract()
     }
     /// Influence distance of the probe.
     fn set_influence_distance(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("influence_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "influence_distance"), v)
     }
     /// Bias for reducing self shadowing (Deprecated).
     fn get_visibility_buffer_bias(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("visibility_buffer_bias")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "visibility_buffer_bias"))?;
         x.extract()
     }
     /// Bias for reducing self shadowing (Deprecated).
     fn set_visibility_buffer_bias(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("visibility_buffer_bias", v)
+        self.bound().setattr(intern!(self.bound().py(), "visibility_buffer_bias"), v)
     }
     /// Bias for reducing light-bleed on variance shadow maps (Deprecated).
     fn get_visibility_bleed_bias(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("visibility_bleed_bias")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "visibility_bleed_bias"))?;
         x.extract()
     }
     /// Bias for reducing light-bleed on variance shadow maps (Deprecated).
     fn set_visibility_bleed_bias(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("visibility_bleed_bias", v)
+        self.bound().setattr(intern!(self.bound().py(), "visibility_bleed_bias"), v)
     }
     /// Filter size of the visibility blur (Deprecated).
     fn get_visibility_blur(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("visibility_blur")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "visibility_blur"))?;
         x.extract()
     }
     /// Filter size of the visibility blur (Deprecated).
     fn set_visibility_blur(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("visibility_blur", v)
+        self.bound().setattr(intern!(self.bound().py(), "visibility_blur"), v)
     }
     /// Restrict objects visible for this probe (Deprecated).
     fn get_visibility_collection(&self) -> PyResult<Option<Collection<'py>>> {
-        let x = self.bound().getattr("visibility_collection")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "visibility_collection"))?;
         x.extract()
     }
     /// Restrict objects visible for this probe (Deprecated).
     fn set_visibility_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
-        self.bound().setattr("visibility_collection", v)
+        self.bound().setattr(intern!(self.bound().py(), "visibility_collection"), v)
     }
     /// Invert visibility collection (Deprecated).
     fn get_invert_visibility_collection(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_visibility_collection")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_visibility_collection"))?;
         x.extract()
     }
     /// Invert visibility collection (Deprecated).
     fn set_invert_visibility_collection(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_visibility_collection", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_visibility_collection"), v)
     }
     /// Deprecated, use use_data_display instead.
     fn get_show_data(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_data"))?;
         x.extract()
     }
     /// Deprecated, use use_data_display instead.
     fn set_show_data(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_data", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_data"), v)
     }
     /// Display sampled data in the viewport to debug captured light.
     fn get_use_data_display(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_data_display")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_data_display"))?;
         x.extract()
     }
     /// Display sampled data in the viewport to debug captured light.
     fn set_use_data_display(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_data_display", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_data_display"), v)
     }
     /// Viewport display size of the sampled data.
     fn get_data_display_size(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("data_display_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "data_display_size"))?;
         x.extract()
     }
     /// Viewport display size of the sampled data.
     fn set_data_display_size(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("data_display_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "data_display_size"), v)
     }
     /// Animation data for this data-block.
     fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
-        let x = self.bound().getattr("animation_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

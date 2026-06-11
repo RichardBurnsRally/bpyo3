@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,22 +23,22 @@ impl<'py> IsNodeInternal<'py> for TextureNodeTexture<'py> {}
 impl<'py> IsNode<'py> for TextureNodeTexture<'py> {}
 impl<'py> TextureNodeTexture<'py> {
     pub fn get_texture(&self) -> PyResult<Option<SomeTexture<'py>>> {
-        let x = self.bound().getattr("texture")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture"))?;
         x.extract()
     }
     pub fn set_texture<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsTexture<'py>,
     {
-        self.bound().setattr("texture", v.map(|x| x.bound()))
+        self.bound().setattr(intern!(self.bound().py(), "texture"), v.map(|x| x.bound()))
     }
     /// For node-based textures, which output node to use.
     pub fn get_node_output(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("node_output")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "node_output"))?;
         x.extract()
     }
     /// For node-based textures, which output node to use.
     pub fn set_node_output(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("node_output", v)
+        self.bound().setattr(intern!(self.bound().py(), "node_output"), v)
     }
 }

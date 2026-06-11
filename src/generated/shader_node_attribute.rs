@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,19 +25,19 @@ impl<'py> IsNode<'py> for ShaderNodeAttribute<'py> {}
 impl<'py> ShaderNodeAttribute<'py> {
     /// General type of the attribute.
     pub fn get_attribute_type(&self) -> PyResult<ShaderNodeAttributeAttributeType> {
-        let x = self.bound().getattr("attribute_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "attribute_type"))?;
         x.extract()
     }
     /// General type of the attribute.
     pub fn set_attribute_type(&self, v: ShaderNodeAttributeAttributeType) -> PyResult<()> {
-        self.bound().setattr("attribute_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "attribute_type"), v)
     }
     pub fn get_attribute_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("attribute_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "attribute_name"))?;
         x.extract()
     }
     pub fn set_attribute_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("attribute_name", v)
+        self.bound().setattr(intern!(self.bound().py(), "attribute_name"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,15 +24,15 @@ impl<'py> IsID<'py> for CompositorNodeTree<'py> {}
 impl<'py> CompositorNodeTree<'py> {
     /// Use boundaries for viewer nodes and composite backdrop.
     pub fn get_use_viewer_border(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_viewer_border")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_viewer_border"))?;
         x.extract()
     }
     /// Use boundaries for viewer nodes and composite backdrop.
     pub fn set_use_viewer_border(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_viewer_border", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_viewer_border"), v)
     }
     pub fn get_nodes(&self) -> PyResult<CompositorNodes<'py>> {
-        let x = self.bound().getattr("nodes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "nodes"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.nodes: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

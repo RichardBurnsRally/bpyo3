@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,183 +23,183 @@ impl<'py> IsPaint<'py> for ImagePaint<'py> {}
 impl<'py> ImagePaint<'py> {
     /// Only paint onto the faces directly under the brush (slower).
     pub fn get_use_occlude(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_occlude")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_occlude"))?;
         x.extract()
     }
     /// Only paint onto the faces directly under the brush (slower).
     pub fn set_use_occlude(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_occlude", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_occlude"), v)
     }
     /// Ignore faces pointing away from the view (faster).
     pub fn get_use_backface_culling(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_backface_culling")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_backface_culling"))?;
         x.extract()
     }
     /// Ignore faces pointing away from the view (faster).
     pub fn set_use_backface_culling(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_backface_culling", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_backface_culling"), v)
     }
     /// Paint most on faces pointing towards the view.
     pub fn get_use_normal_falloff(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_normal_falloff")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_normal_falloff"))?;
         x.extract()
     }
     /// Paint most on faces pointing towards the view.
     pub fn set_use_normal_falloff(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_normal_falloff", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_normal_falloff"), v)
     }
     /// Set the mask layer from the UV map buttons.
     pub fn get_use_stencil_layer(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_stencil_layer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_stencil_layer"))?;
         x.extract()
     }
     /// Set the mask layer from the UV map buttons.
     pub fn set_use_stencil_layer(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_stencil_layer", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_stencil_layer"), v)
     }
     /// Invert the stencil layer.
     pub fn get_invert_stencil(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_stencil")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_stencil"))?;
         x.extract()
     }
     /// Invert the stencil layer.
     pub fn set_invert_stencil(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_stencil", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_stencil"), v)
     }
     /// Image used as stencil.
     pub fn get_stencil_image(&self) -> PyResult<Option<Image<'py>>> {
-        let x = self.bound().getattr("stencil_image")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "stencil_image"))?;
         x.extract()
     }
     /// Image used as stencil.
     pub fn set_stencil_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
-        self.bound().setattr("stencil_image", v)
+        self.bound().setattr(intern!(self.bound().py(), "stencil_image"), v)
     }
     /// Image used as canvas.
     pub fn get_canvas(&self) -> PyResult<Option<Image<'py>>> {
-        let x = self.bound().getattr("canvas")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "canvas"))?;
         x.extract()
     }
     /// Image used as canvas.
     pub fn set_canvas(&self, v: Option<&Image<'py>>) -> PyResult<()> {
-        self.bound().setattr("canvas", v)
+        self.bound().setattr(intern!(self.bound().py(), "canvas"), v)
     }
     /// Image used as clone source.
     pub fn get_clone_image(&self) -> PyResult<Option<Image<'py>>> {
-        let x = self.bound().getattr("clone_image")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clone_image"))?;
         x.extract()
     }
     /// Image used as clone source.
     pub fn set_clone_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
-        self.bound().setattr("clone_image", v)
+        self.bound().setattr(intern!(self.bound().py(), "clone_image"), v)
     }
     /// Stencil color in the viewport.
     pub fn get_stencil_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("stencil_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "stencil_color"))?;
         x.extract()
     }
     /// Stencil color in the viewport.
     pub fn set_stencil_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("stencil_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "stencil_color"), v)
     }
     /// Amount of dithering when painting on byte images.
     pub fn get_dither(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("dither")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "dither"))?;
         x.extract()
     }
     /// Amount of dithering when painting on byte images.
     pub fn set_dither(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("dither", v)
+        self.bound().setattr(intern!(self.bound().py(), "dither"), v)
     }
     /// Use another UV map as clone source, otherwise use the 3D cursor as the source.
     pub fn get_use_clone_layer(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_clone_layer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_clone_layer"))?;
         x.extract()
     }
     /// Use another UV map as clone source, otherwise use the 3D cursor as the source.
     pub fn set_use_clone_layer(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_clone_layer", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_clone_layer"), v)
     }
     /// Extend paint beyond the faces' UVs to reduce seams (in pixels, slower).
     pub fn get_seam_bleed(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("seam_bleed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "seam_bleed"))?;
         x.extract()
     }
     /// Extend paint beyond the faces' UVs to reduce seams (in pixels, slower).
     pub fn set_seam_bleed(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("seam_bleed", v)
+        self.bound().setattr(intern!(self.bound().py(), "seam_bleed"), v)
     }
     /// Paint most on faces pointing towards the view according to this angle.
     pub fn get_normal_angle(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("normal_angle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "normal_angle"))?;
         x.extract()
     }
     /// Paint most on faces pointing towards the view according to this angle.
     pub fn set_normal_angle(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("normal_angle", v)
+        self.bound().setattr(intern!(self.bound().py(), "normal_angle"), v)
     }
     /// Size to capture the image for re-projecting.
     pub fn get_screen_grab_size(&self) -> PyResult<[i32; 2]> {
-        let x = self.bound().getattr("screen_grab_size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "screen_grab_size"))?;
         x.extract()
     }
     /// Size to capture the image for re-projecting.
     pub fn set_screen_grab_size(&self, v: [i32; 2]) -> PyResult<()> {
-        self.bound().setattr("screen_grab_size", v)
+        self.bound().setattr(intern!(self.bound().py(), "screen_grab_size"), v)
     }
     /// Mode of operation for projection painting.
     pub fn get_mode(&self) -> PyResult<ImagePaintMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// Mode of operation for projection painting.
     pub fn set_mode(&self, v: ImagePaintMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
     /// Texture filtering type.
     pub fn get_interpolation(&self) -> PyResult<ImagePaintInterpolation> {
-        let x = self.bound().getattr("interpolation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "interpolation"))?;
         x.extract()
     }
     /// Texture filtering type.
     pub fn set_interpolation(&self, v: ImagePaintInterpolation) -> PyResult<()> {
-        self.bound().setattr("interpolation", v)
+        self.bound().setattr(intern!(self.bound().py(), "interpolation"), v)
     }
     /// A UV layer is missing on the mesh.
     pub fn get_missing_uvs(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("missing_uvs")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "missing_uvs"))?;
         x.extract()
     }
     /// The mesh is missing materials.
     pub fn get_missing_materials(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("missing_materials")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "missing_materials"))?;
         x.extract()
     }
     /// Image Painting does not have a stencil.
     pub fn get_missing_stencil(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("missing_stencil")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "missing_stencil"))?;
         x.extract()
     }
     /// Image Painting does not have a texture to paint on.
     pub fn get_missing_texture(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("missing_texture")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "missing_texture"))?;
         x.extract()
     }
     /// Opacity of clone image display.
     pub fn get_clone_alpha(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("clone_alpha")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clone_alpha"))?;
         x.extract()
     }
     /// Opacity of clone image display.
     pub fn set_clone_alpha(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("clone_alpha", v)
+        self.bound().setattr(intern!(self.bound().py(), "clone_alpha"), v)
     }
     pub fn get_clone_offset(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("clone_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clone_offset"))?;
         x.extract()
     }
     pub fn set_clone_offset(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("clone_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "clone_offset"), v)
     }
     /// Check if required texpaint data exist.
     pub fn detect_data(
@@ -208,7 +209,7 @@ impl<'py> ImagePaint<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("detect_data", args, None)?;
+        let result = self.bound().call_method(intern!(py, "detect_data"), args, None)?;
         Ok(result.extract()?)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -900,464 +901,464 @@ bpy_struct!(
 impl<'py> EditBone<'py> {
     /// Bone Collections that contain this bone.
     pub fn get_collections(&self) -> PyResult<BpyPropCollection<'py, BoneCollection<'py>>> {
-        let x = self.bound().getattr("collections")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "collections"))?;
         x.extract()
     }
     /// Parent edit bone (in same Armature).
     pub fn get_parent(&self) -> PyResult<Option<EditBone<'py>>> {
-        let x = self.bound().getattr("parent")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "parent"))?;
         x.extract()
     }
     /// Parent edit bone (in same Armature).
     pub fn set_parent(&self, v: Option<&EditBone<'py>>) -> PyResult<()> {
-        self.bound().setattr("parent", v)
+        self.bound().setattr(intern!(self.bound().py(), "parent"), v)
     }
     /// Bone rotation around head-tail axis.
     pub fn get_roll(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("roll")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "roll"))?;
         x.extract()
     }
     /// Bone rotation around head-tail axis.
     pub fn set_roll(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("roll", v)
+        self.bound().setattr(intern!(self.bound().py(), "roll"), v)
     }
     /// Location of head end of the bone.
     pub fn get_head(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("head")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "head"))?;
         x.extract()
     }
     /// Location of head end of the bone.
     pub fn set_head(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("head", v)
+        self.bound().setattr(intern!(self.bound().py(), "head"), v)
     }
     /// Location of tail end of the bone.
     pub fn get_tail(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("tail")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tail"))?;
         x.extract()
     }
     /// Location of tail end of the bone.
     pub fn set_tail(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("tail", v)
+        self.bound().setattr(intern!(self.bound().py(), "tail"), v)
     }
     /// Length of the bone. Changing moves the tail end..
     pub fn get_length(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("length")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "length"))?;
         x.extract()
     }
     /// Length of the bone. Changing moves the tail end..
     pub fn set_length(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("length", v)
+        self.bound().setattr(intern!(self.bound().py(), "length"), v)
     }
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     pub fn get_color(&self) -> PyResult<BoneColor<'py>> {
-        let x = self.bound().getattr("color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.color: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_display_type(&self) -> PyResult<EditBoneDisplayType> {
-        let x = self.bound().getattr("display_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "display_type"))?;
         x.extract()
     }
     pub fn set_display_type(&self, v: EditBoneDisplayType) -> PyResult<()> {
-        self.bound().setattr("display_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "display_type"), v)
     }
     /// When bone has a parent, bone's head is stuck to the parent's tail.
     pub fn get_use_connect(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_connect")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_connect"))?;
         x.extract()
     }
     /// When bone has a parent, bone's head is stuck to the parent's tail.
     pub fn set_use_connect(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_connect", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_connect"), v)
     }
     /// Bone inherits rotation or scale from parent bone.
     pub fn get_use_inherit_rotation(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_inherit_rotation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_inherit_rotation"))?;
         x.extract()
     }
     /// Bone inherits rotation or scale from parent bone.
     pub fn set_use_inherit_rotation(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_inherit_rotation", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_inherit_rotation"), v)
     }
     /// When deforming bone, multiply effects of Vertex Group weights with Envelope influence.
     pub fn get_use_envelope_multiply(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_envelope_multiply")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_envelope_multiply"))?;
         x.extract()
     }
     /// When deforming bone, multiply effects of Vertex Group weights with Envelope influence.
     pub fn set_use_envelope_multiply(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_envelope_multiply", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_envelope_multiply"), v)
     }
     /// Enable Bone to deform geometry.
     pub fn get_use_deform(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_deform")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_deform"))?;
         x.extract()
     }
     /// Enable Bone to deform geometry.
     pub fn set_use_deform(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_deform", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_deform"), v)
     }
     /// Specifies how the bone inherits scaling from the parent bone.
     pub fn get_inherit_scale(&self) -> PyResult<EditBoneInheritScale> {
-        let x = self.bound().getattr("inherit_scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "inherit_scale"))?;
         x.extract()
     }
     /// Specifies how the bone inherits scaling from the parent bone.
     pub fn set_inherit_scale(&self, v: EditBoneInheritScale) -> PyResult<()> {
-        self.bound().setattr("inherit_scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "inherit_scale"), v)
     }
     /// Bone location is set in local space.
     pub fn get_use_local_location(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_local_location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_local_location"))?;
         x.extract()
     }
     /// Bone location is set in local space.
     pub fn set_use_local_location(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_local_location", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_local_location"), v)
     }
     /// Object children will use relative transform, like deform.
     pub fn get_use_relative_parent(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_relative_parent")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_relative_parent"))?;
         x.extract()
     }
     /// Object children will use relative transform, like deform.
     pub fn set_use_relative_parent(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_relative_parent", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_relative_parent"), v)
     }
     /// Bone is always displayed in wireframe regardless of viewport shading mode (useful for non-obstructive custom bone shapes).
     pub fn get_show_wire(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_wire")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_wire"))?;
         x.extract()
     }
     /// Bone is always displayed in wireframe regardless of viewport shading mode (useful for non-obstructive custom bone shapes).
     pub fn set_show_wire(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_wire", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_wire"), v)
     }
     /// When bone does not have a parent, it receives cyclic offset effects (Deprecated).
     pub fn get_use_cyclic_offset(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_cyclic_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_cyclic_offset"))?;
         x.extract()
     }
     /// When bone does not have a parent, it receives cyclic offset effects (Deprecated).
     pub fn set_use_cyclic_offset(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_cyclic_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_cyclic_offset"), v)
     }
     /// Bone is able to be selected.
     pub fn get_hide_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide_select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide_select"))?;
         x.extract()
     }
     /// Bone is able to be selected.
     pub fn set_hide_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide_select", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide_select"), v)
     }
     /// Bone deformation distance (for Envelope deform only).
     pub fn get_envelope_distance(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("envelope_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "envelope_distance"))?;
         x.extract()
     }
     /// Bone deformation distance (for Envelope deform only).
     pub fn set_envelope_distance(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("envelope_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "envelope_distance"), v)
     }
     /// Bone deformation weight (for Envelope deform only).
     pub fn get_envelope_weight(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("envelope_weight")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "envelope_weight"))?;
         x.extract()
     }
     /// Bone deformation weight (for Envelope deform only).
     pub fn set_envelope_weight(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("envelope_weight", v)
+        self.bound().setattr(intern!(self.bound().py(), "envelope_weight"), v)
     }
     /// Radius of head of bone (for Envelope deform only).
     pub fn get_head_radius(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("head_radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "head_radius"))?;
         x.extract()
     }
     /// Radius of head of bone (for Envelope deform only).
     pub fn set_head_radius(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("head_radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "head_radius"), v)
     }
     /// Radius of tail of bone (for Envelope deform only).
     pub fn get_tail_radius(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("tail_radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tail_radius"))?;
         x.extract()
     }
     /// Radius of tail of bone (for Envelope deform only).
     pub fn set_tail_radius(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("tail_radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "tail_radius"), v)
     }
     /// Number of subdivisions of bone (for B-Bones only).
     pub fn get_bbone_segments(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("bbone_segments")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_segments"))?;
         x.extract()
     }
     /// Number of subdivisions of bone (for B-Bones only).
     pub fn set_bbone_segments(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("bbone_segments", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_segments"), v)
     }
     /// Selects how the vertices are mapped to B-Bone segments based on their position.
     pub fn get_bbone_mapping_mode(&self) -> PyResult<EditBoneBboneMappingMode> {
-        let x = self.bound().getattr("bbone_mapping_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_mapping_mode"))?;
         x.extract()
     }
     /// Selects how the vertices are mapped to B-Bone segments based on their position.
     pub fn set_bbone_mapping_mode(&self, v: EditBoneBboneMappingMode) -> PyResult<()> {
-        self.bound().setattr("bbone_mapping_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_mapping_mode"), v)
     }
     /// B-Bone X size.
     pub fn get_bbone_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bbone_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_x"))?;
         x.extract()
     }
     /// B-Bone X size.
     pub fn set_bbone_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bbone_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_x"), v)
     }
     /// B-Bone Z size.
     pub fn get_bbone_z(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bbone_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_z"))?;
         x.extract()
     }
     /// B-Bone Z size.
     pub fn set_bbone_z(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bbone_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_z"), v)
     }
     /// Selects how the start handle of the B-Bone is computed.
     pub fn get_bbone_handle_type_start(&self) -> PyResult<EditBoneBboneHandleTypeStart> {
-        let x = self.bound().getattr("bbone_handle_type_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_handle_type_start"))?;
         x.extract()
     }
     /// Selects how the start handle of the B-Bone is computed.
     pub fn set_bbone_handle_type_start(&self, v: EditBoneBboneHandleTypeStart) -> PyResult<()> {
-        self.bound().setattr("bbone_handle_type_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_handle_type_start"), v)
     }
     /// Bone that serves as the start handle for the B-Bone curve.
     pub fn get_bbone_custom_handle_start(&self) -> PyResult<Option<EditBone<'py>>> {
-        let x = self.bound().getattr("bbone_custom_handle_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_custom_handle_start"))?;
         x.extract()
     }
     /// Bone that serves as the start handle for the B-Bone curve.
     pub fn set_bbone_custom_handle_start(&self, v: Option<&EditBone<'py>>) -> PyResult<()> {
-        self.bound().setattr("bbone_custom_handle_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_custom_handle_start"), v)
     }
     /// Multiply B-Bone Scale In channels by the local scale values of the start handle. This is done after the Scale Easing option and isn't affected by it..
     pub fn get_bbone_handle_use_scale_start(&self) -> PyResult<[bool; 3]> {
-        let x = self.bound().getattr("bbone_handle_use_scale_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_handle_use_scale_start"))?;
         x.extract()
     }
     /// Multiply B-Bone Scale In channels by the local scale values of the start handle. This is done after the Scale Easing option and isn't affected by it..
     pub fn set_bbone_handle_use_scale_start(&self, v: [bool; 3]) -> PyResult<()> {
-        self.bound().setattr("bbone_handle_use_scale_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_handle_use_scale_start"), v)
     }
     /// Multiply the B-Bone Ease In channel by the local Y scale value of the start handle. This is done after the Scale Easing option and isn't affected by it..
     pub fn get_bbone_handle_use_ease_start(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("bbone_handle_use_ease_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_handle_use_ease_start"))?;
         x.extract()
     }
     /// Multiply the B-Bone Ease In channel by the local Y scale value of the start handle. This is done after the Scale Easing option and isn't affected by it..
     pub fn set_bbone_handle_use_ease_start(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("bbone_handle_use_ease_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_handle_use_ease_start"), v)
     }
     /// Selects how the end handle of the B-Bone is computed.
     pub fn get_bbone_handle_type_end(&self) -> PyResult<EditBoneBboneHandleTypeEnd> {
-        let x = self.bound().getattr("bbone_handle_type_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_handle_type_end"))?;
         x.extract()
     }
     /// Selects how the end handle of the B-Bone is computed.
     pub fn set_bbone_handle_type_end(&self, v: EditBoneBboneHandleTypeEnd) -> PyResult<()> {
-        self.bound().setattr("bbone_handle_type_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_handle_type_end"), v)
     }
     /// Bone that serves as the end handle for the B-Bone curve.
     pub fn get_bbone_custom_handle_end(&self) -> PyResult<Option<EditBone<'py>>> {
-        let x = self.bound().getattr("bbone_custom_handle_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_custom_handle_end"))?;
         x.extract()
     }
     /// Bone that serves as the end handle for the B-Bone curve.
     pub fn set_bbone_custom_handle_end(&self, v: Option<&EditBone<'py>>) -> PyResult<()> {
-        self.bound().setattr("bbone_custom_handle_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_custom_handle_end"), v)
     }
     /// Multiply B-Bone Scale Out channels by the local scale values of the end handle. This is done after the Scale Easing option and isn't affected by it..
     pub fn get_bbone_handle_use_scale_end(&self) -> PyResult<[bool; 3]> {
-        let x = self.bound().getattr("bbone_handle_use_scale_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_handle_use_scale_end"))?;
         x.extract()
     }
     /// Multiply B-Bone Scale Out channels by the local scale values of the end handle. This is done after the Scale Easing option and isn't affected by it..
     pub fn set_bbone_handle_use_scale_end(&self, v: [bool; 3]) -> PyResult<()> {
-        self.bound().setattr("bbone_handle_use_scale_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_handle_use_scale_end"), v)
     }
     /// Multiply the B-Bone Ease Out channel by the local Y scale value of the end handle. This is done after the Scale Easing option and isn't affected by it..
     pub fn get_bbone_handle_use_ease_end(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("bbone_handle_use_ease_end")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_handle_use_ease_end"))?;
         x.extract()
     }
     /// Multiply the B-Bone Ease Out channel by the local Y scale value of the end handle. This is done after the Scale Easing option and isn't affected by it..
     pub fn set_bbone_handle_use_ease_end(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("bbone_handle_use_ease_end", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_handle_use_ease_end"), v)
     }
     /// Roll offset for the start of the B-Bone, adjusts twist.
     pub fn get_bbone_rollin(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bbone_rollin")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_rollin"))?;
         x.extract()
     }
     /// Roll offset for the start of the B-Bone, adjusts twist.
     pub fn set_bbone_rollin(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bbone_rollin", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_rollin"), v)
     }
     /// Roll offset for the end of the B-Bone, adjusts twist.
     pub fn get_bbone_rollout(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bbone_rollout")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_rollout"))?;
         x.extract()
     }
     /// Roll offset for the end of the B-Bone, adjusts twist.
     pub fn set_bbone_rollout(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bbone_rollout", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_rollout"), v)
     }
     /// Add Roll Out of the Start Handle bone to the Roll In value.
     pub fn get_use_endroll_as_inroll(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_endroll_as_inroll")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_endroll_as_inroll"))?;
         x.extract()
     }
     /// Add Roll Out of the Start Handle bone to the Roll In value.
     pub fn set_use_endroll_as_inroll(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_endroll_as_inroll", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_endroll_as_inroll"), v)
     }
     /// X-axis handle offset for start of the B-Bone's curve, adjusts curvature.
     pub fn get_bbone_curveinx(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bbone_curveinx")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_curveinx"))?;
         x.extract()
     }
     /// X-axis handle offset for start of the B-Bone's curve, adjusts curvature.
     pub fn set_bbone_curveinx(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bbone_curveinx", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_curveinx"), v)
     }
     /// Z-axis handle offset for start of the B-Bone's curve, adjusts curvature.
     pub fn get_bbone_curveinz(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bbone_curveinz")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_curveinz"))?;
         x.extract()
     }
     /// Z-axis handle offset for start of the B-Bone's curve, adjusts curvature.
     pub fn set_bbone_curveinz(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bbone_curveinz", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_curveinz"), v)
     }
     /// X-axis handle offset for end of the B-Bone's curve, adjusts curvature.
     pub fn get_bbone_curveoutx(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bbone_curveoutx")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_curveoutx"))?;
         x.extract()
     }
     /// X-axis handle offset for end of the B-Bone's curve, adjusts curvature.
     pub fn set_bbone_curveoutx(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bbone_curveoutx", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_curveoutx"), v)
     }
     /// Z-axis handle offset for end of the B-Bone's curve, adjusts curvature.
     pub fn get_bbone_curveoutz(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bbone_curveoutz")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_curveoutz"))?;
         x.extract()
     }
     /// Z-axis handle offset for end of the B-Bone's curve, adjusts curvature.
     pub fn set_bbone_curveoutz(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bbone_curveoutz", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_curveoutz"), v)
     }
     /// Length of first Bézier Handle (for B-Bones only).
     pub fn get_bbone_easein(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bbone_easein")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_easein"))?;
         x.extract()
     }
     /// Length of first Bézier Handle (for B-Bones only).
     pub fn set_bbone_easein(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bbone_easein", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_easein"), v)
     }
     /// Length of second Bézier Handle (for B-Bones only).
     pub fn get_bbone_easeout(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bbone_easeout")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_easeout"))?;
         x.extract()
     }
     /// Length of second Bézier Handle (for B-Bones only).
     pub fn set_bbone_easeout(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bbone_easeout", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_easeout"), v)
     }
     /// Multiply the final easing values by the Scale In/Out Y factors.
     pub fn get_use_scale_easing(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_scale_easing")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_scale_easing"))?;
         x.extract()
     }
     /// Multiply the final easing values by the Scale In/Out Y factors.
     pub fn set_use_scale_easing(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_scale_easing", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_scale_easing"), v)
     }
     /// Scale factors for the start of the B-Bone, adjusts thickness (for tapering effects).
     pub fn get_bbone_scalein(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("bbone_scalein")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_scalein"))?;
         x.extract()
     }
     /// Scale factors for the start of the B-Bone, adjusts thickness (for tapering effects).
     pub fn set_bbone_scalein(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("bbone_scalein", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_scalein"), v)
     }
     /// Scale factors for the end of the B-Bone, adjusts thickness (for tapering effects).
     pub fn get_bbone_scaleout(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("bbone_scaleout")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bbone_scaleout"))?;
         x.extract()
     }
     /// Scale factors for the end of the B-Bone, adjusts thickness (for tapering effects).
     pub fn set_bbone_scaleout(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("bbone_scaleout", v)
+        self.bound().setattr(intern!(self.bound().py(), "bbone_scaleout"), v)
     }
     /// Bone is not visible when in Edit Mode.
     pub fn get_hide(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide"))?;
         x.extract()
     }
     /// Bone is not visible when in Edit Mode.
     pub fn set_hide(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide"), v)
     }
     /// Bone is not able to be transformed when in Edit Mode.
     pub fn get_lock(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock"))?;
         x.extract()
     }
     /// Bone is not able to be transformed when in Edit Mode.
     pub fn set_lock(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock"), v)
     }
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     pub fn get_select_head(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select_head")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_head"))?;
         x.extract()
     }
     pub fn set_select_head(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select_head", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_head"), v)
     }
     pub fn get_select_tail(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select_tail")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_tail"))?;
         x.extract()
     }
     pub fn set_select_tail(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select_tail", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_tail"), v)
     }
     /// Matrix combining location and rotation of the bone (head position, direction and roll), in armature space (does not include/support bone's length/size).
     pub fn get_matrix(&self) -> PyResult<[[f32; 4]; 4]> {
-        let x = self.bound().getattr("matrix")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "matrix"))?;
         x.extract()
     }
     /// Matrix combining location and rotation of the bone (head position, direction and roll), in armature space (does not include/support bone's length/size).
     pub fn set_matrix(&self, v: [[f32; 4]; 4]) -> PyResult<()> {
-        self.bound().setattr("matrix", v)
+        self.bound().setattr(intern!(self.bound().py(), "matrix"), v)
     }
     /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.
     pub fn bl_system_properties_get(
@@ -1370,9 +1371,9 @@ impl<'py> EditBone<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = do_create {
-            kwargs.set_item("do_create", v)?;
+            kwargs.set_item(intern!(py, "do_create"), v)?;
         }
-        let result = self.bound().call_method("bl_system_properties_get", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "bl_system_properties_get"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Align the bone to a local-space roll so the Z axis points in the direction of the vector given.
@@ -1385,7 +1386,7 @@ impl<'py> EditBone<'py> {
         let args = (
             vector,
         );
-        let result = self.bound().call_method("align_roll", args, None)?;
+        let result = self.bound().call_method(intern!(py, "align_roll"), args, None)?;
         Ok(())
     }
 }

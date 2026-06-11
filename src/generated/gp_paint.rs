@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,11 +22,11 @@ impl<'py> IsPaint<'py> for GpPaint<'py> {}
 impl<'py> GpPaint<'py> {
     /// Paint Mode.
     pub fn get_color_mode(&self) -> PyResult<GpPaintColorMode> {
-        let x = self.bound().getattr("color_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_mode"))?;
         x.extract()
     }
     /// Paint Mode.
     pub fn set_color_mode(&self, v: GpPaintColorMode) -> PyResult<()> {
-        self.bound().setattr("color_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_mode"), v)
     }
 }

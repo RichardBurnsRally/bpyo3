@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -178,53 +179,53 @@ bpy_struct!(
 impl<'py> MeshEdge<'py> {
     /// Vertex indices.
     pub fn get_vertices(&self) -> PyResult<[i32; 2]> {
-        let x = self.bound().getattr("vertices")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertices"))?;
         x.extract()
     }
     /// Vertex indices.
     pub fn set_vertices(&self, v: [i32; 2]) -> PyResult<()> {
-        self.bound().setattr("vertices", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertices"), v)
     }
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     pub fn get_hide(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide"))?;
         x.extract()
     }
     pub fn set_hide(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide"), v)
     }
     /// Seam edge for UV unwrapping.
     pub fn get_use_seam(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_seam")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_seam"))?;
         x.extract()
     }
     /// Seam edge for UV unwrapping.
     pub fn set_use_seam(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_seam", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_seam"), v)
     }
     /// Sharp edge for shading.
     pub fn get_use_edge_sharp(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_edge_sharp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_edge_sharp"))?;
         x.extract()
     }
     /// Sharp edge for shading.
     pub fn set_use_edge_sharp(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_edge_sharp", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_edge_sharp"), v)
     }
     /// Edge is not connected to any faces.
     pub fn get_is_loose(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_loose")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_loose"))?;
         x.extract()
     }
     /// Index of this edge.
     pub fn get_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "index"))?;
         x.extract()
     }
 }

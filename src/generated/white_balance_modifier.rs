@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,18 +23,18 @@ impl<'py> IsStripModifier<'py> for WhiteBalanceModifier<'py> {}
 impl<'py> WhiteBalanceModifier<'py> {
     /// This color defines white in the strip.
     pub fn get_white_value(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("white_value")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "white_value"))?;
         x.extract()
     }
     /// This color defines white in the strip.
     pub fn set_white_value(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("white_value", v)
+        self.bound().setattr(intern!(self.bound().py(), "white_value"), v)
     }
     pub fn get_open_mask_input_panel(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("open_mask_input_panel")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "open_mask_input_panel"))?;
         x.extract()
     }
     pub fn set_open_mask_input_panel(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("open_mask_input_panel", v)
+        self.bound().setattr(intern!(self.bound().py(), "open_mask_input_panel"), v)
     }
 }

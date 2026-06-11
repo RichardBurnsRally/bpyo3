@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,110 +22,110 @@ bpy_struct!(
 impl<'py> FreestyleSettings<'py> {
     /// A list of style modules (to be applied from top to bottom).
     pub fn get_modules(&self) -> PyResult<FreestyleModules<'py>> {
-        let x = self.bound().getattr("modules")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "modules"))?;
         x.extract()
     }
     /// Select the Freestyle control mode.
     pub fn get_mode(&self) -> PyResult<FreestyleSettingsMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// Select the Freestyle control mode.
     pub fn set_mode(&self, v: FreestyleSettingsMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
     /// If enabled, out-of-view edges are ignored.
     pub fn get_use_culling(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_culling")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_culling"))?;
         x.extract()
     }
     /// If enabled, out-of-view edges are ignored.
     pub fn set_use_culling(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_culling", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_culling"), v)
     }
     /// Enable suggestive contours.
     pub fn get_use_suggestive_contours(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_suggestive_contours")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_suggestive_contours"))?;
         x.extract()
     }
     /// Enable suggestive contours.
     pub fn set_use_suggestive_contours(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_suggestive_contours", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_suggestive_contours"), v)
     }
     /// Enable ridges and valleys.
     pub fn get_use_ridges_and_valleys(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_ridges_and_valleys")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_ridges_and_valleys"))?;
         x.extract()
     }
     /// Enable ridges and valleys.
     pub fn set_use_ridges_and_valleys(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_ridges_and_valleys", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_ridges_and_valleys"), v)
     }
     /// Enable material boundaries.
     pub fn get_use_material_boundaries(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_material_boundaries")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_material_boundaries"))?;
         x.extract()
     }
     /// Enable material boundaries.
     pub fn set_use_material_boundaries(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_material_boundaries", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_material_boundaries"), v)
     }
     /// Take face smoothness into account in view map calculation.
     pub fn get_use_smoothness(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_smoothness")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_smoothness"))?;
         x.extract()
     }
     /// Take face smoothness into account in view map calculation.
     pub fn set_use_smoothness(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_smoothness", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_smoothness"), v)
     }
     /// Keep the computed view map and avoid recalculating it if mesh geometry is unchanged.
     pub fn get_use_view_map_cache(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_view_map_cache")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_view_map_cache"))?;
         x.extract()
     }
     /// Keep the computed view map and avoid recalculating it if mesh geometry is unchanged.
     pub fn set_use_view_map_cache(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_view_map_cache", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_view_map_cache"), v)
     }
     /// Renders Freestyle output to a separate pass instead of overlaying it on the Combined pass.
     pub fn get_as_render_pass(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("as_render_pass")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "as_render_pass"))?;
         x.extract()
     }
     /// Renders Freestyle output to a separate pass instead of overlaying it on the Combined pass.
     pub fn set_as_render_pass(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("as_render_pass", v)
+        self.bound().setattr(intern!(self.bound().py(), "as_render_pass"), v)
     }
     /// Sphere radius for computing curvatures.
     pub fn get_sphere_radius(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("sphere_radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sphere_radius"))?;
         x.extract()
     }
     /// Sphere radius for computing curvatures.
     pub fn set_sphere_radius(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("sphere_radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "sphere_radius"), v)
     }
     /// Kr derivative epsilon for computing suggestive contours.
     pub fn get_kr_derivative_epsilon(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("kr_derivative_epsilon")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "kr_derivative_epsilon"))?;
         x.extract()
     }
     /// Kr derivative epsilon for computing suggestive contours.
     pub fn set_kr_derivative_epsilon(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("kr_derivative_epsilon", v)
+        self.bound().setattr(intern!(self.bound().py(), "kr_derivative_epsilon"), v)
     }
     /// Angular threshold for detecting crease edges.
     pub fn get_crease_angle(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("crease_angle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "crease_angle"))?;
         x.extract()
     }
     /// Angular threshold for detecting crease edges.
     pub fn set_crease_angle(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("crease_angle", v)
+        self.bound().setattr(intern!(self.bound().py(), "crease_angle"), v)
     }
     pub fn get_linesets(&self) -> PyResult<Linesets<'py>> {
-        let x = self.bound().getattr("linesets")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "linesets"))?;
         x.extract()
     }
 }

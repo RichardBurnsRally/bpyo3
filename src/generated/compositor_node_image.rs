@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,79 +24,79 @@ impl<'py> IsNodeInternal<'py> for CompositorNodeImage<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeImage<'py> {}
 impl<'py> CompositorNodeImage<'py> {
     pub fn get_image(&self) -> PyResult<Option<Image<'py>>> {
-        let x = self.bound().getattr("image")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "image"))?;
         x.extract()
     }
     pub fn set_image(&self, v: Option<&Image<'py>>) -> PyResult<()> {
-        self.bound().setattr("image", v)
+        self.bound().setattr(intern!(self.bound().py(), "image"), v)
     }
     /// Number of images of a movie to use.
     pub fn get_frame_duration(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_duration")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_duration"))?;
         x.extract()
     }
     /// Number of images of a movie to use.
     pub fn set_frame_duration(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_duration", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_duration"), v)
     }
     /// Global starting frame of the movie/sequence, assuming first picture has a #1.
     pub fn get_frame_start(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_start"))?;
         x.extract()
     }
     /// Global starting frame of the movie/sequence, assuming first picture has a #1.
     pub fn set_frame_start(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_start"), v)
     }
     /// Offset the number of the frame to use in the animation.
     pub fn get_frame_offset(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_offset"))?;
         x.extract()
     }
     /// Offset the number of the frame to use in the animation.
     pub fn set_frame_offset(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("frame_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_offset"), v)
     }
     /// Cycle the images in the movie.
     pub fn get_use_cyclic(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_cyclic")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_cyclic"))?;
         x.extract()
     }
     /// Cycle the images in the movie.
     pub fn set_use_cyclic(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_cyclic", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_cyclic"), v)
     }
     /// Always refresh image on frame changes.
     pub fn get_use_auto_refresh(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_auto_refresh")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_auto_refresh"))?;
         x.extract()
     }
     /// Always refresh image on frame changes.
     pub fn set_use_auto_refresh(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_auto_refresh", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_auto_refresh"), v)
     }
     pub fn get_layer(&self) -> PyResult<CompositorNodeImageLayer> {
-        let x = self.bound().getattr("layer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "layer"))?;
         x.extract()
     }
     pub fn set_layer(&self, v: CompositorNodeImageLayer) -> PyResult<()> {
-        self.bound().setattr("layer", v)
+        self.bound().setattr(intern!(self.bound().py(), "layer"), v)
     }
     /// True if this image has any named layer.
     pub fn get_has_layers(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("has_layers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_layers"))?;
         x.extract()
     }
     pub fn get_view(&self) -> PyResult<CompositorNodeImageView> {
-        let x = self.bound().getattr("view")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "view"))?;
         x.extract()
     }
     pub fn set_view(&self, v: CompositorNodeImageView) -> PyResult<()> {
-        self.bound().setattr("view", v)
+        self.bound().setattr(intern!(self.bound().py(), "view"), v)
     }
     /// True if this image has multiple views.
     pub fn get_has_views(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("has_views")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_views"))?;
         x.extract()
     }
     pub fn update(
@@ -105,7 +106,7 @@ impl<'py> CompositorNodeImage<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
 }

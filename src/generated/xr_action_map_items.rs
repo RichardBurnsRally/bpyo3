@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -31,7 +32,7 @@ impl<'py> XrActionMapItems<'py> {
             name,
             replace_existing,
         );
-        let result = self.bound().call_method("new", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new"), args, None)?;
         Ok(result.extract()?)
     }
     /// new_from_item.
@@ -44,7 +45,7 @@ impl<'py> XrActionMapItems<'py> {
         let args = (
             item,
         );
-        let result = self.bound().call_method("new_from_item", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new_from_item"), args, None)?;
         Ok(result.extract()?)
     }
     /// remove.
@@ -57,7 +58,7 @@ impl<'py> XrActionMapItems<'py> {
         let args = (
             item,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
     /// find.
@@ -70,7 +71,7 @@ impl<'py> XrActionMapItems<'py> {
         let args = (
             name,
         );
-        let result = self.bound().call_method("find", args, None)?;
+        let result = self.bound().call_method(intern!(py, "find"), args, None)?;
         Ok(result.extract()?)
     }
 }

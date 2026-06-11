@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -77,36 +78,36 @@ impl<'py> IsAttribute<'py> for Attribute<'py> {}
 pub trait IsAttribute<'py>: BpyStruct<'py> {
     /// Name of the Attribute.
     fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Name of the Attribute.
     fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Type of data stored in attribute.
     fn get_data_type(&self) -> PyResult<AttributeTypeItems> {
-        let x = self.bound().getattr("data_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "data_type"))?;
         x.extract()
     }
     /// Method used to store the data.
     fn get_storage_type(&self) -> PyResult<AttributeStorageType> {
-        let x = self.bound().getattr("storage_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "storage_type"))?;
         x.extract()
     }
     /// Domain of the Attribute.
     fn get_domain(&self) -> PyResult<AttributeDomainItems> {
-        let x = self.bound().getattr("domain")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "domain"))?;
         x.extract()
     }
     /// The attribute is meant for internal use by Blender.
     fn get_is_internal(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_internal")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_internal"))?;
         x.extract()
     }
     /// Whether the attribute can be removed or renamed.
     fn get_is_required(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_required")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_required"))?;
         x.extract()
     }
 }

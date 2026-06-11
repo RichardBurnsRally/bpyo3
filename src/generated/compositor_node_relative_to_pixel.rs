@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,21 +25,21 @@ impl<'py> IsNode<'py> for CompositorNodeRelativeToPixel<'py> {}
 impl<'py> CompositorNodeRelativeToPixel<'py> {
     /// The type of data.
     pub fn get_data_type(&self) -> PyResult<CompositorNodeRelativeToPixelDataType> {
-        let x = self.bound().getattr("data_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "data_type"))?;
         x.extract()
     }
     /// The type of data.
     pub fn set_data_type(&self, v: CompositorNodeRelativeToPixelDataType) -> PyResult<()> {
-        self.bound().setattr("data_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "data_type"), v)
     }
     /// Defines the dimension of the image that the relative value is in reference to.
     pub fn get_reference_dimension(&self) -> PyResult<CompositorNodeRelativeToPixelReferenceDimension> {
-        let x = self.bound().getattr("reference_dimension")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "reference_dimension"))?;
         x.extract()
     }
     /// Defines the dimension of the image that the relative value is in reference to.
     pub fn set_reference_dimension(&self, v: CompositorNodeRelativeToPixelReferenceDimension) -> PyResult<()> {
-        self.bound().setattr("reference_dimension", v)
+        self.bound().setattr(intern!(self.bound().py(), "reference_dimension"), v)
     }
     pub fn update(
         &self,
@@ -47,7 +48,7 @@ impl<'py> CompositorNodeRelativeToPixel<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
 }

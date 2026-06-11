@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,18 +24,18 @@ impl<'py> IsNodeInternal<'py> for CompositorNodeRLayers<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeRLayers<'py> {}
 impl<'py> CompositorNodeRLayers<'py> {
     pub fn get_scene(&self) -> PyResult<Option<Scene<'py>>> {
-        let x = self.bound().getattr("scene")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scene"))?;
         x.extract()
     }
     pub fn set_scene(&self, v: Option<&Scene<'py>>) -> PyResult<()> {
-        self.bound().setattr("scene", v)
+        self.bound().setattr(intern!(self.bound().py(), "scene"), v)
     }
     pub fn get_layer(&self) -> PyResult<CompositorNodeRLayersLayer> {
-        let x = self.bound().getattr("layer")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "layer"))?;
         x.extract()
     }
     pub fn set_layer(&self, v: CompositorNodeRLayersLayer) -> PyResult<()> {
-        self.bound().setattr("layer", v)
+        self.bound().setattr(intern!(self.bound().py(), "layer"), v)
     }
     pub fn update(
         &self,
@@ -43,7 +44,7 @@ impl<'py> CompositorNodeRLayers<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
 }

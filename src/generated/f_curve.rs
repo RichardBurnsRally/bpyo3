@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -208,16 +209,16 @@ bpy_struct!(
 impl<'py> FCurve<'py> {
     /// Method used for evaluating value of F-Curve outside first and last keyframes.
     pub fn get_extrapolation(&self) -> PyResult<FCurveExtrapolation> {
-        let x = self.bound().getattr("extrapolation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "extrapolation"))?;
         x.extract()
     }
     /// Method used for evaluating value of F-Curve outside first and last keyframes.
     pub fn set_extrapolation(&self, v: FCurveExtrapolation) -> PyResult<()> {
-        self.bound().setattr("extrapolation", v)
+        self.bound().setattr(intern!(self.bound().py(), "extrapolation"), v)
     }
     /// Channel Driver (only set for Driver F-Curves).
     pub fn get_driver(&self) -> PyResult<Driver<'py>> {
-        let x = self.bound().getattr("driver")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "driver"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.driver: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -225,121 +226,121 @@ impl<'py> FCurve<'py> {
     }
     /// Action Group that this F-Curve belongs to.
     pub fn get_group(&self) -> PyResult<Option<ActionGroup<'py>>> {
-        let x = self.bound().getattr("group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "group"))?;
         x.extract()
     }
     /// Action Group that this F-Curve belongs to.
     pub fn set_group(&self, v: Option<&ActionGroup<'py>>) -> PyResult<()> {
-        self.bound().setattr("group", v)
+        self.bound().setattr(intern!(self.bound().py(), "group"), v)
     }
     /// RNA Path to property affected by F-Curve.
     pub fn get_data_path(&self) -> PyResult<String> {
-        let x = self.bound().getattr("data_path")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "data_path"))?;
         x.extract()
     }
     /// RNA Path to property affected by F-Curve.
     pub fn set_data_path(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("data_path", v)
+        self.bound().setattr(intern!(self.bound().py(), "data_path"), v)
     }
     /// Index to the specific property affected by F-Curve if applicable.
     pub fn get_array_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("array_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "array_index"))?;
         x.extract()
     }
     /// Index to the specific property affected by F-Curve if applicable.
     pub fn set_array_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("array_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "array_index"), v)
     }
     /// Method used to determine color of F-Curve in Graph Editor.
     pub fn get_color_mode(&self) -> PyResult<FCurveColorMode> {
-        let x = self.bound().getattr("color_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_mode"))?;
         x.extract()
     }
     /// Method used to determine color of F-Curve in Graph Editor.
     pub fn set_color_mode(&self, v: FCurveColorMode) -> PyResult<()> {
-        self.bound().setattr("color_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "color_mode"), v)
     }
     /// Color of the F-Curve in the Graph Editor.
     pub fn get_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color"))?;
         x.extract()
     }
     /// Color of the F-Curve in the Graph Editor.
     pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("color", v)
+        self.bound().setattr(intern!(self.bound().py(), "color"), v)
     }
     /// F-Curve is selected for editing.
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     /// F-Curve is selected for editing.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     /// F-Curve's settings cannot be edited.
     pub fn get_lock(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock"))?;
         x.extract()
     }
     /// F-Curve's settings cannot be edited.
     pub fn set_lock(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock"), v)
     }
     /// Disable F-Curve evaluation.
     pub fn get_mute(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("mute")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mute"))?;
         x.extract()
     }
     /// Disable F-Curve evaluation.
     pub fn set_mute(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("mute", v)
+        self.bound().setattr(intern!(self.bound().py(), "mute"), v)
     }
     /// F-Curve and its keyframes are hidden in the Graph Editor graphs.
     pub fn get_hide(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide"))?;
         x.extract()
     }
     /// F-Curve and its keyframes are hidden in the Graph Editor graphs.
     pub fn set_hide(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide"), v)
     }
     /// Algorithm used to compute automatic handles.
     pub fn get_auto_smoothing(&self) -> PyResult<FcurveAutoSmoothingItems> {
-        let x = self.bound().getattr("auto_smoothing")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "auto_smoothing"))?;
         x.extract()
     }
     /// Algorithm used to compute automatic handles.
     pub fn set_auto_smoothing(&self, v: FcurveAutoSmoothingItems) -> PyResult<()> {
-        self.bound().setattr("auto_smoothing", v)
+        self.bound().setattr(intern!(self.bound().py(), "auto_smoothing"), v)
     }
     /// False when F-Curve could not be evaluated in past, so should be skipped when evaluating.
     pub fn get_is_valid(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_valid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_valid"))?;
         x.extract()
     }
     /// False when F-Curve could not be evaluated in past, so should be skipped when evaluating.
     pub fn set_is_valid(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_valid", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_valid"), v)
     }
     /// True if the curve contributes no animation due to lack of keyframes or useful modifiers, and should be deleted.
     pub fn get_is_empty(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_empty")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_empty"))?;
         x.extract()
     }
     /// Sampled animation data.
     pub fn get_sampled_points(&self) -> PyResult<BpyPropCollection<'py, FCurveSample<'py>>> {
-        let x = self.bound().getattr("sampled_points")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sampled_points"))?;
         x.extract()
     }
     /// User-editable keyframes.
     pub fn get_keyframe_points(&self) -> PyResult<FCurveKeyframePoints<'py>> {
-        let x = self.bound().getattr("keyframe_points")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "keyframe_points"))?;
         x.extract()
     }
     /// Modifiers affecting the shape of the F-Curve.
     pub fn get_modifiers(&self) -> PyResult<FCurveModifiers<'py>> {
-        let x = self.bound().getattr("modifiers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "modifiers"))?;
         x.extract()
     }
     /// Evaluate F-Curve.
@@ -352,7 +353,7 @@ impl<'py> FCurve<'py> {
         let args = (
             frame,
         );
-        let result = self.bound().call_method("evaluate", args, None)?;
+        let result = self.bound().call_method(intern!(py, "evaluate"), args, None)?;
         Ok(result.extract()?)
     }
     /// Ensure keyframes are sorted in chronological order and handles are set correctly.
@@ -363,7 +364,7 @@ impl<'py> FCurve<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
     /// Get the time extents for F-Curve.
@@ -374,7 +375,7 @@ impl<'py> FCurve<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("range", args, None)?;
+        let result = self.bound().call_method(intern!(py, "range"), args, None)?;
         Ok(result.extract()?)
     }
     /// Update FCurve flags set automatically from affected property (currently, integer/discrete flags set when the property is not a float).
@@ -387,7 +388,7 @@ impl<'py> FCurve<'py> {
         let args = (
             data,
         );
-        let result = self.bound().call_method("update_autoflags", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update_autoflags"), args, None)?;
         Ok(())
     }
     /// Convert current FCurve from keyframes to sample points, if necessary.
@@ -402,7 +403,7 @@ impl<'py> FCurve<'py> {
             start,
             end,
         );
-        let result = self.bound().call_method("convert_to_samples", args, None)?;
+        let result = self.bound().call_method(intern!(py, "convert_to_samples"), args, None)?;
         Ok(())
     }
     /// Convert current FCurve from sample points to keyframes (linear interpolation), if necessary.
@@ -417,7 +418,7 @@ impl<'py> FCurve<'py> {
             start,
             end,
         );
-        let result = self.bound().call_method("convert_to_keyframes", args, None)?;
+        let result = self.bound().call_method(intern!(py, "convert_to_keyframes"), args, None)?;
         Ok(())
     }
     /// Place keys at even intervals on the existing curve..
@@ -436,12 +437,12 @@ impl<'py> FCurve<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = step {
-            kwargs.set_item("step", v)?;
+            kwargs.set_item(intern!(py, "step"), v)?;
         }
         if let Some(v) = remove {
-            kwargs.set_item("remove", v)?;
+            kwargs.set_item(intern!(py, "remove"), v)?;
         }
-        let result = self.bound().call_method("bake", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "bake"), args, Some(&kwargs))?;
         Ok(())
     }
 }

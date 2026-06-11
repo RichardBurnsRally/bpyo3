@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,7 +21,7 @@ bpy_struct!(
 );
 impl<'py> GPencilSculptSettings<'py> {
     pub fn get_guide(&self) -> PyResult<GPencilSculptGuide<'py>> {
-        let x = self.bound().getattr("guide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "guide"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.guide: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -28,79 +29,79 @@ impl<'py> GPencilSculptSettings<'py> {
     }
     /// Use falloff effect when edit in multiframe mode to compute brush effect by frame.
     pub fn get_use_multiframe_falloff(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_multiframe_falloff")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_multiframe_falloff"))?;
         x.extract()
     }
     /// Use falloff effect when edit in multiframe mode to compute brush effect by frame.
     pub fn set_use_multiframe_falloff(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_multiframe_falloff", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_multiframe_falloff"), v)
     }
     /// Use curve to define primitive stroke thickness.
     pub fn get_use_thickness_curve(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_thickness_curve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_thickness_curve"))?;
         x.extract()
     }
     /// Use curve to define primitive stroke thickness.
     pub fn set_use_thickness_curve(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_thickness_curve", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_thickness_curve"), v)
     }
     /// Scale the stroke thickness when transforming strokes.
     pub fn get_use_scale_thickness(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_scale_thickness")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_scale_thickness"))?;
         x.extract()
     }
     /// Scale the stroke thickness when transforming strokes.
     pub fn set_use_scale_thickness(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_scale_thickness", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_scale_thickness"), v)
     }
     /// Affect only strokes below the cursor.
     pub fn get_use_automasking_stroke(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_automasking_stroke")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_automasking_stroke"))?;
         x.extract()
     }
     /// Affect only strokes below the cursor.
     pub fn set_use_automasking_stroke(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_automasking_stroke", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_automasking_stroke"), v)
     }
     /// Affect only strokes below the cursor.
     pub fn get_use_automasking_layer_stroke(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_automasking_layer_stroke")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_automasking_layer_stroke"))?;
         x.extract()
     }
     /// Affect only strokes below the cursor.
     pub fn set_use_automasking_layer_stroke(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_automasking_layer_stroke", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_automasking_layer_stroke"), v)
     }
     /// Affect only strokes below the cursor.
     pub fn get_use_automasking_material_stroke(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_automasking_material_stroke")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_automasking_material_stroke"))?;
         x.extract()
     }
     /// Affect only strokes below the cursor.
     pub fn set_use_automasking_material_stroke(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_automasking_material_stroke", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_automasking_material_stroke"), v)
     }
     /// Affect only the Active Layer.
     pub fn get_use_automasking_layer_active(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_automasking_layer_active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_automasking_layer_active"))?;
         x.extract()
     }
     /// Affect only the Active Layer.
     pub fn set_use_automasking_layer_active(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_automasking_layer_active", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_automasking_layer_active"), v)
     }
     /// Affect only the Active Material.
     pub fn get_use_automasking_material_active(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_automasking_material_active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_automasking_material_active"))?;
         x.extract()
     }
     /// Affect only the Active Material.
     pub fn set_use_automasking_material_active(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_automasking_material_active", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_automasking_material_active"), v)
     }
     /// Custom curve to control falloff of brush effect by Grease Pencil frames.
     pub fn get_multiframe_falloff_curve(&self) -> PyResult<CurveMapping<'py>> {
-        let x = self.bound().getattr("multiframe_falloff_curve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "multiframe_falloff_curve"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.multiframe_falloff_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -108,26 +109,26 @@ impl<'py> GPencilSculptSettings<'py> {
     }
     /// Custom curve to control primitive thickness.
     pub fn get_thickness_primitive_curve(&self) -> PyResult<CurveMapping<'py>> {
-        let x = self.bound().getattr("thickness_primitive_curve")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "thickness_primitive_curve"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.thickness_primitive_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_lock_axis(&self) -> PyResult<GPencilSculptSettingsLockAxis> {
-        let x = self.bound().getattr("lock_axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock_axis"))?;
         x.extract()
     }
     pub fn set_lock_axis(&self, v: GPencilSculptSettingsLockAxis) -> PyResult<()> {
-        self.bound().setattr("lock_axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock_axis"), v)
     }
     /// Threshold for stroke intersections.
     pub fn get_intersection_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("intersection_threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "intersection_threshold"))?;
         x.extract()
     }
     /// Threshold for stroke intersections.
     pub fn set_intersection_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("intersection_threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "intersection_threshold"), v)
     }
 }

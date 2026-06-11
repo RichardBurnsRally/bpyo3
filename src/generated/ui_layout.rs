@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -323,122 +324,122 @@ bpy_struct!(
 );
 impl<'py> UILayout<'py> {
     pub fn get_active(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     pub fn set_active(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("active", v)
+        self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
     /// When true, an operator button defined after this will be activated when pressing return(use with popup dialogs).
     pub fn get_active_default(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("active_default")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_default"))?;
         x.extract()
     }
     /// When true, an operator button defined after this will be activated when pressing return(use with popup dialogs).
     pub fn set_active_default(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("active_default", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_default"), v)
     }
     /// When true, buttons defined in popups will be activated on first display (use so you can type into a field without having to click on it first).
     pub fn get_activate_init(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("activate_init")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "activate_init"))?;
         x.extract()
     }
     /// When true, buttons defined in popups will be activated on first display (use so you can type into a field without having to click on it first).
     pub fn set_activate_init(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("activate_init", v)
+        self.bound().setattr(intern!(self.bound().py(), "activate_init"), v)
     }
     /// Typically set to 'INVOKE_REGION_WIN', except some cases in :class:`bpy.types.Menu` when it's set to 'EXEC_REGION_WIN'..
     pub fn get_operator_context(&self) -> PyResult<OperatorContextItems> {
-        let x = self.bound().getattr("operator_context")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "operator_context"))?;
         x.extract()
     }
     /// Typically set to 'INVOKE_REGION_WIN', except some cases in :class:`bpy.types.Menu` when it's set to 'EXEC_REGION_WIN'..
     pub fn set_operator_context(&self, v: OperatorContextItems) -> PyResult<()> {
-        self.bound().setattr("operator_context", v)
+        self.bound().setattr(intern!(self.bound().py(), "operator_context"), v)
     }
     /// When false, this (sub)layout is grayed out.
     pub fn get_enabled(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("enabled")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "enabled"))?;
         x.extract()
     }
     /// When false, this (sub)layout is grayed out.
     pub fn set_enabled(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("enabled", v)
+        self.bound().setattr(intern!(self.bound().py(), "enabled"), v)
     }
     pub fn get_alert(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("alert")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "alert"))?;
         x.extract()
     }
     pub fn set_alert(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("alert", v)
+        self.bound().setattr(intern!(self.bound().py(), "alert"), v)
     }
     pub fn get_alignment(&self) -> PyResult<UILayoutAlignment> {
-        let x = self.bound().getattr("alignment")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "alignment"))?;
         x.extract()
     }
     pub fn set_alignment(&self, v: UILayoutAlignment) -> PyResult<()> {
-        self.bound().setattr("alignment", v)
+        self.bound().setattr(intern!(self.bound().py(), "alignment"), v)
     }
     pub fn get_direction(&self) -> PyResult<UILayoutDirection> {
-        let x = self.bound().getattr("direction")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "direction"))?;
         x.extract()
     }
     /// Scale factor along the X for items in this (sub)layout.
     pub fn get_scale_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("scale_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scale_x"))?;
         x.extract()
     }
     /// Scale factor along the X for items in this (sub)layout.
     pub fn set_scale_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("scale_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "scale_x"), v)
     }
     /// Scale factor along the Y for items in this (sub)layout.
     pub fn get_scale_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("scale_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scale_y"))?;
         x.extract()
     }
     /// Scale factor along the Y for items in this (sub)layout.
     pub fn set_scale_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("scale_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "scale_y"), v)
     }
     /// Fixed size along the X for items in this (sub)layout.
     pub fn get_ui_units_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ui_units_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ui_units_x"))?;
         x.extract()
     }
     /// Fixed size along the X for items in this (sub)layout.
     pub fn set_ui_units_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ui_units_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "ui_units_x"), v)
     }
     /// Fixed size along the Y for items in this (sub)layout.
     pub fn get_ui_units_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ui_units_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ui_units_y"))?;
         x.extract()
     }
     /// Fixed size along the Y for items in this (sub)layout.
     pub fn set_ui_units_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ui_units_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "ui_units_y"), v)
     }
     pub fn get_emboss(&self) -> PyResult<UILayoutEmboss> {
-        let x = self.bound().getattr("emboss")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "emboss"))?;
         x.extract()
     }
     pub fn set_emboss(&self, v: UILayoutEmboss) -> PyResult<()> {
-        self.bound().setattr("emboss", v)
+        self.bound().setattr(intern!(self.bound().py(), "emboss"), v)
     }
     pub fn get_use_property_split(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_property_split")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_property_split"))?;
         x.extract()
     }
     pub fn set_use_property_split(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_property_split", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_property_split"), v)
     }
     pub fn get_use_property_decorate(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_property_decorate")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_property_decorate"))?;
         x.extract()
     }
     pub fn set_use_property_decorate(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_property_decorate", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_property_decorate"), v)
     }
     /// Sub-layout. Items placed in this sublayout are placed next to each other in a row..
     pub fn row(
@@ -451,18 +452,18 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.align {
-            kwargs.set_item("align", v)?;
+            kwargs.set_item(intern!(py, "align"), v)?;
         }
         if let Some(v) = args.heading {
-            kwargs.set_item("heading", v)?;
+            kwargs.set_item(intern!(py, "heading"), v)?;
         }
         if let Some(v) = args.heading_ctxt {
-            kwargs.set_item("heading_ctxt", v)?;
+            kwargs.set_item(intern!(py, "heading_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
-        let result = self.bound().call_method("row", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "row"), call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Sub-layout. Items placed in this sublayout are placed under each other in a column..
@@ -476,18 +477,18 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.align {
-            kwargs.set_item("align", v)?;
+            kwargs.set_item(intern!(py, "align"), v)?;
         }
         if let Some(v) = args.heading {
-            kwargs.set_item("heading", v)?;
+            kwargs.set_item(intern!(py, "heading"), v)?;
         }
         if let Some(v) = args.heading_ctxt {
-            kwargs.set_item("heading_ctxt", v)?;
+            kwargs.set_item(intern!(py, "heading_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
-        let result = self.bound().call_method("column", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "column"), call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Creates a collapsible panel. Whether it is open or closed is stored in the region using the given idname. This can only be used when the panel has the full width of the panel region available to it. So it can't be used in e.g. in a box or columns..
@@ -503,9 +504,9 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = default_closed {
-            kwargs.set_item("default_closed", v)?;
+            kwargs.set_item(intern!(py, "default_closed"), v)?;
         }
-        let result = self.bound().call_method("panel", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "panel"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Similar to ``.panel(...)`` but instead of storing whether it is open or closed in the region, it is stored in the provided boolean property. This should be used when multiple instances of the same panel can exist. For example one for every item in a collection property or list. This can only be used when the panel has the full width of the panel region available to it. So it can't be used in e.g. in a box or columns..
@@ -520,7 +521,7 @@ impl<'py> UILayout<'py> {
             data,
             property,
         );
-        let result = self.bound().call_method("panel_prop", args, None)?;
+        let result = self.bound().call_method(intern!(py, "panel_prop"), args, None)?;
         Ok(result.extract()?)
     }
     /// column_flow.
@@ -535,12 +536,12 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = columns {
-            kwargs.set_item("columns", v)?;
+            kwargs.set_item(intern!(py, "columns"), v)?;
         }
         if let Some(v) = align {
-            kwargs.set_item("align", v)?;
+            kwargs.set_item(intern!(py, "align"), v)?;
         }
-        let result = self.bound().call_method("column_flow", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "column_flow"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// grid_flow.
@@ -554,21 +555,21 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.row_major {
-            kwargs.set_item("row_major", v)?;
+            kwargs.set_item(intern!(py, "row_major"), v)?;
         }
         if let Some(v) = args.columns {
-            kwargs.set_item("columns", v)?;
+            kwargs.set_item(intern!(py, "columns"), v)?;
         }
         if let Some(v) = args.even_columns {
-            kwargs.set_item("even_columns", v)?;
+            kwargs.set_item(intern!(py, "even_columns"), v)?;
         }
         if let Some(v) = args.even_rows {
-            kwargs.set_item("even_rows", v)?;
+            kwargs.set_item(intern!(py, "even_rows"), v)?;
         }
         if let Some(v) = args.align {
-            kwargs.set_item("align", v)?;
+            kwargs.set_item(intern!(py, "align"), v)?;
         }
-        let result = self.bound().call_method("grid_flow", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "grid_flow"), call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Sublayout (items placed in this sublayout are placed under each other in a column and are surrounded by a box).
@@ -579,7 +580,7 @@ impl<'py> UILayout<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("box", args, None)?;
+        let result = self.bound().call_method(intern!(py, "box"), args, None)?;
         Ok(result.extract()?)
     }
     /// split.
@@ -594,12 +595,12 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = factor {
-            kwargs.set_item("factor", v)?;
+            kwargs.set_item(intern!(py, "factor"), v)?;
         }
         if let Some(v) = align {
-            kwargs.set_item("align", v)?;
+            kwargs.set_item(intern!(py, "align"), v)?;
         }
-        let result = self.bound().call_method("split", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "split"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Sublayout. Items placed in this sublayout are placed in a radial fashion around the menu center)..
@@ -610,7 +611,7 @@ impl<'py> UILayout<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("menu_pie", args, None)?;
+        let result = self.bound().call_method(intern!(py, "menu_pie"), args, None)?;
         Ok(result.extract()?)
     }
     /// Item. Exposes an RNA item and places it into the layout..
@@ -628,51 +629,51 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.text {
-            kwargs.set_item("text", v)?;
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
-            kwargs.set_item("text_ctxt", v)?;
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
         if let Some(v) = args.icon {
-            kwargs.set_item("icon", v)?;
+            kwargs.set_item(intern!(py, "icon"), v)?;
         }
         if let Some(v) = args.placeholder {
-            kwargs.set_item("placeholder", v)?;
+            kwargs.set_item(intern!(py, "placeholder"), v)?;
         }
         if let Some(v) = args.expand {
-            kwargs.set_item("expand", v)?;
+            kwargs.set_item(intern!(py, "expand"), v)?;
         }
         if let Some(v) = args.slider {
-            kwargs.set_item("slider", v)?;
+            kwargs.set_item(intern!(py, "slider"), v)?;
         }
         if let Some(v) = args.toggle {
-            kwargs.set_item("toggle", v)?;
+            kwargs.set_item(intern!(py, "toggle"), v)?;
         }
         if let Some(v) = args.icon_only {
-            kwargs.set_item("icon_only", v)?;
+            kwargs.set_item(intern!(py, "icon_only"), v)?;
         }
         if let Some(v) = args.event {
-            kwargs.set_item("event", v)?;
+            kwargs.set_item(intern!(py, "event"), v)?;
         }
         if let Some(v) = args.full_event {
-            kwargs.set_item("full_event", v)?;
+            kwargs.set_item(intern!(py, "full_event"), v)?;
         }
         if let Some(v) = args.emboss {
-            kwargs.set_item("emboss", v)?;
+            kwargs.set_item(intern!(py, "emboss"), v)?;
         }
         if let Some(v) = args.index {
-            kwargs.set_item("index", v)?;
+            kwargs.set_item(intern!(py, "index"), v)?;
         }
         if let Some(v) = args.icon_value {
-            kwargs.set_item("icon_value", v)?;
+            kwargs.set_item(intern!(py, "icon_value"), v)?;
         }
         if let Some(v) = args.invert_checkbox {
-            kwargs.set_item("invert_checkbox", v)?;
+            kwargs.set_item(intern!(py, "invert_checkbox"), v)?;
         }
-        let result = self.bound().call_method("prop", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "prop"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// props_enum.
@@ -687,7 +688,7 @@ impl<'py> UILayout<'py> {
             data,
             property,
         );
-        let result = self.bound().call_method("props_enum", args, None)?;
+        let result = self.bound().call_method(intern!(py, "props_enum"), args, None)?;
         Ok(())
     }
     /// prop_menu_enum.
@@ -705,18 +706,18 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.text {
-            kwargs.set_item("text", v)?;
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
-            kwargs.set_item("text_ctxt", v)?;
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
         if let Some(v) = args.icon {
-            kwargs.set_item("icon", v)?;
+            kwargs.set_item(intern!(py, "icon"), v)?;
         }
-        let result = self.bound().call_method("prop_menu_enum", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "prop_menu_enum"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// prop_with_popover.
@@ -736,21 +737,21 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.text {
-            kwargs.set_item("text", v)?;
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
-            kwargs.set_item("text_ctxt", v)?;
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
         if let Some(v) = args.icon {
-            kwargs.set_item("icon", v)?;
+            kwargs.set_item(intern!(py, "icon"), v)?;
         }
         if let Some(v) = args.icon_only {
-            kwargs.set_item("icon_only", v)?;
+            kwargs.set_item(intern!(py, "icon_only"), v)?;
         }
-        let result = self.bound().call_method("prop_with_popover", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "prop_with_popover"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// prop_with_menu.
@@ -770,21 +771,21 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.text {
-            kwargs.set_item("text", v)?;
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
-            kwargs.set_item("text_ctxt", v)?;
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
         if let Some(v) = args.icon {
-            kwargs.set_item("icon", v)?;
+            kwargs.set_item(intern!(py, "icon"), v)?;
         }
         if let Some(v) = args.icon_only {
-            kwargs.set_item("icon_only", v)?;
+            kwargs.set_item(intern!(py, "icon_only"), v)?;
         }
-        let result = self.bound().call_method("prop_with_menu", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "prop_with_menu"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// prop_tabs_enum.
@@ -802,15 +803,15 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.data_highlight {
-            kwargs.set_item("data_highlight", v)?;
+            kwargs.set_item(intern!(py, "data_highlight"), v)?;
         }
         if let Some(v) = args.property_highlight {
-            kwargs.set_item("property_highlight", v)?;
+            kwargs.set_item(intern!(py, "property_highlight"), v)?;
         }
         if let Some(v) = args.icon_only {
-            kwargs.set_item("icon_only", v)?;
+            kwargs.set_item(intern!(py, "icon_only"), v)?;
         }
-        let result = self.bound().call_method("prop_tabs_enum", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "prop_tabs_enum"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// prop_enum.
@@ -830,18 +831,18 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.text {
-            kwargs.set_item("text", v)?;
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
-            kwargs.set_item("text_ctxt", v)?;
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
         if let Some(v) = args.icon {
-            kwargs.set_item("icon", v)?;
+            kwargs.set_item(intern!(py, "icon"), v)?;
         }
-        let result = self.bound().call_method("prop_enum", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "prop_enum"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// prop_search.
@@ -863,24 +864,24 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.text {
-            kwargs.set_item("text", v)?;
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
-            kwargs.set_item("text_ctxt", v)?;
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
         if let Some(v) = args.icon {
-            kwargs.set_item("icon", v)?;
+            kwargs.set_item(intern!(py, "icon"), v)?;
         }
         if let Some(v) = args.results_are_suggestions {
-            kwargs.set_item("results_are_suggestions", v)?;
+            kwargs.set_item(intern!(py, "results_are_suggestions"), v)?;
         }
         if let Some(v) = args.item_search_property {
-            kwargs.set_item("item_search_property", v)?;
+            kwargs.set_item(intern!(py, "item_search_property"), v)?;
         }
-        let result = self.bound().call_method("prop_search", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "prop_search"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// prop_decorator.
@@ -898,9 +899,9 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = index {
-            kwargs.set_item("index", v)?;
+            kwargs.set_item(intern!(py, "index"), v)?;
         }
-        let result = self.bound().call_method("prop_decorator", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "prop_decorator"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Item. Places a button into the layout to call an Operator..
@@ -916,30 +917,30 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.text {
-            kwargs.set_item("text", v)?;
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
-            kwargs.set_item("text_ctxt", v)?;
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
         if let Some(v) = args.icon {
-            kwargs.set_item("icon", v)?;
+            kwargs.set_item(intern!(py, "icon"), v)?;
         }
         if let Some(v) = args.emboss {
-            kwargs.set_item("emboss", v)?;
+            kwargs.set_item(intern!(py, "emboss"), v)?;
         }
         if let Some(v) = args.depress {
-            kwargs.set_item("depress", v)?;
+            kwargs.set_item(intern!(py, "depress"), v)?;
         }
         if let Some(v) = args.icon_value {
-            kwargs.set_item("icon_value", v)?;
+            kwargs.set_item(intern!(py, "icon_value"), v)?;
         }
         if let Some(v) = args.search_weight {
-            kwargs.set_item("search_weight", v)?;
+            kwargs.set_item(intern!(py, "search_weight"), v)?;
         }
-        let result = self.bound().call_method("operator", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "operator"), call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Item. Places a button into the layout to call an Operator..
@@ -957,27 +958,27 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.text {
-            kwargs.set_item("text", v)?;
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
-            kwargs.set_item("text_ctxt", v)?;
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
         if let Some(v) = args.icon {
-            kwargs.set_item("icon", v)?;
+            kwargs.set_item(intern!(py, "icon"), v)?;
         }
         if let Some(v) = args.emboss {
-            kwargs.set_item("emboss", v)?;
+            kwargs.set_item(intern!(py, "emboss"), v)?;
         }
         if let Some(v) = args.depress {
-            kwargs.set_item("depress", v)?;
+            kwargs.set_item(intern!(py, "depress"), v)?;
         }
         if let Some(v) = args.icon_value {
-            kwargs.set_item("icon_value", v)?;
+            kwargs.set_item(intern!(py, "icon_value"), v)?;
         }
-        let result = self.bound().call_method("operator_menu_hold", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "operator_menu_hold"), call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// operator_enum.
@@ -995,9 +996,9 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = icon_only {
-            kwargs.set_item("icon_only", v)?;
+            kwargs.set_item(intern!(py, "icon_only"), v)?;
         }
-        let result = self.bound().call_method("operator_enum", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "operator_enum"), args, Some(&kwargs))?;
         Ok(())
     }
     /// operator_menu_enum.
@@ -1015,18 +1016,18 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.text {
-            kwargs.set_item("text", v)?;
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
-            kwargs.set_item("text_ctxt", v)?;
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
         if let Some(v) = args.icon {
-            kwargs.set_item("icon", v)?;
+            kwargs.set_item(intern!(py, "icon"), v)?;
         }
-        let result = self.bound().call_method("operator_menu_enum", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "operator_menu_enum"), call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Item. Displays text and/or icon in the layout..
@@ -1040,21 +1041,21 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.text {
-            kwargs.set_item("text", v)?;
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
-            kwargs.set_item("text_ctxt", v)?;
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
         if let Some(v) = args.icon {
-            kwargs.set_item("icon", v)?;
+            kwargs.set_item(intern!(py, "icon"), v)?;
         }
         if let Some(v) = args.icon_value {
-            kwargs.set_item("icon_value", v)?;
+            kwargs.set_item(intern!(py, "icon_value"), v)?;
         }
-        let result = self.bound().call_method("label", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "label"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// menu.
@@ -1070,21 +1071,21 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.text {
-            kwargs.set_item("text", v)?;
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
-            kwargs.set_item("text_ctxt", v)?;
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
         if let Some(v) = args.icon {
-            kwargs.set_item("icon", v)?;
+            kwargs.set_item(intern!(py, "icon"), v)?;
         }
         if let Some(v) = args.icon_value {
-            kwargs.set_item("icon_value", v)?;
+            kwargs.set_item(intern!(py, "icon_value"), v)?;
         }
-        let result = self.bound().call_method("menu", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "menu"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// menu_contents.
@@ -1097,7 +1098,7 @@ impl<'py> UILayout<'py> {
         let args = (
             menu,
         );
-        let result = self.bound().call_method("menu_contents", args, None)?;
+        let result = self.bound().call_method(intern!(py, "menu_contents"), args, None)?;
         Ok(())
     }
     /// popover.
@@ -1113,21 +1114,21 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.text {
-            kwargs.set_item("text", v)?;
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
-            kwargs.set_item("text_ctxt", v)?;
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
         if let Some(v) = args.icon {
-            kwargs.set_item("icon", v)?;
+            kwargs.set_item(intern!(py, "icon"), v)?;
         }
         if let Some(v) = args.icon_value {
-            kwargs.set_item("icon_value", v)?;
+            kwargs.set_item(intern!(py, "icon_value"), v)?;
         }
-        let result = self.bound().call_method("popover", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "popover"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// popover_group.
@@ -1146,7 +1147,7 @@ impl<'py> UILayout<'py> {
             context,
             category,
         );
-        let result = self.bound().call_method("popover_group", args, None)?;
+        let result = self.bound().call_method(intern!(py, "popover_group"), args, None)?;
         Ok(())
     }
     /// Item. Inserts empty space into the layout between items..
@@ -1161,12 +1162,12 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = factor {
-            kwargs.set_item("factor", v)?;
+            kwargs.set_item(intern!(py, "factor"), v)?;
         }
         if let Some(v) = type_ {
-            kwargs.set_item("type", v)?;
+            kwargs.set_item(intern!(py, "type"), v)?;
         }
-        let result = self.bound().call_method("separator", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "separator"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Item. Inserts horizontal spacing empty space into the layout between items..
@@ -1177,7 +1178,7 @@ impl<'py> UILayout<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("separator_spacer", args, None)?;
+        let result = self.bound().call_method(intern!(py, "separator_spacer"), args, None)?;
         Ok(())
     }
     /// Progress indicator.
@@ -1191,21 +1192,21 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.text {
-            kwargs.set_item("text", v)?;
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
-            kwargs.set_item("text_ctxt", v)?;
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
         if let Some(v) = args.factor {
-            kwargs.set_item("factor", v)?;
+            kwargs.set_item(intern!(py, "factor"), v)?;
         }
         if let Some(v) = args.type_ {
-            kwargs.set_item("type", v)?;
+            kwargs.set_item(intern!(py, "type"), v)?;
         }
-        let result = self.bound().call_method("progress", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "progress"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// context_pointer_set.
@@ -1220,7 +1221,7 @@ impl<'py> UILayout<'py> {
             name,
             data,
         );
-        let result = self.bound().call_method("context_pointer_set", args, None)?;
+        let result = self.bound().call_method(intern!(py, "context_pointer_set"), args, None)?;
         Ok(())
     }
     /// context_string_set.
@@ -1235,7 +1236,7 @@ impl<'py> UILayout<'py> {
             name,
             value,
         );
-        let result = self.bound().call_method("context_string_set", args, None)?;
+        let result = self.bound().call_method(intern!(py, "context_string_set"), args, None)?;
         Ok(())
     }
     /// Inserts common Space header UI (editor type selector).
@@ -1246,7 +1247,7 @@ impl<'py> UILayout<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("template_header", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_header"), args, None)?;
         Ok(())
     }
     /// template_ID.
@@ -1264,30 +1265,30 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.new {
-            kwargs.set_item("new", v)?;
+            kwargs.set_item(intern!(py, "new"), v)?;
         }
         if let Some(v) = args.open {
-            kwargs.set_item("open", v)?;
+            kwargs.set_item(intern!(py, "open"), v)?;
         }
         if let Some(v) = args.unlink {
-            kwargs.set_item("unlink", v)?;
+            kwargs.set_item(intern!(py, "unlink"), v)?;
         }
         if let Some(v) = args.filter {
-            kwargs.set_item("filter", v)?;
+            kwargs.set_item(intern!(py, "filter"), v)?;
         }
         if let Some(v) = args.live_icon {
-            kwargs.set_item("live_icon", v)?;
+            kwargs.set_item(intern!(py, "live_icon"), v)?;
         }
         if let Some(v) = args.text {
-            kwargs.set_item("text", v)?;
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
-            kwargs.set_item("text_ctxt", v)?;
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
-        let result = self.bound().call_method("template_ID", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_ID"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// template_ID_preview.
@@ -1305,27 +1306,27 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.new {
-            kwargs.set_item("new", v)?;
+            kwargs.set_item(intern!(py, "new"), v)?;
         }
         if let Some(v) = args.open {
-            kwargs.set_item("open", v)?;
+            kwargs.set_item(intern!(py, "open"), v)?;
         }
         if let Some(v) = args.unlink {
-            kwargs.set_item("unlink", v)?;
+            kwargs.set_item(intern!(py, "unlink"), v)?;
         }
         if let Some(v) = args.rows {
-            kwargs.set_item("rows", v)?;
+            kwargs.set_item(intern!(py, "rows"), v)?;
         }
         if let Some(v) = args.cols {
-            kwargs.set_item("cols", v)?;
+            kwargs.set_item(intern!(py, "cols"), v)?;
         }
         if let Some(v) = args.filter {
-            kwargs.set_item("filter", v)?;
+            kwargs.set_item(intern!(py, "filter"), v)?;
         }
         if let Some(v) = args.hide_buttons {
-            kwargs.set_item("hide_buttons", v)?;
+            kwargs.set_item(intern!(py, "hide_buttons"), v)?;
         }
-        let result = self.bound().call_method("template_ID_preview", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_ID_preview"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// Insert a readonly Matrix UI. The UI displays the matrix components - translation, rotation and scale. The **property** argument must be the identifier of an existing 4x4 float vector property of subtype 'MATRIX'..
@@ -1340,7 +1341,7 @@ impl<'py> UILayout<'py> {
             data,
             property,
         );
-        let result = self.bound().call_method("template_matrix", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_matrix"), args, None)?;
         Ok(())
     }
     /// template_any_ID.
@@ -1360,15 +1361,15 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.text {
-            kwargs.set_item("text", v)?;
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
-            kwargs.set_item("text_ctxt", v)?;
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
-        let result = self.bound().call_method("template_any_ID", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_any_ID"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// template_ID_tabs.
@@ -1386,15 +1387,15 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.new {
-            kwargs.set_item("new", v)?;
+            kwargs.set_item(intern!(py, "new"), v)?;
         }
         if let Some(v) = args.menu {
-            kwargs.set_item("menu", v)?;
+            kwargs.set_item(intern!(py, "menu"), v)?;
         }
         if let Some(v) = args.filter {
-            kwargs.set_item("filter", v)?;
+            kwargs.set_item(intern!(py, "filter"), v)?;
         }
-        let result = self.bound().call_method("template_ID_tabs", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_ID_tabs"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// template_action.
@@ -1412,21 +1413,21 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.new {
-            kwargs.set_item("new", v)?;
+            kwargs.set_item(intern!(py, "new"), v)?;
         }
         if let Some(v) = args.unlink {
-            kwargs.set_item("unlink", v)?;
+            kwargs.set_item(intern!(py, "unlink"), v)?;
         }
         if let Some(v) = args.text {
-            kwargs.set_item("text", v)?;
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
-            kwargs.set_item("text_ctxt", v)?;
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
-        let result = self.bound().call_method("template_action", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_action"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// template_search.
@@ -1448,21 +1449,21 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.new {
-            kwargs.set_item("new", v)?;
+            kwargs.set_item(intern!(py, "new"), v)?;
         }
         if let Some(v) = args.unlink {
-            kwargs.set_item("unlink", v)?;
+            kwargs.set_item(intern!(py, "unlink"), v)?;
         }
         if let Some(v) = args.text {
-            kwargs.set_item("text", v)?;
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
-            kwargs.set_item("text_ctxt", v)?;
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
-        let result = self.bound().call_method("template_search", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_search"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// template_search_preview.
@@ -1484,27 +1485,27 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.new {
-            kwargs.set_item("new", v)?;
+            kwargs.set_item(intern!(py, "new"), v)?;
         }
         if let Some(v) = args.unlink {
-            kwargs.set_item("unlink", v)?;
+            kwargs.set_item(intern!(py, "unlink"), v)?;
         }
         if let Some(v) = args.text {
-            kwargs.set_item("text", v)?;
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
-            kwargs.set_item("text_ctxt", v)?;
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
         if let Some(v) = args.rows {
-            kwargs.set_item("rows", v)?;
+            kwargs.set_item(intern!(py, "rows"), v)?;
         }
         if let Some(v) = args.cols {
-            kwargs.set_item("cols", v)?;
+            kwargs.set_item(intern!(py, "cols"), v)?;
         }
-        let result = self.bound().call_method("template_search_preview", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_search_preview"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// template_path_builder.
@@ -1526,15 +1527,15 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.text {
-            kwargs.set_item("text", v)?;
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
-            kwargs.set_item("text_ctxt", v)?;
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
-        let result = self.bound().call_method("template_path_builder", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_path_builder"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// Generates the UI layout for the modifier stack.
@@ -1545,7 +1546,7 @@ impl<'py> UILayout<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("template_modifiers", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_modifiers"), args, None)?;
         Ok(())
     }
     /// Generates the UI layout for the strip modifier stack.
@@ -1556,7 +1557,7 @@ impl<'py> UILayout<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("template_strip_modifiers", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_strip_modifiers"), args, None)?;
         Ok(())
     }
     /// Generates the UI layout for collection exporters.
@@ -1567,7 +1568,7 @@ impl<'py> UILayout<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("template_collection_exporters", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_collection_exporters"), args, None)?;
         Ok(())
     }
     /// Generates the panels for the constraint stack.
@@ -1581,9 +1582,9 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = use_bone_constraints {
-            kwargs.set_item("use_bone_constraints", v)?;
+            kwargs.set_item(intern!(py, "use_bone_constraints"), v)?;
         }
-        let result = self.bound().call_method("template_constraints", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_constraints"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Generates the panels for the shader effect stack.
@@ -1594,7 +1595,7 @@ impl<'py> UILayout<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("template_shaderfx", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_shaderfx"), args, None)?;
         Ok(())
     }
     /// template_greasepencil_color.
@@ -1612,18 +1613,18 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.rows {
-            kwargs.set_item("rows", v)?;
+            kwargs.set_item(intern!(py, "rows"), v)?;
         }
         if let Some(v) = args.cols {
-            kwargs.set_item("cols", v)?;
+            kwargs.set_item(intern!(py, "cols"), v)?;
         }
         if let Some(v) = args.scale {
-            kwargs.set_item("scale", v)?;
+            kwargs.set_item(intern!(py, "scale"), v)?;
         }
         if let Some(v) = args.filter {
-            kwargs.set_item("filter", v)?;
+            kwargs.set_item(intern!(py, "filter"), v)?;
         }
-        let result = self.bound().call_method("template_greasepencil_color", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_greasepencil_color"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// Generates the header for constraint panels.
@@ -1638,7 +1639,7 @@ impl<'py> UILayout<'py> {
         let args = (
             data.bound(),
         );
-        let result = self.bound().call_method("template_constraint_header", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_constraint_header"), args, None)?;
         Ok(())
     }
     /// Item. A preview window for materials, textures, lights or worlds..
@@ -1661,18 +1662,18 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = show_buttons {
-            kwargs.set_item("show_buttons", v)?;
+            kwargs.set_item(intern!(py, "show_buttons"), v)?;
         }
         if let Some(v) = parent {
-            kwargs.set_item("parent", v.bound())?;
+            kwargs.set_item(intern!(py, "parent"), v.bound())?;
         }
         if let Some(v) = slot {
-            kwargs.set_item("slot", v.bound())?;
+            kwargs.set_item(intern!(py, "slot"), v.bound())?;
         }
         if let Some(v) = preview_id {
-            kwargs.set_item("preview_id", v)?;
+            kwargs.set_item(intern!(py, "preview_id"), v)?;
         }
-        let result = self.bound().call_method("template_preview", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_preview"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Item. A curve mapping widget used for e.g falloff curves for lights..
@@ -1690,24 +1691,24 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.type_ {
-            kwargs.set_item("type", v)?;
+            kwargs.set_item(intern!(py, "type"), v)?;
         }
         if let Some(v) = args.levels {
-            kwargs.set_item("levels", v)?;
+            kwargs.set_item(intern!(py, "levels"), v)?;
         }
         if let Some(v) = args.brush {
-            kwargs.set_item("brush", v)?;
+            kwargs.set_item(intern!(py, "brush"), v)?;
         }
         if let Some(v) = args.use_negative_slope {
-            kwargs.set_item("use_negative_slope", v)?;
+            kwargs.set_item(intern!(py, "use_negative_slope"), v)?;
         }
         if let Some(v) = args.show_tone {
-            kwargs.set_item("show_tone", v)?;
+            kwargs.set_item(intern!(py, "show_tone"), v)?;
         }
         if let Some(v) = args.show_presets {
-            kwargs.set_item("show_presets", v)?;
+            kwargs.set_item(intern!(py, "show_presets"), v)?;
         }
-        let result = self.bound().call_method("template_curve_mapping", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_curve_mapping"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// A profile path editor used for custom profiles.
@@ -1722,7 +1723,7 @@ impl<'py> UILayout<'py> {
             data,
             property,
         );
-        let result = self.bound().call_method("template_curveprofile", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_curveprofile"), args, None)?;
         Ok(())
     }
     /// Item. A color ramp widget..
@@ -1740,9 +1741,9 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = expand {
-            kwargs.set_item("expand", v)?;
+            kwargs.set_item(intern!(py, "expand"), v)?;
         }
-        let result = self.bound().call_method("template_color_ramp", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_color_ramp"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Display a large icon.
@@ -1758,9 +1759,9 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = scale {
-            kwargs.set_item("scale", v)?;
+            kwargs.set_item(intern!(py, "scale"), v)?;
         }
-        let result = self.bound().call_method("template_icon", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_icon"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Enum. Large widget showing Icon previews..
@@ -1778,15 +1779,15 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.show_labels {
-            kwargs.set_item("show_labels", v)?;
+            kwargs.set_item(intern!(py, "show_labels"), v)?;
         }
         if let Some(v) = args.scale {
-            kwargs.set_item("scale", v)?;
+            kwargs.set_item(intern!(py, "scale"), v)?;
         }
         if let Some(v) = args.scale_popup {
-            kwargs.set_item("scale_popup", v)?;
+            kwargs.set_item(intern!(py, "scale_popup"), v)?;
         }
-        let result = self.bound().call_method("template_icon_view", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_icon_view"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// Item. A histogramm widget to analyze imaga data..
@@ -1801,7 +1802,7 @@ impl<'py> UILayout<'py> {
             data,
             property,
         );
-        let result = self.bound().call_method("template_histogram", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_histogram"), args, None)?;
         Ok(())
     }
     /// Item. A waveform widget to analyze imaga data..
@@ -1816,7 +1817,7 @@ impl<'py> UILayout<'py> {
             data,
             property,
         );
-        let result = self.bound().call_method("template_waveform", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_waveform"), args, None)?;
         Ok(())
     }
     /// Item. A vectorscope widget to analyze imaga data..
@@ -1831,7 +1832,7 @@ impl<'py> UILayout<'py> {
             data,
             property,
         );
-        let result = self.bound().call_method("template_vectorscope", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_vectorscope"), args, None)?;
         Ok(())
     }
     /// template_layers.
@@ -1852,7 +1853,7 @@ impl<'py> UILayout<'py> {
             used_layers_property,
             active_layer,
         );
-        let result = self.bound().call_method("template_layers", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_layers"), args, None)?;
         Ok(())
     }
     /// Item. A color wheel widget to pick colors..
@@ -1870,18 +1871,18 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.value_slider {
-            kwargs.set_item("value_slider", v)?;
+            kwargs.set_item(intern!(py, "value_slider"), v)?;
         }
         if let Some(v) = args.lock {
-            kwargs.set_item("lock", v)?;
+            kwargs.set_item(intern!(py, "lock"), v)?;
         }
         if let Some(v) = args.lock_luminosity {
-            kwargs.set_item("lock_luminosity", v)?;
+            kwargs.set_item(intern!(py, "lock_luminosity"), v)?;
         }
         if let Some(v) = args.cubic {
-            kwargs.set_item("cubic", v)?;
+            kwargs.set_item(intern!(py, "cubic"), v)?;
         }
-        let result = self.bound().call_method("template_color_picker", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_color_picker"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// Item. A palette used to pick colors..
@@ -1899,9 +1900,9 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = color {
-            kwargs.set_item("color", v)?;
+            kwargs.set_item(intern!(py, "color"), v)?;
         }
-        let result = self.bound().call_method("template_palette", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_palette"), args, Some(&kwargs))?;
         Ok(())
     }
     /// template_image_layers.
@@ -1916,7 +1917,7 @@ impl<'py> UILayout<'py> {
             image,
             image_user,
         );
-        let result = self.bound().call_method("template_image_layers", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_image_layers"), args, None)?;
         Ok(())
     }
     /// Item(s). User interface for selecting images and their source paths..
@@ -1937,12 +1938,12 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = compact {
-            kwargs.set_item("compact", v)?;
+            kwargs.set_item(intern!(py, "compact"), v)?;
         }
         if let Some(v) = multiview {
-            kwargs.set_item("multiview", v)?;
+            kwargs.set_item(intern!(py, "multiview"), v)?;
         }
-        let result = self.bound().call_method("template_image", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_image"), args, Some(&kwargs))?;
         Ok(())
     }
     /// User interface for setting image format options.
@@ -1958,9 +1959,9 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = color_management {
-            kwargs.set_item("color_management", v)?;
+            kwargs.set_item(intern!(py, "color_management"), v)?;
         }
-        let result = self.bound().call_method("template_image_settings", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_image_settings"), args, Some(&kwargs))?;
         Ok(())
     }
     /// User interface for setting image stereo 3d options.
@@ -1973,7 +1974,7 @@ impl<'py> UILayout<'py> {
         let args = (
             stereo_3d_format,
         );
-        let result = self.bound().call_method("template_image_stereo_3d", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_image_stereo_3d"), args, None)?;
         Ok(())
     }
     /// User interface for setting image views output options.
@@ -1986,7 +1987,7 @@ impl<'py> UILayout<'py> {
         let args = (
             image_settings,
         );
-        let result = self.bound().call_method("template_image_views", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_image_views"), args, None)?;
         Ok(())
     }
     /// Item(s). User interface for selecting movie clips and their source paths..
@@ -2004,9 +2005,9 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = compact {
-            kwargs.set_item("compact", v)?;
+            kwargs.set_item(intern!(py, "compact"), v)?;
         }
-        let result = self.bound().call_method("template_movieclip", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_movieclip"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Item. A movie-track widget to preview tracking image..
@@ -2021,7 +2022,7 @@ impl<'py> UILayout<'py> {
             data,
             property,
         );
-        let result = self.bound().call_method("template_track", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_track"), args, None)?;
         Ok(())
     }
     /// Item. A widget to control single marker settings..
@@ -2043,9 +2044,9 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = compact {
-            kwargs.set_item("compact", v)?;
+            kwargs.set_item(intern!(py, "compact"), v)?;
         }
-        let result = self.bound().call_method("template_marker", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_marker"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Item. Movie clip information data..
@@ -2062,7 +2063,7 @@ impl<'py> UILayout<'py> {
             property,
             clip_user,
         );
-        let result = self.bound().call_method("template_movieclip_information", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_movieclip_information"), args, None)?;
         Ok(())
     }
     /// Item. A list widget to display data, e.g. vertexgroups..
@@ -2088,27 +2089,27 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.item_dyntip_propname {
-            kwargs.set_item("item_dyntip_propname", v)?;
+            kwargs.set_item(intern!(py, "item_dyntip_propname"), v)?;
         }
         if let Some(v) = args.rows {
-            kwargs.set_item("rows", v)?;
+            kwargs.set_item(intern!(py, "rows"), v)?;
         }
         if let Some(v) = args.maxrows {
-            kwargs.set_item("maxrows", v)?;
+            kwargs.set_item(intern!(py, "maxrows"), v)?;
         }
         if let Some(v) = args.type_ {
-            kwargs.set_item("type", v)?;
+            kwargs.set_item(intern!(py, "type"), v)?;
         }
         if let Some(v) = args.columns {
-            kwargs.set_item("columns", v)?;
+            kwargs.set_item(intern!(py, "columns"), v)?;
         }
         if let Some(v) = args.sort_reverse {
-            kwargs.set_item("sort_reverse", v)?;
+            kwargs.set_item(intern!(py, "sort_reverse"), v)?;
         }
         if let Some(v) = args.sort_lock {
-            kwargs.set_item("sort_lock", v)?;
+            kwargs.set_item(intern!(py, "sort_lock"), v)?;
         }
-        let result = self.bound().call_method("template_list", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_list"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// template_running_jobs.
@@ -2119,7 +2120,7 @@ impl<'py> UILayout<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("template_running_jobs", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_running_jobs"), args, None)?;
         Ok(())
     }
     /// template_operator_search.
@@ -2130,7 +2131,7 @@ impl<'py> UILayout<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("template_operator_search", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_operator_search"), args, None)?;
         Ok(())
     }
     /// template_menu_search.
@@ -2141,7 +2142,7 @@ impl<'py> UILayout<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("template_menu_search", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_menu_search"), args, None)?;
         Ok(())
     }
     pub fn template_header_3D_mode(
@@ -2151,7 +2152,7 @@ impl<'py> UILayout<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("template_header_3D_mode", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_header_3D_mode"), args, None)?;
         Ok(())
     }
     /// Inserts common 3DView Edit modes header UI (selector for selection mode).
@@ -2162,7 +2163,7 @@ impl<'py> UILayout<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("template_edit_mode_selection", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_edit_mode_selection"), args, None)?;
         Ok(())
     }
     /// template_reports_banner.
@@ -2173,7 +2174,7 @@ impl<'py> UILayout<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("template_reports_banner", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_reports_banner"), args, None)?;
         Ok(())
     }
     /// template_input_status.
@@ -2184,7 +2185,7 @@ impl<'py> UILayout<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("template_input_status", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_input_status"), args, None)?;
         Ok(())
     }
     /// template_status_info.
@@ -2195,7 +2196,7 @@ impl<'py> UILayout<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("template_status_info", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_status_info"), args, None)?;
         Ok(())
     }
     /// template_node_link.
@@ -2216,7 +2217,7 @@ impl<'py> UILayout<'py> {
             node.bound(),
             socket.bound(),
         );
-        let result = self.bound().call_method("template_node_link", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_node_link"), args, None)?;
         Ok(())
     }
     /// template_node_view.
@@ -2237,7 +2238,7 @@ impl<'py> UILayout<'py> {
             node.bound(),
             socket.bound(),
         );
-        let result = self.bound().call_method("template_node_view", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_node_view"), args, None)?;
         Ok(())
     }
     /// template_node_asset_menu_items.
@@ -2252,12 +2253,12 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = catalog_path {
-            kwargs.set_item("catalog_path", v)?;
+            kwargs.set_item(intern!(py, "catalog_path"), v)?;
         }
         if let Some(v) = operator {
-            kwargs.set_item("operator", v)?;
+            kwargs.set_item(intern!(py, "operator"), v)?;
         }
-        let result = self.bound().call_method("template_node_asset_menu_items", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_node_asset_menu_items"), args, Some(&kwargs))?;
         Ok(())
     }
     /// template_modifier_asset_menu_items.
@@ -2272,12 +2273,12 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = catalog_path {
-            kwargs.set_item("catalog_path", v)?;
+            kwargs.set_item(intern!(py, "catalog_path"), v)?;
         }
         if let Some(v) = skip_essentials {
-            kwargs.set_item("skip_essentials", v)?;
+            kwargs.set_item(intern!(py, "skip_essentials"), v)?;
         }
-        let result = self.bound().call_method("template_modifier_asset_menu_items", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_modifier_asset_menu_items"), args, Some(&kwargs))?;
         Ok(())
     }
     /// template_node_operator_asset_menu_items.
@@ -2291,9 +2292,9 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = catalog_path {
-            kwargs.set_item("catalog_path", v)?;
+            kwargs.set_item(intern!(py, "catalog_path"), v)?;
         }
-        let result = self.bound().call_method("template_node_operator_asset_menu_items", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_node_operator_asset_menu_items"), args, Some(&kwargs))?;
         Ok(())
     }
     /// template_node_operator_asset_root_items.
@@ -2304,7 +2305,7 @@ impl<'py> UILayout<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("template_node_operator_asset_root_items", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_node_operator_asset_root_items"), args, None)?;
         Ok(())
     }
     /// template_texture_user.
@@ -2315,7 +2316,7 @@ impl<'py> UILayout<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("template_texture_user", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_texture_user"), args, None)?;
         Ok(())
     }
     /// template_keymap_item_properties.
@@ -2328,7 +2329,7 @@ impl<'py> UILayout<'py> {
         let args = (
             item,
         );
-        let result = self.bound().call_method("template_keymap_item_properties", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_keymap_item_properties"), args, None)?;
         Ok(())
     }
     /// Item. Display expanded property in a popup menu.
@@ -2346,9 +2347,9 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = name {
-            kwargs.set_item("name", v)?;
+            kwargs.set_item(intern!(py, "name"), v)?;
         }
-        let result = self.bound().call_method("template_component_menu", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_component_menu"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Item. A widget to control input color space settings..
@@ -2363,7 +2364,7 @@ impl<'py> UILayout<'py> {
             data,
             property,
         );
-        let result = self.bound().call_method("template_colorspace_settings", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_colorspace_settings"), args, None)?;
         Ok(())
     }
     /// Item. A widget to control color managed view settings..
@@ -2378,7 +2379,7 @@ impl<'py> UILayout<'py> {
             data,
             property,
         );
-        let result = self.bound().call_method("template_colormanaged_view_settings", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_colormanaged_view_settings"), args, None)?;
         Ok(())
     }
     /// Node Socket Icon.
@@ -2392,9 +2393,9 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = color {
-            kwargs.set_item("color", v)?;
+            kwargs.set_item(intern!(py, "color"), v)?;
         }
-        let result = self.bound().call_method("template_node_socket", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_node_socket"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Item(s). User interface for selecting cache files and their source paths.
@@ -2409,7 +2410,7 @@ impl<'py> UILayout<'py> {
             data,
             property,
         );
-        let result = self.bound().call_method("template_cache_file", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_cache_file"), args, None)?;
         Ok(())
     }
     /// Show cache files velocity properties.
@@ -2424,7 +2425,7 @@ impl<'py> UILayout<'py> {
             data,
             property,
         );
-        let result = self.bound().call_method("template_cache_file_velocity", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_cache_file_velocity"), args, None)?;
         Ok(())
     }
     /// Show cache files time settings.
@@ -2439,7 +2440,7 @@ impl<'py> UILayout<'py> {
             data,
             property,
         );
-        let result = self.bound().call_method("template_cache_file_time_settings", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_cache_file_time_settings"), args, None)?;
         Ok(())
     }
     /// Show cache files override layers properties.
@@ -2454,7 +2455,7 @@ impl<'py> UILayout<'py> {
             data,
             property,
         );
-        let result = self.bound().call_method("template_cache_file_layers", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_cache_file_layers"), args, None)?;
         Ok(())
     }
     /// Show list of recently saved .blend files.
@@ -2468,9 +2469,9 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = rows {
-            kwargs.set_item("rows", v)?;
+            kwargs.set_item(intern!(py, "rows"), v)?;
         }
-        let result = self.bound().call_method("template_recent_files", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_recent_files"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Item. A text button to set the active file browser path..
@@ -2483,7 +2484,7 @@ impl<'py> UILayout<'py> {
         let args = (
             params,
         );
-        let result = self.bound().call_method("template_file_select_path", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_file_select_path"), args, None)?;
         Ok(())
     }
     /// Display keymap item as icons/text.
@@ -2499,15 +2500,15 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.text {
-            kwargs.set_item("text", v)?;
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
-            kwargs.set_item("text_ctxt", v)?;
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
-        let result = self.bound().call_method("template_event_from_keymap_item", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_event_from_keymap_item"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// Visualization of a content of a light linking collection.
@@ -2524,7 +2525,7 @@ impl<'py> UILayout<'py> {
             data,
             property,
         );
-        let result = self.bound().call_method("template_light_linking_collection", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_light_linking_collection"), args, None)?;
         Ok(())
     }
     /// Show bone collections tree.
@@ -2535,7 +2536,7 @@ impl<'py> UILayout<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("template_bone_collection_tree", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_bone_collection_tree"), args, None)?;
         Ok(())
     }
     /// View of the active Grease Pencil layer tree.
@@ -2546,7 +2547,7 @@ impl<'py> UILayout<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("template_grease_pencil_layer_tree", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_grease_pencil_layer_tree"), args, None)?;
         Ok(())
     }
     /// Show a node tree interface.
@@ -2559,7 +2560,7 @@ impl<'py> UILayout<'py> {
         let args = (
             interface,
         );
-        let result = self.bound().call_method("template_node_tree_interface", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_node_tree_interface"), args, None)?;
         Ok(())
     }
     /// Show a node settings and input socket values.
@@ -2574,7 +2575,7 @@ impl<'py> UILayout<'py> {
         let args = (
             node.bound(),
         );
-        let result = self.bound().call_method("template_node_inputs", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_node_inputs"), args, None)?;
         Ok(())
     }
     /// Create a button to open an asset shelf in a popover.
@@ -2590,15 +2591,15 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.name {
-            kwargs.set_item("name", v)?;
+            kwargs.set_item(intern!(py, "name"), v)?;
         }
         if let Some(v) = args.icon {
-            kwargs.set_item("icon", v)?;
+            kwargs.set_item(intern!(py, "icon"), v)?;
         }
         if let Some(v) = args.icon_value {
-            kwargs.set_item("icon_value", v)?;
+            kwargs.set_item(intern!(py, "icon_value"), v)?;
         }
-        let result = self.bound().call_method("template_asset_shelf_popover", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_asset_shelf_popover"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// Add confirm & cancel buttons into a popup which will close the popup when pressed.
@@ -2614,24 +2615,24 @@ impl<'py> UILayout<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.text {
-            kwargs.set_item("text", v)?;
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
-            kwargs.set_item("text_ctxt", v)?;
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
-            kwargs.set_item("translate", v)?;
+            kwargs.set_item(intern!(py, "translate"), v)?;
         }
         if let Some(v) = args.icon {
-            kwargs.set_item("icon", v)?;
+            kwargs.set_item(intern!(py, "icon"), v)?;
         }
         if let Some(v) = args.cancel_text {
-            kwargs.set_item("cancel_text", v)?;
+            kwargs.set_item(intern!(py, "cancel_text"), v)?;
         }
         if let Some(v) = args.cancel_default {
-            kwargs.set_item("cancel_default", v)?;
+            kwargs.set_item(intern!(py, "cancel_default"), v)?;
         }
-        let result = self.bound().call_method("template_popup_confirm", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_popup_confirm"), call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Shape Key tree view.
@@ -2642,7 +2643,7 @@ impl<'py> UILayout<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("template_shape_key_tree", args, None)?;
+        let result = self.bound().call_method(intern!(py, "template_shape_key_tree"), args, None)?;
         Ok(())
     }
 }

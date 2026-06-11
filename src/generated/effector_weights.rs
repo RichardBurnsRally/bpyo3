@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,155 +22,155 @@ bpy_struct!(
 impl<'py> EffectorWeights<'py> {
     /// Use force fields when growing hair.
     pub fn get_apply_to_hair_growing(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("apply_to_hair_growing")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "apply_to_hair_growing"))?;
         x.extract()
     }
     /// Use force fields when growing hair.
     pub fn set_apply_to_hair_growing(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("apply_to_hair_growing", v)
+        self.bound().setattr(intern!(self.bound().py(), "apply_to_hair_growing"), v)
     }
     /// Limit effectors to this collection.
     pub fn get_collection(&self) -> PyResult<Option<Collection<'py>>> {
-        let x = self.bound().getattr("collection")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "collection"))?;
         x.extract()
     }
     /// Limit effectors to this collection.
     pub fn set_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
-        self.bound().setattr("collection", v)
+        self.bound().setattr(intern!(self.bound().py(), "collection"), v)
     }
     /// Global gravity weight.
     pub fn get_gravity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("gravity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gravity"))?;
         x.extract()
     }
     /// Global gravity weight.
     pub fn set_gravity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("gravity", v)
+        self.bound().setattr(intern!(self.bound().py(), "gravity"), v)
     }
     /// All effector's weight.
     pub fn get_all(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("all")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "all"))?;
         x.extract()
     }
     /// All effector's weight.
     pub fn set_all(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("all", v)
+        self.bound().setattr(intern!(self.bound().py(), "all"), v)
     }
     /// Force effector weight.
     pub fn get_force(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("force")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "force"))?;
         x.extract()
     }
     /// Force effector weight.
     pub fn set_force(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("force", v)
+        self.bound().setattr(intern!(self.bound().py(), "force"), v)
     }
     /// Vortex effector weight.
     pub fn get_vortex(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("vortex")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vortex"))?;
         x.extract()
     }
     /// Vortex effector weight.
     pub fn set_vortex(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("vortex", v)
+        self.bound().setattr(intern!(self.bound().py(), "vortex"), v)
     }
     /// Magnetic effector weight.
     pub fn get_magnetic(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("magnetic")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "magnetic"))?;
         x.extract()
     }
     /// Magnetic effector weight.
     pub fn set_magnetic(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("magnetic", v)
+        self.bound().setattr(intern!(self.bound().py(), "magnetic"), v)
     }
     /// Wind effector weight.
     pub fn get_wind(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("wind")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "wind"))?;
         x.extract()
     }
     /// Wind effector weight.
     pub fn set_wind(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("wind", v)
+        self.bound().setattr(intern!(self.bound().py(), "wind"), v)
     }
     /// Curve guide effector weight.
     pub fn get_curve_guide(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("curve_guide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "curve_guide"))?;
         x.extract()
     }
     /// Curve guide effector weight.
     pub fn set_curve_guide(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("curve_guide", v)
+        self.bound().setattr(intern!(self.bound().py(), "curve_guide"), v)
     }
     /// Texture effector weight.
     pub fn get_texture(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("texture")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture"))?;
         x.extract()
     }
     /// Texture effector weight.
     pub fn set_texture(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("texture", v)
+        self.bound().setattr(intern!(self.bound().py(), "texture"), v)
     }
     /// Harmonic effector weight.
     pub fn get_harmonic(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("harmonic")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "harmonic"))?;
         x.extract()
     }
     /// Harmonic effector weight.
     pub fn set_harmonic(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("harmonic", v)
+        self.bound().setattr(intern!(self.bound().py(), "harmonic"), v)
     }
     /// Charge effector weight.
     pub fn get_charge(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("charge")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "charge"))?;
         x.extract()
     }
     /// Charge effector weight.
     pub fn set_charge(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("charge", v)
+        self.bound().setattr(intern!(self.bound().py(), "charge"), v)
     }
     /// Lennard-Jones effector weight.
     pub fn get_lennardjones(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("lennardjones")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lennardjones"))?;
         x.extract()
     }
     /// Lennard-Jones effector weight.
     pub fn set_lennardjones(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("lennardjones", v)
+        self.bound().setattr(intern!(self.bound().py(), "lennardjones"), v)
     }
     /// Boid effector weight.
     pub fn get_boid(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("boid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "boid"))?;
         x.extract()
     }
     /// Boid effector weight.
     pub fn set_boid(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("boid", v)
+        self.bound().setattr(intern!(self.bound().py(), "boid"), v)
     }
     /// Turbulence effector weight.
     pub fn get_turbulence(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("turbulence")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "turbulence"))?;
         x.extract()
     }
     /// Turbulence effector weight.
     pub fn set_turbulence(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("turbulence", v)
+        self.bound().setattr(intern!(self.bound().py(), "turbulence"), v)
     }
     /// Drag effector weight.
     pub fn get_drag(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("drag")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "drag"))?;
         x.extract()
     }
     /// Drag effector weight.
     pub fn set_drag(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("drag", v)
+        self.bound().setattr(intern!(self.bound().py(), "drag"), v)
     }
     /// Fluid Flow effector weight.
     pub fn get_smokeflow(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("smokeflow")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "smokeflow"))?;
         x.extract()
     }
     /// Fluid Flow effector weight.
     pub fn set_smokeflow(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("smokeflow", v)
+        self.bound().setattr(intern!(self.bound().py(), "smokeflow"), v)
     }
 }

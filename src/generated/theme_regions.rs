@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,28 +21,28 @@ bpy_struct!(
 );
 impl<'py> ThemeRegions<'py> {
     pub fn get_asset_shelf(&self) -> PyResult<ThemeRegionsAssetShelf<'py>> {
-        let x = self.bound().getattr("asset_shelf")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "asset_shelf"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.asset_shelf: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_channels(&self) -> PyResult<ThemeRegionsChannels<'py>> {
-        let x = self.bound().getattr("channels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "channels"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.channels: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_scrubbing(&self) -> PyResult<ThemeRegionsScrubbing<'py>> {
-        let x = self.bound().getattr("scrubbing")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scrubbing"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.scrubbing: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_sidebars(&self) -> PyResult<ThemeRegionsSidebars<'py>> {
-        let x = self.bound().getattr("sidebars")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "sidebars"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.sidebars: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

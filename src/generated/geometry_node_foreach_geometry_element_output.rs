@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,61 +23,61 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeForeachGeometryElementOutput<'py> 
 impl<'py> IsNode<'py> for GeometryNodeForeachGeometryElementOutput<'py> {}
 impl<'py> GeometryNodeForeachGeometryElementOutput<'py> {
     pub fn get_input_items(&self) -> PyResult<NodeGeometryForeachGeometryElementInputItems<'py>> {
-        let x = self.bound().getattr("input_items")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "input_items"))?;
         x.extract()
     }
     pub fn get_main_items(&self) -> PyResult<NodeGeometryForeachGeometryElementMainItems<'py>> {
-        let x = self.bound().getattr("main_items")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "main_items"))?;
         x.extract()
     }
     pub fn get_generation_items(&self) -> PyResult<NodeGeometryForeachGeometryElementGenerationItems<'py>> {
-        let x = self.bound().getattr("generation_items")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "generation_items"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn get_active_input_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_input_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_input_index"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn set_active_input_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_input_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_input_index"), v)
     }
     /// Index of the active item.
     pub fn get_active_generation_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_generation_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_generation_index"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn set_active_generation_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_generation_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_generation_index"), v)
     }
     /// Index of the active item.
     pub fn get_active_main_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_main_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_main_index"))?;
         x.extract()
     }
     /// Index of the active item.
     pub fn set_active_main_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_main_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_main_index"), v)
     }
     /// Geometry domain that is iterated over.
     pub fn get_domain(&self) -> PyResult<AttributeDomainItems> {
-        let x = self.bound().getattr("domain")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "domain"))?;
         x.extract()
     }
     /// Geometry domain that is iterated over.
     pub fn set_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
-        self.bound().setattr("domain", v)
+        self.bound().setattr(intern!(self.bound().py(), "domain"), v)
     }
     /// Iteration index that is used by inspection features like the viewer node or socket inspection.
     pub fn get_inspection_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("inspection_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "inspection_index"))?;
         x.extract()
     }
     /// Iteration index that is used by inspection features like the viewer node or socket inspection.
     pub fn set_inspection_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("inspection_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "inspection_index"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

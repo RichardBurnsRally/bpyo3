@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -29,7 +30,7 @@ impl<'py> BlendDataCacheFiles<'py> {
         let args = (
             value,
         );
-        let result = self.bound().call_method("tag", args, None)?;
+        let result = self.bound().call_method(intern!(py, "tag"), args, None)?;
         Ok(())
     }
 }

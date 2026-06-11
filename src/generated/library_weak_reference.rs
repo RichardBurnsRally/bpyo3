@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,20 +22,20 @@ bpy_struct!(
 impl<'py> LibraryWeakReference<'py> {
     /// Path to the library .blend file.
     pub fn get_filepath(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filepath")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filepath"))?;
         x.extract()
     }
     /// Path to the library .blend file.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filepath", v)
+        self.bound().setattr(intern!(self.bound().py(), "filepath"), v)
     }
     /// Full ID name in the library .blend file (including the two leading 'id type' chars).
     pub fn get_id_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("id_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "id_name"))?;
         x.extract()
     }
     /// Full ID name in the library .blend file (including the two leading 'id type' chars).
     pub fn set_id_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("id_name", v)
+        self.bound().setattr(intern!(self.bound().py(), "id_name"), v)
     }
 }

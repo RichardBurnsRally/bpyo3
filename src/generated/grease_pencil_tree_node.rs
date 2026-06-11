@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,70 +24,70 @@ impl<'py> IsGreasePencilTreeNode<'py> for GreasePencilTreeNode<'py> {}
 pub trait IsGreasePencilTreeNode<'py>: BpyStruct<'py> {
     /// The name of the tree node.
     fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// The name of the tree node.
     fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Set tree node visibility.
     fn get_hide(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide"))?;
         x.extract()
     }
     /// Set tree node visibility.
     fn set_hide(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide"), v)
     }
     /// Protect tree node from editing.
     fn get_lock(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock"))?;
         x.extract()
     }
     /// Protect tree node from editing.
     fn set_lock(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock"), v)
     }
     /// Tree node is selected.
     fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     /// Tree node is selected.
     fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     /// Display onion skins before and after the current frame.
     fn get_use_onion_skinning(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_onion_skinning")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_onion_skinning"))?;
         x.extract()
     }
     /// Display onion skins before and after the current frame.
     fn set_use_onion_skinning(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_onion_skinning", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_onion_skinning"), v)
     }
     /// The visibility of drawings in this tree node is affected by the layers in the masks list.
     fn get_use_masks(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_masks")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_masks"))?;
         x.extract()
     }
     /// The visibility of drawings in this tree node is affected by the layers in the masks list.
     fn set_use_masks(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_masks", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_masks"), v)
     }
     /// Color of the channel in the dope sheet.
     fn get_channel_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("channel_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "channel_color"))?;
         x.extract()
     }
     /// Color of the channel in the dope sheet.
     fn set_channel_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("channel_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "channel_color"), v)
     }
     /// The layer tree node after (i.e. above) this one.
     fn get_next_node(&self) -> PyResult<SomeGreasePencilTreeNode<'py>> {
-        let x = self.bound().getattr("next_node")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "next_node"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.next_node: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -94,7 +95,7 @@ pub trait IsGreasePencilTreeNode<'py>: BpyStruct<'py> {
     }
     /// The layer tree node before (i.e. below) this one.
     fn get_prev_node(&self) -> PyResult<SomeGreasePencilTreeNode<'py>> {
-        let x = self.bound().getattr("prev_node")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "prev_node"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.prev_node: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -102,7 +103,7 @@ pub trait IsGreasePencilTreeNode<'py>: BpyStruct<'py> {
     }
     /// The parent group of this layer tree node.
     fn get_parent_group(&self) -> PyResult<GreasePencilLayerGroup<'py>> {
-        let x = self.bound().getattr("parent_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "parent_group"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.parent_group: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

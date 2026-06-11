@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,12 +23,12 @@ impl<'py> IsEffectStrip<'py> for GaussianBlurStrip<'py> {}
 impl<'py> IsStrip<'py> for GaussianBlurStrip<'py> {}
 impl<'py> GaussianBlurStrip<'py> {
     pub fn get_input_count(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("input_count")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "input_count"))?;
         x.extract()
     }
     /// First input for the effect strip.
     pub fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
-        let x = self.bound().getattr("input_1")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "input_1"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.input_1: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -38,24 +39,24 @@ impl<'py> GaussianBlurStrip<'py> {
     where
         T: IsStrip<'py>,
     {
-        self.bound().setattr("input_1", v.bound())
+        self.bound().setattr(intern!(self.bound().py(), "input_1"), v.bound())
     }
     /// Size of the blur along X axis.
     pub fn get_size_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("size_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "size_x"))?;
         x.extract()
     }
     /// Size of the blur along X axis.
     pub fn set_size_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("size_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "size_x"), v)
     }
     /// Size of the blur along Y axis.
     pub fn get_size_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("size_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "size_y"))?;
         x.extract()
     }
     /// Size of the blur along Y axis.
     pub fn set_size_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("size_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "size_y"), v)
     }
 }

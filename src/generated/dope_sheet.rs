@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,7 +22,7 @@ bpy_struct!(
 impl<'py> DopeSheet<'py> {
     /// ID-Block representing source data, usually ID_SCE (i.e. Scene).
     pub fn get_source(&self) -> PyResult<SomeID<'py>> {
-        let x = self.bound().getattr("source")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "source"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.source: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -29,362 +30,362 @@ impl<'py> DopeSheet<'py> {
     }
     /// Show options for whether channels related to certain types of data are included.
     pub fn get_show_datablock_filters(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_datablock_filters")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_datablock_filters"))?;
         x.extract()
     }
     /// Show options for whether channels related to certain types of data are included.
     pub fn set_show_datablock_filters(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_datablock_filters", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_datablock_filters"), v)
     }
     /// Only include channels relating to selected objects and data.
     pub fn get_show_only_selected(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_only_selected")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_only_selected"))?;
         x.extract()
     }
     /// Only include channels relating to selected objects and data.
     pub fn set_show_only_selected(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_only_selected", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_only_selected"), v)
     }
     /// Only show the slot of the active Object. Otherwise show all the Action's Slots.
     pub fn get_show_only_slot_of_active_object(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_only_slot_of_active_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_only_slot_of_active_object"))?;
         x.extract()
     }
     /// Only show the slot of the active Object. Otherwise show all the Action's Slots.
     pub fn set_show_only_slot_of_active_object(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_only_slot_of_active_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_only_slot_of_active_object"), v)
     }
     /// Include channels from objects/bone that are not visible.
     pub fn get_show_hidden(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_hidden")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_hidden"))?;
         x.extract()
     }
     /// Include channels from objects/bone that are not visible.
     pub fn set_show_hidden(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_hidden", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_hidden"), v)
     }
     /// Alphabetically sorts data-blocks - mainly objects in the scene (disable to increase viewport speed).
     pub fn get_use_datablock_sort(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_datablock_sort")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_datablock_sort"))?;
         x.extract()
     }
     /// Alphabetically sorts data-blocks - mainly objects in the scene (disable to increase viewport speed).
     pub fn set_use_datablock_sort(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_datablock_sort", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_datablock_sort"), v)
     }
     /// Invert filter search.
     pub fn get_use_filter_invert(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_filter_invert")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_invert"))?;
         x.extract()
     }
     /// Invert filter search.
     pub fn set_use_filter_invert(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_filter_invert", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_invert"), v)
     }
     /// Only include F-Curves and drivers that are disabled or have errors.
     pub fn get_show_only_errors(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_only_errors")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_only_errors"))?;
         x.extract()
     }
     /// Only include F-Curves and drivers that are disabled or have errors.
     pub fn set_show_only_errors(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_only_errors", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_only_errors"), v)
     }
     /// Collection that included object should be a member of.
     pub fn get_filter_collection(&self) -> PyResult<Option<Collection<'py>>> {
-        let x = self.bound().getattr("filter_collection")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filter_collection"))?;
         x.extract()
     }
     /// Collection that included object should be a member of.
     pub fn set_filter_collection(&self, v: Option<&Collection<'py>>) -> PyResult<()> {
-        self.bound().setattr("filter_collection", v)
+        self.bound().setattr(intern!(self.bound().py(), "filter_collection"), v)
     }
     /// F-Curve live filtering string.
     pub fn get_filter_fcurve_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filter_fcurve_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filter_fcurve_name"))?;
         x.extract()
     }
     /// F-Curve live filtering string.
     pub fn set_filter_fcurve_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filter_fcurve_name", v)
+        self.bound().setattr(intern!(self.bound().py(), "filter_fcurve_name"), v)
     }
     /// Live filtering string.
     pub fn get_filter_text(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filter_text")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filter_text"))?;
         x.extract()
     }
     /// Live filtering string.
     pub fn set_filter_text(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filter_text", v)
+        self.bound().setattr(intern!(self.bound().py(), "filter_text"), v)
     }
     /// Perform fuzzy/multi-word matching. Warning: May be slow.
     pub fn get_use_multi_word_filter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_multi_word_filter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_multi_word_filter"))?;
         x.extract()
     }
     /// Perform fuzzy/multi-word matching. Warning: May be slow.
     pub fn set_use_multi_word_filter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_multi_word_filter", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_multi_word_filter"), v)
     }
     /// Include animation data-blocks with no NLA data (NLA editor only).
     pub fn get_show_missing_nla(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_missing_nla")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_missing_nla"))?;
         x.extract()
     }
     /// Include animation data-blocks with no NLA data (NLA editor only).
     pub fn set_show_missing_nla(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_missing_nla", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_missing_nla"), v)
     }
     /// Display an additional 'summary' line (Dope Sheet editors only).
     pub fn get_show_summary(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_summary")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_summary"))?;
         x.extract()
     }
     /// Display an additional 'summary' line (Dope Sheet editors only).
     pub fn set_show_summary(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_summary", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_summary"), v)
     }
     /// Collapse summary when shown, so all other channels get hidden (Dope Sheet editors only).
     pub fn get_show_expanded_summary(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_expanded_summary")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_expanded_summary"))?;
         x.extract()
     }
     /// Collapse summary when shown, so all other channels get hidden (Dope Sheet editors only).
     pub fn set_show_expanded_summary(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_expanded_summary", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_expanded_summary"), v)
     }
     /// Include visualization of object-level animation data (mostly transforms).
     pub fn get_show_transforms(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_transforms")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_transforms"))?;
         x.extract()
     }
     /// Include visualization of object-level animation data (mostly transforms).
     pub fn set_show_transforms(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_transforms", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_transforms"), v)
     }
     /// Include visualization of shape key related animation data.
     pub fn get_show_shapekeys(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_shapekeys")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_shapekeys"))?;
         x.extract()
     }
     /// Include visualization of shape key related animation data.
     pub fn set_show_shapekeys(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_shapekeys", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_shapekeys"), v)
     }
     /// Include visualization of animation data related to data-blocks linked to modifiers.
     pub fn get_show_modifiers(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_modifiers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_modifiers"))?;
         x.extract()
     }
     /// Include visualization of animation data related to data-blocks linked to modifiers.
     pub fn set_show_modifiers(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_modifiers", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_modifiers"), v)
     }
     /// Include visualization of mesh related animation data.
     pub fn get_show_meshes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_meshes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_meshes"))?;
         x.extract()
     }
     /// Include visualization of mesh related animation data.
     pub fn set_show_meshes(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_meshes", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_meshes"), v)
     }
     /// Include visualization of lattice related animation data.
     pub fn get_show_lattices(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_lattices")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_lattices"))?;
         x.extract()
     }
     /// Include visualization of lattice related animation data.
     pub fn set_show_lattices(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_lattices", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_lattices"), v)
     }
     /// Include visualization of camera related animation data.
     pub fn get_show_cameras(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_cameras")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_cameras"))?;
         x.extract()
     }
     /// Include visualization of camera related animation data.
     pub fn set_show_cameras(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_cameras", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_cameras"), v)
     }
     /// Include visualization of material related animation data.
     pub fn get_show_materials(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_materials")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_materials"))?;
         x.extract()
     }
     /// Include visualization of material related animation data.
     pub fn set_show_materials(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_materials", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_materials"), v)
     }
     /// Include visualization of light related animation data.
     pub fn get_show_lights(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_lights")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_lights"))?;
         x.extract()
     }
     /// Include visualization of light related animation data.
     pub fn set_show_lights(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_lights", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_lights"), v)
     }
     /// Include visualization of Line Style related Animation data.
     pub fn get_show_linestyles(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_linestyles")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_linestyles"))?;
         x.extract()
     }
     /// Include visualization of Line Style related Animation data.
     pub fn set_show_linestyles(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_linestyles", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_linestyles"), v)
     }
     /// Include visualization of texture related animation data.
     pub fn get_show_textures(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_textures")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_textures"))?;
         x.extract()
     }
     /// Include visualization of texture related animation data.
     pub fn set_show_textures(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_textures", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_textures"), v)
     }
     /// Include visualization of curve related animation data.
     pub fn get_show_curves(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_curves")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_curves"))?;
         x.extract()
     }
     /// Include visualization of curve related animation data.
     pub fn set_show_curves(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_curves", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_curves"), v)
     }
     /// Include visualization of world related animation data.
     pub fn get_show_worlds(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_worlds")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_worlds"))?;
         x.extract()
     }
     /// Include visualization of world related animation data.
     pub fn set_show_worlds(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_worlds", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_worlds"), v)
     }
     /// Include visualization of scene related animation data.
     pub fn get_show_scenes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_scenes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_scenes"))?;
         x.extract()
     }
     /// Include visualization of scene related animation data.
     pub fn set_show_scenes(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_scenes", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_scenes"), v)
     }
     /// Include visualization of particle related animation data.
     pub fn get_show_particles(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_particles")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_particles"))?;
         x.extract()
     }
     /// Include visualization of particle related animation data.
     pub fn set_show_particles(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_particles", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_particles"), v)
     }
     /// Include visualization of metaball related animation data.
     pub fn get_show_metaballs(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_metaballs")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_metaballs"))?;
         x.extract()
     }
     /// Include visualization of metaball related animation data.
     pub fn set_show_metaballs(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_metaballs", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_metaballs"), v)
     }
     /// Include visualization of armature related animation data.
     pub fn get_show_armatures(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_armatures")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_armatures"))?;
         x.extract()
     }
     /// Include visualization of armature related animation data.
     pub fn set_show_armatures(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_armatures", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_armatures"), v)
     }
     /// Include visualization of node related animation data.
     pub fn get_show_nodes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_nodes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_nodes"))?;
         x.extract()
     }
     /// Include visualization of node related animation data.
     pub fn set_show_nodes(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_nodes", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_nodes"), v)
     }
     /// Include visualization of speaker related animation data.
     pub fn get_show_speakers(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_speakers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_speakers"))?;
         x.extract()
     }
     /// Include visualization of speaker related animation data.
     pub fn set_show_speakers(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_speakers", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_speakers"), v)
     }
     /// Include visualization of cache file related animation data.
     pub fn get_show_cache_files(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_cache_files")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_cache_files"))?;
         x.extract()
     }
     /// Include visualization of cache file related animation data.
     pub fn set_show_cache_files(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_cache_files", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_cache_files"), v)
     }
     /// Include visualization of hair related animation data.
     pub fn get_show_hair_curves(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_hair_curves")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_hair_curves"))?;
         x.extract()
     }
     /// Include visualization of hair related animation data.
     pub fn set_show_hair_curves(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_hair_curves", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_hair_curves"), v)
     }
     /// Include visualization of point cloud related animation data.
     pub fn get_show_pointclouds(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_pointclouds")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_pointclouds"))?;
         x.extract()
     }
     /// Include visualization of point cloud related animation data.
     pub fn set_show_pointclouds(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_pointclouds", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_pointclouds"), v)
     }
     /// Include visualization of volume related animation data.
     pub fn get_show_volumes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_volumes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_volumes"))?;
         x.extract()
     }
     /// Include visualization of volume related animation data.
     pub fn set_show_volumes(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_volumes", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_volumes"), v)
     }
     /// Include visualization of lightprobe related animation data.
     pub fn get_show_lightprobes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_lightprobes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_lightprobes"))?;
         x.extract()
     }
     /// Include visualization of lightprobe related animation data.
     pub fn set_show_lightprobes(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_lightprobes", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_lightprobes"), v)
     }
     /// Include visualization of Grease Pencil related animation data and frames.
     pub fn get_show_gpencil(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_gpencil")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gpencil"))?;
         x.extract()
     }
     /// Include visualization of Grease Pencil related animation data and frames.
     pub fn set_show_gpencil(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_gpencil", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_gpencil"), v)
     }
     /// Include visualization of movie clip related animation data.
     pub fn get_show_movieclips(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_movieclips")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_movieclips"))?;
         x.extract()
     }
     /// Include visualization of movie clip related animation data.
     pub fn set_show_movieclips(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_movieclips", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_movieclips"), v)
     }
     /// Include drivers that relied on any fallback values for their evaluation in the Only Show Errors filter, even if the driver evaluation succeeded.
     pub fn get_show_driver_fallback_as_error(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_driver_fallback_as_error")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_driver_fallback_as_error"))?;
         x.extract()
     }
     /// Include drivers that relied on any fallback values for their evaluation in the Only Show Errors filter, even if the driver evaluation succeeded.
     pub fn set_show_driver_fallback_as_error(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_driver_fallback_as_error", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_driver_fallback_as_error"), v)
     }
 }

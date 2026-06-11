@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,121 +22,121 @@ bpy_struct!(
 impl<'py> ThemeClipEditor<'py> {
     /// Settings for space.
     pub fn get_space(&self) -> PyResult<ThemeSpaceGeneric<'py>> {
-        let x = self.bound().getattr("space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "space"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.space: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_grid(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("grid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "grid"))?;
         x.extract()
     }
     pub fn set_grid(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("grid", v)
+        self.bound().setattr(intern!(self.bound().py(), "grid"), v)
     }
     /// Color of marker's outline.
     pub fn get_marker_outline(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("marker_outline")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "marker_outline"))?;
         x.extract()
     }
     /// Color of marker's outline.
     pub fn set_marker_outline(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("marker_outline", v)
+        self.bound().setattr(intern!(self.bound().py(), "marker_outline"), v)
     }
     /// Color of marker.
     pub fn get_marker(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("marker")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "marker"))?;
         x.extract()
     }
     /// Color of marker.
     pub fn set_marker(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("marker", v)
+        self.bound().setattr(intern!(self.bound().py(), "marker"), v)
     }
     /// Color of active marker.
     pub fn get_active_marker(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("active_marker")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_marker"))?;
         x.extract()
     }
     /// Color of active marker.
     pub fn set_active_marker(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("active_marker", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_marker"), v)
     }
     /// Color of selected marker.
     pub fn get_selected_marker(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("selected_marker")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "selected_marker"))?;
         x.extract()
     }
     /// Color of selected marker.
     pub fn set_selected_marker(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("selected_marker", v)
+        self.bound().setattr(intern!(self.bound().py(), "selected_marker"), v)
     }
     /// Color of disabled marker.
     pub fn get_disabled_marker(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("disabled_marker")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "disabled_marker"))?;
         x.extract()
     }
     /// Color of disabled marker.
     pub fn set_disabled_marker(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("disabled_marker", v)
+        self.bound().setattr(intern!(self.bound().py(), "disabled_marker"), v)
     }
     /// Color of locked marker.
     pub fn get_locked_marker(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("locked_marker")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "locked_marker"))?;
         x.extract()
     }
     /// Color of locked marker.
     pub fn set_locked_marker(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("locked_marker", v)
+        self.bound().setattr(intern!(self.bound().py(), "locked_marker"), v)
     }
     /// Color of path before current frame.
     pub fn get_path_before(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("path_before")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "path_before"))?;
         x.extract()
     }
     /// Color of path before current frame.
     pub fn set_path_before(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("path_before", v)
+        self.bound().setattr(intern!(self.bound().py(), "path_before"), v)
     }
     /// Color of path after current frame.
     pub fn get_path_after(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("path_after")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "path_after"))?;
         x.extract()
     }
     /// Color of path after current frame.
     pub fn set_path_after(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("path_after", v)
+        self.bound().setattr(intern!(self.bound().py(), "path_after"), v)
     }
     /// Color of keyframes on a path before current frame.
     pub fn get_path_keyframe_before(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("path_keyframe_before")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "path_keyframe_before"))?;
         x.extract()
     }
     /// Color of keyframes on a path before current frame.
     pub fn set_path_keyframe_before(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("path_keyframe_before", v)
+        self.bound().setattr(intern!(self.bound().py(), "path_keyframe_before"), v)
     }
     /// Color of keyframes on a path after current frame.
     pub fn get_path_keyframe_after(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("path_keyframe_after")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "path_keyframe_after"))?;
         x.extract()
     }
     /// Color of keyframes on a path after current frame.
     pub fn set_path_keyframe_after(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("path_keyframe_after", v)
+        self.bound().setattr(intern!(self.bound().py(), "path_keyframe_after"), v)
     }
     pub fn get_metadatabg(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("metadatabg")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "metadatabg"))?;
         x.extract()
     }
     pub fn set_metadatabg(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("metadatabg", v)
+        self.bound().setattr(intern!(self.bound().py(), "metadatabg"), v)
     }
     pub fn get_metadatatext(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("metadatatext")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "metadatatext"))?;
         x.extract()
     }
     pub fn set_metadatatext(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("metadatatext", v)
+        self.bound().setattr(intern!(self.bound().py(), "metadatatext"), v)
     }
 }

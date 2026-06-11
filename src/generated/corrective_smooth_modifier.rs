@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,86 +23,86 @@ impl<'py> IsModifier<'py> for CorrectiveSmoothModifier<'py> {}
 impl<'py> CorrectiveSmoothModifier<'py> {
     /// Smooth effect factor.
     pub fn get_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "factor"))?;
         x.extract()
     }
     /// Smooth effect factor.
     pub fn set_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "factor"), v)
     }
     pub fn get_iterations(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("iterations")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "iterations"))?;
         x.extract()
     }
     pub fn set_iterations(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("iterations", v)
+        self.bound().setattr(intern!(self.bound().py(), "iterations"), v)
     }
     /// Compensate for scale applied by other modifiers.
     pub fn get_scale(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scale"))?;
         x.extract()
     }
     /// Compensate for scale applied by other modifiers.
     pub fn set_scale(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "scale"), v)
     }
     /// Select the source of rest positions.
     pub fn get_rest_source(&self) -> PyResult<CorrectiveSmoothModifierRestSource> {
-        let x = self.bound().getattr("rest_source")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rest_source"))?;
         x.extract()
     }
     /// Select the source of rest positions.
     pub fn set_rest_source(&self, v: CorrectiveSmoothModifierRestSource) -> PyResult<()> {
-        self.bound().setattr("rest_source", v)
+        self.bound().setattr(intern!(self.bound().py(), "rest_source"), v)
     }
     /// Method used for smoothing.
     pub fn get_smooth_type(&self) -> PyResult<CorrectiveSmoothModifierSmoothType> {
-        let x = self.bound().getattr("smooth_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "smooth_type"))?;
         x.extract()
     }
     /// Method used for smoothing.
     pub fn set_smooth_type(&self, v: CorrectiveSmoothModifierSmoothType) -> PyResult<()> {
-        self.bound().setattr("smooth_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "smooth_type"), v)
     }
     /// Invert vertex group influence.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_vertex_group"))?;
         x.extract()
     }
     /// Invert vertex group influence.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_vertex_group"), v)
     }
     /// Name of Vertex Group which determines influence of modifier per point.
     pub fn get_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group"))?;
         x.extract()
     }
     /// Name of Vertex Group which determines influence of modifier per point.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group"), v)
     }
     pub fn get_is_bind(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_bind")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_bind"))?;
         x.extract()
     }
     /// Apply smoothing without reconstructing the surface.
     pub fn get_use_only_smooth(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_only_smooth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_only_smooth"))?;
         x.extract()
     }
     /// Apply smoothing without reconstructing the surface.
     pub fn set_use_only_smooth(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_only_smooth", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_only_smooth"), v)
     }
     /// Excludes boundary vertices from being smoothed.
     pub fn get_use_pin_boundary(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_pin_boundary")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_pin_boundary"))?;
         x.extract()
     }
     /// Excludes boundary vertices from being smoothed.
     pub fn set_use_pin_boundary(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_pin_boundary", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_pin_boundary"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for CorrectiveSmoothModifier<'py> {

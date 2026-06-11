@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,7 +22,7 @@ bpy_struct!(
 impl<'py> IsModifier<'py> for CollisionModifier<'py> {}
 impl<'py> CollisionModifier<'py> {
     pub fn get_settings(&self) -> PyResult<CollisionSettings<'py>> {
-        let x = self.bound().getattr("settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

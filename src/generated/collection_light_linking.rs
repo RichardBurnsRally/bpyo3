@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,11 +22,11 @@ bpy_struct!(
 impl<'py> CollectionLightLinking<'py> {
     /// Light or shadow receiving state of the object or collection.
     pub fn get_link_state(&self) -> PyResult<CollectionLightLinkingLinkState> {
-        let x = self.bound().getattr("link_state")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "link_state"))?;
         x.extract()
     }
     /// Light or shadow receiving state of the object or collection.
     pub fn set_link_state(&self, v: CollectionLightLinkingLinkState) -> PyResult<()> {
-        self.bound().setattr("link_state", v)
+        self.bound().setattr(intern!(self.bound().py(), "link_state"), v)
     }
 }

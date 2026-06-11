@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,12 +22,12 @@ bpy_struct!(
 impl<'py> MovieTrackingObjects<'py> {
     /// Active object in this tracking data object.
     pub fn get_active(&self) -> PyResult<Option<MovieTrackingObject<'py>>> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// Active object in this tracking data object.
     pub fn set_active(&self, v: Option<&MovieTrackingObject<'py>>) -> PyResult<()> {
-        self.bound().setattr("active", v)
+        self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
     /// Add tracking object to this movie clip.
     pub fn new(
@@ -38,7 +39,7 @@ impl<'py> MovieTrackingObjects<'py> {
         let args = (
             name,
         );
-        let result = self.bound().call_method("new", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new"), args, None)?;
         Ok(result.extract()?)
     }
     /// Remove tracking object from this movie clip.
@@ -51,7 +52,7 @@ impl<'py> MovieTrackingObjects<'py> {
         let args = (
             object,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
 }

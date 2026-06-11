@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,75 +23,75 @@ impl<'py> IsConstraint<'py> for FollowPathConstraint<'py> {}
 impl<'py> FollowPathConstraint<'py> {
     /// Target Curve object.
     pub fn get_target(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("target")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "target"))?;
         x.extract()
     }
     /// Target Curve object.
     pub fn set_target(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("target", v)
+        self.bound().setattr(intern!(self.bound().py(), "target"), v)
     }
     /// Offset from the position corresponding to the time frame.
     pub fn get_offset(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset"))?;
         x.extract()
     }
     /// Offset from the position corresponding to the time frame.
     pub fn set_offset(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset"), v)
     }
     /// Percentage value defining target position along length of curve.
     pub fn get_offset_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("offset_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "offset_factor"))?;
         x.extract()
     }
     /// Percentage value defining target position along length of curve.
     pub fn set_offset_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("offset_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "offset_factor"), v)
     }
     /// Axis that points forward along the path.
     pub fn get_forward_axis(&self) -> PyResult<FollowPathConstraintForwardAxis> {
-        let x = self.bound().getattr("forward_axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "forward_axis"))?;
         x.extract()
     }
     /// Axis that points forward along the path.
     pub fn set_forward_axis(&self, v: FollowPathConstraintForwardAxis) -> PyResult<()> {
-        self.bound().setattr("forward_axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "forward_axis"), v)
     }
     /// Axis that points upward.
     pub fn get_up_axis(&self) -> PyResult<FollowPathConstraintUpAxis> {
-        let x = self.bound().getattr("up_axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "up_axis"))?;
         x.extract()
     }
     /// Axis that points upward.
     pub fn set_up_axis(&self, v: FollowPathConstraintUpAxis) -> PyResult<()> {
-        self.bound().setattr("up_axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "up_axis"), v)
     }
     /// Object will follow the heading and banking of the curve.
     pub fn get_use_curve_follow(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_curve_follow")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_curve_follow"))?;
         x.extract()
     }
     /// Object will follow the heading and banking of the curve.
     pub fn set_use_curve_follow(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_curve_follow", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_curve_follow"), v)
     }
     /// Object will stay locked to a single point somewhere along the length of the curve regardless of time.
     pub fn get_use_fixed_location(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_fixed_location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_fixed_location"))?;
         x.extract()
     }
     /// Object will stay locked to a single point somewhere along the length of the curve regardless of time.
     pub fn set_use_fixed_location(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_fixed_location", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_fixed_location"), v)
     }
     /// Object is scaled by the curve radius.
     pub fn get_use_curve_radius(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_curve_radius")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_curve_radius"))?;
         x.extract()
     }
     /// Object is scaled by the curve radius.
     pub fn set_use_curve_radius(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_curve_radius", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_curve_radius"), v)
     }
 }
 impl<'py> IntoItems<ConstraintTypeItems> for FollowPathConstraint<'py> {

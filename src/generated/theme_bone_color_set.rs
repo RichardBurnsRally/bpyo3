@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -138,38 +139,38 @@ bpy_struct!(
 impl<'py> ThemeBoneColorSet<'py> {
     /// Color used for the surface of bones.
     pub fn get_normal(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("normal")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "normal"))?;
         x.extract()
     }
     /// Color used for the surface of bones.
     pub fn set_normal(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("normal", v)
+        self.bound().setattr(intern!(self.bound().py(), "normal"), v)
     }
     /// Color used for selected bones.
     pub fn get_select(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     /// Color used for selected bones.
     pub fn set_select(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     /// Color used for active bones.
     pub fn get_active(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// Color used for active bones.
     pub fn set_active(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("active", v)
+        self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
     /// Allow the use of colors indicating constraints/keyed status.
     pub fn get_show_colored_constraints(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_colored_constraints")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_colored_constraints"))?;
         x.extract()
     }
     /// Allow the use of colors indicating constraints/keyed status.
     pub fn set_show_colored_constraints(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_colored_constraints", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_colored_constraints"), v)
     }
 }

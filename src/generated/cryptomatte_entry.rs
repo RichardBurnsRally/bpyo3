@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -63,11 +64,11 @@ bpy_struct!(
 );
 impl<'py> CryptomatteEntry<'py> {
     pub fn get_encoded_hash(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("encoded_hash")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "encoded_hash"))?;
         x.extract()
     }
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
 }

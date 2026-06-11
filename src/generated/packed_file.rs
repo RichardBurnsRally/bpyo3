@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,12 +22,12 @@ bpy_struct!(
 impl<'py> PackedFile<'py> {
     /// Size of packed file in bytes.
     pub fn get_size(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "size"))?;
         x.extract()
     }
     /// Raw data (bytes, exact content of the embedded file).
     pub fn get_data(&self) -> PyResult<String> {
-        let x = self.bound().getattr("data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "data"))?;
         x.extract()
     }
 }

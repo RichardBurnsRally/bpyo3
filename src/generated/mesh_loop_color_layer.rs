@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -98,33 +99,33 @@ bpy_struct!(
 impl<'py> MeshLoopColorLayer<'py> {
     /// Name of Vertex color layer.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Name of Vertex color layer.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Sets the layer as active for display and editing.
     pub fn get_active(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// Sets the layer as active for display and editing.
     pub fn set_active(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("active", v)
+        self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
     /// Sets the layer as active for rendering.
     pub fn get_active_render(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("active_render")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_render"))?;
         x.extract()
     }
     /// Sets the layer as active for rendering.
     pub fn set_active_render(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("active_render", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_render"), v)
     }
     pub fn get_data(&self) -> PyResult<BpyPropCollection<'py, MeshLoopColor<'py>>> {
-        let x = self.bound().getattr("data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "data"))?;
         x.extract()
     }
 }

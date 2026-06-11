@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -55,12 +56,12 @@ impl<'py> IsLineStyleGeometryModifier<'py> for LineStyleGeometryModifier<'py> {}
 pub trait IsLineStyleGeometryModifier<'py>: IsLineStyleModifier<'py> {
     /// Name of the modifier.
     fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Name of the modifier.
     fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
 }
 pub enum SomeLineStyleGeometryModifier<'py> {

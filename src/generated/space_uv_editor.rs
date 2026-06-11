@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,164 +22,164 @@ bpy_struct!(
 impl<'py> SpaceUVEditor<'py> {
     /// Display style for UV edges.
     pub fn get_edge_display_type(&self) -> PyResult<SpaceUVEditorEdgeDisplayType> {
-        let x = self.bound().getattr("edge_display_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "edge_display_type"))?;
         x.extract()
     }
     /// Display style for UV edges.
     pub fn set_edge_display_type(&self, v: SpaceUVEditorEdgeDisplayType) -> PyResult<()> {
-        self.bound().setattr("edge_display_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "edge_display_type"), v)
     }
     /// Display faces colored according to the difference in shape between UVs and their 3D coordinates (blue for low distortion, red for high distortion).
     pub fn get_show_stretch(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_stretch")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_stretch"))?;
         x.extract()
     }
     /// Display faces colored according to the difference in shape between UVs and their 3D coordinates (blue for low distortion, red for high distortion).
     pub fn set_show_stretch(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_stretch", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_stretch"), v)
     }
     /// Type of stretch to display.
     pub fn get_display_stretch_type(&self) -> PyResult<SpaceUVEditorDisplayStretchType> {
-        let x = self.bound().getattr("display_stretch_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "display_stretch_type"))?;
         x.extract()
     }
     /// Type of stretch to display.
     pub fn set_display_stretch_type(&self, v: SpaceUVEditorDisplayStretchType) -> PyResult<()> {
-        self.bound().setattr("display_stretch_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "display_stretch_type"), v)
     }
     /// Display edges after modifiers are applied.
     pub fn get_show_modified_edges(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_modified_edges")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_modified_edges"))?;
         x.extract()
     }
     /// Display edges after modifiers are applied.
     pub fn set_show_modified_edges(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_modified_edges", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_modified_edges"), v)
     }
     /// Display metadata properties of the image.
     pub fn get_show_metadata(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_metadata")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_metadata"))?;
         x.extract()
     }
     /// Display metadata properties of the image.
     pub fn set_show_metadata(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_metadata", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_metadata"), v)
     }
     /// Display overlay of UV layer.
     pub fn get_show_uv(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_uv")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_uv"))?;
         x.extract()
     }
     /// Display overlay of UV layer.
     pub fn set_show_uv(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_uv", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_uv"), v)
     }
     /// Display UV coordinates in pixels rather than from 0.0 to 1.0.
     pub fn get_show_pixel_coords(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_pixel_coords")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_pixel_coords"))?;
         x.extract()
     }
     /// Display UV coordinates in pixels rather than from 0.0 to 1.0.
     pub fn set_show_pixel_coords(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_pixel_coords", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_pixel_coords"), v)
     }
     /// Display faces over the image.
     pub fn get_show_faces(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_faces")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_faces"))?;
         x.extract()
     }
     /// Display faces over the image.
     pub fn set_show_faces(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_faces", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_faces"), v)
     }
     /// How many tiles will be shown in the background.
     pub fn get_tile_grid_shape(&self) -> PyResult<[i32; 2]> {
-        let x = self.bound().getattr("tile_grid_shape")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tile_grid_shape"))?;
         x.extract()
     }
     /// How many tiles will be shown in the background.
     pub fn set_tile_grid_shape(&self, v: [i32; 2]) -> PyResult<()> {
-        self.bound().setattr("tile_grid_shape", v)
+        self.bound().setattr(intern!(self.bound().py(), "tile_grid_shape"), v)
     }
     /// Show the grid over the image.
     pub fn get_show_grid_over_image(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_grid_over_image")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_grid_over_image"))?;
         x.extract()
     }
     /// Show the grid over the image.
     pub fn set_show_grid_over_image(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_grid_over_image", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_grid_over_image"), v)
     }
     /// Specify source for the grid shape.
     pub fn get_grid_shape_source(&self) -> PyResult<SpaceUVEditorGridShapeSource> {
-        let x = self.bound().getattr("grid_shape_source")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "grid_shape_source"))?;
         x.extract()
     }
     /// Specify source for the grid shape.
     pub fn set_grid_shape_source(&self, v: SpaceUVEditorGridShapeSource) -> PyResult<()> {
-        self.bound().setattr("grid_shape_source", v)
+        self.bound().setattr(intern!(self.bound().py(), "grid_shape_source"), v)
     }
     /// Number of grid units in UV space that make one UV Unit.
     pub fn get_custom_grid_subdivisions(&self) -> PyResult<[i32; 2]> {
-        let x = self.bound().getattr("custom_grid_subdivisions")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "custom_grid_subdivisions"))?;
         x.extract()
     }
     /// Number of grid units in UV space that make one UV Unit.
     pub fn set_custom_grid_subdivisions(&self, v: [i32; 2]) -> PyResult<()> {
-        self.bound().setattr("custom_grid_subdivisions", v)
+        self.bound().setattr(intern!(self.bound().py(), "custom_grid_subdivisions"), v)
     }
     /// Opacity of UV overlays.
     pub fn get_uv_opacity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("uv_opacity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "uv_opacity"))?;
         x.extract()
     }
     /// Opacity of UV overlays.
     pub fn set_uv_opacity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("uv_opacity", v)
+        self.bound().setattr(intern!(self.bound().py(), "uv_opacity"), v)
     }
     /// Opacity of faces in UV overlays.
     pub fn get_uv_face_opacity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("uv_face_opacity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "uv_face_opacity"))?;
         x.extract()
     }
     /// Opacity of faces in UV overlays.
     pub fn set_uv_face_opacity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("uv_face_opacity", v)
+        self.bound().setattr(intern!(self.bound().py(), "uv_face_opacity"), v)
     }
     /// Opacity of the UV Stretch overlay.
     pub fn get_stretch_opacity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("stretch_opacity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "stretch_opacity"))?;
         x.extract()
     }
     /// Opacity of the UV Stretch overlay.
     pub fn set_stretch_opacity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("stretch_opacity", v)
+        self.bound().setattr(intern!(self.bound().py(), "stretch_opacity"), v)
     }
     /// Round UVs to pixels while editing.
     pub fn get_pixel_round_mode(&self) -> PyResult<SpaceUVEditorPixelRoundMode> {
-        let x = self.bound().getattr("pixel_round_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pixel_round_mode"))?;
         x.extract()
     }
     /// Round UVs to pixels while editing.
     pub fn set_pixel_round_mode(&self, v: SpaceUVEditorPixelRoundMode) -> PyResult<()> {
-        self.bound().setattr("pixel_round_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "pixel_round_mode"), v)
     }
     /// Constraint to stay within the image bounds while editing.
     pub fn get_lock_bounds(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("lock_bounds")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lock_bounds"))?;
         x.extract()
     }
     /// Constraint to stay within the image bounds while editing.
     pub fn set_lock_bounds(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("lock_bounds", v)
+        self.bound().setattr(intern!(self.bound().py(), "lock_bounds"), v)
     }
     /// Continuously unwrap the selected UV island while transforming pinned vertices.
     pub fn get_use_live_unwrap(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_live_unwrap")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_live_unwrap"))?;
         x.extract()
     }
     /// Continuously unwrap the selected UV island while transforming pinned vertices.
     pub fn set_use_live_unwrap(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_live_unwrap", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_live_unwrap"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,17 +21,17 @@ bpy_struct!(
 );
 impl<'py> Timer<'py> {
     pub fn get_time_step(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("time_step")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "time_step"))?;
         x.extract()
     }
     /// Time since last step in seconds.
     pub fn get_time_delta(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("time_delta")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "time_delta"))?;
         x.extract()
     }
     /// Time since the timer started seconds.
     pub fn get_time_duration(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("time_duration")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "time_duration"))?;
         x.extract()
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -19,7 +20,7 @@ bpy_struct!(
 );
 impl<'py> InlineShaderNodes<'py> {
     pub fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
-        let x = self.bound().getattr("node_tree")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "node_tree"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.node_tree: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

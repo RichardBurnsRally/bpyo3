@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,70 +24,70 @@ impl<'py> IsLineStyleModifier<'py> for LineStyleGeometryModifier_PerlinNoise1D<'
 impl<'py> LineStyleGeometryModifier_PerlinNoise1D<'py> {
     /// Type of the modifier.
     pub fn get_type(&self) -> PyResult<LinestyleGeometryModifierTypeItems> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Enable or disable this modifier during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use"))?;
         x.extract()
     }
     /// Enable or disable this modifier during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use", v)
+        self.bound().setattr(intern!(self.bound().py(), "use"), v)
     }
     /// True if the modifier tab is expanded.
     pub fn get_expanded(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("expanded")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "expanded"))?;
         x.extract()
     }
     /// True if the modifier tab is expanded.
     pub fn set_expanded(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("expanded", v)
+        self.bound().setattr(intern!(self.bound().py(), "expanded"), v)
     }
     /// Frequency of the Perlin noise.
     pub fn get_frequency(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frequency")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frequency"))?;
         x.extract()
     }
     /// Frequency of the Perlin noise.
     pub fn set_frequency(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("frequency", v)
+        self.bound().setattr(intern!(self.bound().py(), "frequency"), v)
     }
     /// Amplitude of the Perlin noise.
     pub fn get_amplitude(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("amplitude")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "amplitude"))?;
         x.extract()
     }
     /// Amplitude of the Perlin noise.
     pub fn set_amplitude(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("amplitude", v)
+        self.bound().setattr(intern!(self.bound().py(), "amplitude"), v)
     }
     /// Number of octaves (i.e., the amount of detail of the Perlin noise).
     pub fn get_octaves(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("octaves")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "octaves"))?;
         x.extract()
     }
     /// Number of octaves (i.e., the amount of detail of the Perlin noise).
     pub fn set_octaves(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("octaves", v)
+        self.bound().setattr(intern!(self.bound().py(), "octaves"), v)
     }
     /// Displacement direction.
     pub fn get_angle(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("angle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "angle"))?;
         x.extract()
     }
     /// Displacement direction.
     pub fn set_angle(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("angle", v)
+        self.bound().setattr(intern!(self.bound().py(), "angle"), v)
     }
     /// Seed for random number generation (if negative, time is used as a seed instead).
     pub fn get_seed(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("seed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "seed"))?;
         x.extract()
     }
     /// Seed for random number generation (if negative, time is used as a seed instead).
     pub fn set_seed(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("seed", v)
+        self.bound().setattr(intern!(self.bound().py(), "seed"), v)
     }
 }

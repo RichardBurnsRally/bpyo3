@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,120 +23,120 @@ impl<'py> IsConstraint<'py> for LimitScaleConstraint<'py> {}
 impl<'py> LimitScaleConstraint<'py> {
     /// Use the minimum X value.
     pub fn get_use_min_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_min_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_min_x"))?;
         x.extract()
     }
     /// Use the minimum X value.
     pub fn set_use_min_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_min_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_min_x"), v)
     }
     /// Use the minimum Y value.
     pub fn get_use_min_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_min_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_min_y"))?;
         x.extract()
     }
     /// Use the minimum Y value.
     pub fn set_use_min_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_min_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_min_y"), v)
     }
     /// Use the minimum Z value.
     pub fn get_use_min_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_min_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_min_z"))?;
         x.extract()
     }
     /// Use the minimum Z value.
     pub fn set_use_min_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_min_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_min_z"), v)
     }
     /// Use the maximum X value.
     pub fn get_use_max_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_max_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_max_x"))?;
         x.extract()
     }
     /// Use the maximum X value.
     pub fn set_use_max_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_max_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_max_x"), v)
     }
     /// Use the maximum Y value.
     pub fn get_use_max_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_max_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_max_y"))?;
         x.extract()
     }
     /// Use the maximum Y value.
     pub fn set_use_max_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_max_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_max_y"), v)
     }
     /// Use the maximum Z value.
     pub fn get_use_max_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_max_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_max_z"))?;
         x.extract()
     }
     /// Use the maximum Z value.
     pub fn set_use_max_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_max_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_max_z"), v)
     }
     /// Lowest X value to allow.
     pub fn get_min_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("min_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "min_x"))?;
         x.extract()
     }
     /// Lowest X value to allow.
     pub fn set_min_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("min_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "min_x"), v)
     }
     /// Lowest Y value to allow.
     pub fn get_min_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("min_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "min_y"))?;
         x.extract()
     }
     /// Lowest Y value to allow.
     pub fn set_min_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("min_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "min_y"), v)
     }
     /// Lowest Z value to allow.
     pub fn get_min_z(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("min_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "min_z"))?;
         x.extract()
     }
     /// Lowest Z value to allow.
     pub fn set_min_z(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("min_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "min_z"), v)
     }
     /// Highest X value to allow.
     pub fn get_max_x(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("max_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "max_x"))?;
         x.extract()
     }
     /// Highest X value to allow.
     pub fn set_max_x(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("max_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "max_x"), v)
     }
     /// Highest Y value to allow.
     pub fn get_max_y(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("max_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "max_y"))?;
         x.extract()
     }
     /// Highest Y value to allow.
     pub fn set_max_y(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("max_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "max_y"), v)
     }
     /// Highest Z value to allow.
     pub fn get_max_z(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("max_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "max_z"))?;
         x.extract()
     }
     /// Highest Z value to allow.
     pub fn set_max_z(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("max_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "max_z"), v)
     }
     /// Transform tools are affected by this constraint as well.
     pub fn get_use_transform_limit(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_transform_limit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_transform_limit"))?;
         x.extract()
     }
     /// Transform tools are affected by this constraint as well.
     pub fn set_use_transform_limit(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_transform_limit", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_transform_limit"), v)
     }
 }
 impl<'py> IntoItems<ConstraintTypeItems> for LimitScaleConstraint<'py> {

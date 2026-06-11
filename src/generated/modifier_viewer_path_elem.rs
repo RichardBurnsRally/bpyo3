@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,11 +22,11 @@ impl<'py> IsViewerPathElem<'py> for ModifierViewerPathElem<'py> {}
 impl<'py> ModifierViewerPathElem<'py> {
     /// The persistent UID of the modifier.
     pub fn get_modifier_uid(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("modifier_uid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "modifier_uid"))?;
         x.extract()
     }
     /// The persistent UID of the modifier.
     pub fn set_modifier_uid(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("modifier_uid", v)
+        self.bound().setattr(intern!(self.bound().py(), "modifier_uid"), v)
     }
 }

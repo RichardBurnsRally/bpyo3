@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,30 +23,30 @@ impl<'py> IsModifier<'py> for EdgeSplitModifier<'py> {}
 impl<'py> EdgeSplitModifier<'py> {
     /// Angle above which to split edges.
     pub fn get_split_angle(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("split_angle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "split_angle"))?;
         x.extract()
     }
     /// Angle above which to split edges.
     pub fn set_split_angle(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("split_angle", v)
+        self.bound().setattr(intern!(self.bound().py(), "split_angle"), v)
     }
     /// Split edges with high angle between faces.
     pub fn get_use_edge_angle(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_edge_angle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_edge_angle"))?;
         x.extract()
     }
     /// Split edges with high angle between faces.
     pub fn set_use_edge_angle(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_edge_angle", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_edge_angle"), v)
     }
     /// Split edges that are marked as sharp.
     pub fn get_use_edge_sharp(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_edge_sharp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_edge_sharp"))?;
         x.extract()
     }
     /// Split edges that are marked as sharp.
     pub fn set_use_edge_sharp(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_edge_sharp", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_edge_sharp"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for EdgeSplitModifier<'py> {

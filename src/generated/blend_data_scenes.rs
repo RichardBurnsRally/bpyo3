@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -29,7 +30,7 @@ impl<'py> BlendDataScenes<'py> {
         let args = (
             name,
         );
-        let result = self.bound().call_method("new", args, None)?;
+        let result = self.bound().call_method(intern!(py, "new"), args, None)?;
         Ok(result.extract()?)
     }
     /// Remove a scene from the current blendfile.
@@ -45,9 +46,9 @@ impl<'py> BlendDataScenes<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = do_unlink {
-            kwargs.set_item("do_unlink", v)?;
+            kwargs.set_item(intern!(py, "do_unlink"), v)?;
         }
-        let result = self.bound().call_method("remove", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, Some(&kwargs))?;
         Ok(())
     }
     /// tag.
@@ -60,7 +61,7 @@ impl<'py> BlendDataScenes<'py> {
         let args = (
             value,
         );
-        let result = self.bound().call_method("tag", args, None)?;
+        let result = self.bound().call_method(intern!(py, "tag"), args, None)?;
         Ok(())
     }
 }

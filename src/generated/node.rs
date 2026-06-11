@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -430,84 +431,84 @@ impl<'py> IsNode<'py> for Node<'py> {}
 pub trait IsNode<'py>: BpyStruct<'py> {
     /// Legacy unique node type identifier, redundant with bl_idname property.
     fn get_type(&self) -> PyResult<String> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Location of the node within its parent frame.
     fn get_location(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("location")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "location"))?;
         x.extract()
     }
     /// Location of the node within its parent frame.
     fn set_location(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("location", v)
+        self.bound().setattr(intern!(self.bound().py(), "location"), v)
     }
     /// Location of the node in the entire canvas.
     fn get_location_absolute(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("location_absolute")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "location_absolute"))?;
         x.extract()
     }
     /// Location of the node in the entire canvas.
     fn set_location_absolute(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("location_absolute", v)
+        self.bound().setattr(intern!(self.bound().py(), "location_absolute"), v)
     }
     /// Width of the node.
     fn get_width(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("width")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "width"))?;
         x.extract()
     }
     /// Width of the node.
     fn set_width(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("width", v)
+        self.bound().setattr(intern!(self.bound().py(), "width"), v)
     }
     /// Height of the node.
     fn get_height(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("height")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "height"))?;
         x.extract()
     }
     /// Height of the node.
     fn set_height(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("height", v)
+        self.bound().setattr(intern!(self.bound().py(), "height"), v)
     }
     /// Absolute bounding box dimensions of the node.
     fn get_dimensions(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("dimensions")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "dimensions"))?;
         x.extract()
     }
     /// Unique node identifier.
     fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Unique node identifier.
     fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Optional custom node label.
     fn get_label(&self) -> PyResult<String> {
-        let x = self.bound().getattr("label")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "label"))?;
         x.extract()
     }
     /// Optional custom node label.
     fn set_label(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("label", v)
+        self.bound().setattr(intern!(self.bound().py(), "label"), v)
     }
     fn get_inputs(&self) -> PyResult<NodeInputs<'py>> {
-        let x = self.bound().getattr("inputs")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "inputs"))?;
         x.extract()
     }
     fn get_outputs(&self) -> PyResult<NodeOutputs<'py>> {
-        let x = self.bound().getattr("outputs")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "outputs"))?;
         x.extract()
     }
     /// Internal input-to-output connections for muting.
     fn get_internal_links(&self) -> PyResult<BpyPropCollection<'py, NodeLink<'py>>> {
-        let x = self.bound().getattr("internal_links")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "internal_links"))?;
         x.extract()
     }
     /// Parent this node is attached to.
     fn get_parent(&self) -> PyResult<Option<SomeNode<'py>>> {
-        let x = self.bound().getattr("parent")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "parent"))?;
         x.extract()
     }
     /// Parent this node is attached to.
@@ -515,164 +516,164 @@ pub trait IsNode<'py>: BpyStruct<'py> {
     where
         T: IsNode<'py>,
     {
-        self.bound().setattr("parent", v.map(|x| x.bound()))
+        self.bound().setattr(intern!(self.bound().py(), "parent"), v.map(|x| x.bound()))
     }
     /// The kinds of messages that should be propagated from this node to the parent group node.
     fn get_warning_propagation(&self) -> PyResult<NodeWarningPropagation> {
-        let x = self.bound().getattr("warning_propagation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "warning_propagation"))?;
         x.extract()
     }
     /// The kinds of messages that should be propagated from this node to the parent group node.
     fn set_warning_propagation(&self, v: NodeWarningPropagation) -> PyResult<()> {
-        self.bound().setattr("warning_propagation", v)
+        self.bound().setattr(intern!(self.bound().py(), "warning_propagation"), v)
     }
     /// Use custom color for the node.
     fn get_use_custom_color(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_custom_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_custom_color"))?;
         x.extract()
     }
     /// Use custom color for the node.
     fn set_use_custom_color(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_custom_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_custom_color"), v)
     }
     /// Custom color of the node body.
     fn get_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color"))?;
         x.extract()
     }
     /// Custom color of the node body.
     fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("color", v)
+        self.bound().setattr(intern!(self.bound().py(), "color"), v)
     }
     /// Node header color tag.
     fn get_color_tag(&self) -> PyResult<NodeColorTag> {
-        let x = self.bound().getattr("color_tag")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_tag"))?;
         x.extract()
     }
     /// Node selection state.
     fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     /// Node selection state.
     fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     fn get_show_options(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_options")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_options"))?;
         x.extract()
     }
     fn set_show_options(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_options", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_options"), v)
     }
     fn get_show_preview(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_preview")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_preview"))?;
         x.extract()
     }
     fn set_show_preview(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_preview", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_preview"), v)
     }
     fn get_hide(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide"))?;
         x.extract()
     }
     fn set_hide(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide"), v)
     }
     fn get_mute(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("mute")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mute"))?;
         x.extract()
     }
     fn set_mute(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("mute", v)
+        self.bound().setattr(intern!(self.bound().py(), "mute"), v)
     }
     /// Display node in viewport textured shading mode.
     fn get_show_texture(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_texture")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_texture"))?;
         x.extract()
     }
     /// Display node in viewport textured shading mode.
     fn set_show_texture(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_texture", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_texture"), v)
     }
     fn get_bl_idname(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_idname")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_idname"))?;
         x.extract()
     }
     fn set_bl_idname(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_idname", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_idname"), v)
     }
     /// The node label.
     fn get_bl_label(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_label")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_label"))?;
         x.extract()
     }
     /// The node label.
     fn set_bl_label(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_label", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_label"), v)
     }
     fn get_bl_description(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_description")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_description"))?;
         x.extract()
     }
     fn set_bl_description(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("bl_description", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_description"), v)
     }
     /// The node icon.
     fn get_bl_icon(&self) -> PyResult<IconItems> {
-        let x = self.bound().getattr("bl_icon")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_icon"))?;
         x.extract()
     }
     /// The node icon.
     fn set_bl_icon(&self, v: IconItems) -> PyResult<()> {
-        self.bound().setattr("bl_icon", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_icon"), v)
     }
     /// Legacy unique node type identifier, redundant with bl_idname property.
     fn get_bl_static_type(&self) -> PyResult<String> {
-        let x = self.bound().getattr("bl_static_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_static_type"))?;
         x.extract()
     }
     fn get_bl_width_default(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bl_width_default")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_width_default"))?;
         x.extract()
     }
     fn set_bl_width_default(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bl_width_default", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_width_default"), v)
     }
     fn get_bl_width_min(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bl_width_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_width_min"))?;
         x.extract()
     }
     fn set_bl_width_min(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bl_width_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_width_min"), v)
     }
     fn get_bl_width_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bl_width_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_width_max"))?;
         x.extract()
     }
     fn set_bl_width_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bl_width_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_width_max"), v)
     }
     fn get_bl_height_default(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bl_height_default")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_height_default"))?;
         x.extract()
     }
     fn set_bl_height_default(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bl_height_default", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_height_default"), v)
     }
     fn get_bl_height_min(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bl_height_min")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_height_min"))?;
         x.extract()
     }
     fn set_bl_height_min(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bl_height_min", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_height_min"), v)
     }
     fn get_bl_height_max(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("bl_height_max")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "bl_height_max"))?;
         x.extract()
     }
     fn set_bl_height_max(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("bl_height_max", v)
+        self.bound().setattr(intern!(self.bound().py(), "bl_height_max"), v)
     }
     /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.
     fn bl_system_properties_get(
@@ -685,9 +686,9 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = do_create {
-            kwargs.set_item("do_create", v)?;
+            kwargs.set_item(intern!(py, "do_create"), v)?;
         }
-        let result = self.bound().call_method("bl_system_properties_get", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "bl_system_properties_get"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Update after property changes.
@@ -700,7 +701,7 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let args = (
             context,
         );
-        let result = self.bound().call_method("socket_value_update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "socket_value_update"), args, None)?;
         Ok(())
     }
     /// If non-null output is returned, the node can be added to the tree.
@@ -715,7 +716,7 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let args = (
             node_tree.bound(),
         );
-        let result = self.bound().call_method("poll_instance", args, None)?;
+        let result = self.bound().call_method(intern!(py, "poll_instance"), args, None)?;
         Ok(result.extract()?)
     }
     /// Update on node graph topology changes (adding or removing nodes and links).
@@ -726,7 +727,7 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
     /// Handle creation of a link to or from the node.
@@ -739,7 +740,7 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let args = (
             link,
         );
-        let result = self.bound().call_method("insert_link", args, None)?;
+        let result = self.bound().call_method(intern!(py, "insert_link"), args, None)?;
         Ok(())
     }
     /// Initialize a new instance of this node.
@@ -752,7 +753,7 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let args = (
             context,
         );
-        let result = self.bound().call_method("init", args, None)?;
+        let result = self.bound().call_method(intern!(py, "init"), args, None)?;
         Ok(())
     }
     /// Initialize a new instance of this node from an existing node.
@@ -767,7 +768,7 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let args = (
             node.bound(),
         );
-        let result = self.bound().call_method("copy", args, None)?;
+        let result = self.bound().call_method(intern!(py, "copy"), args, None)?;
         Ok(())
     }
     /// Clean up node on removal.
@@ -778,7 +779,7 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("free", args, None)?;
+        let result = self.bound().call_method(intern!(py, "free"), args, None)?;
         Ok(())
     }
     /// Draw node buttons.
@@ -793,7 +794,7 @@ pub trait IsNode<'py>: BpyStruct<'py> {
             context,
             layout,
         );
-        let result = self.bound().call_method("draw_buttons", args, None)?;
+        let result = self.bound().call_method(intern!(py, "draw_buttons"), args, None)?;
         Ok(())
     }
     /// Draw node buttons in the sidebar.
@@ -808,7 +809,7 @@ pub trait IsNode<'py>: BpyStruct<'py> {
             context,
             layout,
         );
-        let result = self.bound().call_method("draw_buttons_ext", args, None)?;
+        let result = self.bound().call_method(intern!(py, "draw_buttons_ext"), args, None)?;
         Ok(())
     }
     /// Returns a dynamic label string.
@@ -819,7 +820,7 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("draw_label", args, None)?;
+        let result = self.bound().call_method(intern!(py, "draw_label"), args, None)?;
         Ok(result.extract()?)
     }
     /// Get the internal lazy-function graph for the body of this zone.
@@ -830,7 +831,7 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("debug_zone_body_lazy_function_graph", args, None)?;
+        let result = self.bound().call_method(intern!(py, "debug_zone_body_lazy_function_graph"), args, None)?;
         Ok(result.extract()?)
     }
     /// Get the internal lazy-function graph for this zone.
@@ -841,7 +842,7 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("debug_zone_lazy_function_graph", args, None)?;
+        let result = self.bound().call_method(intern!(py, "debug_zone_lazy_function_graph"), args, None)?;
         Ok(result.extract()?)
     }
 }

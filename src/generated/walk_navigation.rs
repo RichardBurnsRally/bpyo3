@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,74 +22,74 @@ bpy_struct!(
 impl<'py> WalkNavigation<'py> {
     /// Speed factor for when looking around, high values mean faster mouse movement.
     pub fn get_mouse_speed(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("mouse_speed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mouse_speed"))?;
         x.extract()
     }
     /// Speed factor for when looking around, high values mean faster mouse movement.
     pub fn set_mouse_speed(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("mouse_speed", v)
+        self.bound().setattr(intern!(self.bound().py(), "mouse_speed"), v)
     }
     /// Base speed for walking and flying.
     pub fn get_walk_speed(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("walk_speed")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "walk_speed"))?;
         x.extract()
     }
     /// Base speed for walking and flying.
     pub fn set_walk_speed(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("walk_speed", v)
+        self.bound().setattr(intern!(self.bound().py(), "walk_speed"), v)
     }
     /// Multiplication factor when using the fast or slow modifiers.
     pub fn get_walk_speed_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("walk_speed_factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "walk_speed_factor"))?;
         x.extract()
     }
     /// Multiplication factor when using the fast or slow modifiers.
     pub fn set_walk_speed_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("walk_speed_factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "walk_speed_factor"), v)
     }
     /// View distance from the floor when walking.
     pub fn get_view_height(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("view_height")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "view_height"))?;
         x.extract()
     }
     /// View distance from the floor when walking.
     pub fn set_view_height(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("view_height", v)
+        self.bound().setattr(intern!(self.bound().py(), "view_height"), v)
     }
     /// Maximum height of a jump.
     pub fn get_jump_height(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("jump_height")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "jump_height"))?;
         x.extract()
     }
     /// Maximum height of a jump.
     pub fn set_jump_height(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("jump_height", v)
+        self.bound().setattr(intern!(self.bound().py(), "jump_height"), v)
     }
     /// Interval of time warp when teleporting in navigation mode.
     pub fn get_teleport_time(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("teleport_time")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "teleport_time"))?;
         x.extract()
     }
     /// Interval of time warp when teleporting in navigation mode.
     pub fn set_teleport_time(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("teleport_time", v)
+        self.bound().setattr(intern!(self.bound().py(), "teleport_time"), v)
     }
     /// Walk with gravity, or free navigate.
     pub fn get_use_gravity(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_gravity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_gravity"))?;
         x.extract()
     }
     /// Walk with gravity, or free navigate.
     pub fn set_use_gravity(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_gravity", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_gravity"), v)
     }
     /// Reverse the vertical movement of the mouse.
     pub fn get_use_mouse_reverse(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_mouse_reverse")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_mouse_reverse"))?;
         x.extract()
     }
     /// Reverse the vertical movement of the mouse.
     pub fn set_use_mouse_reverse(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_mouse_reverse", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_mouse_reverse"), v)
     }
 }

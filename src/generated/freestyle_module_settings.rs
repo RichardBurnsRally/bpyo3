@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -78,20 +79,20 @@ bpy_struct!(
 impl<'py> FreestyleModuleSettings<'py> {
     /// Python script to define a style module.
     pub fn get_script(&self) -> PyResult<Option<Text<'py>>> {
-        let x = self.bound().getattr("script")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "script"))?;
         x.extract()
     }
     /// Python script to define a style module.
     pub fn set_script(&self, v: Option<&Text<'py>>) -> PyResult<()> {
-        self.bound().setattr("script", v)
+        self.bound().setattr(intern!(self.bound().py(), "script"), v)
     }
     /// Enable or disable this style module during stroke rendering.
     pub fn get_use(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use"))?;
         x.extract()
     }
     /// Enable or disable this style module during stroke rendering.
     pub fn set_use(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use", v)
+        self.bound().setattr(intern!(self.bound().py(), "use"), v)
     }
 }

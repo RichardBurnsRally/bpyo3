@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -569,196 +570,196 @@ impl<'py> IsID<'py> for Material<'py> {}
 impl<'py> Material<'py> {
     /// Controls the blending and the compatibility with certain features.
     pub fn get_surface_render_method(&self) -> PyResult<MaterialSurfaceRenderMethod> {
-        let x = self.bound().getattr("surface_render_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "surface_render_method"))?;
         x.extract()
     }
     /// Controls the blending and the compatibility with certain features.
     pub fn set_surface_render_method(&self, v: MaterialSurfaceRenderMethod) -> PyResult<()> {
-        self.bound().setattr("surface_render_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "surface_render_method"), v)
     }
     /// Method to use for the displacement.
     pub fn get_displacement_method(&self) -> PyResult<MaterialDisplacementMethod> {
-        let x = self.bound().getattr("displacement_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "displacement_method"))?;
         x.extract()
     }
     /// Method to use for the displacement.
     pub fn set_displacement_method(&self, v: MaterialDisplacementMethod) -> PyResult<()> {
-        self.bound().setattr("displacement_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "displacement_method"), v)
     }
     /// Blend Mode for Transparent Faces (Deprecated: use 'surface_render_method').
     pub fn get_blend_method(&self) -> PyResult<MaterialBlendMethod> {
-        let x = self.bound().getattr("blend_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blend_method"))?;
         x.extract()
     }
     /// Blend Mode for Transparent Faces (Deprecated: use 'surface_render_method').
     pub fn set_blend_method(&self, v: MaterialBlendMethod) -> PyResult<()> {
-        self.bound().setattr("blend_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "blend_method"), v)
     }
     /// A pixel is rendered only if its alpha value is above this threshold.
     pub fn get_alpha_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("alpha_threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "alpha_threshold"))?;
         x.extract()
     }
     /// A pixel is rendered only if its alpha value is above this threshold.
     pub fn set_alpha_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("alpha_threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "alpha_threshold"), v)
     }
     /// Render multiple transparent layers (may introduce transparency sorting problems).
     pub fn get_use_transparency_overlap(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_transparency_overlap")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_transparency_overlap"))?;
         x.extract()
     }
     /// Render multiple transparent layers (may introduce transparency sorting problems).
     pub fn set_use_transparency_overlap(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_transparency_overlap", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_transparency_overlap"), v)
     }
     /// Render multiple transparent layers (may introduce transparency sorting problems) (Deprecated: use 'use_tranparency_overlap').
     pub fn get_show_transparent_back(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_transparent_back")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_transparent_back"))?;
         x.extract()
     }
     /// Render multiple transparent layers (may introduce transparency sorting problems) (Deprecated: use 'use_tranparency_overlap').
     pub fn set_show_transparent_back(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_transparent_back", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_transparent_back"), v)
     }
     /// Use back face culling to hide the back side of faces.
     pub fn get_use_backface_culling(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_backface_culling")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_backface_culling"))?;
         x.extract()
     }
     /// Use back face culling to hide the back side of faces.
     pub fn set_use_backface_culling(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_backface_culling", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_backface_culling"), v)
     }
     /// Use back face culling when casting shadows.
     pub fn get_use_backface_culling_shadow(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_backface_culling_shadow")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_backface_culling_shadow"))?;
         x.extract()
     }
     /// Use back face culling when casting shadows.
     pub fn set_use_backface_culling_shadow(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_backface_culling_shadow", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_backface_culling_shadow"), v)
     }
     /// Consider material single sided for light probe volume capture. Additionally helps rejecting probes inside the object to avoid light leaks..
     pub fn get_use_backface_culling_lightprobe_volume(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_backface_culling_lightprobe_volume")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_backface_culling_lightprobe_volume"))?;
         x.extract()
     }
     /// Consider material single sided for light probe volume capture. Additionally helps rejecting probes inside the object to avoid light leaks..
     pub fn set_use_backface_culling_lightprobe_volume(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_backface_culling_lightprobe_volume", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_backface_culling_lightprobe_volume"), v)
     }
     /// Use transparent shadows for this material if it contains a Transparent BSDF, disabling will render faster but not give accurate shadows.
     pub fn get_use_transparent_shadow(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_transparent_shadow")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_transparent_shadow"))?;
         x.extract()
     }
     /// Use transparent shadows for this material if it contains a Transparent BSDF, disabling will render faster but not give accurate shadows.
     pub fn set_use_transparent_shadow(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_transparent_shadow", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_transparent_shadow"), v)
     }
     /// Use raytracing to determine transmitted color instead of using only light probes. This prevents the surface from contributing to the lighting of surfaces not using this setting..
     pub fn get_use_raytrace_refraction(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_raytrace_refraction")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_raytrace_refraction"))?;
         x.extract()
     }
     /// Use raytracing to determine transmitted color instead of using only light probes. This prevents the surface from contributing to the lighting of surfaces not using this setting..
     pub fn set_use_raytrace_refraction(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_raytrace_refraction", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_raytrace_refraction"), v)
     }
     /// Use raytracing to determine transmitted color instead of using only light probes. This prevents the surface from contributing to the lighting of surfaces not using this setting. Deprecated: use 'use_raytrace_refraction'..
     pub fn get_use_screen_refraction(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_screen_refraction")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_screen_refraction"))?;
         x.extract()
     }
     /// Use raytracing to determine transmitted color instead of using only light probes. This prevents the surface from contributing to the lighting of surfaces not using this setting. Deprecated: use 'use_raytrace_refraction'..
     pub fn set_use_screen_refraction(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_screen_refraction", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_screen_refraction"), v)
     }
     /// Add translucency effect to subsurface (Deprecated).
     pub fn get_use_sss_translucency(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_sss_translucency")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_sss_translucency"))?;
         x.extract()
     }
     /// Add translucency effect to subsurface (Deprecated).
     pub fn set_use_sss_translucency(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_sss_translucency", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_sss_translucency"), v)
     }
     /// Approximate the thickness of the object to compute two refraction events (0 is disabled) (Deprecated).
     pub fn get_refraction_depth(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("refraction_depth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "refraction_depth"))?;
         x.extract()
     }
     /// Approximate the thickness of the object to compute two refraction events (0 is disabled) (Deprecated).
     pub fn set_refraction_depth(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("refraction_depth", v)
+        self.bound().setattr(intern!(self.bound().py(), "refraction_depth"), v)
     }
     /// Approximation used to model the light interactions inside the object.
     pub fn get_thickness_mode(&self) -> PyResult<MaterialThicknessMode> {
-        let x = self.bound().getattr("thickness_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "thickness_mode"))?;
         x.extract()
     }
     /// Approximation used to model the light interactions inside the object.
     pub fn set_thickness_mode(&self, v: MaterialThicknessMode) -> PyResult<()> {
-        self.bound().setattr("thickness_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "thickness_mode"), v)
     }
     /// Use the shadow maps from shadow casting lights to refine the thickness defined by the material node tree.
     pub fn get_use_thickness_from_shadow(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_thickness_from_shadow")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_thickness_from_shadow"))?;
         x.extract()
     }
     /// Use the shadow maps from shadow casting lights to refine the thickness defined by the material node tree.
     pub fn set_use_thickness_from_shadow(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_thickness_from_shadow", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_thickness_from_shadow"), v)
     }
     /// Determines which inner part of the mesh will produce volumetric effect.
     pub fn get_volume_intersection_method(&self) -> PyResult<MaterialVolumeIntersectionMethod> {
-        let x = self.bound().getattr("volume_intersection_method")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "volume_intersection_method"))?;
         x.extract()
     }
     /// Determines which inner part of the mesh will produce volumetric effect.
     pub fn set_volume_intersection_method(&self, v: MaterialVolumeIntersectionMethod) -> PyResult<()> {
-        self.bound().setattr("volume_intersection_method", v)
+        self.bound().setattr(intern!(self.bound().py(), "volume_intersection_method"), v)
     }
     /// The max distance a vertex can be displaced. Displacements over this threshold may cause visibility issues..
     pub fn get_max_vertex_displacement(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("max_vertex_displacement")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "max_vertex_displacement"))?;
         x.extract()
     }
     /// The max distance a vertex can be displaced. Displacements over this threshold may cause visibility issues..
     pub fn set_max_vertex_displacement(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("max_vertex_displacement", v)
+        self.bound().setattr(intern!(self.bound().py(), "max_vertex_displacement"), v)
     }
     /// Type of preview render.
     pub fn get_preview_render_type(&self) -> PyResult<MaterialPreviewRenderType> {
-        let x = self.bound().getattr("preview_render_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "preview_render_type"))?;
         x.extract()
     }
     /// Type of preview render.
     pub fn set_preview_render_type(&self, v: MaterialPreviewRenderType) -> PyResult<()> {
-        self.bound().setattr("preview_render_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "preview_render_type"), v)
     }
     /// Use the current world background to light the preview render.
     pub fn get_use_preview_world(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_preview_world")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_preview_world"))?;
         x.extract()
     }
     /// Use the current world background to light the preview render.
     pub fn set_use_preview_world(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_preview_world", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_preview_world"), v)
     }
     /// Index number for the "Material Index" render pass.
     pub fn get_pass_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("pass_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pass_index"))?;
         x.extract()
     }
     /// Index number for the "Material Index" render pass.
     pub fn set_pass_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("pass_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "pass_index"), v)
     }
     /// Node tree for node based materials.
     pub fn get_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {
-        let x = self.bound().getattr("node_tree")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "node_tree"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.node_tree: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -766,16 +767,16 @@ impl<'py> Material<'py> {
     }
     /// Use shader nodes to render the material.
     pub fn get_use_nodes(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_nodes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_nodes"))?;
         x.extract()
     }
     /// Use shader nodes to render the material.
     pub fn set_use_nodes(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_nodes", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_nodes"), v)
     }
     /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
-        let x = self.bound().getattr("animation_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -783,98 +784,98 @@ impl<'py> Material<'py> {
     }
     /// Texture images used for texture painting.
     pub fn get_texture_paint_images(&self) -> PyResult<BpyPropCollection<'py, Image<'py>>> {
-        let x = self.bound().getattr("texture_paint_images")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_paint_images"))?;
         x.extract()
     }
     /// Texture slots defining the mapping and influence of textures.
     pub fn get_texture_paint_slots(&self) -> PyResult<BpyPropCollection<'py, TexPaintSlot<'py>>> {
-        let x = self.bound().getattr("texture_paint_slots")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_paint_slots"))?;
         x.extract()
     }
     /// Index of active texture paint slot.
     pub fn get_paint_active_slot(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("paint_active_slot")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "paint_active_slot"))?;
         x.extract()
     }
     /// Index of active texture paint slot.
     pub fn set_paint_active_slot(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("paint_active_slot", v)
+        self.bound().setattr(intern!(self.bound().py(), "paint_active_slot"), v)
     }
     /// Index of clone texture paint slot.
     pub fn get_paint_clone_slot(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("paint_clone_slot")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "paint_clone_slot"))?;
         x.extract()
     }
     /// Index of clone texture paint slot.
     pub fn set_paint_clone_slot(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("paint_clone_slot", v)
+        self.bound().setattr(intern!(self.bound().py(), "paint_clone_slot"), v)
     }
     /// Diffuse color of the material.
     pub fn get_diffuse_color(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("diffuse_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "diffuse_color"))?;
         x.extract()
     }
     /// Diffuse color of the material.
     pub fn set_diffuse_color(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("diffuse_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "diffuse_color"), v)
     }
     /// Specular color of the material.
     pub fn get_specular_color(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("specular_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "specular_color"))?;
         x.extract()
     }
     /// Specular color of the material.
     pub fn set_specular_color(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("specular_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "specular_color"), v)
     }
     /// Roughness of the material.
     pub fn get_roughness(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("roughness")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "roughness"))?;
         x.extract()
     }
     /// Roughness of the material.
     pub fn set_roughness(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("roughness", v)
+        self.bound().setattr(intern!(self.bound().py(), "roughness"), v)
     }
     /// How intense (bright) the specular reflection is.
     pub fn get_specular_intensity(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("specular_intensity")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "specular_intensity"))?;
         x.extract()
     }
     /// How intense (bright) the specular reflection is.
     pub fn set_specular_intensity(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("specular_intensity", v)
+        self.bound().setattr(intern!(self.bound().py(), "specular_intensity"), v)
     }
     /// Amount of mirror reflection for raytrace.
     pub fn get_metallic(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("metallic")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "metallic"))?;
         x.extract()
     }
     /// Amount of mirror reflection for raytrace.
     pub fn set_metallic(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("metallic", v)
+        self.bound().setattr(intern!(self.bound().py(), "metallic"), v)
     }
     /// Line color used for Freestyle line rendering.
     pub fn get_line_color(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("line_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "line_color"))?;
         x.extract()
     }
     /// Line color used for Freestyle line rendering.
     pub fn set_line_color(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("line_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "line_color"), v)
     }
     /// The line color of a higher priority is used at material boundaries.
     pub fn get_line_priority(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("line_priority")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "line_priority"))?;
         x.extract()
     }
     /// The line color of a higher priority is used at material boundaries.
     pub fn set_line_priority(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("line_priority", v)
+        self.bound().setattr(intern!(self.bound().py(), "line_priority"), v)
     }
     /// Grease Pencil color settings for material.
     pub fn get_grease_pencil(&self) -> PyResult<MaterialGPencilStyle<'py>> {
-        let x = self.bound().getattr("grease_pencil")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "grease_pencil"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.grease_pencil: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -882,12 +883,12 @@ impl<'py> Material<'py> {
     }
     /// True if this material has Grease Pencil data.
     pub fn get_is_grease_pencil(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_grease_pencil")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_grease_pencil"))?;
         x.extract()
     }
     /// Line Art settings for material.
     pub fn get_lineart(&self) -> PyResult<MaterialLineArt<'py>> {
-        let x = self.bound().getattr("lineart")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "lineart"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.lineart: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -895,7 +896,7 @@ impl<'py> Material<'py> {
     }
     /// Cycles material settings.
     pub fn get_cycles(&self) -> PyResult<CyclesMaterialSettings<'py>> {
-        let x = self.bound().getattr("cycles")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "cycles"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.cycles: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -908,7 +909,7 @@ impl<'py> Material<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("inline_shader_nodes", args, None)?;
+        let result = self.bound().call_method(intern!(py, "inline_shader_nodes"), args, None)?;
         Ok(result.extract()?)
     }
 }

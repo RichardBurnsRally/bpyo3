@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,56 +22,56 @@ bpy_struct!(
 impl<'py> IsModifier<'py> for MaskModifier<'py> {}
 impl<'py> MaskModifier<'py> {
     pub fn get_mode(&self) -> PyResult<MaskModifierMode> {
-        let x = self.bound().getattr("mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     pub fn set_mode(&self, v: MaskModifierMode) -> PyResult<()> {
-        self.bound().setattr("mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
     /// Armature to use as source of bones to mask.
     pub fn get_armature(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("armature")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "armature"))?;
         x.extract()
     }
     /// Armature to use as source of bones to mask.
     pub fn set_armature(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("armature", v)
+        self.bound().setattr(intern!(self.bound().py(), "armature"), v)
     }
     /// Vertex group name.
     pub fn get_vertex_group(&self) -> PyResult<String> {
-        let x = self.bound().getattr("vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertex_group"))?;
         x.extract()
     }
     /// Vertex group name.
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertex_group"), v)
     }
     /// Use vertices that are not part of region defined.
     pub fn get_invert_vertex_group(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("invert_vertex_group")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "invert_vertex_group"))?;
         x.extract()
     }
     /// Use vertices that are not part of region defined.
     pub fn set_invert_vertex_group(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("invert_vertex_group", v)
+        self.bound().setattr(intern!(self.bound().py(), "invert_vertex_group"), v)
     }
     /// Use vertex group weights to cut faces at the weight contour.
     pub fn get_use_smooth(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_smooth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_smooth"))?;
         x.extract()
     }
     /// Use vertex group weights to cut faces at the weight contour.
     pub fn set_use_smooth(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_smooth", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_smooth"), v)
     }
     /// Weights over this threshold remain.
     pub fn get_threshold(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("threshold")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "threshold"))?;
         x.extract()
     }
     /// Weights over this threshold remain.
     pub fn set_threshold(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("threshold", v)
+        self.bound().setattr(intern!(self.bound().py(), "threshold"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for MaskModifier<'py> {

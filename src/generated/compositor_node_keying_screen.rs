@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,18 +24,18 @@ impl<'py> IsNodeInternal<'py> for CompositorNodeKeyingScreen<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeKeyingScreen<'py> {}
 impl<'py> CompositorNodeKeyingScreen<'py> {
     pub fn get_clip(&self) -> PyResult<Option<MovieClip<'py>>> {
-        let x = self.bound().getattr("clip")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clip"))?;
         x.extract()
     }
     pub fn set_clip(&self, v: Option<&MovieClip<'py>>) -> PyResult<()> {
-        self.bound().setattr("clip", v)
+        self.bound().setattr(intern!(self.bound().py(), "clip"), v)
     }
     pub fn get_tracking_object(&self) -> PyResult<String> {
-        let x = self.bound().getattr("tracking_object")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tracking_object"))?;
         x.extract()
     }
     pub fn set_tracking_object(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("tracking_object", v)
+        self.bound().setattr(intern!(self.bound().py(), "tracking_object"), v)
     }
     pub fn update(
         &self,
@@ -43,7 +44,7 @@ impl<'py> CompositorNodeKeyingScreen<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
 }

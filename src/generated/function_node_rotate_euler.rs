@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -25,21 +26,21 @@ impl<'py> IsGeometryNode<'py> for FunctionNodeRotateEuler<'py> {}
 impl<'py> FunctionNodeRotateEuler<'py> {
     /// Method used to describe the rotation.
     pub fn get_rotation_type(&self) -> PyResult<FunctionNodeRotateEulerRotationType> {
-        let x = self.bound().getattr("rotation_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "rotation_type"))?;
         x.extract()
     }
     /// Method used to describe the rotation.
     pub fn set_rotation_type(&self, v: FunctionNodeRotateEulerRotationType) -> PyResult<()> {
-        self.bound().setattr("rotation_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "rotation_type"), v)
     }
     /// Base orientation for rotation.
     pub fn get_space(&self) -> PyResult<FunctionNodeRotateEulerSpace> {
-        let x = self.bound().getattr("space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "space"))?;
         x.extract()
     }
     /// Base orientation for rotation.
     pub fn set_space(&self, v: FunctionNodeRotateEulerSpace) -> PyResult<()> {
-        self.bound().setattr("space", v)
+        self.bound().setattr(intern!(self.bound().py(), "space"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

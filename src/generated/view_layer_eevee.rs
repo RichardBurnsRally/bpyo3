@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,38 +22,38 @@ bpy_struct!(
 impl<'py> ViewLayerEEVEE<'py> {
     /// Deliver volume direct light pass.
     pub fn get_use_pass_volume_direct(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_pass_volume_direct")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_pass_volume_direct"))?;
         x.extract()
     }
     /// Deliver volume direct light pass.
     pub fn set_use_pass_volume_direct(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_pass_volume_direct", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_pass_volume_direct"), v)
     }
     /// Deliver bloom pass (deprecated).
     pub fn get_use_pass_bloom(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_pass_bloom")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_pass_bloom"))?;
         x.extract()
     }
     /// Deliver bloom pass (deprecated).
     pub fn set_use_pass_bloom(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_pass_bloom", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_pass_bloom"), v)
     }
     /// Deliver alpha blended surfaces in a separate pass.
     pub fn get_use_pass_transparent(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_pass_transparent")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_pass_transparent"))?;
         x.extract()
     }
     /// Deliver alpha blended surfaces in a separate pass.
     pub fn set_use_pass_transparent(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_pass_transparent", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_pass_transparent"), v)
     }
     /// Distance of object that contribute to the ambient occlusion effect.
     pub fn get_ambient_occlusion_distance(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("ambient_occlusion_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "ambient_occlusion_distance"))?;
         x.extract()
     }
     /// Distance of object that contribute to the ambient occlusion effect.
     pub fn set_ambient_occlusion_distance(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("ambient_occlusion_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "ambient_occlusion_distance"), v)
     }
 }

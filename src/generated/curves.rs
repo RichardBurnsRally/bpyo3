@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -159,114 +160,114 @@ impl<'py> IsID<'py> for Curves<'py> {}
 impl<'py> Curves<'py> {
     /// All curves in the data-block.
     pub fn get_curves(&self) -> PyResult<BpyPropCollection<'py, CurveSlice<'py>>> {
-        let x = self.bound().getattr("curves")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "curves"))?;
         x.extract()
     }
     /// Control points of all curves.
     pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, CurvePoint<'py>>> {
-        let x = self.bound().getattr("points")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "points"))?;
         x.extract()
     }
     pub fn get_position_data(&self) -> PyResult<BpyPropCollection<'py, FloatVectorAttributeValue<'py>>> {
-        let x = self.bound().getattr("position_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "position_data"))?;
         x.extract()
     }
     pub fn get_curve_offset_data(&self) -> PyResult<BpyPropCollection<'py, IntAttributeValue<'py>>> {
-        let x = self.bound().getattr("curve_offset_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "curve_offset_data"))?;
         x.extract()
     }
     /// The curve normal value at each of the curve's control points.
     pub fn get_normals(&self) -> PyResult<BpyPropCollection<'py, FloatVectorValueReadOnly<'py>>> {
-        let x = self.bound().getattr("normals")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "normals"))?;
         x.extract()
     }
     pub fn get_materials(&self) -> PyResult<IDMaterials<'py>> {
-        let x = self.bound().getattr("materials")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "materials"))?;
         x.extract()
     }
     /// Mesh object that the curves can be attached to.
     pub fn get_surface(&self) -> PyResult<Option<Object<'py>>> {
-        let x = self.bound().getattr("surface")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "surface"))?;
         x.extract()
     }
     /// Mesh object that the curves can be attached to.
     pub fn set_surface(&self, v: Option<&Object<'py>>) -> PyResult<()> {
-        self.bound().setattr("surface", v)
+        self.bound().setattr(intern!(self.bound().py(), "surface"), v)
     }
     /// The name of the attribute on the surface mesh used to define the attachment of each curve.
     pub fn get_surface_uv_map(&self) -> PyResult<String> {
-        let x = self.bound().getattr("surface_uv_map")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "surface_uv_map"))?;
         x.extract()
     }
     /// The name of the attribute on the surface mesh used to define the attachment of each curve.
     pub fn set_surface_uv_map(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("surface_uv_map", v)
+        self.bound().setattr(intern!(self.bound().py(), "surface_uv_map"), v)
     }
     /// Enable symmetry in the X axis.
     pub fn get_use_mirror_x(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_mirror_x")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_mirror_x"))?;
         x.extract()
     }
     /// Enable symmetry in the X axis.
     pub fn set_use_mirror_x(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_mirror_x", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_mirror_x"), v)
     }
     /// Enable symmetry in the Y axis.
     pub fn get_use_mirror_y(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_mirror_y")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_mirror_y"))?;
         x.extract()
     }
     /// Enable symmetry in the Y axis.
     pub fn set_use_mirror_y(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_mirror_y", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_mirror_y"), v)
     }
     /// Enable symmetry in the Z axis.
     pub fn get_use_mirror_z(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_mirror_z")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_mirror_z"))?;
         x.extract()
     }
     /// Enable symmetry in the Z axis.
     pub fn set_use_mirror_z(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_mirror_z", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_mirror_z"), v)
     }
     pub fn get_selection_domain(&self) -> PyResult<AttributeCurvesDomainItems> {
-        let x = self.bound().getattr("selection_domain")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "selection_domain"))?;
         x.extract()
     }
     pub fn set_selection_domain(&self, v: AttributeCurvesDomainItems) -> PyResult<()> {
-        self.bound().setattr("selection_domain", v)
+        self.bound().setattr(intern!(self.bound().py(), "selection_domain"), v)
     }
     /// Enable collision with the surface while sculpting.
     pub fn get_use_sculpt_collision(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_sculpt_collision")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_sculpt_collision"))?;
         x.extract()
     }
     /// Enable collision with the surface while sculpting.
     pub fn set_use_sculpt_collision(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_sculpt_collision", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_sculpt_collision"), v)
     }
     /// Distance to keep the curves away from the surface.
     pub fn get_surface_collision_distance(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("surface_collision_distance")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "surface_collision_distance"))?;
         x.extract()
     }
     /// Distance to keep the curves away from the surface.
     pub fn set_surface_collision_distance(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("surface_collision_distance", v)
+        self.bound().setattr(intern!(self.bound().py(), "surface_collision_distance"), v)
     }
     /// Geometry attributes.
     pub fn get_attributes(&self) -> PyResult<AttributeGroupCurves<'py>> {
-        let x = self.bound().getattr("attributes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "attributes"))?;
         x.extract()
     }
     /// Geometry color attributes.
     pub fn get_color_attributes(&self) -> PyResult<AttributeGroupCurves<'py>> {
-        let x = self.bound().getattr("color_attributes")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "color_attributes"))?;
         x.extract()
     }
     /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
-        let x = self.bound().getattr("animation_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -282,7 +283,7 @@ impl<'py> Curves<'py> {
         let args = (
             sizes,
         );
-        let result = self.bound().call_method("add_curves", args, None)?;
+        let result = self.bound().call_method(intern!(py, "add_curves"), args, None)?;
         Ok(())
     }
     /// Remove all curves. If indices are provided, remove only the curves with the given indices..
@@ -296,9 +297,9 @@ impl<'py> Curves<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = indices {
-            kwargs.set_item("indices", v)?;
+            kwargs.set_item(intern!(py, "indices"), v)?;
         }
-        let result = self.bound().call_method("remove_curves", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "remove_curves"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Resize all existing curves. If indices are provided, resize only the curves with the given indices. If the new size for a curve is smaller, the curve is trimmed. If the new size for a curve is larger, the new end values are default initialized..
@@ -314,9 +315,9 @@ impl<'py> Curves<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = indices {
-            kwargs.set_item("indices", v)?;
+            kwargs.set_item(intern!(py, "indices"), v)?;
         }
-        let result = self.bound().call_method("resize_curves", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "resize_curves"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Reorder the curves by the new indices..
@@ -329,7 +330,7 @@ impl<'py> Curves<'py> {
         let args = (
             new_indices,
         );
-        let result = self.bound().call_method("reorder_curves", args, None)?;
+        let result = self.bound().call_method(intern!(py, "reorder_curves"), args, None)?;
         Ok(())
     }
     /// Set the curve type. If indices are provided, set only the types with the given curve indices..
@@ -344,12 +345,12 @@ impl<'py> Curves<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = type_ {
-            kwargs.set_item("type", v)?;
+            kwargs.set_item(intern!(py, "type"), v)?;
         }
         if let Some(v) = indices {
-            kwargs.set_item("indices", v)?;
+            kwargs.set_item(intern!(py, "indices"), v)?;
         }
-        let result = self.bound().call_method("set_types", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "set_types"), args, Some(&kwargs))?;
         Ok(())
     }
     /// unit_test_compare.
@@ -364,12 +365,12 @@ impl<'py> Curves<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = curves {
-            kwargs.set_item("curves", v)?;
+            kwargs.set_item(intern!(py, "curves"), v)?;
         }
         if let Some(v) = threshold {
-            kwargs.set_item("threshold", v)?;
+            kwargs.set_item(intern!(py, "threshold"), v)?;
         }
-        let result = self.bound().call_method("unit_test_compare", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "unit_test_compare"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
 }

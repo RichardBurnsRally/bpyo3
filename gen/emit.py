@@ -34,6 +34,7 @@ MODULE_IMPORTS = """#![allow(unused_imports)]
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -166,7 +167,7 @@ def write_getter_setter(writer: RustWriter, prop: Prop, visibility: bool = True)
     pub = "pub " if visibility else ""
     write_doc(writer, prop.description)
     with writer.block(f"{pub}fn get_{prop.pyid}(&self) -> PyResult<{prop.result_type()}> {{"):
-        writer.write(f"let x = self.bound().getattr(\"{prop.pyid}\")?;")
+        writer.write(f"let x = self.bound().getattr(intern!(self.bound().py(), \"{prop.pyid}\"))?;")
         if not prop.nullable and isinstance(prop.prop_type, Trait):
             # Extraction of pointer props can't detect None (the wrapper would
             # silently hold it); fail loudly here instead.
@@ -189,14 +190,14 @@ def write_getter_setter(writer: RustWriter, prop: Prop, visibility: bool = True)
             writer.write("{")
             with writer.indented():
                 if prop.nullable:
-                    writer.write(f"self.bound().setattr(\"{prop.pyid}\", v.map(|x| x.bound()))")
+                    writer.write(f"self.bound().setattr(intern!(self.bound().py(), \"{prop.pyid}\"), v.map(|x| x.bound()))")
                 else:
-                    writer.write(f"self.bound().setattr(\"{prop.pyid}\", v.bound())")
+                    writer.write(f"self.bound().setattr(intern!(self.bound().py(), \"{prop.pyid}\"), v.bound())")
         else:
             param_type = prop.arg_type()
             writer.write(f"{pub}fn set_{prop.pyid}(&self, v: {param_type}) -> PyResult<()> {{")
             with writer.indented():
-                writer.write(f"self.bound().setattr(\"{prop.pyid}\", v)")
+                writer.write(f"self.bound().setattr(intern!(self.bound().py(), \"{prop.pyid}\"), v)")
         writer.write("}")
 
 def collect_trait_generics(func: Function) -> Dict[int, Tuple[str, str]]:
@@ -351,12 +352,12 @@ def write_function(writer: RustWriter, func: Function, visibility: bool = True, 
                     holder = f"args.{sanitise_rs_arg(arg.pyid)}" if id(arg) in spec_fields else sanitise_rs_arg(arg.pyid)
                     with writer.block(f"if let Some(v) = {holder} {{"):
                         if i in trait_generics:
-                            writer.write(f"kwargs.set_item(\"{arg.pyid}\", v.bound())?;")
+                            writer.write(f"kwargs.set_item(intern!(py, \"{arg.pyid}\"), v.bound())?;")
                         else:
-                            writer.write(f"kwargs.set_item(\"{arg.pyid}\", v)?;")
-            writer.write(f"let result = self.bound().call_method(\"{func.pyid}\", {call_args}, Some(&kwargs))?;")
+                            writer.write(f"kwargs.set_item(intern!(py, \"{arg.pyid}\"), v)?;")
+            writer.write(f"let result = self.bound().call_method(intern!(py, \"{func.pyid}\"), {call_args}, Some(&kwargs))?;")
         else:
-            writer.write(f"let result = self.bound().call_method(\"{func.pyid}\", {call_args}, None)?;")
+            writer.write(f"let result = self.bound().call_method(intern!(py, \"{func.pyid}\"), {call_args}, None)?;")
         if func.return_type() == "()":
             writer.write("Ok(())")
         elif tdo is not None:
@@ -744,6 +745,7 @@ EXTENSION_MODULE_IMPORTS = """#![allow(unused_imports)]
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,56 +22,56 @@ impl<'py> IsPropertyGroup<'py> for CyclesVisibilitySettings<'py> {}
 impl<'py> CyclesVisibilitySettings<'py> {
     /// World visibility for camera rays.
     pub fn get_camera(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("camera")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "camera"))?;
         x.extract()
     }
     /// World visibility for camera rays.
     pub fn set_camera(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("camera", v)
+        self.bound().setattr(intern!(self.bound().py(), "camera"), v)
     }
     /// World visibility for diffuse reflection rays.
     pub fn get_diffuse(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("diffuse")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "diffuse"))?;
         x.extract()
     }
     /// World visibility for diffuse reflection rays.
     pub fn set_diffuse(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("diffuse", v)
+        self.bound().setattr(intern!(self.bound().py(), "diffuse"), v)
     }
     /// World visibility for glossy reflection rays.
     pub fn get_glossy(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("glossy")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "glossy"))?;
         x.extract()
     }
     /// World visibility for glossy reflection rays.
     pub fn set_glossy(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("glossy", v)
+        self.bound().setattr(intern!(self.bound().py(), "glossy"), v)
     }
     /// World visibility for transmission rays.
     pub fn get_transmission(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("transmission")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "transmission"))?;
         x.extract()
     }
     /// World visibility for transmission rays.
     pub fn set_transmission(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("transmission", v)
+        self.bound().setattr(intern!(self.bound().py(), "transmission"), v)
     }
     /// World visibility for shadow rays.
     pub fn get_shadow(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("shadow")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "shadow"))?;
         x.extract()
     }
     /// World visibility for shadow rays.
     pub fn set_shadow(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("shadow", v)
+        self.bound().setattr(intern!(self.bound().py(), "shadow"), v)
     }
     /// World visibility for volume scatter rays.
     pub fn get_scatter(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("scatter")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scatter"))?;
         x.extract()
     }
     /// World visibility for volume scatter rays.
     pub fn set_scatter(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("scatter", v)
+        self.bound().setattr(intern!(self.bound().py(), "scatter"), v)
     }
 }

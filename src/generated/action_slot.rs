@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -128,62 +129,62 @@ bpy_struct!(
 impl<'py> ActionSlot<'py> {
     /// Used when connecting an Action to a data-block, to find the correct slot handle. This is the display name, prefixed by two characters determined by the slot's ID type.
     pub fn get_identifier(&self) -> PyResult<String> {
-        let x = self.bound().getattr("identifier")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "identifier"))?;
         x.extract()
     }
     /// Used when connecting an Action to a data-block, to find the correct slot handle. This is the display name, prefixed by two characters determined by the slot's ID type.
     pub fn set_identifier(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("identifier", v)
+        self.bound().setattr(intern!(self.bound().py(), "identifier"), v)
     }
     /// Type of data-block that this slot is intended to animate; can be set when 'UNSPECIFIED' but is otherwise read-only.
     pub fn get_target_id_type(&self) -> PyResult<ActionSlotTargetIdType> {
-        let x = self.bound().getattr("target_id_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "target_id_type"))?;
         x.extract()
     }
     /// Type of data-block that this slot is intended to animate; can be set when 'UNSPECIFIED' but is otherwise read-only.
     pub fn set_target_id_type(&self, v: ActionSlotTargetIdType) -> PyResult<()> {
-        self.bound().setattr("target_id_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "target_id_type"), v)
     }
     pub fn get_target_id_type_icon(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("target_id_type_icon")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "target_id_type_icon"))?;
         x.extract()
     }
     /// Name of the slot, for display in the user interface. This name combined with the slot's data-block type is unique within its Action.
     pub fn get_name_display(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name_display")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name_display"))?;
         x.extract()
     }
     /// Name of the slot, for display in the user interface. This name combined with the slot's data-block type is unique within its Action.
     pub fn set_name_display(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name_display", v)
+        self.bound().setattr(intern!(self.bound().py(), "name_display"), v)
     }
     /// Number specific to this Slot, unique within the Action. This is used, for example, on a ActionKeyframeStrip to look up the ActionChannelbag for this Slot.
     pub fn get_handle(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("handle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "handle"))?;
         x.extract()
     }
     /// Whether this is the active slot, can be set by assigning to action.slots.active.
     pub fn get_active(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// Selection state of the slot.
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     /// Selection state of the slot.
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     /// Expanded state of the slot.
     pub fn get_show_expanded(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_expanded")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_expanded"))?;
         x.extract()
     }
     /// Expanded state of the slot.
     pub fn set_show_expanded(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_expanded", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_expanded"), v)
     }
     /// Return the data-blocks that are animated by this slot of this action.
     pub fn users(
@@ -193,7 +194,7 @@ impl<'py> ActionSlot<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("users", args, None)?;
+        let result = self.bound().call_method(intern!(py, "users"), args, None)?;
         Ok(result.extract()?)
     }
     /// Duplicate this slot, including all the animation data associated with it.
@@ -204,7 +205,7 @@ impl<'py> ActionSlot<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("duplicate", args, None)?;
+        let result = self.bound().call_method(intern!(py, "duplicate"), args, None)?;
         Ok(result.extract()?)
     }
 }

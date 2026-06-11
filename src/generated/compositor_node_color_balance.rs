@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,21 +25,21 @@ impl<'py> IsNode<'py> for CompositorNodeColorBalance<'py> {}
 impl<'py> CompositorNodeColorBalance<'py> {
     /// The color which gets mapped to white (automatically converted to/from temperature and tint).
     pub fn get_input_whitepoint(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("input_whitepoint")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "input_whitepoint"))?;
         x.extract()
     }
     /// The color which gets mapped to white (automatically converted to/from temperature and tint).
     pub fn set_input_whitepoint(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("input_whitepoint", v)
+        self.bound().setattr(intern!(self.bound().py(), "input_whitepoint"), v)
     }
     /// The color which gets white gets mapped to (automatically converted to/from temperature and tint).
     pub fn get_output_whitepoint(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("output_whitepoint")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "output_whitepoint"))?;
         x.extract()
     }
     /// The color which gets white gets mapped to (automatically converted to/from temperature and tint).
     pub fn set_output_whitepoint(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr("output_whitepoint", v)
+        self.bound().setattr(intern!(self.bound().py(), "output_whitepoint"), v)
     }
     pub fn update(
         &self,
@@ -47,7 +48,7 @@ impl<'py> CompositorNodeColorBalance<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
 }

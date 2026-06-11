@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,7 +22,7 @@ bpy_struct!(
 impl<'py> MetaBallElements<'py> {
     /// Last selected element.
     pub fn get_active(&self) -> PyResult<MetaElement<'py>> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.active: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -38,9 +39,9 @@ impl<'py> MetaBallElements<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = type_ {
-            kwargs.set_item("type", v)?;
+            kwargs.set_item(intern!(py, "type"), v)?;
         }
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Remove an element from the metaball.
@@ -53,7 +54,7 @@ impl<'py> MetaBallElements<'py> {
         let args = (
             element,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
     /// Remove all elements from the metaball.
@@ -64,7 +65,7 @@ impl<'py> MetaBallElements<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("clear", args, None)?;
+        let result = self.bound().call_method(intern!(py, "clear"), args, None)?;
         Ok(())
     }
 }

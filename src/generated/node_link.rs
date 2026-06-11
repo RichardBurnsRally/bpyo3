@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -118,45 +119,45 @@ bpy_struct!(
 impl<'py> NodeLink<'py> {
     /// Link is valid.
     pub fn get_is_valid(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_valid")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_valid"))?;
         x.extract()
     }
     /// Link is valid.
     pub fn set_is_valid(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_valid", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_valid"), v)
     }
     /// Link is muted and can be ignored.
     pub fn get_is_muted(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_muted")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_muted"))?;
         x.extract()
     }
     /// Link is muted and can be ignored.
     pub fn set_is_muted(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_muted", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_muted"), v)
     }
     pub fn get_from_node(&self) -> PyResult<SomeNode<'py>> {
-        let x = self.bound().getattr("from_node")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "from_node"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.from_node: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_to_node(&self) -> PyResult<SomeNode<'py>> {
-        let x = self.bound().getattr("to_node")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "to_node"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.to_node: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_from_socket(&self) -> PyResult<SomeNodeSocket<'py>> {
-        let x = self.bound().getattr("from_socket")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "from_socket"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.from_socket: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_to_socket(&self) -> PyResult<SomeNodeSocket<'py>> {
-        let x = self.bound().getattr("to_socket")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "to_socket"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.to_socket: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -164,12 +165,12 @@ impl<'py> NodeLink<'py> {
     }
     /// Link is hidden due to invisible sockets.
     pub fn get_is_hidden(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_hidden")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_hidden"))?;
         x.extract()
     }
     /// Used to sort multiple links coming into the same input. The highest ID is at the top..
     pub fn get_multi_input_sort_id(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("multi_input_sort_id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "multi_input_sort_id"))?;
         x.extract()
     }
     /// Swap the order of two links connected to the same multi-input socket.
@@ -182,7 +183,7 @@ impl<'py> NodeLink<'py> {
         let args = (
             other,
         );
-        let result = self.bound().call_method("swap_multi_input_sort_id", args, None)?;
+        let result = self.bound().call_method(intern!(py, "swap_multi_input_sort_id"), args, None)?;
         Ok(())
     }
 }

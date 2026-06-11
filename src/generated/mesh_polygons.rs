@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,12 +22,12 @@ bpy_struct!(
 impl<'py> MeshPolygons<'py> {
     /// The active face for this mesh.
     pub fn get_active(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
     /// The active face for this mesh.
     pub fn set_active(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active", v)
+        self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
     /// add.
     pub fn add(
@@ -38,7 +39,7 @@ impl<'py> MeshPolygons<'py> {
         let args = (
             count,
         );
-        let result = self.bound().call_method("add", args, None)?;
+        let result = self.bound().call_method(intern!(py, "add"), args, None)?;
         Ok(())
     }
 }

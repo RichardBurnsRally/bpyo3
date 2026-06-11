@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,21 +25,21 @@ impl<'py> IsNode<'py> for GeometryNodeImageTexture<'py> {}
 impl<'py> GeometryNodeImageTexture<'py> {
     /// Method for smoothing values between pixels.
     pub fn get_interpolation(&self) -> PyResult<GeometryNodeImageTextureInterpolation> {
-        let x = self.bound().getattr("interpolation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "interpolation"))?;
         x.extract()
     }
     /// Method for smoothing values between pixels.
     pub fn set_interpolation(&self, v: GeometryNodeImageTextureInterpolation) -> PyResult<()> {
-        self.bound().setattr("interpolation", v)
+        self.bound().setattr(intern!(self.bound().py(), "interpolation"), v)
     }
     /// How the image is extrapolated past its original bounds.
     pub fn get_extension(&self) -> PyResult<GeometryNodeImageTextureExtension> {
-        let x = self.bound().getattr("extension")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "extension"))?;
         x.extract()
     }
     /// How the image is extrapolated past its original bounds.
     pub fn set_extension(&self, v: GeometryNodeImageTextureExtension) -> PyResult<()> {
-        self.bound().setattr("extension", v)
+        self.bound().setattr(intern!(self.bound().py(), "extension"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

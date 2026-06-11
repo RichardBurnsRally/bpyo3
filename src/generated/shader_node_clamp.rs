@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -23,11 +24,11 @@ impl<'py> IsNodeInternal<'py> for ShaderNodeClamp<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeClamp<'py> {}
 impl<'py> ShaderNodeClamp<'py> {
     pub fn get_clamp_type(&self) -> PyResult<NodeClampItems> {
-        let x = self.bound().getattr("clamp_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clamp_type"))?;
         x.extract()
     }
     pub fn set_clamp_type(&self, v: NodeClampItems) -> PyResult<()> {
-        self.bound().setattr("clamp_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "clamp_type"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

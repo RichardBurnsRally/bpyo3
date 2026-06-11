@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -410,48 +411,48 @@ impl<'py> IsID<'py> for Image<'py> {}
 impl<'py> Image<'py> {
     /// Image/Movie file name.
     pub fn get_filepath(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filepath")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filepath"))?;
         x.extract()
     }
     /// Image/Movie file name.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filepath", v)
+        self.bound().setattr(intern!(self.bound().py(), "filepath"), v)
     }
     /// Image/Movie file name (without data refreshing).
     pub fn get_filepath_raw(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filepath_raw")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filepath_raw"))?;
         x.extract()
     }
     /// Image/Movie file name (without data refreshing).
     pub fn set_filepath_raw(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filepath_raw", v)
+        self.bound().setattr(intern!(self.bound().py(), "filepath_raw"), v)
     }
     /// Format used for re-saving this file.
     pub fn get_file_format(&self) -> PyResult<ImageTypeAllItems> {
-        let x = self.bound().getattr("file_format")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "file_format"))?;
         x.extract()
     }
     /// Format used for re-saving this file.
     pub fn set_file_format(&self, v: ImageTypeAllItems) -> PyResult<()> {
-        self.bound().setattr("file_format", v)
+        self.bound().setattr(intern!(self.bound().py(), "file_format"), v)
     }
     /// Where the image comes from.
     pub fn get_source(&self) -> PyResult<ImageSource> {
-        let x = self.bound().getattr("source")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "source"))?;
         x.extract()
     }
     /// Where the image comes from.
     pub fn set_source(&self, v: ImageSource) -> PyResult<()> {
-        self.bound().setattr("source", v)
+        self.bound().setattr(intern!(self.bound().py(), "source"), v)
     }
     /// How to generate the image.
     pub fn get_type(&self) -> PyResult<ImageType> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// First packed file of the image.
     pub fn get_packed_file(&self) -> PyResult<PackedFile<'py>> {
-        let x = self.bound().getattr("packed_file")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "packed_file"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.packed_file: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -459,166 +460,166 @@ impl<'py> Image<'py> {
     }
     /// Collection of packed images.
     pub fn get_packed_files(&self) -> PyResult<BpyPropCollection<'py, ImagePackedFile<'py>>> {
-        let x = self.bound().getattr("packed_files")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "packed_files"))?;
         x.extract()
     }
     /// Apply render part of display transformation when displaying this image on the screen.
     pub fn get_use_view_as_render(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_view_as_render")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_view_as_render"))?;
         x.extract()
     }
     /// Apply render part of display transformation when displaying this image on the screen.
     pub fn set_use_view_as_render(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_view_as_render", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_view_as_render"), v)
     }
     /// Deinterlace movie file on load.
     pub fn get_use_deinterlace(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_deinterlace")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_deinterlace"))?;
         x.extract()
     }
     /// Deinterlace movie file on load.
     pub fn set_use_deinterlace(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_deinterlace", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_deinterlace"), v)
     }
     /// Use Multiple Views (when available).
     pub fn get_use_multiview(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_multiview")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_multiview"))?;
         x.extract()
     }
     /// Use Multiple Views (when available).
     pub fn set_use_multiview(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_multiview", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_multiview"), v)
     }
     /// Image has left and right views.
     pub fn get_is_stereo_3d(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_stereo_3d")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_stereo_3d"))?;
         x.extract()
     }
     /// Image has more than one view.
     pub fn get_is_multiview(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_multiview")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_multiview"))?;
         x.extract()
     }
     /// Image has changed and is not saved.
     pub fn get_is_dirty(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_dirty")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_dirty"))?;
         x.extract()
     }
     /// Generated image type.
     pub fn get_generated_type(&self) -> PyResult<ImageGeneratedTypeItems> {
-        let x = self.bound().getattr("generated_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "generated_type"))?;
         x.extract()
     }
     /// Generated image type.
     pub fn set_generated_type(&self, v: ImageGeneratedTypeItems) -> PyResult<()> {
-        self.bound().setattr("generated_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "generated_type"), v)
     }
     /// Generated image width.
     pub fn get_generated_width(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("generated_width")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "generated_width"))?;
         x.extract()
     }
     /// Generated image width.
     pub fn set_generated_width(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("generated_width", v)
+        self.bound().setattr(intern!(self.bound().py(), "generated_width"), v)
     }
     /// Generated image height.
     pub fn get_generated_height(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("generated_height")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "generated_height"))?;
         x.extract()
     }
     /// Generated image height.
     pub fn set_generated_height(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("generated_height", v)
+        self.bound().setattr(intern!(self.bound().py(), "generated_height"), v)
     }
     /// Generate floating-point buffer.
     pub fn get_use_generated_float(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_generated_float")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_generated_float"))?;
         x.extract()
     }
     /// Generate floating-point buffer.
     pub fn set_use_generated_float(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_generated_float", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_generated_float"), v)
     }
     /// Fill color for the generated image.
     pub fn get_generated_color(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr("generated_color")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "generated_color"))?;
         x.extract()
     }
     /// Fill color for the generated image.
     pub fn set_generated_color(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr("generated_color", v)
+        self.bound().setattr(intern!(self.bound().py(), "generated_color"), v)
     }
     /// Display Aspect for this image, does not affect rendering.
     pub fn get_display_aspect(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("display_aspect")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "display_aspect"))?;
         x.extract()
     }
     /// Display Aspect for this image, does not affect rendering.
     pub fn set_display_aspect(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("display_aspect", v)
+        self.bound().setattr(intern!(self.bound().py(), "display_aspect"), v)
     }
     /// Render slots of the image.
     pub fn get_render_slots(&self) -> PyResult<RenderSlots<'py>> {
-        let x = self.bound().getattr("render_slots")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "render_slots"))?;
         x.extract()
     }
     /// Tiles of the image.
     pub fn get_tiles(&self) -> PyResult<UDIMTiles<'py>> {
-        let x = self.bound().getattr("tiles")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "tiles"))?;
         x.extract()
     }
     /// True if the image data is loaded into memory.
     pub fn get_has_data(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("has_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_data"))?;
         x.extract()
     }
     /// Image bit depth.
     pub fn get_depth(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("depth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "depth"))?;
         x.extract()
     }
     /// Width and height of the image buffer in pixels, zero when image data cannot be loaded.
     pub fn get_size(&self) -> PyResult<[i32; 2]> {
-        let x = self.bound().getattr("size")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "size"))?;
         x.extract()
     }
     /// X/Y pixels per meter, for the image buffer.
     pub fn get_resolution(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("resolution")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "resolution"))?;
         x.extract()
     }
     /// X/Y pixels per meter, for the image buffer.
     pub fn set_resolution(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("resolution", v)
+        self.bound().setattr(intern!(self.bound().py(), "resolution"), v)
     }
     /// Duration (in frames) of the image (1 when not a video/sequence).
     pub fn get_frame_duration(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("frame_duration")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_duration"))?;
         x.extract()
     }
     /// Image buffer pixels in floating-point values.
     pub fn get_pixels(&self) -> PyResult<Vec<f32>> {
-        let x = self.bound().getattr("pixels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "pixels"))?;
         x.extract()
     }
     /// Image buffer pixels in floating-point values.
     pub fn set_pixels(&self, v: Vec<f32>) -> PyResult<()> {
-        self.bound().setattr("pixels", v)
+        self.bound().setattr(intern!(self.bound().py(), "pixels"), v)
     }
     /// Number of channels in pixels buffer.
     pub fn get_channels(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("channels")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "channels"))?;
         x.extract()
     }
     /// True if this image is stored in floating-point buffer.
     pub fn get_is_float(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_float")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_float"))?;
         x.extract()
     }
     /// Input color space settings.
     pub fn get_colorspace_settings(&self) -> PyResult<ColorManagedInputColorspaceSettings<'py>> {
-        let x = self.bound().getattr("colorspace_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "colorspace_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.colorspace_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -626,43 +627,43 @@ impl<'py> Image<'py> {
     }
     /// Representation of alpha in the image file, to convert to and from when saving and loading the image.
     pub fn get_alpha_mode(&self) -> PyResult<ImageAlphaMode> {
-        let x = self.bound().getattr("alpha_mode")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "alpha_mode"))?;
         x.extract()
     }
     /// Representation of alpha in the image file, to convert to and from when saving and loading the image.
     pub fn set_alpha_mode(&self, v: ImageAlphaMode) -> PyResult<()> {
-        self.bound().setattr("alpha_mode", v)
+        self.bound().setattr(intern!(self.bound().py(), "alpha_mode"), v)
     }
     /// Use 16 bits per channel to lower the memory usage during rendering.
     pub fn get_use_half_precision(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_half_precision")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_half_precision"))?;
         x.extract()
     }
     /// Use 16 bits per channel to lower the memory usage during rendering.
     pub fn set_use_half_precision(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_half_precision", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_half_precision"), v)
     }
     /// Margin to take into account when fixing UV seams during painting. Higher number would improve seam-fixes for mipmaps, but decreases performance..
     pub fn get_seam_margin(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("seam_margin")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "seam_margin"))?;
         x.extract()
     }
     /// Margin to take into account when fixing UV seams during painting. Higher number would improve seam-fixes for mipmaps, but decreases performance..
     pub fn set_seam_margin(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("seam_margin", v)
+        self.bound().setattr(intern!(self.bound().py(), "seam_margin"), v)
     }
     /// Mode to load image views.
     pub fn get_views_format(&self) -> PyResult<ViewsFormatItems> {
-        let x = self.bound().getattr("views_format")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "views_format"))?;
         x.extract()
     }
     /// Mode to load image views.
     pub fn set_views_format(&self, v: ViewsFormatItems) -> PyResult<()> {
-        self.bound().setattr("views_format", v)
+        self.bound().setattr(intern!(self.bound().py(), "views_format"), v)
     }
     /// Settings for stereo 3d.
     pub fn get_stereo_3d_format(&self) -> PyResult<Stereo3dFormat<'py>> {
-        let x = self.bound().getattr("stereo_3d_format")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "stereo_3d_format"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.stereo_3d_format: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -682,12 +683,12 @@ impl<'py> Image<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = scene {
-            kwargs.set_item("scene", v)?;
+            kwargs.set_item(intern!(py, "scene"), v)?;
         }
         if let Some(v) = quality {
-            kwargs.set_item("quality", v)?;
+            kwargs.set_item(intern!(py, "quality"), v)?;
         }
-        let result = self.bound().call_method("save_render", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "save_render"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Save image.
@@ -701,15 +702,15 @@ impl<'py> Image<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.filepath {
-            kwargs.set_item("filepath", v)?;
+            kwargs.set_item(intern!(py, "filepath"), v)?;
         }
         if let Some(v) = args.quality {
-            kwargs.set_item("quality", v)?;
+            kwargs.set_item(intern!(py, "quality"), v)?;
         }
         if let Some(v) = args.save_copy {
-            kwargs.set_item("save_copy", v)?;
+            kwargs.set_item(intern!(py, "save_copy"), v)?;
         }
-        let result = self.bound().call_method("save", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "save"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// Pack an image as embedded data into the .blend file.
@@ -724,12 +725,12 @@ impl<'py> Image<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = data {
-            kwargs.set_item("data", v)?;
+            kwargs.set_item(intern!(py, "data"), v)?;
         }
         if let Some(v) = data_len {
-            kwargs.set_item("data_len", v)?;
+            kwargs.set_item(intern!(py, "data_len"), v)?;
         }
-        let result = self.bound().call_method("pack", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "pack"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Save an image packed in the .blend file to disk.
@@ -743,9 +744,9 @@ impl<'py> Image<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = method {
-            kwargs.set_item("method", v)?;
+            kwargs.set_item(intern!(py, "method"), v)?;
         }
-        let result = self.bound().call_method("unpack", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "unpack"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Reload the image from its source path.
@@ -756,7 +757,7 @@ impl<'py> Image<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("reload", args, None)?;
+        let result = self.bound().call_method(intern!(py, "reload"), args, None)?;
         Ok(())
     }
     /// Update the display image from the floating-point buffer.
@@ -767,7 +768,7 @@ impl<'py> Image<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("update", args, None)?;
+        let result = self.bound().call_method(intern!(py, "update"), args, None)?;
         Ok(())
     }
     /// Scale the buffer of the image, in pixels.
@@ -786,12 +787,12 @@ impl<'py> Image<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = frame {
-            kwargs.set_item("frame", v)?;
+            kwargs.set_item(intern!(py, "frame"), v)?;
         }
         if let Some(v) = tile_index {
-            kwargs.set_item("tile_index", v)?;
+            kwargs.set_item(intern!(py, "tile_index"), v)?;
         }
-        let result = self.bound().call_method("scale", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "scale"), args, Some(&kwargs))?;
         Ok(())
     }
     /// Delay the image from being cleaned from the cache due inactivity.
@@ -805,15 +806,15 @@ impl<'py> Image<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.frame {
-            kwargs.set_item("frame", v)?;
+            kwargs.set_item(intern!(py, "frame"), v)?;
         }
         if let Some(v) = args.layer_index {
-            kwargs.set_item("layer_index", v)?;
+            kwargs.set_item(intern!(py, "layer_index"), v)?;
         }
         if let Some(v) = args.pass_index {
-            kwargs.set_item("pass_index", v)?;
+            kwargs.set_item(intern!(py, "pass_index"), v)?;
         }
-        let result = self.bound().call_method("gl_touch", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "gl_touch"), call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Load the image into an OpenGL texture. On success, image.bindcode will contain the OpenGL texture bindcode. Colors read from the texture will be in scene linear color space and have premultiplied or straight alpha matching the image alpha mode..
@@ -827,15 +828,15 @@ impl<'py> Image<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = args.frame {
-            kwargs.set_item("frame", v)?;
+            kwargs.set_item(intern!(py, "frame"), v)?;
         }
         if let Some(v) = args.layer_index {
-            kwargs.set_item("layer_index", v)?;
+            kwargs.set_item(intern!(py, "layer_index"), v)?;
         }
         if let Some(v) = args.pass_index {
-            kwargs.set_item("pass_index", v)?;
+            kwargs.set_item(intern!(py, "pass_index"), v)?;
         }
-        let result = self.bound().call_method("gl_load", call_args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "gl_load"), call_args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Free the image from OpenGL graphics memory.
@@ -846,7 +847,7 @@ impl<'py> Image<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("gl_free", args, None)?;
+        let result = self.bound().call_method(intern!(py, "gl_free"), args, None)?;
         Ok(())
     }
     /// Return the absolute path to the filepath of an image frame specified by the image user.
@@ -860,9 +861,9 @@ impl<'py> Image<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = image_user {
-            kwargs.set_item("image_user", v)?;
+            kwargs.set_item(intern!(py, "image_user"), v)?;
         }
-        let result = self.bound().call_method("filepath_from_user", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "filepath_from_user"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Free the image buffers from memory.
@@ -873,7 +874,7 @@ impl<'py> Image<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("buffers_free", args, None)?;
+        let result = self.bound().call_method(intern!(py, "buffers_free"), args, None)?;
         Ok(())
     }
 }

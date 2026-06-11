@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -178,110 +179,110 @@ impl<'py> IsID<'py> for CacheFile<'py> {}
 impl<'py> CacheFile<'py> {
     /// Path to external displacements file.
     pub fn get_filepath(&self) -> PyResult<String> {
-        let x = self.bound().getattr("filepath")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "filepath"))?;
         x.extract()
     }
     /// Path to external displacements file.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("filepath", v)
+        self.bound().setattr(intern!(self.bound().py(), "filepath"), v)
     }
     /// Whether the cache is separated in a series of files.
     pub fn get_is_sequence(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_sequence")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_sequence"))?;
         x.extract()
     }
     /// Whether the cache is separated in a series of files.
     pub fn set_is_sequence(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("is_sequence", v)
+        self.bound().setattr(intern!(self.bound().py(), "is_sequence"), v)
     }
     /// Whether to use a custom frame for looking up data in the cache file, instead of using the current scene frame.
     pub fn get_override_frame(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("override_frame")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "override_frame"))?;
         x.extract()
     }
     /// Whether to use a custom frame for looking up data in the cache file, instead of using the current scene frame.
     pub fn set_override_frame(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("override_frame", v)
+        self.bound().setattr(intern!(self.bound().py(), "override_frame"), v)
     }
     /// The time to use for looking up the data in the cache file, or to determine which file to use in a file sequence.
     pub fn get_frame(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frame")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame"))?;
         x.extract()
     }
     /// The time to use for looking up the data in the cache file, or to determine which file to use in a file sequence.
     pub fn set_frame(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("frame", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame"), v)
     }
     /// Subtracted from the current frame to use for looking up the data in the cache file, or to determine which file to use in a file sequence.
     pub fn get_frame_offset(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("frame_offset")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "frame_offset"))?;
         x.extract()
     }
     /// Subtracted from the current frame to use for looking up the data in the cache file, or to determine which file to use in a file sequence.
     pub fn set_frame_offset(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("frame_offset", v)
+        self.bound().setattr(intern!(self.bound().py(), "frame_offset"), v)
     }
     pub fn get_forward_axis(&self) -> PyResult<ObjectAxisItems> {
-        let x = self.bound().getattr("forward_axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "forward_axis"))?;
         x.extract()
     }
     pub fn set_forward_axis(&self, v: ObjectAxisItems) -> PyResult<()> {
-        self.bound().setattr("forward_axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "forward_axis"), v)
     }
     pub fn get_up_axis(&self) -> PyResult<ObjectAxisItems> {
-        let x = self.bound().getattr("up_axis")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "up_axis"))?;
         x.extract()
     }
     pub fn set_up_axis(&self, v: ObjectAxisItems) -> PyResult<()> {
-        self.bound().setattr("up_axis", v)
+        self.bound().setattr(intern!(self.bound().py(), "up_axis"), v)
     }
     /// Value by which to enlarge or shrink the object with respect to the world's origin (only applicable through a Transform Cache constraint).
     pub fn get_scale(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("scale")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "scale"))?;
         x.extract()
     }
     /// Value by which to enlarge or shrink the object with respect to the world's origin (only applicable through a Transform Cache constraint).
     pub fn set_scale(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("scale", v)
+        self.bound().setattr(intern!(self.bound().py(), "scale"), v)
     }
     /// Paths of the objects inside the Alembic archive.
     pub fn get_object_paths(&self) -> PyResult<CacheObjectPaths<'py>> {
-        let x = self.bound().getattr("object_paths")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object_paths"))?;
         x.extract()
     }
     /// Name of the Alembic attribute used for generating motion blur data.
     pub fn get_velocity_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("velocity_name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "velocity_name"))?;
         x.extract()
     }
     /// Name of the Alembic attribute used for generating motion blur data.
     pub fn set_velocity_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("velocity_name", v)
+        self.bound().setattr(intern!(self.bound().py(), "velocity_name"), v)
     }
     /// Define how the velocity vectors are interpreted with regard to time, 'frame' means the delta time is 1 frame, 'second' means the delta time is 1 / FPS.
     pub fn get_velocity_unit(&self) -> PyResult<VelocityUnitItems> {
-        let x = self.bound().getattr("velocity_unit")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "velocity_unit"))?;
         x.extract()
     }
     /// Define how the velocity vectors are interpreted with regard to time, 'frame' means the delta time is 1 frame, 'second' means the delta time is 1 / FPS.
     pub fn set_velocity_unit(&self, v: VelocityUnitItems) -> PyResult<()> {
-        self.bound().setattr("velocity_unit", v)
+        self.bound().setattr(intern!(self.bound().py(), "velocity_unit"), v)
     }
     /// Layers of the cache.
     pub fn get_layers(&self) -> PyResult<CacheFileLayers<'py>> {
-        let x = self.bound().getattr("layers")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "layers"))?;
         x.extract()
     }
     pub fn get_active_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("active_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_index"))?;
         x.extract()
     }
     pub fn set_active_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("active_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "active_index"), v)
     }
     /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
-        let x = self.bound().getattr("animation_data")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_data"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.animation_data: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

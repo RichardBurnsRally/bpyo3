@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,32 +22,32 @@ bpy_struct!(
 impl<'py> IsModifier<'py> for FluidModifier<'py> {}
 impl<'py> FluidModifier<'py> {
     pub fn get_domain_settings(&self) -> PyResult<FluidDomainSettings<'py>> {
-        let x = self.bound().getattr("domain_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "domain_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.domain_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_flow_settings(&self) -> PyResult<FluidFlowSettings<'py>> {
-        let x = self.bound().getattr("flow_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "flow_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.flow_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_effector_settings(&self) -> PyResult<FluidEffectorSettings<'py>> {
-        let x = self.bound().getattr("effector_settings")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "effector_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.effector_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
     pub fn get_fluid_type(&self) -> PyResult<FluidModifierFluidType> {
-        let x = self.bound().getattr("fluid_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fluid_type"))?;
         x.extract()
     }
     pub fn set_fluid_type(&self, v: FluidModifierFluidType) -> PyResult<()> {
-        self.bound().setattr("fluid_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "fluid_type"), v)
     }
 }
 impl<'py> IntoItems<ObjectModifierTypeItems> for FluidModifier<'py> {

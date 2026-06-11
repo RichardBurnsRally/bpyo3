@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -21,47 +22,47 @@ impl<'py> IsAddonPreferences<'py> for GLTF_AddonPreferences<'py> {}
 impl<'py> GLTF_AddonPreferences<'py> {
     /// Displays glTF Material Output node in Shader Editor (Menu Add > Output).
     pub fn get_settings_node_ui(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("settings_node_ui")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "settings_node_ui"))?;
         x.extract()
     }
     /// Displays glTF Material Output node in Shader Editor (Menu Add > Output).
     pub fn set_settings_node_ui(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("settings_node_ui", v)
+        self.bound().setattr(intern!(self.bound().py(), "settings_node_ui"), v)
     }
     /// Displays glTF UI to manage material variants.
     pub fn get_KHR_materials_variants_ui(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("KHR_materials_variants_ui")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "KHR_materials_variants_ui"))?;
         x.extract()
     }
     /// Displays glTF UI to manage material variants.
     pub fn set_KHR_materials_variants_ui(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("KHR_materials_variants_ui", v)
+        self.bound().setattr(intern!(self.bound().py(), "KHR_materials_variants_ui"), v)
     }
     /// Display glTF UI to manage animations.
     pub fn get_animation_ui(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("animation_ui")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "animation_ui"))?;
         x.extract()
     }
     /// Display glTF UI to manage animations.
     pub fn set_animation_ui(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("animation_ui", v)
+        self.bound().setattr(intern!(self.bound().py(), "animation_ui"), v)
     }
     /// Path to gltfpack binary.
     pub fn get_gltfpack_path_ui(&self) -> PyResult<String> {
-        let x = self.bound().getattr("gltfpack_path_ui")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "gltfpack_path_ui"))?;
         x.extract()
     }
     /// Path to gltfpack binary.
     pub fn set_gltfpack_path_ui(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("gltfpack_path_ui", v)
+        self.bound().setattr(intern!(self.bound().py(), "gltfpack_path_ui"), v)
     }
     /// Allow glTF Embedded format.
     pub fn get_allow_embedded_format(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("allow_embedded_format")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "allow_embedded_format"))?;
         x.extract()
     }
     /// Allow glTF Embedded format.
     pub fn set_allow_embedded_format(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("allow_embedded_format", v)
+        self.bound().setattr(intern!(self.bound().py(), "allow_embedded_format"), v)
     }
 }

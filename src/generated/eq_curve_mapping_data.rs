@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -51,7 +52,7 @@ bpy_struct!(
 );
 impl<'py> EQCurveMappingData<'py> {
     pub fn get_curve_mapping(&self) -> PyResult<CurveMapping<'py>> {
-        let x = self.bound().getattr("curve_mapping")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "curve_mapping"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.curve_mapping: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }

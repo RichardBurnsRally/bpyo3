@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -64,12 +65,12 @@ bpy_struct!(
 );
 impl<'py> ActionChannelbag<'py> {
     pub fn get_slot_handle(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("slot_handle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "slot_handle"))?;
         x.extract()
     }
     /// The Slot that the Channelbag's animation data is for.
     pub fn get_slot(&self) -> PyResult<ActionSlot<'py>> {
-        let x = self.bound().getattr("slot")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "slot"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.slot: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -77,12 +78,12 @@ impl<'py> ActionChannelbag<'py> {
     }
     /// The individual F-Curves that animate the slot.
     pub fn get_fcurves(&self) -> PyResult<ActionChannelbagFCurves<'py>> {
-        let x = self.bound().getattr("fcurves")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "fcurves"))?;
         x.extract()
     }
     /// Groupings of F-Curves for display purposes, in e.g. the dopesheet and graph editor.
     pub fn get_groups(&self) -> PyResult<ActionChannelbagGroups<'py>> {
-        let x = self.bound().getattr("groups")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "groups"))?;
         x.extract()
     }
 }

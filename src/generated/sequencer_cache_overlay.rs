@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -20,29 +21,29 @@ bpy_struct!(
 impl<'py> SequencerCacheOverlay<'py> {
     /// Visualize cached images on the timeline.
     pub fn get_show_cache(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_cache")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_cache"))?;
         x.extract()
     }
     /// Visualize cached images on the timeline.
     pub fn set_show_cache(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_cache", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_cache"), v)
     }
     /// Visualize cached complete frames.
     pub fn get_show_cache_final_out(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_cache_final_out")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_cache_final_out"))?;
         x.extract()
     }
     /// Visualize cached complete frames.
     pub fn set_show_cache_final_out(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_cache_final_out", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_cache_final_out"), v)
     }
     /// Visualize cached raw images.
     pub fn get_show_cache_raw(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("show_cache_raw")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_cache_raw"))?;
         x.extract()
     }
     /// Visualize cached raw images.
     pub fn set_show_cache_raw(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("show_cache_raw", v)
+        self.bound().setattr(intern!(self.bound().py(), "show_cache_raw"), v)
     }
 }

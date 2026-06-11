@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -19,22 +20,22 @@ bpy_struct!(
 );
 impl<'py> SpreadsheetTableIDGeometry<'py> {
     pub fn get_object_eval_state(&self) -> PyResult<SpreadsheetTableIDGeometryObjectEvalState> {
-        let x = self.bound().getattr("object_eval_state")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "object_eval_state"))?;
         x.extract()
     }
     /// Part of the geometry to display data from.
     pub fn get_geometry_component_type(&self) -> PyResult<GeometryComponentTypeItems> {
-        let x = self.bound().getattr("geometry_component_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "geometry_component_type"))?;
         x.extract()
     }
     /// Attribute domain to display.
     pub fn get_attribute_domain(&self) -> PyResult<AttributeDomainItems> {
-        let x = self.bound().getattr("attribute_domain")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "attribute_domain"))?;
         x.extract()
     }
     /// Path to the data that is displayed.
     pub fn get_viewer_path(&self) -> PyResult<ViewerPath<'py>> {
-        let x = self.bound().getattr("viewer_path")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "viewer_path"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.viewer_path: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -42,7 +43,7 @@ impl<'py> SpreadsheetTableIDGeometry<'py> {
     }
     /// Index of the Grease Pencil layer.
     pub fn get_layer_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("layer_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "layer_index"))?;
         x.extract()
     }
 }

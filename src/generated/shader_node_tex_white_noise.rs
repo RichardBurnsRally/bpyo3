@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,12 +25,12 @@ impl<'py> IsNode<'py> for ShaderNodeTexWhiteNoise<'py> {}
 impl<'py> ShaderNodeTexWhiteNoise<'py> {
     /// Number of dimensions to output noise for.
     pub fn get_noise_dimensions(&self) -> PyResult<ShaderNodeTexWhiteNoiseNoiseDimensions> {
-        let x = self.bound().getattr("noise_dimensions")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "noise_dimensions"))?;
         x.extract()
     }
     /// Number of dimensions to output noise for.
     pub fn set_noise_dimensions(&self, v: ShaderNodeTexWhiteNoiseNoiseDimensions) -> PyResult<()> {
-        self.bound().setattr("noise_dimensions", v)
+        self.bound().setattr(intern!(self.bound().py(), "noise_dimensions"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

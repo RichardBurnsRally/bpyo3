@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,26 +25,26 @@ impl<'py> IsNode<'py> for ShaderNodeMapRange<'py> {}
 impl<'py> ShaderNodeMapRange<'py> {
     /// Clamp the result to the target range [To Min, To Max].
     pub fn get_clamp(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("clamp")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "clamp"))?;
         x.extract()
     }
     /// Clamp the result to the target range [To Min, To Max].
     pub fn set_clamp(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("clamp", v)
+        self.bound().setattr(intern!(self.bound().py(), "clamp"), v)
     }
     pub fn get_interpolation_type(&self) -> PyResult<NodeMapRangeItems> {
-        let x = self.bound().getattr("interpolation_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "interpolation_type"))?;
         x.extract()
     }
     pub fn set_interpolation_type(&self, v: NodeMapRangeItems) -> PyResult<()> {
-        self.bound().setattr("interpolation_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "interpolation_type"), v)
     }
     pub fn get_data_type(&self) -> PyResult<ShaderNodeMapRangeDataType> {
-        let x = self.bound().getattr("data_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "data_type"))?;
         x.extract()
     }
     pub fn set_data_type(&self, v: ShaderNodeMapRangeDataType) -> PyResult<()> {
-        self.bound().setattr("data_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "data_type"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

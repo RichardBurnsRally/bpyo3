@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -228,75 +229,75 @@ bpy_struct!(
 impl<'py> MeshPolygon<'py> {
     /// Vertex indices.
     pub fn get_vertices(&self) -> PyResult<Vec<i32>> {
-        let x = self.bound().getattr("vertices")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "vertices"))?;
         x.extract()
     }
     /// Vertex indices.
     pub fn set_vertices(&self, v: Vec<i32>) -> PyResult<()> {
-        self.bound().setattr("vertices", v)
+        self.bound().setattr(intern!(self.bound().py(), "vertices"), v)
     }
     /// Index of the first loop of this face.
     pub fn get_loop_start(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("loop_start")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "loop_start"))?;
         x.extract()
     }
     /// Index of the first loop of this face.
     pub fn set_loop_start(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("loop_start", v)
+        self.bound().setattr(intern!(self.bound().py(), "loop_start"), v)
     }
     /// Number of loops used by this face.
     pub fn get_loop_total(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("loop_total")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "loop_total"))?;
         x.extract()
     }
     /// Material slot index of this face.
     pub fn get_material_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("material_index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "material_index"))?;
         x.extract()
     }
     /// Material slot index of this face.
     pub fn set_material_index(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("material_index", v)
+        self.bound().setattr(intern!(self.bound().py(), "material_index"), v)
     }
     pub fn get_select(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select"))?;
         x.extract()
     }
     pub fn set_select(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select", v)
+        self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
     pub fn get_hide(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("hide")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "hide"))?;
         x.extract()
     }
     pub fn set_hide(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("hide", v)
+        self.bound().setattr(intern!(self.bound().py(), "hide"), v)
     }
     pub fn get_use_smooth(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("use_smooth")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_smooth"))?;
         x.extract()
     }
     pub fn set_use_smooth(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("use_smooth", v)
+        self.bound().setattr(intern!(self.bound().py(), "use_smooth"), v)
     }
     /// Local space unit length normal vector for this face.
     pub fn get_normal(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("normal")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "normal"))?;
         x.extract()
     }
     /// Center of this face.
     pub fn get_center(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr("center")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "center"))?;
         x.extract()
     }
     /// Read only area of this face.
     pub fn get_area(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("area")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "area"))?;
         x.extract()
     }
     /// Index of this face.
     pub fn get_index(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("index")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "index"))?;
         x.extract()
     }
     /// Invert winding of this face (flip its normal).
@@ -307,7 +308,7 @@ impl<'py> MeshPolygon<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("flip", args, None)?;
+        let result = self.bound().call_method(intern!(py, "flip"), args, None)?;
         Ok(())
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -22,12 +23,12 @@ impl<'py> IsEffectStrip<'py> for ColorMixStrip<'py> {}
 impl<'py> IsStrip<'py> for ColorMixStrip<'py> {}
 impl<'py> ColorMixStrip<'py> {
     pub fn get_input_count(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("input_count")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "input_count"))?;
         x.extract()
     }
     /// First input for the effect strip.
     pub fn get_input_1(&self) -> PyResult<SomeStrip<'py>> {
-        let x = self.bound().getattr("input_1")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "input_1"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.input_1: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -38,11 +39,11 @@ impl<'py> ColorMixStrip<'py> {
     where
         T: IsStrip<'py>,
     {
-        self.bound().setattr("input_1", v.bound())
+        self.bound().setattr(intern!(self.bound().py(), "input_1"), v.bound())
     }
     /// Second input for the effect strip.
     pub fn get_input_2(&self) -> PyResult<SomeStrip<'py>> {
-        let x = self.bound().getattr("input_2")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "input_2"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.input_2: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -53,24 +54,24 @@ impl<'py> ColorMixStrip<'py> {
     where
         T: IsStrip<'py>,
     {
-        self.bound().setattr("input_2", v.bound())
+        self.bound().setattr(intern!(self.bound().py(), "input_2"), v.bound())
     }
     /// Method for controlling how the strip combines with other strips.
     pub fn get_blend_effect(&self) -> PyResult<ColorMixStripBlendEffect> {
-        let x = self.bound().getattr("blend_effect")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "blend_effect"))?;
         x.extract()
     }
     /// Method for controlling how the strip combines with other strips.
     pub fn set_blend_effect(&self, v: ColorMixStripBlendEffect) -> PyResult<()> {
-        self.bound().setattr("blend_effect", v)
+        self.bound().setattr(intern!(self.bound().py(), "blend_effect"), v)
     }
     /// Percentage of how much the strip's colors affect other strips.
     pub fn get_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("factor")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "factor"))?;
         x.extract()
     }
     /// Percentage of how much the strip's colors affect other strips.
     pub fn set_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("factor", v)
+        self.bound().setattr(intern!(self.bound().py(), "factor"), v)
     }
 }

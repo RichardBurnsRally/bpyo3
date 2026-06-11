@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -24,21 +25,21 @@ impl<'py> IsNode<'py> for ShaderNodeNormalMap<'py> {}
 impl<'py> ShaderNodeNormalMap<'py> {
     /// Space of the input normal.
     pub fn get_space(&self) -> PyResult<ShaderNodeNormalMapSpace> {
-        let x = self.bound().getattr("space")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "space"))?;
         x.extract()
     }
     /// Space of the input normal.
     pub fn set_space(&self, v: ShaderNodeNormalMapSpace) -> PyResult<()> {
-        self.bound().setattr("space", v)
+        self.bound().setattr(intern!(self.bound().py(), "space"), v)
     }
     /// UV Map for tangent space maps.
     pub fn get_uv_map(&self) -> PyResult<String> {
-        let x = self.bound().getattr("uv_map")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "uv_map"))?;
         x.extract()
     }
     /// UV Map for tangent space maps.
     pub fn set_uv_map(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("uv_map", v)
+        self.bound().setattr(intern!(self.bound().py(), "uv_map"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

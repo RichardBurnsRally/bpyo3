@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -258,137 +259,137 @@ bpy_struct!(
 impl<'py> Keyframe<'py> {
     /// Left handle selection status.
     pub fn get_select_left_handle(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select_left_handle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_left_handle"))?;
         x.extract()
     }
     /// Left handle selection status.
     pub fn set_select_left_handle(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select_left_handle", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_left_handle"), v)
     }
     /// Right handle selection status.
     pub fn get_select_right_handle(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select_right_handle")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_right_handle"))?;
         x.extract()
     }
     /// Right handle selection status.
     pub fn set_select_right_handle(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select_right_handle", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_right_handle"), v)
     }
     /// Control point selection status.
     pub fn get_select_control_point(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("select_control_point")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "select_control_point"))?;
         x.extract()
     }
     /// Control point selection status.
     pub fn set_select_control_point(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr("select_control_point", v)
+        self.bound().setattr(intern!(self.bound().py(), "select_control_point"), v)
     }
     /// Handle types.
     pub fn get_handle_left_type(&self) -> PyResult<KeyframeHandleTypeItems> {
-        let x = self.bound().getattr("handle_left_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "handle_left_type"))?;
         x.extract()
     }
     /// Handle types.
     pub fn set_handle_left_type(&self, v: KeyframeHandleTypeItems) -> PyResult<()> {
-        self.bound().setattr("handle_left_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "handle_left_type"), v)
     }
     /// Handle types.
     pub fn get_handle_right_type(&self) -> PyResult<KeyframeHandleTypeItems> {
-        let x = self.bound().getattr("handle_right_type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "handle_right_type"))?;
         x.extract()
     }
     /// Handle types.
     pub fn set_handle_right_type(&self, v: KeyframeHandleTypeItems) -> PyResult<()> {
-        self.bound().setattr("handle_right_type", v)
+        self.bound().setattr(intern!(self.bound().py(), "handle_right_type"), v)
     }
     /// Interpolation method to use for segment of the F-Curve from this Keyframe until the next Keyframe.
     pub fn get_interpolation(&self) -> PyResult<BeztripleInterpolationModeItems> {
-        let x = self.bound().getattr("interpolation")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "interpolation"))?;
         x.extract()
     }
     /// Interpolation method to use for segment of the F-Curve from this Keyframe until the next Keyframe.
     pub fn set_interpolation(&self, v: BeztripleInterpolationModeItems) -> PyResult<()> {
-        self.bound().setattr("interpolation", v)
+        self.bound().setattr(intern!(self.bound().py(), "interpolation"), v)
     }
     /// Type of keyframe (for visual purposes only).
     pub fn get_type(&self) -> PyResult<BeztripleKeyframeTypeItems> {
-        let x = self.bound().getattr("type")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
         x.extract()
     }
     /// Type of keyframe (for visual purposes only).
     pub fn set_type(&self, v: BeztripleKeyframeTypeItems) -> PyResult<()> {
-        self.bound().setattr("type", v)
+        self.bound().setattr(intern!(self.bound().py(), "type"), v)
     }
     /// Which ends of the segment between this and the next keyframe easing interpolation is applied to.
     pub fn get_easing(&self) -> PyResult<BeztripleInterpolationEasingItems> {
-        let x = self.bound().getattr("easing")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "easing"))?;
         x.extract()
     }
     /// Which ends of the segment between this and the next keyframe easing interpolation is applied to.
     pub fn set_easing(&self, v: BeztripleInterpolationEasingItems) -> PyResult<()> {
-        self.bound().setattr("easing", v)
+        self.bound().setattr(intern!(self.bound().py(), "easing"), v)
     }
     /// Amount of overshoot for 'back' easing.
     pub fn get_back(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("back")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "back"))?;
         x.extract()
     }
     /// Amount of overshoot for 'back' easing.
     pub fn set_back(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("back", v)
+        self.bound().setattr(intern!(self.bound().py(), "back"), v)
     }
     /// Amount to boost elastic bounces for 'elastic' easing.
     pub fn get_amplitude(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("amplitude")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "amplitude"))?;
         x.extract()
     }
     /// Amount to boost elastic bounces for 'elastic' easing.
     pub fn set_amplitude(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("amplitude", v)
+        self.bound().setattr(intern!(self.bound().py(), "amplitude"), v)
     }
     /// Time between bounces for elastic easing.
     pub fn get_period(&self) -> PyResult<f32> {
-        let x = self.bound().getattr("period")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "period"))?;
         x.extract()
     }
     /// Time between bounces for elastic easing.
     pub fn set_period(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr("period", v)
+        self.bound().setattr(intern!(self.bound().py(), "period"), v)
     }
     /// Coordinates of the left handle (before the control point).
     pub fn get_handle_left(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("handle_left")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "handle_left"))?;
         x.extract()
     }
     /// Coordinates of the left handle (before the control point).
     pub fn set_handle_left(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("handle_left", v)
+        self.bound().setattr(intern!(self.bound().py(), "handle_left"), v)
     }
     /// Coordinates of the control point.
     pub fn get_co(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("co")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "co"))?;
         x.extract()
     }
     /// Coordinates of the control point.
     pub fn set_co(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("co", v)
+        self.bound().setattr(intern!(self.bound().py(), "co"), v)
     }
     /// Coordinates of the control point. Note: Changing this value also updates the handles similar to using the graph editor transform operator.
     pub fn get_co_ui(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("co_ui")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "co_ui"))?;
         x.extract()
     }
     /// Coordinates of the control point. Note: Changing this value also updates the handles similar to using the graph editor transform operator.
     pub fn set_co_ui(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("co_ui", v)
+        self.bound().setattr(intern!(self.bound().py(), "co_ui"), v)
     }
     /// Coordinates of the right handle (after the control point).
     pub fn get_handle_right(&self) -> PyResult<[f32; 2]> {
-        let x = self.bound().getattr("handle_right")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "handle_right"))?;
         x.extract()
     }
     /// Coordinates of the right handle (after the control point).
     pub fn set_handle_right(&self, v: [f32; 2]) -> PyResult<()> {
-        self.bound().setattr("handle_right", v)
+        self.bound().setattr(intern!(self.bound().py(), "handle_right"), v)
     }
 }

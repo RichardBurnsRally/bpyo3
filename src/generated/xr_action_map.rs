@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -77,23 +78,23 @@ bpy_struct!(
 impl<'py> XrActionMap<'py> {
     /// Name of the action map.
     pub fn get_name(&self) -> PyResult<String> {
-        let x = self.bound().getattr("name")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Name of the action map.
     pub fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr("name", v)
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
     /// Items in the action map, mapping an XR event to an operator, pose, or haptic output.
     pub fn get_actionmap_items(&self) -> PyResult<XrActionMapItems<'py>> {
-        let x = self.bound().getattr("actionmap_items")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "actionmap_items"))?;
         x.extract()
     }
     pub fn get_selected_item(&self) -> PyResult<i32> {
-        let x = self.bound().getattr("selected_item")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "selected_item"))?;
         x.extract()
     }
     pub fn set_selected_item(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr("selected_item", v)
+        self.bound().setattr(intern!(self.bound().py(), "selected_item"), v)
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -85,7 +86,7 @@ bpy_struct!(
 impl<'py> DepsgraphUpdate<'py> {
     /// Updated data-block.
     pub fn get_id(&self) -> PyResult<SomeID<'py>> {
-        let x = self.bound().getattr("id")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "id"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.id: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
@@ -93,17 +94,17 @@ impl<'py> DepsgraphUpdate<'py> {
     }
     /// Object transformation is updated.
     pub fn get_is_updated_transform(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_updated_transform")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_updated_transform"))?;
         x.extract()
     }
     /// Object geometry is updated.
     pub fn get_is_updated_geometry(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_updated_geometry")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_updated_geometry"))?;
         x.extract()
     }
     /// Object shading is updated.
     pub fn get_is_updated_shading(&self) -> PyResult<bool> {
-        let x = self.bound().getattr("is_updated_shading")?;
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_updated_shading"))?;
         x.extract()
     }
 }

@@ -3,6 +3,7 @@
 
 use std::collections::HashSet;
 use pyo3::exceptions::*;
+use pyo3::intern;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use pyo3::types::PyList;
@@ -32,9 +33,9 @@ impl<'py> TimelineMarkers<'py> {
         );
         let kwargs = PyDict::new(py);
         if let Some(v) = frame {
-            kwargs.set_item("frame", v)?;
+            kwargs.set_item(intern!(py, "frame"), v)?;
         }
-        let result = self.bound().call_method("new", args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "new"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Remove a timeline marker.
@@ -47,7 +48,7 @@ impl<'py> TimelineMarkers<'py> {
         let args = (
             marker,
         );
-        let result = self.bound().call_method("remove", args, None)?;
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
         Ok(())
     }
     /// Remove all timeline markers.
@@ -58,7 +59,7 @@ impl<'py> TimelineMarkers<'py> {
         let py = self.bound().py();
         let args = (
         );
-        let result = self.bound().call_method("clear", args, None)?;
+        let result = self.bound().call_method(intern!(py, "clear"), args, None)?;
         Ok(())
     }
 }
