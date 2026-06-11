@@ -65,7 +65,7 @@ class CollectedState:
     class_by_pyid: Dict[str, Trait]
     traits_reached_by_prop: Set[str]
     collection_target_pyids: Set[str]
-    reachable_types: Dict[Union[int, str], SomeType]
+    reachable_types: Dict[str, SomeType]
 
 def py_prim_type(prop: _rna_info.InfoPropertyRNA) -> Optional[Prim]:
     ty = None
@@ -99,7 +99,7 @@ def collect_enums(py_structs) -> Dict[int, Enum]:
         # there can be duplicate items
         items = list(OrderedDict.fromkeys([EnumItem(p.identifier, description=p.description) for p in item_props]))
         ptr = first_prop.as_pointer()
-        enum_by_ptr[ptr] = Enum(ptr, rs_name, items)
+        enum_by_ptr[ptr] = Enum(rs_name, items)
 
     # Pull anonymous enum data
     extra_enums = dict()
@@ -142,17 +142,30 @@ def collect_enums(py_structs) -> Dict[int, Enum]:
         props = extra_enums[ptr]
         if len(props) > 1:
             if all([len(p.enum_items) == 0 for (_, p) in props]):
-                enum_by_ptr[ptr] = Enum(ptr, "DummyNullItems", [])
+                enum_by_ptr[ptr] = Enum("DummyNullItems", [])
                 continue
             if all([all(["DEFAULT" == i[0] for i in p.enum_items]) for (_, p) in props]):
-                enum_by_ptr[ptr] = Enum(ptr, "DummyDefaultItems", [EnumItem("DEFAULT")])
+                enum_by_ptr[ptr] = Enum("DummyDefaultItems", [EnumItem("DEFAULT")])
                 continue
         # assert len(props) == 1, [(s, p.identifier) for (s, p) in props]
         (struct_name, prop) = props[0]
         rs_name = struct_name + snake_case_to_camel_case(prop.identifier)
         items = [EnumItem(n, description=d) for (n, _, d) in prop.enum_items if n != ""]
         items = list(OrderedDict.fromkeys(items))
-        enum_by_ptr[ptr] = Enum(ptr, rs_name, items)
+        enum_by_ptr[ptr] = Enum(rs_name, items)
+
+    # Enum identity is by name: canonicalize ptr aliases of the same enum to
+    # one object, and refuse colliding names with different items.
+    by_name: Dict[str, Enum] = {}
+    for ptr, enum in enum_by_ptr.items():
+        existing = by_name.get(enum.rs_name)
+        if existing is None:
+            by_name[enum.rs_name] = enum
+        else:
+            assert [i.pyid for i in existing.items] == [i.pyid for i in enum.items], (
+                f"enum name collision with different items: {enum.rs_name}"
+            )
+            enum_by_ptr[ptr] = existing
 
     return enum_by_ptr
 
@@ -195,7 +208,7 @@ def build_class_by_pyid(
     def walk_trait_impls(pyid: str) -> List[str]:
         subclasses = subclasses_by_pyid[pyid]
         result = []
-        for subclass in subclasses:
+        for subclass in sorted(subclasses):
             if len(subclasses_by_pyid[subclass]) == 0:
                 result.append(subclass)
             else:
@@ -478,9 +491,7 @@ def collect_node_sockets(state: CollectedState) -> None:
 
 def walk_some_type(state: CollectedState, some_type: SomeType) -> None:
     if isinstance(some_type, Enum):
-        ptr = some_type.ptr
-        enum = state.enum_by_ptr[ptr]
-        state.reachable_types[ptr] = enum
+        state.reachable_types[some_type.rs_name] = some_type
     elif isinstance(some_type, EnumSet):
         walk_some_type(state, some_type.enum)
     elif isinstance(some_type, Trait):

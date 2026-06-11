@@ -121,7 +121,6 @@ class EnumItem:
 
 @dataclass
 class Enum:
-    ptr: int
     rs_name: str
     items: List[EnumItem]
 

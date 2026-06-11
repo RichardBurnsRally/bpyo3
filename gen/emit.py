@@ -295,7 +295,7 @@ def write_function(writer: RustWriter, func: Function, visibility: bool = True) 
         else:
             writer.write("Ok(result.extract()?)")
 
-def write_struct_definition(writer: RustWriter, trait: Trait, reachable_types: Dict[Union[int, str], SomeType]) -> None:
+def write_struct_definition(writer: RustWriter, trait: Trait, reachable_types: Dict[str, SomeType]) -> None:
     """Generate struct definition and basic trait implementations."""
     # The struct, its *Py companion, and the shared conversion impls all
     # come from the bpy_struct! macro in traits.rs.
@@ -471,7 +471,7 @@ def type_file_path(type_name: str, output_dir: str, module_names: List[str]) -> 
 @dataclass
 class GenState:
     """The collected (and patched) state that emission consumes."""
-    reachable_types: Dict[Union[int, str], SomeType]
+    reachable_types: Dict[str, SomeType]
     collection_target_pyids: Set[str]
     traits_reached_by_prop: Set[str]
     type_directed_pairs: List[TypeDirectedPair]
