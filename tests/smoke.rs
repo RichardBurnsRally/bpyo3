@@ -25,10 +25,14 @@ fn main() {
 
 fn run(py: Python<'_>) -> PyResult<()> {
     // Make the venv (which holds the bpy wheel) importable from the
-    // embedded interpreter.
-    let site_packages = concat!(
+    // embedded interpreter. The interpreter is the venv's base python, so
+    // its version names the venv's site-packages directory.
+    let v = py.version_info();
+    let site_packages = format!(
+        "{}/.venv/lib/python{}.{}/site-packages",
         env!("CARGO_MANIFEST_DIR"),
-        "/.venv/lib/python3.11/site-packages"
+        v.major,
+        v.minor,
     );
     py.import("sys")?
         .getattr("path")?
@@ -37,7 +41,7 @@ fn run(py: Python<'_>) -> PyResult<()> {
     let bpy = Bpy::import(py)?;
 
     // The bindings are generated against a pinned blender version
-    // (requirements.txt / generate.py); fail loudly on drift.
+    // (blender-version); fail loudly on drift.
     let version: (i64, i64, i64) = py
         .import("bpy")?
         .getattr("app")?
