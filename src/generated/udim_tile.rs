@@ -51,7 +51,7 @@ impl BpyPropCollectionTarget for GetUDIMTileTarget {
         match self {
             Self::Number(v) => TargetValues::I32(v.as_slice()),
             Self::Size(v) => TargetValues::I32(v.as_slice().as_flattened()),
-            Self::Channels(v) => TargetValues::I32(v.as_slice()),
+            Self::Channels(v) => TargetValues::U32(v.as_slice()),
             Self::GeneratedWidth(v) => TargetValues::I32(v.as_slice()),
             Self::GeneratedHeight(v) => TargetValues::I32(v.as_slice()),
             Self::UseGeneratedFloat(v) => TargetValues::Bool(v.as_slice()),
@@ -76,7 +76,7 @@ impl BpyPropCollectionTarget for GetUDIMTileTarget {
                 Ok(())
             },
             Self::Channels(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetUDIMTileTarget::Channels: wrong value kind"));
                 };
                 *v = raw;

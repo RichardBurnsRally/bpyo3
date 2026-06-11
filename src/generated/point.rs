@@ -38,7 +38,7 @@ impl BpyPropCollectionTarget for GetPointTarget {
         match self {
             Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Radius(v) => TargetValues::F32(v.as_slice()),
-            Self::Index(v) => TargetValues::I32(v.as_slice()),
+            Self::Index(v) => TargetValues::U32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -58,7 +58,7 @@ impl BpyPropCollectionTarget for GetPointTarget {
                 Ok(())
             },
             Self::Index(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetPointTarget::Index: wrong value kind"));
                 };
                 *v = raw;

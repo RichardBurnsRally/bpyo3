@@ -40,7 +40,7 @@ impl BpyPropCollectionTarget for GetParticleTargetTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::System(v) => TargetValues::I32(v.as_slice()),
+            Self::System(v) => TargetValues::U32(v.as_slice()),
             Self::Time(v) => TargetValues::F32(v.as_slice()),
             Self::Duration(v) => TargetValues::F32(v.as_slice()),
             Self::IsValid(v) => TargetValues::Bool(v.as_slice()),
@@ -49,7 +49,7 @@ impl BpyPropCollectionTarget for GetParticleTargetTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::System(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleTargetTarget::System: wrong value kind"));
                 };
                 *v = raw;
@@ -90,7 +90,7 @@ impl BpyPropCollectionTarget for SetParticleTargetTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::System(v) => TargetValues::I32(v.as_slice()),
+            Self::System(v) => TargetValues::U32(v.as_slice()),
             Self::Time(v) => TargetValues::F32(v.as_slice()),
             Self::Duration(v) => TargetValues::F32(v.as_slice()),
             Self::IsValid(v) => TargetValues::Bool(v.as_slice()),
@@ -99,7 +99,7 @@ impl BpyPropCollectionTarget for SetParticleTargetTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::System(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleTargetTarget::System: wrong value kind"));
                 };
                 *v = raw;

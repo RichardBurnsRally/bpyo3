@@ -50,7 +50,7 @@ impl BpyPropCollectionTarget for GetTextCharacterFormatTarget {
             Self::UseItalic(v) => TargetValues::Bool(v.as_slice()),
             Self::UseUnderline(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSmallCaps(v) => TargetValues::Bool(v.as_slice()),
-            Self::MaterialIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::U32(v.as_slice()),
             Self::Kerning(v) => TargetValues::F32(v.as_slice()),
         }
     }
@@ -85,7 +85,7 @@ impl BpyPropCollectionTarget for GetTextCharacterFormatTarget {
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetTextCharacterFormatTarget::MaterialIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -118,7 +118,7 @@ impl BpyPropCollectionTarget for SetTextCharacterFormatTarget {
             Self::UseItalic(v) => TargetValues::Bool(v.as_slice()),
             Self::UseUnderline(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSmallCaps(v) => TargetValues::Bool(v.as_slice()),
-            Self::MaterialIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::U32(v.as_slice()),
             Self::Kerning(v) => TargetValues::F32(v.as_slice()),
         }
     }
@@ -153,7 +153,7 @@ impl BpyPropCollectionTarget for SetTextCharacterFormatTarget {
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetTextCharacterFormatTarget::MaterialIndex: wrong value kind"));
                 };
                 *v = raw;

@@ -41,7 +41,7 @@ impl BpyPropCollectionTarget for GetNodeLinkTarget {
             Self::IsValid(v) => TargetValues::Bool(v.as_slice()),
             Self::IsMuted(v) => TargetValues::Bool(v.as_slice()),
             Self::IsHidden(v) => TargetValues::Bool(v.as_slice()),
-            Self::MultiInputSortId(v) => TargetValues::I32(v.as_slice()),
+            Self::MultiInputSortId(v) => TargetValues::U32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -68,7 +68,7 @@ impl BpyPropCollectionTarget for GetNodeLinkTarget {
                 Ok(())
             },
             Self::MultiInputSortId(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetNodeLinkTarget::MultiInputSortId: wrong value kind"));
                 };
                 *v = raw;

@@ -128,7 +128,7 @@ fn run(py: Python<'_>) -> PyResult<()> {
     )??;
     assert!(staging.iter().all(|v| v.abs() == 1.0 || v.abs() == 2.0));
 
-    // foreach on int (i32 buffer) and bool (u8 buffer) targets.
+    // foreach on unsigned int ('I' buffer) and bool ('?' buffer) targets.
     let mut target = GetMeshVertexTarget::Index(vec![0; n]);
     vertices.foreach_get(&mut target)?;
     let GetMeshVertexTarget::Index(indices) = target else {
@@ -143,6 +143,36 @@ fn run(py: Python<'_>) -> PyResult<()> {
         unreachable!()
     };
     assert_eq!(selected, pattern);
+
+    // foreach on a signed int prop ('i' buffer): timeline marker frames.
+    let scene = bpy.context()?.get_scene()?;
+    let mut markers = scene.get_timeline_markers()?;
+    for (i, name) in ["a", "b", "c"].iter().enumerate() {
+        markers.new(name, Some(i as i32))?;
+    }
+    let frames = vec![5, 42, 250];
+    markers.foreach_set(SetTimelineMarkerTarget::Frame(frames.clone()))?;
+    let mut target = GetTimelineMarkerTarget::Frame(vec![0; frames.len()]);
+    markers.foreach_get(&mut target)?;
+    let GetTimelineMarkerTarget::Frame(read) = target else {
+        unreachable!()
+    };
+    assert_eq!(read, frames);
+
+    // foreach fallback path: byte colors are floats in RNA but raw u8 in
+    // blender, so the buffer is rejected and the boxed-list path runs
+    // (0.0/1.0 quantize exactly through u8, so the roundtrip is exact).
+    let attr: ByteColorAttribute =
+        mesh.get_attributes()?.new("smoke-col", AttributeDomainItems::Point)?;
+    let colors = vec![[1.0f32, 0.0, 1.0, 1.0]; n];
+    let mut color_data = attr.get_data()?;
+    color_data.foreach_set(SetByteColorAttributeValueTarget::Color(colors.clone()))?;
+    let mut target = GetByteColorAttributeValueTarget::Color(vec![[0.0; 4]; n]);
+    color_data.foreach_get(&mut target)?;
+    let GetByteColorAttributeValueTarget::Color(read) = target else {
+        unreachable!()
+    };
+    assert_eq!(read, colors);
 
     // Type-directed modifier creation; also pins the Surface/SurfaceDeform
     // mapping which was once swapped in the generator.

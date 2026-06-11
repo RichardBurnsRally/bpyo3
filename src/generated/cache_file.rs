@@ -51,7 +51,7 @@ impl BpyPropCollectionTarget for GetCacheFileTarget {
             Self::Frame(v) => TargetValues::F32(v.as_slice()),
             Self::FrameOffset(v) => TargetValues::F32(v.as_slice()),
             Self::Scale(v) => TargetValues::F32(v.as_slice()),
-            Self::ActiveIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ActiveIndex(v) => TargetValues::U32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -92,7 +92,7 @@ impl BpyPropCollectionTarget for GetCacheFileTarget {
                 Ok(())
             },
             Self::ActiveIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetCacheFileTarget::ActiveIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -119,7 +119,7 @@ impl BpyPropCollectionTarget for SetCacheFileTarget {
             Self::Frame(v) => TargetValues::F32(v.as_slice()),
             Self::FrameOffset(v) => TargetValues::F32(v.as_slice()),
             Self::Scale(v) => TargetValues::F32(v.as_slice()),
-            Self::ActiveIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ActiveIndex(v) => TargetValues::U32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -160,7 +160,7 @@ impl BpyPropCollectionTarget for SetCacheFileTarget {
                 Ok(())
             },
             Self::ActiveIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetCacheFileTarget::ActiveIndex: wrong value kind"));
                 };
                 *v = raw;

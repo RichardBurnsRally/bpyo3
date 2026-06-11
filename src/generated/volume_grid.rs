@@ -34,7 +34,7 @@ impl BpyPropCollectionTarget for GetVolumeGridTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Channels(v) => TargetValues::I32(v.as_slice()),
+            Self::Channels(v) => TargetValues::U32(v.as_slice()),
             Self::MatrixObject(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
             Self::IsLoaded(v) => TargetValues::Bool(v.as_slice()),
         }
@@ -42,7 +42,7 @@ impl BpyPropCollectionTarget for GetVolumeGridTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Channels(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetVolumeGridTarget::Channels: wrong value kind"));
                 };
                 *v = raw;

@@ -47,7 +47,7 @@ impl BpyPropCollectionTarget for GetMeshVertexTarget {
             Self::Normal(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
             Self::Hide(v) => TargetValues::Bool(v.as_slice()),
-            Self::Index(v) => TargetValues::I32(v.as_slice()),
+            Self::Index(v) => TargetValues::U32(v.as_slice()),
             Self::UndeformedCo(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
     }
@@ -82,7 +82,7 @@ impl BpyPropCollectionTarget for GetMeshVertexTarget {
                 Ok(())
             },
             Self::Index(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshVertexTarget::Index: wrong value kind"));
                 };
                 *v = raw;

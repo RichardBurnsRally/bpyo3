@@ -435,7 +435,7 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ActiveTextureIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ActiveTextureIndex(v) => TargetValues::U32(v.as_slice()),
             Self::IsFluid(v) => TargetValues::Bool(v.as_slice()),
             Self::UseReactStartEnd(v) => TargetValues::Bool(v.as_slice()),
             Self::UseReactMultiple(v) => TargetValues::Bool(v.as_slice()),
@@ -497,11 +497,11 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
             Self::CourantTarget(v) => TargetValues::F32(v.as_slice()),
             Self::JitterFactor(v) => TargetValues::F32(v.as_slice()),
             Self::EffectHair(v) => TargetValues::F32(v.as_slice()),
-            Self::Count(v) => TargetValues::I32(v.as_slice()),
-            Self::Userjit(v) => TargetValues::I32(v.as_slice()),
-            Self::GridResolution(v) => TargetValues::I32(v.as_slice()),
+            Self::Count(v) => TargetValues::U32(v.as_slice()),
+            Self::Userjit(v) => TargetValues::U32(v.as_slice()),
+            Self::GridResolution(v) => TargetValues::U32(v.as_slice()),
             Self::GridRandom(v) => TargetValues::F32(v.as_slice()),
-            Self::EffectorAmount(v) => TargetValues::I32(v.as_slice()),
+            Self::EffectorAmount(v) => TargetValues::U32(v.as_slice()),
             Self::NormalFactor(v) => TargetValues::F32(v.as_slice()),
             Self::ObjectFactor(v) => TargetValues::F32(v.as_slice()),
             Self::FactorRandom(v) => TargetValues::F32(v.as_slice()),
@@ -563,7 +563,7 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
             Self::TrailCount(v) => TargetValues::I32(v.as_slice()),
             Self::KeyedLoops(v) => TargetValues::I32(v.as_slice()),
             Self::UseModifierStack(v) => TargetValues::Bool(v.as_slice()),
-            Self::ActiveInstanceweightIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ActiveInstanceweightIndex(v) => TargetValues::U32(v.as_slice()),
             Self::Twist(v) => TargetValues::F32(v.as_slice()),
             Self::UseTwistCurve(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCloseTip(v) => TargetValues::Bool(v.as_slice()),
@@ -576,7 +576,7 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ActiveTextureIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::ActiveTextureIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -1010,21 +1010,21 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
                 Ok(())
             },
             Self::Count(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::Count: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Userjit(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::Userjit: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::GridResolution(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::GridResolution: wrong value kind"));
                 };
                 *v = raw;
@@ -1038,7 +1038,7 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
                 Ok(())
             },
             Self::EffectorAmount(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::EffectorAmount: wrong value kind"));
                 };
                 *v = raw;
@@ -1472,7 +1472,7 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
                 Ok(())
             },
             Self::ActiveInstanceweightIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::ActiveInstanceweightIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -1672,7 +1672,7 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ActiveTextureIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ActiveTextureIndex(v) => TargetValues::U32(v.as_slice()),
             Self::UseReactStartEnd(v) => TargetValues::Bool(v.as_slice()),
             Self::UseReactMultiple(v) => TargetValues::Bool(v.as_slice()),
             Self::UseRegrowHair(v) => TargetValues::Bool(v.as_slice()),
@@ -1733,11 +1733,11 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
             Self::CourantTarget(v) => TargetValues::F32(v.as_slice()),
             Self::JitterFactor(v) => TargetValues::F32(v.as_slice()),
             Self::EffectHair(v) => TargetValues::F32(v.as_slice()),
-            Self::Count(v) => TargetValues::I32(v.as_slice()),
-            Self::Userjit(v) => TargetValues::I32(v.as_slice()),
-            Self::GridResolution(v) => TargetValues::I32(v.as_slice()),
+            Self::Count(v) => TargetValues::U32(v.as_slice()),
+            Self::Userjit(v) => TargetValues::U32(v.as_slice()),
+            Self::GridResolution(v) => TargetValues::U32(v.as_slice()),
             Self::GridRandom(v) => TargetValues::F32(v.as_slice()),
-            Self::EffectorAmount(v) => TargetValues::I32(v.as_slice()),
+            Self::EffectorAmount(v) => TargetValues::U32(v.as_slice()),
             Self::NormalFactor(v) => TargetValues::F32(v.as_slice()),
             Self::ObjectFactor(v) => TargetValues::F32(v.as_slice()),
             Self::FactorRandom(v) => TargetValues::F32(v.as_slice()),
@@ -1799,7 +1799,7 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
             Self::TrailCount(v) => TargetValues::I32(v.as_slice()),
             Self::KeyedLoops(v) => TargetValues::I32(v.as_slice()),
             Self::UseModifierStack(v) => TargetValues::Bool(v.as_slice()),
-            Self::ActiveInstanceweightIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ActiveInstanceweightIndex(v) => TargetValues::U32(v.as_slice()),
             Self::Twist(v) => TargetValues::F32(v.as_slice()),
             Self::UseTwistCurve(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCloseTip(v) => TargetValues::Bool(v.as_slice()),
@@ -1812,7 +1812,7 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ActiveTextureIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::ActiveTextureIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -2239,21 +2239,21 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
                 Ok(())
             },
             Self::Count(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::Count: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Userjit(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::Userjit: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::GridResolution(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::GridResolution: wrong value kind"));
                 };
                 *v = raw;
@@ -2267,7 +2267,7 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
                 Ok(())
             },
             Self::EffectorAmount(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::EffectorAmount: wrong value kind"));
                 };
                 *v = raw;
@@ -2701,7 +2701,7 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
                 Ok(())
             },
             Self::ActiveInstanceweightIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::ActiveInstanceweightIndex: wrong value kind"));
                 };
                 *v = raw;

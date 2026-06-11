@@ -93,7 +93,7 @@ impl BpyPropCollectionTarget for GetStripTarget {
             Self::FrameFinalEnd(v) => TargetValues::I32(v.as_slice()),
             Self::FrameOffsetStart(v) => TargetValues::F32(v.as_slice()),
             Self::FrameOffsetEnd(v) => TargetValues::F32(v.as_slice()),
-            Self::Channel(v) => TargetValues::I32(v.as_slice()),
+            Self::Channel(v) => TargetValues::U32(v.as_slice()),
             Self::UseLinearModifiers(v) => TargetValues::Bool(v.as_slice()),
             Self::BlendAlpha(v) => TargetValues::F32(v.as_slice()),
             Self::EffectFader(v) => TargetValues::F32(v.as_slice()),
@@ -188,7 +188,7 @@ impl BpyPropCollectionTarget for GetStripTarget {
                 Ok(())
             },
             Self::Channel(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetStripTarget::Channel: wrong value kind"));
                 };
                 *v = raw;
@@ -267,7 +267,7 @@ impl BpyPropCollectionTarget for SetStripTarget {
             Self::FrameFinalEnd(v) => TargetValues::I32(v.as_slice()),
             Self::FrameOffsetStart(v) => TargetValues::F32(v.as_slice()),
             Self::FrameOffsetEnd(v) => TargetValues::F32(v.as_slice()),
-            Self::Channel(v) => TargetValues::I32(v.as_slice()),
+            Self::Channel(v) => TargetValues::U32(v.as_slice()),
             Self::UseLinearModifiers(v) => TargetValues::Bool(v.as_slice()),
             Self::BlendAlpha(v) => TargetValues::F32(v.as_slice()),
             Self::EffectFader(v) => TargetValues::F32(v.as_slice()),
@@ -355,7 +355,7 @@ impl BpyPropCollectionTarget for SetStripTarget {
                 Ok(())
             },
             Self::Channel(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetStripTarget::Channel: wrong value kind"));
                 };
                 *v = raw;

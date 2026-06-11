@@ -94,12 +94,12 @@ impl BpyPropCollectionTarget for GetImageTarget {
             Self::GeneratedColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::DisplayAspect(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::HasData(v) => TargetValues::Bool(v.as_slice()),
-            Self::Depth(v) => TargetValues::I32(v.as_slice()),
+            Self::Depth(v) => TargetValues::U32(v.as_slice()),
             Self::Size(v) => TargetValues::I32(v.as_slice().as_flattened()),
             Self::Resolution(v) => TargetValues::F32(v.as_slice().as_flattened()),
-            Self::FrameDuration(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameDuration(v) => TargetValues::U32(v.as_slice()),
             Self::Pixels(v) => TargetValues::F32(v.as_slice()),
-            Self::Channels(v) => TargetValues::I32(v.as_slice()),
+            Self::Channels(v) => TargetValues::U32(v.as_slice()),
             Self::IsFloat(v) => TargetValues::Bool(v.as_slice()),
             Self::UseHalfPrecision(v) => TargetValues::Bool(v.as_slice()),
             Self::SeamMargin(v) => TargetValues::I32(v.as_slice()),
@@ -192,7 +192,7 @@ impl BpyPropCollectionTarget for GetImageTarget {
                 Ok(())
             },
             Self::Depth(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetImageTarget::Depth: wrong value kind"));
                 };
                 *v = raw;
@@ -213,7 +213,7 @@ impl BpyPropCollectionTarget for GetImageTarget {
                 Ok(())
             },
             Self::FrameDuration(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetImageTarget::FrameDuration: wrong value kind"));
                 };
                 *v = raw;
@@ -227,7 +227,7 @@ impl BpyPropCollectionTarget for GetImageTarget {
                 Ok(())
             },
             Self::Channels(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetImageTarget::Channels: wrong value kind"));
                 };
                 *v = raw;

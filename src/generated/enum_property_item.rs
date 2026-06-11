@@ -30,13 +30,13 @@ impl BpyPropCollectionTarget for GetEnumPropertyItemTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Value(v) => TargetValues::I32(v.as_slice()),
+            Self::Value(v) => TargetValues::U32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Value(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetEnumPropertyItemTarget::Value: wrong value kind"));
                 };
                 *v = raw;

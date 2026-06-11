@@ -31,13 +31,13 @@ impl BpyPropCollectionTarget for GetParticleDupliWeightTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Count(v) => TargetValues::I32(v.as_slice()),
+            Self::Count(v) => TargetValues::U32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Count(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleDupliWeightTarget::Count: wrong value kind"));
                 };
                 *v = raw;
@@ -54,13 +54,13 @@ impl BpyPropCollectionTarget for SetParticleDupliWeightTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Count(v) => TargetValues::I32(v.as_slice()),
+            Self::Count(v) => TargetValues::U32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Count(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleDupliWeightTarget::Count: wrong value kind"));
                 };
                 *v = raw;

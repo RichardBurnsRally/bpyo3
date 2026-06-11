@@ -74,7 +74,7 @@ impl BpyPropCollectionTarget for GetGreasePencilLayerTarget {
             Self::TintFactor(v) => TargetValues::F32(v.as_slice()),
             Self::RadiusOffset(v) => TargetValues::F32(v.as_slice()),
             Self::UseLights(v) => TargetValues::Bool(v.as_slice()),
-            Self::PassIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::PassIndex(v) => TargetValues::U32(v.as_slice()),
             Self::Translation(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Rotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Scale(v) => TargetValues::F32(v.as_slice().as_flattened()),
@@ -129,7 +129,7 @@ impl BpyPropCollectionTarget for GetGreasePencilLayerTarget {
                 Ok(())
             },
             Self::PassIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetGreasePencilLayerTarget::PassIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -214,7 +214,7 @@ impl BpyPropCollectionTarget for SetGreasePencilLayerTarget {
             Self::TintFactor(v) => TargetValues::F32(v.as_slice()),
             Self::RadiusOffset(v) => TargetValues::F32(v.as_slice()),
             Self::UseLights(v) => TargetValues::Bool(v.as_slice()),
-            Self::PassIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::PassIndex(v) => TargetValues::U32(v.as_slice()),
             Self::Translation(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Rotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Scale(v) => TargetValues::F32(v.as_slice().as_flattened()),
@@ -267,7 +267,7 @@ impl BpyPropCollectionTarget for SetGreasePencilLayerTarget {
                 Ok(())
             },
             Self::PassIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetGreasePencilLayerTarget::PassIndex: wrong value kind"));
                 };
                 *v = raw;

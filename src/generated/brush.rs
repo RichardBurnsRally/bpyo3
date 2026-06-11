@@ -501,7 +501,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::HasUnsavedChanges(v) => TargetValues::Bool(v.as_slice()),
             Self::Size(v) => TargetValues::I32(v.as_slice()),
             Self::UnprojectedSize(v) => TargetValues::F32(v.as_slice()),
-            Self::InputSamples(v) => TargetValues::I32(v.as_slice()),
+            Self::InputSamples(v) => TargetValues::U32(v.as_slice()),
             Self::Jitter(v) => TargetValues::F32(v.as_slice()),
             Self::JitterAbsolute(v) => TargetValues::I32(v.as_slice()),
             Self::Spacing(v) => TargetValues::I32(v.as_slice()),
@@ -539,7 +539,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::UseDensityPressure(v) => TargetValues::Bool(v.as_slice()),
             Self::InvertDensityPressure(v) => TargetValues::Bool(v.as_slice()),
             Self::DashRatio(v) => TargetValues::F32(v.as_slice()),
-            Self::DashSamples(v) => TargetValues::I32(v.as_slice()),
+            Self::DashSamples(v) => TargetValues::U32(v.as_slice()),
             Self::PlaneOffset(v) => TargetValues::F32(v.as_slice()),
             Self::PlaneTrim(v) => TargetValues::F32(v.as_slice()),
             Self::Height(v) => TargetValues::F32(v.as_slice()),
@@ -558,10 +558,10 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::BoundaryOffset(v) => TargetValues::F32(v.as_slice()),
             Self::SurfaceSmoothShapePreservation(v) => TargetValues::F32(v.as_slice()),
             Self::SurfaceSmoothCurrentVertex(v) => TargetValues::F32(v.as_slice()),
-            Self::SurfaceSmoothIterations(v) => TargetValues::I32(v.as_slice()),
+            Self::SurfaceSmoothIterations(v) => TargetValues::U32(v.as_slice()),
             Self::MultiplaneScrapeAngle(v) => TargetValues::F32(v.as_slice()),
-            Self::PoseSmoothIterations(v) => TargetValues::I32(v.as_slice()),
-            Self::PoseIkSegments(v) => TargetValues::I32(v.as_slice()),
+            Self::PoseSmoothIterations(v) => TargetValues::U32(v.as_slice()),
+            Self::PoseIkSegments(v) => TargetValues::U32(v.as_slice()),
             Self::TipRoundness(v) => TargetValues::F32(v.as_slice()),
             Self::ClothMass(v) => TargetValues::F32(v.as_slice()),
             Self::ClothDamping(v) => TargetValues::F32(v.as_slice()),
@@ -569,7 +569,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::ClothSimFalloff(v) => TargetValues::F32(v.as_slice()),
             Self::ClothConstraintSoftbodyStrength(v) => TargetValues::F32(v.as_slice()),
             Self::Hardness(v) => TargetValues::F32(v.as_slice()),
-            Self::AutomaskingBoundaryEdgesPropagationSteps(v) => TargetValues::I32(v.as_slice()),
+            Self::AutomaskingBoundaryEdgesPropagationSteps(v) => TargetValues::U32(v.as_slice()),
             Self::AutoSmoothFactor(v) => TargetValues::F32(v.as_slice()),
             Self::TopologyRakeFactor(v) => TargetValues::F32(v.as_slice()),
             Self::TiltStrengthFactor(v) => TargetValues::F32(v.as_slice()),
@@ -681,7 +681,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
                 Ok(())
             },
             Self::InputSamples(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::InputSamples: wrong value kind"));
                 };
                 *v = raw;
@@ -947,7 +947,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
                 Ok(())
             },
             Self::DashSamples(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::DashSamples: wrong value kind"));
                 };
                 *v = raw;
@@ -1080,7 +1080,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
                 Ok(())
             },
             Self::SurfaceSmoothIterations(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::SurfaceSmoothIterations: wrong value kind"));
                 };
                 *v = raw;
@@ -1094,14 +1094,14 @@ impl BpyPropCollectionTarget for GetBrushTarget {
                 Ok(())
             },
             Self::PoseSmoothIterations(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::PoseSmoothIterations: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::PoseIkSegments(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::PoseIkSegments: wrong value kind"));
                 };
                 *v = raw;
@@ -1157,7 +1157,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
                 Ok(())
             },
             Self::AutomaskingBoundaryEdgesPropagationSteps(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::AutomaskingBoundaryEdgesPropagationSteps: wrong value kind"));
                 };
                 *v = raw;
@@ -1926,7 +1926,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
         match self {
             Self::Size(v) => TargetValues::I32(v.as_slice()),
             Self::UnprojectedSize(v) => TargetValues::F32(v.as_slice()),
-            Self::InputSamples(v) => TargetValues::I32(v.as_slice()),
+            Self::InputSamples(v) => TargetValues::U32(v.as_slice()),
             Self::Jitter(v) => TargetValues::F32(v.as_slice()),
             Self::JitterAbsolute(v) => TargetValues::I32(v.as_slice()),
             Self::Spacing(v) => TargetValues::I32(v.as_slice()),
@@ -1964,7 +1964,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::UseDensityPressure(v) => TargetValues::Bool(v.as_slice()),
             Self::InvertDensityPressure(v) => TargetValues::Bool(v.as_slice()),
             Self::DashRatio(v) => TargetValues::F32(v.as_slice()),
-            Self::DashSamples(v) => TargetValues::I32(v.as_slice()),
+            Self::DashSamples(v) => TargetValues::U32(v.as_slice()),
             Self::PlaneOffset(v) => TargetValues::F32(v.as_slice()),
             Self::PlaneTrim(v) => TargetValues::F32(v.as_slice()),
             Self::Height(v) => TargetValues::F32(v.as_slice()),
@@ -1983,10 +1983,10 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::BoundaryOffset(v) => TargetValues::F32(v.as_slice()),
             Self::SurfaceSmoothShapePreservation(v) => TargetValues::F32(v.as_slice()),
             Self::SurfaceSmoothCurrentVertex(v) => TargetValues::F32(v.as_slice()),
-            Self::SurfaceSmoothIterations(v) => TargetValues::I32(v.as_slice()),
+            Self::SurfaceSmoothIterations(v) => TargetValues::U32(v.as_slice()),
             Self::MultiplaneScrapeAngle(v) => TargetValues::F32(v.as_slice()),
-            Self::PoseSmoothIterations(v) => TargetValues::I32(v.as_slice()),
-            Self::PoseIkSegments(v) => TargetValues::I32(v.as_slice()),
+            Self::PoseSmoothIterations(v) => TargetValues::U32(v.as_slice()),
+            Self::PoseIkSegments(v) => TargetValues::U32(v.as_slice()),
             Self::TipRoundness(v) => TargetValues::F32(v.as_slice()),
             Self::ClothMass(v) => TargetValues::F32(v.as_slice()),
             Self::ClothDamping(v) => TargetValues::F32(v.as_slice()),
@@ -1994,7 +1994,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::ClothSimFalloff(v) => TargetValues::F32(v.as_slice()),
             Self::ClothConstraintSoftbodyStrength(v) => TargetValues::F32(v.as_slice()),
             Self::Hardness(v) => TargetValues::F32(v.as_slice()),
-            Self::AutomaskingBoundaryEdgesPropagationSteps(v) => TargetValues::I32(v.as_slice()),
+            Self::AutomaskingBoundaryEdgesPropagationSteps(v) => TargetValues::U32(v.as_slice()),
             Self::AutoSmoothFactor(v) => TargetValues::F32(v.as_slice()),
             Self::TopologyRakeFactor(v) => TargetValues::F32(v.as_slice()),
             Self::TiltStrengthFactor(v) => TargetValues::F32(v.as_slice()),
@@ -2099,7 +2099,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
                 Ok(())
             },
             Self::InputSamples(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::InputSamples: wrong value kind"));
                 };
                 *v = raw;
@@ -2365,7 +2365,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
                 Ok(())
             },
             Self::DashSamples(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::DashSamples: wrong value kind"));
                 };
                 *v = raw;
@@ -2498,7 +2498,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
                 Ok(())
             },
             Self::SurfaceSmoothIterations(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::SurfaceSmoothIterations: wrong value kind"));
                 };
                 *v = raw;
@@ -2512,14 +2512,14 @@ impl BpyPropCollectionTarget for SetBrushTarget {
                 Ok(())
             },
             Self::PoseSmoothIterations(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::PoseSmoothIterations: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::PoseIkSegments(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::PoseIkSegments: wrong value kind"));
                 };
                 *v = raw;
@@ -2575,7 +2575,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
                 Ok(())
             },
             Self::AutomaskingBoundaryEdgesPropagationSteps(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::AutomaskingBoundaryEdgesPropagationSteps: wrong value kind"));
                 };
                 *v = raw;

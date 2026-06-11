@@ -56,44 +56,44 @@ impl BpyPropCollectionTarget for GetMeshPolygonTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Vertices(v) => TargetValues::I32(v.as_slice()),
-            Self::LoopStart(v) => TargetValues::I32(v.as_slice()),
-            Self::LoopTotal(v) => TargetValues::I32(v.as_slice()),
-            Self::MaterialIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::Vertices(v) => TargetValues::U32(v.as_slice()),
+            Self::LoopStart(v) => TargetValues::U32(v.as_slice()),
+            Self::LoopTotal(v) => TargetValues::U32(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::U32(v.as_slice()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
             Self::Hide(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSmooth(v) => TargetValues::Bool(v.as_slice()),
             Self::Normal(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Center(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Area(v) => TargetValues::F32(v.as_slice()),
-            Self::Index(v) => TargetValues::I32(v.as_slice()),
+            Self::Index(v) => TargetValues::U32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Vertices(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshPolygonTarget::Vertices: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::LoopStart(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshPolygonTarget::LoopStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::LoopTotal(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshPolygonTarget::LoopTotal: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshPolygonTarget::MaterialIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -142,7 +142,7 @@ impl BpyPropCollectionTarget for GetMeshPolygonTarget {
                 Ok(())
             },
             Self::Index(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshPolygonTarget::Index: wrong value kind"));
                 };
                 *v = raw;
@@ -164,9 +164,9 @@ impl BpyPropCollectionTarget for SetMeshPolygonTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Vertices(v) => TargetValues::I32(v.as_slice()),
-            Self::LoopStart(v) => TargetValues::I32(v.as_slice()),
-            Self::MaterialIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::Vertices(v) => TargetValues::U32(v.as_slice()),
+            Self::LoopStart(v) => TargetValues::U32(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::U32(v.as_slice()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
             Self::Hide(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSmooth(v) => TargetValues::Bool(v.as_slice()),
@@ -175,21 +175,21 @@ impl BpyPropCollectionTarget for SetMeshPolygonTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Vertices(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetMeshPolygonTarget::Vertices: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::LoopStart(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetMeshPolygonTarget::LoopStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetMeshPolygonTarget::MaterialIndex: wrong value kind"));
                 };
                 *v = raw;

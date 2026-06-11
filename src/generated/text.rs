@@ -53,10 +53,10 @@ impl BpyPropCollectionTarget for GetTextTarget {
             Self::IsModified(v) => TargetValues::Bool(v.as_slice()),
             Self::IsInMemory(v) => TargetValues::Bool(v.as_slice()),
             Self::UseModule(v) => TargetValues::Bool(v.as_slice()),
-            Self::CurrentCharacter(v) => TargetValues::I32(v.as_slice()),
+            Self::CurrentCharacter(v) => TargetValues::U32(v.as_slice()),
             Self::CurrentLineIndex(v) => TargetValues::I32(v.as_slice()),
             Self::SelectEndLineIndex(v) => TargetValues::I32(v.as_slice()),
-            Self::SelectEndCharacter(v) => TargetValues::I32(v.as_slice()),
+            Self::SelectEndCharacter(v) => TargetValues::U32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -90,7 +90,7 @@ impl BpyPropCollectionTarget for GetTextTarget {
                 Ok(())
             },
             Self::CurrentCharacter(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetTextTarget::CurrentCharacter: wrong value kind"));
                 };
                 *v = raw;
@@ -111,7 +111,7 @@ impl BpyPropCollectionTarget for GetTextTarget {
                 Ok(())
             },
             Self::SelectEndCharacter(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetTextTarget::SelectEndCharacter: wrong value kind"));
                 };
                 *v = raw;
@@ -133,10 +133,10 @@ impl BpyPropCollectionTarget for SetTextTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::UseModule(v) => TargetValues::Bool(v.as_slice()),
-            Self::CurrentCharacter(v) => TargetValues::I32(v.as_slice()),
+            Self::CurrentCharacter(v) => TargetValues::U32(v.as_slice()),
             Self::CurrentLineIndex(v) => TargetValues::I32(v.as_slice()),
             Self::SelectEndLineIndex(v) => TargetValues::I32(v.as_slice()),
-            Self::SelectEndCharacter(v) => TargetValues::I32(v.as_slice()),
+            Self::SelectEndCharacter(v) => TargetValues::U32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -149,7 +149,7 @@ impl BpyPropCollectionTarget for SetTextTarget {
                 Ok(())
             },
             Self::CurrentCharacter(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetTextTarget::CurrentCharacter: wrong value kind"));
                 };
                 *v = raw;
@@ -170,7 +170,7 @@ impl BpyPropCollectionTarget for SetTextTarget {
                 Ok(())
             },
             Self::SelectEndCharacter(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetTextTarget::SelectEndCharacter: wrong value kind"));
                 };
                 *v = raw;

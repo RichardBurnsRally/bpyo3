@@ -44,9 +44,9 @@ impl BpyPropCollectionTarget for GetMeshLoopTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::VertexIndex(v) => TargetValues::I32(v.as_slice()),
-            Self::EdgeIndex(v) => TargetValues::I32(v.as_slice()),
-            Self::Index(v) => TargetValues::I32(v.as_slice()),
+            Self::VertexIndex(v) => TargetValues::U32(v.as_slice()),
+            Self::EdgeIndex(v) => TargetValues::U32(v.as_slice()),
+            Self::Index(v) => TargetValues::U32(v.as_slice()),
             Self::Normal(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Tangent(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::BitangentSign(v) => TargetValues::F32(v.as_slice()),
@@ -56,21 +56,21 @@ impl BpyPropCollectionTarget for GetMeshLoopTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::VertexIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshLoopTarget::VertexIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::EdgeIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshLoopTarget::EdgeIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Index(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshLoopTarget::Index: wrong value kind"));
                 };
                 *v = raw;
@@ -116,21 +116,21 @@ impl BpyPropCollectionTarget for SetMeshLoopTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::VertexIndex(v) => TargetValues::I32(v.as_slice()),
-            Self::EdgeIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::VertexIndex(v) => TargetValues::U32(v.as_slice()),
+            Self::EdgeIndex(v) => TargetValues::U32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::VertexIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetMeshLoopTarget::VertexIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::EdgeIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetMeshLoopTarget::EdgeIndex: wrong value kind"));
                 };
                 *v = raw;

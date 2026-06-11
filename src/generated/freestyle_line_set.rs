@@ -130,8 +130,8 @@ impl BpyPropCollectionTarget for GetFreestyleLineSetTarget {
             Self::ExcludeContour(v) => TargetValues::Bool(v.as_slice()),
             Self::ExcludeExternalContour(v) => TargetValues::Bool(v.as_slice()),
             Self::ExcludeEdgeMark(v) => TargetValues::Bool(v.as_slice()),
-            Self::QiStart(v) => TargetValues::I32(v.as_slice()),
-            Self::QiEnd(v) => TargetValues::I32(v.as_slice()),
+            Self::QiStart(v) => TargetValues::U32(v.as_slice()),
+            Self::QiEnd(v) => TargetValues::U32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -305,14 +305,14 @@ impl BpyPropCollectionTarget for GetFreestyleLineSetTarget {
                 Ok(())
             },
             Self::QiStart(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetFreestyleLineSetTarget::QiStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::QiEnd(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetFreestyleLineSetTarget::QiEnd: wrong value kind"));
                 };
                 *v = raw;
@@ -378,8 +378,8 @@ impl BpyPropCollectionTarget for SetFreestyleLineSetTarget {
             Self::ExcludeContour(v) => TargetValues::Bool(v.as_slice()),
             Self::ExcludeExternalContour(v) => TargetValues::Bool(v.as_slice()),
             Self::ExcludeEdgeMark(v) => TargetValues::Bool(v.as_slice()),
-            Self::QiStart(v) => TargetValues::I32(v.as_slice()),
-            Self::QiEnd(v) => TargetValues::I32(v.as_slice()),
+            Self::QiStart(v) => TargetValues::U32(v.as_slice()),
+            Self::QiEnd(v) => TargetValues::U32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -553,14 +553,14 @@ impl BpyPropCollectionTarget for SetFreestyleLineSetTarget {
                 Ok(())
             },
             Self::QiStart(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetFreestyleLineSetTarget::QiStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::QiEnd(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetFreestyleLineSetTarget::QiEnd: wrong value kind"));
                 };
                 *v = raw;

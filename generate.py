@@ -810,6 +810,8 @@ class Trait:
     @staticmethod
     def _target_values_kind(prim_type: Prim) -> str:
         """TargetValues/OwnedTargetValues variant for a prim type."""
+        if isinstance(prim_type.ty, PrimInt) and prim_type.unsigned:
+            return "U32"
         return {"f32": "F32", "i32": "I32", "bool": "Bool"}[prim_type.rs_name()]
 
 @dataclass
@@ -828,6 +830,9 @@ class PrimInt:
 class Prim:
     ty: Union[PrimBool, PrimFloat, PrimInt]
     array_dimensions: Tuple[int, int, int]
+    # UNSIGNED-subtype ints; affects the foreach buffer format ('I' vs 'i'),
+    # storage stays i32 either way
+    unsigned: bool = False
 
     def rs_name(self) -> str:
         if isinstance(self.ty, PrimBool):
@@ -918,7 +923,8 @@ def py_prim_type(prop: _rna_info.InfoPropertyRNA) -> Optional[Prim]:
     array_dimensions = prop.array_dimensions
     if len(array_dimensions) != 3:
         array_dimensions = (0, 0, 0)
-    return Prim(ty, array_dimensions)
+    unsigned = prop.type == "int" and getattr(prop, "subtype", "") == "UNSIGNED"
+    return Prim(ty, array_dimensions, unsigned=unsigned)
 
 ################################################################################
 # Collect info

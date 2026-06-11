@@ -34,29 +34,29 @@ impl BpyPropCollectionTarget for GetCurveSliceTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FirstPointIndex(v) => TargetValues::I32(v.as_slice()),
-            Self::PointsLength(v) => TargetValues::I32(v.as_slice()),
-            Self::Index(v) => TargetValues::I32(v.as_slice()),
+            Self::FirstPointIndex(v) => TargetValues::U32(v.as_slice()),
+            Self::PointsLength(v) => TargetValues::U32(v.as_slice()),
+            Self::Index(v) => TargetValues::U32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FirstPointIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetCurveSliceTarget::FirstPointIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::PointsLength(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetCurveSliceTarget::PointsLength: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Index(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetCurveSliceTarget::Index: wrong value kind"));
                 };
                 *v = raw;

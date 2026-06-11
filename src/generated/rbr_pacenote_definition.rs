@@ -38,8 +38,8 @@ impl BpyPropCollectionTarget for GetRBRPacenoteDefinitionTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::Location(v) => TargetValues::F32(v.as_slice()),
-            Self::Flags(v) => TargetValues::I32(v.as_slice()),
-            Self::PacenoteId(v) => TargetValues::I32(v.as_slice()),
+            Self::Flags(v) => TargetValues::U32(v.as_slice()),
+            Self::PacenoteId(v) => TargetValues::U32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -52,14 +52,14 @@ impl BpyPropCollectionTarget for GetRBRPacenoteDefinitionTarget {
                 Ok(())
             },
             Self::Flags(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetRBRPacenoteDefinitionTarget::Flags: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::PacenoteId(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetRBRPacenoteDefinitionTarget::PacenoteId: wrong value kind"));
                 };
                 *v = raw;
@@ -79,8 +79,8 @@ impl BpyPropCollectionTarget for SetRBRPacenoteDefinitionTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::Location(v) => TargetValues::F32(v.as_slice()),
-            Self::Flags(v) => TargetValues::I32(v.as_slice()),
-            Self::PacenoteId(v) => TargetValues::I32(v.as_slice()),
+            Self::Flags(v) => TargetValues::U32(v.as_slice()),
+            Self::PacenoteId(v) => TargetValues::U32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -93,14 +93,14 @@ impl BpyPropCollectionTarget for SetRBRPacenoteDefinitionTarget {
                 Ok(())
             },
             Self::Flags(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetRBRPacenoteDefinitionTarget::Flags: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::PacenoteId(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetRBRPacenoteDefinitionTarget::PacenoteId: wrong value kind"));
                 };
                 *v = raw;

@@ -73,8 +73,8 @@ impl BpyPropCollectionTarget for GetSplineTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::PointCountU(v) => TargetValues::I32(v.as_slice()),
-            Self::PointCountV(v) => TargetValues::I32(v.as_slice()),
+            Self::PointCountU(v) => TargetValues::U32(v.as_slice()),
+            Self::PointCountV(v) => TargetValues::U32(v.as_slice()),
             Self::OrderU(v) => TargetValues::I32(v.as_slice()),
             Self::OrderV(v) => TargetValues::I32(v.as_slice()),
             Self::ResolutionU(v) => TargetValues::I32(v.as_slice()),
@@ -87,21 +87,21 @@ impl BpyPropCollectionTarget for GetSplineTarget {
             Self::UseBezierV(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSmooth(v) => TargetValues::Bool(v.as_slice()),
             Self::Hide(v) => TargetValues::Bool(v.as_slice()),
-            Self::MaterialIndex(v) => TargetValues::I32(v.as_slice()),
-            Self::CharacterIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::U32(v.as_slice()),
+            Self::CharacterIndex(v) => TargetValues::U32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::PointCountU(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetSplineTarget::PointCountU: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::PointCountV(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetSplineTarget::PointCountV: wrong value kind"));
                 };
                 *v = raw;
@@ -192,14 +192,14 @@ impl BpyPropCollectionTarget for GetSplineTarget {
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetSplineTarget::MaterialIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::CharacterIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetSplineTarget::CharacterIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -240,7 +240,7 @@ impl BpyPropCollectionTarget for SetSplineTarget {
             Self::UseBezierV(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSmooth(v) => TargetValues::Bool(v.as_slice()),
             Self::Hide(v) => TargetValues::Bool(v.as_slice()),
-            Self::MaterialIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::U32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -330,7 +330,7 @@ impl BpyPropCollectionTarget for SetSplineTarget {
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetSplineTarget::MaterialIndex: wrong value kind"));
                 };
                 *v = raw;

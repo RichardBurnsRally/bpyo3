@@ -95,13 +95,13 @@ impl BpyPropCollectionTarget for GetParticleSystemTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Seed(v) => TargetValues::I32(v.as_slice()),
-            Self::ChildSeed(v) => TargetValues::I32(v.as_slice()),
+            Self::Seed(v) => TargetValues::U32(v.as_slice()),
+            Self::ChildSeed(v) => TargetValues::U32(v.as_slice()),
             Self::IsGlobalHair(v) => TargetValues::Bool(v.as_slice()),
             Self::UseHairDynamics(v) => TargetValues::Bool(v.as_slice()),
-            Self::ReactorTargetParticleSystem(v) => TargetValues::I32(v.as_slice()),
+            Self::ReactorTargetParticleSystem(v) => TargetValues::U32(v.as_slice()),
             Self::UseKeyedTiming(v) => TargetValues::Bool(v.as_slice()),
-            Self::ActiveParticleTargetIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ActiveParticleTargetIndex(v) => TargetValues::U32(v.as_slice()),
             Self::InvertVertexGroupDensity(v) => TargetValues::Bool(v.as_slice()),
             Self::InvertVertexGroupVelocity(v) => TargetValues::Bool(v.as_slice()),
             Self::InvertVertexGroupLength(v) => TargetValues::Bool(v.as_slice()),
@@ -124,14 +124,14 @@ impl BpyPropCollectionTarget for GetParticleSystemTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Seed(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSystemTarget::Seed: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ChildSeed(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSystemTarget::ChildSeed: wrong value kind"));
                 };
                 *v = raw;
@@ -152,7 +152,7 @@ impl BpyPropCollectionTarget for GetParticleSystemTarget {
                 Ok(())
             },
             Self::ReactorTargetParticleSystem(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSystemTarget::ReactorTargetParticleSystem: wrong value kind"));
                 };
                 *v = raw;
@@ -166,7 +166,7 @@ impl BpyPropCollectionTarget for GetParticleSystemTarget {
                 Ok(())
             },
             Self::ActiveParticleTargetIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSystemTarget::ActiveParticleTargetIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -320,12 +320,12 @@ impl BpyPropCollectionTarget for SetParticleSystemTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Seed(v) => TargetValues::I32(v.as_slice()),
-            Self::ChildSeed(v) => TargetValues::I32(v.as_slice()),
+            Self::Seed(v) => TargetValues::U32(v.as_slice()),
+            Self::ChildSeed(v) => TargetValues::U32(v.as_slice()),
             Self::UseHairDynamics(v) => TargetValues::Bool(v.as_slice()),
-            Self::ReactorTargetParticleSystem(v) => TargetValues::I32(v.as_slice()),
+            Self::ReactorTargetParticleSystem(v) => TargetValues::U32(v.as_slice()),
             Self::UseKeyedTiming(v) => TargetValues::Bool(v.as_slice()),
-            Self::ActiveParticleTargetIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ActiveParticleTargetIndex(v) => TargetValues::U32(v.as_slice()),
             Self::InvertVertexGroupDensity(v) => TargetValues::Bool(v.as_slice()),
             Self::InvertVertexGroupVelocity(v) => TargetValues::Bool(v.as_slice()),
             Self::InvertVertexGroupLength(v) => TargetValues::Bool(v.as_slice()),
@@ -344,14 +344,14 @@ impl BpyPropCollectionTarget for SetParticleSystemTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Seed(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSystemTarget::Seed: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ChildSeed(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSystemTarget::ChildSeed: wrong value kind"));
                 };
                 *v = raw;
@@ -365,7 +365,7 @@ impl BpyPropCollectionTarget for SetParticleSystemTarget {
                 Ok(())
             },
             Self::ReactorTargetParticleSystem(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSystemTarget::ReactorTargetParticleSystem: wrong value kind"));
                 };
                 *v = raw;
@@ -379,7 +379,7 @@ impl BpyPropCollectionTarget for SetParticleSystemTarget {
                 Ok(())
             },
             Self::ActiveParticleTargetIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSystemTarget::ActiveParticleTargetIndex: wrong value kind"));
                 };
                 *v = raw;

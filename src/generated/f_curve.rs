@@ -51,7 +51,7 @@ impl BpyPropCollectionTarget for GetFCurveTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ArrayIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ArrayIndex(v) => TargetValues::U32(v.as_slice()),
             Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
             Self::Lock(v) => TargetValues::Bool(v.as_slice()),
@@ -64,7 +64,7 @@ impl BpyPropCollectionTarget for GetFCurveTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ArrayIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetFCurveTarget::ArrayIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -136,7 +136,7 @@ impl BpyPropCollectionTarget for SetFCurveTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ArrayIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ArrayIndex(v) => TargetValues::U32(v.as_slice()),
             Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
             Self::Lock(v) => TargetValues::Bool(v.as_slice()),
@@ -148,7 +148,7 @@ impl BpyPropCollectionTarget for SetFCurveTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ArrayIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetFCurveTarget::ArrayIndex: wrong value kind"));
                 };
                 *v = raw;

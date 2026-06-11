@@ -33,14 +33,14 @@ impl BpyPropCollectionTarget for GetVertexGroupElementTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Group(v) => TargetValues::I32(v.as_slice()),
+            Self::Group(v) => TargetValues::U32(v.as_slice()),
             Self::Weight(v) => TargetValues::F32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Group(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetVertexGroupElementTarget::Group: wrong value kind"));
                 };
                 *v = raw;

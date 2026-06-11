@@ -38,8 +38,8 @@ impl BpyPropCollectionTarget for GetRegionTarget {
         match self {
             Self::X(v) => TargetValues::I32(v.as_slice()),
             Self::Y(v) => TargetValues::I32(v.as_slice()),
-            Self::Width(v) => TargetValues::I32(v.as_slice()),
-            Self::Height(v) => TargetValues::I32(v.as_slice()),
+            Self::Width(v) => TargetValues::U32(v.as_slice()),
+            Self::Height(v) => TargetValues::U32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -59,14 +59,14 @@ impl BpyPropCollectionTarget for GetRegionTarget {
                 Ok(())
             },
             Self::Width(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetRegionTarget::Width: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Height(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetRegionTarget::Height: wrong value kind"));
                 };
                 *v = raw;

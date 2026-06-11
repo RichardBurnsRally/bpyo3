@@ -98,8 +98,8 @@ impl BpyPropCollectionTarget for GetMeshTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UvLayerCloneIndex(v) => TargetValues::I32(v.as_slice()),
-            Self::UvLayerStencilIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::UvLayerCloneIndex(v) => TargetValues::U32(v.as_slice()),
+            Self::UvLayerStencilIndex(v) => TargetValues::U32(v.as_slice()),
             Self::RemeshVoxelSize(v) => TargetValues::F32(v.as_slice()),
             Self::RemeshVoxelAdaptivity(v) => TargetValues::F32(v.as_slice()),
             Self::UseRemeshFixPoles(v) => TargetValues::Bool(v.as_slice()),
@@ -116,9 +116,9 @@ impl BpyPropCollectionTarget for GetMeshTarget {
             Self::UsePaintBoneSelection(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePaintMask(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePaintMaskVertex(v) => TargetValues::Bool(v.as_slice()),
-            Self::TotalVertSel(v) => TargetValues::I32(v.as_slice()),
-            Self::TotalEdgeSel(v) => TargetValues::I32(v.as_slice()),
-            Self::TotalFaceSel(v) => TargetValues::I32(v.as_slice()),
+            Self::TotalVertSel(v) => TargetValues::U32(v.as_slice()),
+            Self::TotalEdgeSel(v) => TargetValues::U32(v.as_slice()),
+            Self::TotalFaceSel(v) => TargetValues::U32(v.as_slice()),
             Self::IsEditmode(v) => TargetValues::Bool(v.as_slice()),
             Self::AutoTexspace(v) => TargetValues::Bool(v.as_slice()),
             Self::TexspaceLocation(v) => TargetValues::F32(v.as_slice().as_flattened()),
@@ -128,14 +128,14 @@ impl BpyPropCollectionTarget for GetMeshTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UvLayerCloneIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshTarget::UvLayerCloneIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::UvLayerStencilIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshTarget::UvLayerStencilIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -254,21 +254,21 @@ impl BpyPropCollectionTarget for GetMeshTarget {
                 Ok(())
             },
             Self::TotalVertSel(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshTarget::TotalVertSel: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::TotalEdgeSel(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshTarget::TotalEdgeSel: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::TotalFaceSel(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshTarget::TotalFaceSel: wrong value kind"));
                 };
                 *v = raw;
@@ -332,8 +332,8 @@ impl BpyPropCollectionTarget for SetMeshTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UvLayerCloneIndex(v) => TargetValues::I32(v.as_slice()),
-            Self::UvLayerStencilIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::UvLayerCloneIndex(v) => TargetValues::U32(v.as_slice()),
+            Self::UvLayerStencilIndex(v) => TargetValues::U32(v.as_slice()),
             Self::RemeshVoxelSize(v) => TargetValues::F32(v.as_slice()),
             Self::RemeshVoxelAdaptivity(v) => TargetValues::F32(v.as_slice()),
             Self::UseRemeshFixPoles(v) => TargetValues::Bool(v.as_slice()),
@@ -357,14 +357,14 @@ impl BpyPropCollectionTarget for SetMeshTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UvLayerCloneIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetMeshTarget::UvLayerCloneIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::UvLayerStencilIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetMeshTarget::UvLayerStencilIndex: wrong value kind"));
                 };
                 *v = raw;

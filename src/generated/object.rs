@@ -255,10 +255,10 @@ impl BpyPropCollectionTarget for GetObjectTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::BoundBox(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
-            Self::ParentVertices(v) => TargetValues::I32(v.as_slice().as_flattened()),
+            Self::ParentVertices(v) => TargetValues::U32(v.as_slice().as_flattened()),
             Self::UseParentFinalIndices(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCameraLockParent(v) => TargetValues::Bool(v.as_slice()),
-            Self::ActiveMaterialIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ActiveMaterialIndex(v) => TargetValues::U32(v.as_slice()),
             Self::Location(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::RotationQuaternion(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::RotationAxisAngle(v) => TargetValues::F32(v.as_slice().as_flattened()),
@@ -285,7 +285,7 @@ impl BpyPropCollectionTarget for GetObjectTarget {
             Self::ShowEmptyImageOnlyAxisAligned(v) => TargetValues::Bool(v.as_slice()),
             Self::UseEmptyImageAlpha(v) => TargetValues::Bool(v.as_slice()),
             Self::AddRestPositionAttribute(v) => TargetValues::Bool(v.as_slice()),
-            Self::PassIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::PassIndex(v) => TargetValues::U32(v.as_slice()),
             Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::UseSimulationCache(v) => TargetValues::Bool(v.as_slice()),
             Self::HideViewport(v) => TargetValues::Bool(v.as_slice()),
@@ -344,7 +344,7 @@ impl BpyPropCollectionTarget for GetObjectTarget {
                 Ok(())
             },
             Self::ParentVertices(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::ParentVertices: wrong value kind"));
                 };
                 *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
@@ -365,7 +365,7 @@ impl BpyPropCollectionTarget for GetObjectTarget {
                 Ok(())
             },
             Self::ActiveMaterialIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::ActiveMaterialIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -558,7 +558,7 @@ impl BpyPropCollectionTarget for GetObjectTarget {
                 Ok(())
             },
             Self::PassIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::PassIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -961,10 +961,10 @@ impl BpyPropCollectionTarget for SetObjectTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ParentVertices(v) => TargetValues::I32(v.as_slice().as_flattened()),
+            Self::ParentVertices(v) => TargetValues::U32(v.as_slice().as_flattened()),
             Self::UseParentFinalIndices(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCameraLockParent(v) => TargetValues::Bool(v.as_slice()),
-            Self::ActiveMaterialIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ActiveMaterialIndex(v) => TargetValues::U32(v.as_slice()),
             Self::Location(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::RotationQuaternion(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::RotationAxisAngle(v) => TargetValues::F32(v.as_slice().as_flattened()),
@@ -991,7 +991,7 @@ impl BpyPropCollectionTarget for SetObjectTarget {
             Self::ShowEmptyImageOnlyAxisAligned(v) => TargetValues::Bool(v.as_slice()),
             Self::UseEmptyImageAlpha(v) => TargetValues::Bool(v.as_slice()),
             Self::AddRestPositionAttribute(v) => TargetValues::Bool(v.as_slice()),
-            Self::PassIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::PassIndex(v) => TargetValues::U32(v.as_slice()),
             Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::UseSimulationCache(v) => TargetValues::Bool(v.as_slice()),
             Self::HideViewport(v) => TargetValues::Bool(v.as_slice()),
@@ -1038,7 +1038,7 @@ impl BpyPropCollectionTarget for SetObjectTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ParentVertices(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::ParentVertices: wrong value kind"));
                 };
                 *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
@@ -1059,7 +1059,7 @@ impl BpyPropCollectionTarget for SetObjectTarget {
                 Ok(())
             },
             Self::ActiveMaterialIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::ActiveMaterialIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -1252,7 +1252,7 @@ impl BpyPropCollectionTarget for SetObjectTarget {
                 Ok(())
             },
             Self::PassIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::PassIndex: wrong value kind"));
                 };
                 *v = raw;

@@ -40,7 +40,7 @@ impl BpyPropCollectionTarget for GetBoidStateTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ActiveBoidRuleIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ActiveBoidRuleIndex(v) => TargetValues::U32(v.as_slice()),
             Self::RuleFuzzy(v) => TargetValues::F32(v.as_slice()),
             Self::Volume(v) => TargetValues::F32(v.as_slice()),
             Self::Falloff(v) => TargetValues::F32(v.as_slice()),
@@ -49,7 +49,7 @@ impl BpyPropCollectionTarget for GetBoidStateTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ActiveBoidRuleIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetBoidStateTarget::ActiveBoidRuleIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -90,7 +90,7 @@ impl BpyPropCollectionTarget for SetBoidStateTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ActiveBoidRuleIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ActiveBoidRuleIndex(v) => TargetValues::U32(v.as_slice()),
             Self::RuleFuzzy(v) => TargetValues::F32(v.as_slice()),
             Self::Volume(v) => TargetValues::F32(v.as_slice()),
             Self::Falloff(v) => TargetValues::F32(v.as_slice()),
@@ -99,7 +99,7 @@ impl BpyPropCollectionTarget for SetBoidStateTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ActiveBoidRuleIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetBoidStateTarget::ActiveBoidRuleIndex: wrong value kind"));
                 };
                 *v = raw;

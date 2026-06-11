@@ -48,7 +48,7 @@ impl BpyPropCollectionTarget for GetDepsgraphObjectInstanceTarget {
             Self::ShowParticles(v) => TargetValues::Bool(v.as_slice()),
             Self::IsInstance(v) => TargetValues::Bool(v.as_slice()),
             Self::PersistentId(v) => TargetValues::I32(v.as_slice().as_flattened()),
-            Self::RandomId(v) => TargetValues::I32(v.as_slice()),
+            Self::RandomId(v) => TargetValues::U32(v.as_slice()),
             Self::MatrixWorld(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
             Self::Orco(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Uv(v) => TargetValues::F32(v.as_slice().as_flattened()),
@@ -85,7 +85,7 @@ impl BpyPropCollectionTarget for GetDepsgraphObjectInstanceTarget {
                 Ok(())
             },
             Self::RandomId(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetDepsgraphObjectInstanceTarget::RandomId: wrong value kind"));
                 };
                 *v = raw;

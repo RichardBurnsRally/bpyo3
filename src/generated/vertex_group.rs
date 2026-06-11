@@ -34,7 +34,7 @@ impl BpyPropCollectionTarget for GetVertexGroupTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::LockWeight(v) => TargetValues::Bool(v.as_slice()),
-            Self::Index(v) => TargetValues::I32(v.as_slice()),
+            Self::Index(v) => TargetValues::U32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -47,7 +47,7 @@ impl BpyPropCollectionTarget for GetVertexGroupTarget {
                 Ok(())
             },
             Self::Index(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetVertexGroupTarget::Index: wrong value kind"));
                 };
                 *v = raw;

@@ -134,6 +134,9 @@ pub trait HasBpyPropCollectionTargets {
 pub enum TargetValues<'a> {
     F32(&'a [f32]),
     I32(&'a [i32]),
+    /// UNSIGNED-subtype int props: same i32 storage, but blender's foreach
+    /// buffer check requires the 'I' format for them.
+    U32(&'a [i32]),
     Bool(&'a [bool]),
 }
 
@@ -141,6 +144,7 @@ pub enum TargetValues<'a> {
 pub enum OwnedTargetValues {
     F32(Vec<f32>),
     I32(Vec<i32>),
+    U32(Vec<i32>),
     Bool(Vec<bool>),
 }
 
@@ -250,6 +254,10 @@ fn foreach_list<'py>(py: Python<'py>, values: &TargetValues<'_>) -> PyResult<Bou
     match values {
         TargetValues::F32(v) => PyList::new(py, *v),
         TargetValues::I32(v) => PyList::new(py, *v),
+        TargetValues::U32(v) => {
+            let raw: Vec<u32> = v.iter().map(|&x| x as u32).collect();
+            PyList::new(py, raw)
+        }
         TargetValues::Bool(v) => PyList::new(py, *v),
     }
 }
@@ -261,6 +269,9 @@ fn foreach_read_list(
     Ok(match kind {
         TargetValues::F32(_) => OwnedTargetValues::F32(list.extract()?),
         TargetValues::I32(_) => OwnedTargetValues::I32(list.extract()?),
+        TargetValues::U32(_) => OwnedTargetValues::U32(
+            list.extract::<Vec<u32>>()?.into_iter().map(|x| x as i32).collect(),
+        ),
         TargetValues::Bool(_) => OwnedTargetValues::Bool(list.extract()?),
     })
 }
@@ -297,7 +308,7 @@ pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
         let attr = target.attribute_name();
         let values = target.values();
         // Zero-copy fast path: blender reads straight out of our memory
-        // (rust bools are single 0/1 bytes so they can be exposed as 'B').
+        // (rust bools are single 0/1 bytes so they can be exposed as '?').
         let call = |buf: &Bound<'py, PyAny>| {
             self.bound().call_method1("foreach_set", (&attr, buf)).map(|_| ())
         };
@@ -308,8 +319,11 @@ pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
             TargetValues::I32(v) => {
                 with_foreach_buffer(py, v.as_ptr() as *mut u8, v.len(), 4, b"i\0", true, call)?
             }
+            TargetValues::U32(v) => {
+                with_foreach_buffer(py, v.as_ptr() as *mut u8, v.len(), 4, b"I\0", true, call)?
+            }
             TargetValues::Bool(v) => {
-                with_foreach_buffer(py, v.as_ptr() as *mut u8, v.len(), 1, b"B\0", true, call)?
+                with_foreach_buffer(py, v.as_ptr() as *mut u8, v.len(), 1, b"?\0", true, call)?
             }
         };
         let buffer_err = match result {
@@ -345,9 +359,14 @@ pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
                 with_foreach_buffer(py, staging.as_mut_ptr() as *mut u8, staging.len(), 4, b"i\0", false, call)?
                     .map(|_| OwnedTargetValues::I32(staging))
             }
+            TargetValues::U32(v) => {
+                let mut staging = vec![0i32; v.len()];
+                with_foreach_buffer(py, staging.as_mut_ptr() as *mut u8, staging.len(), 4, b"I\0", false, call)?
+                    .map(|_| OwnedTargetValues::U32(staging))
+            }
             TargetValues::Bool(v) => {
                 let mut staging = vec![0u8; v.len()];
-                with_foreach_buffer(py, staging.as_mut_ptr() as *mut u8, staging.len(), 1, b"B\0", false, call)?
+                with_foreach_buffer(py, staging.as_mut_ptr() as *mut u8, staging.len(), 1, b"?\0", false, call)?
                     .map(|_| OwnedTargetValues::Bool(staging.iter().map(|&x| x != 0).collect()))
             }
         };

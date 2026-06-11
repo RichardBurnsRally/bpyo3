@@ -119,10 +119,10 @@ impl BpyPropCollectionTarget for GetMaterialTarget {
             Self::UseThicknessFromShadow(v) => TargetValues::Bool(v.as_slice()),
             Self::MaxVertexDisplacement(v) => TargetValues::F32(v.as_slice()),
             Self::UsePreviewWorld(v) => TargetValues::Bool(v.as_slice()),
-            Self::PassIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::PassIndex(v) => TargetValues::U32(v.as_slice()),
             Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
-            Self::PaintActiveSlot(v) => TargetValues::I32(v.as_slice()),
-            Self::PaintCloneSlot(v) => TargetValues::I32(v.as_slice()),
+            Self::PaintActiveSlot(v) => TargetValues::U32(v.as_slice()),
+            Self::PaintCloneSlot(v) => TargetValues::U32(v.as_slice()),
             Self::DiffuseColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::SpecularColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Roughness(v) => TargetValues::F32(v.as_slice()),
@@ -234,7 +234,7 @@ impl BpyPropCollectionTarget for GetMaterialTarget {
                 Ok(())
             },
             Self::PassIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetMaterialTarget::PassIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -248,14 +248,14 @@ impl BpyPropCollectionTarget for GetMaterialTarget {
                 Ok(())
             },
             Self::PaintActiveSlot(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetMaterialTarget::PaintActiveSlot: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::PaintCloneSlot(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetMaterialTarget::PaintCloneSlot: wrong value kind"));
                 };
                 *v = raw;
@@ -366,10 +366,10 @@ impl BpyPropCollectionTarget for SetMaterialTarget {
             Self::UseThicknessFromShadow(v) => TargetValues::Bool(v.as_slice()),
             Self::MaxVertexDisplacement(v) => TargetValues::F32(v.as_slice()),
             Self::UsePreviewWorld(v) => TargetValues::Bool(v.as_slice()),
-            Self::PassIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::PassIndex(v) => TargetValues::U32(v.as_slice()),
             Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
-            Self::PaintActiveSlot(v) => TargetValues::I32(v.as_slice()),
-            Self::PaintCloneSlot(v) => TargetValues::I32(v.as_slice()),
+            Self::PaintActiveSlot(v) => TargetValues::U32(v.as_slice()),
+            Self::PaintCloneSlot(v) => TargetValues::U32(v.as_slice()),
             Self::DiffuseColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::SpecularColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Roughness(v) => TargetValues::F32(v.as_slice()),
@@ -480,7 +480,7 @@ impl BpyPropCollectionTarget for SetMaterialTarget {
                 Ok(())
             },
             Self::PassIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetMaterialTarget::PassIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -494,14 +494,14 @@ impl BpyPropCollectionTarget for SetMaterialTarget {
                 Ok(())
             },
             Self::PaintActiveSlot(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetMaterialTarget::PaintActiveSlot: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::PaintCloneSlot(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetMaterialTarget::PaintCloneSlot: wrong value kind"));
                 };
                 *v = raw;

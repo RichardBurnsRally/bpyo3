@@ -47,19 +47,19 @@ impl BpyPropCollectionTarget for GetMeshEdgeTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Vertices(v) => TargetValues::I32(v.as_slice().as_flattened()),
+            Self::Vertices(v) => TargetValues::U32(v.as_slice().as_flattened()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
             Self::Hide(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSeam(v) => TargetValues::Bool(v.as_slice()),
             Self::UseEdgeSharp(v) => TargetValues::Bool(v.as_slice()),
             Self::IsLoose(v) => TargetValues::Bool(v.as_slice()),
-            Self::Index(v) => TargetValues::I32(v.as_slice()),
+            Self::Index(v) => TargetValues::U32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Vertices(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshEdgeTarget::Vertices: wrong value kind"));
                 };
                 *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
@@ -101,7 +101,7 @@ impl BpyPropCollectionTarget for GetMeshEdgeTarget {
                 Ok(())
             },
             Self::Index(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshEdgeTarget::Index: wrong value kind"));
                 };
                 *v = raw;
@@ -122,7 +122,7 @@ impl BpyPropCollectionTarget for SetMeshEdgeTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Vertices(v) => TargetValues::I32(v.as_slice().as_flattened()),
+            Self::Vertices(v) => TargetValues::U32(v.as_slice().as_flattened()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
             Self::Hide(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSeam(v) => TargetValues::Bool(v.as_slice()),
@@ -132,7 +132,7 @@ impl BpyPropCollectionTarget for SetMeshEdgeTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Vertices(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetMeshEdgeTarget::Vertices: wrong value kind"));
                 };
                 *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();

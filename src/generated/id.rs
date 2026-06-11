@@ -58,7 +58,7 @@ impl BpyPropCollectionTarget for GetIDTarget {
         match self {
             Self::SessionUid(v) => TargetValues::I32(v.as_slice()),
             Self::IsEvaluated(v) => TargetValues::Bool(v.as_slice()),
-            Self::Users(v) => TargetValues::I32(v.as_slice()),
+            Self::Users(v) => TargetValues::U32(v.as_slice()),
             Self::UseFakeUser(v) => TargetValues::Bool(v.as_slice()),
             Self::UseExtraUser(v) => TargetValues::Bool(v.as_slice()),
             Self::IsEmbeddedData(v) => TargetValues::Bool(v.as_slice()),
@@ -87,7 +87,7 @@ impl BpyPropCollectionTarget for GetIDTarget {
                 Ok(())
             },
             Self::Users(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetIDTarget::Users: wrong value kind"));
                 };
                 *v = raw;

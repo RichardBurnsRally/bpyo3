@@ -56,7 +56,7 @@ impl BpyPropCollectionTarget for GetCollectionTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::InstanceOffset(v) => TargetValues::F32(v.as_slice().as_flattened()),
-            Self::ActiveExporterIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ActiveExporterIndex(v) => TargetValues::U32(v.as_slice()),
             Self::HideSelect(v) => TargetValues::Bool(v.as_slice()),
             Self::HideViewport(v) => TargetValues::Bool(v.as_slice()),
             Self::HideRender(v) => TargetValues::Bool(v.as_slice()),
@@ -76,7 +76,7 @@ impl BpyPropCollectionTarget for GetCollectionTarget {
                 Ok(())
             },
             Self::ActiveExporterIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetCollectionTarget::ActiveExporterIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -151,7 +151,7 @@ impl BpyPropCollectionTarget for SetCollectionTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::InstanceOffset(v) => TargetValues::F32(v.as_slice().as_flattened()),
-            Self::ActiveExporterIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ActiveExporterIndex(v) => TargetValues::U32(v.as_slice()),
             Self::HideSelect(v) => TargetValues::Bool(v.as_slice()),
             Self::HideViewport(v) => TargetValues::Bool(v.as_slice()),
             Self::HideRender(v) => TargetValues::Bool(v.as_slice()),
@@ -171,7 +171,7 @@ impl BpyPropCollectionTarget for SetCollectionTarget {
                 Ok(())
             },
             Self::ActiveExporterIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetCollectionTarget::ActiveExporterIndex: wrong value kind"));
                 };
                 *v = raw;

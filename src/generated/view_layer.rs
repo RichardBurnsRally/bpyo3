@@ -162,10 +162,10 @@ impl BpyPropCollectionTarget for GetViewLayerTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Samples(v) => TargetValues::I32(v.as_slice()),
+            Self::Samples(v) => TargetValues::U32(v.as_slice()),
             Self::PassAlphaThreshold(v) => TargetValues::F32(v.as_slice()),
-            Self::ActiveAovIndex(v) => TargetValues::I32(v.as_slice()),
-            Self::ActiveLightgroupIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ActiveAovIndex(v) => TargetValues::U32(v.as_slice()),
+            Self::ActiveLightgroupIndex(v) => TargetValues::U32(v.as_slice()),
             Self::UsePassCryptomatteObject(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePassCryptomatteMaterial(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePassCryptomatteAsset(v) => TargetValues::Bool(v.as_slice()),
@@ -212,7 +212,7 @@ impl BpyPropCollectionTarget for GetViewLayerTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Samples(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetViewLayerTarget::Samples: wrong value kind"));
                 };
                 *v = raw;
@@ -226,14 +226,14 @@ impl BpyPropCollectionTarget for GetViewLayerTarget {
                 Ok(())
             },
             Self::ActiveAovIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetViewLayerTarget::ActiveAovIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ActiveLightgroupIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("GetViewLayerTarget::ActiveLightgroupIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -580,10 +580,10 @@ impl BpyPropCollectionTarget for SetViewLayerTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Samples(v) => TargetValues::I32(v.as_slice()),
+            Self::Samples(v) => TargetValues::U32(v.as_slice()),
             Self::PassAlphaThreshold(v) => TargetValues::F32(v.as_slice()),
-            Self::ActiveAovIndex(v) => TargetValues::I32(v.as_slice()),
-            Self::ActiveLightgroupIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ActiveAovIndex(v) => TargetValues::U32(v.as_slice()),
+            Self::ActiveLightgroupIndex(v) => TargetValues::U32(v.as_slice()),
             Self::UsePassCryptomatteObject(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePassCryptomatteMaterial(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePassCryptomatteAsset(v) => TargetValues::Bool(v.as_slice()),
@@ -629,7 +629,7 @@ impl BpyPropCollectionTarget for SetViewLayerTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Samples(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetViewLayerTarget::Samples: wrong value kind"));
                 };
                 *v = raw;
@@ -643,14 +643,14 @@ impl BpyPropCollectionTarget for SetViewLayerTarget {
                 Ok(())
             },
             Self::ActiveAovIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetViewLayerTarget::ActiveAovIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ActiveLightgroupIndex(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
+                let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetViewLayerTarget::ActiveLightgroupIndex: wrong value kind"));
                 };
                 *v = raw;
