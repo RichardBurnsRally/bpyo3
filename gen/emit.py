@@ -9,6 +9,7 @@ from typing import Dict, List, Optional, Set, TextIO, Tuple, Union
 import io
 import os
 
+from gen.extension import ExtensionState, InjectedMembers
 from gen.ir import (
     Collection,
     Enum,
@@ -646,6 +647,149 @@ def generate(output_dir: str, state: GenState) -> None:
         f.write(f"{AUTOGEN_HEADER}\n\n")
         f.write("/// The blender version these bindings were generated from.\n")
         f.write(f"pub const GENERATED_FOR_BLENDER: (i64, i64, i64) = {state.expected_blender_version};\n\n")
+        for module in sorted(set(module_names)):
+            f.write(f"mod {module};\n")
+        f.write("\n")
+        for module in sorted(set(module_names)):
+            f.write(f"pub use {module}::*;\n")
+
+    # Remove modules left over from previous generations.
+    expected = {f"{m}.rs" for m in module_names} | {"mod.rs"}
+    for name in os.listdir(output_dir):
+        if name.endswith(".rs") and name not in expected:
+            os.remove(os.path.join(output_dir, name))
+
+
+################################################################################
+# Extension-crate emission
+################################################################################
+
+EXTENSION_MODULE_IMPORTS = """#![allow(unused_imports)]
+
+use std::collections::HashSet;
+use pyo3::exceptions::*;
+use pyo3::prelude::*;
+use pyo3::types::PyDict;
+use pyo3::types::PyList;
+use pyo3::types::PyString;
+use pyo3::pybacked::PyBackedStr;
+use bytemuck;
+
+use bpyo3::*;
+use bpyo3::bpy_struct;
+use super::*;
+"""
+
+
+def extension_file_header() -> str:
+    return AUTOGEN_HEADER + "\n" + EXTENSION_MODULE_IMPORTS
+
+
+def write_extension_trait(writer: RustWriter, inj: InjectedMembers, ext_name: str) -> None:
+    """Members the addon injects onto a core type become an extension trait
+    implemented for that type (blanket over IsX when the core type has one,
+    so SomeX values get the members too)."""
+    trait_name = f"{inj.core_pyid}{ext_name}Ext"
+    bound = f"Is{inj.core_pyid}<'py>" if inj.core_has_is_trait else "BpyStruct<'py>"
+    writer.write(f"/// Members the {ext_name} addon adds to [`{inj.core_pyid}`].")
+    with writer.block(f"pub trait {trait_name}<'py>: {bound} {{"):
+        for prop in inj.props:
+            write_getter_setter(writer, prop, visibility=False)
+        for func in inj.functions:
+            write_function(writer, func, visibility=False)
+    if inj.core_has_is_trait:
+        writer.write(f"impl<'py, T: Is{inj.core_pyid}<'py>> {trait_name}<'py> for T {{}}")
+    else:
+        writer.write(f"impl<'py> {trait_name}<'py> for {inj.core_pyid}<'py> {{}}")
+
+
+def write_downcast_enum(writer: RustWriter, core_pyid: str, added_impls: List[str], ext_name: str) -> None:
+    """For a core SomeX enum that gained addon subtypes: a local enum of just
+    the addon's variants, recovered from SomeX::Unknown via TryFrom."""
+    enum_name = f"{ext_name}{core_pyid}"
+    writer.write(f"/// The {ext_name} addon's subtypes of [`{core_pyid}`], recovered from")
+    writer.write(f"/// [`Some{core_pyid}::Unknown`] via `TryFrom`.")
+    with writer.block(f"pub enum {enum_name}<'py> {{"):
+        for impl_pyid in sorted(added_impls):
+            writer.write(f"{impl_pyid}({impl_pyid}<'py>),")
+    with writer.block(f"impl<'py> TryFrom<Some{core_pyid}<'py>> for {enum_name}<'py> {{"):
+        writer.write(f"type Error = Some{core_pyid}<'py>;")
+        with writer.block(f"fn try_from(v: Some{core_pyid}<'py>) -> Result<Self, Self::Error> {{"):
+            with writer.block(f"let Some{core_pyid}::Unknown(raw) = v else {{", close="};"):
+                writer.write("return Err(v);")
+            with writer.block("let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[", close="];"):
+                for impl_pyid in sorted(added_impls):
+                    writer.write(f"(\"{impl_pyid}\", |b| Self::{impl_pyid}({impl_pyid}::unchecked_from_bound(b))),")
+            with writer.block("let typ: String = match raw.get_type().name().and_then(|n| n.extract()) {", close="};"):
+                writer.write("Ok(typ) => typ,")
+                writer.write(f"Err(_) => return Err(Some{core_pyid}::Unknown(raw)),")
+            with writer.block("for (name, ctor) in variants {"):
+                with writer.block("if typ == *name {"):
+                    writer.write("return Ok(ctor(raw));")
+            writer.write("// Python-defined subclasses don't match by exact name; fall")
+            writer.write("// back to isinstance against bpy.types.")
+            with writer.block("if let Ok(types) = raw.py().import(\"bpy\").and_then(|m| m.getattr(\"types\")) {"):
+                with writer.block("for (name, ctor) in variants {"):
+                    with writer.block("if let Ok(cls) = types.getattr(*name) {"):
+                        with writer.block("if raw.is_instance(&cls).unwrap_or(false) {"):
+                            writer.write("return Ok(ctor(raw));")
+            writer.write(f"Err(Some{core_pyid}::Unknown(raw))")
+
+
+def generate_extension(output_dir: str, ext: ExtensionState, state: GenState) -> None:
+    """Emit the extension crate's generated module: addon-owned types,
+    extension traits for injected members, and downcast enums."""
+    os.makedirs(output_dir, exist_ok=True)
+    module_names: List[str] = []
+
+    for enum in sorted(ext.own_enums, key=lambda e: e.rs_name):
+        file_path, _ = type_file_path(enum.rs_name, output_dir, module_names)
+        with changed_file(file_path) as f:
+            writer = RustWriter(f)
+            writer.write(extension_file_header())
+            write_enum_definition(writer, enum)
+            write_enum_impl(writer, enum)
+
+    for trait in sorted(ext.own_traits, key=lambda t: t.pyid):
+        file_path, _ = type_file_path(trait.pyid, output_dir, module_names)
+        with changed_file(file_path) as f:
+            writer = RustWriter(f)
+            writer.write(extension_file_header())
+            if trait.pyid in state.collection_target_pyids:
+                write_targets(writer, trait, trait.pyid)
+            write_struct_definition(writer, trait, state.reachable_types)
+            if trait.pyid in state.traits_reached_by_prop and len(trait.concrete_impl_pyids) > 1:
+                write_doc(writer, trait.description)
+                with writer.block(f"pub trait Is{trait.pyid}<'py>: BpyStruct<'py> {{"):
+                    for prop in trait.props:
+                        write_getter_setter(writer, prop, visibility=False)
+                    for func in trait.functions:
+                        write_function(writer, func, visibility=False)
+                write_some_enum(writer, trait, state.reachable_types)
+
+    # Extension traits and downcast enums, grouped per extended core struct.
+    per_core: Dict[str, Tuple[Optional[InjectedMembers], List[str]]] = {}
+    for inj in ext.injected:
+        per_core[inj.core_pyid] = (inj, ext.added_impls.get(inj.core_pyid, []))
+    for core_pyid, added in ext.added_impls.items():
+        if core_pyid not in per_core:
+            per_core[core_pyid] = (None, added)
+
+    for core_pyid in sorted(per_core):
+        maybe_inj, added = per_core[core_pyid]
+        file_path, _ = type_file_path(core_pyid, output_dir, module_names)
+        with changed_file(file_path) as f:
+            writer = RustWriter(f)
+            writer.write(extension_file_header())
+            if maybe_inj is not None:
+                write_extension_trait(writer, maybe_inj, ext.ext_name)
+            if added:
+                write_downcast_enum(writer, core_pyid, added, ext.ext_name)
+
+    # Generate mod.rs
+    mod_file_path = os.path.join(output_dir, "mod.rs")
+    with changed_file(mod_file_path) as f:
+        f.write(f"{AUTOGEN_HEADER}\n\n")
         for module in sorted(set(module_names)):
             f.write(f"mod {module};\n")
         f.write("\n")

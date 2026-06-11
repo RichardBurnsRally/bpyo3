@@ -5,7 +5,7 @@ import os
 
 import bpy
 
-from gen import collect, emit, manifest, patches
+from gen import collect, emit, extension, manifest, patches
 
 
 def main() -> None:
@@ -19,6 +19,9 @@ def main() -> None:
         "extension: emit only the delta against a core manifest",
     )
     parser.add_argument("--manifest-out", default=None)
+    parser.add_argument("--ext-name", default=None, help="extension crate type prefix, e.g. Rbr")
+    parser.add_argument("--manifest", default=None, help="core manifest to diff against (extension mode)")
+    parser.add_argument("--out", default=None, help="output directory (extension mode)")
     args = parser.parse_args()
 
     # Paths are relative to the directory of the open .blend file
@@ -29,7 +32,21 @@ def main() -> None:
     state = collect.collect()
 
     if args.mode == "extension":
-        raise NotImplementedError("extension mode lands in a later step")
+        assert args.ext_name and args.out, "--ext-name and --out are required in extension mode"
+        m = manifest.load_manifest(args.manifest or os.path.join(cwd, "manifest.json"))
+        ext = extension.classify(
+            state.reachable_types, m, args.ext_name, patches.EXPECTED_BLENDER_VERSION
+        )
+        extension.check_collection_targets(state.collection_target_pyids, ext, m)
+        gen_state = emit.GenState(
+            reachable_types=state.reachable_types,
+            collection_target_pyids=state.collection_target_pyids,
+            traits_reached_by_prop=state.traits_reached_by_prop,
+            type_directed_pairs=patches.TYPE_DIRECTED_PAIRS,
+            expected_blender_version=patches.EXPECTED_BLENDER_VERSION,
+        )
+        emit.generate_extension(args.out, ext, gen_state)
+        return
 
     if args.mode == "core":
         # The core surface manifest. (Core generated output replaces the
