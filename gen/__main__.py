@@ -2,7 +2,7 @@
 the rust bindings."""
 import os
 
-import bpy  # type: ignore
+import bpy
 
 from gen import collect, emit, patches
 

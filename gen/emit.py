@@ -599,11 +599,11 @@ def generate(output_dir: str, state: GenState) -> None:
                 if trait.supertrait_pyid is None:
                     supertrait = "BpyStruct<'py>"
                 else:
-                    supertrait = state.reachable_types[trait.supertrait_pyid]
-                    assert isinstance(supertrait, Trait)
+                    supertrait_type = state.reachable_types[trait.supertrait_pyid]
+                    assert isinstance(supertrait_type, Trait)
                     # Only reference IsX traits for supertraits with multiple implementations
-                    if len(supertrait.concrete_impl_pyids) > 1:
-                        supertrait = f"Is{supertrait.pyid}<'py>"
+                    if len(supertrait_type.concrete_impl_pyids) > 1:
+                        supertrait = f"Is{supertrait_type.pyid}<'py>"
                     else:
                         supertrait = "BpyStruct<'py>"
                 write_struct_definition(writer, trait, state.reachable_types)

@@ -23,6 +23,7 @@ from gen.ir import (
     PrimInt,
     Prop,
     ReturnType,
+    SomeType,
     String,
     Trait,
 )
@@ -83,7 +84,11 @@ def test_enum() -> None:
             EnumItem("Custom", is_already_camel_case=True),
         ],
     )
-    rendered = render(lambda w: (emit.write_enum_definition(w, enum), emit.write_enum_impl(w, enum)))
+    def write(w: RustWriter) -> None:
+        emit.write_enum_definition(w, enum)
+        emit.write_enum_impl(w, enum)
+
+    rendered = render(write)
     check_golden("enum.rs", rendered)
 
 
@@ -154,14 +159,14 @@ def test_struct_definition() -> None:
             ),
         ],
     )
-    reachable = {t.pyid: t for t in (widget, thing, gadget)}
+    reachable: dict[str, SomeType] = {t.pyid: t for t in (widget, thing, gadget)}
     rendered = render(lambda w: emit.write_struct_definition(w, widget, reachable))
     check_golden("struct.rs", rendered)
 
 
 def test_some_enum() -> None:
     thing = multi_impl_trait()
-    reachable = {"Thing": thing}
+    reachable: dict[str, SomeType] = {"Thing": thing}
     rendered = render(lambda w: emit.write_some_enum(w, thing, reachable))
     check_golden("some_enum.rs", rendered)
 

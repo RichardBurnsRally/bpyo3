@@ -5,14 +5,14 @@ This is the only module in the package that imports bpy / _bpy / _rna_info.
 from __future__ import annotations
 from dataclasses import dataclass
 import inspect
-from typing import Dict, List, Optional, Set, Tuple, Union
+from typing import Any, Dict, List, Optional, Set, Tuple, Union
 from types import MethodType
 from collections import OrderedDict
 
-import bpy  # type: ignore
-import _bpy  # type: ignore
+import bpy
+import _bpy
 try:
-    import _rna_info  # type: ignore
+    import _rna_info
 except ModuleNotFoundError:
     # renamed to _rna_info in blender 5.0
     import rna_info as _rna_info  # type: ignore
@@ -67,7 +67,7 @@ class CollectedState:
     reachable_types: Dict[str, SomeType]
 
 def py_prim_type(prop: _rna_info.InfoPropertyRNA) -> Optional[Prim]:
-    ty = None
+    ty: Optional[Union[PrimBool, PrimFloat, PrimInt]] = None
     if prop.type == "boolean":
         ty = PrimBool()
     elif prop.type == "float":
@@ -101,7 +101,7 @@ def collect_enums(py_structs) -> Dict[int, Enum]:
         enum_by_ptr[ptr] = Enum(rs_name, items)
 
     # Pull anonymous enum data
-    extra_enums = dict()
+    extra_enums: Dict[int, List[Tuple[str, Any]]] = dict()
     for struct_key in py_structs:
         py_struct = py_structs[struct_key]
         for prop in py_struct.properties:
@@ -172,7 +172,7 @@ def compute_hierarchy(
     py_struct_by_identifier: Dict[str, _rna_info.InfoStructRNA],
 ) -> Tuple[Dict[str, Set[str]], Dict[str, str]]:
     # compute subclasses
-    subclasses_by_pyid = dict()
+    subclasses_by_pyid: Dict[str, Set[str]] = dict()
     baseclass_by_pyid = dict()
     for pyid in py_struct_by_identifier:
         subclasses_by_pyid[pyid] = set()
@@ -195,7 +195,7 @@ def build_class_by_pyid(
 ) -> Dict[str, Trait]:
     # reify structs and trait heirarchies
     def walk_baseclasses(pyid: str) -> List[str]:
-        baseclasses = []
+        baseclasses: List[str] = []
         while True:
             baseclass = baseclass_by_pyid.get(pyid)
             if baseclass is None:
@@ -298,7 +298,7 @@ def make_func_type_directed_pair(
             arg_index = i
             break
     else:
-        return
+        return None
     for (i, return_type) in enumerate(func.return_types):
         if not return_type.is_never_none:
             continue
@@ -307,7 +307,7 @@ def make_func_type_directed_pair(
                 return_type_index = i
                 break
     else:
-        return
+        return None
     return TypeDirectedOverride(
         arg_index=arg_index,
         generic_type_param="A",
@@ -323,6 +323,7 @@ def make_func_type_directed(
         override = make_func_type_directed_pair(func, pair)
         if override is not None:
             return override
+    return None
 
 
 def pyfunc_is_inherited_method(py_func, identifier):
@@ -421,7 +422,7 @@ def fixup_awkward_node_types(node_type: str) -> str:
     return AWKWARD_NODE_TYPE_MAPPING.get(node_type, node_type)
 
 def collect_sockets(node_sockets) -> Dict[str, List[SocketInfo]]:
-    sockets = dict()
+    sockets: Dict[str, List[SocketInfo]] = dict()
     for i, socket in enumerate(node_sockets):
         socket_type = type(socket).__name__
         if socket_type == "NodeSocketVirtual":
