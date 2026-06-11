@@ -39,7 +39,7 @@ rot across Blender releases.
 ./regen.sh
 ```
 
-This creates a python 3.13 venv with the pinned `bpy` wheel, opens
+This creates a venv with the pinned `bpy` wheel (`ensure-venv.sh`), opens
 `gen.blend`, and runs the `gen` package in core mode: no addons are
 registered, so the output is the stock Blender API only. It also records
 `manifest.json`, a description of the generated surface (structs, members,
