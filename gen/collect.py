@@ -273,7 +273,7 @@ def determine_prop_type(state: CollectedState, prop: _rna_info.InfoPropertyRNA) 
         if prop.collection_type is not None:
             collection_type = state.class_by_pyid[prop.collection_type.identifier]
         if prop.fixed_type is None:
-            # hack for RBR addon CollectionProperty not having fixed_type
+            # hack for addon-defined CollectionProperties without fixed_type
             print(f"Warning: {prop.identifier} has no fixed_type")
             item_type = state.class_by_pyid["ID"]
         else:
@@ -490,7 +490,7 @@ def collect_node_sockets(state: CollectedState) -> None:
         concrete_nodes = []
         for node_type in super_node.concrete_impl_pyids:
             if "CustomGroup" in node_type:
-                # TODO this is useless, the RBR shader nodes aren't showing up in BuildRNAInfo
+                # TODO this is useless, addon custom-group nodes don't show up in BuildRNAInfo
                 custom_group = state.class_by_pyid[node_type]
                 concrete_nodes.extend(custom_group.concrete_impl_pyids)
             else:

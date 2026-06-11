@@ -19,7 +19,7 @@ def main() -> None:
         "extension: emit only the delta against a core manifest",
     )
     parser.add_argument("--manifest-out", default=None)
-    parser.add_argument("--ext-name", default=None, help="extension crate type prefix, e.g. Rbr")
+    parser.add_argument("--ext-name", default=None, help="extension crate type prefix, e.g. MyAddon")
     parser.add_argument("--manifest", default=None, help="core manifest to diff against (extension mode)")
     parser.add_argument("--out", default=None, help="output directory (extension mode)")
     args = parser.parse_args()

@@ -61,6 +61,13 @@ jobs:
         run: |
           echo "LD_LIBRARY_PATH=$(python3.11 -c 'import sysconfig; print(sysconfig.get_config_var("LIBDIR"))')" >> "$GITHUB_ENV"
 
+      # Regen drift gate: regenerating from the pinned wheel must be a
+      # no-op against the committed bindings and manifest.
+      - name: Regen drift gate
+        run: |
+          ./regen.sh
+          git diff --exit-code src/generated manifest.json
+
       # No separate `cargo build` step: it would use a different PYO3_PYTHON
       # than test.sh and everything would compile twice. The free(1) loop
       # leaves a memory trace in the log in case the runner kills the job.
