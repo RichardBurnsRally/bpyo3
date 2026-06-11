@@ -2,9 +2,20 @@
 
 Generated Rust bindings to Blender's `bpy` python API, via [pyo3].
 
-`generate.py` walks Blender's RNA type information (`_rna_info.BuildRNAInfo`)
-and emits one Rust module per type into `src/generated/` (~2700 files,
-checked in). The handwritten core lives in `src/traits.rs` and `src/lib.rs`.
+The generator (the `gen/` python package) walks Blender's RNA type
+information (`_rna_info.BuildRNAInfo`) and emits one Rust module per type
+into `src/generated/` (~2700 files, checked in). The handwritten core lives
+in `src/traits.rs` and `src/lib.rs`.
+
+Generator layout:
+
+- `gen/ir.py` — the intermediate representation (dataclasses), blender-free
+- `gen/collect.py` — RNA -> IR; the only module that imports `bpy`
+- `gen/patches.py` — hand-maintained fixups and pins (`MANUAL PATCHES`)
+- `gen/emit.py` — IR -> Rust source
+- `gen/tests/` — pytest suite, runs without blender (`python -m pytest
+  gen/tests`); emitter changes are golden-file diffs (`UPDATE_GOLDEN=1`).
+  `mypy` covers the whole package.
 
 [pyo3]: https://pyo3.rs
 
@@ -14,11 +25,12 @@ The bindings are specific to one Blender version: **5.0.1** (and a Python 3.11
 ABI, `abi3-py311`). The pin lives in two places:
 
 - `requirements.txt` — the `bpy` pip wheel used for regeneration and tests
-- `EXPECTED_BLENDER_VERSION` in `generate.py` — generation refuses to run
-  under any other Blender
+- `EXPECTED_BLENDER_VERSION` in `gen/patches.py` — generation refuses to
+  run under any other Blender, and `Bpy::import` checks it at runtime
+  (lenient: major.minor)
 
-When bumping the version, also review the `MANUAL PATCHES` section of
-`generate.py`: it encodes hand-maintained knowledge that is not derivable
+When bumping the version, also review `gen/patches.py`: it encodes
+hand-maintained knowledge that is not derivable
 from the RNA data and can rot across Blender releases.
 
 ## The repo ecosystem
@@ -45,7 +57,8 @@ mind when making breaking changes to the generated API.
 This creates a python 3.11 venv with the pinned `bpy` wheel, registers the
 RBR addon from `../blender-rbr-track-addon/master` (override with
 `RBR_ADDON_DIR`; only the `rbr_track_addon` package is exposed to the import
-system), opens `gen.blend`, and runs `generate.py`. Output is deterministic
+system), opens `gen.blend`, and runs the `gen` package. Output is
+deterministic
 (`PYTHONHASHSEED=0`): re-running on unchanged inputs produces a zero diff,
 so `git diff src/generated` after a regen shows exactly the effect of your
 generator change.
@@ -64,7 +77,7 @@ Notes:
 
 Runs `tests/smoke.rs` against real Blender (the same venv wheel): collection
 access, property/enum roundtrips, `SomeID` downcasting, unbind/bind handles,
-zero-copy `foreach_get`/`foreach_set` on f32/i64/bool targets, and
+zero-copy `foreach_get`/`foreach_set` on f32/i32/u32/bool targets (plus the boxed fallback), and
 type-directed `modifiers.new::<T>()`.
 
 The test is a single `harness = false` binary because `bpy` must stay on the
@@ -105,4 +118,5 @@ cp target/aarch64-apple-darwin/release/librbr_blender_track_io.dylib \
   property name rather than wrapping `None` silently.
 - `SomeX` enums (closed sets of concrete subtypes) match on the exact python
   type name and fall back to `isinstance` checks so python-defined
-  subclasses (e.g. addon types) still resolve.
+  subclasses (e.g. addon types) still resolve; anything else lands in the
+  `Unknown(Bound<PyAny>)` variant instead of erroring.

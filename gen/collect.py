@@ -83,6 +83,14 @@ def py_prim_type(prop: _rna_info.InfoPropertyRNA) -> Optional[Prim]:
     return Prim(ty, array_dimensions, unsigned=unsigned)
 
 def collect_enums(py_structs) -> Dict[int, Enum]:
+    """Collect every enum reachable from RNA, keyed by RNA pointer.
+
+    Globally registered enums come from rna_enum_items_static (named after
+    their registry key); anonymous per-prop enums are named after the first
+    struct+prop that uses them. Enum *identity* is by rs_name: pointer
+    aliases of the same name are canonicalized to a single Enum object, and
+    same-name/different-items collisions are an error.
+    """
     #Enums
     enum_by_ptr: Dict[int, Enum] = dict()
     # Pull global enum data
@@ -171,6 +179,10 @@ def collect_enums(py_structs) -> Dict[int, Enum]:
 def compute_hierarchy(
     py_struct_by_identifier: Dict[str, _rna_info.InfoStructRNA],
 ) -> Tuple[Dict[str, Set[str]], Dict[str, str]]:
+    """Walk every struct to the RNA root, returning (subclasses, baseclass)
+    maps. These drive the trait model: a struct with subclasses becomes an
+    IsX trait (methods as trait defaults) and its *leaf* subclasses become
+    the concrete impls listed in SomeX enums."""
     # compute subclasses
     subclasses_by_pyid: Dict[str, Set[str]] = dict()
     baseclass_by_pyid = dict()
@@ -235,6 +247,9 @@ def build_class_by_pyid(
     return class_by_pyid
 
 def determine_prop_type(state: CollectedState, prop: _rna_info.InfoPropertyRNA) -> SomeType:
+    """Map an RNA property/arg/return to its IR type. Side effects: records
+    multi-impl traits reached by props (they get SomeX enums) and collection
+    item types (they get foreach targets)."""
     prim_type = py_prim_type(prop)
     if prim_type is not None:
         return prim_type
@@ -293,6 +308,9 @@ def make_func_type_directed_pair(
     func: Function,
     pair: TypeDirectedPair,
 ) -> Optional[TypeDirectedOverride]:
+    """Detect functions of the shape `new(type: SomeEnum, ..) -> Trait` and
+    rewrite them as type-directed generics: `new::<A: IsTrait>() -> A`, with
+    the enum value supplied by A's IntoItems impl. See TYPE_DIRECTED_PAIRS."""
     for (i, arg) in enumerate(func.args):
         if isinstance(arg.typ, Enum):
             arg_index = i
@@ -527,6 +545,9 @@ def walk_function(state: CollectedState, func: Function) -> None:
         walk_some_type(state, ty.typ)
 
 def walk_trait(state: CollectedState, trait: Trait) -> None:
+    """Reachability: mark a trait and everything its props/functions/
+    supertraits/concrete impls mention, recursively. Generation prunes to
+    what these walks reach from BlendData and Context."""
     if trait.pyid in state.reachable_types:
         return
     state.reachable_types[trait.pyid] = trait
