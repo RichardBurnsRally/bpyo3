@@ -14,19 +14,19 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetUDIMTileTarget {
-    Number(Vec<i64>),
-    Size(Vec<[i64; 2]>),
-    Channels(Vec<i64>),
-    GeneratedWidth(Vec<i64>),
-    GeneratedHeight(Vec<i64>),
+    Number(Vec<i32>),
+    Size(Vec<[i32; 2]>),
+    Channels(Vec<i32>),
+    GeneratedWidth(Vec<i32>),
+    GeneratedHeight(Vec<i32>),
     UseGeneratedFloat(Vec<bool>),
     IsGeneratedTile(Vec<bool>),
     GeneratedColor(Vec<[f32; 4]>),
 }
 pub enum SetUDIMTileTarget {
-    Number(Vec<i64>),
-    GeneratedWidth(Vec<i64>),
-    GeneratedHeight(Vec<i64>),
+    Number(Vec<i32>),
+    GeneratedWidth(Vec<i32>),
+    GeneratedHeight(Vec<i32>),
     UseGeneratedFloat(Vec<bool>),
     GeneratedColor(Vec<[f32; 4]>),
 }
@@ -49,11 +49,11 @@ impl BpyPropCollectionTarget for GetUDIMTileTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Number(v) => TargetValues::I64(v.as_slice()),
-            Self::Size(v) => TargetValues::I64(v.as_slice().as_flattened()),
-            Self::Channels(v) => TargetValues::I64(v.as_slice()),
-            Self::GeneratedWidth(v) => TargetValues::I64(v.as_slice()),
-            Self::GeneratedHeight(v) => TargetValues::I64(v.as_slice()),
+            Self::Number(v) => TargetValues::I32(v.as_slice()),
+            Self::Size(v) => TargetValues::I32(v.as_slice().as_flattened()),
+            Self::Channels(v) => TargetValues::I32(v.as_slice()),
+            Self::GeneratedWidth(v) => TargetValues::I32(v.as_slice()),
+            Self::GeneratedHeight(v) => TargetValues::I32(v.as_slice()),
             Self::UseGeneratedFloat(v) => TargetValues::Bool(v.as_slice()),
             Self::IsGeneratedTile(v) => TargetValues::Bool(v.as_slice()),
             Self::GeneratedColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
@@ -62,35 +62,35 @@ impl BpyPropCollectionTarget for GetUDIMTileTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Number(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetUDIMTileTarget::Number: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Size(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetUDIMTileTarget::Size: wrong value kind"));
                 };
                 *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Channels(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetUDIMTileTarget::Channels: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::GeneratedWidth(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetUDIMTileTarget::GeneratedWidth: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::GeneratedHeight(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetUDIMTileTarget::GeneratedHeight: wrong value kind"));
                 };
                 *v = raw;
@@ -132,9 +132,9 @@ impl BpyPropCollectionTarget for SetUDIMTileTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Number(v) => TargetValues::I64(v.as_slice()),
-            Self::GeneratedWidth(v) => TargetValues::I64(v.as_slice()),
-            Self::GeneratedHeight(v) => TargetValues::I64(v.as_slice()),
+            Self::Number(v) => TargetValues::I32(v.as_slice()),
+            Self::GeneratedWidth(v) => TargetValues::I32(v.as_slice()),
+            Self::GeneratedHeight(v) => TargetValues::I32(v.as_slice()),
             Self::UseGeneratedFloat(v) => TargetValues::Bool(v.as_slice()),
             Self::GeneratedColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
@@ -142,21 +142,21 @@ impl BpyPropCollectionTarget for SetUDIMTileTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Number(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetUDIMTileTarget::Number: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::GeneratedWidth(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetUDIMTileTarget::GeneratedWidth: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::GeneratedHeight(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetUDIMTileTarget::GeneratedHeight: wrong value kind"));
                 };
                 *v = raw;
@@ -195,21 +195,21 @@ impl<'py> UDIMTile<'py> {
         self.bound().setattr("label", v)
     }
     /// Number of the position that this tile covers.
-    pub fn get_number(&self) -> PyResult<i64> {
+    pub fn get_number(&self) -> PyResult<i32> {
         let x = self.bound().getattr("number")?;
         x.extract()
     }
     /// Number of the position that this tile covers.
-    pub fn set_number(&self, v: i64) -> PyResult<()> {
+    pub fn set_number(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("number", v)
     }
     /// Width and height of the tile buffer in pixels, zero when image data cannot be loaded.
-    pub fn get_size(&self) -> PyResult<[i64; 2]> {
+    pub fn get_size(&self) -> PyResult<[i32; 2]> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
     /// Number of channels in the tile pixels buffer.
-    pub fn get_channels(&self) -> PyResult<i64> {
+    pub fn get_channels(&self) -> PyResult<i32> {
         let x = self.bound().getattr("channels")?;
         x.extract()
     }
@@ -223,21 +223,21 @@ impl<'py> UDIMTile<'py> {
         self.bound().setattr("generated_type", v)
     }
     /// Generated image width.
-    pub fn get_generated_width(&self) -> PyResult<i64> {
+    pub fn get_generated_width(&self) -> PyResult<i32> {
         let x = self.bound().getattr("generated_width")?;
         x.extract()
     }
     /// Generated image width.
-    pub fn set_generated_width(&self, v: i64) -> PyResult<()> {
+    pub fn set_generated_width(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("generated_width", v)
     }
     /// Generated image height.
-    pub fn get_generated_height(&self) -> PyResult<i64> {
+    pub fn get_generated_height(&self) -> PyResult<i32> {
         let x = self.bound().getattr("generated_height")?;
         x.extract()
     }
     /// Generated image height.
-    pub fn set_generated_height(&self, v: i64) -> PyResult<()> {
+    pub fn set_generated_height(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("generated_height", v)
     }
     /// Generate floating-point buffer.

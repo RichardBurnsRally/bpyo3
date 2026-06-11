@@ -43,7 +43,7 @@ impl<'py> BlendData<'py> {
         self.bound().setattr("use_autopack", v)
     }
     /// File format version the .blend file was saved with.
-    pub fn get_version(&self) -> PyResult<[i64; 3]> {
+    pub fn get_version(&self) -> PyResult<[i32; 3]> {
         let x = self.bound().getattr("version")?;
         x.extract()
     }

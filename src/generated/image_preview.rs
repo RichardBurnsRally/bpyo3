@@ -28,21 +28,21 @@ impl<'py> ImagePreview<'py> {
         self.bound().setattr("is_image_custom", v)
     }
     /// Width and height in pixels.
-    pub fn get_image_size(&self) -> PyResult<[i64; 2]> {
+    pub fn get_image_size(&self) -> PyResult<[i32; 2]> {
         let x = self.bound().getattr("image_size")?;
         x.extract()
     }
     /// Width and height in pixels.
-    pub fn set_image_size(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_image_size(&self, v: [i32; 2]) -> PyResult<()> {
         self.bound().setattr("image_size", v)
     }
     /// Image pixels, as bytes (always 32-bit RGBA).
-    pub fn get_image_pixels(&self) -> PyResult<i64> {
+    pub fn get_image_pixels(&self) -> PyResult<i32> {
         let x = self.bound().getattr("image_pixels")?;
         x.extract()
     }
     /// Image pixels, as bytes (always 32-bit RGBA).
-    pub fn set_image_pixels(&self, v: i64) -> PyResult<()> {
+    pub fn set_image_pixels(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("image_pixels", v)
     }
     /// Image pixels components, as floats (RGBA concatenated values).
@@ -64,21 +64,21 @@ impl<'py> ImagePreview<'py> {
         self.bound().setattr("is_icon_custom", v)
     }
     /// Width and height in pixels.
-    pub fn get_icon_size(&self) -> PyResult<[i64; 2]> {
+    pub fn get_icon_size(&self) -> PyResult<[i32; 2]> {
         let x = self.bound().getattr("icon_size")?;
         x.extract()
     }
     /// Width and height in pixels.
-    pub fn set_icon_size(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_icon_size(&self, v: [i32; 2]) -> PyResult<()> {
         self.bound().setattr("icon_size", v)
     }
     /// Icon pixels, as bytes (always 32-bit RGBA).
-    pub fn get_icon_pixels(&self) -> PyResult<i64> {
+    pub fn get_icon_pixels(&self) -> PyResult<i32> {
         let x = self.bound().getattr("icon_pixels")?;
         x.extract()
     }
     /// Icon pixels, as bytes (always 32-bit RGBA).
-    pub fn set_icon_pixels(&self, v: i64) -> PyResult<()> {
+    pub fn set_icon_pixels(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("icon_pixels", v)
     }
     /// Icon pixels components, as floats (RGBA concatenated values).
@@ -91,7 +91,7 @@ impl<'py> ImagePreview<'py> {
         self.bound().setattr("icon_pixels_float", v)
     }
     /// Unique integer identifying this preview as an icon (zero means invalid).
-    pub fn get_icon_id(&self) -> PyResult<i64> {
+    pub fn get_icon_id(&self) -> PyResult<i32> {
         let x = self.bound().getattr("icon_id")?;
         x.extract()
     }

@@ -31,12 +31,12 @@ impl<'py> TextureNodeTexture<'py> {
         self.bound().setattr("texture", v.map(|x| x.bound()))
     }
     /// For node-based textures, which output node to use.
-    pub fn get_node_output(&self) -> PyResult<i64> {
+    pub fn get_node_output(&self) -> PyResult<i32> {
         let x = self.bound().getattr("node_output")?;
         x.extract()
     }
     /// For node-based textures, which output node to use.
-    pub fn set_node_output(&self, v: i64) -> PyResult<()> {
+    pub fn set_node_output(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("node_output", v)
     }
 }

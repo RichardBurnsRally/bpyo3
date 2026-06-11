@@ -24,7 +24,7 @@ impl<'py> GreasePencilDrawing<'py> {
         x.extract()
     }
     /// The number of keyframes this drawing is used by.
-    pub fn get_user_count(&self) -> PyResult<i64> {
+    pub fn get_user_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("user_count")?;
         x.extract()
     }
@@ -46,7 +46,7 @@ impl<'py> GreasePencilDrawing<'py> {
     /// Add new strokes with provided sizes at the end.
     pub fn add_strokes(
         &self,
-        sizes: [i64; 1],
+        sizes: [i32; 1],
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -59,7 +59,7 @@ impl<'py> GreasePencilDrawing<'py> {
     /// Remove all strokes. If indices are provided, remove only the strokes with the given indices..
     pub fn remove_strokes(
         &self,
-        indices: Option<[i64; 1]>,
+        indices: Option<[i32; 1]>,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -75,8 +75,8 @@ impl<'py> GreasePencilDrawing<'py> {
     /// Resize all existing strokes. If indices are provided, resize only the strokes with the given indices. If the new size for a stroke is smaller, the stroke is trimmed. If the new size for a stroke is larger, the new end values are default initialized..
     pub fn resize_strokes(
         &self,
-        sizes: [i64; 1],
-        indices: Option<[i64; 1]>,
+        sizes: [i32; 1],
+        indices: Option<[i32; 1]>,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -93,7 +93,7 @@ impl<'py> GreasePencilDrawing<'py> {
     /// Reorder the strokes by the new indices..
     pub fn reorder_strokes(
         &self,
-        new_indices: [i64; 1],
+        new_indices: [i32; 1],
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -107,7 +107,7 @@ impl<'py> GreasePencilDrawing<'py> {
     pub fn set_types(
         &self,
         type_: Option<CurvesTypeItems>,
-        indices: Option<[i64; 1]>,
+        indices: Option<[i32; 1]>,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -138,7 +138,7 @@ impl<'py> GreasePencilDrawing<'py> {
     pub fn vertex_group_assign(
         &self,
         vgroup_name: &str,
-        indices_ptr: [i64; 1],
+        indices_ptr: [i32; 1],
         weight: f32,
     ) -> PyResult<()>
     {
@@ -155,7 +155,7 @@ impl<'py> GreasePencilDrawing<'py> {
     pub fn vertex_group_remove(
         &self,
         vgroup_name: &str,
-        indices_ptr: [i64; 1],
+        indices_ptr: [i32; 1],
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -170,7 +170,7 @@ impl<'py> GreasePencilDrawing<'py> {
     pub fn set_vertex_weights(
         &self,
         vertex_group_name: &str,
-        indices: [i64; 1],
+        indices: [i32; 1],
         weights: [f32; 1],
         assign_mode: Option<GreasePencilDrawingSetVertexWeightsAssignMode>,
     ) -> PyResult<()>

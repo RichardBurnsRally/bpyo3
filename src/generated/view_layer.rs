@@ -14,14 +14,14 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetViewLayerTarget {
-    Samples(Vec<i64>),
+    Samples(Vec<i32>),
     PassAlphaThreshold(Vec<f32>),
-    ActiveAovIndex(Vec<i64>),
-    ActiveLightgroupIndex(Vec<i64>),
+    ActiveAovIndex(Vec<i32>),
+    ActiveLightgroupIndex(Vec<i32>),
     UsePassCryptomatteObject(Vec<bool>),
     UsePassCryptomatteMaterial(Vec<bool>),
     UsePassCryptomatteAsset(Vec<bool>),
-    PassCryptomatteDepth(Vec<i64>),
+    PassCryptomatteDepth(Vec<i32>),
     UsePassCryptomatteAccurate(Vec<bool>),
     UseSolid(Vec<bool>),
     UseSky(Vec<bool>),
@@ -61,14 +61,14 @@ pub enum GetViewLayerTarget {
     UsePassGreasePencil(Vec<bool>),
 }
 pub enum SetViewLayerTarget {
-    Samples(Vec<i64>),
+    Samples(Vec<i32>),
     PassAlphaThreshold(Vec<f32>),
-    ActiveAovIndex(Vec<i64>),
-    ActiveLightgroupIndex(Vec<i64>),
+    ActiveAovIndex(Vec<i32>),
+    ActiveLightgroupIndex(Vec<i32>),
     UsePassCryptomatteObject(Vec<bool>),
     UsePassCryptomatteMaterial(Vec<bool>),
     UsePassCryptomatteAsset(Vec<bool>),
-    PassCryptomatteDepth(Vec<i64>),
+    PassCryptomatteDepth(Vec<i32>),
     UsePassCryptomatteAccurate(Vec<bool>),
     UseSolid(Vec<bool>),
     UseSky(Vec<bool>),
@@ -162,14 +162,14 @@ impl BpyPropCollectionTarget for GetViewLayerTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Samples(v) => TargetValues::I64(v.as_slice()),
+            Self::Samples(v) => TargetValues::I32(v.as_slice()),
             Self::PassAlphaThreshold(v) => TargetValues::F32(v.as_slice()),
-            Self::ActiveAovIndex(v) => TargetValues::I64(v.as_slice()),
-            Self::ActiveLightgroupIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveAovIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ActiveLightgroupIndex(v) => TargetValues::I32(v.as_slice()),
             Self::UsePassCryptomatteObject(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePassCryptomatteMaterial(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePassCryptomatteAsset(v) => TargetValues::Bool(v.as_slice()),
-            Self::PassCryptomatteDepth(v) => TargetValues::I64(v.as_slice()),
+            Self::PassCryptomatteDepth(v) => TargetValues::I32(v.as_slice()),
             Self::UsePassCryptomatteAccurate(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSolid(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSky(v) => TargetValues::Bool(v.as_slice()),
@@ -212,7 +212,7 @@ impl BpyPropCollectionTarget for GetViewLayerTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Samples(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetViewLayerTarget::Samples: wrong value kind"));
                 };
                 *v = raw;
@@ -226,14 +226,14 @@ impl BpyPropCollectionTarget for GetViewLayerTarget {
                 Ok(())
             },
             Self::ActiveAovIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetViewLayerTarget::ActiveAovIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ActiveLightgroupIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetViewLayerTarget::ActiveLightgroupIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -261,7 +261,7 @@ impl BpyPropCollectionTarget for GetViewLayerTarget {
                 Ok(())
             },
             Self::PassCryptomatteDepth(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetViewLayerTarget::PassCryptomatteDepth: wrong value kind"));
                 };
                 *v = raw;
@@ -580,14 +580,14 @@ impl BpyPropCollectionTarget for SetViewLayerTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Samples(v) => TargetValues::I64(v.as_slice()),
+            Self::Samples(v) => TargetValues::I32(v.as_slice()),
             Self::PassAlphaThreshold(v) => TargetValues::F32(v.as_slice()),
-            Self::ActiveAovIndex(v) => TargetValues::I64(v.as_slice()),
-            Self::ActiveLightgroupIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveAovIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ActiveLightgroupIndex(v) => TargetValues::I32(v.as_slice()),
             Self::UsePassCryptomatteObject(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePassCryptomatteMaterial(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePassCryptomatteAsset(v) => TargetValues::Bool(v.as_slice()),
-            Self::PassCryptomatteDepth(v) => TargetValues::I64(v.as_slice()),
+            Self::PassCryptomatteDepth(v) => TargetValues::I32(v.as_slice()),
             Self::UsePassCryptomatteAccurate(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSolid(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSky(v) => TargetValues::Bool(v.as_slice()),
@@ -629,7 +629,7 @@ impl BpyPropCollectionTarget for SetViewLayerTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Samples(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetViewLayerTarget::Samples: wrong value kind"));
                 };
                 *v = raw;
@@ -643,14 +643,14 @@ impl BpyPropCollectionTarget for SetViewLayerTarget {
                 Ok(())
             },
             Self::ActiveAovIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetViewLayerTarget::ActiveAovIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ActiveLightgroupIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetViewLayerTarget::ActiveLightgroupIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -678,7 +678,7 @@ impl BpyPropCollectionTarget for SetViewLayerTarget {
                 Ok(())
             },
             Self::PassCryptomatteDepth(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetViewLayerTarget::PassCryptomatteDepth: wrong value kind"));
                 };
                 *v = raw;
@@ -973,12 +973,12 @@ impl<'py> ViewLayer<'py> {
         self.bound().setattr("world_override", v)
     }
     /// Override number of render samples for this view layer, 0 will use the scene setting.
-    pub fn get_samples(&self) -> PyResult<i64> {
+    pub fn get_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("samples")?;
         x.extract()
     }
     /// Override number of render samples for this view layer, 0 will use the scene setting.
-    pub fn set_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("samples", v)
     }
     /// Z, Index, normal, UV and vector passes are only affected by surfaces with alpha transparency equal to or higher than this threshold.
@@ -1011,12 +1011,12 @@ impl<'py> ViewLayer<'py> {
         x.extract()
     }
     /// Index of active AOV.
-    pub fn get_active_aov_index(&self) -> PyResult<i64> {
+    pub fn get_active_aov_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_aov_index")?;
         x.extract()
     }
     /// Index of active AOV.
-    pub fn set_active_aov_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_aov_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_aov_index", v)
     }
     pub fn get_lightgroups(&self) -> PyResult<Lightgroups<'py>> {
@@ -1032,12 +1032,12 @@ impl<'py> ViewLayer<'py> {
         x.extract()
     }
     /// Index of active lightgroup.
-    pub fn get_active_lightgroup_index(&self) -> PyResult<i64> {
+    pub fn get_active_lightgroup_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_lightgroup_index")?;
         x.extract()
     }
     /// Index of active lightgroup.
-    pub fn set_active_lightgroup_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_lightgroup_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_lightgroup_index", v)
     }
     /// Render cryptomatte object pass, for isolating objects in compositing.
@@ -1068,12 +1068,12 @@ impl<'py> ViewLayer<'py> {
         self.bound().setattr("use_pass_cryptomatte_asset", v)
     }
     /// Sets how many unique objects can be distinguished per pixel.
-    pub fn get_pass_cryptomatte_depth(&self) -> PyResult<i64> {
+    pub fn get_pass_cryptomatte_depth(&self) -> PyResult<i32> {
         let x = self.bound().getattr("pass_cryptomatte_depth")?;
         x.extract()
     }
     /// Sets how many unique objects can be distinguished per pixel.
-    pub fn set_pass_cryptomatte_depth(&self, v: i64) -> PyResult<()> {
+    pub fn set_pass_cryptomatte_depth(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("pass_cryptomatte_depth", v)
     }
     /// Generate a more accurate cryptomatte pass.

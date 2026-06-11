@@ -46,30 +46,30 @@ impl<'py> BakeSettings<'py> {
         self.bound().setattr("filepath", v)
     }
     /// Horizontal dimension of the baking map.
-    pub fn get_width(&self) -> PyResult<i64> {
+    pub fn get_width(&self) -> PyResult<i32> {
         let x = self.bound().getattr("width")?;
         x.extract()
     }
     /// Horizontal dimension of the baking map.
-    pub fn set_width(&self, v: i64) -> PyResult<()> {
+    pub fn set_width(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("width", v)
     }
     /// Vertical dimension of the baking map.
-    pub fn get_height(&self) -> PyResult<i64> {
+    pub fn get_height(&self) -> PyResult<i32> {
         let x = self.bound().getattr("height")?;
         x.extract()
     }
     /// Vertical dimension of the baking map.
-    pub fn set_height(&self, v: i64) -> PyResult<()> {
+    pub fn set_height(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("height", v)
     }
     /// Extends the baked result as a post process filter.
-    pub fn get_margin(&self) -> PyResult<i64> {
+    pub fn get_margin(&self) -> PyResult<i32> {
         let x = self.bound().getattr("margin")?;
         x.extract()
     }
     /// Extends the baked result as a post process filter.
-    pub fn set_margin(&self, v: i64) -> PyResult<()> {
+    pub fn set_margin(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("margin", v)
     }
     /// Algorithm to extend the baked result.

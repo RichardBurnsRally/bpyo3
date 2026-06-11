@@ -21,7 +21,7 @@ impl<'py> GreasePencilFrames<'py> {
     /// Add a new Grease Pencil frame.
     pub fn new(
         &self,
-        frame_number: i64,
+        frame_number: i32,
     ) -> PyResult<(GreasePencilFrame<'py>)>
     {
         let py = self.bound().py();
@@ -34,7 +34,7 @@ impl<'py> GreasePencilFrames<'py> {
     /// Remove a Grease Pencil frame.
     pub fn remove(
         &self,
-        frame_number: i64,
+        frame_number: i32,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -47,8 +47,8 @@ impl<'py> GreasePencilFrames<'py> {
     /// Copy a Grease Pencil frame.
     pub fn copy(
         &self,
-        from_frame_number: i64,
-        to_frame_number: i64,
+        from_frame_number: i32,
+        to_frame_number: i32,
         instance_drawing: Option<bool>,
     ) -> PyResult<(GreasePencilFrame<'py>)>
     {
@@ -67,8 +67,8 @@ impl<'py> GreasePencilFrames<'py> {
     /// Move a Grease Pencil frame.
     pub fn move_(
         &self,
-        from_frame_number: i64,
-        to_frame_number: i64,
+        from_frame_number: i32,
+        to_frame_number: i32,
     ) -> PyResult<(GreasePencilFrame<'py>)>
     {
         let py = self.bound().py();

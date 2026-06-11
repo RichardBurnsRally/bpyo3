@@ -38,12 +38,12 @@ impl<'py> GreasePencilShrinkwrapModifier<'py> {
         self.bound().setattr("use_layer_pass_filter", v)
     }
     /// Layer pass filter.
-    pub fn get_layer_pass_filter(&self) -> PyResult<i64> {
+    pub fn get_layer_pass_filter(&self) -> PyResult<i32> {
         let x = self.bound().getattr("layer_pass_filter")?;
         x.extract()
     }
     /// Layer pass filter.
-    pub fn set_layer_pass_filter(&self, v: i64) -> PyResult<()> {
+    pub fn set_layer_pass_filter(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("layer_pass_filter", v)
     }
     /// Invert layer filter.
@@ -92,12 +92,12 @@ impl<'py> GreasePencilShrinkwrapModifier<'py> {
         self.bound().setattr("use_material_pass_filter", v)
     }
     /// Material pass.
-    pub fn get_material_pass_filter(&self) -> PyResult<i64> {
+    pub fn get_material_pass_filter(&self) -> PyResult<i32> {
         let x = self.bound().getattr("material_pass_filter")?;
         x.extract()
     }
     /// Material pass.
-    pub fn set_material_pass_filter(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_pass_filter(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("material_pass_filter", v)
     }
     /// Invert material filter.
@@ -226,12 +226,12 @@ impl<'py> GreasePencilShrinkwrapModifier<'py> {
         self.bound().setattr("use_project_z", v)
     }
     /// Number of subdivisions that must be performed before extracting vertices' positions and normals.
-    pub fn get_subsurf_levels(&self) -> PyResult<i64> {
+    pub fn get_subsurf_levels(&self) -> PyResult<i32> {
         let x = self.bound().getattr("subsurf_levels")?;
         x.extract()
     }
     /// Number of subdivisions that must be performed before extracting vertices' positions and normals.
-    pub fn set_subsurf_levels(&self, v: i64) -> PyResult<()> {
+    pub fn set_subsurf_levels(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("subsurf_levels", v)
     }
     /// Allow vertices to move in the negative direction of axis.
@@ -271,12 +271,12 @@ impl<'py> GreasePencilShrinkwrapModifier<'py> {
         self.bound().setattr("smooth_factor", v)
     }
     /// Number of times to apply smooth (high numbers can reduce FPS).
-    pub fn get_smooth_step(&self) -> PyResult<i64> {
+    pub fn get_smooth_step(&self) -> PyResult<i32> {
         let x = self.bound().getattr("smooth_step")?;
         x.extract()
     }
     /// Number of times to apply smooth (high numbers can reduce FPS).
-    pub fn set_smooth_step(&self, v: i64) -> PyResult<()> {
+    pub fn set_smooth_step(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("smooth_step", v)
     }
 }

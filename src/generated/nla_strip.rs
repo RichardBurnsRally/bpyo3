@@ -23,7 +23,7 @@ pub enum GetNlaStripTarget {
     BlendIn(Vec<f32>),
     BlendOut(Vec<f32>),
     UseAutoBlend(Vec<bool>),
-    ActionSlotHandle(Vec<i64>),
+    ActionSlotHandle(Vec<i32>),
     ActionFrameStart(Vec<f32>),
     ActionFrameEnd(Vec<f32>),
     Repeat(Vec<f32>),
@@ -49,7 +49,7 @@ pub enum SetNlaStripTarget {
     BlendIn(Vec<f32>),
     BlendOut(Vec<f32>),
     UseAutoBlend(Vec<bool>),
-    ActionSlotHandle(Vec<i64>),
+    ActionSlotHandle(Vec<i32>),
     ActionFrameStart(Vec<f32>),
     ActionFrameEnd(Vec<f32>),
     Repeat(Vec<f32>),
@@ -108,7 +108,7 @@ impl BpyPropCollectionTarget for GetNlaStripTarget {
             Self::BlendIn(v) => TargetValues::F32(v.as_slice()),
             Self::BlendOut(v) => TargetValues::F32(v.as_slice()),
             Self::UseAutoBlend(v) => TargetValues::Bool(v.as_slice()),
-            Self::ActionSlotHandle(v) => TargetValues::I64(v.as_slice()),
+            Self::ActionSlotHandle(v) => TargetValues::I32(v.as_slice()),
             Self::ActionFrameStart(v) => TargetValues::F32(v.as_slice()),
             Self::ActionFrameEnd(v) => TargetValues::F32(v.as_slice()),
             Self::Repeat(v) => TargetValues::F32(v.as_slice()),
@@ -191,7 +191,7 @@ impl BpyPropCollectionTarget for GetNlaStripTarget {
                 Ok(())
             },
             Self::ActionSlotHandle(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetNlaStripTarget::ActionSlotHandle: wrong value kind"));
                 };
                 *v = raw;
@@ -337,7 +337,7 @@ impl BpyPropCollectionTarget for SetNlaStripTarget {
             Self::BlendIn(v) => TargetValues::F32(v.as_slice()),
             Self::BlendOut(v) => TargetValues::F32(v.as_slice()),
             Self::UseAutoBlend(v) => TargetValues::Bool(v.as_slice()),
-            Self::ActionSlotHandle(v) => TargetValues::I64(v.as_slice()),
+            Self::ActionSlotHandle(v) => TargetValues::I32(v.as_slice()),
             Self::ActionFrameStart(v) => TargetValues::F32(v.as_slice()),
             Self::ActionFrameEnd(v) => TargetValues::F32(v.as_slice()),
             Self::Repeat(v) => TargetValues::F32(v.as_slice()),
@@ -419,7 +419,7 @@ impl BpyPropCollectionTarget for SetNlaStripTarget {
                 Ok(())
             },
             Self::ActionSlotHandle(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetNlaStripTarget::ActionSlotHandle: wrong value kind"));
                 };
                 *v = raw;
@@ -640,12 +640,12 @@ impl<'py> NlaStrip<'py> {
         self.bound().setattr("action", v)
     }
     /// A number that identifies which sub-set of the Action is considered to be for this NLA strip.
-    pub fn get_action_slot_handle(&self) -> PyResult<i64> {
+    pub fn get_action_slot_handle(&self) -> PyResult<i32> {
         let x = self.bound().getattr("action_slot_handle")?;
         x.extract()
     }
     /// A number that identifies which sub-set of the Action is considered to be for this NLA strip.
-    pub fn set_action_slot_handle(&self, v: i64) -> PyResult<()> {
+    pub fn set_action_slot_handle(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("action_slot_handle", v)
     }
     /// The identifier of the most recently assigned action slot. The slot identifies which sub-set of the Action is considered to be for this strip, and its identifier is used to find the right slot when assigning an Action..

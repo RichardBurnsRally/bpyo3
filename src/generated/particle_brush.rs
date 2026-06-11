@@ -19,12 +19,12 @@ bpy_struct!(
 );
 impl<'py> ParticleBrush<'py> {
     /// Radius of the brush in pixels.
-    pub fn get_size(&self) -> PyResult<i64> {
+    pub fn get_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
     /// Radius of the brush in pixels.
-    pub fn set_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
     /// Brush strength.
@@ -37,21 +37,21 @@ impl<'py> ParticleBrush<'py> {
         self.bound().setattr("strength", v)
     }
     /// Particle count.
-    pub fn get_count(&self) -> PyResult<i64> {
+    pub fn get_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("count")?;
         x.extract()
     }
     /// Particle count.
-    pub fn set_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_count(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("count", v)
     }
     /// Brush steps.
-    pub fn get_steps(&self) -> PyResult<i64> {
+    pub fn get_steps(&self) -> PyResult<i32> {
         let x = self.bound().getattr("steps")?;
         x.extract()
     }
     /// Brush steps.
-    pub fn set_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_steps(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("steps", v)
     }
     pub fn get_puff_mode(&self) -> PyResult<ParticleBrushPuffMode> {

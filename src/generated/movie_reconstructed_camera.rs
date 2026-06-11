@@ -14,7 +14,7 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetMovieReconstructedCameraTarget {
-    Frame(Vec<i64>),
+    Frame(Vec<i32>),
     Matrix(Vec<[[f32; 4]; 4]>),
     AverageError(Vec<f32>),
 }
@@ -34,7 +34,7 @@ impl BpyPropCollectionTarget for GetMovieReconstructedCameraTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Frame(v) => TargetValues::I64(v.as_slice()),
+            Self::Frame(v) => TargetValues::I32(v.as_slice()),
             Self::Matrix(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
             Self::AverageError(v) => TargetValues::F32(v.as_slice()),
         }
@@ -42,7 +42,7 @@ impl BpyPropCollectionTarget for GetMovieReconstructedCameraTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Frame(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMovieReconstructedCameraTarget::Frame: wrong value kind"));
                 };
                 *v = raw;
@@ -84,7 +84,7 @@ bpy_struct!(
 );
 impl<'py> MovieReconstructedCamera<'py> {
     /// Frame number marker is keyframed on.
-    pub fn get_frame(&self) -> PyResult<i64> {
+    pub fn get_frame(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame")?;
         x.extract()
     }

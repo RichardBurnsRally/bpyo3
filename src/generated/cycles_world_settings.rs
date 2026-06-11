@@ -37,21 +37,21 @@ impl<'py> CyclesWorldSettings<'py> {
         self.bound().setattr("sampling_method", v)
     }
     /// Importance map size is resolution x resolution/2; higher values potentially produce less noise, at the cost of memory and speed.
-    pub fn get_sample_map_resolution(&self) -> PyResult<i64> {
+    pub fn get_sample_map_resolution(&self) -> PyResult<i32> {
         let x = self.bound().getattr("sample_map_resolution")?;
         x.extract()
     }
     /// Importance map size is resolution x resolution/2; higher values potentially produce less noise, at the cost of memory and speed.
-    pub fn set_sample_map_resolution(&self, v: i64) -> PyResult<()> {
+    pub fn set_sample_map_resolution(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("sample_map_resolution", v)
     }
     /// Maximum number of bounces the background light will contribute to the render.
-    pub fn get_max_bounces(&self) -> PyResult<i64> {
+    pub fn get_max_bounces(&self) -> PyResult<i32> {
         let x = self.bound().getattr("max_bounces")?;
         x.extract()
     }
     /// Maximum number of bounces the background light will contribute to the render.
-    pub fn set_max_bounces(&self, v: i64) -> PyResult<()> {
+    pub fn set_max_bounces(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("max_bounces", v)
     }
     /// Sampling method to use for volumes.

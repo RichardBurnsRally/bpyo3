@@ -45,7 +45,7 @@ impl<'py> FCurveKeyframePoints<'py> {
     /// Add a keyframe point to a F-Curve.
     pub fn add(
         &self,
-        count: i64,
+        count: i32,
     ) -> PyResult<()>
     {
         let py = self.bound().py();

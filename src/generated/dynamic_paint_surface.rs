@@ -16,13 +16,13 @@ use super::*;
 pub enum GetDynamicPaintSurfaceTarget {
     IsActive(Vec<bool>),
     UseDissolve(Vec<bool>),
-    DissolveSpeed(Vec<i64>),
+    DissolveSpeed(Vec<i32>),
     UseDrying(Vec<bool>),
-    DrySpeed(Vec<i64>),
-    ImageResolution(Vec<i64>),
-    FrameStart(Vec<i64>),
-    FrameEnd(Vec<i64>),
-    FrameSubsteps(Vec<i64>),
+    DrySpeed(Vec<i32>),
+    ImageResolution(Vec<i32>),
+    FrameStart(Vec<i32>),
+    FrameEnd(Vec<i32>),
+    FrameSubsteps(Vec<i32>),
     UseAntialiasing(Vec<bool>),
     BrushInfluenceScale(Vec<f32>),
     BrushRadiusScale(Vec<f32>),
@@ -55,13 +55,13 @@ pub enum GetDynamicPaintSurfaceTarget {
 pub enum SetDynamicPaintSurfaceTarget {
     IsActive(Vec<bool>),
     UseDissolve(Vec<bool>),
-    DissolveSpeed(Vec<i64>),
+    DissolveSpeed(Vec<i32>),
     UseDrying(Vec<bool>),
-    DrySpeed(Vec<i64>),
-    ImageResolution(Vec<i64>),
-    FrameStart(Vec<i64>),
-    FrameEnd(Vec<i64>),
-    FrameSubsteps(Vec<i64>),
+    DrySpeed(Vec<i32>),
+    ImageResolution(Vec<i32>),
+    FrameStart(Vec<i32>),
+    FrameEnd(Vec<i32>),
+    FrameSubsteps(Vec<i32>),
     UseAntialiasing(Vec<bool>),
     BrushInfluenceScale(Vec<f32>),
     BrushRadiusScale(Vec<f32>),
@@ -140,13 +140,13 @@ impl BpyPropCollectionTarget for GetDynamicPaintSurfaceTarget {
         match self {
             Self::IsActive(v) => TargetValues::Bool(v.as_slice()),
             Self::UseDissolve(v) => TargetValues::Bool(v.as_slice()),
-            Self::DissolveSpeed(v) => TargetValues::I64(v.as_slice()),
+            Self::DissolveSpeed(v) => TargetValues::I32(v.as_slice()),
             Self::UseDrying(v) => TargetValues::Bool(v.as_slice()),
-            Self::DrySpeed(v) => TargetValues::I64(v.as_slice()),
-            Self::ImageResolution(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameEnd(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameSubsteps(v) => TargetValues::I64(v.as_slice()),
+            Self::DrySpeed(v) => TargetValues::I32(v.as_slice()),
+            Self::ImageResolution(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameSubsteps(v) => TargetValues::I32(v.as_slice()),
             Self::UseAntialiasing(v) => TargetValues::Bool(v.as_slice()),
             Self::BrushInfluenceScale(v) => TargetValues::F32(v.as_slice()),
             Self::BrushRadiusScale(v) => TargetValues::F32(v.as_slice()),
@@ -194,7 +194,7 @@ impl BpyPropCollectionTarget for GetDynamicPaintSurfaceTarget {
                 Ok(())
             },
             Self::DissolveSpeed(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::DissolveSpeed: wrong value kind"));
                 };
                 *v = raw;
@@ -208,35 +208,35 @@ impl BpyPropCollectionTarget for GetDynamicPaintSurfaceTarget {
                 Ok(())
             },
             Self::DrySpeed(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::DrySpeed: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ImageResolution(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::ImageResolution: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::FrameStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::FrameEnd: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameSubsteps(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetDynamicPaintSurfaceTarget::FrameSubsteps: wrong value kind"));
                 };
                 *v = raw;
@@ -486,13 +486,13 @@ impl BpyPropCollectionTarget for SetDynamicPaintSurfaceTarget {
         match self {
             Self::IsActive(v) => TargetValues::Bool(v.as_slice()),
             Self::UseDissolve(v) => TargetValues::Bool(v.as_slice()),
-            Self::DissolveSpeed(v) => TargetValues::I64(v.as_slice()),
+            Self::DissolveSpeed(v) => TargetValues::I32(v.as_slice()),
             Self::UseDrying(v) => TargetValues::Bool(v.as_slice()),
-            Self::DrySpeed(v) => TargetValues::I64(v.as_slice()),
-            Self::ImageResolution(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameEnd(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameSubsteps(v) => TargetValues::I64(v.as_slice()),
+            Self::DrySpeed(v) => TargetValues::I32(v.as_slice()),
+            Self::ImageResolution(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameSubsteps(v) => TargetValues::I32(v.as_slice()),
             Self::UseAntialiasing(v) => TargetValues::Bool(v.as_slice()),
             Self::BrushInfluenceScale(v) => TargetValues::F32(v.as_slice()),
             Self::BrushRadiusScale(v) => TargetValues::F32(v.as_slice()),
@@ -539,7 +539,7 @@ impl BpyPropCollectionTarget for SetDynamicPaintSurfaceTarget {
                 Ok(())
             },
             Self::DissolveSpeed(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::DissolveSpeed: wrong value kind"));
                 };
                 *v = raw;
@@ -553,35 +553,35 @@ impl BpyPropCollectionTarget for SetDynamicPaintSurfaceTarget {
                 Ok(())
             },
             Self::DrySpeed(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::DrySpeed: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ImageResolution(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::ImageResolution: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::FrameStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::FrameEnd: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameSubsteps(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetDynamicPaintSurfaceTarget::FrameSubsteps: wrong value kind"));
                 };
                 *v = raw;
@@ -840,12 +840,12 @@ impl<'py> DynamicPaintSurface<'py> {
         self.bound().setattr("use_dissolve", v)
     }
     /// Approximately in how many frames should dissolve happen.
-    pub fn get_dissolve_speed(&self) -> PyResult<i64> {
+    pub fn get_dissolve_speed(&self) -> PyResult<i32> {
         let x = self.bound().getattr("dissolve_speed")?;
         x.extract()
     }
     /// Approximately in how many frames should dissolve happen.
-    pub fn set_dissolve_speed(&self, v: i64) -> PyResult<()> {
+    pub fn set_dissolve_speed(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("dissolve_speed", v)
     }
     /// Enable to make surface wetness dry over time.
@@ -858,21 +858,21 @@ impl<'py> DynamicPaintSurface<'py> {
         self.bound().setattr("use_drying", v)
     }
     /// Approximately in how many frames should drying happen.
-    pub fn get_dry_speed(&self) -> PyResult<i64> {
+    pub fn get_dry_speed(&self) -> PyResult<i32> {
         let x = self.bound().getattr("dry_speed")?;
         x.extract()
     }
     /// Approximately in how many frames should drying happen.
-    pub fn set_dry_speed(&self, v: i64) -> PyResult<()> {
+    pub fn set_dry_speed(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("dry_speed", v)
     }
     /// Output image resolution.
-    pub fn get_image_resolution(&self) -> PyResult<i64> {
+    pub fn get_image_resolution(&self) -> PyResult<i32> {
         let x = self.bound().getattr("image_resolution")?;
         x.extract()
     }
     /// Output image resolution.
-    pub fn set_image_resolution(&self, v: i64) -> PyResult<()> {
+    pub fn set_image_resolution(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("image_resolution", v)
     }
     /// UV map name.
@@ -885,30 +885,30 @@ impl<'py> DynamicPaintSurface<'py> {
         self.bound().setattr("uv_layer", v)
     }
     /// Simulation start frame.
-    pub fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
     /// Simulation start frame.
-    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
     /// Simulation end frame.
-    pub fn get_frame_end(&self) -> PyResult<i64> {
+    pub fn get_frame_end(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
     /// Simulation end frame.
-    pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_end(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
     /// Do extra frames between scene frames to ensure smooth motion.
-    pub fn get_frame_substeps(&self) -> PyResult<i64> {
+    pub fn get_frame_substeps(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_substeps")?;
         x.extract()
     }
     /// Do extra frames between scene frames to ensure smooth motion.
-    pub fn set_frame_substeps(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_substeps(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_substeps", v)
     }
     /// Use 5× multisampling to smooth paint edges.
@@ -1248,7 +1248,7 @@ impl<'py> DynamicPaintSurface<'py> {
     pub fn output_exists(
         &self,
         object: &Object<'py>,
-        index: i64,
+        index: i32,
     ) -> PyResult<(bool)>
     {
         let py = self.bound().py();

@@ -56,12 +56,12 @@ impl<'py> BuildModifier<'py> {
         self.bound().setattr("use_random_order", v)
     }
     /// Seed for random if used.
-    pub fn get_seed(&self) -> PyResult<i64> {
+    pub fn get_seed(&self) -> PyResult<i32> {
         let x = self.bound().getattr("seed")?;
         x.extract()
     }
     /// Seed for random if used.
-    pub fn set_seed(&self, v: i64) -> PyResult<()> {
+    pub fn set_seed(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("seed", v)
     }
 }

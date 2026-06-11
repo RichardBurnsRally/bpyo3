@@ -38,12 +38,12 @@ impl<'py> GreasePencilSmoothModifier<'py> {
         self.bound().setattr("use_layer_pass_filter", v)
     }
     /// Layer pass filter.
-    pub fn get_layer_pass_filter(&self) -> PyResult<i64> {
+    pub fn get_layer_pass_filter(&self) -> PyResult<i32> {
         let x = self.bound().getattr("layer_pass_filter")?;
         x.extract()
     }
     /// Layer pass filter.
-    pub fn set_layer_pass_filter(&self, v: i64) -> PyResult<()> {
+    pub fn set_layer_pass_filter(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("layer_pass_filter", v)
     }
     /// Invert layer filter.
@@ -92,12 +92,12 @@ impl<'py> GreasePencilSmoothModifier<'py> {
         self.bound().setattr("use_material_pass_filter", v)
     }
     /// Material pass.
-    pub fn get_material_pass_filter(&self) -> PyResult<i64> {
+    pub fn get_material_pass_filter(&self) -> PyResult<i32> {
         let x = self.bound().getattr("material_pass_filter")?;
         x.extract()
     }
     /// Material pass.
-    pub fn set_material_pass_filter(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_pass_filter(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("material_pass_filter", v)
     }
     /// Invert material filter.
@@ -206,12 +206,12 @@ impl<'py> GreasePencilSmoothModifier<'py> {
         self.bound().setattr("use_edit_uv", v)
     }
     /// Number of times to apply smooth (high numbers can reduce fps).
-    pub fn get_step(&self) -> PyResult<i64> {
+    pub fn get_step(&self) -> PyResult<i32> {
         let x = self.bound().getattr("step")?;
         x.extract()
     }
     /// Number of times to apply smooth (high numbers can reduce fps).
-    pub fn set_step(&self, v: i64) -> PyResult<()> {
+    pub fn set_step(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("step", v)
     }
     /// Smooth the details, but keep the overall shape.

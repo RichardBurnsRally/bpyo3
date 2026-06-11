@@ -16,7 +16,7 @@ use super::*;
 pub enum GetSoundTarget {
     UseMemoryCache(Vec<bool>),
     UseMono(Vec<bool>),
-    Samplerate(Vec<i64>),
+    Samplerate(Vec<i32>),
 }
 pub enum SetSoundTarget {
     UseMemoryCache(Vec<bool>),
@@ -38,7 +38,7 @@ impl BpyPropCollectionTarget for GetSoundTarget {
         match self {
             Self::UseMemoryCache(v) => TargetValues::Bool(v.as_slice()),
             Self::UseMono(v) => TargetValues::Bool(v.as_slice()),
-            Self::Samplerate(v) => TargetValues::I64(v.as_slice()),
+            Self::Samplerate(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -58,7 +58,7 @@ impl BpyPropCollectionTarget for GetSoundTarget {
                 Ok(())
             },
             Self::Samplerate(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSoundTarget::Samplerate: wrong value kind"));
                 };
                 *v = raw;
@@ -141,7 +141,7 @@ impl<'py> Sound<'py> {
         self.bound().setattr("use_mono", v)
     }
     /// Sample rate of the audio in Hz.
-    pub fn get_samplerate(&self) -> PyResult<i64> {
+    pub fn get_samplerate(&self) -> PyResult<i32> {
         let x = self.bound().getattr("samplerate")?;
         x.extract()
     }

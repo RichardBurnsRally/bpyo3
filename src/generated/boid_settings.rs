@@ -65,11 +65,11 @@ impl<'py> BoidSettings<'py> {
         }
         x.extract()
     }
-    pub fn get_active_boid_state_index(&self) -> PyResult<i64> {
+    pub fn get_active_boid_state_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_boid_state_index")?;
         x.extract()
     }
-    pub fn set_active_boid_state_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_boid_state_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_boid_state_index", v)
     }
     /// Initial boid health when born.

@@ -25,11 +25,11 @@ impl<'py> KeyMapItems<'py> {
         type_: EventTypeItems,
         value: EventValueItems,
         any: Option<bool>,
-        shift: Option<i64>,
-        ctrl: Option<i64>,
-        alt: Option<i64>,
-        oskey: Option<i64>,
-        hyper: Option<i64>,
+        shift: Option<i32>,
+        ctrl: Option<i32>,
+        alt: Option<i32>,
+        oskey: Option<i32>,
+        hyper: Option<i32>,
         key_modifier: Option<EventTypeItems>,
         direction: Option<EventDirectionItems>,
         repeat: Option<bool>,
@@ -83,11 +83,11 @@ impl<'py> KeyMapItems<'py> {
         type_: EventTypeItems,
         value: EventValueItems,
         any: Option<bool>,
-        shift: Option<i64>,
-        ctrl: Option<i64>,
-        alt: Option<i64>,
-        oskey: Option<i64>,
-        hyper: Option<i64>,
+        shift: Option<i32>,
+        ctrl: Option<i32>,
+        alt: Option<i32>,
+        oskey: Option<i32>,
+        hyper: Option<i32>,
         key_modifier: Option<EventTypeItems>,
         direction: Option<EventDirectionItems>,
         repeat: Option<bool>,
@@ -164,7 +164,7 @@ impl<'py> KeyMapItems<'py> {
     /// from_id.
     pub fn from_id(
         &self,
-        id: i64,
+        id: i32,
     ) -> PyResult<(KeyMapItem<'py>)>
     {
         let py = self.bound().py();

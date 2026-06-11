@@ -79,25 +79,25 @@ impl<'py> RBRObjectSettings<'py> {
     pub fn set_anim_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("anim_name", v)
     }
-    pub fn get_anim_randomised(&self) -> PyResult<i64> {
+    pub fn get_anim_randomised(&self) -> PyResult<i32> {
         let x = self.bound().getattr("anim_randomised")?;
         x.extract()
     }
-    pub fn set_anim_randomised(&self, v: i64) -> PyResult<()> {
+    pub fn set_anim_randomised(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("anim_randomised", v)
     }
-    pub fn get_anim_id(&self) -> PyResult<i64> {
+    pub fn get_anim_id(&self) -> PyResult<i32> {
         let x = self.bound().getattr("anim_id")?;
         x.extract()
     }
-    pub fn set_anim_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_anim_id(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("anim_id", v)
     }
-    pub fn get_anim_container_id(&self) -> PyResult<i64> {
+    pub fn get_anim_container_id(&self) -> PyResult<i32> {
         let x = self.bound().getattr("anim_container_id")?;
         x.extract()
     }
-    pub fn set_anim_container_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_anim_container_id(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("anim_container_id", v)
     }
     pub fn get_anim_lua_load_script_name(&self) -> PyResult<String> {

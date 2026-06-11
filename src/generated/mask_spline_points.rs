@@ -21,7 +21,7 @@ impl<'py> MaskSplinePoints<'py> {
     /// Add a number of point to this spline.
     pub fn add(
         &self,
-        count: i64,
+        count: i32,
     ) -> PyResult<()>
     {
         let py = self.bound().py();

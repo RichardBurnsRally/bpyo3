@@ -27,12 +27,12 @@ impl<'py> FunctionNodeFormatString<'py> {
         x.extract()
     }
     /// Index of the active item.
-    pub fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
     /// Index of the active item.
-    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
 }

@@ -79,12 +79,12 @@ impl<'py> SequenceEditor<'py> {
         self.bound().setattr("show_missing_media", v)
     }
     /// Number of frames to offset.
-    pub fn get_overlay_frame(&self) -> PyResult<i64> {
+    pub fn get_overlay_frame(&self) -> PyResult<i32> {
         let x = self.bound().getattr("overlay_frame")?;
         x.extract()
     }
     /// Number of frames to offset.
-    pub fn set_overlay_frame(&self, v: i64) -> PyResult<()> {
+    pub fn set_overlay_frame(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("overlay_frame", v)
     }
     /// How to store proxies for this project.
@@ -131,12 +131,12 @@ impl<'py> SequenceEditor<'py> {
         self.bound().setattr("use_prefetch", v)
     }
     /// Size of raw source images cache in megabytes.
-    pub fn get_cache_raw_size(&self) -> PyResult<i64> {
+    pub fn get_cache_raw_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("cache_raw_size")?;
         x.extract()
     }
     /// Size of final rendered images cache in megabytes.
-    pub fn get_cache_final_size(&self) -> PyResult<i64> {
+    pub fn get_cache_final_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("cache_final_size")?;
         x.extract()
     }

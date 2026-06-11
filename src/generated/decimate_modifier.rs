@@ -36,12 +36,12 @@ impl<'py> DecimateModifier<'py> {
         self.bound().setattr("ratio", v)
     }
     /// Number of times reduce the geometry (unsubdivide only).
-    pub fn get_iterations(&self) -> PyResult<i64> {
+    pub fn get_iterations(&self) -> PyResult<i32> {
         let x = self.bound().getattr("iterations")?;
         x.extract()
     }
     /// Number of times reduce the geometry (unsubdivide only).
-    pub fn set_iterations(&self, v: i64) -> PyResult<()> {
+    pub fn set_iterations(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("iterations", v)
     }
     /// Only dissolve angles below this (planar only).
@@ -126,7 +126,7 @@ impl<'py> DecimateModifier<'py> {
         self.bound().setattr("delimit", v)
     }
     /// The current number of faces in the decimated mesh.
-    pub fn get_face_count(&self) -> PyResult<i64> {
+    pub fn get_face_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("face_count")?;
         x.extract()
     }

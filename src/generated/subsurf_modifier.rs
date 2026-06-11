@@ -29,12 +29,12 @@ impl<'py> SubsurfModifier<'py> {
         self.bound().setattr("uv_smooth", v)
     }
     /// Accuracy of vertex positions, lower value is faster but less precise.
-    pub fn get_quality(&self) -> PyResult<i64> {
+    pub fn get_quality(&self) -> PyResult<i32> {
         let x = self.bound().getattr("quality")?;
         x.extract()
     }
     /// Accuracy of vertex positions, lower value is faster but less precise.
-    pub fn set_quality(&self, v: i64) -> PyResult<()> {
+    pub fn set_quality(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("quality", v)
     }
     /// Controls how open boundaries are smoothed.
@@ -56,21 +56,21 @@ impl<'py> SubsurfModifier<'py> {
         self.bound().setattr("subdivision_type", v)
     }
     /// Number of subdivisions to perform in the 3D viewport.
-    pub fn get_levels(&self) -> PyResult<i64> {
+    pub fn get_levels(&self) -> PyResult<i32> {
         let x = self.bound().getattr("levels")?;
         x.extract()
     }
     /// Number of subdivisions to perform in the 3D viewport.
-    pub fn set_levels(&self, v: i64) -> PyResult<()> {
+    pub fn set_levels(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("levels", v)
     }
     /// Number of subdivisions to perform when rendering.
-    pub fn get_render_levels(&self) -> PyResult<i64> {
+    pub fn get_render_levels(&self) -> PyResult<i32> {
         let x = self.bound().getattr("render_levels")?;
         x.extract()
     }
     /// Number of subdivisions to perform when rendering.
-    pub fn set_render_levels(&self, v: i64) -> PyResult<()> {
+    pub fn set_render_levels(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("render_levels", v)
     }
     /// Skip displaying interior subdivided edges.

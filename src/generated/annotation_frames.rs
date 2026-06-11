@@ -21,7 +21,7 @@ impl<'py> AnnotationFrames<'py> {
     /// Add a new annotation frame.
     pub fn new(
         &self,
-        frame_number: i64,
+        frame_number: i32,
         active: Option<bool>,
     ) -> PyResult<(AnnotationFrame<'py>)>
     {

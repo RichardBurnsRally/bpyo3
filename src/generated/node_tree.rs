@@ -14,12 +14,12 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetNodeTreeTarget {
-    DefaultGroupNodeWidth(Vec<i64>),
+    DefaultGroupNodeWidth(Vec<i32>),
     ViewCenter(Vec<[f32; 2]>),
     BlUseGroupInterface(Vec<bool>),
 }
 pub enum SetNodeTreeTarget {
-    DefaultGroupNodeWidth(Vec<i64>),
+    DefaultGroupNodeWidth(Vec<i32>),
     BlUseGroupInterface(Vec<bool>),
 }
 impl<'py> HasBpyPropCollectionTargets for NodeTree<'py> {
@@ -36,7 +36,7 @@ impl BpyPropCollectionTarget for GetNodeTreeTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::DefaultGroupNodeWidth(v) => TargetValues::I64(v.as_slice()),
+            Self::DefaultGroupNodeWidth(v) => TargetValues::I32(v.as_slice()),
             Self::ViewCenter(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::BlUseGroupInterface(v) => TargetValues::Bool(v.as_slice()),
         }
@@ -44,7 +44,7 @@ impl BpyPropCollectionTarget for GetNodeTreeTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::DefaultGroupNodeWidth(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetNodeTreeTarget::DefaultGroupNodeWidth: wrong value kind"));
                 };
                 *v = raw;
@@ -76,14 +76,14 @@ impl BpyPropCollectionTarget for SetNodeTreeTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::DefaultGroupNodeWidth(v) => TargetValues::I64(v.as_slice()),
+            Self::DefaultGroupNodeWidth(v) => TargetValues::I32(v.as_slice()),
             Self::BlUseGroupInterface(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::DefaultGroupNodeWidth(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetNodeTreeTarget::DefaultGroupNodeWidth: wrong value kind"));
                 };
                 *v = raw;
@@ -118,12 +118,12 @@ pub trait IsNodeTree<'py>: IsID<'py> {
         self.bound().setattr("color_tag", v)
     }
     /// The width for newly created group nodes.
-    fn get_default_group_node_width(&self) -> PyResult<i64> {
+    fn get_default_group_node_width(&self) -> PyResult<i32> {
         let x = self.bound().getattr("default_group_node_width")?;
         x.extract()
     }
     /// The width for newly created group nodes.
-    fn set_default_group_node_width(&self, v: i64) -> PyResult<()> {
+    fn set_default_group_node_width(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("default_group_node_width", v)
     }
     /// The current location (offset) of the view for this Node Tree.

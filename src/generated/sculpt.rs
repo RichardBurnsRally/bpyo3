@@ -145,12 +145,12 @@ impl<'py> Sculpt<'py> {
         self.bound().setattr("use_automasking_custom_cavity_curve", v)
     }
     /// Distance where boundary edge automasking is going to protect vertices from the fully masked edge.
-    pub fn get_automasking_boundary_edges_propagation_steps(&self) -> PyResult<i64> {
+    pub fn get_automasking_boundary_edges_propagation_steps(&self) -> PyResult<i32> {
         let x = self.bound().getattr("automasking_boundary_edges_propagation_steps")?;
         x.extract()
     }
     /// Distance where boundary edge automasking is going to protect vertices from the fully masked edge.
-    pub fn set_automasking_boundary_edges_propagation_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_automasking_boundary_edges_propagation_steps(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("automasking_boundary_edges_propagation_steps", v)
     }
     /// The contrast of the cavity mask.
@@ -163,12 +163,12 @@ impl<'py> Sculpt<'py> {
         self.bound().setattr("automasking_cavity_factor", v)
     }
     /// The number of times the cavity mask is blurred.
-    pub fn get_automasking_cavity_blur_steps(&self) -> PyResult<i64> {
+    pub fn get_automasking_cavity_blur_steps(&self) -> PyResult<i32> {
         let x = self.bound().getattr("automasking_cavity_blur_steps")?;
         x.extract()
     }
     /// The number of times the cavity mask is blurred.
-    pub fn set_automasking_cavity_blur_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_automasking_cavity_blur_steps(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("automasking_cavity_blur_steps", v)
     }
     /// Curve used for the sensitivity.

@@ -21,7 +21,7 @@ pub enum GetXrActionMapItemTarget {
     HapticDuration(Vec<f32>),
     HapticFrequency(Vec<f32>),
     HapticAmplitude(Vec<f32>),
-    SelectedBinding(Vec<i64>),
+    SelectedBinding(Vec<i32>),
 }
 pub enum SetXrActionMapItemTarget {
     Bimanual(Vec<bool>),
@@ -31,7 +31,7 @@ pub enum SetXrActionMapItemTarget {
     HapticDuration(Vec<f32>),
     HapticFrequency(Vec<f32>),
     HapticAmplitude(Vec<f32>),
-    SelectedBinding(Vec<i64>),
+    SelectedBinding(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for XrActionMapItem<'py> {
     type GetTarget = GetXrActionMapItemTarget;
@@ -59,7 +59,7 @@ impl BpyPropCollectionTarget for GetXrActionMapItemTarget {
             Self::HapticDuration(v) => TargetValues::F32(v.as_slice()),
             Self::HapticFrequency(v) => TargetValues::F32(v.as_slice()),
             Self::HapticAmplitude(v) => TargetValues::F32(v.as_slice()),
-            Self::SelectedBinding(v) => TargetValues::I64(v.as_slice()),
+            Self::SelectedBinding(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -114,7 +114,7 @@ impl BpyPropCollectionTarget for GetXrActionMapItemTarget {
                 Ok(())
             },
             Self::SelectedBinding(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetXrActionMapItemTarget::SelectedBinding: wrong value kind"));
                 };
                 *v = raw;
@@ -145,7 +145,7 @@ impl BpyPropCollectionTarget for SetXrActionMapItemTarget {
             Self::HapticDuration(v) => TargetValues::F32(v.as_slice()),
             Self::HapticFrequency(v) => TargetValues::F32(v.as_slice()),
             Self::HapticAmplitude(v) => TargetValues::F32(v.as_slice()),
-            Self::SelectedBinding(v) => TargetValues::I64(v.as_slice()),
+            Self::SelectedBinding(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -200,7 +200,7 @@ impl BpyPropCollectionTarget for SetXrActionMapItemTarget {
                 Ok(())
             },
             Self::SelectedBinding(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetXrActionMapItemTarget::SelectedBinding: wrong value kind"));
                 };
                 *v = raw;
@@ -355,12 +355,12 @@ impl<'py> XrActionMapItem<'py> {
         x.extract()
     }
     /// Currently selected binding.
-    pub fn get_selected_binding(&self) -> PyResult<i64> {
+    pub fn get_selected_binding(&self) -> PyResult<i32> {
         let x = self.bound().getattr("selected_binding")?;
         x.extract()
     }
     /// Currently selected binding.
-    pub fn set_selected_binding(&self, v: i64) -> PyResult<()> {
+    pub fn set_selected_binding(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("selected_binding", v)
     }
 }

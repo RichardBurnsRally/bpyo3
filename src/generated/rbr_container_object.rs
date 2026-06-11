@@ -14,14 +14,14 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetRBRContainerObjectTarget {
-    ContainerId(Vec<i64>),
-    Flag(Vec<i64>),
-    RandomUpperBound(Vec<i64>),
+    ContainerId(Vec<i32>),
+    Flag(Vec<i32>),
+    RandomUpperBound(Vec<i32>),
 }
 pub enum SetRBRContainerObjectTarget {
-    ContainerId(Vec<i64>),
-    Flag(Vec<i64>),
-    RandomUpperBound(Vec<i64>),
+    ContainerId(Vec<i32>),
+    Flag(Vec<i32>),
+    RandomUpperBound(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for RBRContainerObject<'py> {
     type GetTarget = GetRBRContainerObjectTarget;
@@ -37,29 +37,29 @@ impl BpyPropCollectionTarget for GetRBRContainerObjectTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ContainerId(v) => TargetValues::I64(v.as_slice()),
-            Self::Flag(v) => TargetValues::I64(v.as_slice()),
-            Self::RandomUpperBound(v) => TargetValues::I64(v.as_slice()),
+            Self::ContainerId(v) => TargetValues::I32(v.as_slice()),
+            Self::Flag(v) => TargetValues::I32(v.as_slice()),
+            Self::RandomUpperBound(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ContainerId(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetRBRContainerObjectTarget::ContainerId: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Flag(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetRBRContainerObjectTarget::Flag: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::RandomUpperBound(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetRBRContainerObjectTarget::RandomUpperBound: wrong value kind"));
                 };
                 *v = raw;
@@ -78,29 +78,29 @@ impl BpyPropCollectionTarget for SetRBRContainerObjectTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ContainerId(v) => TargetValues::I64(v.as_slice()),
-            Self::Flag(v) => TargetValues::I64(v.as_slice()),
-            Self::RandomUpperBound(v) => TargetValues::I64(v.as_slice()),
+            Self::ContainerId(v) => TargetValues::I32(v.as_slice()),
+            Self::Flag(v) => TargetValues::I32(v.as_slice()),
+            Self::RandomUpperBound(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ContainerId(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetRBRContainerObjectTarget::ContainerId: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Flag(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetRBRContainerObjectTarget::Flag: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::RandomUpperBound(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetRBRContainerObjectTarget::RandomUpperBound: wrong value kind"));
                 };
                 *v = raw;
@@ -122,25 +122,25 @@ impl<'py> RBRContainerObject<'py> {
     pub fn set_container_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("container_name", v)
     }
-    pub fn get_container_id(&self) -> PyResult<i64> {
+    pub fn get_container_id(&self) -> PyResult<i32> {
         let x = self.bound().getattr("container_id")?;
         x.extract()
     }
-    pub fn set_container_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_container_id(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("container_id", v)
     }
-    pub fn get_flag(&self) -> PyResult<i64> {
+    pub fn get_flag(&self) -> PyResult<i32> {
         let x = self.bound().getattr("flag")?;
         x.extract()
     }
-    pub fn set_flag(&self, v: i64) -> PyResult<()> {
+    pub fn set_flag(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("flag", v)
     }
-    pub fn get_random_upper_bound(&self) -> PyResult<i64> {
+    pub fn get_random_upper_bound(&self) -> PyResult<i32> {
         let x = self.bound().getattr("random_upper_bound")?;
         x.extract()
     }
-    pub fn set_random_upper_bound(&self, v: i64) -> PyResult<()> {
+    pub fn set_random_upper_bound(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("random_upper_bound", v)
     }
 }

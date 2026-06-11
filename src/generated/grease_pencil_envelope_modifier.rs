@@ -38,12 +38,12 @@ impl<'py> GreasePencilEnvelopeModifier<'py> {
         self.bound().setattr("use_layer_pass_filter", v)
     }
     /// Layer pass filter.
-    pub fn get_layer_pass_filter(&self) -> PyResult<i64> {
+    pub fn get_layer_pass_filter(&self) -> PyResult<i32> {
         let x = self.bound().getattr("layer_pass_filter")?;
         x.extract()
     }
     /// Layer pass filter.
-    pub fn set_layer_pass_filter(&self, v: i64) -> PyResult<()> {
+    pub fn set_layer_pass_filter(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("layer_pass_filter", v)
     }
     /// Invert layer filter.
@@ -92,12 +92,12 @@ impl<'py> GreasePencilEnvelopeModifier<'py> {
         self.bound().setattr("use_material_pass_filter", v)
     }
     /// Material pass.
-    pub fn get_material_pass_filter(&self) -> PyResult<i64> {
+    pub fn get_material_pass_filter(&self) -> PyResult<i32> {
         let x = self.bound().getattr("material_pass_filter")?;
         x.extract()
     }
     /// Material pass.
-    pub fn set_material_pass_filter(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_pass_filter(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("material_pass_filter", v)
     }
     /// Invert material filter.
@@ -153,21 +153,21 @@ impl<'py> GreasePencilEnvelopeModifier<'py> {
         self.bound().setattr("mode", v)
     }
     /// The number of points to skip to create straight segments.
-    pub fn get_spread(&self) -> PyResult<i64> {
+    pub fn get_spread(&self) -> PyResult<i32> {
         let x = self.bound().getattr("spread")?;
         x.extract()
     }
     /// The number of points to skip to create straight segments.
-    pub fn set_spread(&self, v: i64) -> PyResult<()> {
+    pub fn set_spread(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("spread", v)
     }
     /// The material to use for the new strokes.
-    pub fn get_mat_nr(&self) -> PyResult<i64> {
+    pub fn get_mat_nr(&self) -> PyResult<i32> {
         let x = self.bound().getattr("mat_nr")?;
         x.extract()
     }
     /// The material to use for the new strokes.
-    pub fn set_mat_nr(&self, v: i64) -> PyResult<()> {
+    pub fn set_mat_nr(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("mat_nr", v)
     }
     /// Multiplier for the thickness of the new strokes.
@@ -189,12 +189,12 @@ impl<'py> GreasePencilEnvelopeModifier<'py> {
         self.bound().setattr("strength", v)
     }
     /// The number of generated segments to skip to reduce complexity.
-    pub fn get_skip(&self) -> PyResult<i64> {
+    pub fn get_skip(&self) -> PyResult<i32> {
         let x = self.bound().getattr("skip")?;
         x.extract()
     }
     /// The number of generated segments to skip to reduce complexity.
-    pub fn set_skip(&self, v: i64) -> PyResult<()> {
+    pub fn set_skip(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("skip", v)
     }
 }

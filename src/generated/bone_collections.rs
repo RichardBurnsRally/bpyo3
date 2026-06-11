@@ -28,12 +28,12 @@ impl<'py> BoneCollections<'py> {
         self.bound().setattr("active", v)
     }
     /// The index of the Armature's active bone collection; -1 when there is no active collection. Note that this is indexing the underlying array of bone collections, which may not be in the order you expect. Root collections are listed first, and siblings are always sequential. Apart from that, bone collections can be in any order, and thus incrementing or decrementing this index can make the active bone collection jump around in unexpected ways. For a more predictable interface, use ``active`` or ``active_name``..
-    pub fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
     /// The index of the Armature's active bone collection; -1 when there is no active collection. Note that this is indexing the underlying array of bone collections, which may not be in the order you expect. Root collections are listed first, and siblings are always sequential. Apart from that, bone collections can be in any order, and thus incrementing or decrementing this index can make the active bone collection jump around in unexpected ways. For a more predictable interface, use ``active`` or ``active_name``..
-    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
     /// The name of the Armature's active bone collection; empty when there is no active collection.
@@ -84,8 +84,8 @@ impl<'py> BoneCollections<'py> {
     /// Move a bone collection to a different position in the collection list. This can only be used to reorder siblings, and not to change parent-child relationships..
     pub fn move_(
         &self,
-        from_index: i64,
-        to_index: i64,
+        from_index: i32,
+        to_index: i32,
     ) -> PyResult<()>
     {
         let py = self.bound().py();

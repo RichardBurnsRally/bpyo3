@@ -74,18 +74,18 @@ impl<'py> ThemeWidgetColors<'py> {
     pub fn set_show_shaded(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_shaded", v)
     }
-    pub fn get_shadetop(&self) -> PyResult<i64> {
+    pub fn get_shadetop(&self) -> PyResult<i32> {
         let x = self.bound().getattr("shadetop")?;
         x.extract()
     }
-    pub fn set_shadetop(&self, v: i64) -> PyResult<()> {
+    pub fn set_shadetop(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("shadetop", v)
     }
-    pub fn get_shadedown(&self) -> PyResult<i64> {
+    pub fn get_shadedown(&self) -> PyResult<i32> {
         let x = self.bound().getattr("shadedown")?;
         x.extract()
     }
-    pub fn set_shadedown(&self, v: i64) -> PyResult<()> {
+    pub fn set_shadedown(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("shadedown", v)
     }
     /// Amount of edge rounding.

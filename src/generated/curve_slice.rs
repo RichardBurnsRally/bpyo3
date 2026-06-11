@@ -14,9 +14,9 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetCurveSliceTarget {
-    FirstPointIndex(Vec<i64>),
-    PointsLength(Vec<i64>),
-    Index(Vec<i64>),
+    FirstPointIndex(Vec<i32>),
+    PointsLength(Vec<i32>),
+    Index(Vec<i32>),
 }
 pub enum SetCurveSliceTarget {
 }
@@ -34,29 +34,29 @@ impl BpyPropCollectionTarget for GetCurveSliceTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FirstPointIndex(v) => TargetValues::I64(v.as_slice()),
-            Self::PointsLength(v) => TargetValues::I64(v.as_slice()),
-            Self::Index(v) => TargetValues::I64(v.as_slice()),
+            Self::FirstPointIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::PointsLength(v) => TargetValues::I32(v.as_slice()),
+            Self::Index(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FirstPointIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetCurveSliceTarget::FirstPointIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::PointsLength(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetCurveSliceTarget::PointsLength: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Index(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetCurveSliceTarget::Index: wrong value kind"));
                 };
                 *v = raw;
@@ -88,17 +88,17 @@ impl<'py> CurveSlice<'py> {
         x.extract()
     }
     /// The index of this curve's first control point.
-    pub fn get_first_point_index(&self) -> PyResult<i64> {
+    pub fn get_first_point_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("first_point_index")?;
         x.extract()
     }
     /// Number of control points in the curve.
-    pub fn get_points_length(&self) -> PyResult<i64> {
+    pub fn get_points_length(&self) -> PyResult<i32> {
         let x = self.bound().getattr("points_length")?;
         x.extract()
     }
     /// Index of this curve.
-    pub fn get_index(&self) -> PyResult<i64> {
+    pub fn get_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }

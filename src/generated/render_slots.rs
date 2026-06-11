@@ -19,12 +19,12 @@ bpy_struct!(
 );
 impl<'py> RenderSlots<'py> {
     /// Active render slot of the image.
-    pub fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
     /// Active render slot of the image.
-    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
     /// Active render slot of the image.

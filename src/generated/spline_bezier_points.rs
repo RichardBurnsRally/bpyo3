@@ -21,7 +21,7 @@ impl<'py> SplineBezierPoints<'py> {
     /// Add a number of points to this spline.
     pub fn add(
         &self,
-        count: i64,
+        count: i32,
     ) -> PyResult<()>
     {
         let py = self.bound().py();

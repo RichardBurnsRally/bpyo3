@@ -28,21 +28,21 @@ impl<'py> NodeClosureOutput<'py> {
         x.extract()
     }
     /// Index of the active item.
-    pub fn get_active_input_index(&self) -> PyResult<i64> {
+    pub fn get_active_input_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_input_index")?;
         x.extract()
     }
     /// Index of the active item.
-    pub fn set_active_input_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_input_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_input_index", v)
     }
     /// Index of the active item.
-    pub fn get_active_output_index(&self) -> PyResult<i64> {
+    pub fn get_active_output_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_output_index")?;
         x.extract()
     }
     /// Index of the active item.
-    pub fn set_active_output_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_output_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_output_index", v)
     }
     /// This zone defines a closure signature that should be used by other nodes.

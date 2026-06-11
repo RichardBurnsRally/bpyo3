@@ -30,30 +30,30 @@ impl<'py> NodeTreeInterfaceSocketIntPercentage<'py> {
         self.bound().setattr("subtype", v)
     }
     /// Input value used for unconnected socket.
-    pub fn get_default_value(&self) -> PyResult<i64> {
+    pub fn get_default_value(&self) -> PyResult<i32> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
     /// Input value used for unconnected socket.
-    pub fn set_default_value(&self, v: i64) -> PyResult<()> {
+    pub fn set_default_value(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }
     /// Minimum value.
-    pub fn get_min_value(&self) -> PyResult<i64> {
+    pub fn get_min_value(&self) -> PyResult<i32> {
         let x = self.bound().getattr("min_value")?;
         x.extract()
     }
     /// Minimum value.
-    pub fn set_min_value(&self, v: i64) -> PyResult<()> {
+    pub fn set_min_value(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("min_value", v)
     }
     /// Maximum value.
-    pub fn get_max_value(&self) -> PyResult<i64> {
+    pub fn get_max_value(&self) -> PyResult<i32> {
         let x = self.bound().getattr("max_value")?;
         x.extract()
     }
     /// Maximum value.
-    pub fn set_max_value(&self, v: i64) -> PyResult<()> {
+    pub fn set_max_value(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("max_value", v)
     }
     /// Draw interface socket settings.

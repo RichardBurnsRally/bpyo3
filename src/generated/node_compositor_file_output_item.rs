@@ -14,13 +14,13 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetNodeCompositorFileOutputItemTarget {
-    VectorSocketDimensions(Vec<i64>),
+    VectorSocketDimensions(Vec<i32>),
     Color(Vec<[f32; 4]>),
     OverrideNodeFormat(Vec<bool>),
     SaveAsRender(Vec<bool>),
 }
 pub enum SetNodeCompositorFileOutputItemTarget {
-    VectorSocketDimensions(Vec<i64>),
+    VectorSocketDimensions(Vec<i32>),
     OverrideNodeFormat(Vec<bool>),
     SaveAsRender(Vec<bool>),
 }
@@ -39,7 +39,7 @@ impl BpyPropCollectionTarget for GetNodeCompositorFileOutputItemTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::VectorSocketDimensions(v) => TargetValues::I64(v.as_slice()),
+            Self::VectorSocketDimensions(v) => TargetValues::I32(v.as_slice()),
             Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::OverrideNodeFormat(v) => TargetValues::Bool(v.as_slice()),
             Self::SaveAsRender(v) => TargetValues::Bool(v.as_slice()),
@@ -48,7 +48,7 @@ impl BpyPropCollectionTarget for GetNodeCompositorFileOutputItemTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::VectorSocketDimensions(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetNodeCompositorFileOutputItemTarget::VectorSocketDimensions: wrong value kind"));
                 };
                 *v = raw;
@@ -88,7 +88,7 @@ impl BpyPropCollectionTarget for SetNodeCompositorFileOutputItemTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::VectorSocketDimensions(v) => TargetValues::I64(v.as_slice()),
+            Self::VectorSocketDimensions(v) => TargetValues::I32(v.as_slice()),
             Self::OverrideNodeFormat(v) => TargetValues::Bool(v.as_slice()),
             Self::SaveAsRender(v) => TargetValues::Bool(v.as_slice()),
         }
@@ -96,7 +96,7 @@ impl BpyPropCollectionTarget for SetNodeCompositorFileOutputItemTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::VectorSocketDimensions(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetNodeCompositorFileOutputItemTarget::VectorSocketDimensions: wrong value kind"));
                 };
                 *v = raw;
@@ -139,12 +139,12 @@ impl<'py> NodeCompositorFileOutputItem<'py> {
         self.bound().setattr("socket_type", v)
     }
     /// Dimensions of the vector socket.
-    pub fn get_vector_socket_dimensions(&self) -> PyResult<i64> {
+    pub fn get_vector_socket_dimensions(&self) -> PyResult<i32> {
         let x = self.bound().getattr("vector_socket_dimensions")?;
         x.extract()
     }
     /// Dimensions of the vector socket.
-    pub fn set_vector_socket_dimensions(&self, v: i64) -> PyResult<()> {
+    pub fn set_vector_socket_dimensions(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("vector_socket_dimensions", v)
     }
     /// Color of the corresponding socket type in the node editor.

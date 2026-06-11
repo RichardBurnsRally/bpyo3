@@ -33,30 +33,30 @@ impl<'py> GeometryNodeForeachGeometryElementOutput<'py> {
         x.extract()
     }
     /// Index of the active item.
-    pub fn get_active_input_index(&self) -> PyResult<i64> {
+    pub fn get_active_input_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_input_index")?;
         x.extract()
     }
     /// Index of the active item.
-    pub fn set_active_input_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_input_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_input_index", v)
     }
     /// Index of the active item.
-    pub fn get_active_generation_index(&self) -> PyResult<i64> {
+    pub fn get_active_generation_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_generation_index")?;
         x.extract()
     }
     /// Index of the active item.
-    pub fn set_active_generation_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_generation_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_generation_index", v)
     }
     /// Index of the active item.
-    pub fn get_active_main_index(&self) -> PyResult<i64> {
+    pub fn get_active_main_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_main_index")?;
         x.extract()
     }
     /// Index of the active item.
-    pub fn set_active_main_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_main_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_main_index", v)
     }
     /// Geometry domain that is iterated over.
@@ -69,12 +69,12 @@ impl<'py> GeometryNodeForeachGeometryElementOutput<'py> {
         self.bound().setattr("domain", v)
     }
     /// Iteration index that is used by inspection features like the viewer node or socket inspection.
-    pub fn get_inspection_index(&self) -> PyResult<i64> {
+    pub fn get_inspection_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("inspection_index")?;
         x.extract()
     }
     /// Iteration index that is used by inspection features like the viewer node or socket inspection.
-    pub fn set_inspection_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_inspection_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("inspection_index", v)
     }
 }

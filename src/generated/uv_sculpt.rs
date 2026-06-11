@@ -17,11 +17,11 @@ bpy_struct!(
     UvSculpt, UvSculptPy, "UvSculpt"
 );
 impl<'py> UvSculpt<'py> {
-    pub fn get_size(&self) -> PyResult<i64> {
+    pub fn get_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
-    pub fn set_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
     pub fn get_strength(&self) -> PyResult<f32> {

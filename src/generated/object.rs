@@ -15,10 +15,10 @@ use super::*;
 
 pub enum GetObjectTarget {
     BoundBox(Vec<[[f32; 3]; 8]>),
-    ParentVertices(Vec<[i64; 3]>),
+    ParentVertices(Vec<[i32; 3]>),
     UseParentFinalIndices(Vec<bool>),
     UseCameraLockParent(Vec<bool>),
-    ActiveMaterialIndex(Vec<i64>),
+    ActiveMaterialIndex(Vec<i32>),
     Location(Vec<[f32; 3]>),
     RotationQuaternion(Vec<[f32; 4]>),
     RotationAxisAngle(Vec<[f32; 4]>),
@@ -45,7 +45,7 @@ pub enum GetObjectTarget {
     ShowEmptyImageOnlyAxisAligned(Vec<bool>),
     UseEmptyImageAlpha(Vec<bool>),
     AddRestPositionAttribute(Vec<bool>),
-    PassIndex(Vec<i64>),
+    PassIndex(Vec<i32>),
     Color(Vec<[f32; 4]>),
     UseSimulationCache(Vec<bool>),
     HideViewport(Vec<bool>),
@@ -80,7 +80,7 @@ pub enum GetObjectTarget {
     ShowInFront(Vec<bool>),
     ShowOnlyShapeKey(Vec<bool>),
     UseShapeKeyEditMode(Vec<bool>),
-    ActiveShapeKeyIndex(Vec<i64>),
+    ActiveShapeKeyIndex(Vec<i32>),
     UseDynamicTopologySculpting(Vec<bool>),
     IsFromInstancer(Vec<bool>),
     IsFromSet(Vec<bool>),
@@ -90,13 +90,13 @@ pub enum GetObjectTarget {
     ShadowTerminatorNormalOffset(Vec<f32>),
     ShadowTerminatorGeometryOffset(Vec<f32>),
     ShadowTerminatorShadingOffset(Vec<f32>),
-    ActiveSelectionSet(Vec<i64>),
+    ActiveSelectionSet(Vec<i32>),
 }
 pub enum SetObjectTarget {
-    ParentVertices(Vec<[i64; 3]>),
+    ParentVertices(Vec<[i32; 3]>),
     UseParentFinalIndices(Vec<bool>),
     UseCameraLockParent(Vec<bool>),
-    ActiveMaterialIndex(Vec<i64>),
+    ActiveMaterialIndex(Vec<i32>),
     Location(Vec<[f32; 3]>),
     RotationQuaternion(Vec<[f32; 4]>),
     RotationAxisAngle(Vec<[f32; 4]>),
@@ -123,7 +123,7 @@ pub enum SetObjectTarget {
     ShowEmptyImageOnlyAxisAligned(Vec<bool>),
     UseEmptyImageAlpha(Vec<bool>),
     AddRestPositionAttribute(Vec<bool>),
-    PassIndex(Vec<i64>),
+    PassIndex(Vec<i32>),
     Color(Vec<[f32; 4]>),
     UseSimulationCache(Vec<bool>),
     HideViewport(Vec<bool>),
@@ -157,14 +157,14 @@ pub enum SetObjectTarget {
     ShowInFront(Vec<bool>),
     ShowOnlyShapeKey(Vec<bool>),
     UseShapeKeyEditMode(Vec<bool>),
-    ActiveShapeKeyIndex(Vec<i64>),
+    ActiveShapeKeyIndex(Vec<i32>),
     UseMeshMirrorX(Vec<bool>),
     UseMeshMirrorY(Vec<bool>),
     UseMeshMirrorZ(Vec<bool>),
     ShadowTerminatorNormalOffset(Vec<f32>),
     ShadowTerminatorGeometryOffset(Vec<f32>),
     ShadowTerminatorShadingOffset(Vec<f32>),
-    ActiveSelectionSet(Vec<i64>),
+    ActiveSelectionSet(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for Object<'py> {
     type GetTarget = GetObjectTarget;
@@ -255,10 +255,10 @@ impl BpyPropCollectionTarget for GetObjectTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::BoundBox(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
-            Self::ParentVertices(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::ParentVertices(v) => TargetValues::I32(v.as_slice().as_flattened()),
             Self::UseParentFinalIndices(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCameraLockParent(v) => TargetValues::Bool(v.as_slice()),
-            Self::ActiveMaterialIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveMaterialIndex(v) => TargetValues::I32(v.as_slice()),
             Self::Location(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::RotationQuaternion(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::RotationAxisAngle(v) => TargetValues::F32(v.as_slice().as_flattened()),
@@ -285,7 +285,7 @@ impl BpyPropCollectionTarget for GetObjectTarget {
             Self::ShowEmptyImageOnlyAxisAligned(v) => TargetValues::Bool(v.as_slice()),
             Self::UseEmptyImageAlpha(v) => TargetValues::Bool(v.as_slice()),
             Self::AddRestPositionAttribute(v) => TargetValues::Bool(v.as_slice()),
-            Self::PassIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::PassIndex(v) => TargetValues::I32(v.as_slice()),
             Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::UseSimulationCache(v) => TargetValues::Bool(v.as_slice()),
             Self::HideViewport(v) => TargetValues::Bool(v.as_slice()),
@@ -320,7 +320,7 @@ impl BpyPropCollectionTarget for GetObjectTarget {
             Self::ShowInFront(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowOnlyShapeKey(v) => TargetValues::Bool(v.as_slice()),
             Self::UseShapeKeyEditMode(v) => TargetValues::Bool(v.as_slice()),
-            Self::ActiveShapeKeyIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveShapeKeyIndex(v) => TargetValues::I32(v.as_slice()),
             Self::UseDynamicTopologySculpting(v) => TargetValues::Bool(v.as_slice()),
             Self::IsFromInstancer(v) => TargetValues::Bool(v.as_slice()),
             Self::IsFromSet(v) => TargetValues::Bool(v.as_slice()),
@@ -330,7 +330,7 @@ impl BpyPropCollectionTarget for GetObjectTarget {
             Self::ShadowTerminatorNormalOffset(v) => TargetValues::F32(v.as_slice()),
             Self::ShadowTerminatorGeometryOffset(v) => TargetValues::F32(v.as_slice()),
             Self::ShadowTerminatorShadingOffset(v) => TargetValues::F32(v.as_slice()),
-            Self::ActiveSelectionSet(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveSelectionSet(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -344,7 +344,7 @@ impl BpyPropCollectionTarget for GetObjectTarget {
                 Ok(())
             },
             Self::ParentVertices(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::ParentVertices: wrong value kind"));
                 };
                 *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
@@ -365,7 +365,7 @@ impl BpyPropCollectionTarget for GetObjectTarget {
                 Ok(())
             },
             Self::ActiveMaterialIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::ActiveMaterialIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -558,7 +558,7 @@ impl BpyPropCollectionTarget for GetObjectTarget {
                 Ok(())
             },
             Self::PassIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::PassIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -803,7 +803,7 @@ impl BpyPropCollectionTarget for GetObjectTarget {
                 Ok(())
             },
             Self::ActiveShapeKeyIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::ActiveShapeKeyIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -873,7 +873,7 @@ impl BpyPropCollectionTarget for GetObjectTarget {
                 Ok(())
             },
             Self::ActiveSelectionSet(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::ActiveSelectionSet: wrong value kind"));
                 };
                 *v = raw;
@@ -961,10 +961,10 @@ impl BpyPropCollectionTarget for SetObjectTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ParentVertices(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::ParentVertices(v) => TargetValues::I32(v.as_slice().as_flattened()),
             Self::UseParentFinalIndices(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCameraLockParent(v) => TargetValues::Bool(v.as_slice()),
-            Self::ActiveMaterialIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveMaterialIndex(v) => TargetValues::I32(v.as_slice()),
             Self::Location(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::RotationQuaternion(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::RotationAxisAngle(v) => TargetValues::F32(v.as_slice().as_flattened()),
@@ -991,7 +991,7 @@ impl BpyPropCollectionTarget for SetObjectTarget {
             Self::ShowEmptyImageOnlyAxisAligned(v) => TargetValues::Bool(v.as_slice()),
             Self::UseEmptyImageAlpha(v) => TargetValues::Bool(v.as_slice()),
             Self::AddRestPositionAttribute(v) => TargetValues::Bool(v.as_slice()),
-            Self::PassIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::PassIndex(v) => TargetValues::I32(v.as_slice()),
             Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::UseSimulationCache(v) => TargetValues::Bool(v.as_slice()),
             Self::HideViewport(v) => TargetValues::Bool(v.as_slice()),
@@ -1025,20 +1025,20 @@ impl BpyPropCollectionTarget for SetObjectTarget {
             Self::ShowInFront(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowOnlyShapeKey(v) => TargetValues::Bool(v.as_slice()),
             Self::UseShapeKeyEditMode(v) => TargetValues::Bool(v.as_slice()),
-            Self::ActiveShapeKeyIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveShapeKeyIndex(v) => TargetValues::I32(v.as_slice()),
             Self::UseMeshMirrorX(v) => TargetValues::Bool(v.as_slice()),
             Self::UseMeshMirrorY(v) => TargetValues::Bool(v.as_slice()),
             Self::UseMeshMirrorZ(v) => TargetValues::Bool(v.as_slice()),
             Self::ShadowTerminatorNormalOffset(v) => TargetValues::F32(v.as_slice()),
             Self::ShadowTerminatorGeometryOffset(v) => TargetValues::F32(v.as_slice()),
             Self::ShadowTerminatorShadingOffset(v) => TargetValues::F32(v.as_slice()),
-            Self::ActiveSelectionSet(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveSelectionSet(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ParentVertices(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::ParentVertices: wrong value kind"));
                 };
                 *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
@@ -1059,7 +1059,7 @@ impl BpyPropCollectionTarget for SetObjectTarget {
                 Ok(())
             },
             Self::ActiveMaterialIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::ActiveMaterialIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -1252,7 +1252,7 @@ impl BpyPropCollectionTarget for SetObjectTarget {
                 Ok(())
             },
             Self::PassIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::PassIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -1490,7 +1490,7 @@ impl BpyPropCollectionTarget for SetObjectTarget {
                 Ok(())
             },
             Self::ActiveShapeKeyIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::ActiveShapeKeyIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -1539,7 +1539,7 @@ impl BpyPropCollectionTarget for SetObjectTarget {
                 Ok(())
             },
             Self::ActiveSelectionSet(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::ActiveSelectionSet: wrong value kind"));
                 };
                 *v = raw;
@@ -1601,12 +1601,12 @@ impl<'py> Object<'py> {
         self.bound().setattr("parent_type", v)
     }
     /// Indices of vertices in case of a vertex parenting relation.
-    pub fn get_parent_vertices(&self) -> PyResult<[i64; 3]> {
+    pub fn get_parent_vertices(&self) -> PyResult<[i32; 3]> {
         let x = self.bound().getattr("parent_vertices")?;
         x.extract()
     }
     /// Indices of vertices in case of a vertex parenting relation.
-    pub fn set_parent_vertices(&self, v: [i64; 3]) -> PyResult<()> {
+    pub fn set_parent_vertices(&self, v: [i32; 3]) -> PyResult<()> {
         self.bound().setattr("parent_vertices", v)
     }
     /// Name of parent bone in case of a bone parenting relation.
@@ -1669,12 +1669,12 @@ impl<'py> Object<'py> {
         self.bound().setattr("active_material", v)
     }
     /// Index of active material slot.
-    pub fn get_active_material_index(&self) -> PyResult<i64> {
+    pub fn get_active_material_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_material_index")?;
         x.extract()
     }
     /// Index of active material slot.
-    pub fn set_active_material_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_material_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_material_index", v)
     }
     /// Location of the object.
@@ -1976,12 +1976,12 @@ impl<'py> Object<'py> {
         self.bound().setattr("add_rest_position_attribute", v)
     }
     /// Index number for the "Object Index" render pass.
-    pub fn get_pass_index(&self) -> PyResult<i64> {
+    pub fn get_pass_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("pass_index")?;
         x.extract()
     }
     /// Index number for the "Object Index" render pass.
-    pub fn set_pass_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_pass_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("pass_index", v)
     }
     /// Object color and alpha, used when the Object Color mode is enabled.
@@ -2383,12 +2383,12 @@ impl<'py> Object<'py> {
         x.extract()
     }
     /// Current shape key index.
-    pub fn get_active_shape_key_index(&self) -> PyResult<i64> {
+    pub fn get_active_shape_key_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_shape_key_index")?;
         x.extract()
     }
     /// Current shape key index.
-    pub fn set_active_shape_key_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_shape_key_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_shape_key_index", v)
     }
     pub fn get_use_dynamic_topology_sculpting(&self) -> PyResult<bool> {
@@ -2522,12 +2522,12 @@ impl<'py> Object<'py> {
         x.extract()
     }
     /// Index of the currently active selection set.
-    pub fn get_active_selection_set(&self) -> PyResult<i64> {
+    pub fn get_active_selection_set(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_selection_set")?;
         x.extract()
     }
     /// Index of the currently active selection set.
-    pub fn set_active_selection_set(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_selection_set(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_selection_set", v)
     }
     /// Cycles object settings.
@@ -2738,8 +2738,8 @@ impl<'py> Object<'py> {
     pub fn calc_matrix_camera(
         &self,
         depsgraph: &Depsgraph<'py>,
-        x: Option<i64>,
-        y: Option<i64>,
+        x: Option<i32>,
+        y: Option<i32>,
         scale_x: Option<f32>,
         scale_y: Option<f32>,
     ) -> PyResult<([[f32; 4]; 4])>
@@ -2797,7 +2797,7 @@ impl<'py> Object<'py> {
     /// Convert displacement vector from non-deformed object space to deformed object space.
     pub fn crazyspace_displacement_to_deformed(
         &self,
-        vertex_index: Option<i64>,
+        vertex_index: Option<i32>,
         displacement: Option<[f32; 3]>,
     ) -> PyResult<([f32; 3])>
     {
@@ -2817,7 +2817,7 @@ impl<'py> Object<'py> {
     /// Free evaluated state of crazyspace.
     pub fn crazyspace_displacement_to_original(
         &self,
-        vertex_index: Option<i64>,
+        vertex_index: Option<i32>,
         displacement: Option<[f32; 3]>,
     ) -> PyResult<([f32; 3])>
     {
@@ -2967,7 +2967,7 @@ impl<'py> Object<'py> {
         direction: [f32; 3],
         distance: Option<f32>,
         depsgraph: Option<&Depsgraph<'py>>,
-    ) -> PyResult<(bool, [f32; 3], [f32; 3], i64)>
+    ) -> PyResult<(bool, [f32; 3], [f32; 3], i32)>
     {
         let py = self.bound().py();
         let args = (
@@ -2990,7 +2990,7 @@ impl<'py> Object<'py> {
         origin: [f32; 3],
         distance: Option<f32>,
         depsgraph: Option<&Depsgraph<'py>>,
-    ) -> PyResult<(bool, [f32; 3], [f32; 3], i64)>
+    ) -> PyResult<(bool, [f32; 3], [f32; 3], i32)>
     {
         let py = self.bound().py();
         let args = (

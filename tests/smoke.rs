@@ -131,7 +131,7 @@ fn run(py: Python<'_>) -> PyResult<()> {
     let GetMeshVertexTarget::Index(indices) = target else {
         unreachable!()
     };
-    assert_eq!(indices, (0..8).collect::<Vec<i64>>());
+    assert_eq!(indices, (0..8).collect::<Vec<i32>>());
     let pattern: Vec<bool> = (0..8).map(|i| i % 2 == 0).collect();
     vertices.foreach_set(SetMeshVertexTarget::Select(pattern.clone()))?;
     let mut target = GetMeshVertexTarget::Select(vec![false; n]);

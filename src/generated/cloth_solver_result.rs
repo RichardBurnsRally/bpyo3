@@ -39,12 +39,12 @@ impl<'py> ClothSolverResult<'py> {
         x.extract()
     }
     /// Maximum iterations during substeps.
-    pub fn get_max_iterations(&self) -> PyResult<i64> {
+    pub fn get_max_iterations(&self) -> PyResult<i32> {
         let x = self.bound().getattr("max_iterations")?;
         x.extract()
     }
     /// Minimum iterations during substeps.
-    pub fn get_min_iterations(&self) -> PyResult<i64> {
+    pub fn get_min_iterations(&self) -> PyResult<i32> {
         let x = self.bound().getattr("min_iterations")?;
         x.extract()
     }

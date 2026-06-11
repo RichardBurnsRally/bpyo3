@@ -20,35 +20,35 @@ pub enum GetImageTarget {
     IsStereo3D(Vec<bool>),
     IsMultiview(Vec<bool>),
     IsDirty(Vec<bool>),
-    GeneratedWidth(Vec<i64>),
-    GeneratedHeight(Vec<i64>),
+    GeneratedWidth(Vec<i32>),
+    GeneratedHeight(Vec<i32>),
     UseGeneratedFloat(Vec<bool>),
     GeneratedColor(Vec<[f32; 4]>),
     DisplayAspect(Vec<[f32; 2]>),
     HasData(Vec<bool>),
-    Depth(Vec<i64>),
-    Size(Vec<[i64; 2]>),
+    Depth(Vec<i32>),
+    Size(Vec<[i32; 2]>),
     Resolution(Vec<[f32; 2]>),
-    FrameDuration(Vec<i64>),
+    FrameDuration(Vec<i32>),
     Pixels(Vec<f32>),
-    Channels(Vec<i64>),
+    Channels(Vec<i32>),
     IsFloat(Vec<bool>),
     UseHalfPrecision(Vec<bool>),
-    SeamMargin(Vec<i64>),
+    SeamMargin(Vec<i32>),
 }
 pub enum SetImageTarget {
     UseViewAsRender(Vec<bool>),
     UseDeinterlace(Vec<bool>),
     UseMultiview(Vec<bool>),
-    GeneratedWidth(Vec<i64>),
-    GeneratedHeight(Vec<i64>),
+    GeneratedWidth(Vec<i32>),
+    GeneratedHeight(Vec<i32>),
     UseGeneratedFloat(Vec<bool>),
     GeneratedColor(Vec<[f32; 4]>),
     DisplayAspect(Vec<[f32; 2]>),
     Resolution(Vec<[f32; 2]>),
     Pixels(Vec<f32>),
     UseHalfPrecision(Vec<bool>),
-    SeamMargin(Vec<i64>),
+    SeamMargin(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for Image<'py> {
     type GetTarget = GetImageTarget;
@@ -88,21 +88,21 @@ impl BpyPropCollectionTarget for GetImageTarget {
             Self::IsStereo3D(v) => TargetValues::Bool(v.as_slice()),
             Self::IsMultiview(v) => TargetValues::Bool(v.as_slice()),
             Self::IsDirty(v) => TargetValues::Bool(v.as_slice()),
-            Self::GeneratedWidth(v) => TargetValues::I64(v.as_slice()),
-            Self::GeneratedHeight(v) => TargetValues::I64(v.as_slice()),
+            Self::GeneratedWidth(v) => TargetValues::I32(v.as_slice()),
+            Self::GeneratedHeight(v) => TargetValues::I32(v.as_slice()),
             Self::UseGeneratedFloat(v) => TargetValues::Bool(v.as_slice()),
             Self::GeneratedColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::DisplayAspect(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::HasData(v) => TargetValues::Bool(v.as_slice()),
-            Self::Depth(v) => TargetValues::I64(v.as_slice()),
-            Self::Size(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::Depth(v) => TargetValues::I32(v.as_slice()),
+            Self::Size(v) => TargetValues::I32(v.as_slice().as_flattened()),
             Self::Resolution(v) => TargetValues::F32(v.as_slice().as_flattened()),
-            Self::FrameDuration(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameDuration(v) => TargetValues::I32(v.as_slice()),
             Self::Pixels(v) => TargetValues::F32(v.as_slice()),
-            Self::Channels(v) => TargetValues::I64(v.as_slice()),
+            Self::Channels(v) => TargetValues::I32(v.as_slice()),
             Self::IsFloat(v) => TargetValues::Bool(v.as_slice()),
             Self::UseHalfPrecision(v) => TargetValues::Bool(v.as_slice()),
-            Self::SeamMargin(v) => TargetValues::I64(v.as_slice()),
+            Self::SeamMargin(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -150,14 +150,14 @@ impl BpyPropCollectionTarget for GetImageTarget {
                 Ok(())
             },
             Self::GeneratedWidth(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetImageTarget::GeneratedWidth: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::GeneratedHeight(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetImageTarget::GeneratedHeight: wrong value kind"));
                 };
                 *v = raw;
@@ -192,14 +192,14 @@ impl BpyPropCollectionTarget for GetImageTarget {
                 Ok(())
             },
             Self::Depth(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetImageTarget::Depth: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Size(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetImageTarget::Size: wrong value kind"));
                 };
                 *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
@@ -213,7 +213,7 @@ impl BpyPropCollectionTarget for GetImageTarget {
                 Ok(())
             },
             Self::FrameDuration(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetImageTarget::FrameDuration: wrong value kind"));
                 };
                 *v = raw;
@@ -227,7 +227,7 @@ impl BpyPropCollectionTarget for GetImageTarget {
                 Ok(())
             },
             Self::Channels(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetImageTarget::Channels: wrong value kind"));
                 };
                 *v = raw;
@@ -248,7 +248,7 @@ impl BpyPropCollectionTarget for GetImageTarget {
                 Ok(())
             },
             Self::SeamMargin(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetImageTarget::SeamMargin: wrong value kind"));
                 };
                 *v = raw;
@@ -279,15 +279,15 @@ impl BpyPropCollectionTarget for SetImageTarget {
             Self::UseViewAsRender(v) => TargetValues::Bool(v.as_slice()),
             Self::UseDeinterlace(v) => TargetValues::Bool(v.as_slice()),
             Self::UseMultiview(v) => TargetValues::Bool(v.as_slice()),
-            Self::GeneratedWidth(v) => TargetValues::I64(v.as_slice()),
-            Self::GeneratedHeight(v) => TargetValues::I64(v.as_slice()),
+            Self::GeneratedWidth(v) => TargetValues::I32(v.as_slice()),
+            Self::GeneratedHeight(v) => TargetValues::I32(v.as_slice()),
             Self::UseGeneratedFloat(v) => TargetValues::Bool(v.as_slice()),
             Self::GeneratedColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::DisplayAspect(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Resolution(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Pixels(v) => TargetValues::F32(v.as_slice()),
             Self::UseHalfPrecision(v) => TargetValues::Bool(v.as_slice()),
-            Self::SeamMargin(v) => TargetValues::I64(v.as_slice()),
+            Self::SeamMargin(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -314,14 +314,14 @@ impl BpyPropCollectionTarget for SetImageTarget {
                 Ok(())
             },
             Self::GeneratedWidth(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetImageTarget::GeneratedWidth: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::GeneratedHeight(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetImageTarget::GeneratedHeight: wrong value kind"));
                 };
                 *v = raw;
@@ -370,7 +370,7 @@ impl BpyPropCollectionTarget for SetImageTarget {
                 Ok(())
             },
             Self::SeamMargin(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetImageTarget::SeamMargin: wrong value kind"));
                 };
                 *v = raw;
@@ -492,21 +492,21 @@ impl<'py> Image<'py> {
         self.bound().setattr("generated_type", v)
     }
     /// Generated image width.
-    pub fn get_generated_width(&self) -> PyResult<i64> {
+    pub fn get_generated_width(&self) -> PyResult<i32> {
         let x = self.bound().getattr("generated_width")?;
         x.extract()
     }
     /// Generated image width.
-    pub fn set_generated_width(&self, v: i64) -> PyResult<()> {
+    pub fn set_generated_width(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("generated_width", v)
     }
     /// Generated image height.
-    pub fn get_generated_height(&self) -> PyResult<i64> {
+    pub fn get_generated_height(&self) -> PyResult<i32> {
         let x = self.bound().getattr("generated_height")?;
         x.extract()
     }
     /// Generated image height.
-    pub fn set_generated_height(&self, v: i64) -> PyResult<()> {
+    pub fn set_generated_height(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("generated_height", v)
     }
     /// Generate floating-point buffer.
@@ -552,12 +552,12 @@ impl<'py> Image<'py> {
         x.extract()
     }
     /// Image bit depth.
-    pub fn get_depth(&self) -> PyResult<i64> {
+    pub fn get_depth(&self) -> PyResult<i32> {
         let x = self.bound().getattr("depth")?;
         x.extract()
     }
     /// Width and height of the image buffer in pixels, zero when image data cannot be loaded.
-    pub fn get_size(&self) -> PyResult<[i64; 2]> {
+    pub fn get_size(&self) -> PyResult<[i32; 2]> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
@@ -571,7 +571,7 @@ impl<'py> Image<'py> {
         self.bound().setattr("resolution", v)
     }
     /// Duration (in frames) of the image (1 when not a video/sequence).
-    pub fn get_frame_duration(&self) -> PyResult<i64> {
+    pub fn get_frame_duration(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_duration")?;
         x.extract()
     }
@@ -585,7 +585,7 @@ impl<'py> Image<'py> {
         self.bound().setattr("pixels", v)
     }
     /// Number of channels in pixels buffer.
-    pub fn get_channels(&self) -> PyResult<i64> {
+    pub fn get_channels(&self) -> PyResult<i32> {
         let x = self.bound().getattr("channels")?;
         x.extract()
     }
@@ -621,12 +621,12 @@ impl<'py> Image<'py> {
         self.bound().setattr("use_half_precision", v)
     }
     /// Margin to take into account when fixing UV seams during painting. Higher number would improve seam-fixes for mipmaps, but decreases performance..
-    pub fn get_seam_margin(&self) -> PyResult<i64> {
+    pub fn get_seam_margin(&self) -> PyResult<i32> {
         let x = self.bound().getattr("seam_margin")?;
         x.extract()
     }
     /// Margin to take into account when fixing UV seams during painting. Higher number would improve seam-fixes for mipmaps, but decreases performance..
-    pub fn set_seam_margin(&self, v: i64) -> PyResult<()> {
+    pub fn set_seam_margin(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("seam_margin", v)
     }
     /// Mode to load image views.
@@ -651,7 +651,7 @@ impl<'py> Image<'py> {
         &self,
         filepath: &str,
         scene: Option<&Scene<'py>>,
-        quality: Option<i64>,
+        quality: Option<i32>,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -672,7 +672,7 @@ impl<'py> Image<'py> {
     pub fn save(
         &self,
         filepath: Option<&str>,
-        quality: Option<i64>,
+        quality: Option<i32>,
         save_copy: Option<bool>,
     ) -> PyResult<()>
     {
@@ -696,7 +696,7 @@ impl<'py> Image<'py> {
     pub fn pack(
         &self,
         data: Option<&str>,
-        data_len: Option<i64>,
+        data_len: Option<i32>,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -753,10 +753,10 @@ impl<'py> Image<'py> {
     /// Scale the buffer of the image, in pixels.
     pub fn scale(
         &self,
-        width: i64,
-        height: i64,
-        frame: Option<i64>,
-        tile_index: Option<i64>,
+        width: i32,
+        height: i32,
+        frame: Option<i32>,
+        tile_index: Option<i32>,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -777,10 +777,10 @@ impl<'py> Image<'py> {
     /// Delay the image from being cleaned from the cache due inactivity.
     pub fn gl_touch(
         &self,
-        frame: Option<i64>,
-        layer_index: Option<i64>,
-        pass_index: Option<i64>,
-    ) -> PyResult<(i64)>
+        frame: Option<i32>,
+        layer_index: Option<i32>,
+        pass_index: Option<i32>,
+    ) -> PyResult<(i32)>
     {
         let py = self.bound().py();
         let args = (
@@ -801,10 +801,10 @@ impl<'py> Image<'py> {
     /// Load the image into an OpenGL texture. On success, image.bindcode will contain the OpenGL texture bindcode. Colors read from the texture will be in scene linear color space and have premultiplied or straight alpha matching the image alpha mode..
     pub fn gl_load(
         &self,
-        frame: Option<i64>,
-        layer_index: Option<i64>,
-        pass_index: Option<i64>,
-    ) -> PyResult<(i64)>
+        frame: Option<i32>,
+        layer_index: Option<i32>,
+        pass_index: Option<i32>,
+    ) -> PyResult<(i32)>
     {
         let py = self.bound().py();
         let args = (

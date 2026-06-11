@@ -31,12 +31,12 @@ impl<'py> AttributeGroupMesh<'py> {
         self.bound().setattr("active", v.map(|x| x.bound()))
     }
     /// Active attribute index or -1 when none are active.
-    pub fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
     /// Active attribute index or -1 when none are active.
-    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
     /// Active color attribute for display and editing.
@@ -52,21 +52,21 @@ impl<'py> AttributeGroupMesh<'py> {
         self.bound().setattr("active_color", v.map(|x| x.bound()))
     }
     /// Active color attribute index.
-    pub fn get_active_color_index(&self) -> PyResult<i64> {
+    pub fn get_active_color_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_color_index")?;
         x.extract()
     }
     /// Active color attribute index.
-    pub fn set_active_color_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_color_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_color_index", v)
     }
     /// The index of the color attribute used as a fallback for rendering.
-    pub fn get_render_color_index(&self) -> PyResult<i64> {
+    pub fn get_render_color_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("render_color_index")?;
         x.extract()
     }
     /// The index of the color attribute used as a fallback for rendering.
-    pub fn set_render_color_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_render_color_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("render_color_index", v)
     }
     /// The name of the default color attribute used as a fallback for rendering.
@@ -124,7 +124,7 @@ impl<'py> AttributeGroupMesh<'py> {
     pub fn domain_size(
         &self,
         domain: AttributeDomainItems,
-    ) -> PyResult<(i64)>
+    ) -> PyResult<(i32)>
     {
         let py = self.bound().py();
         let args = (

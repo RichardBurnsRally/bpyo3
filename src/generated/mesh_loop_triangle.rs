@@ -14,14 +14,14 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetMeshLoopTriangleTarget {
-    Vertices(Vec<[i64; 3]>),
-    Loops(Vec<[i64; 3]>),
-    PolygonIndex(Vec<i64>),
+    Vertices(Vec<[i32; 3]>),
+    Loops(Vec<[i32; 3]>),
+    PolygonIndex(Vec<i32>),
     Normal(Vec<[f32; 3]>),
     SplitNormals(Vec<[[f32; 3]; 3]>),
     Area(Vec<f32>),
-    Index(Vec<i64>),
-    MaterialIndex(Vec<i64>),
+    Index(Vec<i32>),
+    MaterialIndex(Vec<i32>),
     UseSmooth(Vec<bool>),
 }
 pub enum SetMeshLoopTriangleTarget {
@@ -46,35 +46,35 @@ impl BpyPropCollectionTarget for GetMeshLoopTriangleTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Vertices(v) => TargetValues::I64(v.as_slice().as_flattened()),
-            Self::Loops(v) => TargetValues::I64(v.as_slice().as_flattened()),
-            Self::PolygonIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::Vertices(v) => TargetValues::I32(v.as_slice().as_flattened()),
+            Self::Loops(v) => TargetValues::I32(v.as_slice().as_flattened()),
+            Self::PolygonIndex(v) => TargetValues::I32(v.as_slice()),
             Self::Normal(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::SplitNormals(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
             Self::Area(v) => TargetValues::F32(v.as_slice()),
-            Self::Index(v) => TargetValues::I64(v.as_slice()),
-            Self::MaterialIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::Index(v) => TargetValues::I32(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::I32(v.as_slice()),
             Self::UseSmooth(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Vertices(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshLoopTriangleTarget::Vertices: wrong value kind"));
                 };
                 *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::Loops(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshLoopTriangleTarget::Loops: wrong value kind"));
                 };
                 *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::PolygonIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshLoopTriangleTarget::PolygonIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -103,14 +103,14 @@ impl BpyPropCollectionTarget for GetMeshLoopTriangleTarget {
                 Ok(())
             },
             Self::Index(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshLoopTriangleTarget::Index: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshLoopTriangleTarget::MaterialIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -144,17 +144,17 @@ bpy_struct!(
 );
 impl<'py> MeshLoopTriangle<'py> {
     /// Indices of triangle vertices.
-    pub fn get_vertices(&self) -> PyResult<[i64; 3]> {
+    pub fn get_vertices(&self) -> PyResult<[i32; 3]> {
         let x = self.bound().getattr("vertices")?;
         x.extract()
     }
     /// Indices of mesh loops that make up the triangle.
-    pub fn get_loops(&self) -> PyResult<[i64; 3]> {
+    pub fn get_loops(&self) -> PyResult<[i32; 3]> {
         let x = self.bound().getattr("loops")?;
         x.extract()
     }
     /// Index of mesh face that the triangle is a part of.
-    pub fn get_polygon_index(&self) -> PyResult<i64> {
+    pub fn get_polygon_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("polygon_index")?;
         x.extract()
     }
@@ -174,12 +174,12 @@ impl<'py> MeshLoopTriangle<'py> {
         x.extract()
     }
     /// Index of this loop triangle.
-    pub fn get_index(&self) -> PyResult<i64> {
+    pub fn get_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }
     /// Material slot index of this triangle.
-    pub fn get_material_index(&self) -> PyResult<i64> {
+    pub fn get_material_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("material_index")?;
         x.extract()
     }

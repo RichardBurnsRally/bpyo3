@@ -31,12 +31,12 @@ impl<'py> AttributeGroupGreasePencil<'py> {
         self.bound().setattr("active", v.map(|x| x.bound()))
     }
     /// Active attribute index or -1 when none are active.
-    pub fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
     /// Active attribute index or -1 when none are active.
-    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
     /// Add attribute to geometry.
@@ -76,7 +76,7 @@ impl<'py> AttributeGroupGreasePencil<'py> {
     pub fn domain_size(
         &self,
         domain: AttributeDomainItems,
-    ) -> PyResult<(i64)>
+    ) -> PyResult<(i32)>
     {
         let py = self.bound().py();
         let args = (

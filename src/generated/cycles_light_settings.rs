@@ -19,12 +19,12 @@ bpy_struct!(
 impl<'py> IsPropertyGroup<'py> for CyclesLightSettings<'py> {}
 impl<'py> CyclesLightSettings<'py> {
     /// Maximum number of bounces the light will contribute to the render.
-    pub fn get_max_bounces(&self) -> PyResult<i64> {
+    pub fn get_max_bounces(&self) -> PyResult<i32> {
         let x = self.bound().getattr("max_bounces")?;
         x.extract()
     }
     /// Maximum number of bounces the light will contribute to the render.
-    pub fn set_max_bounces(&self, v: i64) -> PyResult<()> {
+    pub fn set_max_bounces(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("max_bounces", v)
     }
     /// Use multiple importance sampling for the light, reduces noise for area lights and sharp glossy materials.

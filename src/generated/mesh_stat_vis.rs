@@ -70,12 +70,12 @@ impl<'py> MeshStatVis<'py> {
         self.bound().setattr("thickness_max", v)
     }
     /// Number of samples to test per face.
-    pub fn get_thickness_samples(&self) -> PyResult<i64> {
+    pub fn get_thickness_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("thickness_samples")?;
         x.extract()
     }
     /// Number of samples to test per face.
-    pub fn set_thickness_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_thickness_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("thickness_samples", v)
     }
     /// Minimum angle to display.

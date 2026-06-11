@@ -15,8 +15,8 @@ use super::*;
 
 pub enum GetGreasePencilTarget {
     UseAutolockLayers(Vec<bool>),
-    GhostBeforeRange(Vec<i64>),
-    GhostAfterRange(Vec<i64>),
+    GhostBeforeRange(Vec<i32>),
+    GhostAfterRange(Vec<i32>),
     UseGhostCustomColors(Vec<bool>),
     BeforeColor(Vec<[f32; 3]>),
     AfterColor(Vec<[f32; 3]>),
@@ -26,8 +26,8 @@ pub enum GetGreasePencilTarget {
 }
 pub enum SetGreasePencilTarget {
     UseAutolockLayers(Vec<bool>),
-    GhostBeforeRange(Vec<i64>),
-    GhostAfterRange(Vec<i64>),
+    GhostBeforeRange(Vec<i32>),
+    GhostAfterRange(Vec<i32>),
     UseGhostCustomColors(Vec<bool>),
     BeforeColor(Vec<[f32; 3]>),
     AfterColor(Vec<[f32; 3]>),
@@ -56,8 +56,8 @@ impl BpyPropCollectionTarget for GetGreasePencilTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::UseAutolockLayers(v) => TargetValues::Bool(v.as_slice()),
-            Self::GhostBeforeRange(v) => TargetValues::I64(v.as_slice()),
-            Self::GhostAfterRange(v) => TargetValues::I64(v.as_slice()),
+            Self::GhostBeforeRange(v) => TargetValues::I32(v.as_slice()),
+            Self::GhostAfterRange(v) => TargetValues::I32(v.as_slice()),
             Self::UseGhostCustomColors(v) => TargetValues::Bool(v.as_slice()),
             Self::BeforeColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::AfterColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
@@ -76,14 +76,14 @@ impl BpyPropCollectionTarget for GetGreasePencilTarget {
                 Ok(())
             },
             Self::GhostBeforeRange(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetGreasePencilTarget::GhostBeforeRange: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::GhostAfterRange(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetGreasePencilTarget::GhostAfterRange: wrong value kind"));
                 };
                 *v = raw;
@@ -151,8 +151,8 @@ impl BpyPropCollectionTarget for SetGreasePencilTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::UseAutolockLayers(v) => TargetValues::Bool(v.as_slice()),
-            Self::GhostBeforeRange(v) => TargetValues::I64(v.as_slice()),
-            Self::GhostAfterRange(v) => TargetValues::I64(v.as_slice()),
+            Self::GhostBeforeRange(v) => TargetValues::I32(v.as_slice()),
+            Self::GhostAfterRange(v) => TargetValues::I32(v.as_slice()),
             Self::UseGhostCustomColors(v) => TargetValues::Bool(v.as_slice()),
             Self::BeforeColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::AfterColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
@@ -171,14 +171,14 @@ impl BpyPropCollectionTarget for SetGreasePencilTarget {
                 Ok(())
             },
             Self::GhostBeforeRange(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetGreasePencilTarget::GhostBeforeRange: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::GhostAfterRange(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetGreasePencilTarget::GhostAfterRange: wrong value kind"));
                 };
                 *v = raw;
@@ -287,21 +287,21 @@ impl<'py> GreasePencil<'py> {
         self.bound().setattr("stroke_depth_order", v)
     }
     /// Maximum number of frames to show before current frame (0 = don't show any frames before current).
-    pub fn get_ghost_before_range(&self) -> PyResult<i64> {
+    pub fn get_ghost_before_range(&self) -> PyResult<i32> {
         let x = self.bound().getattr("ghost_before_range")?;
         x.extract()
     }
     /// Maximum number of frames to show before current frame (0 = don't show any frames before current).
-    pub fn set_ghost_before_range(&self, v: i64) -> PyResult<()> {
+    pub fn set_ghost_before_range(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("ghost_before_range", v)
     }
     /// Maximum number of frames to show after current frame (0 = don't show any frames after current).
-    pub fn get_ghost_after_range(&self) -> PyResult<i64> {
+    pub fn get_ghost_after_range(&self) -> PyResult<i32> {
         let x = self.bound().getattr("ghost_after_range")?;
         x.extract()
     }
     /// Maximum number of frames to show after current frame (0 = don't show any frames after current).
-    pub fn set_ghost_after_range(&self, v: i64) -> PyResult<()> {
+    pub fn set_ghost_after_range(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("ghost_after_range", v)
     }
     /// Use custom colors for ghost frames.

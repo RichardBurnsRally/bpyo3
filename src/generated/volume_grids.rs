@@ -19,12 +19,12 @@ bpy_struct!(
 );
 impl<'py> VolumeGrids<'py> {
     /// Index of active volume grid.
-    pub fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
     /// Index of active volume grid.
-    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
     /// If loading grids failed, error message with details.
@@ -38,7 +38,7 @@ impl<'py> VolumeGrids<'py> {
         x.extract()
     }
     /// Frame number that volume grids will be loaded at, based on scene time and volume parameters.
-    pub fn get_frame(&self) -> PyResult<i64> {
+    pub fn get_frame(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame")?;
         x.extract()
     }

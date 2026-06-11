@@ -19,7 +19,7 @@ pub enum GetCacheFileTarget {
     Frame(Vec<f32>),
     FrameOffset(Vec<f32>),
     Scale(Vec<f32>),
-    ActiveIndex(Vec<i64>),
+    ActiveIndex(Vec<i32>),
 }
 pub enum SetCacheFileTarget {
     IsSequence(Vec<bool>),
@@ -27,7 +27,7 @@ pub enum SetCacheFileTarget {
     Frame(Vec<f32>),
     FrameOffset(Vec<f32>),
     Scale(Vec<f32>),
-    ActiveIndex(Vec<i64>),
+    ActiveIndex(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for CacheFile<'py> {
     type GetTarget = GetCacheFileTarget;
@@ -51,7 +51,7 @@ impl BpyPropCollectionTarget for GetCacheFileTarget {
             Self::Frame(v) => TargetValues::F32(v.as_slice()),
             Self::FrameOffset(v) => TargetValues::F32(v.as_slice()),
             Self::Scale(v) => TargetValues::F32(v.as_slice()),
-            Self::ActiveIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveIndex(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -92,7 +92,7 @@ impl BpyPropCollectionTarget for GetCacheFileTarget {
                 Ok(())
             },
             Self::ActiveIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetCacheFileTarget::ActiveIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -119,7 +119,7 @@ impl BpyPropCollectionTarget for SetCacheFileTarget {
             Self::Frame(v) => TargetValues::F32(v.as_slice()),
             Self::FrameOffset(v) => TargetValues::F32(v.as_slice()),
             Self::Scale(v) => TargetValues::F32(v.as_slice()),
-            Self::ActiveIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveIndex(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -160,7 +160,7 @@ impl BpyPropCollectionTarget for SetCacheFileTarget {
                 Ok(())
             },
             Self::ActiveIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetCacheFileTarget::ActiveIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -271,11 +271,11 @@ impl<'py> CacheFile<'py> {
         let x = self.bound().getattr("layers")?;
         x.extract()
     }
-    pub fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
-    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
     /// Animation data for this data-block.

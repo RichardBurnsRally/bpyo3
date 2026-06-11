@@ -19,12 +19,12 @@ bpy_struct!(
 );
 impl<'py> AnnotationLayers<'py> {
     /// Index of active annotation layer.
-    pub fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
     /// Index of active annotation layer.
-    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
     /// Note/Layer to add annotation strokes to.

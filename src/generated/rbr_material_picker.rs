@@ -25,11 +25,11 @@ impl<'py> RBRMaterialPicker<'py> {
     pub fn set_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("alpha", v)
     }
-    pub fn get_material_id(&self) -> PyResult<i64> {
+    pub fn get_material_id(&self) -> PyResult<i32> {
         let x = self.bound().getattr("material_id")?;
         x.extract()
     }
-    pub fn set_material_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_id(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("material_id", v)
     }
     pub fn get_category(&self) -> PyResult<RBRMaterialPickerCategory> {

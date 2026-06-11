@@ -19,12 +19,12 @@ bpy_struct!(
 impl<'py> IsModifier<'py> for WeightedNormalModifier<'py> {}
 impl<'py> WeightedNormalModifier<'py> {
     /// Corrective factor applied to faces' weights, 50 is neutral, lower values increase weight of weak faces, higher values increase weight of strong faces.
-    pub fn get_weight(&self) -> PyResult<i64> {
+    pub fn get_weight(&self) -> PyResult<i32> {
         let x = self.bound().getattr("weight")?;
         x.extract()
     }
     /// Corrective factor applied to faces' weights, 50 is neutral, lower values increase weight of weak faces, higher values increase weight of strong faces.
-    pub fn set_weight(&self, v: i64) -> PyResult<()> {
+    pub fn set_weight(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("weight", v)
     }
     /// Weighted vertex normal mode to use.

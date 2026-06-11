@@ -87,7 +87,7 @@ impl<'py> CurveProfile<'py> {
     /// Set the number of display segments and fill tables.
     pub fn initialize(
         &self,
-        totsegments: i64,
+        totsegments: i32,
     ) -> PyResult<()>
     {
         let py = self.bound().py();

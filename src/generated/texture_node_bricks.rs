@@ -30,12 +30,12 @@ impl<'py> TextureNodeBricks<'py> {
         self.bound().setattr("offset", v)
     }
     /// Offset every N rows.
-    pub fn get_offset_frequency(&self) -> PyResult<i64> {
+    pub fn get_offset_frequency(&self) -> PyResult<i32> {
         let x = self.bound().getattr("offset_frequency")?;
         x.extract()
     }
     /// Offset every N rows.
-    pub fn set_offset_frequency(&self, v: i64) -> PyResult<()> {
+    pub fn set_offset_frequency(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("offset_frequency", v)
     }
     /// Factor to adjust the brick's width for particular rows determined by the Offset Frequency.
@@ -48,12 +48,12 @@ impl<'py> TextureNodeBricks<'py> {
         self.bound().setattr("squash", v)
     }
     /// Squash every N rows.
-    pub fn get_squash_frequency(&self) -> PyResult<i64> {
+    pub fn get_squash_frequency(&self) -> PyResult<i32> {
         let x = self.bound().getattr("squash_frequency")?;
         x.extract()
     }
     /// Squash every N rows.
-    pub fn set_squash_frequency(&self, v: i64) -> PyResult<()> {
+    pub fn set_squash_frequency(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("squash_frequency", v)
     }
 }

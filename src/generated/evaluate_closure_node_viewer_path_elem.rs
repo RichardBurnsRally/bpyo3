@@ -18,18 +18,18 @@ bpy_struct!(
 );
 impl<'py> IsViewerPathElem<'py> for EvaluateClosureNodeViewerPathElem<'py> {}
 impl<'py> EvaluateClosureNodeViewerPathElem<'py> {
-    pub fn get_evaluate_node_id(&self) -> PyResult<i64> {
+    pub fn get_evaluate_node_id(&self) -> PyResult<i32> {
         let x = self.bound().getattr("evaluate_node_id")?;
         x.extract()
     }
-    pub fn set_evaluate_node_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_evaluate_node_id(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("evaluate_node_id", v)
     }
-    pub fn get_source_output_node_id(&self) -> PyResult<i64> {
+    pub fn get_source_output_node_id(&self) -> PyResult<i32> {
         let x = self.bound().getattr("source_output_node_id")?;
         x.extract()
     }
-    pub fn set_source_output_node_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_source_output_node_id(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("source_output_node_id", v)
     }
     pub fn get_source_node_tree(&self) -> PyResult<SomeNodeTree<'py>> {

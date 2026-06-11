@@ -100,12 +100,12 @@ impl<'py> RigidBodyConstraint<'py> {
         self.bound().setattr("use_override_solver_iterations", v)
     }
     /// Number of constraint solver iterations made per simulation step (higher values are more accurate but slower).
-    pub fn get_solver_iterations(&self) -> PyResult<i64> {
+    pub fn get_solver_iterations(&self) -> PyResult<i32> {
         let x = self.bound().getattr("solver_iterations")?;
         x.extract()
     }
     /// Number of constraint solver iterations made per simulation step (higher values are more accurate but slower).
-    pub fn set_solver_iterations(&self, v: i64) -> PyResult<()> {
+    pub fn set_solver_iterations(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("solver_iterations", v)
     }
     /// Limit translation on X axis.

@@ -20,7 +20,7 @@ bpy_struct!(
 impl<'py> IsEffectStrip<'py> for GaussianBlurStrip<'py> {}
 impl<'py> IsStrip<'py> for GaussianBlurStrip<'py> {}
 impl<'py> GaussianBlurStrip<'py> {
-    pub fn get_input_count(&self) -> PyResult<i64> {
+    pub fn get_input_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("input_count")?;
         x.extract()
     }

@@ -19,12 +19,12 @@ bpy_struct!(
 );
 impl<'py> SceneEEVEE<'py> {
     /// Number of times the light is reinjected inside light grids, 0 disable indirect diffuse light.
-    pub fn get_gi_diffuse_bounces(&self) -> PyResult<i64> {
+    pub fn get_gi_diffuse_bounces(&self) -> PyResult<i32> {
         let x = self.bound().getattr("gi_diffuse_bounces")?;
         x.extract()
     }
     /// Number of times the light is reinjected inside light grids, 0 disable indirect diffuse light.
-    pub fn set_gi_diffuse_bounces(&self, v: i64) -> PyResult<()> {
+    pub fn set_gi_diffuse_bounces(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("gi_diffuse_bounces", v)
     }
     /// Size of every cubemaps.
@@ -64,21 +64,21 @@ impl<'py> SceneEEVEE<'py> {
         self.bound().setattr("gi_irradiance_pool_size", v)
     }
     /// Number of samples, unlimited if 0.
-    pub fn get_taa_samples(&self) -> PyResult<i64> {
+    pub fn get_taa_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("taa_samples")?;
         x.extract()
     }
     /// Number of samples, unlimited if 0.
-    pub fn set_taa_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_taa_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("taa_samples", v)
     }
     /// Number of samples per pixel for rendering.
-    pub fn get_taa_render_samples(&self) -> PyResult<i64> {
+    pub fn get_taa_render_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("taa_render_samples")?;
         x.extract()
     }
     /// Number of samples per pixel for rendering.
-    pub fn set_taa_render_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_taa_render_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("taa_render_samples", v)
     }
     /// Denoise image using temporal reprojection (can leave some ghosting).
@@ -172,12 +172,12 @@ impl<'py> SceneEEVEE<'py> {
         self.bound().setattr("volumetric_tile_size", v)
     }
     /// Number of steps to compute volumetric effects. Higher step count increase VRAM usage and quality..
-    pub fn get_volumetric_samples(&self) -> PyResult<i64> {
+    pub fn get_volumetric_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("volumetric_samples")?;
         x.extract()
     }
     /// Number of steps to compute volumetric effects. Higher step count increase VRAM usage and quality..
-    pub fn set_volumetric_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_volumetric_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("volumetric_samples", v)
     }
     /// Distribute more samples closer to the camera.
@@ -190,12 +190,12 @@ impl<'py> SceneEEVEE<'py> {
         self.bound().setattr("volumetric_sample_distribution", v)
     }
     /// Maximum surface intersection count used by the accurate volume intersection method. Will create artifact if it is exceeded. Higher count increases VRAM usage..
-    pub fn get_volumetric_ray_depth(&self) -> PyResult<i64> {
+    pub fn get_volumetric_ray_depth(&self) -> PyResult<i32> {
         let x = self.bound().getattr("volumetric_ray_depth")?;
         x.extract()
     }
     /// Maximum surface intersection count used by the accurate volume intersection method. Will create artifact if it is exceeded. Higher count increases VRAM usage..
-    pub fn set_volumetric_ray_depth(&self, v: i64) -> PyResult<()> {
+    pub fn set_volumetric_ray_depth(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("volumetric_ray_depth", v)
     }
     /// Maximum light contribution, reducing noise.
@@ -217,12 +217,12 @@ impl<'py> SceneEEVEE<'py> {
         self.bound().setattr("use_volumetric_shadows", v)
     }
     /// Number of samples to compute volumetric shadowing.
-    pub fn get_volumetric_shadow_samples(&self) -> PyResult<i64> {
+    pub fn get_volumetric_shadow_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("volumetric_shadow_samples")?;
         x.extract()
     }
     /// Number of samples to compute volumetric shadowing.
-    pub fn set_volumetric_shadow_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_volumetric_shadow_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("volumetric_shadow_samples", v)
     }
     /// Enable custom start and end clip distances for volume computation.
@@ -271,21 +271,21 @@ impl<'py> SceneEEVEE<'py> {
         self.bound().setattr("fast_gi_quality", v)
     }
     /// Amount of screen sample per GI ray.
-    pub fn get_fast_gi_step_count(&self) -> PyResult<i64> {
+    pub fn get_fast_gi_step_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("fast_gi_step_count")?;
         x.extract()
     }
     /// Amount of screen sample per GI ray.
-    pub fn set_fast_gi_step_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_fast_gi_step_count(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("fast_gi_step_count", v)
     }
     /// Amount of GI ray to trace for each pixel.
-    pub fn get_fast_gi_ray_count(&self) -> PyResult<i64> {
+    pub fn get_fast_gi_ray_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("fast_gi_ray_count")?;
         x.extract()
     }
     /// Amount of GI ray to trace for each pixel.
-    pub fn set_fast_gi_ray_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_fast_gi_ray_count(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("fast_gi_ray_count", v)
     }
     /// Fast GI approximation method.
@@ -379,21 +379,21 @@ impl<'py> SceneEEVEE<'py> {
         self.bound().setattr("motion_blur_depth_scale", v)
     }
     /// Maximum blur distance a pixel can spread over.
-    pub fn get_motion_blur_max(&self) -> PyResult<i64> {
+    pub fn get_motion_blur_max(&self) -> PyResult<i32> {
         let x = self.bound().getattr("motion_blur_max")?;
         x.extract()
     }
     /// Maximum blur distance a pixel can spread over.
-    pub fn set_motion_blur_max(&self, v: i64) -> PyResult<()> {
+    pub fn set_motion_blur_max(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("motion_blur_max", v)
     }
     /// Controls accuracy of motion blur, more steps means longer render time.
-    pub fn get_motion_blur_steps(&self) -> PyResult<i64> {
+    pub fn get_motion_blur_steps(&self) -> PyResult<i32> {
         let x = self.bound().getattr("motion_blur_steps")?;
         x.extract()
     }
     /// Controls accuracy of motion blur, more steps means longer render time.
-    pub fn set_motion_blur_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_motion_blur_steps(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("motion_blur_steps", v)
     }
     /// Enable shadow casting from lights.
@@ -415,21 +415,21 @@ impl<'py> SceneEEVEE<'py> {
         self.bound().setattr("shadow_pool_size", v)
     }
     /// Amount of shadow ray to trace for each light.
-    pub fn get_shadow_ray_count(&self) -> PyResult<i64> {
+    pub fn get_shadow_ray_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("shadow_ray_count")?;
         x.extract()
     }
     /// Amount of shadow ray to trace for each light.
-    pub fn set_shadow_ray_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_shadow_ray_count(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("shadow_ray_count", v)
     }
     /// Amount of shadow map sample per shadow ray.
-    pub fn get_shadow_step_count(&self) -> PyResult<i64> {
+    pub fn get_shadow_step_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("shadow_step_count")?;
         x.extract()
     }
     /// Amount of shadow map sample per shadow ray.
-    pub fn set_shadow_step_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_shadow_step_count(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("shadow_step_count", v)
     }
     /// Minimum light intensity for a light to contribute to the lighting.

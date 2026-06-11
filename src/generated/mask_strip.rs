@@ -131,21 +131,21 @@ impl<'py> MaskStrip<'py> {
         x.extract()
     }
     /// Animation start offset (trim start).
-    pub fn get_animation_offset_start(&self) -> PyResult<i64> {
+    pub fn get_animation_offset_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("animation_offset_start")?;
         x.extract()
     }
     /// Animation start offset (trim start).
-    pub fn set_animation_offset_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_animation_offset_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("animation_offset_start", v)
     }
     /// Animation end offset (trim end).
-    pub fn get_animation_offset_end(&self) -> PyResult<i64> {
+    pub fn get_animation_offset_end(&self) -> PyResult<i32> {
         let x = self.bound().getattr("animation_offset_end")?;
         x.extract()
     }
     /// Animation end offset (trim end).
-    pub fn set_animation_offset_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_animation_offset_end(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("animation_offset_end", v)
     }
 }

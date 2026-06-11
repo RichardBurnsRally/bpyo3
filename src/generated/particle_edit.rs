@@ -107,12 +107,12 @@ impl<'py> ParticleEdit<'py> {
         self.bound().setattr("use_default_interpolate", v)
     }
     /// How many keys to make new particles with.
-    pub fn get_default_key_count(&self) -> PyResult<i64> {
+    pub fn get_default_key_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("default_key_count")?;
         x.extract()
     }
     /// How many keys to make new particles with.
-    pub fn set_default_key_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_default_key_count(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("default_key_count", v)
     }
     pub fn get_brush(&self) -> PyResult<ParticleBrush<'py>> {
@@ -123,21 +123,21 @@ impl<'py> ParticleEdit<'py> {
         x.extract()
     }
     /// How many steps to display the path with.
-    pub fn get_display_step(&self) -> PyResult<i64> {
+    pub fn get_display_step(&self) -> PyResult<i32> {
         let x = self.bound().getattr("display_step")?;
         x.extract()
     }
     /// How many steps to display the path with.
-    pub fn set_display_step(&self, v: i64) -> PyResult<()> {
+    pub fn set_display_step(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("display_step", v)
     }
     /// How many frames to fade.
-    pub fn get_fade_frames(&self) -> PyResult<i64> {
+    pub fn get_fade_frames(&self) -> PyResult<i32> {
         let x = self.bound().getattr("fade_frames")?;
         x.extract()
     }
     /// How many frames to fade.
-    pub fn set_fade_frames(&self, v: i64) -> PyResult<()> {
+    pub fn set_fade_frames(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("fade_frames", v)
     }
     pub fn get_type(&self) -> PyResult<ParticleEditType> {

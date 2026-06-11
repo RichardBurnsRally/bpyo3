@@ -15,7 +15,7 @@ use super::*;
 
 pub enum GetMovieTrackingMarkerTarget {
     Co(Vec<[f32; 2]>),
-    Frame(Vec<i64>),
+    Frame(Vec<i32>),
     Mute(Vec<bool>),
     PatternCorners(Vec<[[f32; 2]; 4]>),
     PatternBoundBox(Vec<[[f32; 2]; 2]>),
@@ -25,7 +25,7 @@ pub enum GetMovieTrackingMarkerTarget {
 }
 pub enum SetMovieTrackingMarkerTarget {
     Co(Vec<[f32; 2]>),
-    Frame(Vec<i64>),
+    Frame(Vec<i32>),
     Mute(Vec<bool>),
     PatternCorners(Vec<[[f32; 2]; 4]>),
     SearchMin(Vec<[f32; 2]>),
@@ -52,7 +52,7 @@ impl BpyPropCollectionTarget for GetMovieTrackingMarkerTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
-            Self::Frame(v) => TargetValues::I64(v.as_slice()),
+            Self::Frame(v) => TargetValues::I32(v.as_slice()),
             Self::Mute(v) => TargetValues::Bool(v.as_slice()),
             Self::PatternCorners(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
             Self::PatternBoundBox(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
@@ -71,7 +71,7 @@ impl BpyPropCollectionTarget for GetMovieTrackingMarkerTarget {
                 Ok(())
             },
             Self::Frame(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMovieTrackingMarkerTarget::Frame: wrong value kind"));
                 };
                 *v = raw;
@@ -139,7 +139,7 @@ impl BpyPropCollectionTarget for SetMovieTrackingMarkerTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
-            Self::Frame(v) => TargetValues::I64(v.as_slice()),
+            Self::Frame(v) => TargetValues::I32(v.as_slice()),
             Self::Mute(v) => TargetValues::Bool(v.as_slice()),
             Self::PatternCorners(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
             Self::SearchMin(v) => TargetValues::F32(v.as_slice().as_flattened()),
@@ -157,7 +157,7 @@ impl BpyPropCollectionTarget for SetMovieTrackingMarkerTarget {
                 Ok(())
             },
             Self::Frame(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetMovieTrackingMarkerTarget::Frame: wrong value kind"));
                 };
                 *v = raw;
@@ -218,12 +218,12 @@ impl<'py> MovieTrackingMarker<'py> {
         self.bound().setattr("co", v)
     }
     /// Frame number marker is keyframed on.
-    pub fn get_frame(&self) -> PyResult<i64> {
+    pub fn get_frame(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame")?;
         x.extract()
     }
     /// Frame number marker is keyframed on.
-    pub fn set_frame(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame", v)
     }
     /// Is marker muted for current frame.

@@ -88,12 +88,12 @@ impl<'py> LineStyleColorModifier_Noise<'py> {
         self.bound().setattr("period", v)
     }
     /// Seed for the noise generation.
-    pub fn get_seed(&self) -> PyResult<i64> {
+    pub fn get_seed(&self) -> PyResult<i32> {
         let x = self.bound().getattr("seed")?;
         x.extract()
     }
     /// Seed for the noise generation.
-    pub fn set_seed(&self, v: i64) -> PyResult<()> {
+    pub fn set_seed(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("seed", v)
     }
 }

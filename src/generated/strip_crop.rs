@@ -19,39 +19,39 @@ bpy_struct!(
 );
 impl<'py> StripCrop<'py> {
     /// Number of pixels to crop from the top.
-    pub fn get_max_y(&self) -> PyResult<i64> {
+    pub fn get_max_y(&self) -> PyResult<i32> {
         let x = self.bound().getattr("max_y")?;
         x.extract()
     }
     /// Number of pixels to crop from the top.
-    pub fn set_max_y(&self, v: i64) -> PyResult<()> {
+    pub fn set_max_y(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("max_y", v)
     }
     /// Number of pixels to crop from the bottom.
-    pub fn get_min_y(&self) -> PyResult<i64> {
+    pub fn get_min_y(&self) -> PyResult<i32> {
         let x = self.bound().getattr("min_y")?;
         x.extract()
     }
     /// Number of pixels to crop from the bottom.
-    pub fn set_min_y(&self, v: i64) -> PyResult<()> {
+    pub fn set_min_y(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("min_y", v)
     }
     /// Number of pixels to crop from the left side.
-    pub fn get_min_x(&self) -> PyResult<i64> {
+    pub fn get_min_x(&self) -> PyResult<i32> {
         let x = self.bound().getattr("min_x")?;
         x.extract()
     }
     /// Number of pixels to crop from the left side.
-    pub fn set_min_x(&self, v: i64) -> PyResult<()> {
+    pub fn set_min_x(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("min_x", v)
     }
     /// Number of pixels to crop from the right side.
-    pub fn get_max_x(&self) -> PyResult<i64> {
+    pub fn get_max_x(&self) -> PyResult<i32> {
         let x = self.bound().getattr("max_x")?;
         x.extract()
     }
     /// Number of pixels to crop from the right side.
-    pub fn set_max_x(&self, v: i64) -> PyResult<()> {
+    pub fn set_max_x(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("max_x", v)
     }
 }

@@ -55,7 +55,7 @@ impl<'py> ClothModifier<'py> {
         let x = self.bound().getattr("hair_grid_max")?;
         x.extract()
     }
-    pub fn get_hair_grid_resolution(&self) -> PyResult<[i64; 3]> {
+    pub fn get_hair_grid_resolution(&self) -> PyResult<[i32; 3]> {
         let x = self.bound().getattr("hair_grid_resolution")?;
         x.extract()
     }

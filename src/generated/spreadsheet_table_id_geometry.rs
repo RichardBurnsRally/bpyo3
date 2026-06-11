@@ -40,7 +40,7 @@ impl<'py> SpreadsheetTableIDGeometry<'py> {
         x.extract()
     }
     /// Index of the Grease Pencil layer.
-    pub fn get_layer_index(&self) -> PyResult<i64> {
+    pub fn get_layer_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("layer_index")?;
         x.extract()
     }

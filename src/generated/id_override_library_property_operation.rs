@@ -14,8 +14,8 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetIDOverrideLibraryPropertyOperationTarget {
-    SubitemReferenceIndex(Vec<i64>),
-    SubitemLocalIndex(Vec<i64>),
+    SubitemReferenceIndex(Vec<i32>),
+    SubitemLocalIndex(Vec<i32>),
 }
 pub enum SetIDOverrideLibraryPropertyOperationTarget {
 }
@@ -32,21 +32,21 @@ impl BpyPropCollectionTarget for GetIDOverrideLibraryPropertyOperationTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::SubitemReferenceIndex(v) => TargetValues::I64(v.as_slice()),
-            Self::SubitemLocalIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::SubitemReferenceIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::SubitemLocalIndex(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::SubitemReferenceIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetIDOverrideLibraryPropertyOperationTarget::SubitemReferenceIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::SubitemLocalIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetIDOverrideLibraryPropertyOperationTarget::SubitemLocalIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -109,12 +109,12 @@ impl<'py> IDOverrideLibraryPropertyOperation<'py> {
         x.extract()
     }
     /// Used to handle changes into collection.
-    pub fn get_subitem_reference_index(&self) -> PyResult<i64> {
+    pub fn get_subitem_reference_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("subitem_reference_index")?;
         x.extract()
     }
     /// Used to handle changes into collection.
-    pub fn get_subitem_local_index(&self) -> PyResult<i64> {
+    pub fn get_subitem_local_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("subitem_local_index")?;
         x.extract()
     }

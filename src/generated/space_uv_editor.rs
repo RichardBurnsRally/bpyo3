@@ -91,12 +91,12 @@ impl<'py> SpaceUVEditor<'py> {
         self.bound().setattr("show_faces", v)
     }
     /// How many tiles will be shown in the background.
-    pub fn get_tile_grid_shape(&self) -> PyResult<[i64; 2]> {
+    pub fn get_tile_grid_shape(&self) -> PyResult<[i32; 2]> {
         let x = self.bound().getattr("tile_grid_shape")?;
         x.extract()
     }
     /// How many tiles will be shown in the background.
-    pub fn set_tile_grid_shape(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_tile_grid_shape(&self, v: [i32; 2]) -> PyResult<()> {
         self.bound().setattr("tile_grid_shape", v)
     }
     /// Show the grid over the image.
@@ -118,12 +118,12 @@ impl<'py> SpaceUVEditor<'py> {
         self.bound().setattr("grid_shape_source", v)
     }
     /// Number of grid units in UV space that make one UV Unit.
-    pub fn get_custom_grid_subdivisions(&self) -> PyResult<[i64; 2]> {
+    pub fn get_custom_grid_subdivisions(&self) -> PyResult<[i32; 2]> {
         let x = self.bound().getattr("custom_grid_subdivisions")?;
         x.extract()
     }
     /// Number of grid units in UV space that make one UV Unit.
-    pub fn set_custom_grid_subdivisions(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_custom_grid_subdivisions(&self, v: [i32; 2]) -> PyResult<()> {
         self.bound().setattr("custom_grid_subdivisions", v)
     }
     /// Opacity of UV overlays.

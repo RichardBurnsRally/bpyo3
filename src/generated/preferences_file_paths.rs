@@ -221,12 +221,12 @@ impl<'py> PreferencesFilePaths<'py> {
         self.bound().setattr("animation_player_preset", v)
     }
     /// The number of old versions to maintain in the current directory, when manually saving.
-    pub fn get_save_version(&self) -> PyResult<i64> {
+    pub fn get_save_version(&self) -> PyResult<i32> {
         let x = self.bound().getattr("save_version")?;
         x.extract()
     }
     /// The number of old versions to maintain in the current directory, when manually saving.
-    pub fn set_save_version(&self, v: i64) -> PyResult<()> {
+    pub fn set_save_version(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("save_version", v)
     }
     /// Automatic saving of temporary files in temp directory, uses process ID. Warning: Sculpt and edit mode data won't be saved.
@@ -239,21 +239,21 @@ impl<'py> PreferencesFilePaths<'py> {
         self.bound().setattr("use_auto_save_temporary_files", v)
     }
     /// The time (in minutes) to wait between automatic temporary saves.
-    pub fn get_auto_save_time(&self) -> PyResult<i64> {
+    pub fn get_auto_save_time(&self) -> PyResult<i32> {
         let x = self.bound().getattr("auto_save_time")?;
         x.extract()
     }
     /// The time (in minutes) to wait between automatic temporary saves.
-    pub fn set_auto_save_time(&self, v: i64) -> PyResult<()> {
+    pub fn set_auto_save_time(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("auto_save_time", v)
     }
     /// Maximum number of recently opened files to remember.
-    pub fn get_recent_files(&self) -> PyResult<i64> {
+    pub fn get_recent_files(&self) -> PyResult<i32> {
         let x = self.bound().getattr("recent_files")?;
         x.extract()
     }
     /// Maximum number of recently opened files to remember.
-    pub fn set_recent_files(&self, v: i64) -> PyResult<()> {
+    pub fn set_recent_files(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("recent_files", v)
     }
     /// What type of blend preview to create.
@@ -270,12 +270,12 @@ impl<'py> PreferencesFilePaths<'py> {
         x.extract()
     }
     /// Index of the asset library being edited in the Preferences UI.
-    pub fn get_active_asset_library(&self) -> PyResult<i64> {
+    pub fn get_active_asset_library(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_asset_library")?;
         x.extract()
     }
     /// Index of the asset library being edited in the Preferences UI.
-    pub fn set_active_asset_library(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_asset_library(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_asset_library", v)
     }
 }

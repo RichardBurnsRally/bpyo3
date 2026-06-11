@@ -22,12 +22,12 @@ impl<'py> IsNodeInternal<'py> for ShaderNodeAmbientOcclusion<'py> {}
 impl<'py> IsNode<'py> for ShaderNodeAmbientOcclusion<'py> {}
 impl<'py> ShaderNodeAmbientOcclusion<'py> {
     /// Number of rays to trace per shader evaluation.
-    pub fn get_samples(&self) -> PyResult<i64> {
+    pub fn get_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("samples")?;
         x.extract()
     }
     /// Number of rays to trace per shader evaluation.
-    pub fn set_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("samples", v)
     }
     /// Trace rays towards the inside of the object.

@@ -18,7 +18,7 @@ pub enum GetTextCharacterFormatTarget {
     UseItalic(Vec<bool>),
     UseUnderline(Vec<bool>),
     UseSmallCaps(Vec<bool>),
-    MaterialIndex(Vec<i64>),
+    MaterialIndex(Vec<i32>),
     Kerning(Vec<f32>),
 }
 pub enum SetTextCharacterFormatTarget {
@@ -26,7 +26,7 @@ pub enum SetTextCharacterFormatTarget {
     UseItalic(Vec<bool>),
     UseUnderline(Vec<bool>),
     UseSmallCaps(Vec<bool>),
-    MaterialIndex(Vec<i64>),
+    MaterialIndex(Vec<i32>),
     Kerning(Vec<f32>),
 }
 impl<'py> HasBpyPropCollectionTargets for TextCharacterFormat<'py> {
@@ -50,7 +50,7 @@ impl BpyPropCollectionTarget for GetTextCharacterFormatTarget {
             Self::UseItalic(v) => TargetValues::Bool(v.as_slice()),
             Self::UseUnderline(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSmallCaps(v) => TargetValues::Bool(v.as_slice()),
-            Self::MaterialIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::I32(v.as_slice()),
             Self::Kerning(v) => TargetValues::F32(v.as_slice()),
         }
     }
@@ -85,7 +85,7 @@ impl BpyPropCollectionTarget for GetTextCharacterFormatTarget {
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetTextCharacterFormatTarget::MaterialIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -118,7 +118,7 @@ impl BpyPropCollectionTarget for SetTextCharacterFormatTarget {
             Self::UseItalic(v) => TargetValues::Bool(v.as_slice()),
             Self::UseUnderline(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSmallCaps(v) => TargetValues::Bool(v.as_slice()),
-            Self::MaterialIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::I32(v.as_slice()),
             Self::Kerning(v) => TargetValues::F32(v.as_slice()),
         }
     }
@@ -153,7 +153,7 @@ impl BpyPropCollectionTarget for SetTextCharacterFormatTarget {
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetTextCharacterFormatTarget::MaterialIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -204,12 +204,12 @@ impl<'py> TextCharacterFormat<'py> {
         self.bound().setattr("use_small_caps", v)
     }
     /// Material slot index of this character.
-    pub fn get_material_index(&self) -> PyResult<i64> {
+    pub fn get_material_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("material_index")?;
         x.extract()
     }
     /// Material slot index of this character.
-    pub fn set_material_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("material_index", v)
     }
     /// Spacing between characters.

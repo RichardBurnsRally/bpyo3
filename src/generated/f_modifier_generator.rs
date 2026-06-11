@@ -38,12 +38,12 @@ impl<'py> FModifierGenerator<'py> {
         self.bound().setattr("mode", v)
     }
     /// The highest power of 'x' for this polynomial (number of coefficients - 1).
-    pub fn get_poly_order(&self) -> PyResult<i64> {
+    pub fn get_poly_order(&self) -> PyResult<i32> {
         let x = self.bound().getattr("poly_order")?;
         x.extract()
     }
     /// The highest power of 'x' for this polynomial (number of coefficients - 1).
-    pub fn set_poly_order(&self, v: i64) -> PyResult<()> {
+    pub fn set_poly_order(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("poly_order", v)
     }
     /// Coefficients for 'x' (starting from lowest power of x^0).

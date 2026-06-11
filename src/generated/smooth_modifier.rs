@@ -55,11 +55,11 @@ impl<'py> SmoothModifier<'py> {
     pub fn set_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("factor", v)
     }
-    pub fn get_iterations(&self) -> PyResult<i64> {
+    pub fn get_iterations(&self) -> PyResult<i32> {
         let x = self.bound().getattr("iterations")?;
         x.extract()
     }
-    pub fn set_iterations(&self, v: i64) -> PyResult<()> {
+    pub fn set_iterations(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("iterations", v)
     }
     /// Name of Vertex Group which determines influence of modifier per point.

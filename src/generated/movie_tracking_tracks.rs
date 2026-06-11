@@ -31,7 +31,7 @@ impl<'py> MovieTrackingTracks<'py> {
     pub fn new(
         &self,
         name: Option<&str>,
-        frame: Option<i64>,
+        frame: Option<i32>,
     ) -> PyResult<(MovieTrackingTrack<'py>)>
     {
         let py = self.bound().py();

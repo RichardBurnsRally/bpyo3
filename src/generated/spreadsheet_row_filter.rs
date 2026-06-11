@@ -21,10 +21,10 @@ pub enum GetSpreadsheetRowFilterTarget {
     ValueFloat3(Vec<[f32; 3]>),
     ValueColor(Vec<[f32; 4]>),
     Threshold(Vec<f32>),
-    ValueInt(Vec<i64>),
-    ValueInt8(Vec<i64>),
-    ValueInt2(Vec<[i64; 2]>),
-    ValueInt3(Vec<[i64; 3]>),
+    ValueInt(Vec<i32>),
+    ValueInt8(Vec<i32>),
+    ValueInt2(Vec<[i32; 2]>),
+    ValueInt3(Vec<[i32; 3]>),
     ValueBoolean(Vec<bool>),
 }
 pub enum SetSpreadsheetRowFilterTarget {
@@ -35,10 +35,10 @@ pub enum SetSpreadsheetRowFilterTarget {
     ValueFloat3(Vec<[f32; 3]>),
     ValueColor(Vec<[f32; 4]>),
     Threshold(Vec<f32>),
-    ValueInt(Vec<i64>),
-    ValueInt8(Vec<i64>),
-    ValueInt2(Vec<[i64; 2]>),
-    ValueInt3(Vec<[i64; 3]>),
+    ValueInt(Vec<i32>),
+    ValueInt8(Vec<i32>),
+    ValueInt2(Vec<[i32; 2]>),
+    ValueInt3(Vec<[i32; 3]>),
     ValueBoolean(Vec<bool>),
 }
 impl<'py> HasBpyPropCollectionTargets for SpreadsheetRowFilter<'py> {
@@ -71,10 +71,10 @@ impl BpyPropCollectionTarget for GetSpreadsheetRowFilterTarget {
             Self::ValueFloat3(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::ValueColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Threshold(v) => TargetValues::F32(v.as_slice()),
-            Self::ValueInt(v) => TargetValues::I64(v.as_slice()),
-            Self::ValueInt8(v) => TargetValues::I64(v.as_slice()),
-            Self::ValueInt2(v) => TargetValues::I64(v.as_slice().as_flattened()),
-            Self::ValueInt3(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::ValueInt(v) => TargetValues::I32(v.as_slice()),
+            Self::ValueInt8(v) => TargetValues::I32(v.as_slice()),
+            Self::ValueInt2(v) => TargetValues::I32(v.as_slice().as_flattened()),
+            Self::ValueInt3(v) => TargetValues::I32(v.as_slice().as_flattened()),
             Self::ValueBoolean(v) => TargetValues::Bool(v.as_slice()),
         }
     }
@@ -130,28 +130,28 @@ impl BpyPropCollectionTarget for GetSpreadsheetRowFilterTarget {
                 Ok(())
             },
             Self::ValueInt(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSpreadsheetRowFilterTarget::ValueInt: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ValueInt8(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSpreadsheetRowFilterTarget::ValueInt8: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ValueInt2(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSpreadsheetRowFilterTarget::ValueInt2: wrong value kind"));
                 };
                 *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::ValueInt3(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSpreadsheetRowFilterTarget::ValueInt3: wrong value kind"));
                 };
                 *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
@@ -193,10 +193,10 @@ impl BpyPropCollectionTarget for SetSpreadsheetRowFilterTarget {
             Self::ValueFloat3(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::ValueColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Threshold(v) => TargetValues::F32(v.as_slice()),
-            Self::ValueInt(v) => TargetValues::I64(v.as_slice()),
-            Self::ValueInt8(v) => TargetValues::I64(v.as_slice()),
-            Self::ValueInt2(v) => TargetValues::I64(v.as_slice().as_flattened()),
-            Self::ValueInt3(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::ValueInt(v) => TargetValues::I32(v.as_slice()),
+            Self::ValueInt8(v) => TargetValues::I32(v.as_slice()),
+            Self::ValueInt2(v) => TargetValues::I32(v.as_slice().as_flattened()),
+            Self::ValueInt3(v) => TargetValues::I32(v.as_slice().as_flattened()),
             Self::ValueBoolean(v) => TargetValues::Bool(v.as_slice()),
         }
     }
@@ -252,28 +252,28 @@ impl BpyPropCollectionTarget for SetSpreadsheetRowFilterTarget {
                 Ok(())
             },
             Self::ValueInt(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSpreadsheetRowFilterTarget::ValueInt: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ValueInt8(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSpreadsheetRowFilterTarget::ValueInt8: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ValueInt2(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSpreadsheetRowFilterTarget::ValueInt2: wrong value kind"));
                 };
                 *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::ValueInt3(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSpreadsheetRowFilterTarget::ValueInt3: wrong value kind"));
                 };
                 *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
@@ -366,32 +366,32 @@ impl<'py> SpreadsheetRowFilter<'py> {
     pub fn set_threshold(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("threshold", v)
     }
-    pub fn get_value_int(&self) -> PyResult<i64> {
+    pub fn get_value_int(&self) -> PyResult<i32> {
         let x = self.bound().getattr("value_int")?;
         x.extract()
     }
-    pub fn set_value_int(&self, v: i64) -> PyResult<()> {
+    pub fn set_value_int(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("value_int", v)
     }
-    pub fn get_value_int8(&self) -> PyResult<i64> {
+    pub fn get_value_int8(&self) -> PyResult<i32> {
         let x = self.bound().getattr("value_int8")?;
         x.extract()
     }
-    pub fn set_value_int8(&self, v: i64) -> PyResult<()> {
+    pub fn set_value_int8(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("value_int8", v)
     }
-    pub fn get_value_int2(&self) -> PyResult<[i64; 2]> {
+    pub fn get_value_int2(&self) -> PyResult<[i32; 2]> {
         let x = self.bound().getattr("value_int2")?;
         x.extract()
     }
-    pub fn set_value_int2(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_value_int2(&self, v: [i32; 2]) -> PyResult<()> {
         self.bound().setattr("value_int2", v)
     }
-    pub fn get_value_int3(&self) -> PyResult<[i64; 3]> {
+    pub fn get_value_int3(&self) -> PyResult<[i32; 3]> {
         let x = self.bound().getattr("value_int3")?;
         x.extract()
     }
-    pub fn set_value_int3(&self, v: [i64; 3]) -> PyResult<()> {
+    pub fn set_value_int3(&self, v: [i32; 3]) -> PyResult<()> {
         self.bound().setattr("value_int3", v)
     }
     pub fn get_value_boolean(&self) -> PyResult<bool> {

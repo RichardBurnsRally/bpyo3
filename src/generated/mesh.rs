@@ -14,8 +14,8 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetMeshTarget {
-    UvLayerCloneIndex(Vec<i64>),
-    UvLayerStencilIndex(Vec<i64>),
+    UvLayerCloneIndex(Vec<i32>),
+    UvLayerStencilIndex(Vec<i32>),
     RemeshVoxelSize(Vec<f32>),
     RemeshVoxelAdaptivity(Vec<f32>),
     UseRemeshFixPoles(Vec<bool>),
@@ -25,24 +25,24 @@ pub enum GetMeshTarget {
     UseMirrorY(Vec<bool>),
     UseMirrorZ(Vec<bool>),
     UseMirrorVertexGroups(Vec<bool>),
-    RadialSymmetry(Vec<[i64; 3]>),
+    RadialSymmetry(Vec<[i32; 3]>),
     HasCustomNormals(Vec<bool>),
     UseAutoTexspace(Vec<bool>),
     UseMirrorTopology(Vec<bool>),
     UsePaintBoneSelection(Vec<bool>),
     UsePaintMask(Vec<bool>),
     UsePaintMaskVertex(Vec<bool>),
-    TotalVertSel(Vec<i64>),
-    TotalEdgeSel(Vec<i64>),
-    TotalFaceSel(Vec<i64>),
+    TotalVertSel(Vec<i32>),
+    TotalEdgeSel(Vec<i32>),
+    TotalFaceSel(Vec<i32>),
     IsEditmode(Vec<bool>),
     AutoTexspace(Vec<bool>),
     TexspaceLocation(Vec<[f32; 3]>),
     TexspaceSize(Vec<[f32; 3]>),
 }
 pub enum SetMeshTarget {
-    UvLayerCloneIndex(Vec<i64>),
-    UvLayerStencilIndex(Vec<i64>),
+    UvLayerCloneIndex(Vec<i32>),
+    UvLayerStencilIndex(Vec<i32>),
     RemeshVoxelSize(Vec<f32>),
     RemeshVoxelAdaptivity(Vec<f32>),
     UseRemeshFixPoles(Vec<bool>),
@@ -52,7 +52,7 @@ pub enum SetMeshTarget {
     UseMirrorY(Vec<bool>),
     UseMirrorZ(Vec<bool>),
     UseMirrorVertexGroups(Vec<bool>),
-    RadialSymmetry(Vec<[i64; 3]>),
+    RadialSymmetry(Vec<[i32; 3]>),
     UseAutoTexspace(Vec<bool>),
     UseMirrorTopology(Vec<bool>),
     UsePaintBoneSelection(Vec<bool>),
@@ -98,8 +98,8 @@ impl BpyPropCollectionTarget for GetMeshTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UvLayerCloneIndex(v) => TargetValues::I64(v.as_slice()),
-            Self::UvLayerStencilIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::UvLayerCloneIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::UvLayerStencilIndex(v) => TargetValues::I32(v.as_slice()),
             Self::RemeshVoxelSize(v) => TargetValues::F32(v.as_slice()),
             Self::RemeshVoxelAdaptivity(v) => TargetValues::F32(v.as_slice()),
             Self::UseRemeshFixPoles(v) => TargetValues::Bool(v.as_slice()),
@@ -109,16 +109,16 @@ impl BpyPropCollectionTarget for GetMeshTarget {
             Self::UseMirrorY(v) => TargetValues::Bool(v.as_slice()),
             Self::UseMirrorZ(v) => TargetValues::Bool(v.as_slice()),
             Self::UseMirrorVertexGroups(v) => TargetValues::Bool(v.as_slice()),
-            Self::RadialSymmetry(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::RadialSymmetry(v) => TargetValues::I32(v.as_slice().as_flattened()),
             Self::HasCustomNormals(v) => TargetValues::Bool(v.as_slice()),
             Self::UseAutoTexspace(v) => TargetValues::Bool(v.as_slice()),
             Self::UseMirrorTopology(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePaintBoneSelection(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePaintMask(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePaintMaskVertex(v) => TargetValues::Bool(v.as_slice()),
-            Self::TotalVertSel(v) => TargetValues::I64(v.as_slice()),
-            Self::TotalEdgeSel(v) => TargetValues::I64(v.as_slice()),
-            Self::TotalFaceSel(v) => TargetValues::I64(v.as_slice()),
+            Self::TotalVertSel(v) => TargetValues::I32(v.as_slice()),
+            Self::TotalEdgeSel(v) => TargetValues::I32(v.as_slice()),
+            Self::TotalFaceSel(v) => TargetValues::I32(v.as_slice()),
             Self::IsEditmode(v) => TargetValues::Bool(v.as_slice()),
             Self::AutoTexspace(v) => TargetValues::Bool(v.as_slice()),
             Self::TexspaceLocation(v) => TargetValues::F32(v.as_slice().as_flattened()),
@@ -128,14 +128,14 @@ impl BpyPropCollectionTarget for GetMeshTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UvLayerCloneIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshTarget::UvLayerCloneIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::UvLayerStencilIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshTarget::UvLayerStencilIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -205,7 +205,7 @@ impl BpyPropCollectionTarget for GetMeshTarget {
                 Ok(())
             },
             Self::RadialSymmetry(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshTarget::RadialSymmetry: wrong value kind"));
                 };
                 *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
@@ -254,21 +254,21 @@ impl BpyPropCollectionTarget for GetMeshTarget {
                 Ok(())
             },
             Self::TotalVertSel(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshTarget::TotalVertSel: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::TotalEdgeSel(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshTarget::TotalEdgeSel: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::TotalFaceSel(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshTarget::TotalFaceSel: wrong value kind"));
                 };
                 *v = raw;
@@ -332,8 +332,8 @@ impl BpyPropCollectionTarget for SetMeshTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::UvLayerCloneIndex(v) => TargetValues::I64(v.as_slice()),
-            Self::UvLayerStencilIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::UvLayerCloneIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::UvLayerStencilIndex(v) => TargetValues::I32(v.as_slice()),
             Self::RemeshVoxelSize(v) => TargetValues::F32(v.as_slice()),
             Self::RemeshVoxelAdaptivity(v) => TargetValues::F32(v.as_slice()),
             Self::UseRemeshFixPoles(v) => TargetValues::Bool(v.as_slice()),
@@ -343,7 +343,7 @@ impl BpyPropCollectionTarget for SetMeshTarget {
             Self::UseMirrorY(v) => TargetValues::Bool(v.as_slice()),
             Self::UseMirrorZ(v) => TargetValues::Bool(v.as_slice()),
             Self::UseMirrorVertexGroups(v) => TargetValues::Bool(v.as_slice()),
-            Self::RadialSymmetry(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::RadialSymmetry(v) => TargetValues::I32(v.as_slice().as_flattened()),
             Self::UseAutoTexspace(v) => TargetValues::Bool(v.as_slice()),
             Self::UseMirrorTopology(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePaintBoneSelection(v) => TargetValues::Bool(v.as_slice()),
@@ -357,14 +357,14 @@ impl BpyPropCollectionTarget for SetMeshTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::UvLayerCloneIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetMeshTarget::UvLayerCloneIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::UvLayerStencilIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetMeshTarget::UvLayerStencilIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -434,7 +434,7 @@ impl BpyPropCollectionTarget for SetMeshTarget {
                 Ok(())
             },
             Self::RadialSymmetry(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetMeshTarget::RadialSymmetry: wrong value kind"));
                 };
                 *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
@@ -580,12 +580,12 @@ impl<'py> Mesh<'py> {
         self.bound().setattr("uv_layer_clone", v)
     }
     /// Clone UV loop layer index.
-    pub fn get_uv_layer_clone_index(&self) -> PyResult<i64> {
+    pub fn get_uv_layer_clone_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("uv_layer_clone_index")?;
         x.extract()
     }
     /// Clone UV loop layer index.
-    pub fn set_uv_layer_clone_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_uv_layer_clone_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("uv_layer_clone_index", v)
     }
     /// UV loop layer to mask the painted area.
@@ -598,12 +598,12 @@ impl<'py> Mesh<'py> {
         self.bound().setattr("uv_layer_stencil", v)
     }
     /// Mask UV loop layer index.
-    pub fn get_uv_layer_stencil_index(&self) -> PyResult<i64> {
+    pub fn get_uv_layer_stencil_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("uv_layer_stencil_index")?;
         x.extract()
     }
     /// Mask UV loop layer index.
-    pub fn set_uv_layer_stencil_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_uv_layer_stencil_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("uv_layer_stencil_index", v)
     }
     /// Legacy vertex color layers. Deprecated, use color attributes instead..
@@ -715,12 +715,12 @@ impl<'py> Mesh<'py> {
         self.bound().setattr("use_mirror_vertex_groups", v)
     }
     /// Number of mirrored regions around a central axis.
-    pub fn get_radial_symmetry(&self) -> PyResult<[i64; 3]> {
+    pub fn get_radial_symmetry(&self) -> PyResult<[i32; 3]> {
         let x = self.bound().getattr("radial_symmetry")?;
         x.extract()
     }
     /// Number of mirrored regions around a central axis.
-    pub fn set_radial_symmetry(&self, v: [i64; 3]) -> PyResult<()> {
+    pub fn set_radial_symmetry(&self, v: [i32; 3]) -> PyResult<()> {
         self.bound().setattr("radial_symmetry", v)
     }
     /// True if there is custom normal data for this mesh.
@@ -790,17 +790,17 @@ impl<'py> Mesh<'py> {
         self.bound().setattr("use_paint_mask_vertex", v)
     }
     /// Selected vertex count in editmode.
-    pub fn get_total_vert_sel(&self) -> PyResult<i64> {
+    pub fn get_total_vert_sel(&self) -> PyResult<i32> {
         let x = self.bound().getattr("total_vert_sel")?;
         x.extract()
     }
     /// Selected edge count in editmode.
-    pub fn get_total_edge_sel(&self) -> PyResult<i64> {
+    pub fn get_total_edge_sel(&self) -> PyResult<i32> {
         let x = self.bound().getattr("total_edge_sel")?;
         x.extract()
     }
     /// Selected face count in editmode.
-    pub fn get_total_face_sel(&self) -> PyResult<i64> {
+    pub fn get_total_face_sel(&self) -> PyResult<i32> {
         let x = self.bound().getattr("total_face_sel")?;
         x.extract()
     }
@@ -962,7 +962,7 @@ impl<'py> Mesh<'py> {
         &self,
         use_bitflags: Option<bool>,
         use_boundary_vertices_for_bitflags: Option<bool>,
-    ) -> PyResult<([i64; 1], i64)>
+    ) -> PyResult<([i32; 1], i32)>
     {
         let py = self.bound().py();
         let args = (
@@ -1099,7 +1099,7 @@ impl<'py> Mesh<'py> {
     /// Return the number of selected items (vert, edge, face).
     pub fn count_selected_items(
         &self,
-    ) -> PyResult<([i64; 3])>
+    ) -> PyResult<([i32; 3])>
     {
         let py = self.bound().py();
         let args = (

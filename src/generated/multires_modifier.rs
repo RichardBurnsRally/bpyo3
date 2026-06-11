@@ -29,12 +29,12 @@ impl<'py> MultiresModifier<'py> {
         self.bound().setattr("uv_smooth", v)
     }
     /// Accuracy of vertex positions, lower value is faster but less precise.
-    pub fn get_quality(&self) -> PyResult<i64> {
+    pub fn get_quality(&self) -> PyResult<i32> {
         let x = self.bound().getattr("quality")?;
         x.extract()
     }
     /// Accuracy of vertex positions, lower value is faster but less precise.
-    pub fn set_quality(&self, v: i64) -> PyResult<()> {
+    pub fn set_quality(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("quality", v)
     }
     /// Controls how open boundaries are smoothed.
@@ -47,34 +47,34 @@ impl<'py> MultiresModifier<'py> {
         self.bound().setattr("boundary_smooth", v)
     }
     /// Number of subdivisions to use in the viewport.
-    pub fn get_levels(&self) -> PyResult<i64> {
+    pub fn get_levels(&self) -> PyResult<i32> {
         let x = self.bound().getattr("levels")?;
         x.extract()
     }
     /// Number of subdivisions to use in the viewport.
-    pub fn set_levels(&self, v: i64) -> PyResult<()> {
+    pub fn set_levels(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("levels", v)
     }
     /// Number of subdivisions to use in sculpt mode.
-    pub fn get_sculpt_levels(&self) -> PyResult<i64> {
+    pub fn get_sculpt_levels(&self) -> PyResult<i32> {
         let x = self.bound().getattr("sculpt_levels")?;
         x.extract()
     }
     /// Number of subdivisions to use in sculpt mode.
-    pub fn set_sculpt_levels(&self, v: i64) -> PyResult<()> {
+    pub fn set_sculpt_levels(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("sculpt_levels", v)
     }
     /// The subdivision level visible at render time.
-    pub fn get_render_levels(&self) -> PyResult<i64> {
+    pub fn get_render_levels(&self) -> PyResult<i32> {
         let x = self.bound().getattr("render_levels")?;
         x.extract()
     }
     /// The subdivision level visible at render time.
-    pub fn set_render_levels(&self, v: i64) -> PyResult<()> {
+    pub fn set_render_levels(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("render_levels", v)
     }
     /// Number of subdivisions for which displacements are stored.
-    pub fn get_total_levels(&self) -> PyResult<i64> {
+    pub fn get_total_levels(&self) -> PyResult<i32> {
         let x = self.bound().getattr("total_levels")?;
         x.extract()
     }

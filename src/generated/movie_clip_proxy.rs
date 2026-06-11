@@ -100,12 +100,12 @@ impl<'py> MovieClipProxy<'py> {
         self.bound().setattr("build_record_run", v)
     }
     /// JPEG quality of proxy images.
-    pub fn get_quality(&self) -> PyResult<i64> {
+    pub fn get_quality(&self) -> PyResult<i32> {
         let x = self.bound().getattr("quality")?;
         x.extract()
     }
     /// JPEG quality of proxy images.
-    pub fn set_quality(&self, v: i64) -> PyResult<()> {
+    pub fn set_quality(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("quality", v)
     }
     pub fn get_timecode(&self) -> PyResult<MovieClipProxyTimecode> {

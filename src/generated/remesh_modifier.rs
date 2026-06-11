@@ -45,12 +45,12 @@ impl<'py> RemeshModifier<'py> {
         self.bound().setattr("threshold", v)
     }
     /// Resolution of the octree; higher values give finer details.
-    pub fn get_octree_depth(&self) -> PyResult<i64> {
+    pub fn get_octree_depth(&self) -> PyResult<i32> {
         let x = self.bound().getattr("octree_depth")?;
         x.extract()
     }
     /// Resolution of the octree; higher values give finer details.
-    pub fn set_octree_depth(&self, v: i64) -> PyResult<()> {
+    pub fn set_octree_depth(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("octree_depth", v)
     }
     /// Tolerance for outliers; lower values filter noise while higher values will reproduce edges closer to the input.

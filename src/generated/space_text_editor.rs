@@ -79,21 +79,21 @@ impl<'py> SpaceTextEditor<'py> {
         self.bound().setattr("show_line_highlight", v)
     }
     /// Number of spaces to display tabs with.
-    pub fn get_tab_width(&self) -> PyResult<i64> {
+    pub fn get_tab_width(&self) -> PyResult<i32> {
         let x = self.bound().getattr("tab_width")?;
         x.extract()
     }
     /// Number of spaces to display tabs with.
-    pub fn set_tab_width(&self, v: i64) -> PyResult<()> {
+    pub fn set_tab_width(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("tab_width", v)
     }
     /// Font size to use for displaying the text.
-    pub fn get_font_size(&self) -> PyResult<i64> {
+    pub fn get_font_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("font_size")?;
         x.extract()
     }
     /// Font size to use for displaying the text.
-    pub fn set_font_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_font_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("font_size", v)
     }
     /// Show right margin.
@@ -106,25 +106,25 @@ impl<'py> SpaceTextEditor<'py> {
         self.bound().setattr("show_margin", v)
     }
     /// Column number to show right margin at.
-    pub fn get_margin_column(&self) -> PyResult<i64> {
+    pub fn get_margin_column(&self) -> PyResult<i32> {
         let x = self.bound().getattr("margin_column")?;
         x.extract()
     }
     /// Column number to show right margin at.
-    pub fn set_margin_column(&self, v: i64) -> PyResult<()> {
+    pub fn set_margin_column(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("margin_column", v)
     }
     /// Top line visible.
-    pub fn get_top(&self) -> PyResult<i64> {
+    pub fn get_top(&self) -> PyResult<i32> {
         let x = self.bound().getattr("top")?;
         x.extract()
     }
     /// Top line visible.
-    pub fn set_top(&self, v: i64) -> PyResult<()> {
+    pub fn set_top(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("top", v)
     }
     /// Amount of lines that can be visible in current editor.
-    pub fn get_visible_lines(&self) -> PyResult<i64> {
+    pub fn get_visible_lines(&self) -> PyResult<i32> {
         let x = self.bound().getattr("visible_lines")?;
         x.extract()
     }
@@ -205,9 +205,9 @@ impl<'py> SpaceTextEditor<'py> {
     /// Retrieve the region position from the given line and character position.
     pub fn region_location_from_cursor(
         &self,
-        line: i64,
-        column: i64,
-    ) -> PyResult<([i64; 2])>
+        line: i32,
+        column: i32,
+    ) -> PyResult<([i32; 2])>
     {
         let py = self.bound().py();
         let args = (

@@ -18,17 +18,17 @@ pub enum GetTextTarget {
     IsModified(Vec<bool>),
     IsInMemory(Vec<bool>),
     UseModule(Vec<bool>),
-    CurrentCharacter(Vec<i64>),
-    CurrentLineIndex(Vec<i64>),
-    SelectEndLineIndex(Vec<i64>),
-    SelectEndCharacter(Vec<i64>),
+    CurrentCharacter(Vec<i32>),
+    CurrentLineIndex(Vec<i32>),
+    SelectEndLineIndex(Vec<i32>),
+    SelectEndCharacter(Vec<i32>),
 }
 pub enum SetTextTarget {
     UseModule(Vec<bool>),
-    CurrentCharacter(Vec<i64>),
-    CurrentLineIndex(Vec<i64>),
-    SelectEndLineIndex(Vec<i64>),
-    SelectEndCharacter(Vec<i64>),
+    CurrentCharacter(Vec<i32>),
+    CurrentLineIndex(Vec<i32>),
+    SelectEndLineIndex(Vec<i32>),
+    SelectEndCharacter(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for Text<'py> {
     type GetTarget = GetTextTarget;
@@ -53,10 +53,10 @@ impl BpyPropCollectionTarget for GetTextTarget {
             Self::IsModified(v) => TargetValues::Bool(v.as_slice()),
             Self::IsInMemory(v) => TargetValues::Bool(v.as_slice()),
             Self::UseModule(v) => TargetValues::Bool(v.as_slice()),
-            Self::CurrentCharacter(v) => TargetValues::I64(v.as_slice()),
-            Self::CurrentLineIndex(v) => TargetValues::I64(v.as_slice()),
-            Self::SelectEndLineIndex(v) => TargetValues::I64(v.as_slice()),
-            Self::SelectEndCharacter(v) => TargetValues::I64(v.as_slice()),
+            Self::CurrentCharacter(v) => TargetValues::I32(v.as_slice()),
+            Self::CurrentLineIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::SelectEndLineIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::SelectEndCharacter(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -90,28 +90,28 @@ impl BpyPropCollectionTarget for GetTextTarget {
                 Ok(())
             },
             Self::CurrentCharacter(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetTextTarget::CurrentCharacter: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::CurrentLineIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetTextTarget::CurrentLineIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::SelectEndLineIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetTextTarget::SelectEndLineIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::SelectEndCharacter(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetTextTarget::SelectEndCharacter: wrong value kind"));
                 };
                 *v = raw;
@@ -133,10 +133,10 @@ impl BpyPropCollectionTarget for SetTextTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::UseModule(v) => TargetValues::Bool(v.as_slice()),
-            Self::CurrentCharacter(v) => TargetValues::I64(v.as_slice()),
-            Self::CurrentLineIndex(v) => TargetValues::I64(v.as_slice()),
-            Self::SelectEndLineIndex(v) => TargetValues::I64(v.as_slice()),
-            Self::SelectEndCharacter(v) => TargetValues::I64(v.as_slice()),
+            Self::CurrentCharacter(v) => TargetValues::I32(v.as_slice()),
+            Self::CurrentLineIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::SelectEndLineIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::SelectEndCharacter(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -149,28 +149,28 @@ impl BpyPropCollectionTarget for SetTextTarget {
                 Ok(())
             },
             Self::CurrentCharacter(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetTextTarget::CurrentCharacter: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::CurrentLineIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetTextTarget::CurrentLineIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::SelectEndLineIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetTextTarget::SelectEndLineIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::SelectEndCharacter(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetTextTarget::SelectEndCharacter: wrong value kind"));
                 };
                 *v = raw;
@@ -242,21 +242,21 @@ impl<'py> Text<'py> {
         x.extract()
     }
     /// Index of current character in current line, and also start index of character in selection if one exists.
-    pub fn get_current_character(&self) -> PyResult<i64> {
+    pub fn get_current_character(&self) -> PyResult<i32> {
         let x = self.bound().getattr("current_character")?;
         x.extract()
     }
     /// Index of current character in current line, and also start index of character in selection if one exists.
-    pub fn set_current_character(&self, v: i64) -> PyResult<()> {
+    pub fn set_current_character(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("current_character", v)
     }
     /// Index of current TextLine in TextLine collection.
-    pub fn get_current_line_index(&self) -> PyResult<i64> {
+    pub fn get_current_line_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("current_line_index")?;
         x.extract()
     }
     /// Index of current TextLine in TextLine collection.
-    pub fn set_current_line_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_current_line_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("current_line_index", v)
     }
     /// End line of selection.
@@ -268,21 +268,21 @@ impl<'py> Text<'py> {
         x.extract()
     }
     /// Index of last TextLine in selection.
-    pub fn get_select_end_line_index(&self) -> PyResult<i64> {
+    pub fn get_select_end_line_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("select_end_line_index")?;
         x.extract()
     }
     /// Index of last TextLine in selection.
-    pub fn set_select_end_line_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_select_end_line_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("select_end_line_index", v)
     }
     /// Index of character after end of selection in the selection end line.
-    pub fn get_select_end_character(&self) -> PyResult<i64> {
+    pub fn get_select_end_character(&self) -> PyResult<i32> {
         let x = self.bound().getattr("select_end_character")?;
         x.extract()
     }
     /// Index of character after end of selection in the selection end line.
-    pub fn set_select_end_character(&self, v: i64) -> PyResult<()> {
+    pub fn set_select_end_character(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("select_end_character", v)
     }
     /// clear the text block.
@@ -347,10 +347,10 @@ impl<'py> Text<'py> {
     /// Set selection range by line and character index.
     pub fn select_set(
         &self,
-        line_start: i64,
-        char_start: i64,
-        line_end: i64,
-        char_end: i64,
+        line_start: i32,
+        char_start: i32,
+        line_end: i32,
+        char_end: i32,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -366,8 +366,8 @@ impl<'py> Text<'py> {
     /// Set cursor by line and (optionally) character index.
     pub fn cursor_set(
         &self,
-        line: i64,
-        character: Option<i64>,
+        line: i32,
+        character: Option<i32>,
         select: Option<bool>,
     ) -> PyResult<()>
     {

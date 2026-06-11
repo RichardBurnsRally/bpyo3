@@ -28,11 +28,11 @@ impl<'py> ParticleInstanceModifier<'py> {
     pub fn set_object(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr("object", v)
     }
-    pub fn get_particle_system_index(&self) -> PyResult<i64> {
+    pub fn get_particle_system_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("particle_system_index")?;
         x.extract()
     }
-    pub fn set_particle_system_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_particle_system_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("particle_system_index", v)
     }
     pub fn get_particle_system(&self) -> PyResult<Option<ParticleSystem<'py>>> {

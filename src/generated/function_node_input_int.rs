@@ -23,12 +23,12 @@ impl<'py> IsNode<'py> for FunctionNodeInputInt<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeInputInt<'py> {}
 impl<'py> FunctionNodeInputInt<'py> {
     /// Input value used for unconnected socket.
-    pub fn get_integer(&self) -> PyResult<i64> {
+    pub fn get_integer(&self) -> PyResult<i32> {
         let x = self.bound().getattr("integer")?;
         x.extract()
     }
     /// Input value used for unconnected socket.
-    pub fn set_integer(&self, v: i64) -> PyResult<()> {
+    pub fn set_integer(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("integer", v)
     }
 }

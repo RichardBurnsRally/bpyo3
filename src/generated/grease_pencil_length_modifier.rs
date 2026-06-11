@@ -38,12 +38,12 @@ impl<'py> GreasePencilLengthModifier<'py> {
         self.bound().setattr("use_layer_pass_filter", v)
     }
     /// Layer pass filter.
-    pub fn get_layer_pass_filter(&self) -> PyResult<i64> {
+    pub fn get_layer_pass_filter(&self) -> PyResult<i32> {
         let x = self.bound().getattr("layer_pass_filter")?;
         x.extract()
     }
     /// Layer pass filter.
-    pub fn set_layer_pass_filter(&self, v: i64) -> PyResult<()> {
+    pub fn set_layer_pass_filter(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("layer_pass_filter", v)
     }
     /// Invert layer filter.
@@ -92,12 +92,12 @@ impl<'py> GreasePencilLengthModifier<'py> {
         self.bound().setattr("use_material_pass_filter", v)
     }
     /// Material pass.
-    pub fn get_material_pass_filter(&self) -> PyResult<i64> {
+    pub fn get_material_pass_filter(&self) -> PyResult<i32> {
         let x = self.bound().getattr("material_pass_filter")?;
         x.extract()
     }
     /// Material pass.
-    pub fn set_material_pass_filter(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_pass_filter(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("material_pass_filter", v)
     }
     /// Invert material filter.
@@ -212,21 +212,21 @@ impl<'py> GreasePencilLengthModifier<'py> {
         self.bound().setattr("use_random", v)
     }
     /// Random seed.
-    pub fn get_seed(&self) -> PyResult<i64> {
+    pub fn get_seed(&self) -> PyResult<i32> {
         let x = self.bound().getattr("seed")?;
         x.extract()
     }
     /// Random seed.
-    pub fn set_seed(&self, v: i64) -> PyResult<()> {
+    pub fn set_seed(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("seed", v)
     }
     /// Number of frames between randomization steps.
-    pub fn get_step(&self) -> PyResult<i64> {
+    pub fn get_step(&self) -> PyResult<i32> {
         let x = self.bound().getattr("step")?;
         x.extract()
     }
     /// Number of frames between randomization steps.
-    pub fn set_step(&self, v: i64) -> PyResult<()> {
+    pub fn set_step(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("step", v)
     }
     /// Defines what portion of the stroke is used for the calculation of the extension.

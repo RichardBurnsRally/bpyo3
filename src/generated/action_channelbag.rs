@@ -14,7 +14,7 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetActionChannelbagTarget {
-    SlotHandle(Vec<i64>),
+    SlotHandle(Vec<i32>),
 }
 pub enum SetActionChannelbagTarget {
 }
@@ -30,13 +30,13 @@ impl BpyPropCollectionTarget for GetActionChannelbagTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::SlotHandle(v) => TargetValues::I64(v.as_slice()),
+            Self::SlotHandle(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::SlotHandle(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetActionChannelbagTarget::SlotHandle: wrong value kind"));
                 };
                 *v = raw;
@@ -62,7 +62,7 @@ bpy_struct!(
     ActionChannelbag, ActionChannelbagPy, "ActionChannelbag"
 );
 impl<'py> ActionChannelbag<'py> {
-    pub fn get_slot_handle(&self) -> PyResult<i64> {
+    pub fn get_slot_handle(&self) -> PyResult<i32> {
         let x = self.bound().getattr("slot_handle")?;
         x.extract()
     }

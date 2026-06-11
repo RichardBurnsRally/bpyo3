@@ -82,21 +82,21 @@ impl<'py> BrushGpencilSettings<'py> {
         self.bound().setattr("pen_smooth_factor", v)
     }
     /// Number of times to smooth newly created strokes.
-    pub fn get_pen_smooth_steps(&self) -> PyResult<i64> {
+    pub fn get_pen_smooth_steps(&self) -> PyResult<i32> {
         let x = self.bound().getattr("pen_smooth_steps")?;
         x.extract()
     }
     /// Number of times to smooth newly created strokes.
-    pub fn set_pen_smooth_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_pen_smooth_steps(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("pen_smooth_steps", v)
     }
     /// Number of times to subdivide newly created strokes, for less jagged strokes.
-    pub fn get_pen_subdivision_steps(&self) -> PyResult<i64> {
+    pub fn get_pen_subdivision_steps(&self) -> PyResult<i32> {
         let x = self.bound().getattr("pen_subdivision_steps")?;
         x.extract()
     }
     /// Number of times to subdivide newly created strokes, for less jagged strokes.
-    pub fn set_pen_subdivision_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_pen_subdivision_steps(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("pen_subdivision_steps", v)
     }
     /// Factor of Simplify using adaptive algorithm.
@@ -208,12 +208,12 @@ impl<'py> BrushGpencilSettings<'py> {
         self.bound().setattr("fill_factor", v)
     }
     /// Number of simplify steps (large values reduce fill accuracy).
-    pub fn get_fill_simplify_level(&self) -> PyResult<i64> {
+    pub fn get_fill_simplify_level(&self) -> PyResult<i32> {
         let x = self.bound().getattr("fill_simplify_level")?;
         x.extract()
     }
     /// Number of simplify steps (large values reduce fill accuracy).
-    pub fn set_fill_simplify_level(&self, v: i64) -> PyResult<()> {
+    pub fn set_fill_simplify_level(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("fill_simplify_level", v)
     }
     /// Random factor for auto-generated UV rotation.
@@ -242,12 +242,12 @@ impl<'py> BrushGpencilSettings<'py> {
         self.bound().setattr("aspect", v)
     }
     /// Generated intermediate points for very fast mouse movements (Set to 0 to disable).
-    pub fn get_input_samples(&self) -> PyResult<i64> {
+    pub fn get_input_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("input_samples")?;
         x.extract()
     }
     /// Generated intermediate points for very fast mouse movements (Set to 0 to disable).
-    pub fn set_input_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_input_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("input_samples", v)
     }
     /// Amount of smoothing while drawing.
@@ -341,12 +341,12 @@ impl<'py> BrushGpencilSettings<'py> {
         self.bound().setattr("fill_extend_mode", v)
     }
     /// Number of pixels to expand or contract fill area.
-    pub fn get_dilate(&self) -> PyResult<i64> {
+    pub fn get_dilate(&self) -> PyResult<i32> {
         let x = self.bound().getattr("dilate")?;
         x.extract()
     }
     /// Number of pixels to expand or contract fill area.
-    pub fn set_dilate(&self, v: i64) -> PyResult<()> {
+    pub fn set_dilate(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("dilate", v)
     }
     /// Thickness of the outline stroke relative to current brush thickness.

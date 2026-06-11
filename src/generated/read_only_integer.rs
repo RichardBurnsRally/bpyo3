@@ -14,7 +14,7 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetReadOnlyIntegerTarget {
-    Value(Vec<i64>),
+    Value(Vec<i32>),
 }
 pub enum SetReadOnlyIntegerTarget {
 }
@@ -30,13 +30,13 @@ impl BpyPropCollectionTarget for GetReadOnlyIntegerTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Value(v) => TargetValues::I64(v.as_slice()),
+            Self::Value(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Value(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetReadOnlyIntegerTarget::Value: wrong value kind"));
                 };
                 *v = raw;
@@ -61,7 +61,7 @@ bpy_struct!(
     ReadOnlyInteger, ReadOnlyIntegerPy, "ReadOnlyInteger"
 );
 impl<'py> ReadOnlyInteger<'py> {
-    pub fn get_value(&self) -> PyResult<i64> {
+    pub fn get_value(&self) -> PyResult<i32> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }

@@ -126,12 +126,12 @@ impl<'py> SequencerToolSettings<'py> {
         self.bound().setattr("use_snap_current_frame_to_strips", v)
     }
     /// Maximum distance for snapping in pixels.
-    pub fn get_snap_distance(&self) -> PyResult<i64> {
+    pub fn get_snap_distance(&self) -> PyResult<i32> {
         let x = self.bound().getattr("snap_distance")?;
         x.extract()
     }
     /// Maximum distance for snapping in pixels.
-    pub fn set_snap_distance(&self, v: i64) -> PyResult<()> {
+    pub fn set_snap_distance(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("snap_distance", v)
     }
     /// How to resolve overlap after transformation.

@@ -29,12 +29,12 @@ impl<'py> SplineIKConstraint<'py> {
         self.bound().setattr("target", v)
     }
     /// How many bones are included in the chain.
-    pub fn get_chain_count(&self) -> PyResult<i64> {
+    pub fn get_chain_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("chain_count")?;
         x.extract()
     }
     /// How many bones are included in the chain.
-    pub fn set_chain_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_chain_count(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("chain_count", v)
     }
     /// (EXPERIENCED USERS ONLY) The relative positions of the joints along the chain, as percentages.

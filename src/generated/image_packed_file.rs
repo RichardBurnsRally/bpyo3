@@ -14,8 +14,8 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetImagePackedFileTarget {
-    View(Vec<i64>),
-    TileNumber(Vec<i64>),
+    View(Vec<i32>),
+    TileNumber(Vec<i32>),
 }
 pub enum SetImagePackedFileTarget {
 }
@@ -32,21 +32,21 @@ impl BpyPropCollectionTarget for GetImagePackedFileTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::View(v) => TargetValues::I64(v.as_slice()),
-            Self::TileNumber(v) => TargetValues::I64(v.as_slice()),
+            Self::View(v) => TargetValues::I32(v.as_slice()),
+            Self::TileNumber(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::View(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetImagePackedFileTarget::View: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::TileNumber(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetImagePackedFileTarget::TileNumber: wrong value kind"));
                 };
                 *v = raw;
@@ -85,11 +85,11 @@ impl<'py> ImagePackedFile<'py> {
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("filepath", v)
     }
-    pub fn get_view(&self) -> PyResult<i64> {
+    pub fn get_view(&self) -> PyResult<i32> {
         let x = self.bound().getattr("view")?;
         x.extract()
     }
-    pub fn get_tile_number(&self) -> PyResult<i64> {
+    pub fn get_tile_number(&self) -> PyResult<i32> {
         let x = self.bound().getattr("tile_number")?;
         x.extract()
     }

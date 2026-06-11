@@ -18,21 +18,21 @@ bpy_struct!(
 );
 impl<'py> BrushCurvesSculptSettings<'py> {
     /// Number of curves added by the Add brush.
-    pub fn get_add_amount(&self) -> PyResult<i64> {
+    pub fn get_add_amount(&self) -> PyResult<i32> {
         let x = self.bound().getattr("add_amount")?;
         x.extract()
     }
     /// Number of curves added by the Add brush.
-    pub fn set_add_amount(&self, v: i64) -> PyResult<()> {
+    pub fn set_add_amount(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("add_amount", v)
     }
     /// Number of control points in a newly added curve.
-    pub fn get_points_per_curve(&self) -> PyResult<i64> {
+    pub fn get_points_per_curve(&self) -> PyResult<i32> {
         let x = self.bound().getattr("points_per_curve")?;
         x.extract()
     }
     /// Number of control points in a newly added curve.
-    pub fn set_points_per_curve(&self, v: i64) -> PyResult<()> {
+    pub fn set_points_per_curve(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("points_per_curve", v)
     }
     /// Grow or shrink curves by changing their size uniformly instead of using trimming or extrapolation.
@@ -117,12 +117,12 @@ impl<'py> BrushCurvesSculptSettings<'py> {
         self.bound().setattr("curve_radius", v)
     }
     /// How many times the Density brush tries to add a new curve.
-    pub fn get_density_add_attempts(&self) -> PyResult<i64> {
+    pub fn get_density_add_attempts(&self) -> PyResult<i32> {
         let x = self.bound().getattr("density_add_attempts")?;
         x.extract()
     }
     /// How many times the Density brush tries to add a new curve.
-    pub fn set_density_add_attempts(&self, v: i64) -> PyResult<()> {
+    pub fn set_density_add_attempts(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("density_add_attempts", v)
     }
     /// Determines whether the brush adds or removes curves.

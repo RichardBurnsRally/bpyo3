@@ -14,10 +14,10 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetPointCacheItemTarget {
-    FrameStart(Vec<i64>),
-    FrameEnd(Vec<i64>),
-    FrameStep(Vec<i64>),
-    Index(Vec<i64>),
+    FrameStart(Vec<i32>),
+    FrameEnd(Vec<i32>),
+    FrameStep(Vec<i32>),
+    Index(Vec<i32>),
     IsBaked(Vec<bool>),
     IsBaking(Vec<bool>),
     UseDiskCache(Vec<bool>),
@@ -27,10 +27,10 @@ pub enum GetPointCacheItemTarget {
     UseLibraryPath(Vec<bool>),
 }
 pub enum SetPointCacheItemTarget {
-    FrameStart(Vec<i64>),
-    FrameEnd(Vec<i64>),
-    FrameStep(Vec<i64>),
-    Index(Vec<i64>),
+    FrameStart(Vec<i32>),
+    FrameEnd(Vec<i32>),
+    FrameStep(Vec<i32>),
+    Index(Vec<i32>),
     UseDiskCache(Vec<bool>),
     UseExternal(Vec<bool>),
     UseLibraryPath(Vec<bool>),
@@ -57,10 +57,10 @@ impl BpyPropCollectionTarget for GetPointCacheItemTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameEnd(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameStep(v) => TargetValues::I64(v.as_slice()),
-            Self::Index(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameStep(v) => TargetValues::I32(v.as_slice()),
+            Self::Index(v) => TargetValues::I32(v.as_slice()),
             Self::IsBaked(v) => TargetValues::Bool(v.as_slice()),
             Self::IsBaking(v) => TargetValues::Bool(v.as_slice()),
             Self::UseDiskCache(v) => TargetValues::Bool(v.as_slice()),
@@ -73,28 +73,28 @@ impl BpyPropCollectionTarget for GetPointCacheItemTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetPointCacheItemTarget::FrameStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetPointCacheItemTarget::FrameEnd: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameStep(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetPointCacheItemTarget::FrameStep: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Index(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetPointCacheItemTarget::Index: wrong value kind"));
                 };
                 *v = raw;
@@ -166,10 +166,10 @@ impl BpyPropCollectionTarget for SetPointCacheItemTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameEnd(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameStep(v) => TargetValues::I64(v.as_slice()),
-            Self::Index(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameStep(v) => TargetValues::I32(v.as_slice()),
+            Self::Index(v) => TargetValues::I32(v.as_slice()),
             Self::UseDiskCache(v) => TargetValues::Bool(v.as_slice()),
             Self::UseExternal(v) => TargetValues::Bool(v.as_slice()),
             Self::UseLibraryPath(v) => TargetValues::Bool(v.as_slice()),
@@ -178,28 +178,28 @@ impl BpyPropCollectionTarget for SetPointCacheItemTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetPointCacheItemTarget::FrameStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetPointCacheItemTarget::FrameEnd: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameStep(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetPointCacheItemTarget::FrameStep: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Index(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetPointCacheItemTarget::Index: wrong value kind"));
                 };
                 *v = raw;
@@ -236,39 +236,39 @@ bpy_struct!(
 );
 impl<'py> PointCacheItem<'py> {
     /// Frame on which the simulation starts.
-    pub fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
     /// Frame on which the simulation starts.
-    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
     /// Frame on which the simulation stops.
-    pub fn get_frame_end(&self) -> PyResult<i64> {
+    pub fn get_frame_end(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
     /// Frame on which the simulation stops.
-    pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_end(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
     /// Number of frames between cached frames.
-    pub fn get_frame_step(&self) -> PyResult<i64> {
+    pub fn get_frame_step(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_step")?;
         x.extract()
     }
     /// Number of frames between cached frames.
-    pub fn set_frame_step(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_step(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_step", v)
     }
     /// Index number of cache files.
-    pub fn get_index(&self) -> PyResult<i64> {
+    pub fn get_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }
     /// Index number of cache files.
-    pub fn set_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("index", v)
     }
     /// The cache is baked.

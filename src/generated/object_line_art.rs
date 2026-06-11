@@ -55,12 +55,12 @@ impl<'py> ObjectLineArt<'py> {
         self.bound().setattr("use_intersection_priority_override", v)
     }
     /// The intersection line will be included into the object with the higher intersection priority value.
-    pub fn get_intersection_priority(&self) -> PyResult<i64> {
+    pub fn get_intersection_priority(&self) -> PyResult<i32> {
         let x = self.bound().getattr("intersection_priority")?;
         x.extract()
     }
     /// The intersection line will be included into the object with the higher intersection priority value.
-    pub fn set_intersection_priority(&self, v: i64) -> PyResult<()> {
+    pub fn set_intersection_priority(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("intersection_priority", v)
     }
 }

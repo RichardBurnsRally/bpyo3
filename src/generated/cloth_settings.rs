@@ -141,12 +141,12 @@ impl<'py> ClothSettings<'py> {
         self.bound().setattr("pin_stiffness", v)
     }
     /// Quality of the simulation in steps per frame (higher is better quality but slower).
-    pub fn get_quality(&self) -> PyResult<i64> {
+    pub fn get_quality(&self) -> PyResult<i32> {
         let x = self.bound().getattr("quality")?;
         x.extract()
     }
     /// Quality of the simulation in steps per frame (higher is better quality but slower).
-    pub fn set_quality(&self, v: i64) -> PyResult<()> {
+    pub fn set_quality(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("quality", v)
     }
     /// Cloth speed is multiplied by this value.

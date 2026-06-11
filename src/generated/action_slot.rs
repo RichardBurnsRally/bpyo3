@@ -14,8 +14,8 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetActionSlotTarget {
-    TargetIdTypeIcon(Vec<i64>),
-    Handle(Vec<i64>),
+    TargetIdTypeIcon(Vec<i32>),
+    Handle(Vec<i32>),
     Active(Vec<bool>),
     Select(Vec<bool>),
     ShowExpanded(Vec<bool>),
@@ -40,8 +40,8 @@ impl BpyPropCollectionTarget for GetActionSlotTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::TargetIdTypeIcon(v) => TargetValues::I64(v.as_slice()),
-            Self::Handle(v) => TargetValues::I64(v.as_slice()),
+            Self::TargetIdTypeIcon(v) => TargetValues::I32(v.as_slice()),
+            Self::Handle(v) => TargetValues::I32(v.as_slice()),
             Self::Active(v) => TargetValues::Bool(v.as_slice()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
@@ -50,14 +50,14 @@ impl BpyPropCollectionTarget for GetActionSlotTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::TargetIdTypeIcon(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetActionSlotTarget::TargetIdTypeIcon: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Handle(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetActionSlotTarget::Handle: wrong value kind"));
                 };
                 *v = raw;
@@ -143,7 +143,7 @@ impl<'py> ActionSlot<'py> {
     pub fn set_target_id_type(&self, v: ActionSlotTargetIdType) -> PyResult<()> {
         self.bound().setattr("target_id_type", v)
     }
-    pub fn get_target_id_type_icon(&self) -> PyResult<i64> {
+    pub fn get_target_id_type_icon(&self) -> PyResult<i32> {
         let x = self.bound().getattr("target_id_type_icon")?;
         x.extract()
     }
@@ -157,7 +157,7 @@ impl<'py> ActionSlot<'py> {
         self.bound().setattr("name_display", v)
     }
     /// Number specific to this Slot, unique within the Action. This is used, for example, on a ActionKeyframeStrip to look up the ActionChannelbag for this Slot.
-    pub fn get_handle(&self) -> PyResult<i64> {
+    pub fn get_handle(&self) -> PyResult<i32> {
         let x = self.bound().getattr("handle")?;
         x.extract()
     }

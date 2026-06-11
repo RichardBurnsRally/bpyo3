@@ -24,17 +24,17 @@ impl<'py> MotionPath<'py> {
         x.extract()
     }
     /// Starting frame of the stored range.
-    pub fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
     /// End frame of the stored range.
-    pub fn get_frame_end(&self) -> PyResult<i64> {
+    pub fn get_frame_end(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
     /// Number of frames cached.
-    pub fn get_length(&self) -> PyResult<i64> {
+    pub fn get_length(&self) -> PyResult<i32> {
         let x = self.bound().getattr("length")?;
         x.extract()
     }
@@ -57,12 +57,12 @@ impl<'py> MotionPath<'py> {
         self.bound().setattr("color_post", v)
     }
     /// Line thickness for motion path.
-    pub fn get_line_thickness(&self) -> PyResult<i64> {
+    pub fn get_line_thickness(&self) -> PyResult<i32> {
         let x = self.bound().getattr("line_thickness")?;
         x.extract()
     }
     /// Line thickness for motion path.
-    pub fn set_line_thickness(&self, v: i64) -> PyResult<()> {
+    pub fn set_line_thickness(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("line_thickness", v)
     }
     /// For PoseBone paths, use the bone head location when calculating this path.

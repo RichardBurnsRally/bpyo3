@@ -28,11 +28,11 @@ impl<'py> LaplacianDeformModifier<'py> {
     pub fn set_vertex_group(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("vertex_group", v)
     }
-    pub fn get_iterations(&self) -> PyResult<i64> {
+    pub fn get_iterations(&self) -> PyResult<i32> {
         let x = self.bound().getattr("iterations")?;
         x.extract()
     }
-    pub fn set_iterations(&self, v: i64) -> PyResult<()> {
+    pub fn set_iterations(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("iterations", v)
     }
     /// Whether geometry has been bound to anchors.

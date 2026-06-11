@@ -132,21 +132,21 @@ impl<'py> ThemeNodeEditor<'py> {
         self.bound().setattr("distor_node", v)
     }
     /// Curving of the noodle.
-    pub fn get_noodle_curving(&self) -> PyResult<i64> {
+    pub fn get_noodle_curving(&self) -> PyResult<i32> {
         let x = self.bound().getattr("noodle_curving")?;
         x.extract()
     }
     /// Curving of the noodle.
-    pub fn set_noodle_curving(&self, v: i64) -> PyResult<()> {
+    pub fn set_noodle_curving(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("noodle_curving", v)
     }
     /// Number of subdivisions for the dot grid displayed in the background.
-    pub fn get_grid_levels(&self) -> PyResult<i64> {
+    pub fn get_grid_levels(&self) -> PyResult<i32> {
         let x = self.bound().getattr("grid_levels")?;
         x.extract()
     }
     /// Number of subdivisions for the dot grid displayed in the background.
-    pub fn set_grid_levels(&self, v: i64) -> PyResult<()> {
+    pub fn set_grid_levels(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("grid_levels", v)
     }
     /// Opacity for the dashed lines in wires.

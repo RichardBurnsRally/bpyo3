@@ -14,10 +14,10 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetXrActionMapTarget {
-    SelectedItem(Vec<i64>),
+    SelectedItem(Vec<i32>),
 }
 pub enum SetXrActionMapTarget {
-    SelectedItem(Vec<i64>),
+    SelectedItem(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for XrActionMap<'py> {
     type GetTarget = GetXrActionMapTarget;
@@ -31,13 +31,13 @@ impl BpyPropCollectionTarget for GetXrActionMapTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::SelectedItem(v) => TargetValues::I64(v.as_slice()),
+            Self::SelectedItem(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::SelectedItem(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetXrActionMapTarget::SelectedItem: wrong value kind"));
                 };
                 *v = raw;
@@ -54,13 +54,13 @@ impl BpyPropCollectionTarget for SetXrActionMapTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::SelectedItem(v) => TargetValues::I64(v.as_slice()),
+            Self::SelectedItem(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::SelectedItem(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetXrActionMapTarget::SelectedItem: wrong value kind"));
                 };
                 *v = raw;
@@ -88,11 +88,11 @@ impl<'py> XrActionMap<'py> {
         let x = self.bound().getattr("actionmap_items")?;
         x.extract()
     }
-    pub fn get_selected_item(&self) -> PyResult<i64> {
+    pub fn get_selected_item(&self) -> PyResult<i32> {
         let x = self.bound().getattr("selected_item")?;
         x.extract()
     }
-    pub fn set_selected_item(&self, v: i64) -> PyResult<()> {
+    pub fn set_selected_item(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("selected_item", v)
     }
 }

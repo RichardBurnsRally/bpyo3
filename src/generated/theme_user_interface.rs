@@ -182,12 +182,12 @@ impl<'py> ThemeUserInterface<'py> {
         self.bound().setattr("menu_shadow_fac", v)
     }
     /// Width of panel and menu shadows, set to zero to disable.
-    pub fn get_menu_shadow_width(&self) -> PyResult<i64> {
+    pub fn get_menu_shadow_width(&self) -> PyResult<i32> {
         let x = self.bound().getattr("menu_shadow_width")?;
         x.extract()
     }
     /// Width of panel and menu shadows, set to zero to disable.
-    pub fn set_menu_shadow_width(&self, v: i64) -> PyResult<()> {
+    pub fn set_menu_shadow_width(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("menu_shadow_width", v)
     }
     /// Transparency of icons in the interface, to reduce contrast.
@@ -334,12 +334,12 @@ impl<'py> ThemeUserInterface<'py> {
         self.bound().setattr("transparent_checker_secondary", v)
     }
     /// Size of checkerboard pattern indicating transparent areas.
-    pub fn get_transparent_checker_size(&self) -> PyResult<i64> {
+    pub fn get_transparent_checker_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("transparent_checker_size")?;
         x.extract()
     }
     /// Size of checkerboard pattern indicating transparent areas.
-    pub fn set_transparent_checker_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_transparent_checker_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("transparent_checker_size", v)
     }
     pub fn get_axis_x(&self) -> PyResult<[f32; 3]> {

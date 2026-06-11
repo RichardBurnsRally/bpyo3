@@ -29,12 +29,12 @@ impl<'py> UVProjectModifier<'py> {
         self.bound().setattr("uv_layer", v)
     }
     /// Number of projectors to use.
-    pub fn get_projector_count(&self) -> PyResult<i64> {
+    pub fn get_projector_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("projector_count")?;
         x.extract()
     }
     /// Number of projectors to use.
-    pub fn set_projector_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_projector_count(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("projector_count", v)
     }
     pub fn get_projectors(&self) -> PyResult<BpyPropCollection<'py, UVProjector<'py>>> {

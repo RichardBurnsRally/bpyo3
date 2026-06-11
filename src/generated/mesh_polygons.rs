@@ -19,18 +19,18 @@ bpy_struct!(
 );
 impl<'py> MeshPolygons<'py> {
     /// The active face for this mesh.
-    pub fn get_active(&self) -> PyResult<i64> {
+    pub fn get_active(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active")?;
         x.extract()
     }
     /// The active face for this mesh.
-    pub fn set_active(&self, v: i64) -> PyResult<()> {
+    pub fn set_active(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active", v)
     }
     /// add.
     pub fn add(
         &self,
-        count: i64,
+        count: i32,
     ) -> PyResult<()>
     {
         let py = self.bound().py();

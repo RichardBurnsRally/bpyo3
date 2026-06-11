@@ -83,21 +83,21 @@ impl<'py> ImageTexture<'py> {
         self.bound().setattr("extension", v)
     }
     /// Repetition multiplier in the X direction.
-    pub fn get_repeat_x(&self) -> PyResult<i64> {
+    pub fn get_repeat_x(&self) -> PyResult<i32> {
         let x = self.bound().getattr("repeat_x")?;
         x.extract()
     }
     /// Repetition multiplier in the X direction.
-    pub fn set_repeat_x(&self, v: i64) -> PyResult<()> {
+    pub fn set_repeat_x(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("repeat_x", v)
     }
     /// Repetition multiplier in the Y direction.
-    pub fn get_repeat_y(&self) -> PyResult<i64> {
+    pub fn get_repeat_y(&self) -> PyResult<i32> {
         let x = self.bound().getattr("repeat_y")?;
         x.extract()
     }
     /// Repetition multiplier in the Y direction.
-    pub fn set_repeat_y(&self, v: i64) -> PyResult<()> {
+    pub fn set_repeat_y(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("repeat_y", v)
     }
     /// Mirror the image repetition on the X direction.

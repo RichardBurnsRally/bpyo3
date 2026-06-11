@@ -17,8 +17,8 @@ pub enum GetDepsgraphObjectInstanceTarget {
     ShowSelf(Vec<bool>),
     ShowParticles(Vec<bool>),
     IsInstance(Vec<bool>),
-    PersistentId(Vec<[i64; 8]>),
-    RandomId(Vec<i64>),
+    PersistentId(Vec<[i32; 8]>),
+    RandomId(Vec<i32>),
     MatrixWorld(Vec<[[f32; 4]; 4]>),
     Orco(Vec<[f32; 3]>),
     Uv(Vec<[f32; 2]>),
@@ -47,8 +47,8 @@ impl BpyPropCollectionTarget for GetDepsgraphObjectInstanceTarget {
             Self::ShowSelf(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowParticles(v) => TargetValues::Bool(v.as_slice()),
             Self::IsInstance(v) => TargetValues::Bool(v.as_slice()),
-            Self::PersistentId(v) => TargetValues::I64(v.as_slice().as_flattened()),
-            Self::RandomId(v) => TargetValues::I64(v.as_slice()),
+            Self::PersistentId(v) => TargetValues::I32(v.as_slice().as_flattened()),
+            Self::RandomId(v) => TargetValues::I32(v.as_slice()),
             Self::MatrixWorld(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
             Self::Orco(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Uv(v) => TargetValues::F32(v.as_slice().as_flattened()),
@@ -78,14 +78,14 @@ impl BpyPropCollectionTarget for GetDepsgraphObjectInstanceTarget {
                 Ok(())
             },
             Self::PersistentId(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetDepsgraphObjectInstanceTarget::PersistentId: wrong value kind"));
                 };
                 *v = raw.chunks_exact(8).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::RandomId(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetDepsgraphObjectInstanceTarget::RandomId: wrong value kind"));
                 };
                 *v = raw;
@@ -178,12 +178,12 @@ impl<'py> DepsgraphObjectInstance<'py> {
         x.extract()
     }
     /// Persistent identifier for inter-frame matching of objects with motion blur.
-    pub fn get_persistent_id(&self) -> PyResult<[i64; 8]> {
+    pub fn get_persistent_id(&self) -> PyResult<[i32; 8]> {
         let x = self.bound().getattr("persistent_id")?;
         x.extract()
     }
     /// Random id for this instance, typically for randomized shading.
-    pub fn get_random_id(&self) -> PyResult<i64> {
+    pub fn get_random_id(&self) -> PyResult<i32> {
         let x = self.bound().getattr("random_id")?;
         x.extract()
     }

@@ -69,12 +69,12 @@ impl<'py> AnimData<'py> {
         self.bound().setattr("action_tweak_storage", v)
     }
     /// Storage to temporarily hold the main action slot while in tweak mode.
-    pub fn get_action_slot_handle_tweak_storage(&self) -> PyResult<i64> {
+    pub fn get_action_slot_handle_tweak_storage(&self) -> PyResult<i32> {
         let x = self.bound().getattr("action_slot_handle_tweak_storage")?;
         x.extract()
     }
     /// Storage to temporarily hold the main action slot while in tweak mode.
-    pub fn set_action_slot_handle_tweak_storage(&self, v: i64) -> PyResult<()> {
+    pub fn set_action_slot_handle_tweak_storage(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("action_slot_handle_tweak_storage", v)
     }
     /// The Drivers/Expressions for this data-block.
@@ -108,12 +108,12 @@ impl<'py> AnimData<'py> {
         self.bound().setattr("use_pin", v)
     }
     /// A number that identifies which sub-set of the Action is considered to be for this data-block.
-    pub fn get_action_slot_handle(&self) -> PyResult<i64> {
+    pub fn get_action_slot_handle(&self) -> PyResult<i32> {
         let x = self.bound().getattr("action_slot_handle")?;
         x.extract()
     }
     /// A number that identifies which sub-set of the Action is considered to be for this data-block.
-    pub fn set_action_slot_handle(&self, v: i64) -> PyResult<()> {
+    pub fn set_action_slot_handle(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("action_slot_handle", v)
     }
     /// The identifier of the most recently assigned action slot. The slot identifies which sub-set of the Action is considered to be for this data-block, and its identifier is used to find the right slot when assigning an Action..

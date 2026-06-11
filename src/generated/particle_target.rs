@@ -14,13 +14,13 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetParticleTargetTarget {
-    System(Vec<i64>),
+    System(Vec<i32>),
     Time(Vec<f32>),
     Duration(Vec<f32>),
     IsValid(Vec<bool>),
 }
 pub enum SetParticleTargetTarget {
-    System(Vec<i64>),
+    System(Vec<i32>),
     Time(Vec<f32>),
     Duration(Vec<f32>),
     IsValid(Vec<bool>),
@@ -40,7 +40,7 @@ impl BpyPropCollectionTarget for GetParticleTargetTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::System(v) => TargetValues::I64(v.as_slice()),
+            Self::System(v) => TargetValues::I32(v.as_slice()),
             Self::Time(v) => TargetValues::F32(v.as_slice()),
             Self::Duration(v) => TargetValues::F32(v.as_slice()),
             Self::IsValid(v) => TargetValues::Bool(v.as_slice()),
@@ -49,7 +49,7 @@ impl BpyPropCollectionTarget for GetParticleTargetTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::System(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleTargetTarget::System: wrong value kind"));
                 };
                 *v = raw;
@@ -90,7 +90,7 @@ impl BpyPropCollectionTarget for SetParticleTargetTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::System(v) => TargetValues::I64(v.as_slice()),
+            Self::System(v) => TargetValues::I32(v.as_slice()),
             Self::Time(v) => TargetValues::F32(v.as_slice()),
             Self::Duration(v) => TargetValues::F32(v.as_slice()),
             Self::IsValid(v) => TargetValues::Bool(v.as_slice()),
@@ -99,7 +99,7 @@ impl BpyPropCollectionTarget for SetParticleTargetTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::System(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleTargetTarget::System: wrong value kind"));
                 };
                 *v = raw;
@@ -150,12 +150,12 @@ impl<'py> ParticleTarget<'py> {
         self.bound().setattr("object", v)
     }
     /// The index of particle system on the target object.
-    pub fn get_system(&self) -> PyResult<i64> {
+    pub fn get_system(&self) -> PyResult<i32> {
         let x = self.bound().getattr("system")?;
         x.extract()
     }
     /// The index of particle system on the target object.
-    pub fn set_system(&self, v: i64) -> PyResult<()> {
+    pub fn set_system(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("system", v)
     }
     pub fn get_time(&self) -> PyResult<f32> {

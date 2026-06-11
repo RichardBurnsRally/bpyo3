@@ -24,7 +24,7 @@ pub enum GetSomeModifierTarget {
     IsOverrideData(Vec<bool>),
     UseApplyOnSpline(Vec<bool>),
     ExecutionTime(Vec<f32>),
-    PersistentUid(Vec<i64>),
+    PersistentUid(Vec<i32>),
 }
 pub enum SetSomeModifierTarget {
     ShowViewport(Vec<bool>),
@@ -68,7 +68,7 @@ impl BpyPropCollectionTarget for GetSomeModifierTarget {
             Self::IsOverrideData(v) => TargetValues::Bool(v.as_slice()),
             Self::UseApplyOnSpline(v) => TargetValues::Bool(v.as_slice()),
             Self::ExecutionTime(v) => TargetValues::F32(v.as_slice()),
-            Self::PersistentUid(v) => TargetValues::I64(v.as_slice()),
+            Self::PersistentUid(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -144,7 +144,7 @@ impl BpyPropCollectionTarget for GetSomeModifierTarget {
                 Ok(())
             },
             Self::PersistentUid(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSomeModifierTarget::PersistentUid: wrong value kind"));
                 };
                 *v = raw;
@@ -343,7 +343,7 @@ pub trait IsModifier<'py>: BpyStruct<'py> {
         x.extract()
     }
     /// Uniquely identifies the modifier within the modifier stack that it is part of.
-    fn get_persistent_uid(&self) -> PyResult<i64> {
+    fn get_persistent_uid(&self) -> PyResult<i32> {
         let x = self.bound().getattr("persistent_uid")?;
         x.extract()
     }

@@ -14,10 +14,10 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetRBRMaterialIdTarget {
-    MaterialId(Vec<i64>),
+    MaterialId(Vec<i32>),
 }
 pub enum SetRBRMaterialIdTarget {
-    MaterialId(Vec<i64>),
+    MaterialId(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for RBRMaterialId<'py> {
     type GetTarget = GetRBRMaterialIdTarget;
@@ -31,13 +31,13 @@ impl BpyPropCollectionTarget for GetRBRMaterialIdTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::MaterialId(v) => TargetValues::I64(v.as_slice()),
+            Self::MaterialId(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::MaterialId(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetRBRMaterialIdTarget::MaterialId: wrong value kind"));
                 };
                 *v = raw;
@@ -54,13 +54,13 @@ impl BpyPropCollectionTarget for SetRBRMaterialIdTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::MaterialId(v) => TargetValues::I64(v.as_slice()),
+            Self::MaterialId(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::MaterialId(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetRBRMaterialIdTarget::MaterialId: wrong value kind"));
                 };
                 *v = raw;
@@ -75,11 +75,11 @@ bpy_struct!(
 );
 impl<'py> IsPropertyGroup<'py> for RBRMaterialId<'py> {}
 impl<'py> RBRMaterialId<'py> {
-    pub fn get_material_id(&self) -> PyResult<i64> {
+    pub fn get_material_id(&self) -> PyResult<i32> {
         let x = self.bound().getattr("material_id")?;
         x.extract()
     }
-    pub fn set_material_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_id(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("material_id", v)
     }
 }

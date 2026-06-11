@@ -77,12 +77,12 @@ impl<'py> SpaceFileBrowser<'py> {
         x.extract()
     }
     /// Index of active system folder (-1 if none).
-    pub fn get_system_folders_active(&self) -> PyResult<i64> {
+    pub fn get_system_folders_active(&self) -> PyResult<i32> {
         let x = self.bound().getattr("system_folders_active")?;
         x.extract()
     }
     /// Index of active system folder (-1 if none).
-    pub fn set_system_folders_active(&self, v: i64) -> PyResult<()> {
+    pub fn set_system_folders_active(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("system_folders_active", v)
     }
     /// System's bookmarks.
@@ -91,12 +91,12 @@ impl<'py> SpaceFileBrowser<'py> {
         x.extract()
     }
     /// Index of active system bookmark (-1 if none).
-    pub fn get_system_bookmarks_active(&self) -> PyResult<i64> {
+    pub fn get_system_bookmarks_active(&self) -> PyResult<i32> {
         let x = self.bound().getattr("system_bookmarks_active")?;
         x.extract()
     }
     /// Index of active system bookmark (-1 if none).
-    pub fn set_system_bookmarks_active(&self, v: i64) -> PyResult<()> {
+    pub fn set_system_bookmarks_active(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("system_bookmarks_active", v)
     }
     /// User's bookmarks.
@@ -109,12 +109,12 @@ impl<'py> SpaceFileBrowser<'py> {
         self.bound().setattr("bookmarks", v)
     }
     /// Index of active bookmark (-1 if none).
-    pub fn get_bookmarks_active(&self) -> PyResult<i64> {
+    pub fn get_bookmarks_active(&self) -> PyResult<i32> {
         let x = self.bound().getattr("bookmarks_active")?;
         x.extract()
     }
     /// Index of active bookmark (-1 if none).
-    pub fn set_bookmarks_active(&self, v: i64) -> PyResult<()> {
+    pub fn set_bookmarks_active(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("bookmarks_active", v)
     }
     pub fn get_recent_folders(&self) -> PyResult<Option<BpyPropCollection<'py, FileBrowserFSMenuEntry<'py>>>> {
@@ -125,12 +125,12 @@ impl<'py> SpaceFileBrowser<'py> {
         self.bound().setattr("recent_folders", v)
     }
     /// Index of active recent folder (-1 if none).
-    pub fn get_recent_folders_active(&self) -> PyResult<i64> {
+    pub fn get_recent_folders_active(&self) -> PyResult<i32> {
         let x = self.bound().getattr("recent_folders_active")?;
         x.extract()
     }
     /// Index of active recent folder (-1 if none).
-    pub fn set_recent_folders_active(&self, v: i64) -> PyResult<()> {
+    pub fn set_recent_folders_active(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("recent_folders_active", v)
     }
     /// Activate and select the asset entry that represents the given ID.

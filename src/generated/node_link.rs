@@ -17,7 +17,7 @@ pub enum GetNodeLinkTarget {
     IsValid(Vec<bool>),
     IsMuted(Vec<bool>),
     IsHidden(Vec<bool>),
-    MultiInputSortId(Vec<i64>),
+    MultiInputSortId(Vec<i32>),
 }
 pub enum SetNodeLinkTarget {
     IsValid(Vec<bool>),
@@ -41,7 +41,7 @@ impl BpyPropCollectionTarget for GetNodeLinkTarget {
             Self::IsValid(v) => TargetValues::Bool(v.as_slice()),
             Self::IsMuted(v) => TargetValues::Bool(v.as_slice()),
             Self::IsHidden(v) => TargetValues::Bool(v.as_slice()),
-            Self::MultiInputSortId(v) => TargetValues::I64(v.as_slice()),
+            Self::MultiInputSortId(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -68,7 +68,7 @@ impl BpyPropCollectionTarget for GetNodeLinkTarget {
                 Ok(())
             },
             Self::MultiInputSortId(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetNodeLinkTarget::MultiInputSortId: wrong value kind"));
                 };
                 *v = raw;
@@ -167,7 +167,7 @@ impl<'py> NodeLink<'py> {
         x.extract()
     }
     /// Used to sort multiple links coming into the same input. The highest ID is at the top..
-    pub fn get_multi_input_sort_id(&self) -> PyResult<i64> {
+    pub fn get_multi_input_sort_id(&self) -> PyResult<i32> {
         let x = self.bound().getattr("multi_input_sort_id")?;
         x.extract()
     }

@@ -55,21 +55,21 @@ impl<'py> ImageFormatSettings<'py> {
         self.bound().setattr("color_depth", v)
     }
     /// Quality for image formats that support lossy compression.
-    pub fn get_quality(&self) -> PyResult<i64> {
+    pub fn get_quality(&self) -> PyResult<i32> {
         let x = self.bound().getattr("quality")?;
         x.extract()
     }
     /// Quality for image formats that support lossy compression.
-    pub fn set_quality(&self, v: i64) -> PyResult<()> {
+    pub fn set_quality(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("quality", v)
     }
     /// Amount of time to determine best compression: 0 = no compression with fast file output, 100 = maximum lossless compression with slow file output.
-    pub fn get_compression(&self) -> PyResult<i64> {
+    pub fn get_compression(&self) -> PyResult<i32> {
         let x = self.bound().getattr("compression")?;
         x.extract()
     }
     /// Amount of time to determine best compression: 0 = no compression with fast file output, 100 = maximum lossless compression with slow file output.
-    pub fn set_compression(&self, v: i64) -> PyResult<()> {
+    pub fn set_compression(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("compression", v)
     }
     /// When rendering animations, save JPG preview images in same directory.
@@ -154,21 +154,21 @@ impl<'py> ImageFormatSettings<'py> {
         self.bound().setattr("use_cineon_log", v)
     }
     /// Log conversion reference blackpoint.
-    pub fn get_cineon_black(&self) -> PyResult<i64> {
+    pub fn get_cineon_black(&self) -> PyResult<i32> {
         let x = self.bound().getattr("cineon_black")?;
         x.extract()
     }
     /// Log conversion reference blackpoint.
-    pub fn set_cineon_black(&self, v: i64) -> PyResult<()> {
+    pub fn set_cineon_black(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("cineon_black", v)
     }
     /// Log conversion reference whitepoint.
-    pub fn get_cineon_white(&self) -> PyResult<i64> {
+    pub fn get_cineon_white(&self) -> PyResult<i32> {
         let x = self.bound().getattr("cineon_white")?;
         x.extract()
     }
     /// Log conversion reference whitepoint.
-    pub fn set_cineon_white(&self, v: i64) -> PyResult<()> {
+    pub fn set_cineon_white(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("cineon_white", v)
     }
     /// Log conversion gamma.

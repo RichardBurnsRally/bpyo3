@@ -38,12 +38,12 @@ impl<'py> GreasePencilTimeModifier<'py> {
         self.bound().setattr("use_layer_pass_filter", v)
     }
     /// Layer pass filter.
-    pub fn get_layer_pass_filter(&self) -> PyResult<i64> {
+    pub fn get_layer_pass_filter(&self) -> PyResult<i32> {
         let x = self.bound().getattr("layer_pass_filter")?;
         x.extract()
     }
     /// Layer pass filter.
-    pub fn set_layer_pass_filter(&self, v: i64) -> PyResult<()> {
+    pub fn set_layer_pass_filter(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("layer_pass_filter", v)
     }
     /// Invert layer filter.
@@ -92,12 +92,12 @@ impl<'py> GreasePencilTimeModifier<'py> {
         x.extract()
     }
     /// Active index in the segment list.
-    pub fn get_segment_active_index(&self) -> PyResult<i64> {
+    pub fn get_segment_active_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("segment_active_index")?;
         x.extract()
     }
     /// Active index in the segment list.
-    pub fn set_segment_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_segment_active_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("segment_active_index", v)
     }
     pub fn get_mode(&self) -> PyResult<GreasePencilTimeModifierMode> {
@@ -108,12 +108,12 @@ impl<'py> GreasePencilTimeModifier<'py> {
         self.bound().setattr("mode", v)
     }
     /// Number of frames to offset original keyframe number or frame to fix.
-    pub fn get_offset(&self) -> PyResult<i64> {
+    pub fn get_offset(&self) -> PyResult<i32> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
     /// Number of frames to offset original keyframe number or frame to fix.
-    pub fn set_offset(&self, v: i64) -> PyResult<()> {
+    pub fn set_offset(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
     /// Evaluation time in seconds.
@@ -126,21 +126,21 @@ impl<'py> GreasePencilTimeModifier<'py> {
         self.bound().setattr("frame_scale", v)
     }
     /// First frame of the range.
-    pub fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
     /// First frame of the range.
-    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
     /// Final frame of the range.
-    pub fn get_frame_end(&self) -> PyResult<i64> {
+    pub fn get_frame_end(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
     /// Final frame of the range.
-    pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_end(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
     /// Retiming end frames and move to start of animation to keep loop.

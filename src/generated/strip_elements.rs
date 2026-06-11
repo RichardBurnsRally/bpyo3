@@ -34,7 +34,7 @@ impl<'py> StripElements<'py> {
     /// Pop an image off the collection.
     pub fn pop(
         &self,
-        index: i64,
+        index: i32,
     ) -> PyResult<()>
     {
         let py = self.bound().py();

@@ -111,12 +111,12 @@ impl<'py> ShrinkwrapModifier<'py> {
         self.bound().setattr("use_project_z", v)
     }
     /// Number of subdivisions that must be performed before extracting vertices' positions and normals.
-    pub fn get_subsurf_levels(&self) -> PyResult<i64> {
+    pub fn get_subsurf_levels(&self) -> PyResult<i32> {
         let x = self.bound().getattr("subsurf_levels")?;
         x.extract()
     }
     /// Number of subdivisions that must be performed before extracting vertices' positions and normals.
-    pub fn set_subsurf_levels(&self, v: i64) -> PyResult<()> {
+    pub fn set_subsurf_levels(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("subsurf_levels", v)
     }
     /// Allow vertices to move in the negative direction of axis.

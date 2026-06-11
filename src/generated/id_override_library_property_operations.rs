@@ -27,8 +27,8 @@ impl<'py> IDOverrideLibraryPropertyOperations<'py> {
         subitem_local_name: Option<&str>,
         subitem_reference_id: Option<&T0>,
         subitem_local_id: Option<&T1>,
-        subitem_reference_index: Option<i64>,
-        subitem_local_index: Option<i64>,
+        subitem_reference_index: Option<i32>,
+        subitem_local_index: Option<i32>,
     ) -> PyResult<(IDOverrideLibraryPropertyOperation<'py>)>
     where
         T0: IsID<'py>,

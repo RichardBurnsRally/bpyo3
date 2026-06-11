@@ -38,21 +38,21 @@ impl<'py> OceanModifier<'py> {
         self.bound().setattr("size", v)
     }
     /// Repetitions of the generated surface in X.
-    pub fn get_repeat_x(&self) -> PyResult<i64> {
+    pub fn get_repeat_x(&self) -> PyResult<i32> {
         let x = self.bound().getattr("repeat_x")?;
         x.extract()
     }
     /// Repetitions of the generated surface in X.
-    pub fn set_repeat_x(&self, v: i64) -> PyResult<()> {
+    pub fn set_repeat_x(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("repeat_x", v)
     }
     /// Repetitions of the generated surface in Y.
-    pub fn get_repeat_y(&self) -> PyResult<i64> {
+    pub fn get_repeat_y(&self) -> PyResult<i32> {
         let x = self.bound().getattr("repeat_y")?;
         x.extract()
     }
     /// Repetitions of the generated surface in Y.
-    pub fn set_repeat_y(&self, v: i64) -> PyResult<()> {
+    pub fn set_repeat_y(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("repeat_y", v)
     }
     /// Output normals for bump mapping - disabling can speed up performance if it's not needed.
@@ -101,30 +101,30 @@ impl<'py> OceanModifier<'py> {
         self.bound().setattr("spray_layer_name", v)
     }
     /// Resolution of the generated surface for rendering and baking.
-    pub fn get_resolution(&self) -> PyResult<i64> {
+    pub fn get_resolution(&self) -> PyResult<i32> {
         let x = self.bound().getattr("resolution")?;
         x.extract()
     }
     /// Resolution of the generated surface for rendering and baking.
-    pub fn set_resolution(&self, v: i64) -> PyResult<()> {
+    pub fn set_resolution(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("resolution", v)
     }
     /// Viewport resolution of the generated surface.
-    pub fn get_viewport_resolution(&self) -> PyResult<i64> {
+    pub fn get_viewport_resolution(&self) -> PyResult<i32> {
         let x = self.bound().getattr("viewport_resolution")?;
         x.extract()
     }
     /// Viewport resolution of the generated surface.
-    pub fn set_viewport_resolution(&self, v: i64) -> PyResult<()> {
+    pub fn set_viewport_resolution(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("viewport_resolution", v)
     }
     /// Size of the simulation domain (in meters), and of the generated geometry (in BU).
-    pub fn get_spatial_size(&self) -> PyResult<i64> {
+    pub fn get_spatial_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("spatial_size")?;
         x.extract()
     }
     /// Size of the simulation domain (in meters), and of the generated geometry (in BU).
-    pub fn set_spatial_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_spatial_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("spatial_size", v)
     }
     /// Wind speed.
@@ -263,30 +263,30 @@ impl<'py> OceanModifier<'py> {
         self.bound().setattr("sharpen_peak_jonswap", v)
     }
     /// Seed of the random generator.
-    pub fn get_random_seed(&self) -> PyResult<i64> {
+    pub fn get_random_seed(&self) -> PyResult<i32> {
         let x = self.bound().getattr("random_seed")?;
         x.extract()
     }
     /// Seed of the random generator.
-    pub fn set_random_seed(&self, v: i64) -> PyResult<()> {
+    pub fn set_random_seed(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("random_seed", v)
     }
     /// Start frame of the ocean baking.
-    pub fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
     /// Start frame of the ocean baking.
-    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
     /// End frame of the ocean baking.
-    pub fn get_frame_end(&self) -> PyResult<i64> {
+    pub fn get_frame_end(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
     /// End frame of the ocean baking.
-    pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_end(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
     /// Whether the ocean is using cached data or simulating.

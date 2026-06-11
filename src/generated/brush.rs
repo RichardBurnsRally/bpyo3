@@ -15,13 +15,13 @@ use super::*;
 
 pub enum GetBrushTarget {
     HasUnsavedChanges(Vec<bool>),
-    Size(Vec<i64>),
+    Size(Vec<i32>),
     UnprojectedSize(Vec<f32>),
-    InputSamples(Vec<i64>),
+    InputSamples(Vec<i32>),
     Jitter(Vec<f32>),
-    JitterAbsolute(Vec<i64>),
-    Spacing(Vec<i64>),
-    GradSpacing(Vec<i64>),
+    JitterAbsolute(Vec<i32>),
+    Spacing(Vec<i32>),
+    GradSpacing(Vec<i32>),
     UseColorJitter(Vec<bool>),
     HueJitter(Vec<f32>),
     SaturationJitter(Vec<f32>),
@@ -32,7 +32,7 @@ pub enum GetBrushTarget {
     UseRandomPressHue(Vec<bool>),
     UseRandomPressSat(Vec<bool>),
     UseRandomPressVal(Vec<bool>),
-    SmoothStrokeRadius(Vec<i64>),
+    SmoothStrokeRadius(Vec<i32>),
     SmoothStrokeFactor(Vec<f32>),
     Rate(Vec<f32>),
     Color(Vec<[f32; 3]>),
@@ -55,7 +55,7 @@ pub enum GetBrushTarget {
     UseDensityPressure(Vec<bool>),
     InvertDensityPressure(Vec<bool>),
     DashRatio(Vec<f32>),
-    DashSamples(Vec<i64>),
+    DashSamples(Vec<i32>),
     PlaneOffset(Vec<f32>),
     PlaneTrim(Vec<f32>),
     Height(Vec<f32>),
@@ -74,10 +74,10 @@ pub enum GetBrushTarget {
     BoundaryOffset(Vec<f32>),
     SurfaceSmoothShapePreservation(Vec<f32>),
     SurfaceSmoothCurrentVertex(Vec<f32>),
-    SurfaceSmoothIterations(Vec<i64>),
+    SurfaceSmoothIterations(Vec<i32>),
     MultiplaneScrapeAngle(Vec<f32>),
-    PoseSmoothIterations(Vec<i64>),
-    PoseIkSegments(Vec<i64>),
+    PoseSmoothIterations(Vec<i32>),
+    PoseIkSegments(Vec<i32>),
     TipRoundness(Vec<f32>),
     ClothMass(Vec<f32>),
     ClothDamping(Vec<f32>),
@@ -85,7 +85,7 @@ pub enum GetBrushTarget {
     ClothSimFalloff(Vec<f32>),
     ClothConstraintSoftbodyStrength(Vec<f32>),
     Hardness(Vec<f32>),
-    AutomaskingBoundaryEdgesPropagationSteps(Vec<i64>),
+    AutomaskingBoundaryEdgesPropagationSteps(Vec<i32>),
     AutoSmoothFactor(Vec<f32>),
     TopologyRakeFactor(Vec<f32>),
     TiltStrengthFactor(Vec<f32>),
@@ -98,7 +98,7 @@ pub enum GetBrushTarget {
     MaskStencilDimension(Vec<[f32; 2]>),
     SharpThreshold(Vec<f32>),
     FillThreshold(Vec<f32>),
-    BlurKernelRadius(Vec<i64>),
+    BlurKernelRadius(Vec<i32>),
     FalloffAngle(Vec<f32>),
     UseAirbrush(Vec<bool>),
     UseOriginalNormal(Vec<bool>),
@@ -111,7 +111,7 @@ pub enum GetBrushTarget {
     UseAutomaskingCavityInverted(Vec<bool>),
     UseAutomaskingCustomCavityCurve(Vec<bool>),
     AutomaskingCavityFactor(Vec<f32>),
-    AutomaskingCavityBlurSteps(Vec<i64>),
+    AutomaskingCavityBlurSteps(Vec<i32>),
     UseAutomaskingStartNormal(Vec<bool>),
     AutomaskingStartNormalLimit(Vec<f32>),
     AutomaskingStartNormalFalloff(Vec<f32>),
@@ -166,20 +166,20 @@ pub enum GetBrushTarget {
     UsePaintGreasePencil(Vec<bool>),
     UseVertexGreasePencil(Vec<bool>),
     UsePaintSculptCurves(Vec<bool>),
-    TextureOverlayAlpha(Vec<i64>),
-    MaskOverlayAlpha(Vec<i64>),
-    CursorOverlayAlpha(Vec<i64>),
+    TextureOverlayAlpha(Vec<i32>),
+    MaskOverlayAlpha(Vec<i32>),
+    CursorOverlayAlpha(Vec<i32>),
     CursorColorAdd(Vec<[f32; 4]>),
     CursorColorSubtract(Vec<[f32; 4]>),
 }
 pub enum SetBrushTarget {
-    Size(Vec<i64>),
+    Size(Vec<i32>),
     UnprojectedSize(Vec<f32>),
-    InputSamples(Vec<i64>),
+    InputSamples(Vec<i32>),
     Jitter(Vec<f32>),
-    JitterAbsolute(Vec<i64>),
-    Spacing(Vec<i64>),
-    GradSpacing(Vec<i64>),
+    JitterAbsolute(Vec<i32>),
+    Spacing(Vec<i32>),
+    GradSpacing(Vec<i32>),
     UseColorJitter(Vec<bool>),
     HueJitter(Vec<f32>),
     SaturationJitter(Vec<f32>),
@@ -190,7 +190,7 @@ pub enum SetBrushTarget {
     UseRandomPressHue(Vec<bool>),
     UseRandomPressSat(Vec<bool>),
     UseRandomPressVal(Vec<bool>),
-    SmoothStrokeRadius(Vec<i64>),
+    SmoothStrokeRadius(Vec<i32>),
     SmoothStrokeFactor(Vec<f32>),
     Rate(Vec<f32>),
     Color(Vec<[f32; 3]>),
@@ -213,7 +213,7 @@ pub enum SetBrushTarget {
     UseDensityPressure(Vec<bool>),
     InvertDensityPressure(Vec<bool>),
     DashRatio(Vec<f32>),
-    DashSamples(Vec<i64>),
+    DashSamples(Vec<i32>),
     PlaneOffset(Vec<f32>),
     PlaneTrim(Vec<f32>),
     Height(Vec<f32>),
@@ -232,10 +232,10 @@ pub enum SetBrushTarget {
     BoundaryOffset(Vec<f32>),
     SurfaceSmoothShapePreservation(Vec<f32>),
     SurfaceSmoothCurrentVertex(Vec<f32>),
-    SurfaceSmoothIterations(Vec<i64>),
+    SurfaceSmoothIterations(Vec<i32>),
     MultiplaneScrapeAngle(Vec<f32>),
-    PoseSmoothIterations(Vec<i64>),
-    PoseIkSegments(Vec<i64>),
+    PoseSmoothIterations(Vec<i32>),
+    PoseIkSegments(Vec<i32>),
     TipRoundness(Vec<f32>),
     ClothMass(Vec<f32>),
     ClothDamping(Vec<f32>),
@@ -243,7 +243,7 @@ pub enum SetBrushTarget {
     ClothSimFalloff(Vec<f32>),
     ClothConstraintSoftbodyStrength(Vec<f32>),
     Hardness(Vec<f32>),
-    AutomaskingBoundaryEdgesPropagationSteps(Vec<i64>),
+    AutomaskingBoundaryEdgesPropagationSteps(Vec<i32>),
     AutoSmoothFactor(Vec<f32>),
     TopologyRakeFactor(Vec<f32>),
     TiltStrengthFactor(Vec<f32>),
@@ -256,7 +256,7 @@ pub enum SetBrushTarget {
     MaskStencilDimension(Vec<[f32; 2]>),
     SharpThreshold(Vec<f32>),
     FillThreshold(Vec<f32>),
-    BlurKernelRadius(Vec<i64>),
+    BlurKernelRadius(Vec<i32>),
     FalloffAngle(Vec<f32>),
     UseAirbrush(Vec<bool>),
     UseOriginalNormal(Vec<bool>),
@@ -269,7 +269,7 @@ pub enum SetBrushTarget {
     UseAutomaskingCavityInverted(Vec<bool>),
     UseAutomaskingCustomCavityCurve(Vec<bool>),
     AutomaskingCavityFactor(Vec<f32>),
-    AutomaskingCavityBlurSteps(Vec<i64>),
+    AutomaskingCavityBlurSteps(Vec<i32>),
     UseAutomaskingStartNormal(Vec<bool>),
     AutomaskingStartNormalLimit(Vec<f32>),
     AutomaskingStartNormalFalloff(Vec<f32>),
@@ -324,9 +324,9 @@ pub enum SetBrushTarget {
     UsePaintGreasePencil(Vec<bool>),
     UseVertexGreasePencil(Vec<bool>),
     UsePaintSculptCurves(Vec<bool>),
-    TextureOverlayAlpha(Vec<i64>),
-    MaskOverlayAlpha(Vec<i64>),
-    CursorOverlayAlpha(Vec<i64>),
+    TextureOverlayAlpha(Vec<i32>),
+    MaskOverlayAlpha(Vec<i32>),
+    CursorOverlayAlpha(Vec<i32>),
     CursorColorAdd(Vec<[f32; 4]>),
     CursorColorSubtract(Vec<[f32; 4]>),
 }
@@ -499,13 +499,13 @@ impl BpyPropCollectionTarget for GetBrushTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::HasUnsavedChanges(v) => TargetValues::Bool(v.as_slice()),
-            Self::Size(v) => TargetValues::I64(v.as_slice()),
+            Self::Size(v) => TargetValues::I32(v.as_slice()),
             Self::UnprojectedSize(v) => TargetValues::F32(v.as_slice()),
-            Self::InputSamples(v) => TargetValues::I64(v.as_slice()),
+            Self::InputSamples(v) => TargetValues::I32(v.as_slice()),
             Self::Jitter(v) => TargetValues::F32(v.as_slice()),
-            Self::JitterAbsolute(v) => TargetValues::I64(v.as_slice()),
-            Self::Spacing(v) => TargetValues::I64(v.as_slice()),
-            Self::GradSpacing(v) => TargetValues::I64(v.as_slice()),
+            Self::JitterAbsolute(v) => TargetValues::I32(v.as_slice()),
+            Self::Spacing(v) => TargetValues::I32(v.as_slice()),
+            Self::GradSpacing(v) => TargetValues::I32(v.as_slice()),
             Self::UseColorJitter(v) => TargetValues::Bool(v.as_slice()),
             Self::HueJitter(v) => TargetValues::F32(v.as_slice()),
             Self::SaturationJitter(v) => TargetValues::F32(v.as_slice()),
@@ -516,7 +516,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::UseRandomPressHue(v) => TargetValues::Bool(v.as_slice()),
             Self::UseRandomPressSat(v) => TargetValues::Bool(v.as_slice()),
             Self::UseRandomPressVal(v) => TargetValues::Bool(v.as_slice()),
-            Self::SmoothStrokeRadius(v) => TargetValues::I64(v.as_slice()),
+            Self::SmoothStrokeRadius(v) => TargetValues::I32(v.as_slice()),
             Self::SmoothStrokeFactor(v) => TargetValues::F32(v.as_slice()),
             Self::Rate(v) => TargetValues::F32(v.as_slice()),
             Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
@@ -539,7 +539,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::UseDensityPressure(v) => TargetValues::Bool(v.as_slice()),
             Self::InvertDensityPressure(v) => TargetValues::Bool(v.as_slice()),
             Self::DashRatio(v) => TargetValues::F32(v.as_slice()),
-            Self::DashSamples(v) => TargetValues::I64(v.as_slice()),
+            Self::DashSamples(v) => TargetValues::I32(v.as_slice()),
             Self::PlaneOffset(v) => TargetValues::F32(v.as_slice()),
             Self::PlaneTrim(v) => TargetValues::F32(v.as_slice()),
             Self::Height(v) => TargetValues::F32(v.as_slice()),
@@ -558,10 +558,10 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::BoundaryOffset(v) => TargetValues::F32(v.as_slice()),
             Self::SurfaceSmoothShapePreservation(v) => TargetValues::F32(v.as_slice()),
             Self::SurfaceSmoothCurrentVertex(v) => TargetValues::F32(v.as_slice()),
-            Self::SurfaceSmoothIterations(v) => TargetValues::I64(v.as_slice()),
+            Self::SurfaceSmoothIterations(v) => TargetValues::I32(v.as_slice()),
             Self::MultiplaneScrapeAngle(v) => TargetValues::F32(v.as_slice()),
-            Self::PoseSmoothIterations(v) => TargetValues::I64(v.as_slice()),
-            Self::PoseIkSegments(v) => TargetValues::I64(v.as_slice()),
+            Self::PoseSmoothIterations(v) => TargetValues::I32(v.as_slice()),
+            Self::PoseIkSegments(v) => TargetValues::I32(v.as_slice()),
             Self::TipRoundness(v) => TargetValues::F32(v.as_slice()),
             Self::ClothMass(v) => TargetValues::F32(v.as_slice()),
             Self::ClothDamping(v) => TargetValues::F32(v.as_slice()),
@@ -569,7 +569,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::ClothSimFalloff(v) => TargetValues::F32(v.as_slice()),
             Self::ClothConstraintSoftbodyStrength(v) => TargetValues::F32(v.as_slice()),
             Self::Hardness(v) => TargetValues::F32(v.as_slice()),
-            Self::AutomaskingBoundaryEdgesPropagationSteps(v) => TargetValues::I64(v.as_slice()),
+            Self::AutomaskingBoundaryEdgesPropagationSteps(v) => TargetValues::I32(v.as_slice()),
             Self::AutoSmoothFactor(v) => TargetValues::F32(v.as_slice()),
             Self::TopologyRakeFactor(v) => TargetValues::F32(v.as_slice()),
             Self::TiltStrengthFactor(v) => TargetValues::F32(v.as_slice()),
@@ -582,7 +582,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::MaskStencilDimension(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::SharpThreshold(v) => TargetValues::F32(v.as_slice()),
             Self::FillThreshold(v) => TargetValues::F32(v.as_slice()),
-            Self::BlurKernelRadius(v) => TargetValues::I64(v.as_slice()),
+            Self::BlurKernelRadius(v) => TargetValues::I32(v.as_slice()),
             Self::FalloffAngle(v) => TargetValues::F32(v.as_slice()),
             Self::UseAirbrush(v) => TargetValues::Bool(v.as_slice()),
             Self::UseOriginalNormal(v) => TargetValues::Bool(v.as_slice()),
@@ -595,7 +595,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::UseAutomaskingCavityInverted(v) => TargetValues::Bool(v.as_slice()),
             Self::UseAutomaskingCustomCavityCurve(v) => TargetValues::Bool(v.as_slice()),
             Self::AutomaskingCavityFactor(v) => TargetValues::F32(v.as_slice()),
-            Self::AutomaskingCavityBlurSteps(v) => TargetValues::I64(v.as_slice()),
+            Self::AutomaskingCavityBlurSteps(v) => TargetValues::I32(v.as_slice()),
             Self::UseAutomaskingStartNormal(v) => TargetValues::Bool(v.as_slice()),
             Self::AutomaskingStartNormalLimit(v) => TargetValues::F32(v.as_slice()),
             Self::AutomaskingStartNormalFalloff(v) => TargetValues::F32(v.as_slice()),
@@ -650,9 +650,9 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::UsePaintGreasePencil(v) => TargetValues::Bool(v.as_slice()),
             Self::UseVertexGreasePencil(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePaintSculptCurves(v) => TargetValues::Bool(v.as_slice()),
-            Self::TextureOverlayAlpha(v) => TargetValues::I64(v.as_slice()),
-            Self::MaskOverlayAlpha(v) => TargetValues::I64(v.as_slice()),
-            Self::CursorOverlayAlpha(v) => TargetValues::I64(v.as_slice()),
+            Self::TextureOverlayAlpha(v) => TargetValues::I32(v.as_slice()),
+            Self::MaskOverlayAlpha(v) => TargetValues::I32(v.as_slice()),
+            Self::CursorOverlayAlpha(v) => TargetValues::I32(v.as_slice()),
             Self::CursorColorAdd(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::CursorColorSubtract(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
@@ -667,7 +667,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
                 Ok(())
             },
             Self::Size(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::Size: wrong value kind"));
                 };
                 *v = raw;
@@ -681,7 +681,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
                 Ok(())
             },
             Self::InputSamples(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::InputSamples: wrong value kind"));
                 };
                 *v = raw;
@@ -695,21 +695,21 @@ impl BpyPropCollectionTarget for GetBrushTarget {
                 Ok(())
             },
             Self::JitterAbsolute(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::JitterAbsolute: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Spacing(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::Spacing: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::GradSpacing(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::GradSpacing: wrong value kind"));
                 };
                 *v = raw;
@@ -786,7 +786,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
                 Ok(())
             },
             Self::SmoothStrokeRadius(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::SmoothStrokeRadius: wrong value kind"));
                 };
                 *v = raw;
@@ -947,7 +947,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
                 Ok(())
             },
             Self::DashSamples(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::DashSamples: wrong value kind"));
                 };
                 *v = raw;
@@ -1080,7 +1080,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
                 Ok(())
             },
             Self::SurfaceSmoothIterations(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::SurfaceSmoothIterations: wrong value kind"));
                 };
                 *v = raw;
@@ -1094,14 +1094,14 @@ impl BpyPropCollectionTarget for GetBrushTarget {
                 Ok(())
             },
             Self::PoseSmoothIterations(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::PoseSmoothIterations: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::PoseIkSegments(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::PoseIkSegments: wrong value kind"));
                 };
                 *v = raw;
@@ -1157,7 +1157,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
                 Ok(())
             },
             Self::AutomaskingBoundaryEdgesPropagationSteps(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::AutomaskingBoundaryEdgesPropagationSteps: wrong value kind"));
                 };
                 *v = raw;
@@ -1248,7 +1248,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
                 Ok(())
             },
             Self::BlurKernelRadius(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::BlurKernelRadius: wrong value kind"));
                 };
                 *v = raw;
@@ -1339,7 +1339,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
                 Ok(())
             },
             Self::AutomaskingCavityBlurSteps(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::AutomaskingCavityBlurSteps: wrong value kind"));
                 };
                 *v = raw;
@@ -1724,21 +1724,21 @@ impl BpyPropCollectionTarget for GetBrushTarget {
                 Ok(())
             },
             Self::TextureOverlayAlpha(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::TextureOverlayAlpha: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::MaskOverlayAlpha(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::MaskOverlayAlpha: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::CursorOverlayAlpha(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::CursorOverlayAlpha: wrong value kind"));
                 };
                 *v = raw;
@@ -1924,13 +1924,13 @@ impl BpyPropCollectionTarget for SetBrushTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Size(v) => TargetValues::I64(v.as_slice()),
+            Self::Size(v) => TargetValues::I32(v.as_slice()),
             Self::UnprojectedSize(v) => TargetValues::F32(v.as_slice()),
-            Self::InputSamples(v) => TargetValues::I64(v.as_slice()),
+            Self::InputSamples(v) => TargetValues::I32(v.as_slice()),
             Self::Jitter(v) => TargetValues::F32(v.as_slice()),
-            Self::JitterAbsolute(v) => TargetValues::I64(v.as_slice()),
-            Self::Spacing(v) => TargetValues::I64(v.as_slice()),
-            Self::GradSpacing(v) => TargetValues::I64(v.as_slice()),
+            Self::JitterAbsolute(v) => TargetValues::I32(v.as_slice()),
+            Self::Spacing(v) => TargetValues::I32(v.as_slice()),
+            Self::GradSpacing(v) => TargetValues::I32(v.as_slice()),
             Self::UseColorJitter(v) => TargetValues::Bool(v.as_slice()),
             Self::HueJitter(v) => TargetValues::F32(v.as_slice()),
             Self::SaturationJitter(v) => TargetValues::F32(v.as_slice()),
@@ -1941,7 +1941,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::UseRandomPressHue(v) => TargetValues::Bool(v.as_slice()),
             Self::UseRandomPressSat(v) => TargetValues::Bool(v.as_slice()),
             Self::UseRandomPressVal(v) => TargetValues::Bool(v.as_slice()),
-            Self::SmoothStrokeRadius(v) => TargetValues::I64(v.as_slice()),
+            Self::SmoothStrokeRadius(v) => TargetValues::I32(v.as_slice()),
             Self::SmoothStrokeFactor(v) => TargetValues::F32(v.as_slice()),
             Self::Rate(v) => TargetValues::F32(v.as_slice()),
             Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
@@ -1964,7 +1964,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::UseDensityPressure(v) => TargetValues::Bool(v.as_slice()),
             Self::InvertDensityPressure(v) => TargetValues::Bool(v.as_slice()),
             Self::DashRatio(v) => TargetValues::F32(v.as_slice()),
-            Self::DashSamples(v) => TargetValues::I64(v.as_slice()),
+            Self::DashSamples(v) => TargetValues::I32(v.as_slice()),
             Self::PlaneOffset(v) => TargetValues::F32(v.as_slice()),
             Self::PlaneTrim(v) => TargetValues::F32(v.as_slice()),
             Self::Height(v) => TargetValues::F32(v.as_slice()),
@@ -1983,10 +1983,10 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::BoundaryOffset(v) => TargetValues::F32(v.as_slice()),
             Self::SurfaceSmoothShapePreservation(v) => TargetValues::F32(v.as_slice()),
             Self::SurfaceSmoothCurrentVertex(v) => TargetValues::F32(v.as_slice()),
-            Self::SurfaceSmoothIterations(v) => TargetValues::I64(v.as_slice()),
+            Self::SurfaceSmoothIterations(v) => TargetValues::I32(v.as_slice()),
             Self::MultiplaneScrapeAngle(v) => TargetValues::F32(v.as_slice()),
-            Self::PoseSmoothIterations(v) => TargetValues::I64(v.as_slice()),
-            Self::PoseIkSegments(v) => TargetValues::I64(v.as_slice()),
+            Self::PoseSmoothIterations(v) => TargetValues::I32(v.as_slice()),
+            Self::PoseIkSegments(v) => TargetValues::I32(v.as_slice()),
             Self::TipRoundness(v) => TargetValues::F32(v.as_slice()),
             Self::ClothMass(v) => TargetValues::F32(v.as_slice()),
             Self::ClothDamping(v) => TargetValues::F32(v.as_slice()),
@@ -1994,7 +1994,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::ClothSimFalloff(v) => TargetValues::F32(v.as_slice()),
             Self::ClothConstraintSoftbodyStrength(v) => TargetValues::F32(v.as_slice()),
             Self::Hardness(v) => TargetValues::F32(v.as_slice()),
-            Self::AutomaskingBoundaryEdgesPropagationSteps(v) => TargetValues::I64(v.as_slice()),
+            Self::AutomaskingBoundaryEdgesPropagationSteps(v) => TargetValues::I32(v.as_slice()),
             Self::AutoSmoothFactor(v) => TargetValues::F32(v.as_slice()),
             Self::TopologyRakeFactor(v) => TargetValues::F32(v.as_slice()),
             Self::TiltStrengthFactor(v) => TargetValues::F32(v.as_slice()),
@@ -2007,7 +2007,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::MaskStencilDimension(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::SharpThreshold(v) => TargetValues::F32(v.as_slice()),
             Self::FillThreshold(v) => TargetValues::F32(v.as_slice()),
-            Self::BlurKernelRadius(v) => TargetValues::I64(v.as_slice()),
+            Self::BlurKernelRadius(v) => TargetValues::I32(v.as_slice()),
             Self::FalloffAngle(v) => TargetValues::F32(v.as_slice()),
             Self::UseAirbrush(v) => TargetValues::Bool(v.as_slice()),
             Self::UseOriginalNormal(v) => TargetValues::Bool(v.as_slice()),
@@ -2020,7 +2020,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::UseAutomaskingCavityInverted(v) => TargetValues::Bool(v.as_slice()),
             Self::UseAutomaskingCustomCavityCurve(v) => TargetValues::Bool(v.as_slice()),
             Self::AutomaskingCavityFactor(v) => TargetValues::F32(v.as_slice()),
-            Self::AutomaskingCavityBlurSteps(v) => TargetValues::I64(v.as_slice()),
+            Self::AutomaskingCavityBlurSteps(v) => TargetValues::I32(v.as_slice()),
             Self::UseAutomaskingStartNormal(v) => TargetValues::Bool(v.as_slice()),
             Self::AutomaskingStartNormalLimit(v) => TargetValues::F32(v.as_slice()),
             Self::AutomaskingStartNormalFalloff(v) => TargetValues::F32(v.as_slice()),
@@ -2075,9 +2075,9 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::UsePaintGreasePencil(v) => TargetValues::Bool(v.as_slice()),
             Self::UseVertexGreasePencil(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePaintSculptCurves(v) => TargetValues::Bool(v.as_slice()),
-            Self::TextureOverlayAlpha(v) => TargetValues::I64(v.as_slice()),
-            Self::MaskOverlayAlpha(v) => TargetValues::I64(v.as_slice()),
-            Self::CursorOverlayAlpha(v) => TargetValues::I64(v.as_slice()),
+            Self::TextureOverlayAlpha(v) => TargetValues::I32(v.as_slice()),
+            Self::MaskOverlayAlpha(v) => TargetValues::I32(v.as_slice()),
+            Self::CursorOverlayAlpha(v) => TargetValues::I32(v.as_slice()),
             Self::CursorColorAdd(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::CursorColorSubtract(v) => TargetValues::F32(v.as_slice().as_flattened()),
         }
@@ -2085,7 +2085,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Size(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::Size: wrong value kind"));
                 };
                 *v = raw;
@@ -2099,7 +2099,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
                 Ok(())
             },
             Self::InputSamples(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::InputSamples: wrong value kind"));
                 };
                 *v = raw;
@@ -2113,21 +2113,21 @@ impl BpyPropCollectionTarget for SetBrushTarget {
                 Ok(())
             },
             Self::JitterAbsolute(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::JitterAbsolute: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Spacing(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::Spacing: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::GradSpacing(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::GradSpacing: wrong value kind"));
                 };
                 *v = raw;
@@ -2204,7 +2204,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
                 Ok(())
             },
             Self::SmoothStrokeRadius(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::SmoothStrokeRadius: wrong value kind"));
                 };
                 *v = raw;
@@ -2365,7 +2365,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
                 Ok(())
             },
             Self::DashSamples(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::DashSamples: wrong value kind"));
                 };
                 *v = raw;
@@ -2498,7 +2498,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
                 Ok(())
             },
             Self::SurfaceSmoothIterations(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::SurfaceSmoothIterations: wrong value kind"));
                 };
                 *v = raw;
@@ -2512,14 +2512,14 @@ impl BpyPropCollectionTarget for SetBrushTarget {
                 Ok(())
             },
             Self::PoseSmoothIterations(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::PoseSmoothIterations: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::PoseIkSegments(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::PoseIkSegments: wrong value kind"));
                 };
                 *v = raw;
@@ -2575,7 +2575,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
                 Ok(())
             },
             Self::AutomaskingBoundaryEdgesPropagationSteps(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::AutomaskingBoundaryEdgesPropagationSteps: wrong value kind"));
                 };
                 *v = raw;
@@ -2666,7 +2666,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
                 Ok(())
             },
             Self::BlurKernelRadius(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::BlurKernelRadius: wrong value kind"));
                 };
                 *v = raw;
@@ -2757,7 +2757,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
                 Ok(())
             },
             Self::AutomaskingCavityBlurSteps(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::AutomaskingCavityBlurSteps: wrong value kind"));
                 };
                 *v = raw;
@@ -3142,21 +3142,21 @@ impl BpyPropCollectionTarget for SetBrushTarget {
                 Ok(())
             },
             Self::TextureOverlayAlpha(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::TextureOverlayAlpha: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::MaskOverlayAlpha(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::MaskOverlayAlpha: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::CursorOverlayAlpha(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::CursorOverlayAlpha: wrong value kind"));
                 };
                 *v = raw;
@@ -3443,12 +3443,12 @@ impl<'py> Brush<'py> {
         self.bound().setattr("falloff_shape", v)
     }
     /// Diameter of the brush in pixels.
-    pub fn get_size(&self) -> PyResult<i64> {
+    pub fn get_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
     /// Diameter of the brush in pixels.
-    pub fn set_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
     /// Diameter of brush in Blender units.
@@ -3461,12 +3461,12 @@ impl<'py> Brush<'py> {
         self.bound().setattr("unprojected_size", v)
     }
     /// Number of input samples to average together to smooth the brush stroke.
-    pub fn get_input_samples(&self) -> PyResult<i64> {
+    pub fn get_input_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("input_samples")?;
         x.extract()
     }
     /// Number of input samples to average together to smooth the brush stroke.
-    pub fn set_input_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_input_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("input_samples", v)
     }
     /// Jitter the position of the brush while painting.
@@ -3479,30 +3479,30 @@ impl<'py> Brush<'py> {
         self.bound().setattr("jitter", v)
     }
     /// Jitter the position of the brush in pixels while painting.
-    pub fn get_jitter_absolute(&self) -> PyResult<i64> {
+    pub fn get_jitter_absolute(&self) -> PyResult<i32> {
         let x = self.bound().getattr("jitter_absolute")?;
         x.extract()
     }
     /// Jitter the position of the brush in pixels while painting.
-    pub fn set_jitter_absolute(&self, v: i64) -> PyResult<()> {
+    pub fn set_jitter_absolute(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("jitter_absolute", v)
     }
     /// Spacing between brush daubs as a percentage of brush diameter.
-    pub fn get_spacing(&self) -> PyResult<i64> {
+    pub fn get_spacing(&self) -> PyResult<i32> {
         let x = self.bound().getattr("spacing")?;
         x.extract()
     }
     /// Spacing between brush daubs as a percentage of brush diameter.
-    pub fn set_spacing(&self, v: i64) -> PyResult<()> {
+    pub fn set_spacing(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("spacing", v)
     }
     /// Spacing before brush gradient goes full circle.
-    pub fn get_grad_spacing(&self) -> PyResult<i64> {
+    pub fn get_grad_spacing(&self) -> PyResult<i32> {
         let x = self.bound().getattr("grad_spacing")?;
         x.extract()
     }
     /// Spacing before brush gradient goes full circle.
-    pub fn set_grad_spacing(&self, v: i64) -> PyResult<()> {
+    pub fn set_grad_spacing(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("grad_spacing", v)
     }
     /// Jitter brush color.
@@ -3644,12 +3644,12 @@ impl<'py> Brush<'py> {
         x.extract()
     }
     /// Minimum distance from last point before stroke continues.
-    pub fn get_smooth_stroke_radius(&self) -> PyResult<i64> {
+    pub fn get_smooth_stroke_radius(&self) -> PyResult<i32> {
         let x = self.bound().getattr("smooth_stroke_radius")?;
         x.extract()
     }
     /// Minimum distance from last point before stroke continues.
-    pub fn set_smooth_stroke_radius(&self, v: i64) -> PyResult<()> {
+    pub fn set_smooth_stroke_radius(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("smooth_stroke_radius", v)
     }
     /// Higher values give a smoother stroke.
@@ -3847,12 +3847,12 @@ impl<'py> Brush<'py> {
         self.bound().setattr("dash_ratio", v)
     }
     /// Length of a dash cycle measured in stroke samples.
-    pub fn get_dash_samples(&self) -> PyResult<i64> {
+    pub fn get_dash_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("dash_samples")?;
         x.extract()
     }
     /// Length of a dash cycle measured in stroke samples.
-    pub fn set_dash_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_dash_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("dash_samples", v)
     }
     /// Adjust plane on which the brush acts towards or away from the object surface.
@@ -4018,12 +4018,12 @@ impl<'py> Brush<'py> {
         self.bound().setattr("surface_smooth_current_vertex", v)
     }
     /// Number of smoothing iterations per brush step.
-    pub fn get_surface_smooth_iterations(&self) -> PyResult<i64> {
+    pub fn get_surface_smooth_iterations(&self) -> PyResult<i32> {
         let x = self.bound().getattr("surface_smooth_iterations")?;
         x.extract()
     }
     /// Number of smoothing iterations per brush step.
-    pub fn set_surface_smooth_iterations(&self, v: i64) -> PyResult<()> {
+    pub fn set_surface_smooth_iterations(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("surface_smooth_iterations", v)
     }
     /// Angle between the planes of the crease.
@@ -4036,21 +4036,21 @@ impl<'py> Brush<'py> {
         self.bound().setattr("multiplane_scrape_angle", v)
     }
     /// Smooth iterations applied after calculating the pose factor of each vertex.
-    pub fn get_pose_smooth_iterations(&self) -> PyResult<i64> {
+    pub fn get_pose_smooth_iterations(&self) -> PyResult<i32> {
         let x = self.bound().getattr("pose_smooth_iterations")?;
         x.extract()
     }
     /// Smooth iterations applied after calculating the pose factor of each vertex.
-    pub fn set_pose_smooth_iterations(&self, v: i64) -> PyResult<()> {
+    pub fn set_pose_smooth_iterations(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("pose_smooth_iterations", v)
     }
     /// Number of segments of the inverse kinematics chain that will deform the mesh.
-    pub fn get_pose_ik_segments(&self) -> PyResult<i64> {
+    pub fn get_pose_ik_segments(&self) -> PyResult<i32> {
         let x = self.bound().getattr("pose_ik_segments")?;
         x.extract()
     }
     /// Number of segments of the inverse kinematics chain that will deform the mesh.
-    pub fn set_pose_ik_segments(&self, v: i64) -> PyResult<()> {
+    pub fn set_pose_ik_segments(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("pose_ik_segments", v)
     }
     /// Roundness of the brush tip.
@@ -4117,12 +4117,12 @@ impl<'py> Brush<'py> {
         self.bound().setattr("hardness", v)
     }
     /// Distance where boundary edge automasking is going to protect vertices from the fully masked edge.
-    pub fn get_automasking_boundary_edges_propagation_steps(&self) -> PyResult<i64> {
+    pub fn get_automasking_boundary_edges_propagation_steps(&self) -> PyResult<i32> {
         let x = self.bound().getattr("automasking_boundary_edges_propagation_steps")?;
         x.extract()
     }
     /// Distance where boundary edge automasking is going to protect vertices from the fully masked edge.
-    pub fn set_automasking_boundary_edges_propagation_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_automasking_boundary_edges_propagation_steps(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("automasking_boundary_edges_propagation_steps", v)
     }
     /// Amount of smoothing to automatically apply to each stroke.
@@ -4234,12 +4234,12 @@ impl<'py> Brush<'py> {
         self.bound().setattr("fill_threshold", v)
     }
     /// Radius of kernel used for soften and sharpen in pixels.
-    pub fn get_blur_kernel_radius(&self) -> PyResult<i64> {
+    pub fn get_blur_kernel_radius(&self) -> PyResult<i32> {
         let x = self.bound().getattr("blur_kernel_radius")?;
         x.extract()
     }
     /// Radius of kernel used for soften and sharpen in pixels.
-    pub fn set_blur_kernel_radius(&self, v: i64) -> PyResult<()> {
+    pub fn set_blur_kernel_radius(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("blur_kernel_radius", v)
     }
     pub fn get_blur_mode(&self) -> PyResult<BrushBlurMode> {
@@ -4358,12 +4358,12 @@ impl<'py> Brush<'py> {
         self.bound().setattr("automasking_cavity_factor", v)
     }
     /// The number of times the cavity mask is blurred.
-    pub fn get_automasking_cavity_blur_steps(&self) -> PyResult<i64> {
+    pub fn get_automasking_cavity_blur_steps(&self) -> PyResult<i32> {
         let x = self.bound().getattr("automasking_cavity_blur_steps")?;
         x.extract()
     }
     /// The number of times the cavity mask is blurred.
-    pub fn set_automasking_cavity_blur_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_automasking_cavity_blur_steps(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("automasking_cavity_blur_steps", v)
     }
     /// Curve used for the sensitivity.
@@ -4968,25 +4968,25 @@ impl<'py> Brush<'py> {
     {
         self.bound().setattr("mask_texture", v.map(|x| x.bound()))
     }
-    pub fn get_texture_overlay_alpha(&self) -> PyResult<i64> {
+    pub fn get_texture_overlay_alpha(&self) -> PyResult<i32> {
         let x = self.bound().getattr("texture_overlay_alpha")?;
         x.extract()
     }
-    pub fn set_texture_overlay_alpha(&self, v: i64) -> PyResult<()> {
+    pub fn set_texture_overlay_alpha(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("texture_overlay_alpha", v)
     }
-    pub fn get_mask_overlay_alpha(&self) -> PyResult<i64> {
+    pub fn get_mask_overlay_alpha(&self) -> PyResult<i32> {
         let x = self.bound().getattr("mask_overlay_alpha")?;
         x.extract()
     }
-    pub fn set_mask_overlay_alpha(&self, v: i64) -> PyResult<()> {
+    pub fn set_mask_overlay_alpha(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("mask_overlay_alpha", v)
     }
-    pub fn get_cursor_overlay_alpha(&self) -> PyResult<i64> {
+    pub fn get_cursor_overlay_alpha(&self) -> PyResult<i32> {
         let x = self.bound().getattr("cursor_overlay_alpha")?;
         x.extract()
     }
-    pub fn set_cursor_overlay_alpha(&self, v: i64) -> PyResult<()> {
+    pub fn set_cursor_overlay_alpha(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("cursor_overlay_alpha", v)
     }
     /// Color of cursor when adding.

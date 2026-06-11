@@ -119,30 +119,30 @@ impl<'py> ImagePaint<'py> {
         self.bound().setattr("use_clone_layer", v)
     }
     /// Extend paint beyond the faces' UVs to reduce seams (in pixels, slower).
-    pub fn get_seam_bleed(&self) -> PyResult<i64> {
+    pub fn get_seam_bleed(&self) -> PyResult<i32> {
         let x = self.bound().getattr("seam_bleed")?;
         x.extract()
     }
     /// Extend paint beyond the faces' UVs to reduce seams (in pixels, slower).
-    pub fn set_seam_bleed(&self, v: i64) -> PyResult<()> {
+    pub fn set_seam_bleed(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("seam_bleed", v)
     }
     /// Paint most on faces pointing towards the view according to this angle.
-    pub fn get_normal_angle(&self) -> PyResult<i64> {
+    pub fn get_normal_angle(&self) -> PyResult<i32> {
         let x = self.bound().getattr("normal_angle")?;
         x.extract()
     }
     /// Paint most on faces pointing towards the view according to this angle.
-    pub fn set_normal_angle(&self, v: i64) -> PyResult<()> {
+    pub fn set_normal_angle(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("normal_angle", v)
     }
     /// Size to capture the image for re-projecting.
-    pub fn get_screen_grab_size(&self) -> PyResult<[i64; 2]> {
+    pub fn get_screen_grab_size(&self) -> PyResult<[i32; 2]> {
         let x = self.bound().getattr("screen_grab_size")?;
         x.extract()
     }
     /// Size to capture the image for re-projecting.
-    pub fn set_screen_grab_size(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_screen_grab_size(&self, v: [i32; 2]) -> PyResult<()> {
         self.bound().setattr("screen_grab_size", v)
     }
     /// Mode of operation for projection painting.

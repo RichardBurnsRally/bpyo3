@@ -14,7 +14,7 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetMaterialSlotTarget {
-    SlotIndex(Vec<i64>),
+    SlotIndex(Vec<i32>),
 }
 pub enum SetMaterialSlotTarget {
 }
@@ -30,13 +30,13 @@ impl BpyPropCollectionTarget for GetMaterialSlotTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::SlotIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::SlotIndex(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::SlotIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMaterialSlotTarget::SlotIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -80,7 +80,7 @@ impl<'py> MaterialSlot<'py> {
     pub fn set_material(&self, v: Option<&Material<'py>>) -> PyResult<()> {
         self.bound().setattr("material", v)
     }
-    pub fn get_slot_index(&self) -> PyResult<i64> {
+    pub fn get_slot_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("slot_index")?;
         x.extract()
     }

@@ -16,10 +16,10 @@ use super::*;
 pub enum GetAnnotationLayerTarget {
     AnnotationOpacity(Vec<f32>),
     Color(Vec<[f32; 3]>),
-    Thickness(Vec<i64>),
+    Thickness(Vec<i32>),
     UseAnnotationOnionSkinning(Vec<bool>),
-    AnnotationOnionBeforeRange(Vec<i64>),
-    AnnotationOnionAfterRange(Vec<i64>),
+    AnnotationOnionBeforeRange(Vec<i32>),
+    AnnotationOnionAfterRange(Vec<i32>),
     AnnotationOnionBeforeColor(Vec<[f32; 3]>),
     AnnotationOnionAfterColor(Vec<[f32; 3]>),
     AnnotationOnionUseCustomColor(Vec<bool>),
@@ -33,10 +33,10 @@ pub enum GetAnnotationLayerTarget {
 pub enum SetAnnotationLayerTarget {
     AnnotationOpacity(Vec<f32>),
     Color(Vec<[f32; 3]>),
-    Thickness(Vec<i64>),
+    Thickness(Vec<i32>),
     UseAnnotationOnionSkinning(Vec<bool>),
-    AnnotationOnionBeforeRange(Vec<i64>),
-    AnnotationOnionAfterRange(Vec<i64>),
+    AnnotationOnionBeforeRange(Vec<i32>),
+    AnnotationOnionAfterRange(Vec<i32>),
     AnnotationOnionBeforeColor(Vec<[f32; 3]>),
     AnnotationOnionAfterColor(Vec<[f32; 3]>),
     AnnotationOnionUseCustomColor(Vec<bool>),
@@ -74,10 +74,10 @@ impl BpyPropCollectionTarget for GetAnnotationLayerTarget {
         match self {
             Self::AnnotationOpacity(v) => TargetValues::F32(v.as_slice()),
             Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
-            Self::Thickness(v) => TargetValues::I64(v.as_slice()),
+            Self::Thickness(v) => TargetValues::I32(v.as_slice()),
             Self::UseAnnotationOnionSkinning(v) => TargetValues::Bool(v.as_slice()),
-            Self::AnnotationOnionBeforeRange(v) => TargetValues::I64(v.as_slice()),
-            Self::AnnotationOnionAfterRange(v) => TargetValues::I64(v.as_slice()),
+            Self::AnnotationOnionBeforeRange(v) => TargetValues::I32(v.as_slice()),
+            Self::AnnotationOnionAfterRange(v) => TargetValues::I32(v.as_slice()),
             Self::AnnotationOnionBeforeColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::AnnotationOnionAfterColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::AnnotationOnionUseCustomColor(v) => TargetValues::Bool(v.as_slice()),
@@ -106,7 +106,7 @@ impl BpyPropCollectionTarget for GetAnnotationLayerTarget {
                 Ok(())
             },
             Self::Thickness(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetAnnotationLayerTarget::Thickness: wrong value kind"));
                 };
                 *v = raw;
@@ -120,14 +120,14 @@ impl BpyPropCollectionTarget for GetAnnotationLayerTarget {
                 Ok(())
             },
             Self::AnnotationOnionBeforeRange(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetAnnotationLayerTarget::AnnotationOnionBeforeRange: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::AnnotationOnionAfterRange(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetAnnotationLayerTarget::AnnotationOnionAfterRange: wrong value kind"));
                 };
                 *v = raw;
@@ -222,10 +222,10 @@ impl BpyPropCollectionTarget for SetAnnotationLayerTarget {
         match self {
             Self::AnnotationOpacity(v) => TargetValues::F32(v.as_slice()),
             Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
-            Self::Thickness(v) => TargetValues::I64(v.as_slice()),
+            Self::Thickness(v) => TargetValues::I32(v.as_slice()),
             Self::UseAnnotationOnionSkinning(v) => TargetValues::Bool(v.as_slice()),
-            Self::AnnotationOnionBeforeRange(v) => TargetValues::I64(v.as_slice()),
-            Self::AnnotationOnionAfterRange(v) => TargetValues::I64(v.as_slice()),
+            Self::AnnotationOnionBeforeRange(v) => TargetValues::I32(v.as_slice()),
+            Self::AnnotationOnionAfterRange(v) => TargetValues::I32(v.as_slice()),
             Self::AnnotationOnionBeforeColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::AnnotationOnionAfterColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::AnnotationOnionUseCustomColor(v) => TargetValues::Bool(v.as_slice()),
@@ -253,7 +253,7 @@ impl BpyPropCollectionTarget for SetAnnotationLayerTarget {
                 Ok(())
             },
             Self::Thickness(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetAnnotationLayerTarget::Thickness: wrong value kind"));
                 };
                 *v = raw;
@@ -267,14 +267,14 @@ impl BpyPropCollectionTarget for SetAnnotationLayerTarget {
                 Ok(())
             },
             Self::AnnotationOnionBeforeRange(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetAnnotationLayerTarget::AnnotationOnionBeforeRange: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::AnnotationOnionAfterRange(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetAnnotationLayerTarget::AnnotationOnionAfterRange: wrong value kind"));
                 };
                 *v = raw;
@@ -386,12 +386,12 @@ impl<'py> AnnotationLayer<'py> {
         self.bound().setattr("color", v)
     }
     /// Thickness of annotation strokes.
-    pub fn get_thickness(&self) -> PyResult<i64> {
+    pub fn get_thickness(&self) -> PyResult<i32> {
         let x = self.bound().getattr("thickness")?;
         x.extract()
     }
     /// Thickness of annotation strokes.
-    pub fn set_thickness(&self, v: i64) -> PyResult<()> {
+    pub fn set_thickness(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("thickness", v)
     }
     /// Display annotation onion skins before and after the current frame.
@@ -404,21 +404,21 @@ impl<'py> AnnotationLayer<'py> {
         self.bound().setattr("use_annotation_onion_skinning", v)
     }
     /// Maximum number of frames to show before current frame.
-    pub fn get_annotation_onion_before_range(&self) -> PyResult<i64> {
+    pub fn get_annotation_onion_before_range(&self) -> PyResult<i32> {
         let x = self.bound().getattr("annotation_onion_before_range")?;
         x.extract()
     }
     /// Maximum number of frames to show before current frame.
-    pub fn set_annotation_onion_before_range(&self, v: i64) -> PyResult<()> {
+    pub fn set_annotation_onion_before_range(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("annotation_onion_before_range", v)
     }
     /// Maximum number of frames to show after current frame.
-    pub fn get_annotation_onion_after_range(&self) -> PyResult<i64> {
+    pub fn get_annotation_onion_after_range(&self) -> PyResult<i32> {
         let x = self.bound().getattr("annotation_onion_after_range")?;
         x.extract()
     }
     /// Maximum number of frames to show after current frame.
-    pub fn set_annotation_onion_after_range(&self, v: i64) -> PyResult<()> {
+    pub fn set_annotation_onion_after_range(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("annotation_onion_after_range", v)
     }
     /// Base color for ghosts before the active frame.

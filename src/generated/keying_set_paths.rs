@@ -28,12 +28,12 @@ impl<'py> KeyingSetPaths<'py> {
         self.bound().setattr("active", v)
     }
     /// Current Keying Set index.
-    pub fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
     /// Current Keying Set index.
-    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
     /// Add a new path for the Keying Set.
@@ -41,7 +41,7 @@ impl<'py> KeyingSetPaths<'py> {
         &self,
         target_id: &T0,
         data_path: &str,
-        index: Option<i64>,
+        index: Option<i32>,
         group_method: Option<KeyingsetPathGroupingItems>,
         group_name: Option<&str>,
     ) -> PyResult<(KeyingSetPath<'py>)>

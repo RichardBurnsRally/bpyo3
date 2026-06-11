@@ -29,30 +29,30 @@ impl<'py> CompositorNodeImage<'py> {
         self.bound().setattr("image", v)
     }
     /// Number of images of a movie to use.
-    pub fn get_frame_duration(&self) -> PyResult<i64> {
+    pub fn get_frame_duration(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_duration")?;
         x.extract()
     }
     /// Number of images of a movie to use.
-    pub fn set_frame_duration(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_duration(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_duration", v)
     }
     /// Global starting frame of the movie/sequence, assuming first picture has a #1.
-    pub fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
     /// Global starting frame of the movie/sequence, assuming first picture has a #1.
-    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
     /// Offset the number of the frame to use in the animation.
-    pub fn get_frame_offset(&self) -> PyResult<i64> {
+    pub fn get_frame_offset(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_offset")?;
         x.extract()
     }
     /// Offset the number of the frame to use in the animation.
-    pub fn set_frame_offset(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_offset(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_offset", v)
     }
     /// Cycle the images in the movie.

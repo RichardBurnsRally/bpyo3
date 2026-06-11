@@ -14,7 +14,7 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetVertexGroupElementTarget {
-    Group(Vec<i64>),
+    Group(Vec<i32>),
     Weight(Vec<f32>),
 }
 pub enum SetVertexGroupElementTarget {
@@ -33,14 +33,14 @@ impl BpyPropCollectionTarget for GetVertexGroupElementTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Group(v) => TargetValues::I64(v.as_slice()),
+            Self::Group(v) => TargetValues::I32(v.as_slice()),
             Self::Weight(v) => TargetValues::F32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Group(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetVertexGroupElementTarget::Group: wrong value kind"));
                 };
                 *v = raw;
@@ -85,7 +85,7 @@ bpy_struct!(
     VertexGroupElement, VertexGroupElementPy, "VertexGroupElement"
 );
 impl<'py> VertexGroupElement<'py> {
-    pub fn get_group(&self) -> PyResult<i64> {
+    pub fn get_group(&self) -> PyResult<i32> {
         let x = self.bound().getattr("group")?;
         x.extract()
     }

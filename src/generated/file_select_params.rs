@@ -251,12 +251,12 @@ impl<'py> FileSelectParams<'py> {
         self.bound().setattr("filter_search", v)
     }
     /// Change the size of thumbnails.
-    pub fn get_display_size(&self) -> PyResult<i64> {
+    pub fn get_display_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("display_size")?;
         x.extract()
     }
     /// Change the size of thumbnails.
-    pub fn set_display_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_display_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("display_size", v)
     }
     /// Change the size of thumbnails in discrete steps.
@@ -269,21 +269,21 @@ impl<'py> FileSelectParams<'py> {
         self.bound().setattr("display_size_discrete", v)
     }
     /// Change the size of thumbnails in list views.
-    pub fn get_list_display_size(&self) -> PyResult<i64> {
+    pub fn get_list_display_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("list_display_size")?;
         x.extract()
     }
     /// Change the size of thumbnails in list views.
-    pub fn set_list_display_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_list_display_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("list_display_size", v)
     }
     /// The width of columns in horizontal list views.
-    pub fn get_list_column_size(&self) -> PyResult<i64> {
+    pub fn get_list_column_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("list_column_size")?;
         x.extract()
     }
     /// The width of columns in horizontal list views.
-    pub fn set_list_column_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_list_column_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("list_column_size", v)
     }
 }

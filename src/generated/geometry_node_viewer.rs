@@ -21,11 +21,11 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeViewer<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeViewer<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeViewer<'py> {}
 impl<'py> GeometryNodeViewer<'py> {
-    pub fn get_ui_shortcut(&self) -> PyResult<i64> {
+    pub fn get_ui_shortcut(&self) -> PyResult<i32> {
         let x = self.bound().getattr("ui_shortcut")?;
         x.extract()
     }
-    pub fn set_ui_shortcut(&self, v: i64) -> PyResult<()> {
+    pub fn set_ui_shortcut(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("ui_shortcut", v)
     }
     pub fn get_viewer_items(&self) -> PyResult<NodeGeometryViewerItems<'py>> {
@@ -33,12 +33,12 @@ impl<'py> GeometryNodeViewer<'py> {
         x.extract()
     }
     /// Index of the active item.
-    pub fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
     /// Index of the active item.
-    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
     pub fn get_active_item(&self) -> PyResult<Option<NodeGeometryViewerItem<'py>>> {

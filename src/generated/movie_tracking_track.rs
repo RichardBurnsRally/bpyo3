@@ -14,8 +14,8 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetMovieTrackingTrackTarget {
-    FramesLimit(Vec<i64>),
-    Margin(Vec<i64>),
+    FramesLimit(Vec<i32>),
+    Margin(Vec<i32>),
     CorrelationMin(Vec<f32>),
     UseBrute(Vec<bool>),
     UseMask(Vec<bool>),
@@ -41,8 +41,8 @@ pub enum GetMovieTrackingTrackTarget {
     Offset(Vec<[f32; 2]>),
 }
 pub enum SetMovieTrackingTrackTarget {
-    FramesLimit(Vec<i64>),
-    Margin(Vec<i64>),
+    FramesLimit(Vec<i32>),
+    Margin(Vec<i32>),
     CorrelationMin(Vec<f32>),
     UseBrute(Vec<bool>),
     UseMask(Vec<bool>),
@@ -100,8 +100,8 @@ impl BpyPropCollectionTarget for GetMovieTrackingTrackTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FramesLimit(v) => TargetValues::I64(v.as_slice()),
-            Self::Margin(v) => TargetValues::I64(v.as_slice()),
+            Self::FramesLimit(v) => TargetValues::I32(v.as_slice()),
+            Self::Margin(v) => TargetValues::I32(v.as_slice()),
             Self::CorrelationMin(v) => TargetValues::F32(v.as_slice()),
             Self::UseBrute(v) => TargetValues::Bool(v.as_slice()),
             Self::UseMask(v) => TargetValues::Bool(v.as_slice()),
@@ -130,14 +130,14 @@ impl BpyPropCollectionTarget for GetMovieTrackingTrackTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FramesLimit(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::FramesLimit: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Margin(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMovieTrackingTrackTarget::Margin: wrong value kind"));
                 };
                 *v = raw;
@@ -336,8 +336,8 @@ impl BpyPropCollectionTarget for SetMovieTrackingTrackTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FramesLimit(v) => TargetValues::I64(v.as_slice()),
-            Self::Margin(v) => TargetValues::I64(v.as_slice()),
+            Self::FramesLimit(v) => TargetValues::I32(v.as_slice()),
+            Self::Margin(v) => TargetValues::I32(v.as_slice()),
             Self::CorrelationMin(v) => TargetValues::F32(v.as_slice()),
             Self::UseBrute(v) => TargetValues::Bool(v.as_slice()),
             Self::UseMask(v) => TargetValues::Bool(v.as_slice()),
@@ -363,14 +363,14 @@ impl BpyPropCollectionTarget for SetMovieTrackingTrackTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FramesLimit(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::FramesLimit: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Margin(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetMovieTrackingTrackTarget::Margin: wrong value kind"));
                 };
                 *v = raw;
@@ -535,12 +535,12 @@ impl<'py> MovieTrackingTrack<'py> {
         self.bound().setattr("name", v)
     }
     /// Every tracking cycle, this number of frames are tracked.
-    pub fn get_frames_limit(&self) -> PyResult<i64> {
+    pub fn get_frames_limit(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frames_limit")?;
         x.extract()
     }
     /// Every tracking cycle, this number of frames are tracked.
-    pub fn set_frames_limit(&self, v: i64) -> PyResult<()> {
+    pub fn set_frames_limit(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frames_limit", v)
     }
     /// Track pattern from given frame when tracking marker to next frame.
@@ -553,12 +553,12 @@ impl<'py> MovieTrackingTrack<'py> {
         self.bound().setattr("pattern_match", v)
     }
     /// Distance from image boundary at which marker stops tracking.
-    pub fn get_margin(&self) -> PyResult<i64> {
+    pub fn get_margin(&self) -> PyResult<i32> {
         let x = self.bound().getattr("margin")?;
         x.extract()
     }
     /// Distance from image boundary at which marker stops tracking.
-    pub fn set_margin(&self, v: i64) -> PyResult<()> {
+    pub fn set_margin(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("margin", v)
     }
     /// Default motion model to use for tracking.

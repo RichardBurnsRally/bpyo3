@@ -16,7 +16,7 @@ use super::*;
 pub enum GetPointTarget {
     Co(Vec<[f32; 3]>),
     Radius(Vec<f32>),
-    Index(Vec<i64>),
+    Index(Vec<i32>),
 }
 pub enum SetPointTarget {
     Co(Vec<[f32; 3]>),
@@ -38,7 +38,7 @@ impl BpyPropCollectionTarget for GetPointTarget {
         match self {
             Self::Co(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Radius(v) => TargetValues::F32(v.as_slice()),
-            Self::Index(v) => TargetValues::I64(v.as_slice()),
+            Self::Index(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -58,7 +58,7 @@ impl BpyPropCollectionTarget for GetPointTarget {
                 Ok(())
             },
             Self::Index(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetPointTarget::Index: wrong value kind"));
                 };
                 *v = raw;
@@ -120,7 +120,7 @@ impl<'py> Point<'py> {
         self.bound().setattr("radius", v)
     }
     /// Index of this point.
-    pub fn get_index(&self) -> PyResult<i64> {
+    pub fn get_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }

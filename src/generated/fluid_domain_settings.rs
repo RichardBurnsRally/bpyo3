@@ -93,26 +93,26 @@ impl<'py> FluidDomainSettings<'py> {
         x.extract()
     }
     /// Smoke Grid Resolution.
-    pub fn get_domain_resolution(&self) -> PyResult<[i64; 3]> {
+    pub fn get_domain_resolution(&self) -> PyResult<[i32; 3]> {
         let x = self.bound().getattr("domain_resolution")?;
         x.extract()
     }
     /// Maximum number of additional cells.
-    pub fn get_additional_res(&self) -> PyResult<i64> {
+    pub fn get_additional_res(&self) -> PyResult<i32> {
         let x = self.bound().getattr("additional_res")?;
         x.extract()
     }
     /// Maximum number of additional cells.
-    pub fn set_additional_res(&self, v: i64) -> PyResult<()> {
+    pub fn set_additional_res(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("additional_res", v)
     }
     /// Margin added around fluid to minimize boundary interference.
-    pub fn get_adapt_margin(&self) -> PyResult<i64> {
+    pub fn get_adapt_margin(&self) -> PyResult<i32> {
         let x = self.bound().getattr("adapt_margin")?;
         x.extract()
     }
     /// Margin added around fluid to minimize boundary interference.
-    pub fn set_adapt_margin(&self, v: i64) -> PyResult<()> {
+    pub fn set_adapt_margin(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("adapt_margin", v)
     }
     /// Minimum amount of fluid grid values (smoke density, fuel and heat) a cell can contain, before it is considered empty.
@@ -134,12 +134,12 @@ impl<'py> FluidDomainSettings<'py> {
         self.bound().setattr("use_adaptive_domain", v)
     }
     /// Resolution used for the fluid domain. Value corresponds to the longest domain side (resolution for other domain sides is calculated automatically)..
-    pub fn get_resolution_max(&self) -> PyResult<i64> {
+    pub fn get_resolution_max(&self) -> PyResult<i32> {
         let x = self.bound().getattr("resolution_max")?;
         x.extract()
     }
     /// Resolution used for the fluid domain. Value corresponds to the longest domain side (resolution for other domain sides is calculated automatically)..
-    pub fn set_resolution_max(&self, v: i64) -> PyResult<()> {
+    pub fn set_resolution_max(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("resolution_max", v)
     }
     /// Enable collisions with front domain border.
@@ -242,12 +242,12 @@ impl<'py> FluidDomainSettings<'py> {
         self.bound().setattr("beta", v)
     }
     /// Determine how quickly the smoke dissolves (lower value makes smoke disappear faster).
-    pub fn get_dissolve_speed(&self) -> PyResult<i64> {
+    pub fn get_dissolve_speed(&self) -> PyResult<i32> {
         let x = self.bound().getattr("dissolve_speed")?;
         x.extract()
     }
     /// Determine how quickly the smoke dissolves (lower value makes smoke disappear faster).
-    pub fn set_dissolve_speed(&self, v: i64) -> PyResult<()> {
+    pub fn set_dissolve_speed(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("dissolve_speed", v)
     }
     /// Amount of turbulence and rotation in smoke.
@@ -368,12 +368,12 @@ impl<'py> FluidDomainSettings<'py> {
         self.bound().setattr("noise_time_anim", v)
     }
     /// The noise simulation is scaled up by this factor (compared to the base resolution of the domain).
-    pub fn get_noise_scale(&self) -> PyResult<i64> {
+    pub fn get_noise_scale(&self) -> PyResult<i32> {
         let x = self.bound().getattr("noise_scale")?;
         x.extract()
     }
     /// The noise simulation is scaled up by this factor (compared to the base resolution of the domain).
-    pub fn set_noise_scale(&self, v: i64) -> PyResult<()> {
+    pub fn set_noise_scale(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("noise_scale", v)
     }
     /// Enable fluid noise (using amplification).
@@ -413,30 +413,30 @@ impl<'py> FluidDomainSettings<'py> {
         self.bound().setattr("particle_randomness", v)
     }
     /// Particle number factor (higher value results in more particles).
-    pub fn get_particle_number(&self) -> PyResult<i64> {
+    pub fn get_particle_number(&self) -> PyResult<i32> {
         let x = self.bound().getattr("particle_number")?;
         x.extract()
     }
     /// Particle number factor (higher value results in more particles).
-    pub fn set_particle_number(&self, v: i64) -> PyResult<()> {
+    pub fn set_particle_number(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("particle_number", v)
     }
     /// Minimum number of particles per cell (ensures that each cell has at least this amount of particles).
-    pub fn get_particle_min(&self) -> PyResult<i64> {
+    pub fn get_particle_min(&self) -> PyResult<i32> {
         let x = self.bound().getattr("particle_min")?;
         x.extract()
     }
     /// Minimum number of particles per cell (ensures that each cell has at least this amount of particles).
-    pub fn set_particle_min(&self, v: i64) -> PyResult<()> {
+    pub fn set_particle_min(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("particle_min", v)
     }
     /// Maximum number of particles per cell (ensures that each cell has at most this amount of particles).
-    pub fn get_particle_max(&self) -> PyResult<i64> {
+    pub fn get_particle_max(&self) -> PyResult<i32> {
         let x = self.bound().getattr("particle_max")?;
         x.extract()
     }
     /// Maximum number of particles per cell (ensures that each cell has at most this amount of particles).
-    pub fn set_particle_max(&self, v: i64) -> PyResult<()> {
+    pub fn set_particle_max(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("particle_max", v)
     }
     /// Particle radius factor. Increase this value if the simulation appears to leak volume, decrease it if the simulation seems to gain volume..
@@ -494,12 +494,12 @@ impl<'py> FluidDomainSettings<'py> {
         self.bound().setattr("fractions_distance", v)
     }
     /// Maximum number of fluid particles that are allowed in this simulation.
-    pub fn get_sys_particle_maximum(&self) -> PyResult<i64> {
+    pub fn get_sys_particle_maximum(&self) -> PyResult<i32> {
         let x = self.bound().getattr("sys_particle_maximum")?;
         x.extract()
     }
     /// Maximum number of fluid particles that are allowed in this simulation.
-    pub fn set_sys_particle_maximum(&self, v: i64) -> PyResult<()> {
+    pub fn set_sys_particle_maximum(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("sys_particle_maximum", v)
     }
     /// Simulate fluids with high viscosity using a special solver.
@@ -548,12 +548,12 @@ impl<'py> FluidDomainSettings<'py> {
         self.bound().setattr("viscosity_base", v)
     }
     /// Negative exponent for the viscosity value (to simplify entering small values e.g. 5*10^-6).
-    pub fn get_viscosity_exponent(&self) -> PyResult<i64> {
+    pub fn get_viscosity_exponent(&self) -> PyResult<i32> {
         let x = self.bound().getattr("viscosity_exponent")?;
         x.extract()
     }
     /// Negative exponent for the viscosity value (to simplify entering small values e.g. 5*10^-6).
-    pub fn set_viscosity_exponent(&self, v: i64) -> PyResult<()> {
+    pub fn set_viscosity_exponent(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("viscosity_exponent", v)
     }
     /// Upper mesh concavity bound (high values tend to smoothen and fill out concave regions).
@@ -575,30 +575,30 @@ impl<'py> FluidDomainSettings<'py> {
         self.bound().setattr("mesh_concave_lower", v)
     }
     /// Positive mesh smoothening.
-    pub fn get_mesh_smoothen_pos(&self) -> PyResult<i64> {
+    pub fn get_mesh_smoothen_pos(&self) -> PyResult<i32> {
         let x = self.bound().getattr("mesh_smoothen_pos")?;
         x.extract()
     }
     /// Positive mesh smoothening.
-    pub fn set_mesh_smoothen_pos(&self, v: i64) -> PyResult<()> {
+    pub fn set_mesh_smoothen_pos(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("mesh_smoothen_pos", v)
     }
     /// Negative mesh smoothening.
-    pub fn get_mesh_smoothen_neg(&self) -> PyResult<i64> {
+    pub fn get_mesh_smoothen_neg(&self) -> PyResult<i32> {
         let x = self.bound().getattr("mesh_smoothen_neg")?;
         x.extract()
     }
     /// Negative mesh smoothening.
-    pub fn set_mesh_smoothen_neg(&self, v: i64) -> PyResult<()> {
+    pub fn set_mesh_smoothen_neg(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("mesh_smoothen_neg", v)
     }
     /// The mesh simulation is scaled up by this factor (compared to the base resolution of the domain). For best meshing, it is recommended to adjust the mesh particle radius alongside this value..
-    pub fn get_mesh_scale(&self) -> PyResult<i64> {
+    pub fn get_mesh_scale(&self) -> PyResult<i32> {
         let x = self.bound().getattr("mesh_scale")?;
         x.extract()
     }
     /// The mesh simulation is scaled up by this factor (compared to the base resolution of the domain). For best meshing, it is recommended to adjust the mesh particle radius alongside this value..
-    pub fn set_mesh_scale(&self, v: i64) -> PyResult<()> {
+    pub fn set_mesh_scale(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("mesh_scale", v)
     }
     /// Which particle level set generator to use.
@@ -692,21 +692,21 @@ impl<'py> FluidDomainSettings<'py> {
         self.bound().setattr("sndparticle_potential_max_energy", v)
     }
     /// Maximum number of particles generated per wave crest cell per frame.
-    pub fn get_sndparticle_sampling_wavecrest(&self) -> PyResult<i64> {
+    pub fn get_sndparticle_sampling_wavecrest(&self) -> PyResult<i32> {
         let x = self.bound().getattr("sndparticle_sampling_wavecrest")?;
         x.extract()
     }
     /// Maximum number of particles generated per wave crest cell per frame.
-    pub fn set_sndparticle_sampling_wavecrest(&self, v: i64) -> PyResult<()> {
+    pub fn set_sndparticle_sampling_wavecrest(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("sndparticle_sampling_wavecrest", v)
     }
     /// Maximum number of particles generated per trapped air cell per frame.
-    pub fn get_sndparticle_sampling_trappedair(&self) -> PyResult<i64> {
+    pub fn get_sndparticle_sampling_trappedair(&self) -> PyResult<i32> {
         let x = self.bound().getattr("sndparticle_sampling_trappedair")?;
         x.extract()
     }
     /// Maximum number of particles generated per trapped air cell per frame.
-    pub fn set_sndparticle_sampling_trappedair(&self, v: i64) -> PyResult<()> {
+    pub fn set_sndparticle_sampling_trappedair(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("sndparticle_sampling_trappedair", v)
     }
     /// Amount of buoyancy force that rises bubbles (high value results in bubble movement mainly upwards).
@@ -764,30 +764,30 @@ impl<'py> FluidDomainSettings<'py> {
         self.bound().setattr("sndparticle_combined_export", v)
     }
     /// Radius to compute potential for each cell (higher values are slower but create smoother potential grids).
-    pub fn get_sndparticle_potential_radius(&self) -> PyResult<i64> {
+    pub fn get_sndparticle_potential_radius(&self) -> PyResult<i32> {
         let x = self.bound().getattr("sndparticle_potential_radius")?;
         x.extract()
     }
     /// Radius to compute potential for each cell (higher values are slower but create smoother potential grids).
-    pub fn set_sndparticle_potential_radius(&self, v: i64) -> PyResult<()> {
+    pub fn set_sndparticle_potential_radius(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("sndparticle_potential_radius", v)
     }
     /// Radius to compute position update for each particle (higher values are slower but particles move less chaotic).
-    pub fn get_sndparticle_update_radius(&self) -> PyResult<i64> {
+    pub fn get_sndparticle_update_radius(&self) -> PyResult<i32> {
         let x = self.bound().getattr("sndparticle_update_radius")?;
         x.extract()
     }
     /// Radius to compute position update for each particle (higher values are slower but particles move less chaotic).
-    pub fn set_sndparticle_update_radius(&self, v: i64) -> PyResult<()> {
+    pub fn set_sndparticle_update_radius(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("sndparticle_update_radius", v)
     }
     /// The particle simulation is scaled up by this factor (compared to the base resolution of the domain).
-    pub fn get_particle_scale(&self) -> PyResult<i64> {
+    pub fn get_particle_scale(&self) -> PyResult<i32> {
         let x = self.bound().getattr("particle_scale")?;
         x.extract()
     }
     /// The particle simulation is scaled up by this factor (compared to the base resolution of the domain).
-    pub fn set_particle_scale(&self, v: i64) -> PyResult<()> {
+    pub fn set_particle_scale(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("particle_scale", v)
     }
     /// Create spray particle system.
@@ -836,12 +836,12 @@ impl<'py> FluidDomainSettings<'py> {
         self.bound().setattr("guide_alpha", v)
     }
     /// Guiding size (higher value results in larger vortices).
-    pub fn get_guide_beta(&self) -> PyResult<i64> {
+    pub fn get_guide_beta(&self) -> PyResult<i32> {
         let x = self.bound().getattr("guide_beta")?;
         x.extract()
     }
     /// Guiding size (higher value results in larger vortices).
-    pub fn set_guide_beta(&self, v: i64) -> PyResult<()> {
+    pub fn set_guide_beta(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("guide_beta", v)
     }
     /// Guiding velocity factor (higher value results in greater guiding velocities).
@@ -881,65 +881,65 @@ impl<'py> FluidDomainSettings<'py> {
         self.bound().setattr("use_guide", v)
     }
     /// Frame on which the simulation starts (first frame baked).
-    pub fn get_cache_frame_start(&self) -> PyResult<i64> {
+    pub fn get_cache_frame_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("cache_frame_start")?;
         x.extract()
     }
     /// Frame on which the simulation starts (first frame baked).
-    pub fn set_cache_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_cache_frame_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("cache_frame_start", v)
     }
     /// Frame on which the simulation stops (last frame baked).
-    pub fn get_cache_frame_end(&self) -> PyResult<i64> {
+    pub fn get_cache_frame_end(&self) -> PyResult<i32> {
         let x = self.bound().getattr("cache_frame_end")?;
         x.extract()
     }
     /// Frame on which the simulation stops (last frame baked).
-    pub fn set_cache_frame_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_cache_frame_end(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("cache_frame_end", v)
     }
     /// Frame offset that is used when loading the simulation from the cache. It is not considered when baking the simulation, only when loading it..
-    pub fn get_cache_frame_offset(&self) -> PyResult<i64> {
+    pub fn get_cache_frame_offset(&self) -> PyResult<i32> {
         let x = self.bound().getattr("cache_frame_offset")?;
         x.extract()
     }
     /// Frame offset that is used when loading the simulation from the cache. It is not considered when baking the simulation, only when loading it..
-    pub fn set_cache_frame_offset(&self, v: i64) -> PyResult<()> {
+    pub fn set_cache_frame_offset(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("cache_frame_offset", v)
     }
-    pub fn get_cache_frame_pause_data(&self) -> PyResult<i64> {
+    pub fn get_cache_frame_pause_data(&self) -> PyResult<i32> {
         let x = self.bound().getattr("cache_frame_pause_data")?;
         x.extract()
     }
-    pub fn set_cache_frame_pause_data(&self, v: i64) -> PyResult<()> {
+    pub fn set_cache_frame_pause_data(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("cache_frame_pause_data", v)
     }
-    pub fn get_cache_frame_pause_noise(&self) -> PyResult<i64> {
+    pub fn get_cache_frame_pause_noise(&self) -> PyResult<i32> {
         let x = self.bound().getattr("cache_frame_pause_noise")?;
         x.extract()
     }
-    pub fn set_cache_frame_pause_noise(&self, v: i64) -> PyResult<()> {
+    pub fn set_cache_frame_pause_noise(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("cache_frame_pause_noise", v)
     }
-    pub fn get_cache_frame_pause_mesh(&self) -> PyResult<i64> {
+    pub fn get_cache_frame_pause_mesh(&self) -> PyResult<i32> {
         let x = self.bound().getattr("cache_frame_pause_mesh")?;
         x.extract()
     }
-    pub fn set_cache_frame_pause_mesh(&self, v: i64) -> PyResult<()> {
+    pub fn set_cache_frame_pause_mesh(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("cache_frame_pause_mesh", v)
     }
-    pub fn get_cache_frame_pause_particles(&self) -> PyResult<i64> {
+    pub fn get_cache_frame_pause_particles(&self) -> PyResult<i32> {
         let x = self.bound().getattr("cache_frame_pause_particles")?;
         x.extract()
     }
-    pub fn set_cache_frame_pause_particles(&self, v: i64) -> PyResult<()> {
+    pub fn set_cache_frame_pause_particles(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("cache_frame_pause_particles", v)
     }
-    pub fn get_cache_frame_pause_guide(&self) -> PyResult<i64> {
+    pub fn get_cache_frame_pause_guide(&self) -> PyResult<i32> {
         let x = self.bound().getattr("cache_frame_pause_guide")?;
         x.extract()
     }
-    pub fn set_cache_frame_pause_guide(&self, v: i64) -> PyResult<()> {
+    pub fn set_cache_frame_pause_guide(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("cache_frame_pause_guide", v)
     }
     /// Select the file format to be used for caching surface data.
@@ -1144,21 +1144,21 @@ impl<'py> FluidDomainSettings<'py> {
         self.bound().setattr("cfl_condition", v)
     }
     /// Minimum number of simulation steps to perform for one frame.
-    pub fn get_timesteps_min(&self) -> PyResult<i64> {
+    pub fn get_timesteps_min(&self) -> PyResult<i32> {
         let x = self.bound().getattr("timesteps_min")?;
         x.extract()
     }
     /// Minimum number of simulation steps to perform for one frame.
-    pub fn set_timesteps_min(&self, v: i64) -> PyResult<()> {
+    pub fn set_timesteps_min(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("timesteps_min", v)
     }
     /// Maximum number of simulation steps to perform for one frame.
-    pub fn get_timesteps_max(&self) -> PyResult<i64> {
+    pub fn get_timesteps_max(&self) -> PyResult<i32> {
         let x = self.bound().getattr("timesteps_max")?;
         x.extract()
     }
     /// Maximum number of simulation steps to perform for one frame.
-    pub fn set_timesteps_max(&self, v: i64) -> PyResult<()> {
+    pub fn set_timesteps_max(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("timesteps_max", v)
     }
     /// Perform a single slice of the domain object.

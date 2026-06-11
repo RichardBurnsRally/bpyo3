@@ -14,7 +14,7 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetFCurveTarget {
-    ArrayIndex(Vec<i64>),
+    ArrayIndex(Vec<i32>),
     Color(Vec<[f32; 3]>),
     Select(Vec<bool>),
     Lock(Vec<bool>),
@@ -24,7 +24,7 @@ pub enum GetFCurveTarget {
     IsEmpty(Vec<bool>),
 }
 pub enum SetFCurveTarget {
-    ArrayIndex(Vec<i64>),
+    ArrayIndex(Vec<i32>),
     Color(Vec<[f32; 3]>),
     Select(Vec<bool>),
     Lock(Vec<bool>),
@@ -51,7 +51,7 @@ impl BpyPropCollectionTarget for GetFCurveTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ArrayIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ArrayIndex(v) => TargetValues::I32(v.as_slice()),
             Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
             Self::Lock(v) => TargetValues::Bool(v.as_slice()),
@@ -64,7 +64,7 @@ impl BpyPropCollectionTarget for GetFCurveTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ArrayIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetFCurveTarget::ArrayIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -136,7 +136,7 @@ impl BpyPropCollectionTarget for SetFCurveTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ArrayIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ArrayIndex(v) => TargetValues::I32(v.as_slice()),
             Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
             Self::Lock(v) => TargetValues::Bool(v.as_slice()),
@@ -148,7 +148,7 @@ impl BpyPropCollectionTarget for SetFCurveTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ArrayIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetFCurveTarget::ArrayIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -241,12 +241,12 @@ impl<'py> FCurve<'py> {
         self.bound().setattr("data_path", v)
     }
     /// Index to the specific property affected by F-Curve if applicable.
-    pub fn get_array_index(&self) -> PyResult<i64> {
+    pub fn get_array_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("array_index")?;
         x.extract()
     }
     /// Index to the specific property affected by F-Curve if applicable.
-    pub fn set_array_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_array_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("array_index", v)
     }
     /// Method used to determine color of F-Curve in Graph Editor.
@@ -392,8 +392,8 @@ impl<'py> FCurve<'py> {
     /// Convert current FCurve from keyframes to sample points, if necessary.
     pub fn convert_to_samples(
         &self,
-        start: i64,
-        end: i64,
+        start: i32,
+        end: i32,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -407,8 +407,8 @@ impl<'py> FCurve<'py> {
     /// Convert current FCurve from sample points to keyframes (linear interpolation), if necessary.
     pub fn convert_to_keyframes(
         &self,
-        start: i64,
-        end: i64,
+        start: i32,
+        end: i32,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -422,8 +422,8 @@ impl<'py> FCurve<'py> {
     /// Place keys at even intervals on the existing curve..
     pub fn bake(
         &self,
-        start: i64,
-        end: i64,
+        start: i32,
+        end: i32,
         step: Option<f32>,
         remove: Option<FCurveBakeRemove>,
     ) -> PyResult<()>

@@ -292,7 +292,7 @@ impl<'py> Action<'py> {
         &self,
         datablock: &T0,
         data_path: &str,
-        index: Option<i64>,
+        index: Option<i32>,
         group_name: Option<&str>,
     ) -> PyResult<(FCurve<'py>)>
     where

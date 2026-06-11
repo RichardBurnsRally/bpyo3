@@ -21,11 +21,11 @@ impl<'py> IsCompositorNode<'py> for CompositorNodeViewer<'py> {}
 impl<'py> IsNodeInternal<'py> for CompositorNodeViewer<'py> {}
 impl<'py> IsNode<'py> for CompositorNodeViewer<'py> {}
 impl<'py> CompositorNodeViewer<'py> {
-    pub fn get_ui_shortcut(&self) -> PyResult<i64> {
+    pub fn get_ui_shortcut(&self) -> PyResult<i32> {
         let x = self.bound().getattr("ui_shortcut")?;
         x.extract()
     }
-    pub fn set_ui_shortcut(&self, v: i64) -> PyResult<()> {
+    pub fn set_ui_shortcut(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("ui_shortcut", v)
     }
     pub fn update(

@@ -60,12 +60,12 @@ impl<'py> AssetMetaData<'py> {
         x.extract()
     }
     /// Index of the tag set for editing.
-    pub fn get_active_tag(&self) -> PyResult<i64> {
+    pub fn get_active_tag(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_tag")?;
         x.extract()
     }
     /// Index of the tag set for editing.
-    pub fn set_active_tag(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_tag(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_tag", v)
     }
     /// Identifier for the asset's catalog, used by Blender to look up the asset's catalog path. Must be a UUID according to RFC4122..

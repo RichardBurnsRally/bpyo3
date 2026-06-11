@@ -55,21 +55,21 @@ impl<'py> RigidBodyWorld<'py> {
         self.bound().setattr("time_scale", v)
     }
     /// Number of simulation steps taken per frame (higher values are more accurate but slower).
-    pub fn get_substeps_per_frame(&self) -> PyResult<i64> {
+    pub fn get_substeps_per_frame(&self) -> PyResult<i32> {
         let x = self.bound().getattr("substeps_per_frame")?;
         x.extract()
     }
     /// Number of simulation steps taken per frame (higher values are more accurate but slower).
-    pub fn set_substeps_per_frame(&self, v: i64) -> PyResult<()> {
+    pub fn set_substeps_per_frame(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("substeps_per_frame", v)
     }
     /// Number of constraint solver iterations made per simulation step (higher values are more accurate but slower).
-    pub fn get_solver_iterations(&self) -> PyResult<i64> {
+    pub fn get_solver_iterations(&self) -> PyResult<i32> {
         let x = self.bound().getattr("solver_iterations")?;
         x.extract()
     }
     /// Number of constraint solver iterations made per simulation step (higher values are more accurate but slower).
-    pub fn set_solver_iterations(&self, v: i64) -> PyResult<()> {
+    pub fn set_solver_iterations(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("solver_iterations", v)
     }
     /// Reduce extra velocity that can build up when objects collide (lowers simulation stability a little so use only when necessary).
@@ -101,7 +101,7 @@ impl<'py> RigidBodyWorld<'py> {
         object: &Object<'py>,
         start: [f32; 3],
         end: [f32; 3],
-    ) -> PyResult<([f32; 3], [f32; 3], [f32; 3], i64)>
+    ) -> PyResult<([f32; 3], [f32; 3], [f32; 3], i32)>
     {
         let py = self.bound().py();
         let args = (

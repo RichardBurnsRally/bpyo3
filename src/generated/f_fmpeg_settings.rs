@@ -37,57 +37,57 @@ impl<'py> FFmpegSettings<'py> {
         self.bound().setattr("codec", v)
     }
     /// Video bitrate (kbit/s).
-    pub fn get_video_bitrate(&self) -> PyResult<i64> {
+    pub fn get_video_bitrate(&self) -> PyResult<i32> {
         let x = self.bound().getattr("video_bitrate")?;
         x.extract()
     }
     /// Video bitrate (kbit/s).
-    pub fn set_video_bitrate(&self, v: i64) -> PyResult<()> {
+    pub fn set_video_bitrate(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("video_bitrate", v)
     }
     /// Rate control: min rate (kbit/s).
-    pub fn get_minrate(&self) -> PyResult<i64> {
+    pub fn get_minrate(&self) -> PyResult<i32> {
         let x = self.bound().getattr("minrate")?;
         x.extract()
     }
     /// Rate control: min rate (kbit/s).
-    pub fn set_minrate(&self, v: i64) -> PyResult<()> {
+    pub fn set_minrate(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("minrate", v)
     }
     /// Rate control: max rate (kbit/s).
-    pub fn get_maxrate(&self) -> PyResult<i64> {
+    pub fn get_maxrate(&self) -> PyResult<i32> {
         let x = self.bound().getattr("maxrate")?;
         x.extract()
     }
     /// Rate control: max rate (kbit/s).
-    pub fn set_maxrate(&self, v: i64) -> PyResult<()> {
+    pub fn set_maxrate(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("maxrate", v)
     }
     /// Mux rate (bits/second).
-    pub fn get_muxrate(&self) -> PyResult<i64> {
+    pub fn get_muxrate(&self) -> PyResult<i32> {
         let x = self.bound().getattr("muxrate")?;
         x.extract()
     }
     /// Mux rate (bits/second).
-    pub fn set_muxrate(&self, v: i64) -> PyResult<()> {
+    pub fn set_muxrate(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("muxrate", v)
     }
     /// Distance between key frames, also known as GOP size; influences file size and seekability.
-    pub fn get_gopsize(&self) -> PyResult<i64> {
+    pub fn get_gopsize(&self) -> PyResult<i32> {
         let x = self.bound().getattr("gopsize")?;
         x.extract()
     }
     /// Distance between key frames, also known as GOP size; influences file size and seekability.
-    pub fn set_gopsize(&self, v: i64) -> PyResult<()> {
+    pub fn set_gopsize(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("gopsize", v)
     }
     /// Maximum number of B-frames between non-B-frames; influences file size and seekability.
-    pub fn get_max_b_frames(&self) -> PyResult<i64> {
+    pub fn get_max_b_frames(&self) -> PyResult<i32> {
         let x = self.bound().getattr("max_b_frames")?;
         x.extract()
     }
     /// Maximum number of B-frames between non-B-frames; influences file size and seekability.
-    pub fn set_max_b_frames(&self, v: i64) -> PyResult<()> {
+    pub fn set_max_b_frames(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("max_b_frames", v)
     }
     /// Set a maximum number of B-frames.
@@ -100,21 +100,21 @@ impl<'py> FFmpegSettings<'py> {
         self.bound().setattr("use_max_b_frames", v)
     }
     /// Rate control: buffer size (kb).
-    pub fn get_buffersize(&self) -> PyResult<i64> {
+    pub fn get_buffersize(&self) -> PyResult<i32> {
         let x = self.bound().getattr("buffersize")?;
         x.extract()
     }
     /// Rate control: buffer size (kb).
-    pub fn set_buffersize(&self, v: i64) -> PyResult<()> {
+    pub fn set_buffersize(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("buffersize", v)
     }
     /// Mux packet size (byte).
-    pub fn get_packetsize(&self) -> PyResult<i64> {
+    pub fn get_packetsize(&self) -> PyResult<i32> {
         let x = self.bound().getattr("packetsize")?;
         x.extract()
     }
     /// Mux packet size (byte).
-    pub fn set_packetsize(&self, v: i64) -> PyResult<()> {
+    pub fn set_packetsize(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("packetsize", v)
     }
     /// Constant Rate Factor (CRF); tradeoff between video quality and file size.
@@ -172,12 +172,12 @@ impl<'py> FFmpegSettings<'py> {
         self.bound().setattr("audio_codec", v)
     }
     /// Audio bitrate (kb/s).
-    pub fn get_audio_bitrate(&self) -> PyResult<i64> {
+    pub fn get_audio_bitrate(&self) -> PyResult<i32> {
         let x = self.bound().getattr("audio_bitrate")?;
         x.extract()
     }
     /// Audio bitrate (kb/s).
-    pub fn set_audio_bitrate(&self, v: i64) -> PyResult<()> {
+    pub fn set_audio_bitrate(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("audio_bitrate", v)
     }
     /// Audio volume.
@@ -190,12 +190,12 @@ impl<'py> FFmpegSettings<'py> {
         self.bound().setattr("audio_volume", v)
     }
     /// Audio sample rate (samples/s).
-    pub fn get_audio_mixrate(&self) -> PyResult<i64> {
+    pub fn get_audio_mixrate(&self) -> PyResult<i32> {
         let x = self.bound().getattr("audio_mixrate")?;
         x.extract()
     }
     /// Audio sample rate (samples/s).
-    pub fn set_audio_mixrate(&self, v: i64) -> PyResult<()> {
+    pub fn set_audio_mixrate(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("audio_mixrate", v)
     }
     /// Audio channel count.

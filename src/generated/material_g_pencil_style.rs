@@ -205,12 +205,12 @@ impl<'py> MaterialGPencilStyle<'py> {
         self.bound().setattr("alignment_rotation", v)
     }
     /// Index number for the "Color Index" pass.
-    pub fn get_pass_index(&self) -> PyResult<i64> {
+    pub fn get_pass_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("pass_index")?;
         x.extract()
     }
     /// Index number for the "Color Index" pass.
-    pub fn set_pass_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_pass_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("pass_index", v)
     }
     /// Select line type for strokes.

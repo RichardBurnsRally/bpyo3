@@ -115,14 +115,14 @@ pub trait HasBpyPropCollectionTargets {
 /// Flattened borrowed view of a foreach target's storage.
 pub enum TargetValues<'a> {
     F32(&'a [f32]),
-    I64(&'a [i64]),
+    I32(&'a [i32]),
     Bool(&'a [bool]),
 }
 
 /// Flattened owned values to store back into a foreach target.
 pub enum OwnedTargetValues {
     F32(Vec<f32>),
-    I64(Vec<i64>),
+    I32(Vec<i32>),
     Bool(Vec<bool>),
 }
 
@@ -231,7 +231,7 @@ pub fn with_foreach_buffer<'py, R>(
 fn foreach_list<'py>(py: Python<'py>, values: &TargetValues<'_>) -> PyResult<Bound<'py, PyList>> {
     match values {
         TargetValues::F32(v) => PyList::new(py, *v),
-        TargetValues::I64(v) => PyList::new(py, *v),
+        TargetValues::I32(v) => PyList::new(py, *v),
         TargetValues::Bool(v) => PyList::new(py, *v),
     }
 }
@@ -242,7 +242,7 @@ fn foreach_read_list(
 ) -> PyResult<OwnedTargetValues> {
     Ok(match kind {
         TargetValues::F32(_) => OwnedTargetValues::F32(list.extract()?),
-        TargetValues::I64(_) => OwnedTargetValues::I64(list.extract()?),
+        TargetValues::I32(_) => OwnedTargetValues::I32(list.extract()?),
         TargetValues::Bool(_) => OwnedTargetValues::Bool(list.extract()?),
     })
 }
@@ -289,9 +289,8 @@ pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
             TargetValues::F32(v) => {
                 with_foreach_buffer(py, v.as_ptr() as *mut u8, v.len(), 4, b"f\0", true, call)?
             }
-            TargetValues::I64(v) => {
-                let staging: Vec<i32> = v.iter().map(|&x| x as i32).collect();
-                with_foreach_buffer(py, staging.as_ptr() as *mut u8, staging.len(), 4, b"i\0", true, call)?
+            TargetValues::I32(v) => {
+                with_foreach_buffer(py, v.as_ptr() as *mut u8, v.len(), 4, b"i\0", true, call)?
             }
             TargetValues::Bool(v) => {
                 with_foreach_buffer(py, v.as_ptr() as *mut u8, v.len(), 1, b"B\0", true, call)?
@@ -322,10 +321,10 @@ pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
                 let ok = with_foreach_buffer(py, staging.as_mut_ptr() as *mut u8, staging.len(), 4, b"f\0", false, call)?;
                 ok.then(|| OwnedTargetValues::F32(staging))
             }
-            TargetValues::I64(v) => {
+            TargetValues::I32(v) => {
                 let mut staging = vec![0i32; v.len()];
                 let ok = with_foreach_buffer(py, staging.as_mut_ptr() as *mut u8, staging.len(), 4, b"i\0", false, call)?;
-                ok.then(|| OwnedTargetValues::I64(staging.iter().map(|&x| x as i64).collect()))
+                ok.then(|| OwnedTargetValues::I32(staging))
             }
             TargetValues::Bool(v) => {
                 let mut staging = vec![0u8; v.len()];

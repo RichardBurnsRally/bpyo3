@@ -371,21 +371,21 @@ impl<'py> GreasePencilLineartModifier<'py> {
         self.bound().setattr("use_multiple_levels", v)
     }
     /// Minimum number of occlusions for the generated strokes.
-    pub fn get_level_start(&self) -> PyResult<i64> {
+    pub fn get_level_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("level_start")?;
         x.extract()
     }
     /// Minimum number of occlusions for the generated strokes.
-    pub fn set_level_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_level_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("level_start", v)
     }
     /// Maximum number of occlusions for the generated strokes.
-    pub fn get_level_end(&self) -> PyResult<i64> {
+    pub fn get_level_end(&self) -> PyResult<i32> {
         let x = self.bound().getattr("level_end")?;
         x.extract()
     }
     /// Maximum number of occlusions for the generated strokes.
-    pub fn set_level_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_level_end(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("level_end", v)
     }
     /// Grease Pencil layer to which assign the generated strokes.

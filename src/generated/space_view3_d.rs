@@ -737,7 +737,7 @@ impl<'py> SpaceView3D<'py> {
     pub fn set_show_object_select_light_probe(&self, v: bool) -> PyResult<()> {
         self.bound().setattr("show_object_select_light_probe", v)
     }
-    pub fn get_icon_from_show_object_viewport(&self) -> PyResult<i64> {
+    pub fn get_icon_from_show_object_viewport(&self) -> PyResult<i32> {
         let x = self.bound().getattr("icon_from_show_object_viewport")?;
         x.extract()
     }

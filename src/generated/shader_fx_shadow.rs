@@ -29,12 +29,12 @@ impl<'py> ShaderFxShadow<'py> {
         self.bound().setattr("object", v)
     }
     /// Offset of the shadow.
-    pub fn get_offset(&self) -> PyResult<[i64; 2]> {
+    pub fn get_offset(&self) -> PyResult<[i32; 2]> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
     /// Offset of the shadow.
-    pub fn set_offset(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_offset(&self, v: [i32; 2]) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
     /// Scale of the shadow.
@@ -101,21 +101,21 @@ impl<'py> ShaderFxShadow<'py> {
         self.bound().setattr("rotation", v)
     }
     /// Number of pixels for blurring shadow (set to 0 to disable).
-    pub fn get_blur(&self) -> PyResult<[i64; 2]> {
+    pub fn get_blur(&self) -> PyResult<[i32; 2]> {
         let x = self.bound().getattr("blur")?;
         x.extract()
     }
     /// Number of pixels for blurring shadow (set to 0 to disable).
-    pub fn set_blur(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_blur(&self, v: [i32; 2]) -> PyResult<()> {
         self.bound().setattr("blur", v)
     }
     /// Number of Blur Samples (zero, disable blur).
-    pub fn get_samples(&self) -> PyResult<i64> {
+    pub fn get_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("samples")?;
         x.extract()
     }
     /// Number of Blur Samples (zero, disable blur).
-    pub fn set_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("samples", v)
     }
     /// Use object as center of rotation.

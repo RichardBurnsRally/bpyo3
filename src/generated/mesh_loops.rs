@@ -21,7 +21,7 @@ impl<'py> MeshLoops<'py> {
     /// add.
     pub fn add(
         &self,
-        count: i64,
+        count: i32,
     ) -> PyResult<()>
     {
         let py = self.bound().py();

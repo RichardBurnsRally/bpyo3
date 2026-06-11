@@ -274,7 +274,7 @@ impl<'py> Curves<'py> {
     /// add_curves.
     pub fn add_curves(
         &self,
-        sizes: [i64; 1],
+        sizes: [i32; 1],
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -287,7 +287,7 @@ impl<'py> Curves<'py> {
     /// Remove all curves. If indices are provided, remove only the curves with the given indices..
     pub fn remove_curves(
         &self,
-        indices: Option<[i64; 1]>,
+        indices: Option<[i32; 1]>,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -303,8 +303,8 @@ impl<'py> Curves<'py> {
     /// Resize all existing curves. If indices are provided, resize only the curves with the given indices. If the new size for a curve is smaller, the curve is trimmed. If the new size for a curve is larger, the new end values are default initialized..
     pub fn resize_curves(
         &self,
-        sizes: [i64; 1],
-        indices: Option<[i64; 1]>,
+        sizes: [i32; 1],
+        indices: Option<[i32; 1]>,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -321,7 +321,7 @@ impl<'py> Curves<'py> {
     /// Reorder the curves by the new indices..
     pub fn reorder_curves(
         &self,
-        new_indices: [i64; 1],
+        new_indices: [i32; 1],
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -335,7 +335,7 @@ impl<'py> Curves<'py> {
     pub fn set_types(
         &self,
         type_: Option<CurvesTypeItems>,
-        indices: Option<[i64; 1]>,
+        indices: Option<[i32; 1]>,
     ) -> PyResult<()>
     {
         let py = self.bound().py();

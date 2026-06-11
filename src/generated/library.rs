@@ -14,7 +14,7 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetLibraryTarget {
-    Version(Vec<[i64; 3]>),
+    Version(Vec<[i32; 3]>),
     NeedsLiboverrideResync(Vec<bool>),
     IsEditable(Vec<bool>),
     IsArchive(Vec<bool>),
@@ -37,7 +37,7 @@ impl BpyPropCollectionTarget for GetLibraryTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Version(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::Version(v) => TargetValues::I32(v.as_slice().as_flattened()),
             Self::NeedsLiboverrideResync(v) => TargetValues::Bool(v.as_slice()),
             Self::IsEditable(v) => TargetValues::Bool(v.as_slice()),
             Self::IsArchive(v) => TargetValues::Bool(v.as_slice()),
@@ -46,7 +46,7 @@ impl BpyPropCollectionTarget for GetLibraryTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Version(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetLibraryTarget::Version: wrong value kind"));
                 };
                 *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
@@ -130,7 +130,7 @@ impl<'py> Library<'py> {
         x.extract()
     }
     /// Version of Blender the library .blend was saved with.
-    pub fn get_version(&self) -> PyResult<[i64; 3]> {
+    pub fn get_version(&self) -> PyResult<[i32; 3]> {
         let x = self.bound().getattr("version")?;
         x.extract()
     }

@@ -15,7 +15,7 @@ use super::*;
 
 pub enum GetVertexGroupTarget {
     LockWeight(Vec<bool>),
-    Index(Vec<i64>),
+    Index(Vec<i32>),
 }
 pub enum SetVertexGroupTarget {
     LockWeight(Vec<bool>),
@@ -34,7 +34,7 @@ impl BpyPropCollectionTarget for GetVertexGroupTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::LockWeight(v) => TargetValues::Bool(v.as_slice()),
-            Self::Index(v) => TargetValues::I64(v.as_slice()),
+            Self::Index(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -47,7 +47,7 @@ impl BpyPropCollectionTarget for GetVertexGroupTarget {
                 Ok(())
             },
             Self::Index(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetVertexGroupTarget::Index: wrong value kind"));
                 };
                 *v = raw;
@@ -104,14 +104,14 @@ impl<'py> VertexGroup<'py> {
         self.bound().setattr("lock_weight", v)
     }
     /// Index number of the vertex group.
-    pub fn get_index(&self) -> PyResult<i64> {
+    pub fn get_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }
     /// Add vertices to the group.
     pub fn add(
         &self,
-        index: [i64; 1],
+        index: [i32; 1],
         weight: f32,
         type_: VertexGroupAddType,
     ) -> PyResult<()>
@@ -128,7 +128,7 @@ impl<'py> VertexGroup<'py> {
     /// Remove vertices from the group.
     pub fn remove(
         &self,
-        index: [i64; 1],
+        index: [i32; 1],
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -141,7 +141,7 @@ impl<'py> VertexGroup<'py> {
     /// Get a vertex weight from the group.
     pub fn weight(
         &self,
-        index: i64,
+        index: i32,
     ) -> PyResult<(f32)>
     {
         let py = self.bound().py();

@@ -47,11 +47,11 @@ impl<'py> ThemeImageEditor<'py> {
     pub fn set_vertex_select(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("vertex_select", v)
     }
-    pub fn get_vertex_size(&self) -> PyResult<i64> {
+    pub fn get_vertex_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("vertex_size")?;
         x.extract()
     }
-    pub fn set_vertex_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_vertex_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("vertex_size", v)
     }
     pub fn get_face(&self) -> PyResult<[f32; 4]> {
@@ -75,11 +75,11 @@ impl<'py> ThemeImageEditor<'py> {
     pub fn set_face_mode_select(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("face_mode_select", v)
     }
-    pub fn get_facedot_size(&self) -> PyResult<i64> {
+    pub fn get_facedot_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("facedot_size")?;
         x.extract()
     }
-    pub fn set_facedot_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_facedot_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("facedot_size", v)
     }
     pub fn get_editmesh_active(&self) -> PyResult<[f32; 4]> {
@@ -96,11 +96,11 @@ impl<'py> ThemeImageEditor<'py> {
     pub fn set_wire_edit(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("wire_edit", v)
     }
-    pub fn get_edge_width(&self) -> PyResult<i64> {
+    pub fn get_edge_width(&self) -> PyResult<i32> {
         let x = self.bound().getattr("edge_width")?;
         x.extract()
     }
-    pub fn set_edge_width(&self, v: i64) -> PyResult<()> {
+    pub fn set_edge_width(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("edge_width", v)
     }
     pub fn get_edge_select(&self) -> PyResult<[f32; 3]> {

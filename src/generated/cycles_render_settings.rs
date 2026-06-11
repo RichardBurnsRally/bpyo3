@@ -145,12 +145,12 @@ impl<'py> CyclesRenderSettings<'py> {
         self.bound().setattr("preview_denoising_input_passes", v)
     }
     /// Sample to start denoising the preview at.
-    pub fn get_preview_denoising_start_sample(&self) -> PyResult<i64> {
+    pub fn get_preview_denoising_start_sample(&self) -> PyResult<i32> {
         let x = self.bound().getattr("preview_denoising_start_sample")?;
         x.extract()
     }
     /// Sample to start denoising the preview at.
-    pub fn set_preview_denoising_start_sample(&self, v: i64) -> PyResult<()> {
+    pub fn set_preview_denoising_start_sample(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("preview_denoising_start_sample", v)
     }
     /// Perform denoising on GPU devices configured in the system tab in the user preferences. This is significantly faster than on CPU, but requires additional GPU memory. When large scenes need more GPU memory, this option can be disabled.
@@ -163,21 +163,21 @@ impl<'py> CyclesRenderSettings<'py> {
         self.bound().setattr("preview_denoising_use_gpu", v)
     }
     /// Number of samples to render for each pixel.
-    pub fn get_samples(&self) -> PyResult<i64> {
+    pub fn get_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("samples")?;
         x.extract()
     }
     /// Number of samples to render for each pixel.
-    pub fn set_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("samples", v)
     }
     /// Number of samples to render in the viewport, unlimited if 0.
-    pub fn get_preview_samples(&self) -> PyResult<i64> {
+    pub fn get_preview_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("preview_samples")?;
         x.extract()
     }
     /// Number of samples to render in the viewport, unlimited if 0.
-    pub fn set_preview_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_preview_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("preview_samples", v)
     }
     /// Render a subset of the specified max samples. Typically used for distributed rendering across multiple devices.
@@ -190,21 +190,21 @@ impl<'py> CyclesRenderSettings<'py> {
         self.bound().setattr("use_sample_subset", v)
     }
     /// 0-based index of sample to start rendering from.
-    pub fn get_sample_offset(&self) -> PyResult<i64> {
+    pub fn get_sample_offset(&self) -> PyResult<i32> {
         let x = self.bound().getattr("sample_offset")?;
         x.extract()
     }
     /// 0-based index of sample to start rendering from.
-    pub fn set_sample_offset(&self, v: i64) -> PyResult<()> {
+    pub fn set_sample_offset(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("sample_offset", v)
     }
     /// The number of samples to render in this subset.
-    pub fn get_sample_subset_length(&self) -> PyResult<i64> {
+    pub fn get_sample_subset_length(&self) -> PyResult<i32> {
         let x = self.bound().getattr("sample_subset_length")?;
         x.extract()
     }
     /// The number of samples to render in this subset.
-    pub fn set_sample_subset_length(&self, v: i64) -> PyResult<()> {
+    pub fn set_sample_subset_length(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("sample_subset_length", v)
     }
     /// Limit the render time (excluding synchronization time). Zero disables the limit.
@@ -289,12 +289,12 @@ impl<'py> CyclesRenderSettings<'py> {
         self.bound().setattr("adaptive_threshold", v)
     }
     /// Minimum AA samples for adaptive sampling, to discover noisy features before stopping sampling. Zero for automatic setting based on noise threshold.
-    pub fn get_adaptive_min_samples(&self) -> PyResult<i64> {
+    pub fn get_adaptive_min_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("adaptive_min_samples")?;
         x.extract()
     }
     /// Minimum AA samples for adaptive sampling, to discover noisy features before stopping sampling. Zero for automatic setting based on noise threshold.
-    pub fn set_adaptive_min_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_adaptive_min_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("adaptive_min_samples", v)
     }
     /// Automatically reduce the number of samples per pixel based on estimated noise level, for viewport renders.
@@ -316,12 +316,12 @@ impl<'py> CyclesRenderSettings<'py> {
         self.bound().setattr("preview_adaptive_threshold", v)
     }
     /// Minimum AA samples for adaptive sampling, to discover noisy features before stopping sampling. Zero for automatic setting based on noise threshold, for viewport renders.
-    pub fn get_preview_adaptive_min_samples(&self) -> PyResult<i64> {
+    pub fn get_preview_adaptive_min_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("preview_adaptive_min_samples")?;
         x.extract()
     }
     /// Minimum AA samples for adaptive sampling, to discover noisy features before stopping sampling. Zero for automatic setting based on noise threshold, for viewport renders.
-    pub fn set_preview_adaptive_min_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_preview_adaptive_min_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("preview_adaptive_min_samples", v)
     }
     /// The type of strategy used for sampling direct light contributions.
@@ -343,21 +343,21 @@ impl<'py> CyclesRenderSettings<'py> {
         self.bound().setattr("use_light_tree", v)
     }
     /// Minimum number of light bounces. Setting this higher reduces noise in the first bounces, but can also be less efficient for more complex geometry like curves and volumes.
-    pub fn get_min_light_bounces(&self) -> PyResult<i64> {
+    pub fn get_min_light_bounces(&self) -> PyResult<i32> {
         let x = self.bound().getattr("min_light_bounces")?;
         x.extract()
     }
     /// Minimum number of light bounces. Setting this higher reduces noise in the first bounces, but can also be less efficient for more complex geometry like curves and volumes.
-    pub fn set_min_light_bounces(&self, v: i64) -> PyResult<()> {
+    pub fn set_min_light_bounces(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("min_light_bounces", v)
     }
     /// Minimum number of transparent bounces. Setting this higher reduces noise in the first bounces, but can also be less efficient for more complex geometry like curves and volumes.
-    pub fn get_min_transparent_bounces(&self) -> PyResult<i64> {
+    pub fn get_min_transparent_bounces(&self) -> PyResult<i32> {
         let x = self.bound().getattr("min_transparent_bounces")?;
         x.extract()
     }
     /// Minimum number of transparent bounces. Setting this higher reduces noise in the first bounces, but can also be less efficient for more complex geometry like curves and volumes.
-    pub fn set_min_transparent_bounces(&self, v: i64) -> PyResult<()> {
+    pub fn set_min_transparent_bounces(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("min_transparent_bounces", v)
     }
     /// Use reflective caustics, resulting in a brighter image (more noise but added realism).
@@ -451,12 +451,12 @@ impl<'py> CyclesRenderSettings<'py> {
         self.bound().setattr("use_volume_guiding", v)
     }
     /// The maximum number of samples used for training path guiding. Higher samples lead to more accurate guiding, however may also unnecessarily slow down rendering once guiding is accurate enough. A value of 0 will continue training until the last sample.
-    pub fn get_guiding_training_samples(&self) -> PyResult<i64> {
+    pub fn get_guiding_training_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("guiding_training_samples")?;
         x.extract()
     }
     /// The maximum number of samples used for training path guiding. Higher samples lead to more accurate guiding, however may also unnecessarily slow down rendering once guiding is accurate enough. A value of 0 will continue training until the last sample.
-    pub fn set_guiding_training_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_guiding_training_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("guiding_training_samples", v)
     }
     /// The probability of guiding a direction inside a volume.
@@ -496,57 +496,57 @@ impl<'py> CyclesRenderSettings<'py> {
         self.bound().setattr("guiding_roughness_threshold", v)
     }
     /// Total maximum number of bounces.
-    pub fn get_max_bounces(&self) -> PyResult<i64> {
+    pub fn get_max_bounces(&self) -> PyResult<i32> {
         let x = self.bound().getattr("max_bounces")?;
         x.extract()
     }
     /// Total maximum number of bounces.
-    pub fn set_max_bounces(&self, v: i64) -> PyResult<()> {
+    pub fn set_max_bounces(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("max_bounces", v)
     }
     /// Maximum number of diffuse reflection bounces, bounded by total maximum.
-    pub fn get_diffuse_bounces(&self) -> PyResult<i64> {
+    pub fn get_diffuse_bounces(&self) -> PyResult<i32> {
         let x = self.bound().getattr("diffuse_bounces")?;
         x.extract()
     }
     /// Maximum number of diffuse reflection bounces, bounded by total maximum.
-    pub fn set_diffuse_bounces(&self, v: i64) -> PyResult<()> {
+    pub fn set_diffuse_bounces(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("diffuse_bounces", v)
     }
     /// Maximum number of glossy reflection bounces, bounded by total maximum.
-    pub fn get_glossy_bounces(&self) -> PyResult<i64> {
+    pub fn get_glossy_bounces(&self) -> PyResult<i32> {
         let x = self.bound().getattr("glossy_bounces")?;
         x.extract()
     }
     /// Maximum number of glossy reflection bounces, bounded by total maximum.
-    pub fn set_glossy_bounces(&self, v: i64) -> PyResult<()> {
+    pub fn set_glossy_bounces(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("glossy_bounces", v)
     }
     /// Maximum number of transmission bounces, bounded by total maximum.
-    pub fn get_transmission_bounces(&self) -> PyResult<i64> {
+    pub fn get_transmission_bounces(&self) -> PyResult<i32> {
         let x = self.bound().getattr("transmission_bounces")?;
         x.extract()
     }
     /// Maximum number of transmission bounces, bounded by total maximum.
-    pub fn set_transmission_bounces(&self, v: i64) -> PyResult<()> {
+    pub fn set_transmission_bounces(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("transmission_bounces", v)
     }
     /// Maximum number of volumetric scattering events.
-    pub fn get_volume_bounces(&self) -> PyResult<i64> {
+    pub fn get_volume_bounces(&self) -> PyResult<i32> {
         let x = self.bound().getattr("volume_bounces")?;
         x.extract()
     }
     /// Maximum number of volumetric scattering events.
-    pub fn set_volume_bounces(&self, v: i64) -> PyResult<()> {
+    pub fn set_volume_bounces(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("volume_bounces", v)
     }
     /// Maximum number of transparent bounces. This is independent of maximum number of other bounces.
-    pub fn get_transparent_max_bounces(&self) -> PyResult<i64> {
+    pub fn get_transparent_max_bounces(&self) -> PyResult<i32> {
         let x = self.bound().getattr("transparent_max_bounces")?;
         x.extract()
     }
     /// Maximum number of transparent bounces. This is independent of maximum number of other bounces.
-    pub fn set_transparent_max_bounces(&self, v: i64) -> PyResult<()> {
+    pub fn set_transparent_max_bounces(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("transparent_max_bounces", v)
     }
     /// Globally adjust detail for volume rendering, on top of automatically estimated step size. Higher values reduce render time, lower values render with more detail.
@@ -568,12 +568,12 @@ impl<'py> CyclesRenderSettings<'py> {
         self.bound().setattr("volume_preview_step_rate", v)
     }
     /// Maximum number of steps through the volume before giving up, to avoid extremely long render times with big objects or small step sizes.
-    pub fn get_volume_max_steps(&self) -> PyResult<i64> {
+    pub fn get_volume_max_steps(&self) -> PyResult<i32> {
         let x = self.bound().getattr("volume_max_steps")?;
         x.extract()
     }
     /// Maximum number of steps through the volume before giving up, to avoid extremely long render times with big objects or small step sizes.
-    pub fn set_volume_max_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_volume_max_steps(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("volume_max_steps", v)
     }
     /// Default volume rendering uses null scattering, which is unbiased and has less artifacts, but could be noisier. Biased option uses ray marching, with controls for steps size and max steps.
@@ -604,12 +604,12 @@ impl<'py> CyclesRenderSettings<'py> {
         self.bound().setattr("preview_dicing_rate", v)
     }
     /// Stop subdividing when this level is reached even if the dicing rate would produce finer tessellation.
-    pub fn get_max_subdivisions(&self) -> PyResult<i64> {
+    pub fn get_max_subdivisions(&self) -> PyResult<i32> {
         let x = self.bound().getattr("max_subdivisions")?;
         x.extract()
     }
     /// Stop subdividing when this level is reached even if the dicing rate would produce finer tessellation.
-    pub fn set_max_subdivisions(&self, v: i64) -> PyResult<()> {
+    pub fn set_max_subdivisions(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("max_subdivisions", v)
     }
     /// Camera to use as reference point when subdividing geometry, useful to avoid crawling artifacts in animations when the scene camera is moving.
@@ -676,12 +676,12 @@ impl<'py> CyclesRenderSettings<'py> {
         self.bound().setattr("filter_width", v)
     }
     /// Seed value for integrator to get different noise patterns.
-    pub fn get_seed(&self) -> PyResult<i64> {
+    pub fn get_seed(&self) -> PyResult<i32> {
         let x = self.bound().getattr("seed")?;
         x.extract()
     }
     /// Seed value for integrator to get different noise patterns.
-    pub fn set_seed(&self, v: i64) -> PyResult<()> {
+    pub fn set_seed(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("seed", v)
     }
     /// Use different seed values (and hence noise patterns) at different frames.
@@ -748,12 +748,12 @@ impl<'py> CyclesRenderSettings<'py> {
         self.bound().setattr("debug_use_compact_bvh", v)
     }
     /// Split BVH primitives by this number of time steps to speed up render time in cost of memory.
-    pub fn get_debug_bvh_time_steps(&self) -> PyResult<i64> {
+    pub fn get_debug_bvh_time_steps(&self) -> PyResult<i32> {
         let x = self.bound().getattr("debug_bvh_time_steps")?;
         x.extract()
     }
     /// Split BVH primitives by this number of time steps to speed up render time in cost of memory.
-    pub fn set_debug_bvh_time_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_debug_bvh_time_steps(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("debug_bvh_time_steps", v)
     }
     /// Type of pass to bake.
@@ -856,21 +856,21 @@ impl<'py> CyclesRenderSettings<'py> {
         self.bound().setattr("fast_gi_method", v)
     }
     /// After this number of light bounces, use approximate global illumination. 0 disables this feature.
-    pub fn get_ao_bounces(&self) -> PyResult<i64> {
+    pub fn get_ao_bounces(&self) -> PyResult<i32> {
         let x = self.bound().getattr("ao_bounces")?;
         x.extract()
     }
     /// After this number of light bounces, use approximate global illumination. 0 disables this feature.
-    pub fn set_ao_bounces(&self, v: i64) -> PyResult<()> {
+    pub fn set_ao_bounces(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("ao_bounces", v)
     }
     /// After this number of light bounces, use approximate global illumination. 0 disables this feature.
-    pub fn get_ao_bounces_render(&self) -> PyResult<i64> {
+    pub fn get_ao_bounces_render(&self) -> PyResult<i32> {
         let x = self.bound().getattr("ao_bounces_render")?;
         x.extract()
     }
     /// After this number of light bounces, use approximate global illumination. 0 disables this feature.
-    pub fn set_ao_bounces_render(&self, v: i64) -> PyResult<()> {
+    pub fn set_ao_bounces_render(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("ao_bounces_render", v)
     }
     /// Deprecated, tiling is always enabled.
@@ -883,12 +883,12 @@ impl<'py> CyclesRenderSettings<'py> {
         self.bound().setattr("use_auto_tile", v)
     }
     /// Render high resolution images in tiles of this size, to reduce memory usage. Tiles are cached to disk while rendering to save memory.
-    pub fn get_tile_size(&self) -> PyResult<i64> {
+    pub fn get_tile_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("tile_size")?;
         x.extract()
     }
     /// Render high resolution images in tiles of this size, to reduce memory usage. Tiles are cached to disk while rendering to save memory.
-    pub fn set_tile_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_tile_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("tile_size", v)
     }
     pub fn get_debug_use_cpu_avx2(&self) -> PyResult<bool> {

@@ -19,12 +19,12 @@ bpy_struct!(
 );
 impl<'py> UDIMTiles<'py> {
     /// Active index in tiles array.
-    pub fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
     /// Active index in tiles array.
-    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
     /// Active Image Tile.
@@ -42,7 +42,7 @@ impl<'py> UDIMTiles<'py> {
     /// Add a tile to the image.
     pub fn new(
         &self,
-        tile_number: i64,
+        tile_number: i32,
         label: Option<&str>,
     ) -> PyResult<(UDIMTile<'py>)>
     {
@@ -60,7 +60,7 @@ impl<'py> UDIMTiles<'py> {
     /// Get a tile based on its tile number.
     pub fn get(
         &self,
-        tile_number: i64,
+        tile_number: i32,
     ) -> PyResult<(UDIMTile<'py>)>
     {
         let py = self.bound().py();

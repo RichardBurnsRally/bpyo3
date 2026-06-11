@@ -14,7 +14,7 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetParticleSettingsTarget {
-    ActiveTextureIndex(Vec<i64>),
+    ActiveTextureIndex(Vec<i32>),
     IsFluid(Vec<bool>),
     UseReactStartEnd(Vec<bool>),
     UseReactMultiple(Vec<bool>),
@@ -55,15 +55,15 @@ pub enum GetParticleSettingsTarget {
     UseWholeCollection(Vec<bool>),
     UseStrandPrimitive(Vec<bool>),
     DisplaySize(Vec<f32>),
-    DisplayStep(Vec<i64>),
-    RenderStep(Vec<i64>),
-    HairStep(Vec<i64>),
+    DisplayStep(Vec<i32>),
+    RenderStep(Vec<i32>),
+    HairStep(Vec<i32>),
     BendingRandom(Vec<f32>),
-    KeysStep(Vec<i64>),
-    AdaptiveAngle(Vec<i64>),
-    AdaptivePixel(Vec<i64>),
-    DisplayPercentage(Vec<i64>),
-    Material(Vec<i64>),
+    KeysStep(Vec<i32>),
+    AdaptiveAngle(Vec<i32>),
+    AdaptivePixel(Vec<i32>),
+    DisplayPercentage(Vec<i32>),
+    Material(Vec<i32>),
     ColorMaximum(Vec<f32>),
     FrameStart(Vec<f32>),
     FrameEnd(Vec<f32>),
@@ -72,15 +72,15 @@ pub enum GetParticleSettingsTarget {
     TimeTweak(Vec<f32>),
     Timestep(Vec<f32>),
     UseAdaptiveSubframes(Vec<bool>),
-    Subframes(Vec<i64>),
+    Subframes(Vec<i32>),
     CourantTarget(Vec<f32>),
     JitterFactor(Vec<f32>),
     EffectHair(Vec<f32>),
-    Count(Vec<i64>),
-    Userjit(Vec<i64>),
-    GridResolution(Vec<i64>),
+    Count(Vec<i32>),
+    Userjit(Vec<i32>),
+    GridResolution(Vec<i32>),
     GridRandom(Vec<f32>),
-    EffectorAmount(Vec<i64>),
+    EffectorAmount(Vec<i32>),
     NormalFactor(Vec<f32>),
     ObjectFactor(Vec<f32>),
     FactorRandom(Vec<f32>),
@@ -101,8 +101,8 @@ pub enum GetParticleSettingsTarget {
     BrownianFactor(Vec<f32>),
     Damping(Vec<f32>),
     LengthRandom(Vec<f32>),
-    ChildPercent(Vec<i64>),
-    RenderedChildCount(Vec<i64>),
+    ChildPercent(Vec<i32>),
+    RenderedChildCount(Vec<i32>),
     VirtualParents(Vec<f32>),
     ChildSize(Vec<f32>),
     ChildSizeRandom(Vec<f32>),
@@ -119,7 +119,7 @@ pub enum GetParticleSettingsTarget {
     KinkFrequency(Vec<f32>),
     KinkShape(Vec<f32>),
     KinkFlat(Vec<f32>),
-    KinkExtraSteps(Vec<i64>),
+    KinkExtraSteps(Vec<i32>),
     KinkAxisRandom(Vec<f32>),
     Roughness1(Vec<f32>),
     Roughness1Size(Vec<f32>),
@@ -139,10 +139,10 @@ pub enum GetParticleSettingsTarget {
     LineLengthHead(Vec<f32>),
     PathStart(Vec<f32>),
     PathEnd(Vec<f32>),
-    TrailCount(Vec<i64>),
-    KeyedLoops(Vec<i64>),
+    TrailCount(Vec<i32>),
+    KeyedLoops(Vec<i32>),
     UseModifierStack(Vec<bool>),
-    ActiveInstanceweightIndex(Vec<i64>),
+    ActiveInstanceweightIndex(Vec<i32>),
     Twist(Vec<f32>),
     UseTwistCurve(Vec<bool>),
     UseCloseTip(Vec<bool>),
@@ -152,7 +152,7 @@ pub enum GetParticleSettingsTarget {
     RadiusScale(Vec<f32>),
 }
 pub enum SetParticleSettingsTarget {
-    ActiveTextureIndex(Vec<i64>),
+    ActiveTextureIndex(Vec<i32>),
     UseReactStartEnd(Vec<bool>),
     UseReactMultiple(Vec<bool>),
     UseRegrowHair(Vec<bool>),
@@ -192,15 +192,15 @@ pub enum SetParticleSettingsTarget {
     UseWholeCollection(Vec<bool>),
     UseStrandPrimitive(Vec<bool>),
     DisplaySize(Vec<f32>),
-    DisplayStep(Vec<i64>),
-    RenderStep(Vec<i64>),
-    HairStep(Vec<i64>),
+    DisplayStep(Vec<i32>),
+    RenderStep(Vec<i32>),
+    HairStep(Vec<i32>),
     BendingRandom(Vec<f32>),
-    KeysStep(Vec<i64>),
-    AdaptiveAngle(Vec<i64>),
-    AdaptivePixel(Vec<i64>),
-    DisplayPercentage(Vec<i64>),
-    Material(Vec<i64>),
+    KeysStep(Vec<i32>),
+    AdaptiveAngle(Vec<i32>),
+    AdaptivePixel(Vec<i32>),
+    DisplayPercentage(Vec<i32>),
+    Material(Vec<i32>),
     ColorMaximum(Vec<f32>),
     FrameStart(Vec<f32>),
     FrameEnd(Vec<f32>),
@@ -209,15 +209,15 @@ pub enum SetParticleSettingsTarget {
     TimeTweak(Vec<f32>),
     Timestep(Vec<f32>),
     UseAdaptiveSubframes(Vec<bool>),
-    Subframes(Vec<i64>),
+    Subframes(Vec<i32>),
     CourantTarget(Vec<f32>),
     JitterFactor(Vec<f32>),
     EffectHair(Vec<f32>),
-    Count(Vec<i64>),
-    Userjit(Vec<i64>),
-    GridResolution(Vec<i64>),
+    Count(Vec<i32>),
+    Userjit(Vec<i32>),
+    GridResolution(Vec<i32>),
     GridRandom(Vec<f32>),
-    EffectorAmount(Vec<i64>),
+    EffectorAmount(Vec<i32>),
     NormalFactor(Vec<f32>),
     ObjectFactor(Vec<f32>),
     FactorRandom(Vec<f32>),
@@ -238,8 +238,8 @@ pub enum SetParticleSettingsTarget {
     BrownianFactor(Vec<f32>),
     Damping(Vec<f32>),
     LengthRandom(Vec<f32>),
-    ChildPercent(Vec<i64>),
-    RenderedChildCount(Vec<i64>),
+    ChildPercent(Vec<i32>),
+    RenderedChildCount(Vec<i32>),
     VirtualParents(Vec<f32>),
     ChildSize(Vec<f32>),
     ChildSizeRandom(Vec<f32>),
@@ -256,7 +256,7 @@ pub enum SetParticleSettingsTarget {
     KinkFrequency(Vec<f32>),
     KinkShape(Vec<f32>),
     KinkFlat(Vec<f32>),
-    KinkExtraSteps(Vec<i64>),
+    KinkExtraSteps(Vec<i32>),
     KinkAxisRandom(Vec<f32>),
     Roughness1(Vec<f32>),
     Roughness1Size(Vec<f32>),
@@ -276,10 +276,10 @@ pub enum SetParticleSettingsTarget {
     LineLengthHead(Vec<f32>),
     PathStart(Vec<f32>),
     PathEnd(Vec<f32>),
-    TrailCount(Vec<i64>),
-    KeyedLoops(Vec<i64>),
+    TrailCount(Vec<i32>),
+    KeyedLoops(Vec<i32>),
     UseModifierStack(Vec<bool>),
-    ActiveInstanceweightIndex(Vec<i64>),
+    ActiveInstanceweightIndex(Vec<i32>),
     Twist(Vec<f32>),
     UseTwistCurve(Vec<bool>),
     UseCloseTip(Vec<bool>),
@@ -435,7 +435,7 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ActiveTextureIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveTextureIndex(v) => TargetValues::I32(v.as_slice()),
             Self::IsFluid(v) => TargetValues::Bool(v.as_slice()),
             Self::UseReactStartEnd(v) => TargetValues::Bool(v.as_slice()),
             Self::UseReactMultiple(v) => TargetValues::Bool(v.as_slice()),
@@ -476,15 +476,15 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
             Self::UseWholeCollection(v) => TargetValues::Bool(v.as_slice()),
             Self::UseStrandPrimitive(v) => TargetValues::Bool(v.as_slice()),
             Self::DisplaySize(v) => TargetValues::F32(v.as_slice()),
-            Self::DisplayStep(v) => TargetValues::I64(v.as_slice()),
-            Self::RenderStep(v) => TargetValues::I64(v.as_slice()),
-            Self::HairStep(v) => TargetValues::I64(v.as_slice()),
+            Self::DisplayStep(v) => TargetValues::I32(v.as_slice()),
+            Self::RenderStep(v) => TargetValues::I32(v.as_slice()),
+            Self::HairStep(v) => TargetValues::I32(v.as_slice()),
             Self::BendingRandom(v) => TargetValues::F32(v.as_slice()),
-            Self::KeysStep(v) => TargetValues::I64(v.as_slice()),
-            Self::AdaptiveAngle(v) => TargetValues::I64(v.as_slice()),
-            Self::AdaptivePixel(v) => TargetValues::I64(v.as_slice()),
-            Self::DisplayPercentage(v) => TargetValues::I64(v.as_slice()),
-            Self::Material(v) => TargetValues::I64(v.as_slice()),
+            Self::KeysStep(v) => TargetValues::I32(v.as_slice()),
+            Self::AdaptiveAngle(v) => TargetValues::I32(v.as_slice()),
+            Self::AdaptivePixel(v) => TargetValues::I32(v.as_slice()),
+            Self::DisplayPercentage(v) => TargetValues::I32(v.as_slice()),
+            Self::Material(v) => TargetValues::I32(v.as_slice()),
             Self::ColorMaximum(v) => TargetValues::F32(v.as_slice()),
             Self::FrameStart(v) => TargetValues::F32(v.as_slice()),
             Self::FrameEnd(v) => TargetValues::F32(v.as_slice()),
@@ -493,15 +493,15 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
             Self::TimeTweak(v) => TargetValues::F32(v.as_slice()),
             Self::Timestep(v) => TargetValues::F32(v.as_slice()),
             Self::UseAdaptiveSubframes(v) => TargetValues::Bool(v.as_slice()),
-            Self::Subframes(v) => TargetValues::I64(v.as_slice()),
+            Self::Subframes(v) => TargetValues::I32(v.as_slice()),
             Self::CourantTarget(v) => TargetValues::F32(v.as_slice()),
             Self::JitterFactor(v) => TargetValues::F32(v.as_slice()),
             Self::EffectHair(v) => TargetValues::F32(v.as_slice()),
-            Self::Count(v) => TargetValues::I64(v.as_slice()),
-            Self::Userjit(v) => TargetValues::I64(v.as_slice()),
-            Self::GridResolution(v) => TargetValues::I64(v.as_slice()),
+            Self::Count(v) => TargetValues::I32(v.as_slice()),
+            Self::Userjit(v) => TargetValues::I32(v.as_slice()),
+            Self::GridResolution(v) => TargetValues::I32(v.as_slice()),
             Self::GridRandom(v) => TargetValues::F32(v.as_slice()),
-            Self::EffectorAmount(v) => TargetValues::I64(v.as_slice()),
+            Self::EffectorAmount(v) => TargetValues::I32(v.as_slice()),
             Self::NormalFactor(v) => TargetValues::F32(v.as_slice()),
             Self::ObjectFactor(v) => TargetValues::F32(v.as_slice()),
             Self::FactorRandom(v) => TargetValues::F32(v.as_slice()),
@@ -522,8 +522,8 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
             Self::BrownianFactor(v) => TargetValues::F32(v.as_slice()),
             Self::Damping(v) => TargetValues::F32(v.as_slice()),
             Self::LengthRandom(v) => TargetValues::F32(v.as_slice()),
-            Self::ChildPercent(v) => TargetValues::I64(v.as_slice()),
-            Self::RenderedChildCount(v) => TargetValues::I64(v.as_slice()),
+            Self::ChildPercent(v) => TargetValues::I32(v.as_slice()),
+            Self::RenderedChildCount(v) => TargetValues::I32(v.as_slice()),
             Self::VirtualParents(v) => TargetValues::F32(v.as_slice()),
             Self::ChildSize(v) => TargetValues::F32(v.as_slice()),
             Self::ChildSizeRandom(v) => TargetValues::F32(v.as_slice()),
@@ -540,7 +540,7 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
             Self::KinkFrequency(v) => TargetValues::F32(v.as_slice()),
             Self::KinkShape(v) => TargetValues::F32(v.as_slice()),
             Self::KinkFlat(v) => TargetValues::F32(v.as_slice()),
-            Self::KinkExtraSteps(v) => TargetValues::I64(v.as_slice()),
+            Self::KinkExtraSteps(v) => TargetValues::I32(v.as_slice()),
             Self::KinkAxisRandom(v) => TargetValues::F32(v.as_slice()),
             Self::Roughness1(v) => TargetValues::F32(v.as_slice()),
             Self::Roughness1Size(v) => TargetValues::F32(v.as_slice()),
@@ -560,10 +560,10 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
             Self::LineLengthHead(v) => TargetValues::F32(v.as_slice()),
             Self::PathStart(v) => TargetValues::F32(v.as_slice()),
             Self::PathEnd(v) => TargetValues::F32(v.as_slice()),
-            Self::TrailCount(v) => TargetValues::I64(v.as_slice()),
-            Self::KeyedLoops(v) => TargetValues::I64(v.as_slice()),
+            Self::TrailCount(v) => TargetValues::I32(v.as_slice()),
+            Self::KeyedLoops(v) => TargetValues::I32(v.as_slice()),
             Self::UseModifierStack(v) => TargetValues::Bool(v.as_slice()),
-            Self::ActiveInstanceweightIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveInstanceweightIndex(v) => TargetValues::I32(v.as_slice()),
             Self::Twist(v) => TargetValues::F32(v.as_slice()),
             Self::UseTwistCurve(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCloseTip(v) => TargetValues::Bool(v.as_slice()),
@@ -576,7 +576,7 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ActiveTextureIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::ActiveTextureIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -863,21 +863,21 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
                 Ok(())
             },
             Self::DisplayStep(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::DisplayStep: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::RenderStep(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::RenderStep: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::HairStep(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::HairStep: wrong value kind"));
                 };
                 *v = raw;
@@ -891,35 +891,35 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
                 Ok(())
             },
             Self::KeysStep(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::KeysStep: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::AdaptiveAngle(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::AdaptiveAngle: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::AdaptivePixel(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::AdaptivePixel: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::DisplayPercentage(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::DisplayPercentage: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Material(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::Material: wrong value kind"));
                 };
                 *v = raw;
@@ -982,7 +982,7 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
                 Ok(())
             },
             Self::Subframes(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::Subframes: wrong value kind"));
                 };
                 *v = raw;
@@ -1010,21 +1010,21 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
                 Ok(())
             },
             Self::Count(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::Count: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Userjit(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::Userjit: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::GridResolution(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::GridResolution: wrong value kind"));
                 };
                 *v = raw;
@@ -1038,7 +1038,7 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
                 Ok(())
             },
             Self::EffectorAmount(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::EffectorAmount: wrong value kind"));
                 };
                 *v = raw;
@@ -1185,14 +1185,14 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
                 Ok(())
             },
             Self::ChildPercent(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::ChildPercent: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::RenderedChildCount(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::RenderedChildCount: wrong value kind"));
                 };
                 *v = raw;
@@ -1311,7 +1311,7 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
                 Ok(())
             },
             Self::KinkExtraSteps(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::KinkExtraSteps: wrong value kind"));
                 };
                 *v = raw;
@@ -1451,14 +1451,14 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
                 Ok(())
             },
             Self::TrailCount(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::TrailCount: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::KeyedLoops(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::KeyedLoops: wrong value kind"));
                 };
                 *v = raw;
@@ -1472,7 +1472,7 @@ impl BpyPropCollectionTarget for GetParticleSettingsTarget {
                 Ok(())
             },
             Self::ActiveInstanceweightIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSettingsTarget::ActiveInstanceweightIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -1672,7 +1672,7 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ActiveTextureIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveTextureIndex(v) => TargetValues::I32(v.as_slice()),
             Self::UseReactStartEnd(v) => TargetValues::Bool(v.as_slice()),
             Self::UseReactMultiple(v) => TargetValues::Bool(v.as_slice()),
             Self::UseRegrowHair(v) => TargetValues::Bool(v.as_slice()),
@@ -1712,15 +1712,15 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
             Self::UseWholeCollection(v) => TargetValues::Bool(v.as_slice()),
             Self::UseStrandPrimitive(v) => TargetValues::Bool(v.as_slice()),
             Self::DisplaySize(v) => TargetValues::F32(v.as_slice()),
-            Self::DisplayStep(v) => TargetValues::I64(v.as_slice()),
-            Self::RenderStep(v) => TargetValues::I64(v.as_slice()),
-            Self::HairStep(v) => TargetValues::I64(v.as_slice()),
+            Self::DisplayStep(v) => TargetValues::I32(v.as_slice()),
+            Self::RenderStep(v) => TargetValues::I32(v.as_slice()),
+            Self::HairStep(v) => TargetValues::I32(v.as_slice()),
             Self::BendingRandom(v) => TargetValues::F32(v.as_slice()),
-            Self::KeysStep(v) => TargetValues::I64(v.as_slice()),
-            Self::AdaptiveAngle(v) => TargetValues::I64(v.as_slice()),
-            Self::AdaptivePixel(v) => TargetValues::I64(v.as_slice()),
-            Self::DisplayPercentage(v) => TargetValues::I64(v.as_slice()),
-            Self::Material(v) => TargetValues::I64(v.as_slice()),
+            Self::KeysStep(v) => TargetValues::I32(v.as_slice()),
+            Self::AdaptiveAngle(v) => TargetValues::I32(v.as_slice()),
+            Self::AdaptivePixel(v) => TargetValues::I32(v.as_slice()),
+            Self::DisplayPercentage(v) => TargetValues::I32(v.as_slice()),
+            Self::Material(v) => TargetValues::I32(v.as_slice()),
             Self::ColorMaximum(v) => TargetValues::F32(v.as_slice()),
             Self::FrameStart(v) => TargetValues::F32(v.as_slice()),
             Self::FrameEnd(v) => TargetValues::F32(v.as_slice()),
@@ -1729,15 +1729,15 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
             Self::TimeTweak(v) => TargetValues::F32(v.as_slice()),
             Self::Timestep(v) => TargetValues::F32(v.as_slice()),
             Self::UseAdaptiveSubframes(v) => TargetValues::Bool(v.as_slice()),
-            Self::Subframes(v) => TargetValues::I64(v.as_slice()),
+            Self::Subframes(v) => TargetValues::I32(v.as_slice()),
             Self::CourantTarget(v) => TargetValues::F32(v.as_slice()),
             Self::JitterFactor(v) => TargetValues::F32(v.as_slice()),
             Self::EffectHair(v) => TargetValues::F32(v.as_slice()),
-            Self::Count(v) => TargetValues::I64(v.as_slice()),
-            Self::Userjit(v) => TargetValues::I64(v.as_slice()),
-            Self::GridResolution(v) => TargetValues::I64(v.as_slice()),
+            Self::Count(v) => TargetValues::I32(v.as_slice()),
+            Self::Userjit(v) => TargetValues::I32(v.as_slice()),
+            Self::GridResolution(v) => TargetValues::I32(v.as_slice()),
             Self::GridRandom(v) => TargetValues::F32(v.as_slice()),
-            Self::EffectorAmount(v) => TargetValues::I64(v.as_slice()),
+            Self::EffectorAmount(v) => TargetValues::I32(v.as_slice()),
             Self::NormalFactor(v) => TargetValues::F32(v.as_slice()),
             Self::ObjectFactor(v) => TargetValues::F32(v.as_slice()),
             Self::FactorRandom(v) => TargetValues::F32(v.as_slice()),
@@ -1758,8 +1758,8 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
             Self::BrownianFactor(v) => TargetValues::F32(v.as_slice()),
             Self::Damping(v) => TargetValues::F32(v.as_slice()),
             Self::LengthRandom(v) => TargetValues::F32(v.as_slice()),
-            Self::ChildPercent(v) => TargetValues::I64(v.as_slice()),
-            Self::RenderedChildCount(v) => TargetValues::I64(v.as_slice()),
+            Self::ChildPercent(v) => TargetValues::I32(v.as_slice()),
+            Self::RenderedChildCount(v) => TargetValues::I32(v.as_slice()),
             Self::VirtualParents(v) => TargetValues::F32(v.as_slice()),
             Self::ChildSize(v) => TargetValues::F32(v.as_slice()),
             Self::ChildSizeRandom(v) => TargetValues::F32(v.as_slice()),
@@ -1776,7 +1776,7 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
             Self::KinkFrequency(v) => TargetValues::F32(v.as_slice()),
             Self::KinkShape(v) => TargetValues::F32(v.as_slice()),
             Self::KinkFlat(v) => TargetValues::F32(v.as_slice()),
-            Self::KinkExtraSteps(v) => TargetValues::I64(v.as_slice()),
+            Self::KinkExtraSteps(v) => TargetValues::I32(v.as_slice()),
             Self::KinkAxisRandom(v) => TargetValues::F32(v.as_slice()),
             Self::Roughness1(v) => TargetValues::F32(v.as_slice()),
             Self::Roughness1Size(v) => TargetValues::F32(v.as_slice()),
@@ -1796,10 +1796,10 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
             Self::LineLengthHead(v) => TargetValues::F32(v.as_slice()),
             Self::PathStart(v) => TargetValues::F32(v.as_slice()),
             Self::PathEnd(v) => TargetValues::F32(v.as_slice()),
-            Self::TrailCount(v) => TargetValues::I64(v.as_slice()),
-            Self::KeyedLoops(v) => TargetValues::I64(v.as_slice()),
+            Self::TrailCount(v) => TargetValues::I32(v.as_slice()),
+            Self::KeyedLoops(v) => TargetValues::I32(v.as_slice()),
             Self::UseModifierStack(v) => TargetValues::Bool(v.as_slice()),
-            Self::ActiveInstanceweightIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveInstanceweightIndex(v) => TargetValues::I32(v.as_slice()),
             Self::Twist(v) => TargetValues::F32(v.as_slice()),
             Self::UseTwistCurve(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCloseTip(v) => TargetValues::Bool(v.as_slice()),
@@ -1812,7 +1812,7 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ActiveTextureIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::ActiveTextureIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -2092,21 +2092,21 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
                 Ok(())
             },
             Self::DisplayStep(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::DisplayStep: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::RenderStep(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::RenderStep: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::HairStep(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::HairStep: wrong value kind"));
                 };
                 *v = raw;
@@ -2120,35 +2120,35 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
                 Ok(())
             },
             Self::KeysStep(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::KeysStep: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::AdaptiveAngle(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::AdaptiveAngle: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::AdaptivePixel(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::AdaptivePixel: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::DisplayPercentage(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::DisplayPercentage: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Material(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::Material: wrong value kind"));
                 };
                 *v = raw;
@@ -2211,7 +2211,7 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
                 Ok(())
             },
             Self::Subframes(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::Subframes: wrong value kind"));
                 };
                 *v = raw;
@@ -2239,21 +2239,21 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
                 Ok(())
             },
             Self::Count(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::Count: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Userjit(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::Userjit: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::GridResolution(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::GridResolution: wrong value kind"));
                 };
                 *v = raw;
@@ -2267,7 +2267,7 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
                 Ok(())
             },
             Self::EffectorAmount(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::EffectorAmount: wrong value kind"));
                 };
                 *v = raw;
@@ -2414,14 +2414,14 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
                 Ok(())
             },
             Self::ChildPercent(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::ChildPercent: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::RenderedChildCount(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::RenderedChildCount: wrong value kind"));
                 };
                 *v = raw;
@@ -2540,7 +2540,7 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
                 Ok(())
             },
             Self::KinkExtraSteps(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::KinkExtraSteps: wrong value kind"));
                 };
                 *v = raw;
@@ -2680,14 +2680,14 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
                 Ok(())
             },
             Self::TrailCount(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::TrailCount: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::KeyedLoops(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::KeyedLoops: wrong value kind"));
                 };
                 *v = raw;
@@ -2701,7 +2701,7 @@ impl BpyPropCollectionTarget for SetParticleSettingsTarget {
                 Ok(())
             },
             Self::ActiveInstanceweightIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSettingsTarget::ActiveInstanceweightIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -2784,12 +2784,12 @@ impl<'py> ParticleSettings<'py> {
         self.bound().setattr("active_texture", v.map(|x| x.bound()))
     }
     /// Index of active texture slot.
-    pub fn get_active_texture_index(&self) -> PyResult<i64> {
+    pub fn get_active_texture_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_texture_index")?;
         x.extract()
     }
     /// Index of active texture slot.
-    pub fn set_active_texture_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_texture_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_texture_index", v)
     }
     /// Particles were created by a fluid simulation.
@@ -3246,30 +3246,30 @@ impl<'py> ParticleSettings<'py> {
         self.bound().setattr("child_type", v)
     }
     /// How many steps paths are displayed with (power of 2).
-    pub fn get_display_step(&self) -> PyResult<i64> {
+    pub fn get_display_step(&self) -> PyResult<i32> {
         let x = self.bound().getattr("display_step")?;
         x.extract()
     }
     /// How many steps paths are displayed with (power of 2).
-    pub fn set_display_step(&self, v: i64) -> PyResult<()> {
+    pub fn set_display_step(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("display_step", v)
     }
     /// How many steps paths are rendered with (power of 2).
-    pub fn get_render_step(&self) -> PyResult<i64> {
+    pub fn get_render_step(&self) -> PyResult<i32> {
         let x = self.bound().getattr("render_step")?;
         x.extract()
     }
     /// How many steps paths are rendered with (power of 2).
-    pub fn set_render_step(&self, v: i64) -> PyResult<()> {
+    pub fn set_render_step(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("render_step", v)
     }
     /// Number of hair segments.
-    pub fn get_hair_step(&self) -> PyResult<i64> {
+    pub fn get_hair_step(&self) -> PyResult<i32> {
         let x = self.bound().getattr("hair_step")?;
         x.extract()
     }
     /// Number of hair segments.
-    pub fn set_hair_step(&self, v: i64) -> PyResult<()> {
+    pub fn set_hair_step(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("hair_step", v)
     }
     /// Random stiffness of hairs.
@@ -3281,47 +3281,47 @@ impl<'py> ParticleSettings<'py> {
     pub fn set_bending_random(&self, v: f32) -> PyResult<()> {
         self.bound().setattr("bending_random", v)
     }
-    pub fn get_keys_step(&self) -> PyResult<i64> {
+    pub fn get_keys_step(&self) -> PyResult<i32> {
         let x = self.bound().getattr("keys_step")?;
         x.extract()
     }
-    pub fn set_keys_step(&self, v: i64) -> PyResult<()> {
+    pub fn set_keys_step(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("keys_step", v)
     }
     /// How many degrees path has to curve to make another render segment.
-    pub fn get_adaptive_angle(&self) -> PyResult<i64> {
+    pub fn get_adaptive_angle(&self) -> PyResult<i32> {
         let x = self.bound().getattr("adaptive_angle")?;
         x.extract()
     }
     /// How many degrees path has to curve to make another render segment.
-    pub fn set_adaptive_angle(&self, v: i64) -> PyResult<()> {
+    pub fn set_adaptive_angle(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("adaptive_angle", v)
     }
     /// How many pixels path has to cover to make another render segment.
-    pub fn get_adaptive_pixel(&self) -> PyResult<i64> {
+    pub fn get_adaptive_pixel(&self) -> PyResult<i32> {
         let x = self.bound().getattr("adaptive_pixel")?;
         x.extract()
     }
     /// How many pixels path has to cover to make another render segment.
-    pub fn set_adaptive_pixel(&self, v: i64) -> PyResult<()> {
+    pub fn set_adaptive_pixel(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("adaptive_pixel", v)
     }
     /// Percentage of particles to display in 3D view.
-    pub fn get_display_percentage(&self) -> PyResult<i64> {
+    pub fn get_display_percentage(&self) -> PyResult<i32> {
         let x = self.bound().getattr("display_percentage")?;
         x.extract()
     }
     /// Percentage of particles to display in 3D view.
-    pub fn set_display_percentage(&self, v: i64) -> PyResult<()> {
+    pub fn set_display_percentage(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("display_percentage", v)
     }
     /// Index of material slot used for rendering particles.
-    pub fn get_material(&self) -> PyResult<i64> {
+    pub fn get_material(&self) -> PyResult<i32> {
         let x = self.bound().getattr("material")?;
         x.extract()
     }
     /// Index of material slot used for rendering particles.
-    pub fn set_material(&self, v: i64) -> PyResult<()> {
+    pub fn set_material(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("material", v)
     }
     /// Material slot used for rendering particles.
@@ -3433,12 +3433,12 @@ impl<'py> ParticleSettings<'py> {
         self.bound().setattr("use_adaptive_subframes", v)
     }
     /// Subframes to simulate for improved stability and finer granularity simulations (dt = timestep / (subframes + 1)).
-    pub fn get_subframes(&self) -> PyResult<i64> {
+    pub fn get_subframes(&self) -> PyResult<i32> {
         let x = self.bound().getattr("subframes")?;
         x.extract()
     }
     /// Subframes to simulate for improved stability and finer granularity simulations (dt = timestep / (subframes + 1)).
-    pub fn set_subframes(&self, v: i64) -> PyResult<()> {
+    pub fn set_subframes(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("subframes", v)
     }
     /// The relative distance a particle can move before requiring more subframes (target Courant number); 0.01 to 0.3 is the recommended range.
@@ -3469,30 +3469,30 @@ impl<'py> ParticleSettings<'py> {
         self.bound().setattr("effect_hair", v)
     }
     /// Total number of particles.
-    pub fn get_count(&self) -> PyResult<i64> {
+    pub fn get_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("count")?;
         x.extract()
     }
     /// Total number of particles.
-    pub fn set_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_count(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("count", v)
     }
     /// Emission locations per face (0 = automatic).
-    pub fn get_userjit(&self) -> PyResult<i64> {
+    pub fn get_userjit(&self) -> PyResult<i32> {
         let x = self.bound().getattr("userjit")?;
         x.extract()
     }
     /// Emission locations per face (0 = automatic).
-    pub fn set_userjit(&self, v: i64) -> PyResult<()> {
+    pub fn set_userjit(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("userjit", v)
     }
     /// The resolution of the particle grid.
-    pub fn get_grid_resolution(&self) -> PyResult<i64> {
+    pub fn get_grid_resolution(&self) -> PyResult<i32> {
         let x = self.bound().getattr("grid_resolution")?;
         x.extract()
     }
     /// The resolution of the particle grid.
-    pub fn set_grid_resolution(&self, v: i64) -> PyResult<()> {
+    pub fn set_grid_resolution(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("grid_resolution", v)
     }
     /// Add random offset to the grid locations.
@@ -3505,12 +3505,12 @@ impl<'py> ParticleSettings<'py> {
         self.bound().setattr("grid_random", v)
     }
     /// How many particles are effectors (0 is all particles).
-    pub fn get_effector_amount(&self) -> PyResult<i64> {
+    pub fn get_effector_amount(&self) -> PyResult<i32> {
         let x = self.bound().getattr("effector_amount")?;
         x.extract()
     }
     /// How many particles are effectors (0 is all particles).
-    pub fn set_effector_amount(&self, v: i64) -> PyResult<()> {
+    pub fn set_effector_amount(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("effector_amount", v)
     }
     /// Let the surface normal give the particle a starting velocity.
@@ -3703,21 +3703,21 @@ impl<'py> ParticleSettings<'py> {
         self.bound().setattr("length_random", v)
     }
     /// Number of children per parent.
-    pub fn get_child_percent(&self) -> PyResult<i64> {
+    pub fn get_child_percent(&self) -> PyResult<i32> {
         let x = self.bound().getattr("child_percent")?;
         x.extract()
     }
     /// Number of children per parent.
-    pub fn set_child_percent(&self, v: i64) -> PyResult<()> {
+    pub fn set_child_percent(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("child_percent", v)
     }
     /// Number of children per parent for rendering.
-    pub fn get_rendered_child_count(&self) -> PyResult<i64> {
+    pub fn get_rendered_child_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("rendered_child_count")?;
         x.extract()
     }
     /// Number of children per parent for rendering.
-    pub fn set_rendered_child_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_rendered_child_count(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("rendered_child_count", v)
     }
     /// Relative amount of virtual parents.
@@ -3873,12 +3873,12 @@ impl<'py> ParticleSettings<'py> {
         self.bound().setattr("kink_flat", v)
     }
     /// Extra steps for resolution of special kink features.
-    pub fn get_kink_extra_steps(&self) -> PyResult<i64> {
+    pub fn get_kink_extra_steps(&self) -> PyResult<i32> {
         let x = self.bound().getattr("kink_extra_steps")?;
         x.extract()
     }
     /// Extra steps for resolution of special kink features.
-    pub fn set_kink_extra_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_kink_extra_steps(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("kink_extra_steps", v)
     }
     /// Random variation of the orientation.
@@ -4061,21 +4061,21 @@ impl<'py> ParticleSettings<'py> {
         self.bound().setattr("path_end", v)
     }
     /// Number of trail particles.
-    pub fn get_trail_count(&self) -> PyResult<i64> {
+    pub fn get_trail_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("trail_count")?;
         x.extract()
     }
     /// Number of trail particles.
-    pub fn set_trail_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_trail_count(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("trail_count", v)
     }
     /// Number of times the keys are looped.
-    pub fn get_keyed_loops(&self) -> PyResult<i64> {
+    pub fn get_keyed_loops(&self) -> PyResult<i32> {
         let x = self.bound().getattr("keyed_loops")?;
         x.extract()
     }
     /// Number of times the keys are looped.
-    pub fn set_keyed_loops(&self, v: i64) -> PyResult<()> {
+    pub fn set_keyed_loops(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("keyed_loops", v)
     }
     /// Emit particles from mesh with modifiers applied (must use same subdivision surface level for viewport and render for correct results).
@@ -4108,11 +4108,11 @@ impl<'py> ParticleSettings<'py> {
         }
         x.extract()
     }
-    pub fn get_active_instanceweight_index(&self) -> PyResult<i64> {
+    pub fn get_active_instanceweight_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_instanceweight_index")?;
         x.extract()
     }
-    pub fn set_active_instanceweight_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_instanceweight_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_instanceweight_index", v)
     }
     /// Show this object in place of particles.

@@ -28,12 +28,12 @@ impl<'py> ActionPoseMarkers<'py> {
         self.bound().setattr("active", v)
     }
     /// Index of active pose marker.
-    pub fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
     /// Index of active pose marker.
-    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
     /// Add a pose marker to the action.

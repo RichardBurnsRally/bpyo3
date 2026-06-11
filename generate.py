@@ -799,7 +799,7 @@ class Trait:
     @staticmethod
     def _target_values_kind(prim_type: Prim) -> str:
         """TargetValues/OwnedTargetValues variant for a prim type."""
-        return {"f32": "F32", "i64": "I64", "bool": "Bool"}[prim_type.rs_name()]
+        return {"f32": "F32", "i32": "I32", "bool": "Bool"}[prim_type.rs_name()]
 
 @dataclass
 class PrimBool:
@@ -824,7 +824,7 @@ class Prim:
         elif isinstance(self.ty, PrimFloat):
             return "f32"
         elif isinstance(self.ty, PrimInt):
-            return "i64"
+            return "i32"
         else:
             raise NotImplementedError
 

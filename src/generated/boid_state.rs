@@ -14,13 +14,13 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetBoidStateTarget {
-    ActiveBoidRuleIndex(Vec<i64>),
+    ActiveBoidRuleIndex(Vec<i32>),
     RuleFuzzy(Vec<f32>),
     Volume(Vec<f32>),
     Falloff(Vec<f32>),
 }
 pub enum SetBoidStateTarget {
-    ActiveBoidRuleIndex(Vec<i64>),
+    ActiveBoidRuleIndex(Vec<i32>),
     RuleFuzzy(Vec<f32>),
     Volume(Vec<f32>),
     Falloff(Vec<f32>),
@@ -40,7 +40,7 @@ impl BpyPropCollectionTarget for GetBoidStateTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ActiveBoidRuleIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveBoidRuleIndex(v) => TargetValues::I32(v.as_slice()),
             Self::RuleFuzzy(v) => TargetValues::F32(v.as_slice()),
             Self::Volume(v) => TargetValues::F32(v.as_slice()),
             Self::Falloff(v) => TargetValues::F32(v.as_slice()),
@@ -49,7 +49,7 @@ impl BpyPropCollectionTarget for GetBoidStateTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ActiveBoidRuleIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetBoidStateTarget::ActiveBoidRuleIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -90,7 +90,7 @@ impl BpyPropCollectionTarget for SetBoidStateTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ActiveBoidRuleIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveBoidRuleIndex(v) => TargetValues::I32(v.as_slice()),
             Self::RuleFuzzy(v) => TargetValues::F32(v.as_slice()),
             Self::Volume(v) => TargetValues::F32(v.as_slice()),
             Self::Falloff(v) => TargetValues::F32(v.as_slice()),
@@ -99,7 +99,7 @@ impl BpyPropCollectionTarget for SetBoidStateTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ActiveBoidRuleIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetBoidStateTarget::ActiveBoidRuleIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -164,11 +164,11 @@ impl<'py> BoidState<'py> {
         }
         x.extract()
     }
-    pub fn get_active_boid_rule_index(&self) -> PyResult<i64> {
+    pub fn get_active_boid_rule_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_boid_rule_index")?;
         x.extract()
     }
-    pub fn set_active_boid_rule_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_boid_rule_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_boid_rule_index", v)
     }
     pub fn get_rule_fuzzy(&self) -> PyResult<f32> {

@@ -20,26 +20,26 @@ bpy_struct!(
 impl<'py> IsSpace<'py> for SpaceConsole<'py> {}
 impl<'py> SpaceConsole<'py> {
     /// Font size to use for displaying the text.
-    pub fn get_font_size(&self) -> PyResult<i64> {
+    pub fn get_font_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("font_size")?;
         x.extract()
     }
     /// Font size to use for displaying the text.
-    pub fn set_font_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_font_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("font_size", v)
     }
-    pub fn get_select_start(&self) -> PyResult<i64> {
+    pub fn get_select_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("select_start")?;
         x.extract()
     }
-    pub fn set_select_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_select_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("select_start", v)
     }
-    pub fn get_select_end(&self) -> PyResult<i64> {
+    pub fn get_select_end(&self) -> PyResult<i32> {
         let x = self.bound().getattr("select_end")?;
         x.extract()
     }
-    pub fn set_select_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_select_end(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("select_end", v)
     }
     /// Command line prompt.

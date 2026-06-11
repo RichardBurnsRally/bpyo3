@@ -14,19 +14,19 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetGreasePencilDashModifierSegmentTarget {
-    Dash(Vec<i64>),
-    Gap(Vec<i64>),
+    Dash(Vec<i32>),
+    Gap(Vec<i32>),
     Radius(Vec<f32>),
     Opacity(Vec<f32>),
-    MaterialIndex(Vec<i64>),
+    MaterialIndex(Vec<i32>),
     UseCyclic(Vec<bool>),
 }
 pub enum SetGreasePencilDashModifierSegmentTarget {
-    Dash(Vec<i64>),
-    Gap(Vec<i64>),
+    Dash(Vec<i32>),
+    Gap(Vec<i32>),
     Radius(Vec<f32>),
     Opacity(Vec<f32>),
-    MaterialIndex(Vec<i64>),
+    MaterialIndex(Vec<i32>),
     UseCyclic(Vec<bool>),
 }
 impl<'py> HasBpyPropCollectionTargets for GreasePencilDashModifierSegment<'py> {
@@ -46,25 +46,25 @@ impl BpyPropCollectionTarget for GetGreasePencilDashModifierSegmentTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Dash(v) => TargetValues::I64(v.as_slice()),
-            Self::Gap(v) => TargetValues::I64(v.as_slice()),
+            Self::Dash(v) => TargetValues::I32(v.as_slice()),
+            Self::Gap(v) => TargetValues::I32(v.as_slice()),
             Self::Radius(v) => TargetValues::F32(v.as_slice()),
             Self::Opacity(v) => TargetValues::F32(v.as_slice()),
-            Self::MaterialIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::I32(v.as_slice()),
             Self::UseCyclic(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Dash(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetGreasePencilDashModifierSegmentTarget::Dash: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Gap(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetGreasePencilDashModifierSegmentTarget::Gap: wrong value kind"));
                 };
                 *v = raw;
@@ -85,7 +85,7 @@ impl BpyPropCollectionTarget for GetGreasePencilDashModifierSegmentTarget {
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetGreasePencilDashModifierSegmentTarget::MaterialIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -114,25 +114,25 @@ impl BpyPropCollectionTarget for SetGreasePencilDashModifierSegmentTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Dash(v) => TargetValues::I64(v.as_slice()),
-            Self::Gap(v) => TargetValues::I64(v.as_slice()),
+            Self::Dash(v) => TargetValues::I32(v.as_slice()),
+            Self::Gap(v) => TargetValues::I32(v.as_slice()),
             Self::Radius(v) => TargetValues::F32(v.as_slice()),
             Self::Opacity(v) => TargetValues::F32(v.as_slice()),
-            Self::MaterialIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::I32(v.as_slice()),
             Self::UseCyclic(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Dash(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetGreasePencilDashModifierSegmentTarget::Dash: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Gap(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetGreasePencilDashModifierSegmentTarget::Gap: wrong value kind"));
                 };
                 *v = raw;
@@ -153,7 +153,7 @@ impl BpyPropCollectionTarget for SetGreasePencilDashModifierSegmentTarget {
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetGreasePencilDashModifierSegmentTarget::MaterialIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -185,21 +185,21 @@ impl<'py> GreasePencilDashModifierSegment<'py> {
         self.bound().setattr("name", v)
     }
     /// The number of consecutive points from the original stroke to include in this segment.
-    pub fn get_dash(&self) -> PyResult<i64> {
+    pub fn get_dash(&self) -> PyResult<i32> {
         let x = self.bound().getattr("dash")?;
         x.extract()
     }
     /// The number of consecutive points from the original stroke to include in this segment.
-    pub fn set_dash(&self, v: i64) -> PyResult<()> {
+    pub fn set_dash(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("dash", v)
     }
     /// The number of points skipped after this segment.
-    pub fn get_gap(&self) -> PyResult<i64> {
+    pub fn get_gap(&self) -> PyResult<i32> {
         let x = self.bound().getattr("gap")?;
         x.extract()
     }
     /// The number of points skipped after this segment.
-    pub fn set_gap(&self, v: i64) -> PyResult<()> {
+    pub fn set_gap(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("gap", v)
     }
     /// The factor to apply to the original point's radius for the new points.
@@ -221,12 +221,12 @@ impl<'py> GreasePencilDashModifierSegment<'py> {
         self.bound().setattr("opacity", v)
     }
     /// Use this index on generated segment. -1 means using the existing material..
-    pub fn get_material_index(&self) -> PyResult<i64> {
+    pub fn get_material_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("material_index")?;
         x.extract()
     }
     /// Use this index on generated segment. -1 means using the existing material..
-    pub fn set_material_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("material_index", v)
     }
     /// Enable cyclic on individual stroke dashes.

@@ -59,18 +59,18 @@ impl<'py> XrSessionState<'py> {
         let x = self.bound().getattr("actionmaps")?;
         x.extract()
     }
-    pub fn get_active_actionmap(&self) -> PyResult<i64> {
+    pub fn get_active_actionmap(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_actionmap")?;
         x.extract()
     }
-    pub fn set_active_actionmap(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_actionmap(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_actionmap", v)
     }
-    pub fn get_selected_actionmap(&self) -> PyResult<i64> {
+    pub fn get_selected_actionmap(&self) -> PyResult<i32> {
         let x = self.bound().getattr("selected_actionmap")?;
         x.extract()
     }
-    pub fn set_selected_actionmap(&self, v: i64) -> PyResult<()> {
+    pub fn set_selected_actionmap(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("selected_actionmap", v)
     }
 }

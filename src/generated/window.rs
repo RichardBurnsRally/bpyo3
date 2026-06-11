@@ -14,10 +14,10 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetWindowTarget {
-    X(Vec<i64>),
-    Y(Vec<i64>),
-    Width(Vec<i64>),
-    Height(Vec<i64>),
+    X(Vec<i32>),
+    Y(Vec<i32>),
+    Width(Vec<i32>),
+    Height(Vec<i32>),
     SupportHdrColor(Vec<bool>),
 }
 pub enum SetWindowTarget {
@@ -38,38 +38,38 @@ impl BpyPropCollectionTarget for GetWindowTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::X(v) => TargetValues::I64(v.as_slice()),
-            Self::Y(v) => TargetValues::I64(v.as_slice()),
-            Self::Width(v) => TargetValues::I64(v.as_slice()),
-            Self::Height(v) => TargetValues::I64(v.as_slice()),
+            Self::X(v) => TargetValues::I32(v.as_slice()),
+            Self::Y(v) => TargetValues::I32(v.as_slice()),
+            Self::Width(v) => TargetValues::I32(v.as_slice()),
+            Self::Height(v) => TargetValues::I32(v.as_slice()),
             Self::SupportHdrColor(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::X(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetWindowTarget::X: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Y(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetWindowTarget::Y: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Width(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetWindowTarget::Width: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Height(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetWindowTarget::Height: wrong value kind"));
                 };
                 *v = raw;
@@ -159,22 +159,22 @@ impl<'py> Window<'py> {
         self.bound().setattr("view_layer", v)
     }
     /// Horizontal location of the window.
-    pub fn get_x(&self) -> PyResult<i64> {
+    pub fn get_x(&self) -> PyResult<i32> {
         let x = self.bound().getattr("x")?;
         x.extract()
     }
     /// Vertical location of the window.
-    pub fn get_y(&self) -> PyResult<i64> {
+    pub fn get_y(&self) -> PyResult<i32> {
         let x = self.bound().getattr("y")?;
         x.extract()
     }
     /// Window width.
-    pub fn get_width(&self) -> PyResult<i64> {
+    pub fn get_width(&self) -> PyResult<i32> {
         let x = self.bound().getattr("width")?;
         x.extract()
     }
     /// Window height.
-    pub fn get_height(&self) -> PyResult<i64> {
+    pub fn get_height(&self) -> PyResult<i32> {
         let x = self.bound().getattr("height")?;
         x.extract()
     }
@@ -199,8 +199,8 @@ impl<'py> Window<'py> {
     /// Set the cursor position.
     pub fn cursor_warp(
         &self,
-        x: i64,
-        y: i64,
+        x: i32,
+        y: i32,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -254,8 +254,8 @@ impl<'py> Window<'py> {
         type_: EventTypeItems,
         value: EventValueItems,
         unicode: Option<&str>,
-        x: Option<i64>,
-        y: Option<i64>,
+        x: Option<i32>,
+        y: Option<i32>,
         shift: Option<bool>,
         ctrl: Option<bool>,
         alt: Option<bool>,

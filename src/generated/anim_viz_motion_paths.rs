@@ -82,48 +82,48 @@ impl<'py> AnimVizMotionPaths<'py> {
         self.bound().setattr("show_keyframe_action_all", v)
     }
     /// Number of frames between paths shown (not for 'On Keyframes' Onion-skinning method).
-    pub fn get_frame_step(&self) -> PyResult<i64> {
+    pub fn get_frame_step(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_step")?;
         x.extract()
     }
     /// Number of frames between paths shown (not for 'On Keyframes' Onion-skinning method).
-    pub fn set_frame_step(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_step(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_step", v)
     }
     /// Starting frame of range of paths to display/calculate (not for 'Around Frame' Onion-skinning method).
-    pub fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
     /// Starting frame of range of paths to display/calculate (not for 'Around Frame' Onion-skinning method).
-    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
     /// End frame of range of paths to display/calculate (not for 'Around Frame' Onion-skinning method).
-    pub fn get_frame_end(&self) -> PyResult<i64> {
+    pub fn get_frame_end(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
     /// End frame of range of paths to display/calculate (not for 'Around Frame' Onion-skinning method).
-    pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_end(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
     /// Number of frames to show before the current frame (only for 'Around Frame' Onion-skinning method).
-    pub fn get_frame_before(&self) -> PyResult<i64> {
+    pub fn get_frame_before(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_before")?;
         x.extract()
     }
     /// Number of frames to show before the current frame (only for 'Around Frame' Onion-skinning method).
-    pub fn set_frame_before(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_before(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_before", v)
     }
     /// Number of frames to show after the current frame (only for 'Around Frame' Onion-skinning method).
-    pub fn get_frame_after(&self) -> PyResult<i64> {
+    pub fn get_frame_after(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_after")?;
         x.extract()
     }
     /// Number of frames to show after the current frame (only for 'Around Frame' Onion-skinning method).
-    pub fn set_frame_after(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_after(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_after", v)
     }
     /// Are there any bone paths that will need updating (read-only).

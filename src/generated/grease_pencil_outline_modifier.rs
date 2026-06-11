@@ -38,12 +38,12 @@ impl<'py> GreasePencilOutlineModifier<'py> {
         self.bound().setattr("use_layer_pass_filter", v)
     }
     /// Layer pass filter.
-    pub fn get_layer_pass_filter(&self) -> PyResult<i64> {
+    pub fn get_layer_pass_filter(&self) -> PyResult<i32> {
         let x = self.bound().getattr("layer_pass_filter")?;
         x.extract()
     }
     /// Layer pass filter.
-    pub fn set_layer_pass_filter(&self, v: i64) -> PyResult<()> {
+    pub fn set_layer_pass_filter(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("layer_pass_filter", v)
     }
     /// Invert layer filter.
@@ -92,12 +92,12 @@ impl<'py> GreasePencilOutlineModifier<'py> {
         self.bound().setattr("use_material_pass_filter", v)
     }
     /// Material pass.
-    pub fn get_material_pass_filter(&self) -> PyResult<i64> {
+    pub fn get_material_pass_filter(&self) -> PyResult<i32> {
         let x = self.bound().getattr("material_pass_filter")?;
         x.extract()
     }
     /// Material pass.
-    pub fn set_material_pass_filter(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_pass_filter(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("material_pass_filter", v)
     }
     /// Invert material filter.
@@ -126,12 +126,12 @@ impl<'py> GreasePencilOutlineModifier<'py> {
         self.bound().setattr("open_influence_panel", v)
     }
     /// Thickness of the perimeter stroke.
-    pub fn get_thickness(&self) -> PyResult<i64> {
+    pub fn get_thickness(&self) -> PyResult<i32> {
         let x = self.bound().getattr("thickness")?;
         x.extract()
     }
     /// Thickness of the perimeter stroke.
-    pub fn set_thickness(&self, v: i64) -> PyResult<()> {
+    pub fn set_thickness(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("thickness", v)
     }
     pub fn get_sample_length(&self) -> PyResult<f32> {
@@ -142,12 +142,12 @@ impl<'py> GreasePencilOutlineModifier<'py> {
         self.bound().setattr("sample_length", v)
     }
     /// Number of subdivisions.
-    pub fn get_subdivision(&self) -> PyResult<i64> {
+    pub fn get_subdivision(&self) -> PyResult<i32> {
         let x = self.bound().getattr("subdivision")?;
         x.extract()
     }
     /// Number of subdivisions.
-    pub fn set_subdivision(&self, v: i64) -> PyResult<()> {
+    pub fn set_subdivision(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("subdivision", v)
     }
     /// Try to keep global shape.

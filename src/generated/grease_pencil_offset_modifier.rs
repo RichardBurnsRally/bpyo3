@@ -37,12 +37,12 @@ impl<'py> GreasePencilOffsetModifier<'py> {
         self.bound().setattr("use_layer_pass_filter", v)
     }
     /// Layer pass filter.
-    pub fn get_layer_pass_filter(&self) -> PyResult<i64> {
+    pub fn get_layer_pass_filter(&self) -> PyResult<i32> {
         let x = self.bound().getattr("layer_pass_filter")?;
         x.extract()
     }
     /// Layer pass filter.
-    pub fn set_layer_pass_filter(&self, v: i64) -> PyResult<()> {
+    pub fn set_layer_pass_filter(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("layer_pass_filter", v)
     }
     /// Invert layer filter.
@@ -91,12 +91,12 @@ impl<'py> GreasePencilOffsetModifier<'py> {
         self.bound().setattr("use_material_pass_filter", v)
     }
     /// Material pass.
-    pub fn get_material_pass_filter(&self) -> PyResult<i64> {
+    pub fn get_material_pass_filter(&self) -> PyResult<i32> {
         let x = self.bound().getattr("material_pass_filter")?;
         x.extract()
     }
     /// Material pass.
-    pub fn set_material_pass_filter(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_pass_filter(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("material_pass_filter", v)
     }
     /// Invert material filter.
@@ -211,30 +211,30 @@ impl<'py> GreasePencilOffsetModifier<'py> {
         self.bound().setattr("stroke_scale", v)
     }
     /// Random seed.
-    pub fn get_seed(&self) -> PyResult<i64> {
+    pub fn get_seed(&self) -> PyResult<i32> {
         let x = self.bound().getattr("seed")?;
         x.extract()
     }
     /// Random seed.
-    pub fn set_seed(&self, v: i64) -> PyResult<()> {
+    pub fn set_seed(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("seed", v)
     }
     /// Number of elements that will be grouped.
-    pub fn get_stroke_step(&self) -> PyResult<i64> {
+    pub fn get_stroke_step(&self) -> PyResult<i32> {
         let x = self.bound().getattr("stroke_step")?;
         x.extract()
     }
     /// Number of elements that will be grouped.
-    pub fn set_stroke_step(&self, v: i64) -> PyResult<()> {
+    pub fn set_stroke_step(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("stroke_step", v)
     }
     /// Offset starting point.
-    pub fn get_stroke_start_offset(&self) -> PyResult<i64> {
+    pub fn get_stroke_start_offset(&self) -> PyResult<i32> {
         let x = self.bound().getattr("stroke_start_offset")?;
         x.extract()
     }
     /// Offset starting point.
-    pub fn set_stroke_start_offset(&self, v: i64) -> PyResult<()> {
+    pub fn set_stroke_start_offset(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("stroke_start_offset", v)
     }
     /// Use the same random seed for each scale axis for a uniform scale.

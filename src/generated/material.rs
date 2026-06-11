@@ -28,17 +28,17 @@ pub enum GetMaterialTarget {
     UseThicknessFromShadow(Vec<bool>),
     MaxVertexDisplacement(Vec<f32>),
     UsePreviewWorld(Vec<bool>),
-    PassIndex(Vec<i64>),
+    PassIndex(Vec<i32>),
     UseNodes(Vec<bool>),
-    PaintActiveSlot(Vec<i64>),
-    PaintCloneSlot(Vec<i64>),
+    PaintActiveSlot(Vec<i32>),
+    PaintCloneSlot(Vec<i32>),
     DiffuseColor(Vec<[f32; 4]>),
     SpecularColor(Vec<[f32; 3]>),
     Roughness(Vec<f32>),
     SpecularIntensity(Vec<f32>),
     Metallic(Vec<f32>),
     LineColor(Vec<[f32; 4]>),
-    LinePriority(Vec<i64>),
+    LinePriority(Vec<i32>),
     IsGreasePencil(Vec<bool>),
 }
 pub enum SetMaterialTarget {
@@ -56,17 +56,17 @@ pub enum SetMaterialTarget {
     UseThicknessFromShadow(Vec<bool>),
     MaxVertexDisplacement(Vec<f32>),
     UsePreviewWorld(Vec<bool>),
-    PassIndex(Vec<i64>),
+    PassIndex(Vec<i32>),
     UseNodes(Vec<bool>),
-    PaintActiveSlot(Vec<i64>),
-    PaintCloneSlot(Vec<i64>),
+    PaintActiveSlot(Vec<i32>),
+    PaintCloneSlot(Vec<i32>),
     DiffuseColor(Vec<[f32; 4]>),
     SpecularColor(Vec<[f32; 3]>),
     Roughness(Vec<f32>),
     SpecularIntensity(Vec<f32>),
     Metallic(Vec<f32>),
     LineColor(Vec<[f32; 4]>),
-    LinePriority(Vec<i64>),
+    LinePriority(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for Material<'py> {
     type GetTarget = GetMaterialTarget;
@@ -119,17 +119,17 @@ impl BpyPropCollectionTarget for GetMaterialTarget {
             Self::UseThicknessFromShadow(v) => TargetValues::Bool(v.as_slice()),
             Self::MaxVertexDisplacement(v) => TargetValues::F32(v.as_slice()),
             Self::UsePreviewWorld(v) => TargetValues::Bool(v.as_slice()),
-            Self::PassIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::PassIndex(v) => TargetValues::I32(v.as_slice()),
             Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
-            Self::PaintActiveSlot(v) => TargetValues::I64(v.as_slice()),
-            Self::PaintCloneSlot(v) => TargetValues::I64(v.as_slice()),
+            Self::PaintActiveSlot(v) => TargetValues::I32(v.as_slice()),
+            Self::PaintCloneSlot(v) => TargetValues::I32(v.as_slice()),
             Self::DiffuseColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::SpecularColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Roughness(v) => TargetValues::F32(v.as_slice()),
             Self::SpecularIntensity(v) => TargetValues::F32(v.as_slice()),
             Self::Metallic(v) => TargetValues::F32(v.as_slice()),
             Self::LineColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
-            Self::LinePriority(v) => TargetValues::I64(v.as_slice()),
+            Self::LinePriority(v) => TargetValues::I32(v.as_slice()),
             Self::IsGreasePencil(v) => TargetValues::Bool(v.as_slice()),
         }
     }
@@ -234,7 +234,7 @@ impl BpyPropCollectionTarget for GetMaterialTarget {
                 Ok(())
             },
             Self::PassIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMaterialTarget::PassIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -248,14 +248,14 @@ impl BpyPropCollectionTarget for GetMaterialTarget {
                 Ok(())
             },
             Self::PaintActiveSlot(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMaterialTarget::PaintActiveSlot: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::PaintCloneSlot(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMaterialTarget::PaintCloneSlot: wrong value kind"));
                 };
                 *v = raw;
@@ -304,7 +304,7 @@ impl BpyPropCollectionTarget for GetMaterialTarget {
                 Ok(())
             },
             Self::LinePriority(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMaterialTarget::LinePriority: wrong value kind"));
                 };
                 *v = raw;
@@ -366,17 +366,17 @@ impl BpyPropCollectionTarget for SetMaterialTarget {
             Self::UseThicknessFromShadow(v) => TargetValues::Bool(v.as_slice()),
             Self::MaxVertexDisplacement(v) => TargetValues::F32(v.as_slice()),
             Self::UsePreviewWorld(v) => TargetValues::Bool(v.as_slice()),
-            Self::PassIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::PassIndex(v) => TargetValues::I32(v.as_slice()),
             Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
-            Self::PaintActiveSlot(v) => TargetValues::I64(v.as_slice()),
-            Self::PaintCloneSlot(v) => TargetValues::I64(v.as_slice()),
+            Self::PaintActiveSlot(v) => TargetValues::I32(v.as_slice()),
+            Self::PaintCloneSlot(v) => TargetValues::I32(v.as_slice()),
             Self::DiffuseColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::SpecularColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Roughness(v) => TargetValues::F32(v.as_slice()),
             Self::SpecularIntensity(v) => TargetValues::F32(v.as_slice()),
             Self::Metallic(v) => TargetValues::F32(v.as_slice()),
             Self::LineColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
-            Self::LinePriority(v) => TargetValues::I64(v.as_slice()),
+            Self::LinePriority(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -480,7 +480,7 @@ impl BpyPropCollectionTarget for SetMaterialTarget {
                 Ok(())
             },
             Self::PassIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetMaterialTarget::PassIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -494,14 +494,14 @@ impl BpyPropCollectionTarget for SetMaterialTarget {
                 Ok(())
             },
             Self::PaintActiveSlot(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetMaterialTarget::PaintActiveSlot: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::PaintCloneSlot(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetMaterialTarget::PaintCloneSlot: wrong value kind"));
                 };
                 *v = raw;
@@ -550,7 +550,7 @@ impl BpyPropCollectionTarget for SetMaterialTarget {
                 Ok(())
             },
             Self::LinePriority(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetMaterialTarget::LinePriority: wrong value kind"));
                 };
                 *v = raw;
@@ -747,12 +747,12 @@ impl<'py> Material<'py> {
         self.bound().setattr("use_preview_world", v)
     }
     /// Index number for the "Material Index" render pass.
-    pub fn get_pass_index(&self) -> PyResult<i64> {
+    pub fn get_pass_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("pass_index")?;
         x.extract()
     }
     /// Index number for the "Material Index" render pass.
-    pub fn set_pass_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_pass_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("pass_index", v)
     }
     /// Node tree for node based materials.
@@ -791,21 +791,21 @@ impl<'py> Material<'py> {
         x.extract()
     }
     /// Index of active texture paint slot.
-    pub fn get_paint_active_slot(&self) -> PyResult<i64> {
+    pub fn get_paint_active_slot(&self) -> PyResult<i32> {
         let x = self.bound().getattr("paint_active_slot")?;
         x.extract()
     }
     /// Index of active texture paint slot.
-    pub fn set_paint_active_slot(&self, v: i64) -> PyResult<()> {
+    pub fn set_paint_active_slot(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("paint_active_slot", v)
     }
     /// Index of clone texture paint slot.
-    pub fn get_paint_clone_slot(&self) -> PyResult<i64> {
+    pub fn get_paint_clone_slot(&self) -> PyResult<i32> {
         let x = self.bound().getattr("paint_clone_slot")?;
         x.extract()
     }
     /// Index of clone texture paint slot.
-    pub fn set_paint_clone_slot(&self, v: i64) -> PyResult<()> {
+    pub fn set_paint_clone_slot(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("paint_clone_slot", v)
     }
     /// Diffuse color of the material.
@@ -863,12 +863,12 @@ impl<'py> Material<'py> {
         self.bound().setattr("line_color", v)
     }
     /// The line color of a higher priority is used at material boundaries.
-    pub fn get_line_priority(&self) -> PyResult<i64> {
+    pub fn get_line_priority(&self) -> PyResult<i32> {
         let x = self.bound().getattr("line_priority")?;
         x.extract()
     }
     /// The line color of a higher priority is used at material boundaries.
-    pub fn set_line_priority(&self, v: i64) -> PyResult<()> {
+    pub fn set_line_priority(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("line_priority", v)
     }
     /// Grease Pencil color settings for material.

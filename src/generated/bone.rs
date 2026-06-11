@@ -27,7 +27,7 @@ pub enum GetBoneTarget {
     EnvelopeWeight(Vec<f32>),
     HeadRadius(Vec<f32>),
     TailRadius(Vec<f32>),
-    BboneSegments(Vec<i64>),
+    BboneSegments(Vec<i32>),
     BboneX(Vec<f32>),
     BboneZ(Vec<f32>),
     BboneHandleUseScaleStart(Vec<[bool; 3]>),
@@ -68,7 +68,7 @@ pub enum SetBoneTarget {
     EnvelopeWeight(Vec<f32>),
     HeadRadius(Vec<f32>),
     TailRadius(Vec<f32>),
-    BboneSegments(Vec<i64>),
+    BboneSegments(Vec<i32>),
     BboneX(Vec<f32>),
     BboneZ(Vec<f32>),
     BboneHandleUseScaleStart(Vec<[bool; 3]>),
@@ -153,7 +153,7 @@ impl BpyPropCollectionTarget for GetBoneTarget {
             Self::EnvelopeWeight(v) => TargetValues::F32(v.as_slice()),
             Self::HeadRadius(v) => TargetValues::F32(v.as_slice()),
             Self::TailRadius(v) => TargetValues::F32(v.as_slice()),
-            Self::BboneSegments(v) => TargetValues::I64(v.as_slice()),
+            Self::BboneSegments(v) => TargetValues::I32(v.as_slice()),
             Self::BboneX(v) => TargetValues::F32(v.as_slice()),
             Self::BboneZ(v) => TargetValues::F32(v.as_slice()),
             Self::BboneHandleUseScaleStart(v) => TargetValues::Bool(v.as_slice().as_flattened()),
@@ -276,7 +276,7 @@ impl BpyPropCollectionTarget for GetBoneTarget {
                 Ok(())
             },
             Self::BboneSegments(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetBoneTarget::BboneSegments: wrong value kind"));
                 };
                 *v = raw;
@@ -520,7 +520,7 @@ impl BpyPropCollectionTarget for SetBoneTarget {
             Self::EnvelopeWeight(v) => TargetValues::F32(v.as_slice()),
             Self::HeadRadius(v) => TargetValues::F32(v.as_slice()),
             Self::TailRadius(v) => TargetValues::F32(v.as_slice()),
-            Self::BboneSegments(v) => TargetValues::I64(v.as_slice()),
+            Self::BboneSegments(v) => TargetValues::I32(v.as_slice()),
             Self::BboneX(v) => TargetValues::F32(v.as_slice()),
             Self::BboneZ(v) => TargetValues::F32(v.as_slice()),
             Self::BboneHandleUseScaleStart(v) => TargetValues::Bool(v.as_slice().as_flattened()),
@@ -629,7 +629,7 @@ impl BpyPropCollectionTarget for SetBoneTarget {
                 Ok(())
             },
             Self::BboneSegments(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetBoneTarget::BboneSegments: wrong value kind"));
                 };
                 *v = raw;
@@ -939,12 +939,12 @@ impl<'py> Bone<'py> {
         self.bound().setattr("tail_radius", v)
     }
     /// Number of subdivisions of bone (for B-Bones only).
-    pub fn get_bbone_segments(&self) -> PyResult<i64> {
+    pub fn get_bbone_segments(&self) -> PyResult<i32> {
         let x = self.bound().getattr("bbone_segments")?;
         x.extract()
     }
     /// Number of subdivisions of bone (for B-Bones only).
-    pub fn set_bbone_segments(&self, v: i64) -> PyResult<()> {
+    pub fn set_bbone_segments(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("bbone_segments", v)
     }
     /// Selects how the vertices are mapped to B-Bone segments based on their position.

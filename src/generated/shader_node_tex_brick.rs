@@ -38,21 +38,21 @@ impl<'py> ShaderNodeTexBrick<'py> {
         x.extract()
     }
     /// How often rows are offset. A value of 2 gives an even/uneven pattern of rows..
-    pub fn get_offset_frequency(&self) -> PyResult<i64> {
+    pub fn get_offset_frequency(&self) -> PyResult<i32> {
         let x = self.bound().getattr("offset_frequency")?;
         x.extract()
     }
     /// How often rows are offset. A value of 2 gives an even/uneven pattern of rows..
-    pub fn set_offset_frequency(&self, v: i64) -> PyResult<()> {
+    pub fn set_offset_frequency(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("offset_frequency", v)
     }
     /// How often rows consist of "squished" bricks.
-    pub fn get_squash_frequency(&self) -> PyResult<i64> {
+    pub fn get_squash_frequency(&self) -> PyResult<i32> {
         let x = self.bound().getattr("squash_frequency")?;
         x.extract()
     }
     /// How often rows consist of "squished" bricks.
-    pub fn set_squash_frequency(&self, v: i64) -> PyResult<()> {
+    pub fn set_squash_frequency(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("squash_frequency", v)
     }
     /// Determines the brick offset of the various rows.

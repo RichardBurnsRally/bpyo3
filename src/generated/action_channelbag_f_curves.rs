@@ -22,7 +22,7 @@ impl<'py> ActionChannelbagFCurves<'py> {
     pub fn new(
         &self,
         data_path: &str,
-        index: Option<i64>,
+        index: Option<i32>,
         group_name: Option<&str>,
     ) -> PyResult<(FCurve<'py>)>
     {
@@ -62,7 +62,7 @@ impl<'py> ActionChannelbagFCurves<'py> {
     pub fn ensure(
         &self,
         data_path: &str,
-        index: Option<i64>,
+        index: Option<i32>,
         group_name: Option<&str>,
     ) -> PyResult<(FCurve<'py>)>
     {
@@ -84,7 +84,7 @@ impl<'py> ActionChannelbagFCurves<'py> {
     pub fn find(
         &self,
         data_path: &str,
-        index: Option<i64>,
+        index: Option<i32>,
     ) -> PyResult<(Option<FCurve<'py>>)>
     {
         let py = self.bound().py();

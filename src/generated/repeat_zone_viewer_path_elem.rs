@@ -18,11 +18,11 @@ bpy_struct!(
 );
 impl<'py> IsViewerPathElem<'py> for RepeatZoneViewerPathElem<'py> {}
 impl<'py> RepeatZoneViewerPathElem<'py> {
-    pub fn get_repeat_output_node_id(&self) -> PyResult<i64> {
+    pub fn get_repeat_output_node_id(&self) -> PyResult<i32> {
         let x = self.bound().getattr("repeat_output_node_id")?;
         x.extract()
     }
-    pub fn set_repeat_output_node_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_repeat_output_node_id(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("repeat_output_node_id", v)
     }
 }

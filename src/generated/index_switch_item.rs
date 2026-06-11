@@ -14,7 +14,7 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetIndexSwitchItemTarget {
-    Identifier(Vec<i64>),
+    Identifier(Vec<i32>),
 }
 pub enum SetIndexSwitchItemTarget {
 }
@@ -30,13 +30,13 @@ impl BpyPropCollectionTarget for GetIndexSwitchItemTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Identifier(v) => TargetValues::I64(v.as_slice()),
+            Self::Identifier(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Identifier(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetIndexSwitchItemTarget::Identifier: wrong value kind"));
                 };
                 *v = raw;
@@ -62,7 +62,7 @@ bpy_struct!(
 );
 impl<'py> IndexSwitchItem<'py> {
     /// Consistent identifier used for the item.
-    pub fn get_identifier(&self) -> PyResult<i64> {
+    pub fn get_identifier(&self) -> PyResult<i32> {
         let x = self.bound().getattr("identifier")?;
         x.extract()
     }

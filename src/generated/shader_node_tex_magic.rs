@@ -38,12 +38,12 @@ impl<'py> ShaderNodeTexMagic<'py> {
         x.extract()
     }
     /// Level of detail in the added turbulent noise.
-    pub fn get_turbulence_depth(&self) -> PyResult<i64> {
+    pub fn get_turbulence_depth(&self) -> PyResult<i32> {
         let x = self.bound().getattr("turbulence_depth")?;
         x.extract()
     }
     /// Level of detail in the added turbulent noise.
-    pub fn set_turbulence_depth(&self, v: i64) -> PyResult<()> {
+    pub fn set_turbulence_depth(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("turbulence_depth", v)
     }
 }

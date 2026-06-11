@@ -22,8 +22,8 @@ impl<'py> BlendDataImages<'py> {
     pub fn new(
         &self,
         name: &str,
-        width: i64,
-        height: i64,
+        width: i32,
+        height: i32,
         alpha: Option<bool>,
         float_buffer: Option<bool>,
         stereo3d: Option<bool>,

@@ -37,12 +37,12 @@ impl<'py> NodeFrame<'py> {
         self.bound().setattr("shrink", v)
     }
     /// Font size to use for displaying the label.
-    pub fn get_label_size(&self) -> PyResult<i64> {
+    pub fn get_label_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("label_size")?;
         x.extract()
     }
     /// Font size to use for displaying the label.
-    pub fn set_label_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_label_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("label_size", v)
     }
 }

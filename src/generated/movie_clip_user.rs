@@ -19,12 +19,12 @@ bpy_struct!(
 );
 impl<'py> MovieClipUser<'py> {
     /// Current frame number in movie or image sequence.
-    pub fn get_frame_current(&self) -> PyResult<i64> {
+    pub fn get_frame_current(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_current")?;
         x.extract()
     }
     /// Current frame number in movie or image sequence.
-    pub fn set_frame_current(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_current(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_current", v)
     }
     /// Display preview using full resolution or different proxy resolutions.

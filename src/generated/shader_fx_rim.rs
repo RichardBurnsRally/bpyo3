@@ -20,12 +20,12 @@ bpy_struct!(
 impl<'py> IsShaderFx<'py> for ShaderFxRim<'py> {}
 impl<'py> ShaderFxRim<'py> {
     /// Offset of the rim.
-    pub fn get_offset(&self) -> PyResult<[i64; 2]> {
+    pub fn get_offset(&self) -> PyResult<[i32; 2]> {
         let x = self.bound().getattr("offset")?;
         x.extract()
     }
     /// Offset of the rim.
-    pub fn set_offset(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_offset(&self, v: [i32; 2]) -> PyResult<()> {
         self.bound().setattr("offset", v)
     }
     /// Color used for Rim.
@@ -56,21 +56,21 @@ impl<'py> ShaderFxRim<'py> {
         self.bound().setattr("mode", v)
     }
     /// Number of pixels for blurring rim (set to 0 to disable).
-    pub fn get_blur(&self) -> PyResult<[i64; 2]> {
+    pub fn get_blur(&self) -> PyResult<[i32; 2]> {
         let x = self.bound().getattr("blur")?;
         x.extract()
     }
     /// Number of pixels for blurring rim (set to 0 to disable).
-    pub fn set_blur(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_blur(&self, v: [i32; 2]) -> PyResult<()> {
         self.bound().setattr("blur", v)
     }
     /// Number of Blur Samples (zero, disable blur).
-    pub fn get_samples(&self) -> PyResult<i64> {
+    pub fn get_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("samples")?;
         x.extract()
     }
     /// Number of Blur Samples (zero, disable blur).
-    pub fn set_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("samples", v)
     }
 }

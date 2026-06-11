@@ -195,12 +195,12 @@ impl<'py> FluidFlowSettings<'py> {
         self.bound().setattr("use_inflow", v)
     }
     /// Number of additional samples to take between frames to improve quality of fast moving flows.
-    pub fn get_subframes(&self) -> PyResult<i64> {
+    pub fn get_subframes(&self) -> PyResult<i32> {
         let x = self.bound().getattr("subframes")?;
         x.extract()
     }
     /// Number of additional samples to take between frames to improve quality of fast moving flows.
-    pub fn set_subframes(&self, v: i64) -> PyResult<()> {
+    pub fn set_subframes(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("subframes", v)
     }
     /// Name of vertex group which determines surface emission rate.

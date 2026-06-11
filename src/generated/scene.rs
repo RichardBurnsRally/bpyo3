@@ -14,24 +14,24 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetSceneTarget {
-    FrameCurrent(Vec<i64>),
+    FrameCurrent(Vec<i32>),
     FrameSubframe(Vec<f32>),
     FrameFloat(Vec<f32>),
-    FrameStart(Vec<i64>),
-    FrameEnd(Vec<i64>),
-    FrameStep(Vec<i64>),
+    FrameStart(Vec<i32>),
+    FrameEnd(Vec<i32>),
+    FrameStep(Vec<i32>),
     TimeJumpDelta(Vec<f32>),
     FrameCurrentFinal(Vec<f32>),
     LockFrameSelectionToRange(Vec<bool>),
     UsePreviewRange(Vec<bool>),
-    FramePreviewStart(Vec<i64>),
-    FramePreviewEnd(Vec<i64>),
+    FramePreviewStart(Vec<i32>),
+    FramePreviewEnd(Vec<i32>),
     ShowSubframe(Vec<bool>),
     ShowKeysFromSelectedOnly(Vec<bool>),
     IsNlaTweakmode(Vec<bool>),
     UseCustomSimulationRange(Vec<bool>),
-    SimulationFrameStart(Vec<i64>),
-    SimulationFrameEnd(Vec<i64>),
+    SimulationFrameStart(Vec<i32>),
+    SimulationFrameEnd(Vec<i32>),
     UseNodes(Vec<bool>),
     Gravity(Vec<[f32; 3]>),
     UseGravity(Vec<bool>),
@@ -42,22 +42,22 @@ pub enum GetSceneTarget {
     AudioVolume(Vec<f32>),
 }
 pub enum SetSceneTarget {
-    FrameCurrent(Vec<i64>),
+    FrameCurrent(Vec<i32>),
     FrameSubframe(Vec<f32>),
     FrameFloat(Vec<f32>),
-    FrameStart(Vec<i64>),
-    FrameEnd(Vec<i64>),
-    FrameStep(Vec<i64>),
+    FrameStart(Vec<i32>),
+    FrameEnd(Vec<i32>),
+    FrameStep(Vec<i32>),
     TimeJumpDelta(Vec<f32>),
     LockFrameSelectionToRange(Vec<bool>),
     UsePreviewRange(Vec<bool>),
-    FramePreviewStart(Vec<i64>),
-    FramePreviewEnd(Vec<i64>),
+    FramePreviewStart(Vec<i32>),
+    FramePreviewEnd(Vec<i32>),
     ShowSubframe(Vec<bool>),
     ShowKeysFromSelectedOnly(Vec<bool>),
     UseCustomSimulationRange(Vec<bool>),
-    SimulationFrameStart(Vec<i64>),
-    SimulationFrameEnd(Vec<i64>),
+    SimulationFrameStart(Vec<i32>),
+    SimulationFrameEnd(Vec<i32>),
     UseNodes(Vec<bool>),
     Gravity(Vec<[f32; 3]>),
     UseGravity(Vec<bool>),
@@ -104,24 +104,24 @@ impl BpyPropCollectionTarget for GetSceneTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FrameCurrent(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameCurrent(v) => TargetValues::I32(v.as_slice()),
             Self::FrameSubframe(v) => TargetValues::F32(v.as_slice()),
             Self::FrameFloat(v) => TargetValues::F32(v.as_slice()),
-            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameEnd(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameStep(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameStep(v) => TargetValues::I32(v.as_slice()),
             Self::TimeJumpDelta(v) => TargetValues::F32(v.as_slice()),
             Self::FrameCurrentFinal(v) => TargetValues::F32(v.as_slice()),
             Self::LockFrameSelectionToRange(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePreviewRange(v) => TargetValues::Bool(v.as_slice()),
-            Self::FramePreviewStart(v) => TargetValues::I64(v.as_slice()),
-            Self::FramePreviewEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::FramePreviewStart(v) => TargetValues::I32(v.as_slice()),
+            Self::FramePreviewEnd(v) => TargetValues::I32(v.as_slice()),
             Self::ShowSubframe(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowKeysFromSelectedOnly(v) => TargetValues::Bool(v.as_slice()),
             Self::IsNlaTweakmode(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCustomSimulationRange(v) => TargetValues::Bool(v.as_slice()),
-            Self::SimulationFrameStart(v) => TargetValues::I64(v.as_slice()),
-            Self::SimulationFrameEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::SimulationFrameStart(v) => TargetValues::I32(v.as_slice()),
+            Self::SimulationFrameEnd(v) => TargetValues::I32(v.as_slice()),
             Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
             Self::Gravity(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::UseGravity(v) => TargetValues::Bool(v.as_slice()),
@@ -135,7 +135,7 @@ impl BpyPropCollectionTarget for GetSceneTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameCurrent(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSceneTarget::FrameCurrent: wrong value kind"));
                 };
                 *v = raw;
@@ -156,21 +156,21 @@ impl BpyPropCollectionTarget for GetSceneTarget {
                 Ok(())
             },
             Self::FrameStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSceneTarget::FrameStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSceneTarget::FrameEnd: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameStep(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSceneTarget::FrameStep: wrong value kind"));
                 };
                 *v = raw;
@@ -205,14 +205,14 @@ impl BpyPropCollectionTarget for GetSceneTarget {
                 Ok(())
             },
             Self::FramePreviewStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSceneTarget::FramePreviewStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FramePreviewEnd(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSceneTarget::FramePreviewEnd: wrong value kind"));
                 };
                 *v = raw;
@@ -247,14 +247,14 @@ impl BpyPropCollectionTarget for GetSceneTarget {
                 Ok(())
             },
             Self::SimulationFrameStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSceneTarget::SimulationFrameStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::SimulationFrameEnd(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSceneTarget::SimulationFrameEnd: wrong value kind"));
                 };
                 *v = raw;
@@ -350,22 +350,22 @@ impl BpyPropCollectionTarget for SetSceneTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FrameCurrent(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameCurrent(v) => TargetValues::I32(v.as_slice()),
             Self::FrameSubframe(v) => TargetValues::F32(v.as_slice()),
             Self::FrameFloat(v) => TargetValues::F32(v.as_slice()),
-            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameEnd(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameStep(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameStep(v) => TargetValues::I32(v.as_slice()),
             Self::TimeJumpDelta(v) => TargetValues::F32(v.as_slice()),
             Self::LockFrameSelectionToRange(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePreviewRange(v) => TargetValues::Bool(v.as_slice()),
-            Self::FramePreviewStart(v) => TargetValues::I64(v.as_slice()),
-            Self::FramePreviewEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::FramePreviewStart(v) => TargetValues::I32(v.as_slice()),
+            Self::FramePreviewEnd(v) => TargetValues::I32(v.as_slice()),
             Self::ShowSubframe(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowKeysFromSelectedOnly(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCustomSimulationRange(v) => TargetValues::Bool(v.as_slice()),
-            Self::SimulationFrameStart(v) => TargetValues::I64(v.as_slice()),
-            Self::SimulationFrameEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::SimulationFrameStart(v) => TargetValues::I32(v.as_slice()),
+            Self::SimulationFrameEnd(v) => TargetValues::I32(v.as_slice()),
             Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
             Self::Gravity(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::UseGravity(v) => TargetValues::Bool(v.as_slice()),
@@ -379,7 +379,7 @@ impl BpyPropCollectionTarget for SetSceneTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameCurrent(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSceneTarget::FrameCurrent: wrong value kind"));
                 };
                 *v = raw;
@@ -400,21 +400,21 @@ impl BpyPropCollectionTarget for SetSceneTarget {
                 Ok(())
             },
             Self::FrameStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSceneTarget::FrameStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSceneTarget::FrameEnd: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameStep(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSceneTarget::FrameStep: wrong value kind"));
                 };
                 *v = raw;
@@ -442,14 +442,14 @@ impl BpyPropCollectionTarget for SetSceneTarget {
                 Ok(())
             },
             Self::FramePreviewStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSceneTarget::FramePreviewStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FramePreviewEnd(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSceneTarget::FramePreviewEnd: wrong value kind"));
                 };
                 *v = raw;
@@ -477,14 +477,14 @@ impl BpyPropCollectionTarget for SetSceneTarget {
                 Ok(())
             },
             Self::SimulationFrameStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSceneTarget::SimulationFrameStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::SimulationFrameEnd(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSceneTarget::SimulationFrameEnd: wrong value kind"));
                 };
                 *v = raw;
@@ -588,12 +588,12 @@ impl<'py> Scene<'py> {
         x.extract()
     }
     /// Current frame, to update animation data from Python frame_set() instead.
-    pub fn get_frame_current(&self) -> PyResult<i64> {
+    pub fn get_frame_current(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_current")?;
         x.extract()
     }
     /// Current frame, to update animation data from Python frame_set() instead.
-    pub fn set_frame_current(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_current(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_current", v)
     }
     pub fn get_frame_subframe(&self) -> PyResult<f32> {
@@ -611,30 +611,30 @@ impl<'py> Scene<'py> {
         self.bound().setattr("frame_float", v)
     }
     /// First frame of the playback/rendering range.
-    pub fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
     /// First frame of the playback/rendering range.
-    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
     /// Final frame of the playback/rendering range.
-    pub fn get_frame_end(&self) -> PyResult<i64> {
+    pub fn get_frame_end(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
     /// Final frame of the playback/rendering range.
-    pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_end(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
     /// Number of frames to skip forward while rendering/playing back each frame.
-    pub fn get_frame_step(&self) -> PyResult<i64> {
+    pub fn get_frame_step(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_step")?;
         x.extract()
     }
     /// Number of frames to skip forward while rendering/playing back each frame.
-    pub fn set_frame_step(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_step(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_step", v)
     }
     /// Which unit to use for time jumps in the timeline.
@@ -679,21 +679,21 @@ impl<'py> Scene<'py> {
         self.bound().setattr("use_preview_range", v)
     }
     /// Alternative start frame for UI playback.
-    pub fn get_frame_preview_start(&self) -> PyResult<i64> {
+    pub fn get_frame_preview_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_preview_start")?;
         x.extract()
     }
     /// Alternative start frame for UI playback.
-    pub fn set_frame_preview_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_preview_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_preview_start", v)
     }
     /// Alternative end frame for UI playback.
-    pub fn get_frame_preview_end(&self) -> PyResult<i64> {
+    pub fn get_frame_preview_end(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_preview_end")?;
         x.extract()
     }
     /// Alternative end frame for UI playback.
-    pub fn set_frame_preview_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_preview_end(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_preview_end", v)
     }
     /// Display and allow setting fractional frame values for the current frame.
@@ -746,21 +746,21 @@ impl<'py> Scene<'py> {
         self.bound().setattr("use_custom_simulation_range", v)
     }
     /// Frame at which simulations start.
-    pub fn get_simulation_frame_start(&self) -> PyResult<i64> {
+    pub fn get_simulation_frame_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("simulation_frame_start")?;
         x.extract()
     }
     /// Frame at which simulations start.
-    pub fn set_simulation_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_simulation_frame_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("simulation_frame_start", v)
     }
     /// Frame at which simulations end.
-    pub fn get_simulation_frame_end(&self) -> PyResult<i64> {
+    pub fn get_simulation_frame_end(&self) -> PyResult<i32> {
         let x = self.bound().getattr("simulation_frame_end")?;
         x.extract()
     }
     /// Frame at which simulations end.
-    pub fn set_simulation_frame_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_simulation_frame_end(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("simulation_frame_end", v)
     }
     /// How to sync playback.
@@ -1066,7 +1066,7 @@ impl<'py> Scene<'py> {
     /// Set scene frame updating all objects and view layers immediately.
     pub fn frame_set(
         &self,
-        frame: i64,
+        frame: i32,
         subframe: Option<f32>,
     ) -> PyResult<()>
     {
@@ -1101,7 +1101,7 @@ impl<'py> Scene<'py> {
         origin: [f32; 3],
         direction: [f32; 3],
         distance: Option<f32>,
-    ) -> PyResult<(bool, [f32; 3], [f32; 3], i64, Object<'py>, [[f32; 4]; 4])>
+    ) -> PyResult<(bool, [f32; 3], [f32; 3], i32, Object<'py>, [[f32; 4]; 4])>
     {
         let py = self.bound().py();
         let args = (

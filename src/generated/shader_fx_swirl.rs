@@ -20,12 +20,12 @@ bpy_struct!(
 impl<'py> IsShaderFx<'py> for ShaderFxSwirl<'py> {}
 impl<'py> ShaderFxSwirl<'py> {
     /// Radius to apply.
-    pub fn get_radius(&self) -> PyResult<i64> {
+    pub fn get_radius(&self) -> PyResult<i32> {
         let x = self.bound().getattr("radius")?;
         x.extract()
     }
     /// Radius to apply.
-    pub fn set_radius(&self, v: i64) -> PyResult<()> {
+    pub fn set_radius(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("radius", v)
     }
     /// Angle of rotation.

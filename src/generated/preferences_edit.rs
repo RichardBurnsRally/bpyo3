@@ -64,21 +64,21 @@ impl<'py> PreferencesEdit<'py> {
         self.bound().setattr("use_text_edit_auto_close", v)
     }
     /// Number of undo steps available (smaller values conserve memory).
-    pub fn get_undo_steps(&self) -> PyResult<i64> {
+    pub fn get_undo_steps(&self) -> PyResult<i32> {
         let x = self.bound().getattr("undo_steps")?;
         x.extract()
     }
     /// Number of undo steps available (smaller values conserve memory).
-    pub fn set_undo_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_undo_steps(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("undo_steps", v)
     }
     /// Maximum memory usage in megabytes (0 means unlimited).
-    pub fn get_undo_memory_limit(&self) -> PyResult<i64> {
+    pub fn get_undo_memory_limit(&self) -> PyResult<i32> {
         let x = self.bound().getattr("undo_memory_limit")?;
         x.extract()
     }
     /// Maximum memory usage in megabytes (0 means unlimited).
-    pub fn set_undo_memory_limit(&self, v: i64) -> PyResult<()> {
+    pub fn set_undo_memory_limit(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("undo_memory_limit", v)
     }
     /// Global undo works by keeping a full copy of the file itself in memory, so takes extra memory.
@@ -244,30 +244,30 @@ impl<'py> PreferencesEdit<'py> {
         self.bound().setattr("use_fcurve_high_quality_drawing", v)
     }
     /// Pixels moved by mouse per axis when drawing stroke.
-    pub fn get_grease_pencil_manhattan_distance(&self) -> PyResult<i64> {
+    pub fn get_grease_pencil_manhattan_distance(&self) -> PyResult<i32> {
         let x = self.bound().getattr("grease_pencil_manhattan_distance")?;
         x.extract()
     }
     /// Pixels moved by mouse per axis when drawing stroke.
-    pub fn set_grease_pencil_manhattan_distance(&self, v: i64) -> PyResult<()> {
+    pub fn set_grease_pencil_manhattan_distance(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("grease_pencil_manhattan_distance", v)
     }
     /// Distance moved by mouse when drawing stroke to include.
-    pub fn get_grease_pencil_euclidean_distance(&self) -> PyResult<i64> {
+    pub fn get_grease_pencil_euclidean_distance(&self) -> PyResult<i32> {
         let x = self.bound().getattr("grease_pencil_euclidean_distance")?;
         x.extract()
     }
     /// Distance moved by mouse when drawing stroke to include.
-    pub fn set_grease_pencil_euclidean_distance(&self, v: i64) -> PyResult<()> {
+    pub fn set_grease_pencil_euclidean_distance(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("grease_pencil_euclidean_distance", v)
     }
     /// Radius of eraser 'brush'.
-    pub fn get_grease_pencil_eraser_radius(&self) -> PyResult<i64> {
+    pub fn get_grease_pencil_eraser_radius(&self) -> PyResult<i32> {
         let x = self.bound().getattr("grease_pencil_eraser_radius")?;
         x.extract()
     }
     /// Radius of eraser 'brush'.
-    pub fn set_grease_pencil_eraser_radius(&self, v: i64) -> PyResult<()> {
+    pub fn set_grease_pencil_eraser_radius(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("grease_pencil_eraser_radius", v)
     }
     /// Color of new annotation layers.
@@ -478,21 +478,21 @@ impl<'py> PreferencesEdit<'py> {
         self.bound().setattr("node_use_insert_offset", v)
     }
     /// Minimum distance between nodes for Auto-offsetting nodes.
-    pub fn get_node_margin(&self) -> PyResult<i64> {
+    pub fn get_node_margin(&self) -> PyResult<i32> {
         let x = self.bound().getattr("node_margin")?;
         x.extract()
     }
     /// Minimum distance between nodes for Auto-offsetting nodes.
-    pub fn set_node_margin(&self, v: i64) -> PyResult<()> {
+    pub fn set_node_margin(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("node_margin", v)
     }
     /// Resolution used for Shader node previews (should be changed for performance convenience).
-    pub fn get_node_preview_resolution(&self) -> PyResult<i64> {
+    pub fn get_node_preview_resolution(&self) -> PyResult<i32> {
         let x = self.bound().getattr("node_preview_resolution")?;
         x.extract()
     }
     /// Resolution used for Shader node previews (should be changed for performance convenience).
-    pub fn set_node_preview_resolution(&self, v: i64) -> PyResult<()> {
+    pub fn set_node_preview_resolution(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("node_preview_resolution", v)
     }
     /// Place the cursor without 'jumping' to the new location (when lock-to-cursor is used).

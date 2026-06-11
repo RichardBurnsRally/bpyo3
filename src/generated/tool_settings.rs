@@ -480,12 +480,12 @@ impl<'py> ToolSettings<'py> {
         self.bound().setattr("snap_elements_individual", v)
     }
     /// Number of steps to break transformation into for face nearest snapping.
-    pub fn get_snap_face_nearest_steps(&self) -> PyResult<i64> {
+    pub fn get_snap_face_nearest_steps(&self) -> PyResult<i32> {
         let x = self.bound().getattr("snap_face_nearest_steps")?;
         x.extract()
     }
     /// Number of steps to break transformation into for face nearest snapping.
-    pub fn set_snap_face_nearest_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_snap_face_nearest_steps(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("snap_face_nearest_steps", v)
     }
     /// Snap only to target that source was initially near ("Face Nearest" only).
@@ -561,30 +561,30 @@ impl<'py> ToolSettings<'py> {
         self.bound().setattr("snap_playhead_element", v)
     }
     /// At which interval to snap to frames.
-    pub fn get_snap_playhead_frame_step(&self) -> PyResult<i64> {
+    pub fn get_snap_playhead_frame_step(&self) -> PyResult<i32> {
         let x = self.bound().getattr("snap_playhead_frame_step")?;
         x.extract()
     }
     /// At which interval to snap to frames.
-    pub fn set_snap_playhead_frame_step(&self, v: i64) -> PyResult<()> {
+    pub fn set_snap_playhead_frame_step(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("snap_playhead_frame_step", v)
     }
     /// At which interval to snap to seconds.
-    pub fn get_snap_playhead_second_step(&self) -> PyResult<i64> {
+    pub fn get_snap_playhead_second_step(&self) -> PyResult<i32> {
         let x = self.bound().getattr("snap_playhead_second_step")?;
         x.extract()
     }
     /// At which interval to snap to seconds.
-    pub fn set_snap_playhead_second_step(&self, v: i64) -> PyResult<()> {
+    pub fn set_snap_playhead_second_step(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("snap_playhead_second_step", v)
     }
     /// Maximum distance for snapping in pixels.
-    pub fn get_playhead_snap_distance(&self) -> PyResult<i64> {
+    pub fn get_playhead_snap_distance(&self) -> PyResult<i32> {
         let x = self.bound().getattr("playhead_snap_distance")?;
         x.extract()
     }
     /// Maximum distance for snapping in pixels.
-    pub fn set_playhead_snap_distance(&self, v: i64) -> PyResult<()> {
+    pub fn set_playhead_snap_distance(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("playhead_snap_distance", v)
     }
     /// Type of element to snap to.
@@ -929,12 +929,12 @@ impl<'py> ToolSettings<'py> {
         self.bound().setattr("use_annotation_project_only_selected", v)
     }
     /// Thickness of annotation strokes.
-    pub fn get_annotation_thickness(&self) -> PyResult<i64> {
+    pub fn get_annotation_thickness(&self) -> PyResult<i32> {
         let x = self.bound().getattr("annotation_thickness")?;
         x.extract()
     }
     /// Thickness of annotation strokes.
-    pub fn set_annotation_thickness(&self, v: i64) -> PyResult<()> {
+    pub fn set_annotation_thickness(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("annotation_thickness", v)
     }
     /// Automatic keyframe insertion for objects, bones and masks.

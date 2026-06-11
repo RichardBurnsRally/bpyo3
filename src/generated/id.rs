@@ -14,9 +14,9 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetIDTarget {
-    SessionUid(Vec<i64>),
+    SessionUid(Vec<i32>),
     IsEvaluated(Vec<bool>),
-    Users(Vec<i64>),
+    Users(Vec<i32>),
     UseFakeUser(Vec<bool>),
     UseExtraUser(Vec<bool>),
     IsEmbeddedData(Vec<bool>),
@@ -56,9 +56,9 @@ impl BpyPropCollectionTarget for GetIDTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::SessionUid(v) => TargetValues::I64(v.as_slice()),
+            Self::SessionUid(v) => TargetValues::I32(v.as_slice()),
             Self::IsEvaluated(v) => TargetValues::Bool(v.as_slice()),
-            Self::Users(v) => TargetValues::I64(v.as_slice()),
+            Self::Users(v) => TargetValues::I32(v.as_slice()),
             Self::UseFakeUser(v) => TargetValues::Bool(v.as_slice()),
             Self::UseExtraUser(v) => TargetValues::Bool(v.as_slice()),
             Self::IsEmbeddedData(v) => TargetValues::Bool(v.as_slice()),
@@ -73,7 +73,7 @@ impl BpyPropCollectionTarget for GetIDTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::SessionUid(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetIDTarget::SessionUid: wrong value kind"));
                 };
                 *v = raw;
@@ -87,7 +87,7 @@ impl BpyPropCollectionTarget for GetIDTarget {
                 Ok(())
             },
             Self::Users(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetIDTarget::Users: wrong value kind"));
                 };
                 *v = raw;
@@ -237,7 +237,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         x.extract()
     }
     /// A session-wide unique identifier for the data block that remains the same across renames and internal reallocations, unchanged when reloading the file.
-    fn get_session_uid(&self) -> PyResult<i64> {
+    fn get_session_uid(&self) -> PyResult<i32> {
         let x = self.bound().getattr("session_uid")?;
         x.extract()
     }
@@ -255,7 +255,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         x.extract()
     }
     /// Number of times this data-block is referenced.
-    fn get_users(&self) -> PyResult<i64> {
+    fn get_users(&self) -> PyResult<i32> {
         let x = self.bound().getattr("users")?;
         x.extract()
     }
@@ -548,7 +548,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
     fn user_of_id<T0>(
         &self,
         id: &T0,
-    ) -> PyResult<(i64)>
+    ) -> PyResult<(i32)>
     where
         T0: IsID<'py>,
     {

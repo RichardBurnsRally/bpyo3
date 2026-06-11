@@ -97,11 +97,11 @@ impl<'py> RBRSceneSettings<'py> {
     pub fn set_active_tint_set(&self, v: DummyNullItems) -> PyResult<()> {
         self.bound().setattr("active_tint_set", v)
     }
-    pub fn get_active_tint_set_int(&self) -> PyResult<i64> {
+    pub fn get_active_tint_set_int(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_tint_set_int")?;
         x.extract()
     }
-    pub fn set_active_tint_set_int(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_tint_set_int(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_tint_set_int", v)
     }
     pub fn get_active_surface_type(&self) -> PyResult<DummyNullItems> {
@@ -134,22 +134,22 @@ impl<'py> RBRSceneSettings<'py> {
         let x = self.bound().getattr("world_weathers_overcast")?;
         x.extract()
     }
-    pub fn get_active_world_weather(&self) -> PyResult<i64> {
+    pub fn get_active_world_weather(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_world_weather")?;
         x.extract()
     }
-    pub fn set_active_world_weather(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_world_weather(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_world_weather", v)
     }
     pub fn get_container_objects(&self) -> PyResult<BpyPropCollection<'py, RBRContainerObject<'py>>> {
         let x = self.bound().getattr("container_objects")?;
         x.extract()
     }
-    pub fn get_active_container_object(&self) -> PyResult<i64> {
+    pub fn get_active_container_object(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_container_object")?;
         x.extract()
     }
-    pub fn set_active_container_object(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_container_object(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_container_object", v)
     }
     pub fn get_export_to(&self) -> PyResult<String> {
@@ -160,12 +160,12 @@ impl<'py> RBRSceneSettings<'py> {
         self.bound().setattr("export_to", v)
     }
     /// Track number (e.g. 71 for rally school).
-    pub fn get_track_id(&self) -> PyResult<i64> {
+    pub fn get_track_id(&self) -> PyResult<i32> {
         let x = self.bound().getattr("track_id")?;
         x.extract()
     }
     /// Track number (e.g. 71 for rally school).
-    pub fn set_track_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_track_id(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("track_id", v)
     }
     /// Track name (e.g. Rally School).

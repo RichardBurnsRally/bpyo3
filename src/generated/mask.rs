@@ -14,14 +14,14 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetMaskTarget {
-    ActiveLayerIndex(Vec<i64>),
-    FrameStart(Vec<i64>),
-    FrameEnd(Vec<i64>),
+    ActiveLayerIndex(Vec<i32>),
+    FrameStart(Vec<i32>),
+    FrameEnd(Vec<i32>),
 }
 pub enum SetMaskTarget {
-    ActiveLayerIndex(Vec<i64>),
-    FrameStart(Vec<i64>),
-    FrameEnd(Vec<i64>),
+    ActiveLayerIndex(Vec<i32>),
+    FrameStart(Vec<i32>),
+    FrameEnd(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for Mask<'py> {
     type GetTarget = GetMaskTarget;
@@ -37,29 +37,29 @@ impl BpyPropCollectionTarget for GetMaskTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ActiveLayerIndex(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveLayerIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ActiveLayerIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMaskTarget::ActiveLayerIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMaskTarget::FrameStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMaskTarget::FrameEnd: wrong value kind"));
                 };
                 *v = raw;
@@ -78,29 +78,29 @@ impl BpyPropCollectionTarget for SetMaskTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ActiveLayerIndex(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveLayerIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ActiveLayerIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetMaskTarget::ActiveLayerIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetMaskTarget::FrameStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetMaskTarget::FrameEnd: wrong value kind"));
                 };
                 *v = raw;
@@ -122,30 +122,30 @@ impl<'py> Mask<'py> {
         x.extract()
     }
     /// Index of active layer in list of all mask's layers.
-    pub fn get_active_layer_index(&self) -> PyResult<i64> {
+    pub fn get_active_layer_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_layer_index")?;
         x.extract()
     }
     /// Index of active layer in list of all mask's layers.
-    pub fn set_active_layer_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_layer_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_layer_index", v)
     }
     /// First frame of the mask (used for sequencer).
-    pub fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
     /// First frame of the mask (used for sequencer).
-    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
     /// Final frame of the mask (used for sequencer).
-    pub fn get_frame_end(&self) -> PyResult<i64> {
+    pub fn get_frame_end(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
     /// Final frame of the mask (used for sequencer).
-    pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_end(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
     /// Animation data for this data-block.

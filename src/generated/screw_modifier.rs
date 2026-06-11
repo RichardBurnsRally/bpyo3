@@ -29,30 +29,30 @@ impl<'py> ScrewModifier<'py> {
         self.bound().setattr("object", v)
     }
     /// Number of steps in the revolution.
-    pub fn get_steps(&self) -> PyResult<i64> {
+    pub fn get_steps(&self) -> PyResult<i32> {
         let x = self.bound().getattr("steps")?;
         x.extract()
     }
     /// Number of steps in the revolution.
-    pub fn set_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_steps(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("steps", v)
     }
     /// Number of steps in the revolution.
-    pub fn get_render_steps(&self) -> PyResult<i64> {
+    pub fn get_render_steps(&self) -> PyResult<i32> {
         let x = self.bound().getattr("render_steps")?;
         x.extract()
     }
     /// Number of steps in the revolution.
-    pub fn set_render_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_render_steps(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("render_steps", v)
     }
     /// Number of times to apply the screw operation.
-    pub fn get_iterations(&self) -> PyResult<i64> {
+    pub fn get_iterations(&self) -> PyResult<i32> {
         let x = self.bound().getattr("iterations")?;
         x.extract()
     }
     /// Number of times to apply the screw operation.
-    pub fn set_iterations(&self, v: i64) -> PyResult<()> {
+    pub fn set_iterations(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("iterations", v)
     }
     /// Screw axis.

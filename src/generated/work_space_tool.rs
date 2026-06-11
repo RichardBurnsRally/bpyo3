@@ -14,7 +14,7 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetWorkSpaceToolTarget {
-    Index(Vec<i64>),
+    Index(Vec<i32>),
     UsePaintCanvas(Vec<bool>),
     HasDatablock(Vec<bool>),
     UseBrushes(Vec<bool>),
@@ -36,7 +36,7 @@ impl BpyPropCollectionTarget for GetWorkSpaceToolTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Index(v) => TargetValues::I64(v.as_slice()),
+            Self::Index(v) => TargetValues::I32(v.as_slice()),
             Self::UsePaintCanvas(v) => TargetValues::Bool(v.as_slice()),
             Self::HasDatablock(v) => TargetValues::Bool(v.as_slice()),
             Self::UseBrushes(v) => TargetValues::Bool(v.as_slice()),
@@ -45,7 +45,7 @@ impl BpyPropCollectionTarget for GetWorkSpaceToolTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Index(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetWorkSpaceToolTarget::Index: wrong value kind"));
                 };
                 *v = raw;
@@ -105,7 +105,7 @@ impl<'py> WorkSpaceTool<'py> {
     pub fn set_idname_fallback(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("idname_fallback", v)
     }
-    pub fn get_index(&self) -> PyResult<i64> {
+    pub fn get_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }
@@ -149,7 +149,7 @@ impl<'py> WorkSpaceTool<'py> {
         brush_type: Option<DummyNullItems>,
         data_block: Option<&str>,
         operator: Option<&str>,
-        index: Option<i64>,
+        index: Option<i32>,
         options: Option<HashSet<WorkSpaceToolSetupOptions>>,
         idname_fallback: Option<&str>,
         keymap_fallback: Option<&str>,

@@ -116,12 +116,12 @@ impl<'py> SpaceSequenceEditor<'py> {
         self.bound().setattr("show_markers", v)
     }
     /// Preview all channels less than or equal to this value. 0 shows every channel, and negative values climb that many meta-strip levels if applicable, showing every channel there..
-    pub fn get_display_channel(&self) -> PyResult<i64> {
+    pub fn get_display_channel(&self) -> PyResult<i32> {
         let x = self.bound().getattr("display_channel")?;
         x.extract()
     }
     /// Preview all channels less than or equal to this value. 0 shows every channel, and negative values climb that many meta-strip levels if applicable, showing every channel there..
-    pub fn set_display_channel(&self, v: i64) -> PyResult<()> {
+    pub fn set_display_channel(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("display_channel", v)
     }
     /// Channels of the preview to display.
@@ -143,12 +143,12 @@ impl<'py> SpaceSequenceEditor<'py> {
         self.bound().setattr("use_zoom_to_fit", v)
     }
     /// Show overexposed areas with zebra stripes.
-    pub fn get_show_overexposed(&self) -> PyResult<i64> {
+    pub fn get_show_overexposed(&self) -> PyResult<i32> {
         let x = self.bound().getattr("show_overexposed")?;
         x.extract()
     }
     /// Show overexposed areas with zebra stripes.
-    pub fn set_show_overexposed(&self, v: i64) -> PyResult<()> {
+    pub fn set_show_overexposed(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("show_overexposed", v)
     }
     /// Display preview using full resolution or different proxy resolutions.

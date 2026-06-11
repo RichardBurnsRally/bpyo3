@@ -215,12 +215,12 @@ impl<'py> FieldSettings<'py> {
         self.bound().setattr("noise", v)
     }
     /// Seed of the noise.
-    pub fn get_seed(&self) -> PyResult<i64> {
+    pub fn get_seed(&self) -> PyResult<i32> {
         let x = self.bound().getattr("seed")?;
         x.extract()
     }
     /// Seed of the noise.
-    pub fn set_seed(&self, v: i64) -> PyResult<()> {
+    pub fn set_seed(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("seed", v)
     }
     /// Use a minimum distance for the field's falloff.

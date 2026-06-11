@@ -65,12 +65,12 @@ impl<'py> ActionConstraint<'py> {
         self.bound().setattr("action", v)
     }
     /// A number that identifies which sub-set of the Action is considered to be for this Action Constraint.
-    pub fn get_action_slot_handle(&self) -> PyResult<i64> {
+    pub fn get_action_slot_handle(&self) -> PyResult<i32> {
         let x = self.bound().getattr("action_slot_handle")?;
         x.extract()
     }
     /// A number that identifies which sub-set of the Action is considered to be for this Action Constraint.
-    pub fn set_action_slot_handle(&self, v: i64) -> PyResult<()> {
+    pub fn set_action_slot_handle(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("action_slot_handle", v)
     }
     /// The identifier of the most recently assigned action slot. The slot identifies which sub-set of the Action is considered to be for this constraint, and its identifier is used to find the right slot when assigning an Action..
@@ -106,21 +106,21 @@ impl<'py> ActionConstraint<'py> {
         self.bound().setattr("use_bone_object_action", v)
     }
     /// First frame of the Action to use.
-    pub fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
     /// First frame of the Action to use.
-    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
     /// Last frame of the Action to use.
-    pub fn get_frame_end(&self) -> PyResult<i64> {
+    pub fn get_frame_end(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
     /// Last frame of the Action to use.
-    pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_end(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
     /// Maximum value for target channel range.

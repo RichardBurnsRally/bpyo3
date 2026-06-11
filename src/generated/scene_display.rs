@@ -64,12 +64,12 @@ impl<'py> SceneDisplay<'py> {
         self.bound().setattr("matcap_ssao_attenuation", v)
     }
     /// Number of samples.
-    pub fn get_matcap_ssao_samples(&self) -> PyResult<i64> {
+    pub fn get_matcap_ssao_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("matcap_ssao_samples")?;
         x.extract()
     }
     /// Number of samples.
-    pub fn set_matcap_ssao_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_matcap_ssao_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("matcap_ssao_samples", v)
     }
     /// Method of anti-aliasing when rendering final image.

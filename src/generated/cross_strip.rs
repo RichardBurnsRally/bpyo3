@@ -20,7 +20,7 @@ bpy_struct!(
 impl<'py> IsEffectStrip<'py> for CrossStrip<'py> {}
 impl<'py> IsStrip<'py> for CrossStrip<'py> {}
 impl<'py> CrossStrip<'py> {
-    pub fn get_input_count(&self) -> PyResult<i64> {
+    pub fn get_input_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("input_count")?;
         x.extract()
     }

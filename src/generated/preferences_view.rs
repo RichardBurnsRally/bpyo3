@@ -28,12 +28,12 @@ impl<'py> PreferencesView<'py> {
         self.bound().setattr("ui_scale", v)
     }
     /// Size of the padding around each editor..
-    pub fn get_border_width(&self) -> PyResult<i64> {
+    pub fn get_border_width(&self) -> PyResult<i32> {
         let x = self.bound().getattr("border_width")?;
         x.extract()
     }
     /// Size of the padding around each editor..
-    pub fn set_border_width(&self, v: i64) -> PyResult<()> {
+    pub fn set_border_width(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("border_width", v)
     }
     /// Changes the thickness of widget outlines, lines and dots in the interface.
@@ -127,12 +127,12 @@ impl<'py> PreferencesView<'py> {
         self.bound().setattr("show_playback_fps", v)
     }
     /// The number of frames to use for calculating FPS average. Zero to calculate this automatically, where the number of samples matches the target FPS..
-    pub fn get_playback_fps_samples(&self) -> PyResult<i64> {
+    pub fn get_playback_fps_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("playback_fps_samples")?;
         x.extract()
     }
     /// The number of frames to use for calculating FPS average. Zero to calculate this automatically, where the number of samples matches the target FPS..
-    pub fn set_playback_fps_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_playback_fps_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("playback_fps_samples", v)
     }
     /// Enable a fresnel effect on edit mesh overlays. It improves shape readability of very dense meshes, but increases eye fatigue when modeling lower poly.
@@ -207,21 +207,21 @@ impl<'py> PreferencesView<'py> {
         self.bound().setattr("menu_close_leave", v)
     }
     /// Time delay in 1/10 seconds before automatically opening top level menus.
-    pub fn get_open_toplevel_delay(&self) -> PyResult<i64> {
+    pub fn get_open_toplevel_delay(&self) -> PyResult<i32> {
         let x = self.bound().getattr("open_toplevel_delay")?;
         x.extract()
     }
     /// Time delay in 1/10 seconds before automatically opening top level menus.
-    pub fn set_open_toplevel_delay(&self, v: i64) -> PyResult<()> {
+    pub fn set_open_toplevel_delay(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("open_toplevel_delay", v)
     }
     /// Time delay in 1/10 seconds before automatically opening sub level menus.
-    pub fn get_open_sublevel_delay(&self) -> PyResult<i64> {
+    pub fn get_open_sublevel_delay(&self) -> PyResult<i32> {
         let x = self.bound().getattr("open_sublevel_delay")?;
         x.extract()
     }
     /// Time delay in 1/10 seconds before automatically opening sub level menus.
-    pub fn set_open_sublevel_delay(&self, v: i64) -> PyResult<()> {
+    pub fn set_open_sublevel_delay(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("open_sublevel_delay", v)
     }
     /// Different styles of displaying the color picker widget.
@@ -234,57 +234,57 @@ impl<'py> PreferencesView<'py> {
         self.bound().setattr("color_picker_type", v)
     }
     /// Pie menus will use the initial mouse position as center for this amount of time (in 1/100ths of sec).
-    pub fn get_pie_initial_timeout(&self) -> PyResult<i64> {
+    pub fn get_pie_initial_timeout(&self) -> PyResult<i32> {
         let x = self.bound().getattr("pie_initial_timeout")?;
         x.extract()
     }
     /// Pie menus will use the initial mouse position as center for this amount of time (in 1/100ths of sec).
-    pub fn set_pie_initial_timeout(&self, v: i64) -> PyResult<()> {
+    pub fn set_pie_initial_timeout(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("pie_initial_timeout", v)
     }
     /// Pie menu button held longer than this will dismiss menu on release (in 1/100ths of sec).
-    pub fn get_pie_tap_timeout(&self) -> PyResult<i64> {
+    pub fn get_pie_tap_timeout(&self) -> PyResult<i32> {
         let x = self.bound().getattr("pie_tap_timeout")?;
         x.extract()
     }
     /// Pie menu button held longer than this will dismiss menu on release (in 1/100ths of sec).
-    pub fn set_pie_tap_timeout(&self, v: i64) -> PyResult<()> {
+    pub fn set_pie_tap_timeout(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("pie_tap_timeout", v)
     }
     /// Time needed to fully animate the pie to unfolded state (in 1/100ths of sec).
-    pub fn get_pie_animation_timeout(&self) -> PyResult<i64> {
+    pub fn get_pie_animation_timeout(&self) -> PyResult<i32> {
         let x = self.bound().getattr("pie_animation_timeout")?;
         x.extract()
     }
     /// Time needed to fully animate the pie to unfolded state (in 1/100ths of sec).
-    pub fn set_pie_animation_timeout(&self, v: i64) -> PyResult<()> {
+    pub fn set_pie_animation_timeout(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("pie_animation_timeout", v)
     }
     /// Pie menu size in pixels.
-    pub fn get_pie_menu_radius(&self) -> PyResult<i64> {
+    pub fn get_pie_menu_radius(&self) -> PyResult<i32> {
         let x = self.bound().getattr("pie_menu_radius")?;
         x.extract()
     }
     /// Pie menu size in pixels.
-    pub fn set_pie_menu_radius(&self, v: i64) -> PyResult<()> {
+    pub fn set_pie_menu_radius(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("pie_menu_radius", v)
     }
     /// Distance from center needed before a selection can be made.
-    pub fn get_pie_menu_threshold(&self) -> PyResult<i64> {
+    pub fn get_pie_menu_threshold(&self) -> PyResult<i32> {
         let x = self.bound().getattr("pie_menu_threshold")?;
         x.extract()
     }
     /// Distance from center needed before a selection can be made.
-    pub fn set_pie_menu_threshold(&self, v: i64) -> PyResult<()> {
+    pub fn set_pie_menu_threshold(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("pie_menu_threshold", v)
     }
     /// Distance threshold after which selection is made (zero to disable).
-    pub fn get_pie_menu_confirm(&self) -> PyResult<i64> {
+    pub fn get_pie_menu_confirm(&self) -> PyResult<i32> {
         let x = self.bound().getattr("pie_menu_confirm")?;
         x.extract()
     }
     /// Distance threshold after which selection is made (zero to disable).
-    pub fn set_pie_menu_confirm(&self, v: i64) -> PyResult<()> {
+    pub fn set_pie_menu_confirm(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("pie_menu_confirm", v)
     }
     /// Ask for confirmation when quitting with unsaved changes.
@@ -360,30 +360,30 @@ impl<'py> PreferencesView<'py> {
         self.bound().setattr("mini_axis_type", v)
     }
     /// The axes icon's size.
-    pub fn get_mini_axis_size(&self) -> PyResult<i64> {
+    pub fn get_mini_axis_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("mini_axis_size")?;
         x.extract()
     }
     /// The axes icon's size.
-    pub fn set_mini_axis_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_mini_axis_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("mini_axis_size", v)
     }
     /// Brightness of the icon.
-    pub fn get_mini_axis_brightness(&self) -> PyResult<i64> {
+    pub fn get_mini_axis_brightness(&self) -> PyResult<i32> {
         let x = self.bound().getattr("mini_axis_brightness")?;
         x.extract()
     }
     /// Brightness of the icon.
-    pub fn set_mini_axis_brightness(&self, v: i64) -> PyResult<()> {
+    pub fn set_mini_axis_brightness(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("mini_axis_brightness", v)
     }
     /// Time to animate the view in milliseconds, zero to disable.
-    pub fn get_smooth_view(&self) -> PyResult<i64> {
+    pub fn get_smooth_view(&self) -> PyResult<i32> {
         let x = self.bound().getattr("smooth_view")?;
         x.extract()
     }
     /// Time to animate the view in milliseconds, zero to disable.
-    pub fn set_smooth_view(&self, v: i64) -> PyResult<()> {
+    pub fn set_smooth_view(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("smooth_view", v)
     }
     /// Rotation step for numerical pad keys (2 4 6 8).
@@ -405,39 +405,39 @@ impl<'py> PreferencesView<'py> {
         self.bound().setattr("show_gizmo", v)
     }
     /// Diameter of the gizmo.
-    pub fn get_gizmo_size(&self) -> PyResult<i64> {
+    pub fn get_gizmo_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("gizmo_size")?;
         x.extract()
     }
     /// Diameter of the gizmo.
-    pub fn set_gizmo_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_gizmo_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("gizmo_size", v)
     }
     /// The Navigate Gizmo size.
-    pub fn get_gizmo_size_navigate_v3d(&self) -> PyResult<i64> {
+    pub fn get_gizmo_size_navigate_v3d(&self) -> PyResult<i32> {
         let x = self.bound().getattr("gizmo_size_navigate_v3d")?;
         x.extract()
     }
     /// The Navigate Gizmo size.
-    pub fn set_gizmo_size_navigate_v3d(&self, v: i64) -> PyResult<()> {
+    pub fn set_gizmo_size_navigate_v3d(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("gizmo_size_navigate_v3d", v)
     }
     /// Diameter of the HDRI reference spheres.
-    pub fn get_lookdev_sphere_size(&self) -> PyResult<i64> {
+    pub fn get_lookdev_sphere_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("lookdev_sphere_size")?;
         x.extract()
     }
     /// Diameter of the HDRI reference spheres.
-    pub fn set_lookdev_sphere_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_lookdev_sphere_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("lookdev_sphere_size", v)
     }
     /// Minimum number of pixels between each gridline in 2D Viewports.
-    pub fn get_view2d_grid_spacing_min(&self) -> PyResult<i64> {
+    pub fn get_view2d_grid_spacing_min(&self) -> PyResult<i32> {
         let x = self.bound().getattr("view2d_grid_spacing_min")?;
         x.extract()
     }
     /// Minimum number of pixels between each gridline in 2D Viewports.
-    pub fn set_view2d_grid_spacing_min(&self, v: i64) -> PyResult<()> {
+    pub fn set_view2d_grid_spacing_min(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("view2d_grid_spacing_min", v)
     }
     /// Format of timecode displayed when not displaying timing in terms of frames.
@@ -459,12 +459,12 @@ impl<'py> PreferencesView<'py> {
         self.bound().setattr("view_frame_type", v)
     }
     /// Keyframes around cursor that we zoom around.
-    pub fn get_view_frame_keyframes(&self) -> PyResult<i64> {
+    pub fn get_view_frame_keyframes(&self) -> PyResult<i32> {
         let x = self.bound().getattr("view_frame_keyframes")?;
         x.extract()
     }
     /// Keyframes around cursor that we zoom around.
-    pub fn set_view_frame_keyframes(&self, v: i64) -> PyResult<()> {
+    pub fn set_view_frame_keyframes(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("view_frame_keyframes", v)
     }
     /// Seconds around cursor that we zoom around.

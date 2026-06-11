@@ -64,12 +64,12 @@ impl<'py> UnifiedPaintSettings<'py> {
         self.bound().setattr("use_unified_input_samples", v)
     }
     /// Diameter of the brush.
-    pub fn get_size(&self) -> PyResult<i64> {
+    pub fn get_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
     /// Diameter of the brush.
-    pub fn set_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
     /// Diameter of brush in Blender units.
@@ -204,12 +204,12 @@ impl<'py> UnifiedPaintSettings<'py> {
         self.bound().setattr("use_random_press_val", v)
     }
     /// Number of input samples to average together to smooth the brush stroke.
-    pub fn get_input_samples(&self) -> PyResult<i64> {
+    pub fn get_input_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("input_samples")?;
         x.extract()
     }
     /// Number of input samples to average together to smooth the brush stroke.
-    pub fn set_input_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_input_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("input_samples", v)
     }
     /// Measure brush size relative to the view or the scene.

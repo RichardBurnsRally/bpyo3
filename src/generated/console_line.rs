@@ -14,10 +14,10 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetConsoleLineTarget {
-    CurrentCharacter(Vec<i64>),
+    CurrentCharacter(Vec<i32>),
 }
 pub enum SetConsoleLineTarget {
-    CurrentCharacter(Vec<i64>),
+    CurrentCharacter(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for ConsoleLine<'py> {
     type GetTarget = GetConsoleLineTarget;
@@ -31,13 +31,13 @@ impl BpyPropCollectionTarget for GetConsoleLineTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::CurrentCharacter(v) => TargetValues::I64(v.as_slice()),
+            Self::CurrentCharacter(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::CurrentCharacter(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetConsoleLineTarget::CurrentCharacter: wrong value kind"));
                 };
                 *v = raw;
@@ -54,13 +54,13 @@ impl BpyPropCollectionTarget for SetConsoleLineTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::CurrentCharacter(v) => TargetValues::I64(v.as_slice()),
+            Self::CurrentCharacter(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::CurrentCharacter(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetConsoleLineTarget::CurrentCharacter: wrong value kind"));
                 };
                 *v = raw;
@@ -84,11 +84,11 @@ impl<'py> ConsoleLine<'py> {
     pub fn set_body(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("body", v)
     }
-    pub fn get_current_character(&self) -> PyResult<i64> {
+    pub fn get_current_character(&self) -> PyResult<i32> {
         let x = self.bound().getattr("current_character")?;
         x.extract()
     }
-    pub fn set_current_character(&self, v: i64) -> PyResult<()> {
+    pub fn set_current_character(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("current_character", v)
     }
     /// Console line type when used in scrollback.

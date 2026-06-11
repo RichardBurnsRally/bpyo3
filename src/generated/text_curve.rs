@@ -131,11 +131,11 @@ impl<'py> TextCurve<'py> {
         let x = self.bound().getattr("text_boxes")?;
         x.extract()
     }
-    pub fn get_active_textbox(&self) -> PyResult<i64> {
+    pub fn get_active_textbox(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_textbox")?;
         x.extract()
     }
-    pub fn set_active_textbox(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_textbox(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_textbox", v)
     }
     /// Use objects as font characters (give font objects a common name followed by the character they represent, eg. 'family-a', 'family-b', etc, set this setting to 'family-', and turn on Vertex Instancing).

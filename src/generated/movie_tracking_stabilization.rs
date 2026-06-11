@@ -51,12 +51,12 @@ impl<'py> MovieTrackingStabilization<'py> {
         x.extract()
     }
     /// Index of active track in translation stabilization tracks list.
-    pub fn get_active_track_index(&self) -> PyResult<i64> {
+    pub fn get_active_track_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_track_index")?;
         x.extract()
     }
     /// Index of active track in translation stabilization tracks list.
-    pub fn set_active_track_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_track_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_track_index", v)
     }
     /// Collection of tracks used for 2D stabilization (translation).
@@ -65,21 +65,21 @@ impl<'py> MovieTrackingStabilization<'py> {
         x.extract()
     }
     /// Index of active track in rotation stabilization tracks list.
-    pub fn get_active_rotation_track_index(&self) -> PyResult<i64> {
+    pub fn get_active_rotation_track_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_rotation_track_index")?;
         x.extract()
     }
     /// Index of active track in rotation stabilization tracks list.
-    pub fn set_active_rotation_track_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_rotation_track_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_rotation_track_index", v)
     }
     /// Reference point to anchor stabilization (other frames will be adjusted relative to this frame's position).
-    pub fn get_anchor_frame(&self) -> PyResult<i64> {
+    pub fn get_anchor_frame(&self) -> PyResult<i32> {
         let x = self.bound().getattr("anchor_frame")?;
         x.extract()
     }
     /// Reference point to anchor stabilization (other frames will be adjusted relative to this frame's position).
-    pub fn set_anchor_frame(&self, v: i64) -> PyResult<()> {
+    pub fn set_anchor_frame(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("anchor_frame", v)
     }
     /// Known relative offset of original shot, will be subtracted (e.g. for panning shot, can be animated).

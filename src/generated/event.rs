@@ -62,42 +62,42 @@ impl<'py> Event<'py> {
         x.extract()
     }
     /// The window relative horizontal location of the mouse.
-    pub fn get_mouse_x(&self) -> PyResult<i64> {
+    pub fn get_mouse_x(&self) -> PyResult<i32> {
         let x = self.bound().getattr("mouse_x")?;
         x.extract()
     }
     /// The window relative vertical location of the mouse.
-    pub fn get_mouse_y(&self) -> PyResult<i64> {
+    pub fn get_mouse_y(&self) -> PyResult<i32> {
         let x = self.bound().getattr("mouse_y")?;
         x.extract()
     }
     /// The region relative horizontal location of the mouse.
-    pub fn get_mouse_region_x(&self) -> PyResult<i64> {
+    pub fn get_mouse_region_x(&self) -> PyResult<i32> {
         let x = self.bound().getattr("mouse_region_x")?;
         x.extract()
     }
     /// The region relative vertical location of the mouse.
-    pub fn get_mouse_region_y(&self) -> PyResult<i64> {
+    pub fn get_mouse_region_y(&self) -> PyResult<i32> {
         let x = self.bound().getattr("mouse_region_y")?;
         x.extract()
     }
     /// The window relative horizontal location of the mouse.
-    pub fn get_mouse_prev_x(&self) -> PyResult<i64> {
+    pub fn get_mouse_prev_x(&self) -> PyResult<i32> {
         let x = self.bound().getattr("mouse_prev_x")?;
         x.extract()
     }
     /// The window relative vertical location of the mouse.
-    pub fn get_mouse_prev_y(&self) -> PyResult<i64> {
+    pub fn get_mouse_prev_y(&self) -> PyResult<i32> {
         let x = self.bound().getattr("mouse_prev_y")?;
         x.extract()
     }
     /// The window relative horizontal location of the last press event.
-    pub fn get_mouse_prev_press_x(&self) -> PyResult<i64> {
+    pub fn get_mouse_prev_press_x(&self) -> PyResult<i32> {
         let x = self.bound().getattr("mouse_prev_press_x")?;
         x.extract()
     }
     /// The window relative vertical location of the last press event.
-    pub fn get_mouse_prev_press_y(&self) -> PyResult<i64> {
+    pub fn get_mouse_prev_press_y(&self) -> PyResult<i32> {
         let x = self.bound().getattr("mouse_prev_press_y")?;
         x.extract()
     }

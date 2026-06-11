@@ -21,7 +21,7 @@ impl<'py> MovieTrackingMarkers<'py> {
     /// Get marker for specified frame.
     pub fn find_frame(
         &self,
-        frame: i64,
+        frame: i32,
         exact: Option<bool>,
     ) -> PyResult<(MovieTrackingMarker<'py>)>
     {
@@ -39,7 +39,7 @@ impl<'py> MovieTrackingMarkers<'py> {
     /// Insert a new marker at the specified frame.
     pub fn insert_frame(
         &self,
-        frame: i64,
+        frame: i32,
         co: Option<[f32; 2]>,
     ) -> PyResult<(MovieTrackingMarker<'py>)>
     {
@@ -57,7 +57,7 @@ impl<'py> MovieTrackingMarkers<'py> {
     /// Delete marker at specified frame.
     pub fn delete_frame(
         &self,
-        frame: i64,
+        frame: i32,
     ) -> PyResult<()>
     {
         let py = self.bound().py();

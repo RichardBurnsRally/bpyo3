@@ -14,11 +14,11 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetFileBrowserFSMenuEntryTarget {
-    Icon(Vec<i64>),
+    Icon(Vec<i32>),
     UseSave(Vec<bool>),
 }
 pub enum SetFileBrowserFSMenuEntryTarget {
-    Icon(Vec<i64>),
+    Icon(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for FileBrowserFSMenuEntry<'py> {
     type GetTarget = GetFileBrowserFSMenuEntryTarget;
@@ -33,14 +33,14 @@ impl BpyPropCollectionTarget for GetFileBrowserFSMenuEntryTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Icon(v) => TargetValues::I64(v.as_slice()),
+            Self::Icon(v) => TargetValues::I32(v.as_slice()),
             Self::UseSave(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Icon(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetFileBrowserFSMenuEntryTarget::Icon: wrong value kind"));
                 };
                 *v = raw;
@@ -64,13 +64,13 @@ impl BpyPropCollectionTarget for SetFileBrowserFSMenuEntryTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Icon(v) => TargetValues::I64(v.as_slice()),
+            Self::Icon(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Icon(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetFileBrowserFSMenuEntryTarget::Icon: wrong value kind"));
                 };
                 *v = raw;
@@ -99,11 +99,11 @@ impl<'py> FileBrowserFSMenuEntry<'py> {
     pub fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr("name", v)
     }
-    pub fn get_icon(&self) -> PyResult<i64> {
+    pub fn get_icon(&self) -> PyResult<i32> {
         let x = self.bound().getattr("icon")?;
         x.extract()
     }
-    pub fn set_icon(&self, v: i64) -> PyResult<()> {
+    pub fn set_icon(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("icon", v)
     }
     /// Whether this path is saved in bookmarks, or generated from OS.

@@ -102,12 +102,12 @@ impl<'py> SunLight<'py> {
         self.bound().setattr("shadow_cascade_max_distance", v)
     }
     /// Number of texture used by the cascaded shadow map.
-    pub fn get_shadow_cascade_count(&self) -> PyResult<i64> {
+    pub fn get_shadow_cascade_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("shadow_cascade_count")?;
         x.extract()
     }
     /// Number of texture used by the cascaded shadow map.
-    pub fn set_shadow_cascade_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_shadow_cascade_count(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("shadow_cascade_count", v)
     }
     /// Higher value increase resolution towards the viewpoint.

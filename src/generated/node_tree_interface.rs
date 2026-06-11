@@ -24,12 +24,12 @@ impl<'py> NodeTreeInterface<'py> {
         x.extract()
     }
     /// Index of the active item.
-    pub fn get_active_index(&self) -> PyResult<i64> {
+    pub fn get_active_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_index")?;
         x.extract()
     }
     /// Index of the active item.
-    pub fn set_active_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_index", v)
     }
     /// Active item.
@@ -146,7 +146,7 @@ impl<'py> NodeTreeInterface<'py> {
     pub fn move_<T0>(
         &self,
         item: &T0,
-        to_position: i64,
+        to_position: i32,
     ) -> PyResult<()>
     where
         T0: IsNodeTreeInterfaceItem<'py>,
@@ -164,7 +164,7 @@ impl<'py> NodeTreeInterface<'py> {
         &self,
         item: &T0,
         parent: &NodeTreeInterfacePanel<'py>,
-        to_position: i64,
+        to_position: i32,
     ) -> PyResult<()>
     where
         T0: IsNodeTreeInterfaceItem<'py>,

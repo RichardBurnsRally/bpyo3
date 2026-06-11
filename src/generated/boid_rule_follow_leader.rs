@@ -37,12 +37,12 @@ impl<'py> BoidRuleFollowLeader<'py> {
         self.bound().setattr("distance", v)
     }
     /// How many boids in a line.
-    pub fn get_queue_count(&self) -> PyResult<i64> {
+    pub fn get_queue_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("queue_count")?;
         x.extract()
     }
     /// How many boids in a line.
-    pub fn set_queue_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_queue_count(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("queue_count", v)
     }
     /// Follow leader in a line.

@@ -145,30 +145,30 @@ impl<'py> SoftBodySettings<'py> {
         self.bound().setattr("damping", v)
     }
     /// Alter spring length to shrink/blow up (unit %) 0 to disable.
-    pub fn get_spring_length(&self) -> PyResult<i64> {
+    pub fn get_spring_length(&self) -> PyResult<i32> {
         let x = self.bound().getattr("spring_length")?;
         x.extract()
     }
     /// Alter spring length to shrink/blow up (unit %) 0 to disable.
-    pub fn set_spring_length(&self, v: i64) -> PyResult<()> {
+    pub fn set_spring_length(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("spring_length", v)
     }
     /// Make edges 'sail'.
-    pub fn get_aero(&self) -> PyResult<i64> {
+    pub fn get_aero(&self) -> PyResult<i32> {
         let x = self.bound().getattr("aero")?;
         x.extract()
     }
     /// Make edges 'sail'.
-    pub fn set_aero(&self, v: i64) -> PyResult<()> {
+    pub fn set_aero(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("aero", v)
     }
     /// Permanent deform.
-    pub fn get_plastic(&self) -> PyResult<i64> {
+    pub fn get_plastic(&self) -> PyResult<i32> {
         let x = self.bound().getattr("plastic")?;
         x.extract()
     }
     /// Permanent deform.
-    pub fn set_plastic(&self, v: i64) -> PyResult<()> {
+    pub fn set_plastic(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("plastic", v)
     }
     /// Bending Stiffness.
@@ -244,39 +244,39 @@ impl<'py> SoftBodySettings<'py> {
         self.bound().setattr("error_threshold", v)
     }
     /// Minimal # solver steps/frame.
-    pub fn get_step_min(&self) -> PyResult<i64> {
+    pub fn get_step_min(&self) -> PyResult<i32> {
         let x = self.bound().getattr("step_min")?;
         x.extract()
     }
     /// Minimal # solver steps/frame.
-    pub fn set_step_min(&self, v: i64) -> PyResult<()> {
+    pub fn set_step_min(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("step_min", v)
     }
     /// Maximal # solver steps/frame.
-    pub fn get_step_max(&self) -> PyResult<i64> {
+    pub fn get_step_max(&self) -> PyResult<i32> {
         let x = self.bound().getattr("step_max")?;
         x.extract()
     }
     /// Maximal # solver steps/frame.
-    pub fn set_step_max(&self, v: i64) -> PyResult<()> {
+    pub fn set_step_max(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("step_max", v)
     }
     /// 'Viscosity' inside collision target.
-    pub fn get_choke(&self) -> PyResult<i64> {
+    pub fn get_choke(&self) -> PyResult<i32> {
         let x = self.bound().getattr("choke")?;
         x.extract()
     }
     /// 'Viscosity' inside collision target.
-    pub fn set_choke(&self, v: i64) -> PyResult<()> {
+    pub fn set_choke(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("choke", v)
     }
     /// Fuzziness while on collision, high values make collision handling faster but less stable.
-    pub fn get_fuzzy(&self) -> PyResult<i64> {
+    pub fn get_fuzzy(&self) -> PyResult<i32> {
         let x = self.bound().getattr("fuzzy")?;
         x.extract()
     }
     /// Fuzziness while on collision, high values make collision handling faster but less stable.
-    pub fn set_fuzzy(&self, v: i64) -> PyResult<()> {
+    pub fn set_fuzzy(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("fuzzy", v)
     }
     /// Use velocities for automagic step sizes.

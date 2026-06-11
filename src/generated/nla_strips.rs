@@ -22,7 +22,7 @@ impl<'py> NlaStrips<'py> {
     pub fn new(
         &self,
         name: &str,
-        start: i64,
+        start: i32,
         action: &Action<'py>,
     ) -> PyResult<(NlaStrip<'py>)>
     {

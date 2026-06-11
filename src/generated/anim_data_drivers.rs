@@ -22,7 +22,7 @@ impl<'py> AnimDataDrivers<'py> {
     pub fn new(
         &self,
         data_path: &str,
-        index: Option<i64>,
+        index: Option<i32>,
     ) -> PyResult<(FCurve<'py>)>
     {
         let py = self.bound().py();
@@ -69,7 +69,7 @@ impl<'py> AnimDataDrivers<'py> {
     pub fn find(
         &self,
         data_path: &str,
-        index: Option<i64>,
+        index: Option<i32>,
     ) -> PyResult<(Option<FCurve<'py>>)>
     {
         let py = self.bound().py();

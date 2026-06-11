@@ -64,12 +64,12 @@ impl<'py> CameraDOFSettings<'py> {
         self.bound().setattr("aperture_fstop", v)
     }
     /// Number of blades in aperture for polygonal bokeh (at least 3).
-    pub fn get_aperture_blades(&self) -> PyResult<i64> {
+    pub fn get_aperture_blades(&self) -> PyResult<i32> {
         let x = self.bound().getattr("aperture_blades")?;
         x.extract()
     }
     /// Number of blades in aperture for polygonal bokeh (at least 3).
-    pub fn set_aperture_blades(&self, v: i64) -> PyResult<()> {
+    pub fn set_aperture_blades(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("aperture_blades", v)
     }
     /// Rotation of blades in aperture.

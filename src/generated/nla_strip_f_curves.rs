@@ -22,7 +22,7 @@ impl<'py> NlaStripFCurves<'py> {
     pub fn find(
         &self,
         data_path: &str,
-        index: Option<i64>,
+        index: Option<i32>,
     ) -> PyResult<(Option<FCurve<'py>>)>
     {
         let py = self.bound().py();

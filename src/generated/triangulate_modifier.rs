@@ -38,12 +38,12 @@ impl<'py> TriangulateModifier<'py> {
         self.bound().setattr("ngon_method", v)
     }
     /// Triangulate only polygons with vertex count greater than or equal to this number.
-    pub fn get_min_vertices(&self) -> PyResult<i64> {
+    pub fn get_min_vertices(&self) -> PyResult<i32> {
         let x = self.bound().getattr("min_vertices")?;
         x.extract()
     }
     /// Triangulate only polygons with vertex count greater than or equal to this number.
-    pub fn set_min_vertices(&self, v: i64) -> PyResult<()> {
+    pub fn set_min_vertices(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("min_vertices", v)
     }
     /// Try to preserve custom normals. Warning: Depending on chosen triangulation method, shading may not be fully preserved, "Fixed" method usually gives the best result here.

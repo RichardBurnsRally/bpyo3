@@ -37,12 +37,12 @@ impl<'py> CyclesObjectSettings<'py> {
         self.bound().setattr("use_deform_motion", v)
     }
     /// Control accuracy of motion blur, more steps gives more memory usage (actual number of steps is 2^(steps - 1)).
-    pub fn get_motion_steps(&self) -> PyResult<i64> {
+    pub fn get_motion_steps(&self) -> PyResult<i32> {
         let x = self.bound().getattr("motion_steps")?;
         x.extract()
     }
     /// Control accuracy of motion blur, more steps gives more memory usage (actual number of steps is 2^(steps - 1)).
-    pub fn set_motion_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_motion_steps(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("motion_steps", v)
     }
     /// Allow this object and its duplicators to be culled by camera space culling.

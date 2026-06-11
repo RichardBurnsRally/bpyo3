@@ -29,12 +29,12 @@ impl<'py> ShaderFxBlur<'py> {
         self.bound().setattr("size", v)
     }
     /// Number of Blur Samples (zero, disable blur).
-    pub fn get_samples(&self) -> PyResult<i64> {
+    pub fn get_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("samples")?;
         x.extract()
     }
     /// Number of Blur Samples (zero, disable blur).
-    pub fn set_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("samples", v)
     }
     /// Rotation of the effect.

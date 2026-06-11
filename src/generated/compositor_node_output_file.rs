@@ -26,12 +26,12 @@ impl<'py> CompositorNodeOutputFile<'py> {
         x.extract()
     }
     /// Index of the active item.
-    pub fn get_active_item_index(&self) -> PyResult<i64> {
+    pub fn get_active_item_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_item_index")?;
         x.extract()
     }
     /// Index of the active item.
-    pub fn set_active_item_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_item_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_item_index", v)
     }
     /// The directory where the image will be written.

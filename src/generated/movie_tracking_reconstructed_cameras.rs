@@ -21,7 +21,7 @@ impl<'py> MovieTrackingReconstructedCameras<'py> {
     /// Find a reconstructed camera for a give frame number.
     pub fn find_frame(
         &self,
-        frame: Option<i64>,
+        frame: Option<i32>,
     ) -> PyResult<(MovieReconstructedCamera<'py>)>
     {
         let py = self.bound().py();
@@ -37,7 +37,7 @@ impl<'py> MovieTrackingReconstructedCameras<'py> {
     /// Return interpolated camera matrix for a given frame.
     pub fn matrix_from_frame(
         &self,
-        frame: Option<i64>,
+        frame: Option<i32>,
     ) -> PyResult<([[f32; 4]; 4])>
     {
         let py = self.bound().py();

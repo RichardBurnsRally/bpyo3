@@ -14,15 +14,15 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetNodesModifierBakeTarget {
-    FrameStart(Vec<i64>),
-    FrameEnd(Vec<i64>),
+    FrameStart(Vec<i32>),
+    FrameEnd(Vec<i32>),
     UseCustomSimulationFrameRange(Vec<bool>),
     UseCustomPath(Vec<bool>),
-    BakeId(Vec<i64>),
+    BakeId(Vec<i32>),
 }
 pub enum SetNodesModifierBakeTarget {
-    FrameStart(Vec<i64>),
-    FrameEnd(Vec<i64>),
+    FrameStart(Vec<i32>),
+    FrameEnd(Vec<i32>),
     UseCustomSimulationFrameRange(Vec<bool>),
     UseCustomPath(Vec<bool>),
 }
@@ -42,24 +42,24 @@ impl BpyPropCollectionTarget for GetNodesModifierBakeTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::I32(v.as_slice()),
             Self::UseCustomSimulationFrameRange(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCustomPath(v) => TargetValues::Bool(v.as_slice()),
-            Self::BakeId(v) => TargetValues::I64(v.as_slice()),
+            Self::BakeId(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetNodesModifierBakeTarget::FrameStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetNodesModifierBakeTarget::FrameEnd: wrong value kind"));
                 };
                 *v = raw;
@@ -80,7 +80,7 @@ impl BpyPropCollectionTarget for GetNodesModifierBakeTarget {
                 Ok(())
             },
             Self::BakeId(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetNodesModifierBakeTarget::BakeId: wrong value kind"));
                 };
                 *v = raw;
@@ -100,8 +100,8 @@ impl BpyPropCollectionTarget for SetNodesModifierBakeTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameEnd(v) => TargetValues::I32(v.as_slice()),
             Self::UseCustomSimulationFrameRange(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCustomPath(v) => TargetValues::Bool(v.as_slice()),
         }
@@ -109,14 +109,14 @@ impl BpyPropCollectionTarget for SetNodesModifierBakeTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetNodesModifierBakeTarget::FrameStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameEnd(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetNodesModifierBakeTarget::FrameEnd: wrong value kind"));
                 };
                 *v = raw;
@@ -154,21 +154,21 @@ impl<'py> NodesModifierBake<'py> {
         self.bound().setattr("directory", v)
     }
     /// Frame where the baking starts.
-    pub fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
     /// Frame where the baking starts.
-    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
     /// Frame where the baking ends.
-    pub fn get_frame_end(&self) -> PyResult<i64> {
+    pub fn get_frame_end(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
     /// Frame where the baking ends.
-    pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_end(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
     /// Override the simulation frame range from the scene.
@@ -206,7 +206,7 @@ impl<'py> NodesModifierBake<'py> {
         self.bound().setattr("bake_mode", v)
     }
     /// Identifier for this bake which remains unchanged even when the bake node is renamed, grouped or ungrouped.
-    pub fn get_bake_id(&self) -> PyResult<i64> {
+    pub fn get_bake_id(&self) -> PyResult<i32> {
         let x = self.bound().getattr("bake_id")?;
         x.extract()
     }

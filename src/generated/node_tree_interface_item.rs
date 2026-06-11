@@ -14,8 +14,8 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetNodeTreeInterfaceItemTarget {
-    Position(Vec<i64>),
-    Index(Vec<i64>),
+    Position(Vec<i32>),
+    Index(Vec<i32>),
 }
 pub enum SetNodeTreeInterfaceItemTarget {
 }
@@ -32,21 +32,21 @@ impl BpyPropCollectionTarget for GetNodeTreeInterfaceItemTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Position(v) => TargetValues::I64(v.as_slice()),
-            Self::Index(v) => TargetValues::I64(v.as_slice()),
+            Self::Position(v) => TargetValues::I32(v.as_slice()),
+            Self::Index(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Position(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetNodeTreeInterfaceItemTarget::Position: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Index(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetNodeTreeInterfaceItemTarget::Index: wrong value kind"));
                 };
                 *v = raw;
@@ -88,12 +88,12 @@ pub trait IsNodeTreeInterfaceItem<'py>: BpyStruct<'py> {
         x.extract()
     }
     /// Position of the item in its parent panel.
-    fn get_position(&self) -> PyResult<i64> {
+    fn get_position(&self) -> PyResult<i32> {
         let x = self.bound().getattr("position")?;
         x.extract()
     }
     /// Global index of the item among all items in the interface.
-    fn get_index(&self) -> PyResult<i64> {
+    fn get_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }

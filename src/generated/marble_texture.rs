@@ -39,12 +39,12 @@ impl<'py> MarbleTexture<'py> {
         self.bound().setattr("turbulence", v)
     }
     /// Depth of the cloud calculation.
-    pub fn get_noise_depth(&self) -> PyResult<i64> {
+    pub fn get_noise_depth(&self) -> PyResult<i32> {
         let x = self.bound().getattr("noise_depth")?;
         x.extract()
     }
     /// Depth of the cloud calculation.
-    pub fn set_noise_depth(&self, v: i64) -> PyResult<()> {
+    pub fn set_noise_depth(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("noise_depth", v)
     }
     pub fn get_noise_type(&self) -> PyResult<MarbleTextureNoiseType> {

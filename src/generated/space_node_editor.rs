@@ -235,8 +235,8 @@ impl<'py> SpaceNodeEditor<'py> {
     /// Set the cursor location using region coordinates.
     pub fn cursor_location_from_region(
         &self,
-        x: i64,
-        y: i64,
+        x: i32,
+        y: i32,
     ) -> PyResult<()>
     {
         let py = self.bound().py();

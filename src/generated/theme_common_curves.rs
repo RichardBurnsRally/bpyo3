@@ -102,11 +102,11 @@ impl<'py> ThemeCommonCurves<'py> {
     pub fn set_handle_vertex_select(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("handle_vertex_select", v)
     }
-    pub fn get_handle_vertex_size(&self) -> PyResult<i64> {
+    pub fn get_handle_vertex_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("handle_vertex_size")?;
         x.extract()
     }
-    pub fn set_handle_vertex_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_handle_vertex_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("handle_vertex_size", v)
     }
 }

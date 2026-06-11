@@ -83,12 +83,12 @@ impl<'py> FModifierNoise<'py> {
         self.bound().setattr("roughness", v)
     }
     /// Amount of fine level detail present in the noise.
-    pub fn get_depth(&self) -> PyResult<i64> {
+    pub fn get_depth(&self) -> PyResult<i32> {
         let x = self.bound().getattr("depth")?;
         x.extract()
     }
     /// Amount of fine level detail present in the noise.
-    pub fn set_depth(&self, v: i64) -> PyResult<()> {
+    pub fn set_depth(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("depth", v)
     }
     /// Use the legacy way of generating noise. Has the issue that it can produce values outside of -1/1.

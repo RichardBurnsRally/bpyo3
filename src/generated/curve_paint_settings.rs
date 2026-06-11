@@ -72,12 +72,12 @@ impl<'py> CurvePaintSettings<'py> {
         self.bound().setattr("use_project_only_selected", v)
     }
     /// Allow deviation for a smoother, less precise line.
-    pub fn get_error_threshold(&self) -> PyResult<i64> {
+    pub fn get_error_threshold(&self) -> PyResult<i32> {
         let x = self.bound().getattr("error_threshold")?;
         x.extract()
     }
     /// Allow deviation for a smoother, less precise line.
-    pub fn set_error_threshold(&self, v: i64) -> PyResult<()> {
+    pub fn set_error_threshold(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("error_threshold", v)
     }
     /// Curve fitting method.

@@ -14,7 +14,7 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetGreasePencilFrameTarget {
-    FrameNumber(Vec<i64>),
+    FrameNumber(Vec<i32>),
     Select(Vec<bool>),
 }
 pub enum SetGreasePencilFrameTarget {
@@ -33,14 +33,14 @@ impl BpyPropCollectionTarget for GetGreasePencilFrameTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FrameNumber(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameNumber(v) => TargetValues::I32(v.as_slice()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameNumber(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetGreasePencilFrameTarget::FrameNumber: wrong value kind"));
                 };
                 *v = raw;
@@ -95,7 +95,7 @@ impl<'py> GreasePencilFrame<'py> {
         self.bound().setattr("drawing", v)
     }
     /// The frame number in the scene.
-    pub fn get_frame_number(&self) -> PyResult<i64> {
+    pub fn get_frame_number(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_number")?;
         x.extract()
     }

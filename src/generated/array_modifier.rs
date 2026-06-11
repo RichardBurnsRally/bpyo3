@@ -29,12 +29,12 @@ impl<'py> ArrayModifier<'py> {
         self.bound().setattr("fit_type", v)
     }
     /// Number of duplicates to make.
-    pub fn get_count(&self) -> PyResult<i64> {
+    pub fn get_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("count")?;
         x.extract()
     }
     /// Number of duplicates to make.
-    pub fn set_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_count(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("count", v)
     }
     /// Length to fit array within.

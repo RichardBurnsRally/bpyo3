@@ -19,14 +19,14 @@ pub enum GetStripTarget {
     SelectRightHandle(Vec<bool>),
     Mute(Vec<bool>),
     Lock(Vec<bool>),
-    FrameFinalDuration(Vec<i64>),
-    FrameDuration(Vec<i64>),
+    FrameFinalDuration(Vec<i32>),
+    FrameDuration(Vec<i32>),
     FrameStart(Vec<f32>),
-    FrameFinalStart(Vec<i64>),
-    FrameFinalEnd(Vec<i64>),
+    FrameFinalStart(Vec<i32>),
+    FrameFinalEnd(Vec<i32>),
     FrameOffsetStart(Vec<f32>),
     FrameOffsetEnd(Vec<f32>),
-    Channel(Vec<i64>),
+    Channel(Vec<i32>),
     UseLinearModifiers(Vec<bool>),
     BlendAlpha(Vec<f32>),
     EffectFader(Vec<f32>),
@@ -39,13 +39,13 @@ pub enum SetStripTarget {
     SelectRightHandle(Vec<bool>),
     Mute(Vec<bool>),
     Lock(Vec<bool>),
-    FrameFinalDuration(Vec<i64>),
+    FrameFinalDuration(Vec<i32>),
     FrameStart(Vec<f32>),
-    FrameFinalStart(Vec<i64>),
-    FrameFinalEnd(Vec<i64>),
+    FrameFinalStart(Vec<i32>),
+    FrameFinalEnd(Vec<i32>),
     FrameOffsetStart(Vec<f32>),
     FrameOffsetEnd(Vec<f32>),
-    Channel(Vec<i64>),
+    Channel(Vec<i32>),
     UseLinearModifiers(Vec<bool>),
     BlendAlpha(Vec<f32>),
     EffectFader(Vec<f32>),
@@ -86,14 +86,14 @@ impl BpyPropCollectionTarget for GetStripTarget {
             Self::SelectRightHandle(v) => TargetValues::Bool(v.as_slice()),
             Self::Mute(v) => TargetValues::Bool(v.as_slice()),
             Self::Lock(v) => TargetValues::Bool(v.as_slice()),
-            Self::FrameFinalDuration(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameDuration(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameFinalDuration(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameDuration(v) => TargetValues::I32(v.as_slice()),
             Self::FrameStart(v) => TargetValues::F32(v.as_slice()),
-            Self::FrameFinalStart(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameFinalEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameFinalStart(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameFinalEnd(v) => TargetValues::I32(v.as_slice()),
             Self::FrameOffsetStart(v) => TargetValues::F32(v.as_slice()),
             Self::FrameOffsetEnd(v) => TargetValues::F32(v.as_slice()),
-            Self::Channel(v) => TargetValues::I64(v.as_slice()),
+            Self::Channel(v) => TargetValues::I32(v.as_slice()),
             Self::UseLinearModifiers(v) => TargetValues::Bool(v.as_slice()),
             Self::BlendAlpha(v) => TargetValues::F32(v.as_slice()),
             Self::EffectFader(v) => TargetValues::F32(v.as_slice()),
@@ -139,14 +139,14 @@ impl BpyPropCollectionTarget for GetStripTarget {
                 Ok(())
             },
             Self::FrameFinalDuration(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetStripTarget::FrameFinalDuration: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameDuration(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetStripTarget::FrameDuration: wrong value kind"));
                 };
                 *v = raw;
@@ -160,14 +160,14 @@ impl BpyPropCollectionTarget for GetStripTarget {
                 Ok(())
             },
             Self::FrameFinalStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetStripTarget::FrameFinalStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameFinalEnd(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetStripTarget::FrameFinalEnd: wrong value kind"));
                 };
                 *v = raw;
@@ -188,7 +188,7 @@ impl BpyPropCollectionTarget for GetStripTarget {
                 Ok(())
             },
             Self::Channel(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetStripTarget::Channel: wrong value kind"));
                 };
                 *v = raw;
@@ -261,13 +261,13 @@ impl BpyPropCollectionTarget for SetStripTarget {
             Self::SelectRightHandle(v) => TargetValues::Bool(v.as_slice()),
             Self::Mute(v) => TargetValues::Bool(v.as_slice()),
             Self::Lock(v) => TargetValues::Bool(v.as_slice()),
-            Self::FrameFinalDuration(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameFinalDuration(v) => TargetValues::I32(v.as_slice()),
             Self::FrameStart(v) => TargetValues::F32(v.as_slice()),
-            Self::FrameFinalStart(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameFinalEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameFinalStart(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameFinalEnd(v) => TargetValues::I32(v.as_slice()),
             Self::FrameOffsetStart(v) => TargetValues::F32(v.as_slice()),
             Self::FrameOffsetEnd(v) => TargetValues::F32(v.as_slice()),
-            Self::Channel(v) => TargetValues::I64(v.as_slice()),
+            Self::Channel(v) => TargetValues::I32(v.as_slice()),
             Self::UseLinearModifiers(v) => TargetValues::Bool(v.as_slice()),
             Self::BlendAlpha(v) => TargetValues::F32(v.as_slice()),
             Self::EffectFader(v) => TargetValues::F32(v.as_slice()),
@@ -313,7 +313,7 @@ impl BpyPropCollectionTarget for SetStripTarget {
                 Ok(())
             },
             Self::FrameFinalDuration(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetStripTarget::FrameFinalDuration: wrong value kind"));
                 };
                 *v = raw;
@@ -327,14 +327,14 @@ impl BpyPropCollectionTarget for SetStripTarget {
                 Ok(())
             },
             Self::FrameFinalStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetStripTarget::FrameFinalStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameFinalEnd(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetStripTarget::FrameFinalEnd: wrong value kind"));
                 };
                 *v = raw;
@@ -355,7 +355,7 @@ impl BpyPropCollectionTarget for SetStripTarget {
                 Ok(())
             },
             Self::Channel(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetStripTarget::Channel: wrong value kind"));
                 };
                 *v = raw;
@@ -458,16 +458,16 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         self.bound().setattr("lock", v)
     }
     /// The length of the contents of this strip after the handles are applied.
-    fn get_frame_final_duration(&self) -> PyResult<i64> {
+    fn get_frame_final_duration(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_final_duration")?;
         x.extract()
     }
     /// The length of the contents of this strip after the handles are applied.
-    fn set_frame_final_duration(&self, v: i64) -> PyResult<()> {
+    fn set_frame_final_duration(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_final_duration", v)
     }
     /// The length of the contents of this strip before the handles are applied.
-    fn get_frame_duration(&self) -> PyResult<i64> {
+    fn get_frame_duration(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_duration")?;
         x.extract()
     }
@@ -481,21 +481,21 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         self.bound().setattr("frame_start", v)
     }
     /// Start frame displayed in the sequence editor after offsets are applied, setting this is equivalent to moving the handle, not the actual start frame.
-    fn get_frame_final_start(&self) -> PyResult<i64> {
+    fn get_frame_final_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_final_start")?;
         x.extract()
     }
     /// Start frame displayed in the sequence editor after offsets are applied, setting this is equivalent to moving the handle, not the actual start frame.
-    fn set_frame_final_start(&self, v: i64) -> PyResult<()> {
+    fn set_frame_final_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_final_start", v)
     }
     /// End frame displayed in the sequence editor after offsets are applied.
-    fn get_frame_final_end(&self) -> PyResult<i64> {
+    fn get_frame_final_end(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_final_end")?;
         x.extract()
     }
     /// End frame displayed in the sequence editor after offsets are applied.
-    fn set_frame_final_end(&self, v: i64) -> PyResult<()> {
+    fn set_frame_final_end(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_final_end", v)
     }
     fn get_frame_offset_start(&self) -> PyResult<f32> {
@@ -513,12 +513,12 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         self.bound().setattr("frame_offset_end", v)
     }
     /// Y position of the sequence strip.
-    fn get_channel(&self) -> PyResult<i64> {
+    fn get_channel(&self) -> PyResult<i32> {
         let x = self.bound().getattr("channel")?;
         x.extract()
     }
     /// Y position of the sequence strip.
-    fn set_channel(&self, v: i64) -> PyResult<()> {
+    fn set_channel(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("channel", v)
     }
     /// Calculate modifiers in linear space instead of sequencer's space.
@@ -608,7 +608,7 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
     /// Return the strip element from a given frame or None.
     fn strip_elem_from_frame(
         &self,
-        frame: i64,
+        frame: i32,
     ) -> PyResult<(StripElement<'py>)>
     {
         let py = self.bound().py();
@@ -675,7 +675,7 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
     /// Split Strip.
     fn split(
         &self,
-        frame: i64,
+        frame: i32,
         split_method: StripSplitSplitMethod,
         ignore_connections: Option<bool>,
     ) -> PyResult<(SomeStrip<'py>)>

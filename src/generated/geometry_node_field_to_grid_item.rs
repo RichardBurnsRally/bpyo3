@@ -15,7 +15,7 @@ use super::*;
 
 pub enum GetGeometryNodeFieldToGridItemTarget {
     Color(Vec<[f32; 4]>),
-    Identifier(Vec<i64>),
+    Identifier(Vec<i32>),
 }
 pub enum SetGeometryNodeFieldToGridItemTarget {
 }
@@ -33,7 +33,7 @@ impl BpyPropCollectionTarget for GetGeometryNodeFieldToGridItemTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
-            Self::Identifier(v) => TargetValues::I64(v.as_slice()),
+            Self::Identifier(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -46,7 +46,7 @@ impl BpyPropCollectionTarget for GetGeometryNodeFieldToGridItemTarget {
                 Ok(())
             },
             Self::Identifier(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetGeometryNodeFieldToGridItemTarget::Identifier: wrong value kind"));
                 };
                 *v = raw;
@@ -90,7 +90,7 @@ impl<'py> GeometryNodeFieldToGridItem<'py> {
     pub fn set_data_type(&self, v: NodeSocketDataTypeItems) -> PyResult<()> {
         self.bound().setattr("data_type", v)
     }
-    pub fn get_identifier(&self) -> PyResult<i64> {
+    pub fn get_identifier(&self) -> PyResult<i32> {
         let x = self.bound().getattr("identifier")?;
         x.extract()
     }

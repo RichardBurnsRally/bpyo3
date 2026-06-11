@@ -29,12 +29,12 @@ impl<'py> FModifierCycles<'py> {
         self.bound().setattr("mode_before", v)
     }
     /// Maximum number of cycles to allow before first keyframe (0 = infinite).
-    pub fn get_cycles_before(&self) -> PyResult<i64> {
+    pub fn get_cycles_before(&self) -> PyResult<i32> {
         let x = self.bound().getattr("cycles_before")?;
         x.extract()
     }
     /// Maximum number of cycles to allow before first keyframe (0 = infinite).
-    pub fn set_cycles_before(&self, v: i64) -> PyResult<()> {
+    pub fn set_cycles_before(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("cycles_before", v)
     }
     /// Cycling mode to use after last keyframe.
@@ -47,12 +47,12 @@ impl<'py> FModifierCycles<'py> {
         self.bound().setattr("mode_after", v)
     }
     /// Maximum number of cycles to allow after last keyframe (0 = infinite).
-    pub fn get_cycles_after(&self) -> PyResult<i64> {
+    pub fn get_cycles_after(&self) -> PyResult<i32> {
         let x = self.bound().getattr("cycles_after")?;
         x.extract()
     }
     /// Maximum number of cycles to allow after last keyframe (0 = infinite).
-    pub fn set_cycles_after(&self, v: i64) -> PyResult<()> {
+    pub fn set_cycles_after(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("cycles_after", v)
     }
 }

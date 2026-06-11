@@ -14,10 +14,10 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetParticleDupliWeightTarget {
-    Count(Vec<i64>),
+    Count(Vec<i32>),
 }
 pub enum SetParticleDupliWeightTarget {
-    Count(Vec<i64>),
+    Count(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for ParticleDupliWeight<'py> {
     type GetTarget = GetParticleDupliWeightTarget;
@@ -31,13 +31,13 @@ impl BpyPropCollectionTarget for GetParticleDupliWeightTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Count(v) => TargetValues::I64(v.as_slice()),
+            Self::Count(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Count(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleDupliWeightTarget::Count: wrong value kind"));
                 };
                 *v = raw;
@@ -54,13 +54,13 @@ impl BpyPropCollectionTarget for SetParticleDupliWeightTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Count(v) => TargetValues::I64(v.as_slice()),
+            Self::Count(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Count(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleDupliWeightTarget::Count: wrong value kind"));
                 };
                 *v = raw;
@@ -81,12 +81,12 @@ impl<'py> ParticleDupliWeight<'py> {
         x.extract()
     }
     /// The number of times this object is repeated with respect to other objects.
-    pub fn get_count(&self) -> PyResult<i64> {
+    pub fn get_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("count")?;
         x.extract()
     }
     /// The number of times this object is repeated with respect to other objects.
-    pub fn set_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_count(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("count", v)
     }
 }

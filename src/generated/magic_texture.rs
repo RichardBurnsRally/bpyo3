@@ -30,12 +30,12 @@ impl<'py> MagicTexture<'py> {
         self.bound().setattr("turbulence", v)
     }
     /// Depth of the noise.
-    pub fn get_noise_depth(&self) -> PyResult<i64> {
+    pub fn get_noise_depth(&self) -> PyResult<i32> {
         let x = self.bound().getattr("noise_depth")?;
         x.extract()
     }
     /// Depth of the noise.
-    pub fn set_noise_depth(&self, v: i64) -> PyResult<()> {
+    pub fn set_noise_depth(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("noise_depth", v)
     }
 }

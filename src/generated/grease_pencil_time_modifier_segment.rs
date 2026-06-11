@@ -14,14 +14,14 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetGreasePencilTimeModifierSegmentTarget {
-    SegmentStart(Vec<i64>),
-    SegmentEnd(Vec<i64>),
-    SegmentRepeat(Vec<i64>),
+    SegmentStart(Vec<i32>),
+    SegmentEnd(Vec<i32>),
+    SegmentRepeat(Vec<i32>),
 }
 pub enum SetGreasePencilTimeModifierSegmentTarget {
-    SegmentStart(Vec<i64>),
-    SegmentEnd(Vec<i64>),
-    SegmentRepeat(Vec<i64>),
+    SegmentStart(Vec<i32>),
+    SegmentEnd(Vec<i32>),
+    SegmentRepeat(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for GreasePencilTimeModifierSegment<'py> {
     type GetTarget = GetGreasePencilTimeModifierSegmentTarget;
@@ -37,29 +37,29 @@ impl BpyPropCollectionTarget for GetGreasePencilTimeModifierSegmentTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::SegmentStart(v) => TargetValues::I64(v.as_slice()),
-            Self::SegmentEnd(v) => TargetValues::I64(v.as_slice()),
-            Self::SegmentRepeat(v) => TargetValues::I64(v.as_slice()),
+            Self::SegmentStart(v) => TargetValues::I32(v.as_slice()),
+            Self::SegmentEnd(v) => TargetValues::I32(v.as_slice()),
+            Self::SegmentRepeat(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::SegmentStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetGreasePencilTimeModifierSegmentTarget::SegmentStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::SegmentEnd(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetGreasePencilTimeModifierSegmentTarget::SegmentEnd: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::SegmentRepeat(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetGreasePencilTimeModifierSegmentTarget::SegmentRepeat: wrong value kind"));
                 };
                 *v = raw;
@@ -78,29 +78,29 @@ impl BpyPropCollectionTarget for SetGreasePencilTimeModifierSegmentTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::SegmentStart(v) => TargetValues::I64(v.as_slice()),
-            Self::SegmentEnd(v) => TargetValues::I64(v.as_slice()),
-            Self::SegmentRepeat(v) => TargetValues::I64(v.as_slice()),
+            Self::SegmentStart(v) => TargetValues::I32(v.as_slice()),
+            Self::SegmentEnd(v) => TargetValues::I32(v.as_slice()),
+            Self::SegmentRepeat(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::SegmentStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetGreasePencilTimeModifierSegmentTarget::SegmentStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::SegmentEnd(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetGreasePencilTimeModifierSegmentTarget::SegmentEnd: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::SegmentRepeat(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetGreasePencilTimeModifierSegmentTarget::SegmentRepeat: wrong value kind"));
                 };
                 *v = raw;
@@ -125,30 +125,30 @@ impl<'py> GreasePencilTimeModifierSegment<'py> {
         self.bound().setattr("name", v)
     }
     /// First frame of the segment.
-    pub fn get_segment_start(&self) -> PyResult<i64> {
+    pub fn get_segment_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("segment_start")?;
         x.extract()
     }
     /// First frame of the segment.
-    pub fn set_segment_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_segment_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("segment_start", v)
     }
     /// Last frame of the segment.
-    pub fn get_segment_end(&self) -> PyResult<i64> {
+    pub fn get_segment_end(&self) -> PyResult<i32> {
         let x = self.bound().getattr("segment_end")?;
         x.extract()
     }
     /// Last frame of the segment.
-    pub fn set_segment_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_segment_end(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("segment_end", v)
     }
     /// Number of cycle repeats.
-    pub fn get_segment_repeat(&self) -> PyResult<i64> {
+    pub fn get_segment_repeat(&self) -> PyResult<i32> {
         let x = self.bound().getattr("segment_repeat")?;
         x.extract()
     }
     /// Number of cycle repeats.
-    pub fn set_segment_repeat(&self, v: i64) -> PyResult<()> {
+    pub fn set_segment_repeat(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("segment_repeat", v)
     }
     pub fn get_segment_mode(&self) -> PyResult<GreasePencilTimeModifierSegmentSegmentMode> {

@@ -28,21 +28,21 @@ impl<'py> Itasc<'py> {
         self.bound().setattr("precision", v)
     }
     /// Maximum number of iterations for convergence in case of reiteration.
-    pub fn get_iterations(&self) -> PyResult<i64> {
+    pub fn get_iterations(&self) -> PyResult<i32> {
         let x = self.bound().getattr("iterations")?;
         x.extract()
     }
     /// Maximum number of iterations for convergence in case of reiteration.
-    pub fn set_iterations(&self, v: i64) -> PyResult<()> {
+    pub fn set_iterations(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("iterations", v)
     }
     /// Divide the frame interval into this many steps.
-    pub fn get_step_count(&self) -> PyResult<i64> {
+    pub fn get_step_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("step_count")?;
         x.extract()
     }
     /// Divide the frame interval into this many steps.
-    pub fn set_step_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_step_count(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("step_count", v)
     }
     /// Translate root (i.e. parentless) bones to the armature origin.

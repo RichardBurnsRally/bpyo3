@@ -14,7 +14,7 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetTexPaintSlotTarget {
-    IconValue(Vec<i64>),
+    IconValue(Vec<i32>),
     IsValid(Vec<bool>),
 }
 pub enum SetTexPaintSlotTarget {
@@ -32,14 +32,14 @@ impl BpyPropCollectionTarget for GetTexPaintSlotTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::IconValue(v) => TargetValues::I64(v.as_slice()),
+            Self::IconValue(v) => TargetValues::I32(v.as_slice()),
             Self::IsValid(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::IconValue(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetTexPaintSlotTarget::IconValue: wrong value kind"));
                 };
                 *v = raw;
@@ -78,7 +78,7 @@ impl<'py> TexPaintSlot<'py> {
         x.extract()
     }
     /// Paint slot icon.
-    pub fn get_icon_value(&self) -> PyResult<i64> {
+    pub fn get_icon_value(&self) -> PyResult<i32> {
         let x = self.bound().getattr("icon_value")?;
         x.extract()
     }

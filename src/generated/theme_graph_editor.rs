@@ -54,11 +54,11 @@ impl<'py> ThemeGraphEditor<'py> {
     pub fn set_vertex_active(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("vertex_active", v)
     }
-    pub fn get_vertex_size(&self) -> PyResult<i64> {
+    pub fn get_vertex_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("vertex_size")?;
         x.extract()
     }
-    pub fn set_vertex_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_vertex_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("vertex_size", v)
     }
 }

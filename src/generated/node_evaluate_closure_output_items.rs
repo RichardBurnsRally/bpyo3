@@ -59,8 +59,8 @@ impl<'py> NodeEvaluateClosureOutputItems<'py> {
     /// Move an item to another position.
     pub fn move_(
         &self,
-        from_index: i64,
-        to_index: i64,
+        from_index: i32,
+        to_index: i32,
     ) -> PyResult<()>
     {
         let py = self.bound().py();

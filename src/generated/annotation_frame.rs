@@ -14,11 +14,11 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetAnnotationFrameTarget {
-    FrameNumber(Vec<i64>),
+    FrameNumber(Vec<i32>),
     Select(Vec<bool>),
 }
 pub enum SetAnnotationFrameTarget {
-    FrameNumber(Vec<i64>),
+    FrameNumber(Vec<i32>),
     Select(Vec<bool>),
 }
 impl<'py> HasBpyPropCollectionTargets for AnnotationFrame<'py> {
@@ -34,14 +34,14 @@ impl BpyPropCollectionTarget for GetAnnotationFrameTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FrameNumber(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameNumber(v) => TargetValues::I32(v.as_slice()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameNumber(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetAnnotationFrameTarget::FrameNumber: wrong value kind"));
                 };
                 *v = raw;
@@ -66,14 +66,14 @@ impl BpyPropCollectionTarget for SetAnnotationFrameTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::FrameNumber(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameNumber(v) => TargetValues::I32(v.as_slice()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::FrameNumber(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetAnnotationFrameTarget::FrameNumber: wrong value kind"));
                 };
                 *v = raw;
@@ -101,12 +101,12 @@ impl<'py> AnnotationFrame<'py> {
         x.extract()
     }
     /// The frame on which this sketch appears.
-    pub fn get_frame_number(&self) -> PyResult<i64> {
+    pub fn get_frame_number(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_number")?;
         x.extract()
     }
     /// The frame on which this sketch appears.
-    pub fn set_frame_number(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_number(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_number", v)
     }
     /// Frame is selected for editing in the Dope Sheet.

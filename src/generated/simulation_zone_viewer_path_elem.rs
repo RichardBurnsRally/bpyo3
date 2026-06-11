@@ -18,11 +18,11 @@ bpy_struct!(
 );
 impl<'py> IsViewerPathElem<'py> for SimulationZoneViewerPathElem<'py> {}
 impl<'py> SimulationZoneViewerPathElem<'py> {
-    pub fn get_sim_output_node_id(&self) -> PyResult<i64> {
+    pub fn get_sim_output_node_id(&self) -> PyResult<i32> {
         let x = self.bound().getattr("sim_output_node_id")?;
         x.extract()
     }
-    pub fn set_sim_output_node_id(&self, v: i64) -> PyResult<()> {
+    pub fn set_sim_output_node_id(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("sim_output_node_id", v)
     }
 }

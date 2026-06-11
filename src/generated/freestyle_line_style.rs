@@ -14,13 +14,13 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetFreestyleLineStyleTarget {
-    ActiveTextureIndex(Vec<i64>),
+    ActiveTextureIndex(Vec<i32>),
     Color(Vec<[f32; 3]>),
     Alpha(Vec<f32>),
     Thickness(Vec<f32>),
     ThicknessRatio(Vec<f32>),
     UseChaining(Vec<bool>),
-    Rounds(Vec<i64>),
+    Rounds(Vec<i32>),
     UseSameObject(Vec<bool>),
     UseSplitLength(Vec<bool>),
     SplitLength(Vec<f32>),
@@ -33,35 +33,35 @@ pub enum GetFreestyleLineStyleTarget {
     UseLengthMax(Vec<bool>),
     LengthMax(Vec<f32>),
     UseChainCount(Vec<bool>),
-    ChainCount(Vec<i64>),
+    ChainCount(Vec<i32>),
     UseSplitPattern(Vec<bool>),
-    SplitDash1(Vec<i64>),
-    SplitGap1(Vec<i64>),
-    SplitDash2(Vec<i64>),
-    SplitGap2(Vec<i64>),
-    SplitDash3(Vec<i64>),
-    SplitGap3(Vec<i64>),
+    SplitDash1(Vec<i32>),
+    SplitGap1(Vec<i32>),
+    SplitDash2(Vec<i32>),
+    SplitGap2(Vec<i32>),
+    SplitDash3(Vec<i32>),
+    SplitGap3(Vec<i32>),
     MaterialBoundary(Vec<bool>),
     UseSorting(Vec<bool>),
     UseDashedLine(Vec<bool>),
-    Dash1(Vec<i64>),
-    Gap1(Vec<i64>),
-    Dash2(Vec<i64>),
-    Gap2(Vec<i64>),
-    Dash3(Vec<i64>),
-    Gap3(Vec<i64>),
+    Dash1(Vec<i32>),
+    Gap1(Vec<i32>),
+    Dash2(Vec<i32>),
+    Gap2(Vec<i32>),
+    Dash3(Vec<i32>),
+    Gap3(Vec<i32>),
     UseTexture(Vec<bool>),
     TextureSpacing(Vec<f32>),
     UseNodes(Vec<bool>),
 }
 pub enum SetFreestyleLineStyleTarget {
-    ActiveTextureIndex(Vec<i64>),
+    ActiveTextureIndex(Vec<i32>),
     Color(Vec<[f32; 3]>),
     Alpha(Vec<f32>),
     Thickness(Vec<f32>),
     ThicknessRatio(Vec<f32>),
     UseChaining(Vec<bool>),
-    Rounds(Vec<i64>),
+    Rounds(Vec<i32>),
     UseSameObject(Vec<bool>),
     UseSplitLength(Vec<bool>),
     SplitLength(Vec<f32>),
@@ -74,23 +74,23 @@ pub enum SetFreestyleLineStyleTarget {
     UseLengthMax(Vec<bool>),
     LengthMax(Vec<f32>),
     UseChainCount(Vec<bool>),
-    ChainCount(Vec<i64>),
+    ChainCount(Vec<i32>),
     UseSplitPattern(Vec<bool>),
-    SplitDash1(Vec<i64>),
-    SplitGap1(Vec<i64>),
-    SplitDash2(Vec<i64>),
-    SplitGap2(Vec<i64>),
-    SplitDash3(Vec<i64>),
-    SplitGap3(Vec<i64>),
+    SplitDash1(Vec<i32>),
+    SplitGap1(Vec<i32>),
+    SplitDash2(Vec<i32>),
+    SplitGap2(Vec<i32>),
+    SplitDash3(Vec<i32>),
+    SplitGap3(Vec<i32>),
     MaterialBoundary(Vec<bool>),
     UseSorting(Vec<bool>),
     UseDashedLine(Vec<bool>),
-    Dash1(Vec<i64>),
-    Gap1(Vec<i64>),
-    Dash2(Vec<i64>),
-    Gap2(Vec<i64>),
-    Dash3(Vec<i64>),
-    Gap3(Vec<i64>),
+    Dash1(Vec<i32>),
+    Gap1(Vec<i32>),
+    Dash2(Vec<i32>),
+    Gap2(Vec<i32>),
+    Dash3(Vec<i32>),
+    Gap3(Vec<i32>),
     UseTexture(Vec<bool>),
     TextureSpacing(Vec<f32>),
     UseNodes(Vec<bool>),
@@ -145,13 +145,13 @@ impl BpyPropCollectionTarget for GetFreestyleLineStyleTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ActiveTextureIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveTextureIndex(v) => TargetValues::I32(v.as_slice()),
             Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Alpha(v) => TargetValues::F32(v.as_slice()),
             Self::Thickness(v) => TargetValues::F32(v.as_slice()),
             Self::ThicknessRatio(v) => TargetValues::F32(v.as_slice()),
             Self::UseChaining(v) => TargetValues::Bool(v.as_slice()),
-            Self::Rounds(v) => TargetValues::I64(v.as_slice()),
+            Self::Rounds(v) => TargetValues::I32(v.as_slice()),
             Self::UseSameObject(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSplitLength(v) => TargetValues::Bool(v.as_slice()),
             Self::SplitLength(v) => TargetValues::F32(v.as_slice()),
@@ -164,23 +164,23 @@ impl BpyPropCollectionTarget for GetFreestyleLineStyleTarget {
             Self::UseLengthMax(v) => TargetValues::Bool(v.as_slice()),
             Self::LengthMax(v) => TargetValues::F32(v.as_slice()),
             Self::UseChainCount(v) => TargetValues::Bool(v.as_slice()),
-            Self::ChainCount(v) => TargetValues::I64(v.as_slice()),
+            Self::ChainCount(v) => TargetValues::I32(v.as_slice()),
             Self::UseSplitPattern(v) => TargetValues::Bool(v.as_slice()),
-            Self::SplitDash1(v) => TargetValues::I64(v.as_slice()),
-            Self::SplitGap1(v) => TargetValues::I64(v.as_slice()),
-            Self::SplitDash2(v) => TargetValues::I64(v.as_slice()),
-            Self::SplitGap2(v) => TargetValues::I64(v.as_slice()),
-            Self::SplitDash3(v) => TargetValues::I64(v.as_slice()),
-            Self::SplitGap3(v) => TargetValues::I64(v.as_slice()),
+            Self::SplitDash1(v) => TargetValues::I32(v.as_slice()),
+            Self::SplitGap1(v) => TargetValues::I32(v.as_slice()),
+            Self::SplitDash2(v) => TargetValues::I32(v.as_slice()),
+            Self::SplitGap2(v) => TargetValues::I32(v.as_slice()),
+            Self::SplitDash3(v) => TargetValues::I32(v.as_slice()),
+            Self::SplitGap3(v) => TargetValues::I32(v.as_slice()),
             Self::MaterialBoundary(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSorting(v) => TargetValues::Bool(v.as_slice()),
             Self::UseDashedLine(v) => TargetValues::Bool(v.as_slice()),
-            Self::Dash1(v) => TargetValues::I64(v.as_slice()),
-            Self::Gap1(v) => TargetValues::I64(v.as_slice()),
-            Self::Dash2(v) => TargetValues::I64(v.as_slice()),
-            Self::Gap2(v) => TargetValues::I64(v.as_slice()),
-            Self::Dash3(v) => TargetValues::I64(v.as_slice()),
-            Self::Gap3(v) => TargetValues::I64(v.as_slice()),
+            Self::Dash1(v) => TargetValues::I32(v.as_slice()),
+            Self::Gap1(v) => TargetValues::I32(v.as_slice()),
+            Self::Dash2(v) => TargetValues::I32(v.as_slice()),
+            Self::Gap2(v) => TargetValues::I32(v.as_slice()),
+            Self::Dash3(v) => TargetValues::I32(v.as_slice()),
+            Self::Gap3(v) => TargetValues::I32(v.as_slice()),
             Self::UseTexture(v) => TargetValues::Bool(v.as_slice()),
             Self::TextureSpacing(v) => TargetValues::F32(v.as_slice()),
             Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
@@ -189,7 +189,7 @@ impl BpyPropCollectionTarget for GetFreestyleLineStyleTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ActiveTextureIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::ActiveTextureIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -231,7 +231,7 @@ impl BpyPropCollectionTarget for GetFreestyleLineStyleTarget {
                 Ok(())
             },
             Self::Rounds(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::Rounds: wrong value kind"));
                 };
                 *v = raw;
@@ -322,7 +322,7 @@ impl BpyPropCollectionTarget for GetFreestyleLineStyleTarget {
                 Ok(())
             },
             Self::ChainCount(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::ChainCount: wrong value kind"));
                 };
                 *v = raw;
@@ -336,42 +336,42 @@ impl BpyPropCollectionTarget for GetFreestyleLineStyleTarget {
                 Ok(())
             },
             Self::SplitDash1(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::SplitDash1: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::SplitGap1(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::SplitGap1: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::SplitDash2(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::SplitDash2: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::SplitGap2(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::SplitGap2: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::SplitDash3(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::SplitDash3: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::SplitGap3(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::SplitGap3: wrong value kind"));
                 };
                 *v = raw;
@@ -399,42 +399,42 @@ impl BpyPropCollectionTarget for GetFreestyleLineStyleTarget {
                 Ok(())
             },
             Self::Dash1(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::Dash1: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Gap1(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::Gap1: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Dash2(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::Dash2: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Gap2(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::Gap2: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Dash3(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::Dash3: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Gap3(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetFreestyleLineStyleTarget::Gap3: wrong value kind"));
                 };
                 *v = raw;
@@ -510,13 +510,13 @@ impl BpyPropCollectionTarget for SetFreestyleLineStyleTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ActiveTextureIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveTextureIndex(v) => TargetValues::I32(v.as_slice()),
             Self::Color(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Alpha(v) => TargetValues::F32(v.as_slice()),
             Self::Thickness(v) => TargetValues::F32(v.as_slice()),
             Self::ThicknessRatio(v) => TargetValues::F32(v.as_slice()),
             Self::UseChaining(v) => TargetValues::Bool(v.as_slice()),
-            Self::Rounds(v) => TargetValues::I64(v.as_slice()),
+            Self::Rounds(v) => TargetValues::I32(v.as_slice()),
             Self::UseSameObject(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSplitLength(v) => TargetValues::Bool(v.as_slice()),
             Self::SplitLength(v) => TargetValues::F32(v.as_slice()),
@@ -529,23 +529,23 @@ impl BpyPropCollectionTarget for SetFreestyleLineStyleTarget {
             Self::UseLengthMax(v) => TargetValues::Bool(v.as_slice()),
             Self::LengthMax(v) => TargetValues::F32(v.as_slice()),
             Self::UseChainCount(v) => TargetValues::Bool(v.as_slice()),
-            Self::ChainCount(v) => TargetValues::I64(v.as_slice()),
+            Self::ChainCount(v) => TargetValues::I32(v.as_slice()),
             Self::UseSplitPattern(v) => TargetValues::Bool(v.as_slice()),
-            Self::SplitDash1(v) => TargetValues::I64(v.as_slice()),
-            Self::SplitGap1(v) => TargetValues::I64(v.as_slice()),
-            Self::SplitDash2(v) => TargetValues::I64(v.as_slice()),
-            Self::SplitGap2(v) => TargetValues::I64(v.as_slice()),
-            Self::SplitDash3(v) => TargetValues::I64(v.as_slice()),
-            Self::SplitGap3(v) => TargetValues::I64(v.as_slice()),
+            Self::SplitDash1(v) => TargetValues::I32(v.as_slice()),
+            Self::SplitGap1(v) => TargetValues::I32(v.as_slice()),
+            Self::SplitDash2(v) => TargetValues::I32(v.as_slice()),
+            Self::SplitGap2(v) => TargetValues::I32(v.as_slice()),
+            Self::SplitDash3(v) => TargetValues::I32(v.as_slice()),
+            Self::SplitGap3(v) => TargetValues::I32(v.as_slice()),
             Self::MaterialBoundary(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSorting(v) => TargetValues::Bool(v.as_slice()),
             Self::UseDashedLine(v) => TargetValues::Bool(v.as_slice()),
-            Self::Dash1(v) => TargetValues::I64(v.as_slice()),
-            Self::Gap1(v) => TargetValues::I64(v.as_slice()),
-            Self::Dash2(v) => TargetValues::I64(v.as_slice()),
-            Self::Gap2(v) => TargetValues::I64(v.as_slice()),
-            Self::Dash3(v) => TargetValues::I64(v.as_slice()),
-            Self::Gap3(v) => TargetValues::I64(v.as_slice()),
+            Self::Dash1(v) => TargetValues::I32(v.as_slice()),
+            Self::Gap1(v) => TargetValues::I32(v.as_slice()),
+            Self::Dash2(v) => TargetValues::I32(v.as_slice()),
+            Self::Gap2(v) => TargetValues::I32(v.as_slice()),
+            Self::Dash3(v) => TargetValues::I32(v.as_slice()),
+            Self::Gap3(v) => TargetValues::I32(v.as_slice()),
             Self::UseTexture(v) => TargetValues::Bool(v.as_slice()),
             Self::TextureSpacing(v) => TargetValues::F32(v.as_slice()),
             Self::UseNodes(v) => TargetValues::Bool(v.as_slice()),
@@ -554,7 +554,7 @@ impl BpyPropCollectionTarget for SetFreestyleLineStyleTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ActiveTextureIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::ActiveTextureIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -596,7 +596,7 @@ impl BpyPropCollectionTarget for SetFreestyleLineStyleTarget {
                 Ok(())
             },
             Self::Rounds(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::Rounds: wrong value kind"));
                 };
                 *v = raw;
@@ -687,7 +687,7 @@ impl BpyPropCollectionTarget for SetFreestyleLineStyleTarget {
                 Ok(())
             },
             Self::ChainCount(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::ChainCount: wrong value kind"));
                 };
                 *v = raw;
@@ -701,42 +701,42 @@ impl BpyPropCollectionTarget for SetFreestyleLineStyleTarget {
                 Ok(())
             },
             Self::SplitDash1(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::SplitDash1: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::SplitGap1(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::SplitGap1: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::SplitDash2(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::SplitDash2: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::SplitGap2(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::SplitGap2: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::SplitDash3(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::SplitDash3: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::SplitGap3(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::SplitGap3: wrong value kind"));
                 };
                 *v = raw;
@@ -764,42 +764,42 @@ impl BpyPropCollectionTarget for SetFreestyleLineStyleTarget {
                 Ok(())
             },
             Self::Dash1(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::Dash1: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Gap1(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::Gap1: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Dash2(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::Dash2: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Gap2(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::Gap2: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Dash3(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::Dash3: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Gap3(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetFreestyleLineStyleTarget::Gap3: wrong value kind"));
                 };
                 *v = raw;
@@ -854,12 +854,12 @@ impl<'py> FreestyleLineStyle<'py> {
         self.bound().setattr("active_texture", v.map(|x| x.bound()))
     }
     /// Index of active texture slot.
-    pub fn get_active_texture_index(&self) -> PyResult<i64> {
+    pub fn get_active_texture_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_texture_index")?;
         x.extract()
     }
     /// Index of active texture slot.
-    pub fn set_active_texture_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_texture_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_texture_index", v)
     }
     /// Select the property panel to be shown.
@@ -955,12 +955,12 @@ impl<'py> FreestyleLineStyle<'py> {
         self.bound().setattr("chaining", v)
     }
     /// Number of rounds in a sketchy multiple touch.
-    pub fn get_rounds(&self) -> PyResult<i64> {
+    pub fn get_rounds(&self) -> PyResult<i32> {
         let x = self.bound().getattr("rounds")?;
         x.extract()
     }
     /// Number of rounds in a sketchy multiple touch.
-    pub fn set_rounds(&self, v: i64) -> PyResult<()> {
+    pub fn set_rounds(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("rounds", v)
     }
     /// If true, only feature edges of the same object are joined.
@@ -1072,12 +1072,12 @@ impl<'py> FreestyleLineStyle<'py> {
         self.bound().setattr("use_chain_count", v)
     }
     /// Chain count for the selection of first N chains.
-    pub fn get_chain_count(&self) -> PyResult<i64> {
+    pub fn get_chain_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("chain_count")?;
         x.extract()
     }
     /// Chain count for the selection of first N chains.
-    pub fn set_chain_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_chain_count(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("chain_count", v)
     }
     /// Enable chain splitting by dashed line patterns.
@@ -1090,57 +1090,57 @@ impl<'py> FreestyleLineStyle<'py> {
         self.bound().setattr("use_split_pattern", v)
     }
     /// Length of the 1st dash for splitting.
-    pub fn get_split_dash1(&self) -> PyResult<i64> {
+    pub fn get_split_dash1(&self) -> PyResult<i32> {
         let x = self.bound().getattr("split_dash1")?;
         x.extract()
     }
     /// Length of the 1st dash for splitting.
-    pub fn set_split_dash1(&self, v: i64) -> PyResult<()> {
+    pub fn set_split_dash1(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("split_dash1", v)
     }
     /// Length of the 1st gap for splitting.
-    pub fn get_split_gap1(&self) -> PyResult<i64> {
+    pub fn get_split_gap1(&self) -> PyResult<i32> {
         let x = self.bound().getattr("split_gap1")?;
         x.extract()
     }
     /// Length of the 1st gap for splitting.
-    pub fn set_split_gap1(&self, v: i64) -> PyResult<()> {
+    pub fn set_split_gap1(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("split_gap1", v)
     }
     /// Length of the 2nd dash for splitting.
-    pub fn get_split_dash2(&self) -> PyResult<i64> {
+    pub fn get_split_dash2(&self) -> PyResult<i32> {
         let x = self.bound().getattr("split_dash2")?;
         x.extract()
     }
     /// Length of the 2nd dash for splitting.
-    pub fn set_split_dash2(&self, v: i64) -> PyResult<()> {
+    pub fn set_split_dash2(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("split_dash2", v)
     }
     /// Length of the 2nd gap for splitting.
-    pub fn get_split_gap2(&self) -> PyResult<i64> {
+    pub fn get_split_gap2(&self) -> PyResult<i32> {
         let x = self.bound().getattr("split_gap2")?;
         x.extract()
     }
     /// Length of the 2nd gap for splitting.
-    pub fn set_split_gap2(&self, v: i64) -> PyResult<()> {
+    pub fn set_split_gap2(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("split_gap2", v)
     }
     /// Length of the 3rd dash for splitting.
-    pub fn get_split_dash3(&self) -> PyResult<i64> {
+    pub fn get_split_dash3(&self) -> PyResult<i32> {
         let x = self.bound().getattr("split_dash3")?;
         x.extract()
     }
     /// Length of the 3rd dash for splitting.
-    pub fn set_split_dash3(&self, v: i64) -> PyResult<()> {
+    pub fn set_split_dash3(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("split_dash3", v)
     }
     /// Length of the 3rd gap for splitting.
-    pub fn get_split_gap3(&self) -> PyResult<i64> {
+    pub fn get_split_gap3(&self) -> PyResult<i32> {
         let x = self.bound().getattr("split_gap3")?;
         x.extract()
     }
     /// Length of the 3rd gap for splitting.
-    pub fn set_split_gap3(&self, v: i64) -> PyResult<()> {
+    pub fn set_split_gap3(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("split_gap3", v)
     }
     /// If true, chains of feature edges are split at material boundaries.
@@ -1207,57 +1207,57 @@ impl<'py> FreestyleLineStyle<'py> {
         self.bound().setattr("caps", v)
     }
     /// Length of the 1st dash for dashed lines.
-    pub fn get_dash1(&self) -> PyResult<i64> {
+    pub fn get_dash1(&self) -> PyResult<i32> {
         let x = self.bound().getattr("dash1")?;
         x.extract()
     }
     /// Length of the 1st dash for dashed lines.
-    pub fn set_dash1(&self, v: i64) -> PyResult<()> {
+    pub fn set_dash1(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("dash1", v)
     }
     /// Length of the 1st gap for dashed lines.
-    pub fn get_gap1(&self) -> PyResult<i64> {
+    pub fn get_gap1(&self) -> PyResult<i32> {
         let x = self.bound().getattr("gap1")?;
         x.extract()
     }
     /// Length of the 1st gap for dashed lines.
-    pub fn set_gap1(&self, v: i64) -> PyResult<()> {
+    pub fn set_gap1(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("gap1", v)
     }
     /// Length of the 2nd dash for dashed lines.
-    pub fn get_dash2(&self) -> PyResult<i64> {
+    pub fn get_dash2(&self) -> PyResult<i32> {
         let x = self.bound().getattr("dash2")?;
         x.extract()
     }
     /// Length of the 2nd dash for dashed lines.
-    pub fn set_dash2(&self, v: i64) -> PyResult<()> {
+    pub fn set_dash2(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("dash2", v)
     }
     /// Length of the 2nd gap for dashed lines.
-    pub fn get_gap2(&self) -> PyResult<i64> {
+    pub fn get_gap2(&self) -> PyResult<i32> {
         let x = self.bound().getattr("gap2")?;
         x.extract()
     }
     /// Length of the 2nd gap for dashed lines.
-    pub fn set_gap2(&self, v: i64) -> PyResult<()> {
+    pub fn set_gap2(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("gap2", v)
     }
     /// Length of the 3rd dash for dashed lines.
-    pub fn get_dash3(&self) -> PyResult<i64> {
+    pub fn get_dash3(&self) -> PyResult<i32> {
         let x = self.bound().getattr("dash3")?;
         x.extract()
     }
     /// Length of the 3rd dash for dashed lines.
-    pub fn set_dash3(&self, v: i64) -> PyResult<()> {
+    pub fn set_dash3(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("dash3", v)
     }
     /// Length of the 3rd gap for dashed lines.
-    pub fn get_gap3(&self) -> PyResult<i64> {
+    pub fn get_gap3(&self) -> PyResult<i32> {
         let x = self.bound().getattr("gap3")?;
         x.extract()
     }
     /// Length of the 3rd gap for dashed lines.
-    pub fn set_gap3(&self, v: i64) -> PyResult<()> {
+    pub fn set_gap3(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("gap3", v)
     }
     /// Enable or disable textured strokes.

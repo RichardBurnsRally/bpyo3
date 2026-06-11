@@ -30,12 +30,12 @@ impl<'py> NodeTreeInterfaceSocketVectorTranslation2D<'py> {
         self.bound().setattr("subtype", v)
     }
     /// Dimensions of the vector socket.
-    pub fn get_dimensions(&self) -> PyResult<i64> {
+    pub fn get_dimensions(&self) -> PyResult<i32> {
         let x = self.bound().getattr("dimensions")?;
         x.extract()
     }
     /// Dimensions of the vector socket.
-    pub fn set_dimensions(&self, v: i64) -> PyResult<()> {
+    pub fn set_dimensions(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("dimensions", v)
     }
     /// Input value used for unconnected socket.

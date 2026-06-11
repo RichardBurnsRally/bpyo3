@@ -1737,7 +1737,7 @@ impl<'py> PoseBone<'py> {
     pub fn bbone_segment_index(
         &self,
         point: [f32; 3],
-    ) -> PyResult<(i64, f32)>
+    ) -> PyResult<(i32, f32)>
     {
         let py = self.bound().py();
         let args = (
@@ -1749,7 +1749,7 @@ impl<'py> PoseBone<'py> {
     /// Retrieve the matrix of the joint between B-Bone segments if available.
     pub fn bbone_segment_matrix(
         &self,
-        index: i64,
+        index: i32,
         rest: Option<bool>,
     ) -> PyResult<([[f32; 4]; 4])>
     {

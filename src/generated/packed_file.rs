@@ -19,7 +19,7 @@ bpy_struct!(
 );
 impl<'py> PackedFile<'py> {
     /// Size of packed file in bytes.
-    pub fn get_size(&self) -> PyResult<i64> {
+    pub fn get_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }

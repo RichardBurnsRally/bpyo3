@@ -21,14 +21,14 @@ pub enum GetBoneCollectionTarget {
     IsSolo(Vec<bool>),
     IsLocalOverride(Vec<bool>),
     IsEditable(Vec<bool>),
-    Index(Vec<i64>),
-    ChildNumber(Vec<i64>),
+    Index(Vec<i32>),
+    ChildNumber(Vec<i32>),
 }
 pub enum SetBoneCollectionTarget {
     IsExpanded(Vec<bool>),
     IsVisible(Vec<bool>),
     IsSolo(Vec<bool>),
-    ChildNumber(Vec<i64>),
+    ChildNumber(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for BoneCollection<'py> {
     type GetTarget = GetBoneCollectionTarget;
@@ -57,8 +57,8 @@ impl BpyPropCollectionTarget for GetBoneCollectionTarget {
             Self::IsSolo(v) => TargetValues::Bool(v.as_slice()),
             Self::IsLocalOverride(v) => TargetValues::Bool(v.as_slice()),
             Self::IsEditable(v) => TargetValues::Bool(v.as_slice()),
-            Self::Index(v) => TargetValues::I64(v.as_slice()),
-            Self::ChildNumber(v) => TargetValues::I64(v.as_slice()),
+            Self::Index(v) => TargetValues::I32(v.as_slice()),
+            Self::ChildNumber(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -113,14 +113,14 @@ impl BpyPropCollectionTarget for GetBoneCollectionTarget {
                 Ok(())
             },
             Self::Index(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetBoneCollectionTarget::Index: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ChildNumber(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetBoneCollectionTarget::ChildNumber: wrong value kind"));
                 };
                 *v = raw;
@@ -143,7 +143,7 @@ impl BpyPropCollectionTarget for SetBoneCollectionTarget {
             Self::IsExpanded(v) => TargetValues::Bool(v.as_slice()),
             Self::IsVisible(v) => TargetValues::Bool(v.as_slice()),
             Self::IsSolo(v) => TargetValues::Bool(v.as_slice()),
-            Self::ChildNumber(v) => TargetValues::I64(v.as_slice()),
+            Self::ChildNumber(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -170,7 +170,7 @@ impl BpyPropCollectionTarget for SetBoneCollectionTarget {
                 Ok(())
             },
             Self::ChildNumber(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetBoneCollectionTarget::ChildNumber: wrong value kind"));
                 };
                 *v = raw;
@@ -260,17 +260,17 @@ impl<'py> BoneCollection<'py> {
         self.bound().setattr("parent", v)
     }
     /// Index of this bone collection in the armature.collections_all array. Note that finding this index requires a scan of all the bone collections, so do access this with care..
-    pub fn get_index(&self) -> PyResult<i64> {
+    pub fn get_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }
     /// Index of this collection into its parent's list of children. Note that finding this index requires a scan of all the bone collections, so do access this with care..
-    pub fn get_child_number(&self) -> PyResult<i64> {
+    pub fn get_child_number(&self) -> PyResult<i32> {
         let x = self.bound().getattr("child_number")?;
         x.extract()
     }
     /// Index of this collection into its parent's list of children. Note that finding this index requires a scan of all the bone collections, so do access this with care..
-    pub fn set_child_number(&self, v: i64) -> PyResult<()> {
+    pub fn set_child_number(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("child_number", v)
     }
     /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.

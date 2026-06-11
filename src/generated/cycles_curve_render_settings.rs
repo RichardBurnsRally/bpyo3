@@ -28,12 +28,12 @@ impl<'py> CyclesCurveRenderSettings<'py> {
         self.bound().setattr("shape", v)
     }
     /// Number of subdivisions used in Cardinal curve intersection (power of 2).
-    pub fn get_subdivisions(&self) -> PyResult<i64> {
+    pub fn get_subdivisions(&self) -> PyResult<i32> {
         let x = self.bound().getattr("subdivisions")?;
         x.extract()
     }
     /// Number of subdivisions used in Cardinal curve intersection (power of 2).
-    pub fn set_subdivisions(&self, v: i64) -> PyResult<()> {
+    pub fn set_subdivisions(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("subdivisions", v)
     }
 }

@@ -14,21 +14,21 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetSomeCurveTarget {
-    PathDuration(Vec<i64>),
+    PathDuration(Vec<i32>),
     UsePath(Vec<bool>),
     UsePathFollow(Vec<bool>),
     UsePathClamp(Vec<bool>),
     UseStretch(Vec<bool>),
     UseDeformBounds(Vec<bool>),
     UseRadius(Vec<bool>),
-    BevelResolution(Vec<i64>),
+    BevelResolution(Vec<i32>),
     Offset(Vec<f32>),
     Extrude(Vec<f32>),
     BevelDepth(Vec<f32>),
-    ResolutionU(Vec<i64>),
-    ResolutionV(Vec<i64>),
-    RenderResolutionU(Vec<i64>),
-    RenderResolutionV(Vec<i64>),
+    ResolutionU(Vec<i32>),
+    ResolutionV(Vec<i32>),
+    RenderResolutionU(Vec<i32>),
+    RenderResolutionV(Vec<i32>),
     EvalTime(Vec<f32>),
     TwistSmooth(Vec<f32>),
     UseFillCaps(Vec<bool>),
@@ -41,21 +41,21 @@ pub enum GetSomeCurveTarget {
     IsEditmode(Vec<bool>),
 }
 pub enum SetSomeCurveTarget {
-    PathDuration(Vec<i64>),
+    PathDuration(Vec<i32>),
     UsePath(Vec<bool>),
     UsePathFollow(Vec<bool>),
     UsePathClamp(Vec<bool>),
     UseStretch(Vec<bool>),
     UseDeformBounds(Vec<bool>),
     UseRadius(Vec<bool>),
-    BevelResolution(Vec<i64>),
+    BevelResolution(Vec<i32>),
     Offset(Vec<f32>),
     Extrude(Vec<f32>),
     BevelDepth(Vec<f32>),
-    ResolutionU(Vec<i64>),
-    ResolutionV(Vec<i64>),
-    RenderResolutionU(Vec<i64>),
-    RenderResolutionV(Vec<i64>),
+    ResolutionU(Vec<i32>),
+    ResolutionV(Vec<i32>),
+    RenderResolutionU(Vec<i32>),
+    RenderResolutionV(Vec<i32>),
     EvalTime(Vec<f32>),
     TwistSmooth(Vec<f32>),
     UseFillCaps(Vec<bool>),
@@ -102,21 +102,21 @@ impl BpyPropCollectionTarget for GetSomeCurveTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::PathDuration(v) => TargetValues::I64(v.as_slice()),
+            Self::PathDuration(v) => TargetValues::I32(v.as_slice()),
             Self::UsePath(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePathFollow(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePathClamp(v) => TargetValues::Bool(v.as_slice()),
             Self::UseStretch(v) => TargetValues::Bool(v.as_slice()),
             Self::UseDeformBounds(v) => TargetValues::Bool(v.as_slice()),
             Self::UseRadius(v) => TargetValues::Bool(v.as_slice()),
-            Self::BevelResolution(v) => TargetValues::I64(v.as_slice()),
+            Self::BevelResolution(v) => TargetValues::I32(v.as_slice()),
             Self::Offset(v) => TargetValues::F32(v.as_slice()),
             Self::Extrude(v) => TargetValues::F32(v.as_slice()),
             Self::BevelDepth(v) => TargetValues::F32(v.as_slice()),
-            Self::ResolutionU(v) => TargetValues::I64(v.as_slice()),
-            Self::ResolutionV(v) => TargetValues::I64(v.as_slice()),
-            Self::RenderResolutionU(v) => TargetValues::I64(v.as_slice()),
-            Self::RenderResolutionV(v) => TargetValues::I64(v.as_slice()),
+            Self::ResolutionU(v) => TargetValues::I32(v.as_slice()),
+            Self::ResolutionV(v) => TargetValues::I32(v.as_slice()),
+            Self::RenderResolutionU(v) => TargetValues::I32(v.as_slice()),
+            Self::RenderResolutionV(v) => TargetValues::I32(v.as_slice()),
             Self::EvalTime(v) => TargetValues::F32(v.as_slice()),
             Self::TwistSmooth(v) => TargetValues::F32(v.as_slice()),
             Self::UseFillCaps(v) => TargetValues::Bool(v.as_slice()),
@@ -132,7 +132,7 @@ impl BpyPropCollectionTarget for GetSomeCurveTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::PathDuration(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSomeCurveTarget::PathDuration: wrong value kind"));
                 };
                 *v = raw;
@@ -181,7 +181,7 @@ impl BpyPropCollectionTarget for GetSomeCurveTarget {
                 Ok(())
             },
             Self::BevelResolution(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSomeCurveTarget::BevelResolution: wrong value kind"));
                 };
                 *v = raw;
@@ -209,28 +209,28 @@ impl BpyPropCollectionTarget for GetSomeCurveTarget {
                 Ok(())
             },
             Self::ResolutionU(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSomeCurveTarget::ResolutionU: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ResolutionV(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSomeCurveTarget::ResolutionV: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::RenderResolutionU(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSomeCurveTarget::RenderResolutionU: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::RenderResolutionV(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSomeCurveTarget::RenderResolutionV: wrong value kind"));
                 };
                 *v = raw;
@@ -340,21 +340,21 @@ impl BpyPropCollectionTarget for SetSomeCurveTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::PathDuration(v) => TargetValues::I64(v.as_slice()),
+            Self::PathDuration(v) => TargetValues::I32(v.as_slice()),
             Self::UsePath(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePathFollow(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePathClamp(v) => TargetValues::Bool(v.as_slice()),
             Self::UseStretch(v) => TargetValues::Bool(v.as_slice()),
             Self::UseDeformBounds(v) => TargetValues::Bool(v.as_slice()),
             Self::UseRadius(v) => TargetValues::Bool(v.as_slice()),
-            Self::BevelResolution(v) => TargetValues::I64(v.as_slice()),
+            Self::BevelResolution(v) => TargetValues::I32(v.as_slice()),
             Self::Offset(v) => TargetValues::F32(v.as_slice()),
             Self::Extrude(v) => TargetValues::F32(v.as_slice()),
             Self::BevelDepth(v) => TargetValues::F32(v.as_slice()),
-            Self::ResolutionU(v) => TargetValues::I64(v.as_slice()),
-            Self::ResolutionV(v) => TargetValues::I64(v.as_slice()),
-            Self::RenderResolutionU(v) => TargetValues::I64(v.as_slice()),
-            Self::RenderResolutionV(v) => TargetValues::I64(v.as_slice()),
+            Self::ResolutionU(v) => TargetValues::I32(v.as_slice()),
+            Self::ResolutionV(v) => TargetValues::I32(v.as_slice()),
+            Self::RenderResolutionU(v) => TargetValues::I32(v.as_slice()),
+            Self::RenderResolutionV(v) => TargetValues::I32(v.as_slice()),
             Self::EvalTime(v) => TargetValues::F32(v.as_slice()),
             Self::TwistSmooth(v) => TargetValues::F32(v.as_slice()),
             Self::UseFillCaps(v) => TargetValues::Bool(v.as_slice()),
@@ -369,7 +369,7 @@ impl BpyPropCollectionTarget for SetSomeCurveTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::PathDuration(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSomeCurveTarget::PathDuration: wrong value kind"));
                 };
                 *v = raw;
@@ -418,7 +418,7 @@ impl BpyPropCollectionTarget for SetSomeCurveTarget {
                 Ok(())
             },
             Self::BevelResolution(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSomeCurveTarget::BevelResolution: wrong value kind"));
                 };
                 *v = raw;
@@ -446,28 +446,28 @@ impl BpyPropCollectionTarget for SetSomeCurveTarget {
                 Ok(())
             },
             Self::ResolutionU(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSomeCurveTarget::ResolutionU: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ResolutionV(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSomeCurveTarget::ResolutionV: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::RenderResolutionU(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSomeCurveTarget::RenderResolutionU: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::RenderResolutionV(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSomeCurveTarget::RenderResolutionV: wrong value kind"));
                 };
                 *v = raw;
@@ -561,12 +561,12 @@ pub trait IsCurve<'py>: IsID<'py> {
         x.extract()
     }
     /// The number of frames that are needed to traverse the path, defining the maximum value for the 'Evaluation Time' setting.
-    fn get_path_duration(&self) -> PyResult<i64> {
+    fn get_path_duration(&self) -> PyResult<i32> {
         let x = self.bound().getattr("path_duration")?;
         x.extract()
     }
     /// The number of frames that are needed to traverse the path, defining the maximum value for the 'Evaluation Time' setting.
-    fn set_path_duration(&self, v: i64) -> PyResult<()> {
+    fn set_path_duration(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("path_duration", v)
     }
     /// Enable the curve to become a translation path.
@@ -641,12 +641,12 @@ pub trait IsCurve<'py>: IsID<'py> {
         x.extract()
     }
     /// The number of segments in each quarter-circle of the bevel.
-    fn get_bevel_resolution(&self) -> PyResult<i64> {
+    fn get_bevel_resolution(&self) -> PyResult<i32> {
         let x = self.bound().getattr("bevel_resolution")?;
         x.extract()
     }
     /// The number of segments in each quarter-circle of the bevel.
-    fn set_bevel_resolution(&self, v: i64) -> PyResult<()> {
+    fn set_bevel_resolution(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("bevel_resolution", v)
     }
     /// Distance to move the curve parallel to its normals.
@@ -677,39 +677,39 @@ pub trait IsCurve<'py>: IsID<'py> {
         self.bound().setattr("bevel_depth", v)
     }
     /// Number of computed points in the U direction between every pair of control points.
-    fn get_resolution_u(&self) -> PyResult<i64> {
+    fn get_resolution_u(&self) -> PyResult<i32> {
         let x = self.bound().getattr("resolution_u")?;
         x.extract()
     }
     /// Number of computed points in the U direction between every pair of control points.
-    fn set_resolution_u(&self, v: i64) -> PyResult<()> {
+    fn set_resolution_u(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("resolution_u", v)
     }
     /// The number of computed points in the V direction between every pair of control points.
-    fn get_resolution_v(&self) -> PyResult<i64> {
+    fn get_resolution_v(&self) -> PyResult<i32> {
         let x = self.bound().getattr("resolution_v")?;
         x.extract()
     }
     /// The number of computed points in the V direction between every pair of control points.
-    fn set_resolution_v(&self, v: i64) -> PyResult<()> {
+    fn set_resolution_v(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("resolution_v", v)
     }
     /// Surface resolution in U direction used while rendering (zero uses preview resolution).
-    fn get_render_resolution_u(&self) -> PyResult<i64> {
+    fn get_render_resolution_u(&self) -> PyResult<i32> {
         let x = self.bound().getattr("render_resolution_u")?;
         x.extract()
     }
     /// Surface resolution in U direction used while rendering (zero uses preview resolution).
-    fn set_render_resolution_u(&self, v: i64) -> PyResult<()> {
+    fn set_render_resolution_u(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("render_resolution_u", v)
     }
     /// Surface resolution in V direction used while rendering (zero uses preview resolution).
-    fn get_render_resolution_v(&self) -> PyResult<i64> {
+    fn get_render_resolution_v(&self) -> PyResult<i32> {
         let x = self.bound().getattr("render_resolution_v")?;
         x.extract()
     }
     /// Surface resolution in V direction used while rendering (zero uses preview resolution).
-    fn set_render_resolution_v(&self, v: i64) -> PyResult<()> {
+    fn set_render_resolution_v(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("render_resolution_v", v)
     }
     /// Parametric position along the length of the curve that Objects 'following' it should be at (position is evaluated by dividing by the 'Path Length' value).

@@ -28,7 +28,7 @@ impl<'py> PreferencesSystem<'py> {
         let x = self.bound().getattr("ui_line_width")?;
         x.extract()
     }
-    pub fn get_dpi(&self) -> PyResult<i64> {
+    pub fn get_dpi(&self) -> PyResult<i32> {
         let x = self.bound().getattr("dpi")?;
         x.extract()
     }
@@ -37,12 +37,12 @@ impl<'py> PreferencesSystem<'py> {
         x.extract()
     }
     /// Memory cache limit (in megabytes).
-    pub fn get_memory_cache_limit(&self) -> PyResult<i64> {
+    pub fn get_memory_cache_limit(&self) -> PyResult<i32> {
         let x = self.bound().getattr("memory_cache_limit")?;
         x.extract()
     }
     /// Memory cache limit (in megabytes).
-    pub fn set_memory_cache_limit(&self, v: i64) -> PyResult<()> {
+    pub fn set_memory_cache_limit(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("memory_cache_limit", v)
     }
     /// When and how proxies are created.
@@ -55,12 +55,12 @@ impl<'py> PreferencesSystem<'py> {
         self.bound().setattr("sequencer_proxy_setup", v)
     }
     /// Maximum number of lines to store for the console buffer.
-    pub fn get_scrollback(&self) -> PyResult<i64> {
+    pub fn get_scrollback(&self) -> PyResult<i32> {
         let x = self.bound().getattr("scrollback")?;
         x.extract()
     }
     /// Maximum number of lines to store for the console buffer.
-    pub fn set_scrollback(&self, v: i64) -> PyResult<()> {
+    pub fn set_scrollback(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("scrollback", v)
     }
     /// Enable overlay smooth wires, reducing aliasing.
@@ -159,39 +159,39 @@ impl<'py> PreferencesSystem<'py> {
         self.bound().setattr("gl_texture_limit", v)
     }
     /// Time since last access of a GL texture in seconds after which it is freed (set to 0 to keep textures allocated).
-    pub fn get_texture_time_out(&self) -> PyResult<i64> {
+    pub fn get_texture_time_out(&self) -> PyResult<i32> {
         let x = self.bound().getattr("texture_time_out")?;
         x.extract()
     }
     /// Time since last access of a GL texture in seconds after which it is freed (set to 0 to keep textures allocated).
-    pub fn set_texture_time_out(&self, v: i64) -> PyResult<()> {
+    pub fn set_texture_time_out(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("texture_time_out", v)
     }
     /// Number of seconds between each run of the GL texture garbage collector.
-    pub fn get_texture_collection_rate(&self) -> PyResult<i64> {
+    pub fn get_texture_collection_rate(&self) -> PyResult<i32> {
         let x = self.bound().getattr("texture_collection_rate")?;
         x.extract()
     }
     /// Number of seconds between each run of the GL texture garbage collector.
-    pub fn set_texture_collection_rate(&self, v: i64) -> PyResult<()> {
+    pub fn set_texture_collection_rate(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("texture_collection_rate", v)
     }
     /// Time since last access of a GL vertex buffer object in seconds after which it is freed (set to 0 to keep VBO allocated).
-    pub fn get_vbo_time_out(&self) -> PyResult<i64> {
+    pub fn get_vbo_time_out(&self) -> PyResult<i32> {
         let x = self.bound().getattr("vbo_time_out")?;
         x.extract()
     }
     /// Time since last access of a GL vertex buffer object in seconds after which it is freed (set to 0 to keep VBO allocated).
-    pub fn set_vbo_time_out(&self, v: i64) -> PyResult<()> {
+    pub fn set_vbo_time_out(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("vbo_time_out", v)
     }
     /// Number of seconds between each run of the GL vertex buffer object garbage collector.
-    pub fn get_vbo_collection_rate(&self) -> PyResult<i64> {
+    pub fn get_vbo_collection_rate(&self) -> PyResult<i32> {
         let x = self.bound().getattr("vbo_collection_rate")?;
         x.extract()
     }
     /// Number of seconds between each run of the GL vertex buffer object garbage collector.
-    pub fn set_vbo_collection_rate(&self, v: i64) -> PyResult<()> {
+    pub fn set_vbo_collection_rate(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("vbo_collection_rate", v)
     }
     /// Enable GPU acceleration for evaluating the last subdivision surface modifiers in the stack.
@@ -222,12 +222,12 @@ impl<'py> PreferencesSystem<'py> {
         self.bound().setattr("gpu_preferred_device", v)
     }
     /// Number of shader compilation threads or subprocesses, clamped at the max threads supported by the CPU (requires restarting Blender for changes to take effect). A higher number increases the RAM usage while reducing compilation time. A value of 0 will use automatic configuration. (OpenGL only).
-    pub fn get_gpu_shader_workers(&self) -> PyResult<i64> {
+    pub fn get_gpu_shader_workers(&self) -> PyResult<i32> {
         let x = self.bound().getattr("gpu_shader_workers")?;
         x.extract()
     }
     /// Number of shader compilation threads or subprocesses, clamped at the max threads supported by the CPU (requires restarting Blender for changes to take effect). A higher number increases the RAM usage while reducing compilation time. A value of 0 will use automatic configuration. (OpenGL only).
-    pub fn set_gpu_shader_workers(&self, v: i64) -> PyResult<()> {
+    pub fn set_gpu_shader_workers(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("gpu_shader_workers", v)
     }
     /// Compilation method used for compiling shaders in parallel. Subprocess requires a lot more RAM for each worker but might compile shaders faster on some systems. Requires restarting Blender for changes to take effect. (OpenGL only).
@@ -249,21 +249,21 @@ impl<'py> PreferencesSystem<'py> {
         self.bound().setattr("use_online_access", v)
     }
     /// The time in seconds to wait for online operations before a connection may fail with a time-out error. Zero uses the systems default..
-    pub fn get_network_timeout(&self) -> PyResult<i64> {
+    pub fn get_network_timeout(&self) -> PyResult<i32> {
         let x = self.bound().getattr("network_timeout")?;
         x.extract()
     }
     /// The time in seconds to wait for online operations before a connection may fail with a time-out error. Zero uses the systems default..
-    pub fn set_network_timeout(&self, v: i64) -> PyResult<()> {
+    pub fn set_network_timeout(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("network_timeout", v)
     }
     /// Limit the number of simultaneous internet connections online operations may make at once. Zero disables the limit..
-    pub fn get_network_connection_limit(&self) -> PyResult<i64> {
+    pub fn get_network_connection_limit(&self) -> PyResult<i32> {
         let x = self.bound().getattr("network_connection_limit")?;
         x.extract()
     }
     /// Limit the number of simultaneous internet connections online operations may make at once. Zero disables the limit..
-    pub fn set_network_connection_limit(&self, v: i64) -> PyResult<()> {
+    pub fn set_network_connection_limit(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("network_connection_limit", v)
     }
     /// Number of samples used by the audio mixing buffer.
@@ -312,7 +312,7 @@ impl<'py> PreferencesSystem<'py> {
         self.bound().setattr("audio_channels", v)
     }
     /// For backwards compatibility only.
-    pub fn get_legacy_compute_device_type(&self) -> PyResult<i64> {
+    pub fn get_legacy_compute_device_type(&self) -> PyResult<i32> {
         let x = self.bound().getattr("legacy_compute_device_type")?;
         x.extract()
     }

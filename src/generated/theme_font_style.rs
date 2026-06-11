@@ -28,39 +28,39 @@ impl<'py> ThemeFontStyle<'py> {
         self.bound().setattr("points", v)
     }
     /// Weight of the characters. 100-900, 400 is normal..
-    pub fn get_character_weight(&self) -> PyResult<i64> {
+    pub fn get_character_weight(&self) -> PyResult<i32> {
         let x = self.bound().getattr("character_weight")?;
         x.extract()
     }
     /// Weight of the characters. 100-900, 400 is normal..
-    pub fn set_character_weight(&self, v: i64) -> PyResult<()> {
+    pub fn set_character_weight(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("character_weight", v)
     }
     /// Shadow type (0 none, 3, 5 blur, 6 outline).
-    pub fn get_shadow(&self) -> PyResult<i64> {
+    pub fn get_shadow(&self) -> PyResult<i32> {
         let x = self.bound().getattr("shadow")?;
         x.extract()
     }
     /// Shadow type (0 none, 3, 5 blur, 6 outline).
-    pub fn set_shadow(&self, v: i64) -> PyResult<()> {
+    pub fn set_shadow(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("shadow", v)
     }
     /// Shadow offset in pixels.
-    pub fn get_shadow_offset_x(&self) -> PyResult<i64> {
+    pub fn get_shadow_offset_x(&self) -> PyResult<i32> {
         let x = self.bound().getattr("shadow_offset_x")?;
         x.extract()
     }
     /// Shadow offset in pixels.
-    pub fn set_shadow_offset_x(&self, v: i64) -> PyResult<()> {
+    pub fn set_shadow_offset_x(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("shadow_offset_x", v)
     }
     /// Shadow offset in pixels.
-    pub fn get_shadow_offset_y(&self) -> PyResult<i64> {
+    pub fn get_shadow_offset_y(&self) -> PyResult<i32> {
         let x = self.bound().getattr("shadow_offset_y")?;
         x.extract()
     }
     /// Shadow offset in pixels.
-    pub fn set_shadow_offset_y(&self, v: i64) -> PyResult<()> {
+    pub fn set_shadow_offset_y(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("shadow_offset_y", v)
     }
     pub fn get_shadow_alpha(&self) -> PyResult<f32> {

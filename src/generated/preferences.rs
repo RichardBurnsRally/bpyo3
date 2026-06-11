@@ -132,7 +132,7 @@ impl<'py> Preferences<'py> {
         x.extract()
     }
     /// Version of Blender the userpref.blend was saved with.
-    pub fn get_version(&self) -> PyResult<[i64; 3]> {
+    pub fn get_version(&self) -> PyResult<[i32; 3]> {
         let x = self.bound().getattr("version")?;
         x.extract()
     }

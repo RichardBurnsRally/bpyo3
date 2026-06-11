@@ -38,12 +38,12 @@ impl<'py> GreasePencilArrayModifier<'py> {
         self.bound().setattr("use_layer_pass_filter", v)
     }
     /// Layer pass filter.
-    pub fn get_layer_pass_filter(&self) -> PyResult<i64> {
+    pub fn get_layer_pass_filter(&self) -> PyResult<i32> {
         let x = self.bound().getattr("layer_pass_filter")?;
         x.extract()
     }
     /// Layer pass filter.
-    pub fn set_layer_pass_filter(&self, v: i64) -> PyResult<()> {
+    pub fn set_layer_pass_filter(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("layer_pass_filter", v)
     }
     /// Invert layer filter.
@@ -92,12 +92,12 @@ impl<'py> GreasePencilArrayModifier<'py> {
         self.bound().setattr("use_material_pass_filter", v)
     }
     /// Material pass.
-    pub fn get_material_pass_filter(&self) -> PyResult<i64> {
+    pub fn get_material_pass_filter(&self) -> PyResult<i32> {
         let x = self.bound().getattr("material_pass_filter")?;
         x.extract()
     }
     /// Material pass.
-    pub fn set_material_pass_filter(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_pass_filter(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("material_pass_filter", v)
     }
     /// Invert material filter.
@@ -154,12 +154,12 @@ impl<'py> GreasePencilArrayModifier<'py> {
         self.bound().setattr("open_influence_panel", v)
     }
     /// Number of items.
-    pub fn get_count(&self) -> PyResult<i64> {
+    pub fn get_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("count")?;
         x.extract()
     }
     /// Number of items.
-    pub fn set_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_count(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("count", v)
     }
     /// Use the location and rotation of another object to determine the distance and rotational change between arrayed items.
@@ -217,21 +217,21 @@ impl<'py> GreasePencilArrayModifier<'py> {
         self.bound().setattr("random_scale", v)
     }
     /// Random seed.
-    pub fn get_seed(&self) -> PyResult<i64> {
+    pub fn get_seed(&self) -> PyResult<i32> {
         let x = self.bound().getattr("seed")?;
         x.extract()
     }
     /// Random seed.
-    pub fn set_seed(&self, v: i64) -> PyResult<()> {
+    pub fn set_seed(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("seed", v)
     }
     /// Index of the material used for generated strokes (0 keep original material).
-    pub fn get_replace_material(&self) -> PyResult<i64> {
+    pub fn get_replace_material(&self) -> PyResult<i32> {
         let x = self.bound().getattr("replace_material")?;
         x.extract()
     }
     /// Index of the material used for generated strokes (0 keep original material).
-    pub fn set_replace_material(&self, v: i64) -> PyResult<()> {
+    pub fn set_replace_material(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("replace_material", v)
     }
     /// Enable offset.

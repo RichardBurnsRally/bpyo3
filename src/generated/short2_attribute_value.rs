@@ -14,10 +14,10 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetShort2AttributeValueTarget {
-    Value(Vec<[i64; 2]>),
+    Value(Vec<[i32; 2]>),
 }
 pub enum SetShort2AttributeValueTarget {
-    Value(Vec<[i64; 2]>),
+    Value(Vec<[i32; 2]>),
 }
 impl<'py> HasBpyPropCollectionTargets for Short2AttributeValue<'py> {
     type GetTarget = GetShort2AttributeValueTarget;
@@ -31,13 +31,13 @@ impl BpyPropCollectionTarget for GetShort2AttributeValueTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Value(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::Value(v) => TargetValues::I32(v.as_slice().as_flattened()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Value(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetShort2AttributeValueTarget::Value: wrong value kind"));
                 };
                 *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
@@ -54,13 +54,13 @@ impl BpyPropCollectionTarget for SetShort2AttributeValueTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Value(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::Value(v) => TargetValues::I32(v.as_slice().as_flattened()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Value(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetShort2AttributeValueTarget::Value: wrong value kind"));
                 };
                 *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
@@ -76,12 +76,12 @@ bpy_struct!(
 );
 impl<'py> Short2AttributeValue<'py> {
     /// 2D vector.
-    pub fn get_value(&self) -> PyResult<[i64; 2]> {
+    pub fn get_value(&self) -> PyResult<[i32; 2]> {
         let x = self.bound().getattr("value")?;
         x.extract()
     }
     /// 2D vector.
-    pub fn set_value(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_value(&self, v: [i32; 2]) -> PyResult<()> {
         self.bound().setattr("value", v)
     }
 }

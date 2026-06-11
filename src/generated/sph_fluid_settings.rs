@@ -91,12 +91,12 @@ impl<'py> SPHFluidSettings<'py> {
         self.bound().setattr("yield_ratio", v)
     }
     /// Create springs for this number of frames since particles birth (0 is always).
-    pub fn get_spring_frames(&self) -> PyResult<i64> {
+    pub fn get_spring_frames(&self) -> PyResult<i32> {
         let x = self.bound().getattr("spring_frames")?;
         x.extract()
     }
     /// Create springs for this number of frames since particles birth (0 is always).
-    pub fn set_spring_frames(&self, v: i64) -> PyResult<()> {
+    pub fn set_spring_frames(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("spring_frames", v)
     }
     /// Linear viscosity.

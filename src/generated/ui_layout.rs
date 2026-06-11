@@ -228,7 +228,7 @@ impl<'py> UILayout<'py> {
     /// column_flow.
     pub fn column_flow(
         &self,
-        columns: Option<i64>,
+        columns: Option<i32>,
         align: Option<bool>,
     ) -> PyResult<(UILayout<'py>)>
     {
@@ -249,7 +249,7 @@ impl<'py> UILayout<'py> {
     pub fn grid_flow(
         &self,
         row_major: Option<bool>,
-        columns: Option<i64>,
+        columns: Option<i32>,
         even_columns: Option<bool>,
         even_rows: Option<bool>,
         align: Option<bool>,
@@ -331,13 +331,13 @@ impl<'py> UILayout<'py> {
         placeholder: Option<&str>,
         expand: Option<bool>,
         slider: Option<bool>,
-        toggle: Option<i64>,
+        toggle: Option<i32>,
         icon_only: Option<bool>,
         event: Option<bool>,
         full_event: Option<bool>,
         emboss: Option<bool>,
-        index: Option<i64>,
-        icon_value: Option<i64>,
+        index: Option<i32>,
+        icon_value: Option<i32>,
         invert_checkbox: Option<bool>,
     ) -> PyResult<()>
     {
@@ -629,7 +629,7 @@ impl<'py> UILayout<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-        index: Option<i64>,
+        index: Option<i32>,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -654,7 +654,7 @@ impl<'py> UILayout<'py> {
         icon: Option<IconItems>,
         emboss: Option<bool>,
         depress: Option<bool>,
-        icon_value: Option<i64>,
+        icon_value: Option<i32>,
         search_weight: Option<f32>,
     ) -> PyResult<(OperatorProperties<'py>)>
     {
@@ -700,7 +700,7 @@ impl<'py> UILayout<'py> {
         icon: Option<IconItems>,
         emboss: Option<bool>,
         depress: Option<bool>,
-        icon_value: Option<i64>,
+        icon_value: Option<i32>,
         menu: &str,
     ) -> PyResult<(OperatorProperties<'py>)>
     {
@@ -793,7 +793,7 @@ impl<'py> UILayout<'py> {
         text_ctxt: Option<&str>,
         translate: Option<bool>,
         icon: Option<IconItems>,
-        icon_value: Option<i64>,
+        icon_value: Option<i32>,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -826,7 +826,7 @@ impl<'py> UILayout<'py> {
         text_ctxt: Option<&str>,
         translate: Option<bool>,
         icon: Option<IconItems>,
-        icon_value: Option<i64>,
+        icon_value: Option<i32>,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -873,7 +873,7 @@ impl<'py> UILayout<'py> {
         text_ctxt: Option<&str>,
         translate: Option<bool>,
         icon: Option<IconItems>,
-        icon_value: Option<i64>,
+        icon_value: Option<i32>,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -1078,8 +1078,8 @@ impl<'py> UILayout<'py> {
         new: Option<&str>,
         open: Option<&str>,
         unlink: Option<&str>,
-        rows: Option<i64>,
-        cols: Option<i64>,
+        rows: Option<i32>,
+        cols: Option<i32>,
         filter: Option<UILayoutTemplateIdPreviewFilter>,
         hide_buttons: Option<bool>,
     ) -> PyResult<()>
@@ -1275,8 +1275,8 @@ impl<'py> UILayout<'py> {
         text: Option<&str>,
         text_ctxt: Option<&str>,
         translate: Option<bool>,
-        rows: Option<i64>,
-        cols: Option<i64>,
+        rows: Option<i32>,
+        cols: Option<i32>,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -1408,8 +1408,8 @@ impl<'py> UILayout<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-        rows: Option<i64>,
-        cols: Option<i64>,
+        rows: Option<i32>,
+        cols: Option<i32>,
         scale: Option<f32>,
         filter: Option<UILayoutTemplateGreasepencilColorFilter>,
     ) -> PyResult<()>
@@ -1562,7 +1562,7 @@ impl<'py> UILayout<'py> {
     /// Display a large icon.
     pub fn template_icon(
         &self,
-        icon_value: i64,
+        icon_value: i32,
         scale: Option<f32>,
     ) -> PyResult<()>
     {
@@ -1657,7 +1657,7 @@ impl<'py> UILayout<'py> {
         property: &str,
         used_layers_data: &AnyType<'py>,
         used_layers_property: &str,
-        active_layer: i64,
+        active_layer: i32,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -1894,10 +1894,10 @@ impl<'py> UILayout<'py> {
         active_dataptr: &AnyType<'py>,
         active_propname: &str,
         item_dyntip_propname: Option<&str>,
-        rows: Option<i64>,
-        maxrows: Option<i64>,
+        rows: Option<i32>,
+        maxrows: Option<i32>,
         type_: Option<UilistLayoutTypeItems>,
-        columns: Option<i64>,
+        columns: Option<i32>,
         sort_reverse: Option<bool>,
         sort_lock: Option<bool>,
     ) -> PyResult<()>
@@ -2285,8 +2285,8 @@ impl<'py> UILayout<'py> {
     /// Show list of recently saved .blend files.
     pub fn template_recent_files(
         &self,
-        rows: Option<i64>,
-    ) -> PyResult<(i64)>
+        rows: Option<i32>,
+    ) -> PyResult<(i32)>
     {
         let py = self.bound().py();
         let args = (
@@ -2410,7 +2410,7 @@ impl<'py> UILayout<'py> {
         asset_shelf: &str,
         name: Option<&str>,
         icon: Option<IconItems>,
-        icon_value: Option<i64>,
+        icon_value: Option<i32>,
     ) -> PyResult<()>
     {
         let py = self.bound().py();

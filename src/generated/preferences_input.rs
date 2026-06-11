@@ -162,39 +162,39 @@ impl<'py> PreferencesInput<'py> {
         self.bound().setattr("view_rotate_sensitivity_trackball", v)
     }
     /// Number of pixels to drag before a drag event is triggered for mouse/trackpad input (otherwise click events are detected).
-    pub fn get_drag_threshold_mouse(&self) -> PyResult<i64> {
+    pub fn get_drag_threshold_mouse(&self) -> PyResult<i32> {
         let x = self.bound().getattr("drag_threshold_mouse")?;
         x.extract()
     }
     /// Number of pixels to drag before a drag event is triggered for mouse/trackpad input (otherwise click events are detected).
-    pub fn set_drag_threshold_mouse(&self, v: i64) -> PyResult<()> {
+    pub fn set_drag_threshold_mouse(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("drag_threshold_mouse", v)
     }
     /// Number of pixels to drag before a drag event is triggered for tablet input (otherwise click events are detected).
-    pub fn get_drag_threshold_tablet(&self) -> PyResult<i64> {
+    pub fn get_drag_threshold_tablet(&self) -> PyResult<i32> {
         let x = self.bound().getattr("drag_threshold_tablet")?;
         x.extract()
     }
     /// Number of pixels to drag before a drag event is triggered for tablet input (otherwise click events are detected).
-    pub fn set_drag_threshold_tablet(&self, v: i64) -> PyResult<()> {
+    pub fn set_drag_threshold_tablet(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("drag_threshold_tablet", v)
     }
     /// Number of pixels to drag before a drag event is triggered for keyboard and other non mouse/tablet input (otherwise click events are detected).
-    pub fn get_drag_threshold(&self) -> PyResult<i64> {
+    pub fn get_drag_threshold(&self) -> PyResult<i32> {
         let x = self.bound().getattr("drag_threshold")?;
         x.extract()
     }
     /// Number of pixels to drag before a drag event is triggered for keyboard and other non mouse/tablet input (otherwise click events are detected).
-    pub fn set_drag_threshold(&self, v: i64) -> PyResult<()> {
+    pub fn set_drag_threshold(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("drag_threshold", v)
     }
     /// Number of pixels to before the cursor is considered to have moved (used for cycling selected items on successive clicks).
-    pub fn get_move_threshold(&self) -> PyResult<i64> {
+    pub fn get_move_threshold(&self) -> PyResult<i32> {
         let x = self.bound().getattr("move_threshold")?;
         x.extract()
     }
     /// Number of pixels to before the cursor is considered to have moved (used for cycling selected items on successive clicks).
-    pub fn set_move_threshold(&self, v: i64) -> PyResult<()> {
+    pub fn set_move_threshold(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("move_threshold", v)
     }
     /// Raw input pressure value that is interpreted as 100% by Blender.
@@ -233,12 +233,12 @@ impl<'py> PreferencesInput<'py> {
         x.extract()
     }
     /// Time/delay (in ms) for a double click.
-    pub fn get_mouse_double_click_time(&self) -> PyResult<i64> {
+    pub fn get_mouse_double_click_time(&self) -> PyResult<i32> {
         let x = self.bound().getattr("mouse_double_click_time")?;
         x.extract()
     }
     /// Time/delay (in ms) for a double click.
-    pub fn set_mouse_double_click_time(&self, v: i64) -> PyResult<()> {
+    pub fn set_mouse_double_click_time(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("mouse_double_click_time", v)
     }
     /// Emulate Middle Mouse with Alt+Left Mouse.

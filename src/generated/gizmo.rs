@@ -809,7 +809,7 @@ impl<'py> Gizmo<'py> {
     pub fn draw_select(
         &self,
         context: &Context<'py>,
-        select_id: Option<i64>,
+        select_id: Option<i32>,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -826,8 +826,8 @@ impl<'py> Gizmo<'py> {
     pub fn test_select(
         &self,
         context: &Context<'py>,
-        location: [i64; 2],
-    ) -> PyResult<(i64)>
+        location: [i32; 2],
+    ) -> PyResult<(i32)>
     {
         let py = self.bound().py();
         let args = (
@@ -905,7 +905,7 @@ impl<'py> Gizmo<'py> {
     pub fn draw_preset_box(
         &self,
         matrix: [[f32; 4]; 4],
-        select_id: Option<i64>,
+        select_id: Option<i32>,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -924,7 +924,7 @@ impl<'py> Gizmo<'py> {
         &self,
         matrix: [[f32; 4]; 4],
         axis: Option<ObjectAxisItems>,
-        select_id: Option<i64>,
+        select_id: Option<i32>,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -946,7 +946,7 @@ impl<'py> Gizmo<'py> {
         &self,
         matrix: [[f32; 4]; 4],
         axis: Option<ObjectAxisItems>,
-        select_id: Option<i64>,
+        select_id: Option<i32>,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -968,7 +968,7 @@ impl<'py> Gizmo<'py> {
         target: &str,
         data: &AnyType<'py>,
         property: &str,
-        index: Option<i64>,
+        index: Option<i32>,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -988,7 +988,7 @@ impl<'py> Gizmo<'py> {
     pub fn target_set_operator(
         &self,
         operator: &str,
-        index: Option<i64>,
+        index: Option<i32>,
     ) -> PyResult<(OperatorProperties<'py>)>
     {
         let py = self.bound().py();

@@ -14,17 +14,17 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetMeshLoopTarget {
-    VertexIndex(Vec<i64>),
-    EdgeIndex(Vec<i64>),
-    Index(Vec<i64>),
+    VertexIndex(Vec<i32>),
+    EdgeIndex(Vec<i32>),
+    Index(Vec<i32>),
     Normal(Vec<[f32; 3]>),
     Tangent(Vec<[f32; 3]>),
     BitangentSign(Vec<f32>),
     Bitangent(Vec<[f32; 3]>),
 }
 pub enum SetMeshLoopTarget {
-    VertexIndex(Vec<i64>),
-    EdgeIndex(Vec<i64>),
+    VertexIndex(Vec<i32>),
+    EdgeIndex(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for MeshLoop<'py> {
     type GetTarget = GetMeshLoopTarget;
@@ -44,9 +44,9 @@ impl BpyPropCollectionTarget for GetMeshLoopTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::VertexIndex(v) => TargetValues::I64(v.as_slice()),
-            Self::EdgeIndex(v) => TargetValues::I64(v.as_slice()),
-            Self::Index(v) => TargetValues::I64(v.as_slice()),
+            Self::VertexIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::EdgeIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::Index(v) => TargetValues::I32(v.as_slice()),
             Self::Normal(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Tangent(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::BitangentSign(v) => TargetValues::F32(v.as_slice()),
@@ -56,21 +56,21 @@ impl BpyPropCollectionTarget for GetMeshLoopTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::VertexIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshLoopTarget::VertexIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::EdgeIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshLoopTarget::EdgeIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Index(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMeshLoopTarget::Index: wrong value kind"));
                 };
                 *v = raw;
@@ -116,21 +116,21 @@ impl BpyPropCollectionTarget for SetMeshLoopTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::VertexIndex(v) => TargetValues::I64(v.as_slice()),
-            Self::EdgeIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::VertexIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::EdgeIndex(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::VertexIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetMeshLoopTarget::VertexIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::EdgeIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetMeshLoopTarget::EdgeIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -146,25 +146,25 @@ bpy_struct!(
 );
 impl<'py> MeshLoop<'py> {
     /// Vertex index.
-    pub fn get_vertex_index(&self) -> PyResult<i64> {
+    pub fn get_vertex_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("vertex_index")?;
         x.extract()
     }
     /// Vertex index.
-    pub fn set_vertex_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_vertex_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("vertex_index", v)
     }
     /// Edge index.
-    pub fn get_edge_index(&self) -> PyResult<i64> {
+    pub fn get_edge_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("edge_index")?;
         x.extract()
     }
     /// Edge index.
-    pub fn set_edge_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_edge_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("edge_index", v)
     }
     /// Index of this loop.
-    pub fn get_index(&self) -> PyResult<i64> {
+    pub fn get_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }

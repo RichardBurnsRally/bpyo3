@@ -15,24 +15,24 @@ use super::*;
 
 pub enum GetCollectionTarget {
     InstanceOffset(Vec<[f32; 3]>),
-    ActiveExporterIndex(Vec<i64>),
+    ActiveExporterIndex(Vec<i32>),
     HideSelect(Vec<bool>),
     HideViewport(Vec<bool>),
     HideRender(Vec<bool>),
     LineartUseIntersectionMask(Vec<bool>),
     LineartIntersectionMask(Vec<[bool; 8]>),
-    LineartIntersectionPriority(Vec<i64>),
+    LineartIntersectionPriority(Vec<i32>),
     UseLineartIntersectionPriority(Vec<bool>),
 }
 pub enum SetCollectionTarget {
     InstanceOffset(Vec<[f32; 3]>),
-    ActiveExporterIndex(Vec<i64>),
+    ActiveExporterIndex(Vec<i32>),
     HideSelect(Vec<bool>),
     HideViewport(Vec<bool>),
     HideRender(Vec<bool>),
     LineartUseIntersectionMask(Vec<bool>),
     LineartIntersectionMask(Vec<[bool; 8]>),
-    LineartIntersectionPriority(Vec<i64>),
+    LineartIntersectionPriority(Vec<i32>),
     UseLineartIntersectionPriority(Vec<bool>),
 }
 impl<'py> HasBpyPropCollectionTargets for Collection<'py> {
@@ -56,13 +56,13 @@ impl BpyPropCollectionTarget for GetCollectionTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::InstanceOffset(v) => TargetValues::F32(v.as_slice().as_flattened()),
-            Self::ActiveExporterIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveExporterIndex(v) => TargetValues::I32(v.as_slice()),
             Self::HideSelect(v) => TargetValues::Bool(v.as_slice()),
             Self::HideViewport(v) => TargetValues::Bool(v.as_slice()),
             Self::HideRender(v) => TargetValues::Bool(v.as_slice()),
             Self::LineartUseIntersectionMask(v) => TargetValues::Bool(v.as_slice()),
             Self::LineartIntersectionMask(v) => TargetValues::Bool(v.as_slice().as_flattened()),
-            Self::LineartIntersectionPriority(v) => TargetValues::I64(v.as_slice()),
+            Self::LineartIntersectionPriority(v) => TargetValues::I32(v.as_slice()),
             Self::UseLineartIntersectionPriority(v) => TargetValues::Bool(v.as_slice()),
         }
     }
@@ -76,7 +76,7 @@ impl BpyPropCollectionTarget for GetCollectionTarget {
                 Ok(())
             },
             Self::ActiveExporterIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetCollectionTarget::ActiveExporterIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -118,7 +118,7 @@ impl BpyPropCollectionTarget for GetCollectionTarget {
                 Ok(())
             },
             Self::LineartIntersectionPriority(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetCollectionTarget::LineartIntersectionPriority: wrong value kind"));
                 };
                 *v = raw;
@@ -151,13 +151,13 @@ impl BpyPropCollectionTarget for SetCollectionTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::InstanceOffset(v) => TargetValues::F32(v.as_slice().as_flattened()),
-            Self::ActiveExporterIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveExporterIndex(v) => TargetValues::I32(v.as_slice()),
             Self::HideSelect(v) => TargetValues::Bool(v.as_slice()),
             Self::HideViewport(v) => TargetValues::Bool(v.as_slice()),
             Self::HideRender(v) => TargetValues::Bool(v.as_slice()),
             Self::LineartUseIntersectionMask(v) => TargetValues::Bool(v.as_slice()),
             Self::LineartIntersectionMask(v) => TargetValues::Bool(v.as_slice().as_flattened()),
-            Self::LineartIntersectionPriority(v) => TargetValues::I64(v.as_slice()),
+            Self::LineartIntersectionPriority(v) => TargetValues::I32(v.as_slice()),
             Self::UseLineartIntersectionPriority(v) => TargetValues::Bool(v.as_slice()),
         }
     }
@@ -171,7 +171,7 @@ impl BpyPropCollectionTarget for SetCollectionTarget {
                 Ok(())
             },
             Self::ActiveExporterIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetCollectionTarget::ActiveExporterIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -213,7 +213,7 @@ impl BpyPropCollectionTarget for SetCollectionTarget {
                 Ok(())
             },
             Self::LineartIntersectionPriority(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetCollectionTarget::LineartIntersectionPriority: wrong value kind"));
                 };
                 *v = raw;
@@ -276,12 +276,12 @@ impl<'py> Collection<'py> {
         x.extract()
     }
     /// Active index in the exporters list.
-    pub fn get_active_exporter_index(&self) -> PyResult<i64> {
+    pub fn get_active_exporter_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_exporter_index")?;
         x.extract()
     }
     /// Active index in the exporters list.
-    pub fn set_active_exporter_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_exporter_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_exporter_index", v)
     }
     /// Disable selection in viewport.
@@ -339,12 +339,12 @@ impl<'py> Collection<'py> {
         self.bound().setattr("lineart_intersection_mask", v)
     }
     /// The intersection line will be included into the object with the higher intersection priority value.
-    pub fn get_lineart_intersection_priority(&self) -> PyResult<i64> {
+    pub fn get_lineart_intersection_priority(&self) -> PyResult<i32> {
         let x = self.bound().getattr("lineart_intersection_priority")?;
         x.extract()
     }
     /// The intersection line will be included into the object with the higher intersection priority value.
-    pub fn set_lineart_intersection_priority(&self, v: i64) -> PyResult<()> {
+    pub fn set_lineart_intersection_priority(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("lineart_intersection_priority", v)
     }
     /// Assign intersection priority value for this collection.

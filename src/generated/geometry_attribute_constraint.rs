@@ -65,12 +65,12 @@ impl<'py> GeometryAttributeConstraint<'py> {
         self.bound().setattr("data_type", v)
     }
     /// Sample Index.
-    pub fn get_sample_index(&self) -> PyResult<i64> {
+    pub fn get_sample_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("sample_index")?;
         x.extract()
     }
     /// Sample Index.
-    pub fn set_sample_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_sample_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("sample_index", v)
     }
     /// Mix Location.

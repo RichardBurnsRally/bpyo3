@@ -18,7 +18,7 @@ pub enum GetNodeSocketTarget {
     Select(Vec<bool>),
     Hide(Vec<bool>),
     Enabled(Vec<bool>),
-    LinkLimit(Vec<i64>),
+    LinkLimit(Vec<i32>),
     IsLinked(Vec<bool>),
     IsUnavailable(Vec<bool>),
     IsMultiInput(Vec<bool>),
@@ -31,7 +31,7 @@ pub enum GetNodeSocketTarget {
 pub enum SetNodeSocketTarget {
     Hide(Vec<bool>),
     Enabled(Vec<bool>),
-    LinkLimit(Vec<i64>),
+    LinkLimit(Vec<i32>),
     ShowExpanded(Vec<bool>),
     HideValue(Vec<bool>),
     PinGizmo(Vec<bool>),
@@ -64,7 +64,7 @@ impl BpyPropCollectionTarget for GetNodeSocketTarget {
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
             Self::Hide(v) => TargetValues::Bool(v.as_slice()),
             Self::Enabled(v) => TargetValues::Bool(v.as_slice()),
-            Self::LinkLimit(v) => TargetValues::I64(v.as_slice()),
+            Self::LinkLimit(v) => TargetValues::I32(v.as_slice()),
             Self::IsLinked(v) => TargetValues::Bool(v.as_slice()),
             Self::IsUnavailable(v) => TargetValues::Bool(v.as_slice()),
             Self::IsMultiInput(v) => TargetValues::Bool(v.as_slice()),
@@ -106,7 +106,7 @@ impl BpyPropCollectionTarget for GetNodeSocketTarget {
                 Ok(())
             },
             Self::LinkLimit(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetNodeSocketTarget::LinkLimit: wrong value kind"));
                 };
                 *v = raw;
@@ -186,7 +186,7 @@ impl BpyPropCollectionTarget for SetNodeSocketTarget {
         match self {
             Self::Hide(v) => TargetValues::Bool(v.as_slice()),
             Self::Enabled(v) => TargetValues::Bool(v.as_slice()),
-            Self::LinkLimit(v) => TargetValues::I64(v.as_slice()),
+            Self::LinkLimit(v) => TargetValues::I32(v.as_slice()),
             Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
             Self::HideValue(v) => TargetValues::Bool(v.as_slice()),
             Self::PinGizmo(v) => TargetValues::Bool(v.as_slice()),
@@ -209,7 +209,7 @@ impl BpyPropCollectionTarget for SetNodeSocketTarget {
                 Ok(())
             },
             Self::LinkLimit(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetNodeSocketTarget::LinkLimit: wrong value kind"));
                 };
                 *v = raw;
@@ -304,12 +304,12 @@ pub trait IsNodeSocket<'py>: BpyStruct<'py> {
         self.bound().setattr("enabled", v)
     }
     /// Max number of links allowed for this socket.
-    fn get_link_limit(&self) -> PyResult<i64> {
+    fn get_link_limit(&self) -> PyResult<i32> {
         let x = self.bound().getattr("link_limit")?;
         x.extract()
     }
     /// Max number of links allowed for this socket.
-    fn set_link_limit(&self, v: i64) -> PyResult<()> {
+    fn set_link_limit(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("link_limit", v)
     }
     /// True if the socket is connected.

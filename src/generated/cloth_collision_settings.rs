@@ -55,12 +55,12 @@ impl<'py> ClothCollisionSettings<'py> {
         self.bound().setattr("damping", v)
     }
     /// How many collision iterations should be done (higher is better quality but slower).
-    pub fn get_collision_quality(&self) -> PyResult<i64> {
+    pub fn get_collision_quality(&self) -> PyResult<i32> {
         let x = self.bound().getattr("collision_quality")?;
         x.extract()
     }
     /// How many collision iterations should be done (higher is better quality but slower).
-    pub fn set_collision_quality(&self, v: i64) -> PyResult<()> {
+    pub fn set_collision_quality(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("collision_quality", v)
     }
     /// Clamp collision impulses to avoid instability (0.0 to disable clamping).

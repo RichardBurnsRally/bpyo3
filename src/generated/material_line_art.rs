@@ -34,21 +34,21 @@ impl<'py> MaterialLineArt<'py> {
         self.bound().setattr("use_material_mask_bits", v)
     }
     /// Faces with this material will behave as if it has set number of layers in occlusion.
-    pub fn get_mat_occlusion(&self) -> PyResult<i64> {
+    pub fn get_mat_occlusion(&self) -> PyResult<i32> {
         let x = self.bound().getattr("mat_occlusion")?;
         x.extract()
     }
     /// Faces with this material will behave as if it has set number of layers in occlusion.
-    pub fn set_mat_occlusion(&self, v: i64) -> PyResult<()> {
+    pub fn set_mat_occlusion(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("mat_occlusion", v)
     }
     /// The intersection line will be included into the object with the higher intersection priority value.
-    pub fn get_intersection_priority(&self) -> PyResult<i64> {
+    pub fn get_intersection_priority(&self) -> PyResult<i32> {
         let x = self.bound().getattr("intersection_priority")?;
         x.extract()
     }
     /// The intersection line will be included into the object with the higher intersection priority value.
-    pub fn set_intersection_priority(&self, v: i64) -> PyResult<()> {
+    pub fn set_intersection_priority(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("intersection_priority", v)
     }
     /// Override object and collection intersection priority value.

@@ -52,7 +52,7 @@ impl<'py> NodeTreeInterfacePanel<'py> {
         x.extract()
     }
     /// Unique identifier for this panel within this node tree.
-    pub fn get_persistent_uid(&self) -> PyResult<i64> {
+    pub fn get_persistent_uid(&self) -> PyResult<i32> {
         let x = self.bound().getattr("persistent_uid")?;
         x.extract()
     }

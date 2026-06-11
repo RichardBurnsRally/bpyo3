@@ -52,12 +52,12 @@ impl<'py> MeshDeformModifier<'py> {
         self.bound().setattr("vertex_group", v)
     }
     /// The grid size for binding.
-    pub fn get_precision(&self) -> PyResult<i64> {
+    pub fn get_precision(&self) -> PyResult<i32> {
         let x = self.bound().getattr("precision")?;
         x.extract()
     }
     /// The grid size for binding.
-    pub fn set_precision(&self, v: i64) -> PyResult<()> {
+    pub fn set_precision(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("precision", v)
     }
     /// Recompute binding dynamically on top of other deformers (slower and more memory consuming).

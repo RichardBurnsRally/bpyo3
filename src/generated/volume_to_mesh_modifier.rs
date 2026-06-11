@@ -82,12 +82,12 @@ impl<'py> VolumeToMeshModifier<'py> {
         self.bound().setattr("voxel_size", v)
     }
     /// Approximate number of voxels along one axis.
-    pub fn get_voxel_amount(&self) -> PyResult<i64> {
+    pub fn get_voxel_amount(&self) -> PyResult<i32> {
         let x = self.bound().getattr("voxel_amount")?;
         x.extract()
     }
     /// Approximate number of voxels along one axis.
-    pub fn set_voxel_amount(&self, v: i64) -> PyResult<()> {
+    pub fn set_voxel_amount(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("voxel_amount", v)
     }
 }

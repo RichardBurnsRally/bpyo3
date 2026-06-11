@@ -19,39 +19,39 @@ bpy_struct!(
 );
 impl<'py> PointCache<'py> {
     /// Frame on which the simulation starts.
-    pub fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
     /// Frame on which the simulation starts.
-    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
     /// Frame on which the simulation stops.
-    pub fn get_frame_end(&self) -> PyResult<i64> {
+    pub fn get_frame_end(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_end")?;
         x.extract()
     }
     /// Frame on which the simulation stops.
-    pub fn set_frame_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_end(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_end", v)
     }
     /// Number of frames between cached frames.
-    pub fn get_frame_step(&self) -> PyResult<i64> {
+    pub fn get_frame_step(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_step")?;
         x.extract()
     }
     /// Number of frames between cached frames.
-    pub fn set_frame_step(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_step(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_step", v)
     }
     /// Index number of cache files.
-    pub fn get_index(&self) -> PyResult<i64> {
+    pub fn get_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }
     /// Index number of cache files.
-    pub fn set_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("index", v)
     }
     /// The cache is baked.

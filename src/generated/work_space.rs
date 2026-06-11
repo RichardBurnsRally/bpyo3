@@ -17,13 +17,13 @@ pub enum GetWorkSpaceTarget {
     UsePinScene(Vec<bool>),
     UseFilterByOwner(Vec<bool>),
     UseSceneTimeSync(Vec<bool>),
-    ActiveAddon(Vec<i64>),
+    ActiveAddon(Vec<i32>),
 }
 pub enum SetWorkSpaceTarget {
     UsePinScene(Vec<bool>),
     UseFilterByOwner(Vec<bool>),
     UseSceneTimeSync(Vec<bool>),
-    ActiveAddon(Vec<i64>),
+    ActiveAddon(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for WorkSpace<'py> {
     type GetTarget = GetWorkSpaceTarget;
@@ -43,7 +43,7 @@ impl BpyPropCollectionTarget for GetWorkSpaceTarget {
             Self::UsePinScene(v) => TargetValues::Bool(v.as_slice()),
             Self::UseFilterByOwner(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSceneTimeSync(v) => TargetValues::Bool(v.as_slice()),
-            Self::ActiveAddon(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveAddon(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -70,7 +70,7 @@ impl BpyPropCollectionTarget for GetWorkSpaceTarget {
                 Ok(())
             },
             Self::ActiveAddon(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetWorkSpaceTarget::ActiveAddon: wrong value kind"));
                 };
                 *v = raw;
@@ -93,7 +93,7 @@ impl BpyPropCollectionTarget for SetWorkSpaceTarget {
             Self::UsePinScene(v) => TargetValues::Bool(v.as_slice()),
             Self::UseFilterByOwner(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSceneTimeSync(v) => TargetValues::Bool(v.as_slice()),
-            Self::ActiveAddon(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveAddon(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -120,7 +120,7 @@ impl BpyPropCollectionTarget for SetWorkSpaceTarget {
                 Ok(())
             },
             Self::ActiveAddon(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetWorkSpaceTarget::ActiveAddon: wrong value kind"));
                 };
                 *v = raw;
@@ -202,12 +202,12 @@ impl<'py> WorkSpace<'py> {
         self.bound().setattr("use_scene_time_sync", v)
     }
     /// Active Add-on in the Workspace Add-ons filter.
-    pub fn get_active_addon(&self) -> PyResult<i64> {
+    pub fn get_active_addon(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_addon")?;
         x.extract()
     }
     /// Active Add-on in the Workspace Add-ons filter.
-    pub fn set_active_addon(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_addon(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_addon", v)
     }
 }

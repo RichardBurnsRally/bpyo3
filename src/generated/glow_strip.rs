@@ -20,7 +20,7 @@ bpy_struct!(
 impl<'py> IsEffectStrip<'py> for GlowStrip<'py> {}
 impl<'py> IsStrip<'py> for GlowStrip<'py> {}
 impl<'py> GlowStrip<'py> {
-    pub fn get_input_count(&self) -> PyResult<i64> {
+    pub fn get_input_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("input_count")?;
         x.extract()
     }
@@ -76,12 +76,12 @@ impl<'py> GlowStrip<'py> {
         self.bound().setattr("blur_radius", v)
     }
     /// Accuracy of the blur effect.
-    pub fn get_quality(&self) -> PyResult<i64> {
+    pub fn get_quality(&self) -> PyResult<i32> {
         let x = self.bound().getattr("quality")?;
         x.extract()
     }
     /// Accuracy of the blur effect.
-    pub fn set_quality(&self, v: i64) -> PyResult<()> {
+    pub fn set_quality(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("quality", v)
     }
     /// Show the glow buffer only.

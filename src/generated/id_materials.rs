@@ -34,7 +34,7 @@ impl<'py> IDMaterials<'py> {
     /// Remove a material from the data-block.
     pub fn pop(
         &self,
-        index: Option<i64>,
+        index: Option<i32>,
     ) -> PyResult<(Material<'py>)>
     {
         let py = self.bound().py();

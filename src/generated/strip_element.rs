@@ -14,8 +14,8 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetStripElementTarget {
-    OrigWidth(Vec<i64>),
-    OrigHeight(Vec<i64>),
+    OrigWidth(Vec<i32>),
+    OrigHeight(Vec<i32>),
     OrigFps(Vec<f32>),
 }
 pub enum SetStripElementTarget {
@@ -34,22 +34,22 @@ impl BpyPropCollectionTarget for GetStripElementTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::OrigWidth(v) => TargetValues::I64(v.as_slice()),
-            Self::OrigHeight(v) => TargetValues::I64(v.as_slice()),
+            Self::OrigWidth(v) => TargetValues::I32(v.as_slice()),
+            Self::OrigHeight(v) => TargetValues::I32(v.as_slice()),
             Self::OrigFps(v) => TargetValues::F32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::OrigWidth(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetStripElementTarget::OrigWidth: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::OrigHeight(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetStripElementTarget::OrigHeight: wrong value kind"));
                 };
                 *v = raw;
@@ -92,12 +92,12 @@ impl<'py> StripElement<'py> {
         self.bound().setattr("filename", v)
     }
     /// Original image width.
-    pub fn get_orig_width(&self) -> PyResult<i64> {
+    pub fn get_orig_width(&self) -> PyResult<i32> {
         let x = self.bound().getattr("orig_width")?;
         x.extract()
     }
     /// Original image height.
-    pub fn get_orig_height(&self) -> PyResult<i64> {
+    pub fn get_orig_height(&self) -> PyResult<i32> {
         let x = self.bound().getattr("orig_height")?;
         x.extract()
     }

@@ -23,8 +23,8 @@ impl<'py> StripsMeta<'py> {
         &self,
         name: &str,
         clip: &MovieClip<'py>,
-        channel: i64,
-        frame_start: i64,
+        channel: i32,
+        frame_start: i32,
     ) -> PyResult<(SomeStrip<'py>)>
     {
         let py = self.bound().py();
@@ -42,8 +42,8 @@ impl<'py> StripsMeta<'py> {
         &self,
         name: &str,
         mask: &Mask<'py>,
-        channel: i64,
-        frame_start: i64,
+        channel: i32,
+        frame_start: i32,
     ) -> PyResult<(SomeStrip<'py>)>
     {
         let py = self.bound().py();
@@ -61,8 +61,8 @@ impl<'py> StripsMeta<'py> {
         &self,
         name: &str,
         scene: &Scene<'py>,
-        channel: i64,
-        frame_start: i64,
+        channel: i32,
+        frame_start: i32,
     ) -> PyResult<(SomeStrip<'py>)>
     {
         let py = self.bound().py();
@@ -80,8 +80,8 @@ impl<'py> StripsMeta<'py> {
         &self,
         name: &str,
         filepath: &str,
-        channel: i64,
-        frame_start: i64,
+        channel: i32,
+        frame_start: i32,
         fit_method: Option<StripScaleMethodItems>,
     ) -> PyResult<(SomeStrip<'py>)>
     {
@@ -104,8 +104,8 @@ impl<'py> StripsMeta<'py> {
         &self,
         name: &str,
         filepath: &str,
-        channel: i64,
-        frame_start: i64,
+        channel: i32,
+        frame_start: i32,
         fit_method: Option<StripScaleMethodItems>,
     ) -> PyResult<(SomeStrip<'py>)>
     {
@@ -128,8 +128,8 @@ impl<'py> StripsMeta<'py> {
         &self,
         name: &str,
         filepath: &str,
-        channel: i64,
-        frame_start: i64,
+        channel: i32,
+        frame_start: i32,
     ) -> PyResult<(SomeStrip<'py>)>
     {
         let py = self.bound().py();
@@ -146,8 +146,8 @@ impl<'py> StripsMeta<'py> {
     pub fn new_meta(
         &self,
         name: &str,
-        channel: i64,
-        frame_start: i64,
+        channel: i32,
+        frame_start: i32,
     ) -> PyResult<(SomeStrip<'py>)>
     {
         let py = self.bound().py();
@@ -164,9 +164,9 @@ impl<'py> StripsMeta<'py> {
         &self,
         name: &str,
         type_: StripsMetaNewEffectType,
-        channel: i64,
-        frame_start: i64,
-        length: Option<i64>,
+        channel: i32,
+        frame_start: i32,
+        length: Option<i32>,
         input1: Option<&T0>,
         input2: Option<&T1>,
     ) -> PyResult<(SomeStrip<'py>)>

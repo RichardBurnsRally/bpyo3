@@ -20,7 +20,7 @@ pub enum GetGreasePencilLayerTarget {
     TintFactor(Vec<f32>),
     RadiusOffset(Vec<f32>),
     UseLights(Vec<bool>),
-    PassIndex(Vec<i64>),
+    PassIndex(Vec<i32>),
     Translation(Vec<[f32; 3]>),
     Rotation(Vec<[f32; 3]>),
     Scale(Vec<[f32; 3]>),
@@ -36,7 +36,7 @@ pub enum SetGreasePencilLayerTarget {
     TintFactor(Vec<f32>),
     RadiusOffset(Vec<f32>),
     UseLights(Vec<bool>),
-    PassIndex(Vec<i64>),
+    PassIndex(Vec<i32>),
     Translation(Vec<[f32; 3]>),
     Rotation(Vec<[f32; 3]>),
     Scale(Vec<[f32; 3]>),
@@ -74,7 +74,7 @@ impl BpyPropCollectionTarget for GetGreasePencilLayerTarget {
             Self::TintFactor(v) => TargetValues::F32(v.as_slice()),
             Self::RadiusOffset(v) => TargetValues::F32(v.as_slice()),
             Self::UseLights(v) => TargetValues::Bool(v.as_slice()),
-            Self::PassIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::PassIndex(v) => TargetValues::I32(v.as_slice()),
             Self::Translation(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Rotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Scale(v) => TargetValues::F32(v.as_slice().as_flattened()),
@@ -129,7 +129,7 @@ impl BpyPropCollectionTarget for GetGreasePencilLayerTarget {
                 Ok(())
             },
             Self::PassIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetGreasePencilLayerTarget::PassIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -214,7 +214,7 @@ impl BpyPropCollectionTarget for SetGreasePencilLayerTarget {
             Self::TintFactor(v) => TargetValues::F32(v.as_slice()),
             Self::RadiusOffset(v) => TargetValues::F32(v.as_slice()),
             Self::UseLights(v) => TargetValues::Bool(v.as_slice()),
-            Self::PassIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::PassIndex(v) => TargetValues::I32(v.as_slice()),
             Self::Translation(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Rotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Scale(v) => TargetValues::F32(v.as_slice().as_flattened()),
@@ -267,7 +267,7 @@ impl BpyPropCollectionTarget for SetGreasePencilLayerTarget {
                 Ok(())
             },
             Self::PassIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetGreasePencilLayerTarget::PassIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -383,12 +383,12 @@ impl<'py> GreasePencilLayer<'py> {
         self.bound().setattr("use_lights", v)
     }
     /// Index number for the "Layer Index" pass.
-    pub fn get_pass_index(&self) -> PyResult<i64> {
+    pub fn get_pass_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("pass_index")?;
         x.extract()
     }
     /// Index number for the "Layer Index" pass.
-    pub fn set_pass_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_pass_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("pass_index", v)
     }
     /// Parent object.
@@ -485,7 +485,7 @@ impl<'py> GreasePencilLayer<'py> {
     /// Get the frame at given frame number.
     pub fn get_frame_at(
         &self,
-        frame_number: i64,
+        frame_number: i32,
     ) -> PyResult<(GreasePencilFrame<'py>)>
     {
         let py = self.bound().py();

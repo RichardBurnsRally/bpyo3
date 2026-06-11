@@ -82,12 +82,12 @@ impl<'py> MovieTrackingSettings<'py> {
         self.bound().setattr("distance", v)
     }
     /// Effect on tracks which are tracked less than the specified amount of frames.
-    pub fn get_clean_frames(&self) -> PyResult<i64> {
+    pub fn get_clean_frames(&self) -> PyResult<i32> {
         let x = self.bound().getattr("clean_frames")?;
         x.extract()
     }
     /// Effect on tracks which are tracked less than the specified amount of frames.
-    pub fn set_clean_frames(&self, v: i64) -> PyResult<()> {
+    pub fn set_clean_frames(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("clean_frames", v)
     }
     /// Effect on tracks which have a larger re-projection error.
@@ -118,12 +118,12 @@ impl<'py> MovieTrackingSettings<'py> {
         self.bound().setattr("use_tripod_solver", v)
     }
     /// Every tracking cycle, this number of frames are tracked.
-    pub fn get_default_frames_limit(&self) -> PyResult<i64> {
+    pub fn get_default_frames_limit(&self) -> PyResult<i32> {
         let x = self.bound().getattr("default_frames_limit")?;
         x.extract()
     }
     /// Every tracking cycle, this number of frames are tracked.
-    pub fn set_default_frames_limit(&self, v: i64) -> PyResult<()> {
+    pub fn set_default_frames_limit(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("default_frames_limit", v)
     }
     /// Track pattern from given frame when tracking marker to next frame.
@@ -136,12 +136,12 @@ impl<'py> MovieTrackingSettings<'py> {
         self.bound().setattr("default_pattern_match", v)
     }
     /// Default distance from image boundary at which marker stops tracking.
-    pub fn get_default_margin(&self) -> PyResult<i64> {
+    pub fn get_default_margin(&self) -> PyResult<i32> {
         let x = self.bound().getattr("default_margin")?;
         x.extract()
     }
     /// Default distance from image boundary at which marker stops tracking.
-    pub fn set_default_margin(&self, v: i64) -> PyResult<()> {
+    pub fn set_default_margin(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("default_margin", v)
     }
     /// Default motion model to use for tracking.
@@ -190,21 +190,21 @@ impl<'py> MovieTrackingSettings<'py> {
         self.bound().setattr("default_correlation_min", v)
     }
     /// Size of pattern area for newly created tracks.
-    pub fn get_default_pattern_size(&self) -> PyResult<i64> {
+    pub fn get_default_pattern_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("default_pattern_size")?;
         x.extract()
     }
     /// Size of pattern area for newly created tracks.
-    pub fn set_default_pattern_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_default_pattern_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("default_pattern_size", v)
     }
     /// Size of search area for newly created tracks.
-    pub fn get_default_search_size(&self) -> PyResult<i64> {
+    pub fn get_default_search_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("default_search_size")?;
         x.extract()
     }
     /// Size of search area for newly created tracks.
-    pub fn set_default_search_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_default_search_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("default_search_size", v)
     }
     /// Use red channel from footage for tracking.

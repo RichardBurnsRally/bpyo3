@@ -14,12 +14,12 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetSplineTarget {
-    PointCountU(Vec<i64>),
-    PointCountV(Vec<i64>),
-    OrderU(Vec<i64>),
-    OrderV(Vec<i64>),
-    ResolutionU(Vec<i64>),
-    ResolutionV(Vec<i64>),
+    PointCountU(Vec<i32>),
+    PointCountV(Vec<i32>),
+    OrderU(Vec<i32>),
+    OrderV(Vec<i32>),
+    ResolutionU(Vec<i32>),
+    ResolutionV(Vec<i32>),
     UseCyclicU(Vec<bool>),
     UseCyclicV(Vec<bool>),
     UseEndpointU(Vec<bool>),
@@ -28,14 +28,14 @@ pub enum GetSplineTarget {
     UseBezierV(Vec<bool>),
     UseSmooth(Vec<bool>),
     Hide(Vec<bool>),
-    MaterialIndex(Vec<i64>),
-    CharacterIndex(Vec<i64>),
+    MaterialIndex(Vec<i32>),
+    CharacterIndex(Vec<i32>),
 }
 pub enum SetSplineTarget {
-    OrderU(Vec<i64>),
-    OrderV(Vec<i64>),
-    ResolutionU(Vec<i64>),
-    ResolutionV(Vec<i64>),
+    OrderU(Vec<i32>),
+    OrderV(Vec<i32>),
+    ResolutionU(Vec<i32>),
+    ResolutionV(Vec<i32>),
     UseCyclicU(Vec<bool>),
     UseCyclicV(Vec<bool>),
     UseEndpointU(Vec<bool>),
@@ -44,7 +44,7 @@ pub enum SetSplineTarget {
     UseBezierV(Vec<bool>),
     UseSmooth(Vec<bool>),
     Hide(Vec<bool>),
-    MaterialIndex(Vec<i64>),
+    MaterialIndex(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for Spline<'py> {
     type GetTarget = GetSplineTarget;
@@ -73,12 +73,12 @@ impl BpyPropCollectionTarget for GetSplineTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::PointCountU(v) => TargetValues::I64(v.as_slice()),
-            Self::PointCountV(v) => TargetValues::I64(v.as_slice()),
-            Self::OrderU(v) => TargetValues::I64(v.as_slice()),
-            Self::OrderV(v) => TargetValues::I64(v.as_slice()),
-            Self::ResolutionU(v) => TargetValues::I64(v.as_slice()),
-            Self::ResolutionV(v) => TargetValues::I64(v.as_slice()),
+            Self::PointCountU(v) => TargetValues::I32(v.as_slice()),
+            Self::PointCountV(v) => TargetValues::I32(v.as_slice()),
+            Self::OrderU(v) => TargetValues::I32(v.as_slice()),
+            Self::OrderV(v) => TargetValues::I32(v.as_slice()),
+            Self::ResolutionU(v) => TargetValues::I32(v.as_slice()),
+            Self::ResolutionV(v) => TargetValues::I32(v.as_slice()),
             Self::UseCyclicU(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCyclicV(v) => TargetValues::Bool(v.as_slice()),
             Self::UseEndpointU(v) => TargetValues::Bool(v.as_slice()),
@@ -87,49 +87,49 @@ impl BpyPropCollectionTarget for GetSplineTarget {
             Self::UseBezierV(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSmooth(v) => TargetValues::Bool(v.as_slice()),
             Self::Hide(v) => TargetValues::Bool(v.as_slice()),
-            Self::MaterialIndex(v) => TargetValues::I64(v.as_slice()),
-            Self::CharacterIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::CharacterIndex(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::PointCountU(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSplineTarget::PointCountU: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::PointCountV(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSplineTarget::PointCountV: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::OrderU(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSplineTarget::OrderU: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::OrderV(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSplineTarget::OrderV: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ResolutionU(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSplineTarget::ResolutionU: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ResolutionV(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSplineTarget::ResolutionV: wrong value kind"));
                 };
                 *v = raw;
@@ -192,14 +192,14 @@ impl BpyPropCollectionTarget for GetSplineTarget {
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSplineTarget::MaterialIndex: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::CharacterIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetSplineTarget::CharacterIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -228,10 +228,10 @@ impl BpyPropCollectionTarget for SetSplineTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::OrderU(v) => TargetValues::I64(v.as_slice()),
-            Self::OrderV(v) => TargetValues::I64(v.as_slice()),
-            Self::ResolutionU(v) => TargetValues::I64(v.as_slice()),
-            Self::ResolutionV(v) => TargetValues::I64(v.as_slice()),
+            Self::OrderU(v) => TargetValues::I32(v.as_slice()),
+            Self::OrderV(v) => TargetValues::I32(v.as_slice()),
+            Self::ResolutionU(v) => TargetValues::I32(v.as_slice()),
+            Self::ResolutionV(v) => TargetValues::I32(v.as_slice()),
             Self::UseCyclicU(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCyclicV(v) => TargetValues::Bool(v.as_slice()),
             Self::UseEndpointU(v) => TargetValues::Bool(v.as_slice()),
@@ -240,34 +240,34 @@ impl BpyPropCollectionTarget for SetSplineTarget {
             Self::UseBezierV(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSmooth(v) => TargetValues::Bool(v.as_slice()),
             Self::Hide(v) => TargetValues::Bool(v.as_slice()),
-            Self::MaterialIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::MaterialIndex(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::OrderU(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSplineTarget::OrderU: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::OrderV(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSplineTarget::OrderV: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ResolutionU(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSplineTarget::ResolutionU: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ResolutionV(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSplineTarget::ResolutionV: wrong value kind"));
                 };
                 *v = raw;
@@ -330,7 +330,7 @@ impl BpyPropCollectionTarget for SetSplineTarget {
                 Ok(())
             },
             Self::MaterialIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetSplineTarget::MaterialIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -383,49 +383,49 @@ impl<'py> Spline<'py> {
         self.bound().setattr("type", v)
     }
     /// Total number points for the curve or surface in the U direction.
-    pub fn get_point_count_u(&self) -> PyResult<i64> {
+    pub fn get_point_count_u(&self) -> PyResult<i32> {
         let x = self.bound().getattr("point_count_u")?;
         x.extract()
     }
     /// Total number points for the surface on the V direction.
-    pub fn get_point_count_v(&self) -> PyResult<i64> {
+    pub fn get_point_count_v(&self) -> PyResult<i32> {
         let x = self.bound().getattr("point_count_v")?;
         x.extract()
     }
     /// NURBS order in the U direction. Higher values make each point influence a greater area, but have worse performance..
-    pub fn get_order_u(&self) -> PyResult<i64> {
+    pub fn get_order_u(&self) -> PyResult<i32> {
         let x = self.bound().getattr("order_u")?;
         x.extract()
     }
     /// NURBS order in the U direction. Higher values make each point influence a greater area, but have worse performance..
-    pub fn set_order_u(&self, v: i64) -> PyResult<()> {
+    pub fn set_order_u(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("order_u", v)
     }
     /// NURBS order in the V direction. Higher values make each point influence a greater area, but have worse performance..
-    pub fn get_order_v(&self) -> PyResult<i64> {
+    pub fn get_order_v(&self) -> PyResult<i32> {
         let x = self.bound().getattr("order_v")?;
         x.extract()
     }
     /// NURBS order in the V direction. Higher values make each point influence a greater area, but have worse performance..
-    pub fn set_order_v(&self, v: i64) -> PyResult<()> {
+    pub fn set_order_v(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("order_v", v)
     }
     /// Curve or Surface subdivisions per segment.
-    pub fn get_resolution_u(&self) -> PyResult<i64> {
+    pub fn get_resolution_u(&self) -> PyResult<i32> {
         let x = self.bound().getattr("resolution_u")?;
         x.extract()
     }
     /// Curve or Surface subdivisions per segment.
-    pub fn set_resolution_u(&self, v: i64) -> PyResult<()> {
+    pub fn set_resolution_u(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("resolution_u", v)
     }
     /// Surface subdivisions per segment.
-    pub fn get_resolution_v(&self) -> PyResult<i64> {
+    pub fn get_resolution_v(&self) -> PyResult<i32> {
         let x = self.bound().getattr("resolution_v")?;
         x.extract()
     }
     /// Surface subdivisions per segment.
-    pub fn set_resolution_v(&self, v: i64) -> PyResult<()> {
+    pub fn set_resolution_v(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("resolution_v", v)
     }
     /// Make this curve or surface a closed loop in the U direction.
@@ -501,23 +501,23 @@ impl<'py> Spline<'py> {
         self.bound().setattr("hide", v)
     }
     /// Material slot index of this curve.
-    pub fn get_material_index(&self) -> PyResult<i64> {
+    pub fn get_material_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("material_index")?;
         x.extract()
     }
     /// Material slot index of this curve.
-    pub fn set_material_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("material_index", v)
     }
     /// Location of this character in the text data (only for text curves).
-    pub fn get_character_index(&self) -> PyResult<i64> {
+    pub fn get_character_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("character_index")?;
         x.extract()
     }
     /// Calculate spline length.
     pub fn calc_length(
         &self,
-        resolution: Option<i64>,
+        resolution: Option<i32>,
     ) -> PyResult<(f32)>
     {
         let py = self.bound().py();
@@ -533,7 +533,7 @@ impl<'py> Spline<'py> {
     /// Return the message.
     pub fn valid_message(
         &self,
-        direction: i64,
+        direction: i32,
     ) -> PyResult<(String)>
     {
         let py = self.bound().py();

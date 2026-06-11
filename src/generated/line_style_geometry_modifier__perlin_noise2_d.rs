@@ -62,12 +62,12 @@ impl<'py> LineStyleGeometryModifier_PerlinNoise2D<'py> {
         self.bound().setattr("amplitude", v)
     }
     /// Number of octaves (i.e., the amount of detail of the Perlin noise).
-    pub fn get_octaves(&self) -> PyResult<i64> {
+    pub fn get_octaves(&self) -> PyResult<i32> {
         let x = self.bound().getattr("octaves")?;
         x.extract()
     }
     /// Number of octaves (i.e., the amount of detail of the Perlin noise).
-    pub fn set_octaves(&self, v: i64) -> PyResult<()> {
+    pub fn set_octaves(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("octaves", v)
     }
     /// Displacement direction.
@@ -80,12 +80,12 @@ impl<'py> LineStyleGeometryModifier_PerlinNoise2D<'py> {
         self.bound().setattr("angle", v)
     }
     /// Seed for random number generation (if negative, time is used as a seed instead).
-    pub fn get_seed(&self) -> PyResult<i64> {
+    pub fn get_seed(&self) -> PyResult<i32> {
         let x = self.bound().getattr("seed")?;
         x.extract()
     }
     /// Seed for random number generation (if negative, time is used as a seed instead).
-    pub fn set_seed(&self, v: i64) -> PyResult<()> {
+    pub fn set_seed(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("seed", v)
     }
 }

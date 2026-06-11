@@ -14,13 +14,13 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetParticleSystemTarget {
-    Seed(Vec<i64>),
-    ChildSeed(Vec<i64>),
+    Seed(Vec<i32>),
+    ChildSeed(Vec<i32>),
     IsGlobalHair(Vec<bool>),
     UseHairDynamics(Vec<bool>),
-    ReactorTargetParticleSystem(Vec<i64>),
+    ReactorTargetParticleSystem(Vec<i32>),
     UseKeyedTiming(Vec<bool>),
-    ActiveParticleTargetIndex(Vec<i64>),
+    ActiveParticleTargetIndex(Vec<i32>),
     InvertVertexGroupDensity(Vec<bool>),
     InvertVertexGroupVelocity(Vec<bool>),
     InvertVertexGroupLength(Vec<bool>),
@@ -40,12 +40,12 @@ pub enum GetParticleSystemTarget {
     DtFrac(Vec<f32>),
 }
 pub enum SetParticleSystemTarget {
-    Seed(Vec<i64>),
-    ChildSeed(Vec<i64>),
+    Seed(Vec<i32>),
+    ChildSeed(Vec<i32>),
     UseHairDynamics(Vec<bool>),
-    ReactorTargetParticleSystem(Vec<i64>),
+    ReactorTargetParticleSystem(Vec<i32>),
     UseKeyedTiming(Vec<bool>),
-    ActiveParticleTargetIndex(Vec<i64>),
+    ActiveParticleTargetIndex(Vec<i32>),
     InvertVertexGroupDensity(Vec<bool>),
     InvertVertexGroupVelocity(Vec<bool>),
     InvertVertexGroupLength(Vec<bool>),
@@ -95,13 +95,13 @@ impl BpyPropCollectionTarget for GetParticleSystemTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Seed(v) => TargetValues::I64(v.as_slice()),
-            Self::ChildSeed(v) => TargetValues::I64(v.as_slice()),
+            Self::Seed(v) => TargetValues::I32(v.as_slice()),
+            Self::ChildSeed(v) => TargetValues::I32(v.as_slice()),
             Self::IsGlobalHair(v) => TargetValues::Bool(v.as_slice()),
             Self::UseHairDynamics(v) => TargetValues::Bool(v.as_slice()),
-            Self::ReactorTargetParticleSystem(v) => TargetValues::I64(v.as_slice()),
+            Self::ReactorTargetParticleSystem(v) => TargetValues::I32(v.as_slice()),
             Self::UseKeyedTiming(v) => TargetValues::Bool(v.as_slice()),
-            Self::ActiveParticleTargetIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveParticleTargetIndex(v) => TargetValues::I32(v.as_slice()),
             Self::InvertVertexGroupDensity(v) => TargetValues::Bool(v.as_slice()),
             Self::InvertVertexGroupVelocity(v) => TargetValues::Bool(v.as_slice()),
             Self::InvertVertexGroupLength(v) => TargetValues::Bool(v.as_slice()),
@@ -124,14 +124,14 @@ impl BpyPropCollectionTarget for GetParticleSystemTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Seed(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSystemTarget::Seed: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ChildSeed(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSystemTarget::ChildSeed: wrong value kind"));
                 };
                 *v = raw;
@@ -152,7 +152,7 @@ impl BpyPropCollectionTarget for GetParticleSystemTarget {
                 Ok(())
             },
             Self::ReactorTargetParticleSystem(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSystemTarget::ReactorTargetParticleSystem: wrong value kind"));
                 };
                 *v = raw;
@@ -166,7 +166,7 @@ impl BpyPropCollectionTarget for GetParticleSystemTarget {
                 Ok(())
             },
             Self::ActiveParticleTargetIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetParticleSystemTarget::ActiveParticleTargetIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -320,12 +320,12 @@ impl BpyPropCollectionTarget for SetParticleSystemTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Seed(v) => TargetValues::I64(v.as_slice()),
-            Self::ChildSeed(v) => TargetValues::I64(v.as_slice()),
+            Self::Seed(v) => TargetValues::I32(v.as_slice()),
+            Self::ChildSeed(v) => TargetValues::I32(v.as_slice()),
             Self::UseHairDynamics(v) => TargetValues::Bool(v.as_slice()),
-            Self::ReactorTargetParticleSystem(v) => TargetValues::I64(v.as_slice()),
+            Self::ReactorTargetParticleSystem(v) => TargetValues::I32(v.as_slice()),
             Self::UseKeyedTiming(v) => TargetValues::Bool(v.as_slice()),
-            Self::ActiveParticleTargetIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ActiveParticleTargetIndex(v) => TargetValues::I32(v.as_slice()),
             Self::InvertVertexGroupDensity(v) => TargetValues::Bool(v.as_slice()),
             Self::InvertVertexGroupVelocity(v) => TargetValues::Bool(v.as_slice()),
             Self::InvertVertexGroupLength(v) => TargetValues::Bool(v.as_slice()),
@@ -344,14 +344,14 @@ impl BpyPropCollectionTarget for SetParticleSystemTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Seed(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSystemTarget::Seed: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ChildSeed(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSystemTarget::ChildSeed: wrong value kind"));
                 };
                 *v = raw;
@@ -365,7 +365,7 @@ impl BpyPropCollectionTarget for SetParticleSystemTarget {
                 Ok(())
             },
             Self::ReactorTargetParticleSystem(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSystemTarget::ReactorTargetParticleSystem: wrong value kind"));
                 };
                 *v = raw;
@@ -379,7 +379,7 @@ impl BpyPropCollectionTarget for SetParticleSystemTarget {
                 Ok(())
             },
             Self::ActiveParticleTargetIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetParticleSystemTarget::ActiveParticleTargetIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -517,21 +517,21 @@ impl<'py> ParticleSystem<'py> {
         x.extract()
     }
     /// Offset in the random number table, to get a different randomized result.
-    pub fn get_seed(&self) -> PyResult<i64> {
+    pub fn get_seed(&self) -> PyResult<i32> {
         let x = self.bound().getattr("seed")?;
         x.extract()
     }
     /// Offset in the random number table, to get a different randomized result.
-    pub fn set_seed(&self, v: i64) -> PyResult<()> {
+    pub fn set_seed(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("seed", v)
     }
     /// Offset in the random number table for child particles, to get a different randomized result.
-    pub fn get_child_seed(&self) -> PyResult<i64> {
+    pub fn get_child_seed(&self) -> PyResult<i32> {
         let x = self.bound().getattr("child_seed")?;
         x.extract()
     }
     /// Offset in the random number table for child particles, to get a different randomized result.
-    pub fn set_child_seed(&self, v: i64) -> PyResult<()> {
+    pub fn set_child_seed(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("child_seed", v)
     }
     /// Hair keys are in global coordinate space.
@@ -566,12 +566,12 @@ impl<'py> ParticleSystem<'py> {
         self.bound().setattr("reactor_target_object", v)
     }
     /// For reactor systems, index of particle system on the target object.
-    pub fn get_reactor_target_particle_system(&self) -> PyResult<i64> {
+    pub fn get_reactor_target_particle_system(&self) -> PyResult<i32> {
         let x = self.bound().getattr("reactor_target_particle_system")?;
         x.extract()
     }
     /// For reactor systems, index of particle system on the target object.
-    pub fn set_reactor_target_particle_system(&self, v: i64) -> PyResult<()> {
+    pub fn set_reactor_target_particle_system(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("reactor_target_particle_system", v)
     }
     /// Use key times.
@@ -595,11 +595,11 @@ impl<'py> ParticleSystem<'py> {
         }
         x.extract()
     }
-    pub fn get_active_particle_target_index(&self) -> PyResult<i64> {
+    pub fn get_active_particle_target_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_particle_target_index")?;
         x.extract()
     }
-    pub fn set_active_particle_target_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_particle_target_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_particle_target_index", v)
     }
     /// Vertex group to control density.
@@ -876,8 +876,8 @@ impl<'py> ParticleSystem<'py> {
     pub fn co_hair(
         &self,
         object: &Object<'py>,
-        particle_no: Option<i64>,
-        step: Option<i64>,
+        particle_no: Option<i32>,
+        step: Option<i32>,
     ) -> PyResult<([f32; 3])>
     {
         let py = self.bound().py();
@@ -899,8 +899,8 @@ impl<'py> ParticleSystem<'py> {
         &self,
         modifier: &ParticleSystemModifier<'py>,
         particle: &Particle<'py>,
-        particle_no: Option<i64>,
-        uv_no: Option<i64>,
+        particle_no: Option<i32>,
+        uv_no: Option<i32>,
     ) -> PyResult<([f32; 2])>
     {
         let py = self.bound().py();
@@ -923,8 +923,8 @@ impl<'py> ParticleSystem<'py> {
         &self,
         modifier: &ParticleSystemModifier<'py>,
         particle: &Particle<'py>,
-        particle_no: Option<i64>,
-        vcol_no: Option<i64>,
+        particle_no: Option<i32>,
+        vcol_no: Option<i32>,
     ) -> PyResult<([f32; 3])>
     {
         let py = self.bound().py();

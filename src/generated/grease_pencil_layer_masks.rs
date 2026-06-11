@@ -19,12 +19,12 @@ bpy_struct!(
 );
 impl<'py> GreasePencilLayerMasks<'py> {
     /// Active index in layer mask array.
-    pub fn get_active_mask_index(&self) -> PyResult<i64> {
+    pub fn get_active_mask_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_mask_index")?;
         x.extract()
     }
     /// Active index in layer mask array.
-    pub fn set_active_mask_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_mask_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_mask_index", v)
     }
 }

@@ -56,11 +56,11 @@ impl<'py> ThemeView3D<'py> {
     pub fn set_wire_edit(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("wire_edit", v)
     }
-    pub fn get_edge_width(&self) -> PyResult<i64> {
+    pub fn get_edge_width(&self) -> PyResult<i32> {
         let x = self.bound().getattr("edge_width")?;
         x.extract()
     }
-    pub fn set_edge_width(&self, v: i64) -> PyResult<()> {
+    pub fn set_edge_width(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("edge_width", v)
     }
     pub fn get_gp_vertex(&self) -> PyResult<[f32; 3]> {
@@ -77,11 +77,11 @@ impl<'py> ThemeView3D<'py> {
     pub fn set_gp_vertex_select(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("gp_vertex_select", v)
     }
-    pub fn get_gp_vertex_size(&self) -> PyResult<i64> {
+    pub fn get_gp_vertex_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("gp_vertex_size")?;
         x.extract()
     }
-    pub fn set_gp_vertex_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_gp_vertex_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("gp_vertex_size", v)
     }
     /// Color for indicating Grease Pencil keyframes.
@@ -149,11 +149,11 @@ impl<'py> ThemeView3D<'py> {
     pub fn set_vertex_select(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("vertex_select", v)
     }
-    pub fn get_vertex_size(&self) -> PyResult<i64> {
+    pub fn get_vertex_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("vertex_size")?;
         x.extract()
     }
-    pub fn set_vertex_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_vertex_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("vertex_size", v)
     }
     pub fn get_edge_select(&self) -> PyResult<[f32; 3]> {
@@ -191,11 +191,11 @@ impl<'py> ThemeView3D<'py> {
     pub fn set_face_mode_select(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr("face_mode_select", v)
     }
-    pub fn get_facedot_size(&self) -> PyResult<i64> {
+    pub fn get_facedot_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("facedot_size")?;
         x.extract()
     }
-    pub fn set_facedot_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_facedot_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("facedot_size", v)
     }
     pub fn get_face_back(&self) -> PyResult<[f32; 4]> {
@@ -441,20 +441,20 @@ impl<'py> ThemeView3D<'py> {
     pub fn set_transform(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr("transform", v)
     }
-    pub fn get_outline_width(&self) -> PyResult<i64> {
+    pub fn get_outline_width(&self) -> PyResult<i32> {
         let x = self.bound().getattr("outline_width")?;
         x.extract()
     }
-    pub fn set_outline_width(&self, v: i64) -> PyResult<()> {
+    pub fn set_outline_width(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("outline_width", v)
     }
     /// Diameter in pixels for object/light origin display.
-    pub fn get_object_origin_size(&self) -> PyResult<i64> {
+    pub fn get_object_origin_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("object_origin_size")?;
         x.extract()
     }
     /// Diameter in pixels for object/light origin display.
-    pub fn set_object_origin_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_object_origin_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("object_origin_size", v)
     }
 }

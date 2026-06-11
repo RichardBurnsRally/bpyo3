@@ -53,12 +53,12 @@ impl<'py> LineStyleGeometryModifier_Blueprint<'py> {
         self.bound().setattr("shape", v)
     }
     /// Number of rounds in contour strokes.
-    pub fn get_rounds(&self) -> PyResult<i64> {
+    pub fn get_rounds(&self) -> PyResult<i32> {
         let x = self.bound().getattr("rounds")?;
         x.extract()
     }
     /// Number of rounds in contour strokes.
-    pub fn set_rounds(&self, v: i64) -> PyResult<()> {
+    pub fn set_rounds(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("rounds", v)
     }
     /// Amount of backbone stretching.
@@ -71,30 +71,30 @@ impl<'py> LineStyleGeometryModifier_Blueprint<'py> {
         self.bound().setattr("backbone_length", v)
     }
     /// Randomness of the radius.
-    pub fn get_random_radius(&self) -> PyResult<i64> {
+    pub fn get_random_radius(&self) -> PyResult<i32> {
         let x = self.bound().getattr("random_radius")?;
         x.extract()
     }
     /// Randomness of the radius.
-    pub fn set_random_radius(&self, v: i64) -> PyResult<()> {
+    pub fn set_random_radius(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("random_radius", v)
     }
     /// Randomness of the center.
-    pub fn get_random_center(&self) -> PyResult<i64> {
+    pub fn get_random_center(&self) -> PyResult<i32> {
         let x = self.bound().getattr("random_center")?;
         x.extract()
     }
     /// Randomness of the center.
-    pub fn set_random_center(&self, v: i64) -> PyResult<()> {
+    pub fn set_random_center(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("random_center", v)
     }
     /// Randomness of the backbone stretching.
-    pub fn get_random_backbone(&self) -> PyResult<i64> {
+    pub fn get_random_backbone(&self) -> PyResult<i32> {
         let x = self.bound().getattr("random_backbone")?;
         x.extract()
     }
     /// Randomness of the backbone stretching.
-    pub fn set_random_backbone(&self, v: i64) -> PyResult<()> {
+    pub fn set_random_backbone(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("random_backbone", v)
     }
 }

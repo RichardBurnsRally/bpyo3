@@ -21,12 +21,12 @@ impl<'py> IsNodeSocketStandard<'py> for NodeSocketIntUnsigned<'py> {}
 impl<'py> IsNodeSocket<'py> for NodeSocketIntUnsigned<'py> {}
 impl<'py> NodeSocketIntUnsigned<'py> {
     /// Input value used for unconnected socket.
-    pub fn get_default_value(&self) -> PyResult<i64> {
+    pub fn get_default_value(&self) -> PyResult<i32> {
         let x = self.bound().getattr("default_value")?;
         x.extract()
     }
     /// Input value used for unconnected socket.
-    pub fn set_default_value(&self, v: i64) -> PyResult<()> {
+    pub fn set_default_value(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("default_value", v)
     }
 }

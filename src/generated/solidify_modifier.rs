@@ -101,21 +101,21 @@ impl<'py> SolidifyModifier<'py> {
         self.bound().setattr("edge_crease_rim", v)
     }
     /// Offset material index of generated faces.
-    pub fn get_material_offset(&self) -> PyResult<i64> {
+    pub fn get_material_offset(&self) -> PyResult<i32> {
         let x = self.bound().getattr("material_offset")?;
         x.extract()
     }
     /// Offset material index of generated faces.
-    pub fn set_material_offset(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_offset(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("material_offset", v)
     }
     /// Offset material index of generated rim faces.
-    pub fn get_material_offset_rim(&self) -> PyResult<i64> {
+    pub fn get_material_offset_rim(&self) -> PyResult<i32> {
         let x = self.bound().getattr("material_offset_rim")?;
         x.extract()
     }
     /// Offset material index of generated rim faces.
-    pub fn set_material_offset_rim(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_offset_rim(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("material_offset_rim", v)
     }
     /// Vertex group name.

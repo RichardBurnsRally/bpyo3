@@ -26,30 +26,30 @@ impl<'py> RenderSettings<'py> {
         x.extract()
     }
     /// Number of horizontal pixels in the rendered image.
-    pub fn get_resolution_x(&self) -> PyResult<i64> {
+    pub fn get_resolution_x(&self) -> PyResult<i32> {
         let x = self.bound().getattr("resolution_x")?;
         x.extract()
     }
     /// Number of horizontal pixels in the rendered image.
-    pub fn set_resolution_x(&self, v: i64) -> PyResult<()> {
+    pub fn set_resolution_x(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("resolution_x", v)
     }
     /// Number of vertical pixels in the rendered image.
-    pub fn get_resolution_y(&self) -> PyResult<i64> {
+    pub fn get_resolution_y(&self) -> PyResult<i32> {
         let x = self.bound().getattr("resolution_y")?;
         x.extract()
     }
     /// Number of vertical pixels in the rendered image.
-    pub fn set_resolution_y(&self, v: i64) -> PyResult<()> {
+    pub fn set_resolution_y(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("resolution_y", v)
     }
     /// Percentage scale for render resolution.
-    pub fn get_resolution_percentage(&self) -> PyResult<i64> {
+    pub fn get_resolution_percentage(&self) -> PyResult<i32> {
         let x = self.bound().getattr("resolution_percentage")?;
         x.extract()
     }
     /// Percentage scale for render resolution.
-    pub fn set_resolution_percentage(&self, v: i64) -> PyResult<()> {
+    pub fn set_resolution_percentage(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("resolution_percentage", v)
     }
     /// Pixel size for viewport rendering.
@@ -106,12 +106,12 @@ impl<'py> RenderSettings<'py> {
         x.extract()
     }
     /// Framerate, expressed in frames per second.
-    pub fn get_fps(&self) -> PyResult<i64> {
+    pub fn get_fps(&self) -> PyResult<i32> {
         let x = self.bound().getattr("fps")?;
         x.extract()
     }
     /// Framerate, expressed in frames per second.
-    pub fn set_fps(&self, v: i64) -> PyResult<()> {
+    pub fn set_fps(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("fps", v)
     }
     /// Framerate base.
@@ -124,21 +124,21 @@ impl<'py> RenderSettings<'py> {
         self.bound().setattr("fps_base", v)
     }
     /// Old mapping value in frames.
-    pub fn get_frame_map_old(&self) -> PyResult<i64> {
+    pub fn get_frame_map_old(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_map_old")?;
         x.extract()
     }
     /// Old mapping value in frames.
-    pub fn set_frame_map_old(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_map_old(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_map_old", v)
     }
     /// How many frames the Map Old will last.
-    pub fn get_frame_map_new(&self) -> PyResult<i64> {
+    pub fn get_frame_map_new(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_map_new")?;
         x.extract()
     }
     /// How many frames the Map Old will last.
-    pub fn set_frame_map_new(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_map_new(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_map_new", v)
     }
     /// Amount of dithering noise added to the rendered image to break up banding.
@@ -178,12 +178,12 @@ impl<'py> RenderSettings<'py> {
         self.bound().setattr("use_freestyle", v)
     }
     /// Maximum number of CPU cores to use simultaneously while rendering (for multi-core/CPU systems).
-    pub fn get_threads(&self) -> PyResult<i64> {
+    pub fn get_threads(&self) -> PyResult<i32> {
         let x = self.bound().getattr("threads")?;
         x.extract()
     }
     /// Maximum number of CPU cores to use simultaneously while rendering (for multi-core/CPU systems).
-    pub fn set_threads(&self, v: i64) -> PyResult<()> {
+    pub fn set_threads(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("threads", v)
     }
     /// Determine the amount of render threads used.
@@ -240,12 +240,12 @@ impl<'py> RenderSettings<'py> {
         self.bound().setattr("hair_type", v)
     }
     /// Additional subdivision along the curves.
-    pub fn get_hair_subdiv(&self) -> PyResult<i64> {
+    pub fn get_hair_subdiv(&self) -> PyResult<i32> {
         let x = self.bound().getattr("hair_subdiv")?;
         x.extract()
     }
     /// Additional subdivision along the curves.
-    pub fn set_hair_subdiv(&self, v: i64) -> PyResult<()> {
+    pub fn set_hair_subdiv(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("hair_subdiv", v)
     }
     /// Use high quality tangent space at the cost of lower performance.
@@ -556,12 +556,12 @@ impl<'py> RenderSettings<'py> {
         self.bound().setattr("use_stamp_hostname", v)
     }
     /// Size of the font used when rendering stamp text.
-    pub fn get_stamp_font_size(&self) -> PyResult<i64> {
+    pub fn get_stamp_font_size(&self) -> PyResult<i32> {
         let x = self.bound().getattr("stamp_font_size")?;
         x.extract()
     }
     /// Size of the font used when rendering stamp text.
-    pub fn set_stamp_font_size(&self, v: i64) -> PyResult<()> {
+    pub fn set_stamp_font_size(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("stamp_font_size", v)
     }
     /// Color to use for stamp text.
@@ -662,12 +662,12 @@ impl<'py> RenderSettings<'py> {
         self.bound().setattr("use_simplify", v)
     }
     /// Global maximum subdivision level.
-    pub fn get_simplify_subdivision(&self) -> PyResult<i64> {
+    pub fn get_simplify_subdivision(&self) -> PyResult<i32> {
         let x = self.bound().getattr("simplify_subdivision")?;
         x.extract()
     }
     /// Global maximum subdivision level.
-    pub fn set_simplify_subdivision(&self, v: i64) -> PyResult<()> {
+    pub fn set_simplify_subdivision(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("simplify_subdivision", v)
     }
     /// Global child particles percentage.
@@ -680,12 +680,12 @@ impl<'py> RenderSettings<'py> {
         self.bound().setattr("simplify_child_particles", v)
     }
     /// Global maximum subdivision level during rendering.
-    pub fn get_simplify_subdivision_render(&self) -> PyResult<i64> {
+    pub fn get_simplify_subdivision_render(&self) -> PyResult<i32> {
         let x = self.bound().getattr("simplify_subdivision_render")?;
         x.extract()
     }
     /// Global maximum subdivision level during rendering.
-    pub fn set_simplify_subdivision_render(&self, v: i64) -> PyResult<()> {
+    pub fn set_simplify_subdivision_render(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("simplify_subdivision_render", v)
     }
     /// Global child particles percentage during rendering.
@@ -860,7 +860,7 @@ impl<'py> RenderSettings<'py> {
     /// Return the absolute path to the filename to be written for a given frame.
     pub fn frame_path(
         &self,
-        frame: Option<i64>,
+        frame: Option<i32>,
         preview: Option<bool>,
         view: Option<&str>,
     ) -> PyResult<(String)>

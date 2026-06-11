@@ -32,12 +32,12 @@ impl<'py> PreferencesExtensions<'py> {
         x.extract()
     }
     /// Index of the extensions repository being edited in the Preferences UI.
-    pub fn get_active_repo(&self) -> PyResult<i64> {
+    pub fn get_active_repo(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_repo")?;
         x.extract()
     }
     /// Index of the extensions repository being edited in the Preferences UI.
-    pub fn set_active_repo(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_repo(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_repo", v)
     }
 }

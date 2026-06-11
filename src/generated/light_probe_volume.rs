@@ -30,30 +30,30 @@ impl<'py> LightProbeVolume<'py> {
         self.bound().setattr("intensity", v)
     }
     /// Number of samples along the x axis of the volume.
-    pub fn get_resolution_x(&self) -> PyResult<i64> {
+    pub fn get_resolution_x(&self) -> PyResult<i32> {
         let x = self.bound().getattr("resolution_x")?;
         x.extract()
     }
     /// Number of samples along the x axis of the volume.
-    pub fn set_resolution_x(&self, v: i64) -> PyResult<()> {
+    pub fn set_resolution_x(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("resolution_x", v)
     }
     /// Number of samples along the y axis of the volume.
-    pub fn get_resolution_y(&self) -> PyResult<i64> {
+    pub fn get_resolution_y(&self) -> PyResult<i32> {
         let x = self.bound().getattr("resolution_y")?;
         x.extract()
     }
     /// Number of samples along the y axis of the volume.
-    pub fn set_resolution_y(&self, v: i64) -> PyResult<()> {
+    pub fn set_resolution_y(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("resolution_y", v)
     }
     /// Number of samples along the z axis of the volume.
-    pub fn get_resolution_z(&self) -> PyResult<i64> {
+    pub fn get_resolution_z(&self) -> PyResult<i32> {
         let x = self.bound().getattr("resolution_z")?;
         x.extract()
     }
     /// Number of samples along the z axis of the volume.
-    pub fn set_resolution_z(&self, v: i64) -> PyResult<()> {
+    pub fn set_resolution_z(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("resolution_z", v)
     }
     /// Distance around the probe volume that will be considered during the bake.
@@ -93,12 +93,12 @@ impl<'py> LightProbeVolume<'py> {
         self.bound().setattr("facing_bias", v)
     }
     /// Number of ray directions to evaluate when baking.
-    pub fn get_bake_samples(&self) -> PyResult<i64> {
+    pub fn get_bake_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("bake_samples")?;
         x.extract()
     }
     /// Number of ray directions to evaluate when baking.
-    pub fn set_bake_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_bake_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("bake_samples", v)
     }
     /// Moves capture points away from surfaces to prevent artifacts.
@@ -120,12 +120,12 @@ impl<'py> LightProbeVolume<'py> {
         self.bound().setattr("escape_bias", v)
     }
     /// Number of surfels to spawn in one local unit distance (higher values improve quality).
-    pub fn get_surfel_density(&self) -> PyResult<i64> {
+    pub fn get_surfel_density(&self) -> PyResult<i32> {
         let x = self.bound().getattr("surfel_density")?;
         x.extract()
     }
     /// Number of surfels to spawn in one local unit distance (higher values improve quality).
-    pub fn set_surfel_density(&self, v: i64) -> PyResult<()> {
+    pub fn set_surfel_density(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("surfel_density", v)
     }
     /// Ratio of front-facing surface hits under which a grid sample will not be considered for lighting.

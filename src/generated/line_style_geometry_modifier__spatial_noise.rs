@@ -62,12 +62,12 @@ impl<'py> LineStyleGeometryModifier_SpatialNoise<'py> {
         self.bound().setattr("scale", v)
     }
     /// Number of octaves (i.e., the amount of detail of the spatial noise).
-    pub fn get_octaves(&self) -> PyResult<i64> {
+    pub fn get_octaves(&self) -> PyResult<i32> {
         let x = self.bound().getattr("octaves")?;
         x.extract()
     }
     /// Number of octaves (i.e., the amount of detail of the spatial noise).
-    pub fn set_octaves(&self, v: i64) -> PyResult<()> {
+    pub fn set_octaves(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("octaves", v)
     }
     /// If true, the spatial noise is smooth.

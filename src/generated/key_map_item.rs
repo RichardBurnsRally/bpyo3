@@ -14,13 +14,13 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetKeyMapItemTarget {
-    Id(Vec<i64>),
+    Id(Vec<i32>),
     Any(Vec<bool>),
-    Shift(Vec<i64>),
-    Ctrl(Vec<i64>),
-    Alt(Vec<i64>),
-    Oskey(Vec<i64>),
-    Hyper(Vec<i64>),
+    Shift(Vec<i32>),
+    Ctrl(Vec<i32>),
+    Alt(Vec<i32>),
+    Oskey(Vec<i32>),
+    Hyper(Vec<i32>),
     ShiftUi(Vec<bool>),
     CtrlUi(Vec<bool>),
     AltUi(Vec<bool>),
@@ -34,11 +34,11 @@ pub enum GetKeyMapItemTarget {
 }
 pub enum SetKeyMapItemTarget {
     Any(Vec<bool>),
-    Shift(Vec<i64>),
-    Ctrl(Vec<i64>),
-    Alt(Vec<i64>),
-    Oskey(Vec<i64>),
-    Hyper(Vec<i64>),
+    Shift(Vec<i32>),
+    Ctrl(Vec<i32>),
+    Alt(Vec<i32>),
+    Oskey(Vec<i32>),
+    Hyper(Vec<i32>),
     ShiftUi(Vec<bool>),
     CtrlUi(Vec<bool>),
     AltUi(Vec<bool>),
@@ -76,13 +76,13 @@ impl BpyPropCollectionTarget for GetKeyMapItemTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Id(v) => TargetValues::I64(v.as_slice()),
+            Self::Id(v) => TargetValues::I32(v.as_slice()),
             Self::Any(v) => TargetValues::Bool(v.as_slice()),
-            Self::Shift(v) => TargetValues::I64(v.as_slice()),
-            Self::Ctrl(v) => TargetValues::I64(v.as_slice()),
-            Self::Alt(v) => TargetValues::I64(v.as_slice()),
-            Self::Oskey(v) => TargetValues::I64(v.as_slice()),
-            Self::Hyper(v) => TargetValues::I64(v.as_slice()),
+            Self::Shift(v) => TargetValues::I32(v.as_slice()),
+            Self::Ctrl(v) => TargetValues::I32(v.as_slice()),
+            Self::Alt(v) => TargetValues::I32(v.as_slice()),
+            Self::Oskey(v) => TargetValues::I32(v.as_slice()),
+            Self::Hyper(v) => TargetValues::I32(v.as_slice()),
             Self::ShiftUi(v) => TargetValues::Bool(v.as_slice()),
             Self::CtrlUi(v) => TargetValues::Bool(v.as_slice()),
             Self::AltUi(v) => TargetValues::Bool(v.as_slice()),
@@ -98,7 +98,7 @@ impl BpyPropCollectionTarget for GetKeyMapItemTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Id(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetKeyMapItemTarget::Id: wrong value kind"));
                 };
                 *v = raw;
@@ -112,35 +112,35 @@ impl BpyPropCollectionTarget for GetKeyMapItemTarget {
                 Ok(())
             },
             Self::Shift(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetKeyMapItemTarget::Shift: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Ctrl(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetKeyMapItemTarget::Ctrl: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Alt(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetKeyMapItemTarget::Alt: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Oskey(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetKeyMapItemTarget::Oskey: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Hyper(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetKeyMapItemTarget::Hyper: wrong value kind"));
                 };
                 *v = raw;
@@ -241,11 +241,11 @@ impl BpyPropCollectionTarget for SetKeyMapItemTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::Any(v) => TargetValues::Bool(v.as_slice()),
-            Self::Shift(v) => TargetValues::I64(v.as_slice()),
-            Self::Ctrl(v) => TargetValues::I64(v.as_slice()),
-            Self::Alt(v) => TargetValues::I64(v.as_slice()),
-            Self::Oskey(v) => TargetValues::I64(v.as_slice()),
-            Self::Hyper(v) => TargetValues::I64(v.as_slice()),
+            Self::Shift(v) => TargetValues::I32(v.as_slice()),
+            Self::Ctrl(v) => TargetValues::I32(v.as_slice()),
+            Self::Alt(v) => TargetValues::I32(v.as_slice()),
+            Self::Oskey(v) => TargetValues::I32(v.as_slice()),
+            Self::Hyper(v) => TargetValues::I32(v.as_slice()),
             Self::ShiftUi(v) => TargetValues::Bool(v.as_slice()),
             Self::CtrlUi(v) => TargetValues::Bool(v.as_slice()),
             Self::AltUi(v) => TargetValues::Bool(v.as_slice()),
@@ -266,35 +266,35 @@ impl BpyPropCollectionTarget for SetKeyMapItemTarget {
                 Ok(())
             },
             Self::Shift(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetKeyMapItemTarget::Shift: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Ctrl(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetKeyMapItemTarget::Ctrl: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Alt(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetKeyMapItemTarget::Alt: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Oskey(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetKeyMapItemTarget::Oskey: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Hyper(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetKeyMapItemTarget::Hyper: wrong value kind"));
                 };
                 *v = raw;
@@ -422,7 +422,7 @@ impl<'py> KeyMapItem<'py> {
         self.bound().setattr("direction", v)
     }
     /// ID of the item.
-    pub fn get_id(&self) -> PyResult<i64> {
+    pub fn get_id(&self) -> PyResult<i32> {
         let x = self.bound().getattr("id")?;
         x.extract()
     }
@@ -436,48 +436,48 @@ impl<'py> KeyMapItem<'py> {
         self.bound().setattr("any", v)
     }
     /// Shift key pressed, -1 for any state.
-    pub fn get_shift(&self) -> PyResult<i64> {
+    pub fn get_shift(&self) -> PyResult<i32> {
         let x = self.bound().getattr("shift")?;
         x.extract()
     }
     /// Shift key pressed, -1 for any state.
-    pub fn set_shift(&self, v: i64) -> PyResult<()> {
+    pub fn set_shift(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("shift", v)
     }
     /// Control key pressed, -1 for any state.
-    pub fn get_ctrl(&self) -> PyResult<i64> {
+    pub fn get_ctrl(&self) -> PyResult<i32> {
         let x = self.bound().getattr("ctrl")?;
         x.extract()
     }
     /// Control key pressed, -1 for any state.
-    pub fn set_ctrl(&self, v: i64) -> PyResult<()> {
+    pub fn set_ctrl(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("ctrl", v)
     }
     /// Alt key pressed, -1 for any state.
-    pub fn get_alt(&self) -> PyResult<i64> {
+    pub fn get_alt(&self) -> PyResult<i32> {
         let x = self.bound().getattr("alt")?;
         x.extract()
     }
     /// Alt key pressed, -1 for any state.
-    pub fn set_alt(&self, v: i64) -> PyResult<()> {
+    pub fn set_alt(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("alt", v)
     }
     /// Operating system key pressed, -1 for any state.
-    pub fn get_oskey(&self) -> PyResult<i64> {
+    pub fn get_oskey(&self) -> PyResult<i32> {
         let x = self.bound().getattr("oskey")?;
         x.extract()
     }
     /// Operating system key pressed, -1 for any state.
-    pub fn set_oskey(&self, v: i64) -> PyResult<()> {
+    pub fn set_oskey(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("oskey", v)
     }
     /// Hyper key pressed, -1 for any state.
-    pub fn get_hyper(&self) -> PyResult<i64> {
+    pub fn get_hyper(&self) -> PyResult<i32> {
         let x = self.bound().getattr("hyper")?;
         x.extract()
     }
     /// Hyper key pressed, -1 for any state.
-    pub fn set_hyper(&self, v: i64) -> PyResult<()> {
+    pub fn set_hyper(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("hyper", v)
     }
     /// Shift key pressed.

@@ -14,7 +14,7 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetStudioLightTarget {
-    Index(Vec<i64>),
+    Index(Vec<i32>),
     IsUserDefined(Vec<bool>),
     HasSpecularHighlightPass(Vec<bool>),
     LightAmbient(Vec<[f32; 3]>),
@@ -36,7 +36,7 @@ impl BpyPropCollectionTarget for GetStudioLightTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Index(v) => TargetValues::I64(v.as_slice()),
+            Self::Index(v) => TargetValues::I32(v.as_slice()),
             Self::IsUserDefined(v) => TargetValues::Bool(v.as_slice()),
             Self::HasSpecularHighlightPass(v) => TargetValues::Bool(v.as_slice()),
             Self::LightAmbient(v) => TargetValues::F32(v.as_slice().as_flattened()),
@@ -45,7 +45,7 @@ impl BpyPropCollectionTarget for GetStudioLightTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Index(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetStudioLightTarget::Index: wrong value kind"));
                 };
                 *v = raw;
@@ -92,7 +92,7 @@ bpy_struct!(
     StudioLight, StudioLightPy, "StudioLight"
 );
 impl<'py> StudioLight<'py> {
-    pub fn get_index(&self) -> PyResult<i64> {
+    pub fn get_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("index")?;
         x.extract()
     }

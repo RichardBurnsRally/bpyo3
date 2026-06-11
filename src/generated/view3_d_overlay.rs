@@ -82,21 +82,21 @@ impl<'py> View3DOverlay<'py> {
         self.bound().setattr("grid_scale", v)
     }
     /// Number of grid lines to display in perspective view.
-    pub fn get_grid_lines(&self) -> PyResult<i64> {
+    pub fn get_grid_lines(&self) -> PyResult<i32> {
         let x = self.bound().getattr("grid_lines")?;
         x.extract()
     }
     /// Number of grid lines to display in perspective view.
-    pub fn set_grid_lines(&self, v: i64) -> PyResult<()> {
+    pub fn set_grid_lines(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("grid_lines", v)
     }
     /// Number of subdivisions between grid lines.
-    pub fn get_grid_subdivisions(&self) -> PyResult<i64> {
+    pub fn get_grid_subdivisions(&self) -> PyResult<i32> {
         let x = self.bound().getattr("grid_subdivisions")?;
         x.extract()
     }
     /// Number of subdivisions between grid lines.
-    pub fn set_grid_subdivisions(&self, v: i64) -> PyResult<()> {
+    pub fn set_grid_subdivisions(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("grid_subdivisions", v)
     }
     /// Grid cell size scaled by scene unit system settings.
@@ -772,12 +772,12 @@ impl<'py> View3DOverlay<'py> {
         self.bound().setattr("gpencil_grid_offset", v)
     }
     /// Canvas grid subdivisions.
-    pub fn get_gpencil_grid_subdivisions(&self) -> PyResult<i64> {
+    pub fn get_gpencil_grid_subdivisions(&self) -> PyResult<i32> {
         let x = self.bound().getattr("gpencil_grid_subdivisions")?;
         x.extract()
     }
     /// Canvas grid subdivisions.
-    pub fn set_gpencil_grid_subdivisions(&self, v: i64) -> PyResult<()> {
+    pub fn set_gpencil_grid_subdivisions(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("gpencil_grid_subdivisions", v)
     }
     /// Fade factor.

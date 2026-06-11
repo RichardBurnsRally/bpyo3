@@ -14,16 +14,16 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetLatticeTarget {
-    PointsU(Vec<i64>),
-    PointsV(Vec<i64>),
-    PointsW(Vec<i64>),
+    PointsU(Vec<i32>),
+    PointsV(Vec<i32>),
+    PointsW(Vec<i32>),
     UseOutside(Vec<bool>),
     IsEditmode(Vec<bool>),
 }
 pub enum SetLatticeTarget {
-    PointsU(Vec<i64>),
-    PointsV(Vec<i64>),
-    PointsW(Vec<i64>),
+    PointsU(Vec<i32>),
+    PointsV(Vec<i32>),
+    PointsW(Vec<i32>),
     UseOutside(Vec<bool>),
 }
 impl<'py> HasBpyPropCollectionTargets for Lattice<'py> {
@@ -42,9 +42,9 @@ impl BpyPropCollectionTarget for GetLatticeTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::PointsU(v) => TargetValues::I64(v.as_slice()),
-            Self::PointsV(v) => TargetValues::I64(v.as_slice()),
-            Self::PointsW(v) => TargetValues::I64(v.as_slice()),
+            Self::PointsU(v) => TargetValues::I32(v.as_slice()),
+            Self::PointsV(v) => TargetValues::I32(v.as_slice()),
+            Self::PointsW(v) => TargetValues::I32(v.as_slice()),
             Self::UseOutside(v) => TargetValues::Bool(v.as_slice()),
             Self::IsEditmode(v) => TargetValues::Bool(v.as_slice()),
         }
@@ -52,21 +52,21 @@ impl BpyPropCollectionTarget for GetLatticeTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::PointsU(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetLatticeTarget::PointsU: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::PointsV(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetLatticeTarget::PointsV: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::PointsW(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetLatticeTarget::PointsW: wrong value kind"));
                 };
                 *v = raw;
@@ -100,30 +100,30 @@ impl BpyPropCollectionTarget for SetLatticeTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::PointsU(v) => TargetValues::I64(v.as_slice()),
-            Self::PointsV(v) => TargetValues::I64(v.as_slice()),
-            Self::PointsW(v) => TargetValues::I64(v.as_slice()),
+            Self::PointsU(v) => TargetValues::I32(v.as_slice()),
+            Self::PointsV(v) => TargetValues::I32(v.as_slice()),
+            Self::PointsW(v) => TargetValues::I32(v.as_slice()),
             Self::UseOutside(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::PointsU(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetLatticeTarget::PointsU: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::PointsV(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetLatticeTarget::PointsV: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::PointsW(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetLatticeTarget::PointsW: wrong value kind"));
                 };
                 *v = raw;
@@ -147,30 +147,30 @@ bpy_struct!(
 impl<'py> IsID<'py> for Lattice<'py> {}
 impl<'py> Lattice<'py> {
     /// Points in U direction (cannot be changed when there are shape keys).
-    pub fn get_points_u(&self) -> PyResult<i64> {
+    pub fn get_points_u(&self) -> PyResult<i32> {
         let x = self.bound().getattr("points_u")?;
         x.extract()
     }
     /// Points in U direction (cannot be changed when there are shape keys).
-    pub fn set_points_u(&self, v: i64) -> PyResult<()> {
+    pub fn set_points_u(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("points_u", v)
     }
     /// Points in V direction (cannot be changed when there are shape keys).
-    pub fn get_points_v(&self) -> PyResult<i64> {
+    pub fn get_points_v(&self) -> PyResult<i32> {
         let x = self.bound().getattr("points_v")?;
         x.extract()
     }
     /// Points in V direction (cannot be changed when there are shape keys).
-    pub fn set_points_v(&self, v: i64) -> PyResult<()> {
+    pub fn set_points_v(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("points_v", v)
     }
     /// Points in W direction (cannot be changed when there are shape keys).
-    pub fn get_points_w(&self) -> PyResult<i64> {
+    pub fn get_points_w(&self) -> PyResult<i32> {
         let x = self.bound().getattr("points_w")?;
         x.extract()
     }
     /// Points in W direction (cannot be changed when there are shape keys).
-    pub fn set_points_w(&self, v: i64) -> PyResult<()> {
+    pub fn set_points_w(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("points_w", v)
     }
     pub fn get_interpolation_type_u(&self) -> PyResult<LatticeInterpolationTypeU> {

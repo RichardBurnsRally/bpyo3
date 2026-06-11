@@ -15,16 +15,16 @@ use super::*;
 
 pub enum GetVolumeTarget {
     IsSequence(Vec<bool>),
-    FrameStart(Vec<i64>),
-    FrameDuration(Vec<i64>),
-    FrameOffset(Vec<i64>),
+    FrameStart(Vec<i32>),
+    FrameDuration(Vec<i32>),
+    FrameOffset(Vec<i32>),
     VelocityScale(Vec<f32>),
 }
 pub enum SetVolumeTarget {
     IsSequence(Vec<bool>),
-    FrameStart(Vec<i64>),
-    FrameDuration(Vec<i64>),
-    FrameOffset(Vec<i64>),
+    FrameStart(Vec<i32>),
+    FrameDuration(Vec<i32>),
+    FrameOffset(Vec<i32>),
     VelocityScale(Vec<f32>),
 }
 impl<'py> HasBpyPropCollectionTargets for Volume<'py> {
@@ -44,9 +44,9 @@ impl BpyPropCollectionTarget for GetVolumeTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::IsSequence(v) => TargetValues::Bool(v.as_slice()),
-            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameDuration(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameOffset(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameDuration(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameOffset(v) => TargetValues::I32(v.as_slice()),
             Self::VelocityScale(v) => TargetValues::F32(v.as_slice()),
         }
     }
@@ -60,21 +60,21 @@ impl BpyPropCollectionTarget for GetVolumeTarget {
                 Ok(())
             },
             Self::FrameStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetVolumeTarget::FrameStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameDuration(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetVolumeTarget::FrameDuration: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameOffset(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetVolumeTarget::FrameOffset: wrong value kind"));
                 };
                 *v = raw;
@@ -103,9 +103,9 @@ impl BpyPropCollectionTarget for SetVolumeTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::IsSequence(v) => TargetValues::Bool(v.as_slice()),
-            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameDuration(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameOffset(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameDuration(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameOffset(v) => TargetValues::I32(v.as_slice()),
             Self::VelocityScale(v) => TargetValues::F32(v.as_slice()),
         }
     }
@@ -119,21 +119,21 @@ impl BpyPropCollectionTarget for SetVolumeTarget {
                 Ok(())
             },
             Self::FrameStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetVolumeTarget::FrameStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameDuration(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetVolumeTarget::FrameDuration: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameOffset(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetVolumeTarget::FrameOffset: wrong value kind"));
                 };
                 *v = raw;
@@ -182,30 +182,30 @@ impl<'py> Volume<'py> {
         self.bound().setattr("is_sequence", v)
     }
     /// Global starting frame of the sequence, assuming first has a #1.
-    pub fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
     /// Global starting frame of the sequence, assuming first has a #1.
-    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
     /// Number of frames of the sequence to use.
-    pub fn get_frame_duration(&self) -> PyResult<i64> {
+    pub fn get_frame_duration(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_duration")?;
         x.extract()
     }
     /// Number of frames of the sequence to use.
-    pub fn set_frame_duration(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_duration(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_duration", v)
     }
     /// Offset the number of the frame to use in the animation.
-    pub fn get_frame_offset(&self) -> PyResult<i64> {
+    pub fn get_frame_offset(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_offset")?;
         x.extract()
     }
     /// Offset the number of the frame to use in the animation.
-    pub fn set_frame_offset(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_offset(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_offset", v)
     }
     /// Sequence playback mode.

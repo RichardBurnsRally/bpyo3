@@ -38,12 +38,12 @@ impl<'py> BevelModifier<'py> {
         self.bound().setattr("width_pct", v)
     }
     /// Number of segments for round edges/verts.
-    pub fn get_segments(&self) -> PyResult<i64> {
+    pub fn get_segments(&self) -> PyResult<i32> {
         let x = self.bound().getattr("segments")?;
         x.extract()
     }
     /// Number of segments for round edges/verts.
-    pub fn set_segments(&self, v: i64) -> PyResult<()> {
+    pub fn set_segments(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("segments", v)
     }
     /// Affect edges or vertices.
@@ -144,12 +144,12 @@ impl<'py> BevelModifier<'py> {
         self.bound().setattr("profile", v)
     }
     /// Material index of generated faces, -1 for automatic.
-    pub fn get_material(&self) -> PyResult<i64> {
+    pub fn get_material(&self) -> PyResult<i32> {
         let x = self.bound().getattr("material")?;
         x.extract()
     }
     /// Material index of generated faces, -1 for automatic.
-    pub fn set_material(&self, v: i64) -> PyResult<()> {
+    pub fn set_material(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("material", v)
     }
     /// Prefer sliding along edges to having even widths.

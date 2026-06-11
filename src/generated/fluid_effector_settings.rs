@@ -73,12 +73,12 @@ impl<'py> FluidEffectorSettings<'py> {
         self.bound().setattr("use_effector", v)
     }
     /// Number of additional samples to take between frames to improve quality of fast moving effector objects.
-    pub fn get_subframes(&self) -> PyResult<i64> {
+    pub fn get_subframes(&self) -> PyResult<i32> {
         let x = self.bound().getattr("subframes")?;
         x.extract()
     }
     /// Number of additional samples to take between frames to improve quality of fast moving effector objects.
-    pub fn set_subframes(&self, v: i64) -> PyResult<()> {
+    pub fn set_subframes(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("subframes", v)
     }
 }

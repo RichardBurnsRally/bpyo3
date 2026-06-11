@@ -14,10 +14,10 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetRetimingKeyTarget {
-    TimelineFrame(Vec<i64>),
+    TimelineFrame(Vec<i32>),
 }
 pub enum SetRetimingKeyTarget {
-    TimelineFrame(Vec<i64>),
+    TimelineFrame(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for RetimingKey<'py> {
     type GetTarget = GetRetimingKeyTarget;
@@ -31,13 +31,13 @@ impl BpyPropCollectionTarget for GetRetimingKeyTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::TimelineFrame(v) => TargetValues::I64(v.as_slice()),
+            Self::TimelineFrame(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::TimelineFrame(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetRetimingKeyTarget::TimelineFrame: wrong value kind"));
                 };
                 *v = raw;
@@ -54,13 +54,13 @@ impl BpyPropCollectionTarget for SetRetimingKeyTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::TimelineFrame(v) => TargetValues::I64(v.as_slice()),
+            Self::TimelineFrame(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::TimelineFrame(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetRetimingKeyTarget::TimelineFrame: wrong value kind"));
                 };
                 *v = raw;
@@ -76,12 +76,12 @@ bpy_struct!(
 );
 impl<'py> RetimingKey<'py> {
     /// Position of retiming key in timeline.
-    pub fn get_timeline_frame(&self) -> PyResult<i64> {
+    pub fn get_timeline_frame(&self) -> PyResult<i32> {
         let x = self.bound().getattr("timeline_frame")?;
         x.extract()
     }
     /// Position of retiming key in timeline.
-    pub fn set_timeline_frame(&self, v: i64) -> PyResult<()> {
+    pub fn set_timeline_frame(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("timeline_frame", v)
     }
     /// Remove retiming key.

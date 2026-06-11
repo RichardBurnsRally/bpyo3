@@ -62,12 +62,12 @@ impl<'py> MovieTracking<'py> {
         x.extract()
     }
     /// Index of active object.
-    pub fn get_active_object_index(&self) -> PyResult<i64> {
+    pub fn get_active_object_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("active_object_index")?;
         x.extract()
     }
     /// Index of active object.
-    pub fn set_active_object_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_active_object_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("active_object_index", v)
     }
     pub fn get_dopesheet(&self) -> PyResult<MovieTrackingDopesheet<'py>> {

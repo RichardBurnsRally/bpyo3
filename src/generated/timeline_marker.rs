@@ -14,11 +14,11 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetTimelineMarkerTarget {
-    Frame(Vec<i64>),
+    Frame(Vec<i32>),
     Select(Vec<bool>),
 }
 pub enum SetTimelineMarkerTarget {
-    Frame(Vec<i64>),
+    Frame(Vec<i32>),
     Select(Vec<bool>),
 }
 impl<'py> HasBpyPropCollectionTargets for TimelineMarker<'py> {
@@ -34,14 +34,14 @@ impl BpyPropCollectionTarget for GetTimelineMarkerTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Frame(v) => TargetValues::I64(v.as_slice()),
+            Self::Frame(v) => TargetValues::I32(v.as_slice()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Frame(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetTimelineMarkerTarget::Frame: wrong value kind"));
                 };
                 *v = raw;
@@ -66,14 +66,14 @@ impl BpyPropCollectionTarget for SetTimelineMarkerTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Frame(v) => TargetValues::I64(v.as_slice()),
+            Self::Frame(v) => TargetValues::I32(v.as_slice()),
             Self::Select(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Frame(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetTimelineMarkerTarget::Frame: wrong value kind"));
                 };
                 *v = raw;
@@ -103,12 +103,12 @@ impl<'py> TimelineMarker<'py> {
         self.bound().setattr("name", v)
     }
     /// The frame on which the timeline marker appears.
-    pub fn get_frame(&self) -> PyResult<i64> {
+    pub fn get_frame(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame")?;
         x.extract()
     }
     /// The frame on which the timeline marker appears.
-    pub fn set_frame(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame", v)
     }
     /// Marker selection state.

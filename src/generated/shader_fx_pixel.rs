@@ -20,12 +20,12 @@ bpy_struct!(
 impl<'py> IsShaderFx<'py> for ShaderFxPixel<'py> {}
 impl<'py> ShaderFxPixel<'py> {
     /// Pixel size.
-    pub fn get_size(&self) -> PyResult<[i64; 2]> {
+    pub fn get_size(&self) -> PyResult<[i32; 2]> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
     /// Pixel size.
-    pub fn set_size(&self, v: [i64; 2]) -> PyResult<()> {
+    pub fn set_size(&self, v: [i32; 2]) -> PyResult<()> {
         self.bound().setattr("size", v)
     }
     /// Antialias pixels.

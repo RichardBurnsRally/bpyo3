@@ -91,12 +91,12 @@ impl<'py> StripProxy<'py> {
         self.bound().setattr("build_record_run", v)
     }
     /// Quality of proxies to build.
-    pub fn get_quality(&self) -> PyResult<i64> {
+    pub fn get_quality(&self) -> PyResult<i32> {
         let x = self.bound().getattr("quality")?;
         x.extract()
     }
     /// Quality of proxies to build.
-    pub fn set_quality(&self, v: i64) -> PyResult<()> {
+    pub fn set_quality(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("quality", v)
     }
     /// Method for reading the inputs timecode.

@@ -178,12 +178,12 @@ impl<'py> SpaceClipEditor<'py> {
         self.bound().setattr("show_track_path", v)
     }
     /// Length of displaying path, in frames.
-    pub fn get_path_length(&self) -> PyResult<i64> {
+    pub fn get_path_length(&self) -> PyResult<i32> {
         let x = self.bound().getattr("path_length")?;
         x.extract()
     }
     /// Length of displaying path, in frames.
-    pub fn set_path_length(&self, v: i64) -> PyResult<()> {
+    pub fn set_path_length(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("path_length", v)
     }
     /// Show markers in a more compact manner.

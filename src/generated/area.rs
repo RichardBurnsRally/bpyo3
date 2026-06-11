@@ -15,10 +15,10 @@ use super::*;
 
 pub enum GetAreaTarget {
     ShowMenus(Vec<bool>),
-    X(Vec<i64>),
-    Y(Vec<i64>),
-    Width(Vec<i64>),
-    Height(Vec<i64>),
+    X(Vec<i32>),
+    Y(Vec<i32>),
+    Width(Vec<i32>),
+    Height(Vec<i32>),
 }
 pub enum SetAreaTarget {
     ShowMenus(Vec<bool>),
@@ -40,10 +40,10 @@ impl BpyPropCollectionTarget for GetAreaTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::ShowMenus(v) => TargetValues::Bool(v.as_slice()),
-            Self::X(v) => TargetValues::I64(v.as_slice()),
-            Self::Y(v) => TargetValues::I64(v.as_slice()),
-            Self::Width(v) => TargetValues::I64(v.as_slice()),
-            Self::Height(v) => TargetValues::I64(v.as_slice()),
+            Self::X(v) => TargetValues::I32(v.as_slice()),
+            Self::Y(v) => TargetValues::I32(v.as_slice()),
+            Self::Width(v) => TargetValues::I32(v.as_slice()),
+            Self::Height(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -56,28 +56,28 @@ impl BpyPropCollectionTarget for GetAreaTarget {
                 Ok(())
             },
             Self::X(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetAreaTarget::X: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Y(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetAreaTarget::Y: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Width(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetAreaTarget::Width: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::Height(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetAreaTarget::Height: wrong value kind"));
                 };
                 *v = raw;
@@ -153,22 +153,22 @@ impl<'py> Area<'py> {
         self.bound().setattr("ui_type", v)
     }
     /// The window relative vertical location of the area.
-    pub fn get_x(&self) -> PyResult<i64> {
+    pub fn get_x(&self) -> PyResult<i32> {
         let x = self.bound().getattr("x")?;
         x.extract()
     }
     /// The window relative horizontal location of the area.
-    pub fn get_y(&self) -> PyResult<i64> {
+    pub fn get_y(&self) -> PyResult<i32> {
         let x = self.bound().getattr("y")?;
         x.extract()
     }
     /// Area width.
-    pub fn get_width(&self) -> PyResult<i64> {
+    pub fn get_width(&self) -> PyResult<i32> {
         let x = self.bound().getattr("width")?;
         x.extract()
     }
     /// Area height.
-    pub fn get_height(&self) -> PyResult<i64> {
+    pub fn get_height(&self) -> PyResult<i32> {
         let x = self.bound().getattr("height")?;
         x.extract()
     }

@@ -15,20 +15,20 @@ use super::*;
 
 pub enum GetMovieClipTarget {
     UseProxy(Vec<bool>),
-    Size(Vec<[i64; 2]>),
+    Size(Vec<[i32; 2]>),
     DisplayAspect(Vec<[f32; 2]>),
     UseProxyCustomDirectory(Vec<bool>),
-    FrameStart(Vec<i64>),
-    FrameOffset(Vec<i64>),
-    FrameDuration(Vec<i64>),
+    FrameStart(Vec<i32>),
+    FrameOffset(Vec<i32>),
+    FrameDuration(Vec<i32>),
     Fps(Vec<f32>),
 }
 pub enum SetMovieClipTarget {
     UseProxy(Vec<bool>),
     DisplayAspect(Vec<[f32; 2]>),
     UseProxyCustomDirectory(Vec<bool>),
-    FrameStart(Vec<i64>),
-    FrameOffset(Vec<i64>),
+    FrameStart(Vec<i32>),
+    FrameOffset(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for MovieClip<'py> {
     type GetTarget = GetMovieClipTarget;
@@ -50,12 +50,12 @@ impl BpyPropCollectionTarget for GetMovieClipTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::UseProxy(v) => TargetValues::Bool(v.as_slice()),
-            Self::Size(v) => TargetValues::I64(v.as_slice().as_flattened()),
+            Self::Size(v) => TargetValues::I32(v.as_slice().as_flattened()),
             Self::DisplayAspect(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::UseProxyCustomDirectory(v) => TargetValues::Bool(v.as_slice()),
-            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameOffset(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameDuration(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameOffset(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameDuration(v) => TargetValues::I32(v.as_slice()),
             Self::Fps(v) => TargetValues::F32(v.as_slice()),
         }
     }
@@ -69,7 +69,7 @@ impl BpyPropCollectionTarget for GetMovieClipTarget {
                 Ok(())
             },
             Self::Size(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMovieClipTarget::Size: wrong value kind"));
                 };
                 *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
@@ -90,21 +90,21 @@ impl BpyPropCollectionTarget for GetMovieClipTarget {
                 Ok(())
             },
             Self::FrameStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMovieClipTarget::FrameStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameOffset(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMovieClipTarget::FrameOffset: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameDuration(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMovieClipTarget::FrameDuration: wrong value kind"));
                 };
                 *v = raw;
@@ -135,8 +135,8 @@ impl BpyPropCollectionTarget for SetMovieClipTarget {
             Self::UseProxy(v) => TargetValues::Bool(v.as_slice()),
             Self::DisplayAspect(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::UseProxyCustomDirectory(v) => TargetValues::Bool(v.as_slice()),
-            Self::FrameStart(v) => TargetValues::I64(v.as_slice()),
-            Self::FrameOffset(v) => TargetValues::I64(v.as_slice()),
+            Self::FrameStart(v) => TargetValues::I32(v.as_slice()),
+            Self::FrameOffset(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -163,14 +163,14 @@ impl BpyPropCollectionTarget for SetMovieClipTarget {
                 Ok(())
             },
             Self::FrameStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetMovieClipTarget::FrameStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::FrameOffset(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetMovieClipTarget::FrameOffset: wrong value kind"));
                 };
                 *v = raw;
@@ -219,7 +219,7 @@ impl<'py> MovieClip<'py> {
         self.bound().setattr("use_proxy", v)
     }
     /// Width and height in pixels, zero when image data cannot be loaded.
-    pub fn get_size(&self) -> PyResult<[i64; 2]> {
+    pub fn get_size(&self) -> PyResult<[i32; 2]> {
         let x = self.bound().getattr("size")?;
         x.extract()
     }
@@ -256,25 +256,25 @@ impl<'py> MovieClip<'py> {
         self.bound().setattr("annotation", v)
     }
     /// Global scene frame number at which this movie starts playing (affects all data associated with a clip).
-    pub fn get_frame_start(&self) -> PyResult<i64> {
+    pub fn get_frame_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_start")?;
         x.extract()
     }
     /// Global scene frame number at which this movie starts playing (affects all data associated with a clip).
-    pub fn set_frame_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_start", v)
     }
     /// Offset of footage first frame relative to its file name (affects only how footage is loading, does not change data associated with a clip).
-    pub fn get_frame_offset(&self) -> PyResult<i64> {
+    pub fn get_frame_offset(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_offset")?;
         x.extract()
     }
     /// Offset of footage first frame relative to its file name (affects only how footage is loading, does not change data associated with a clip).
-    pub fn set_frame_offset(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame_offset(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame_offset", v)
     }
     /// Detected duration of movie clip in frames.
-    pub fn get_frame_duration(&self) -> PyResult<i64> {
+    pub fn get_frame_duration(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame_duration")?;
         x.extract()
     }

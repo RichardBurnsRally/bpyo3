@@ -38,8 +38,8 @@ pub enum GetFreestyleLineSetTarget {
     ExcludeContour(Vec<bool>),
     ExcludeExternalContour(Vec<bool>),
     ExcludeEdgeMark(Vec<bool>),
-    QiStart(Vec<i64>),
-    QiEnd(Vec<i64>),
+    QiStart(Vec<i32>),
+    QiEnd(Vec<i32>),
 }
 pub enum SetFreestyleLineSetTarget {
     ShowRender(Vec<bool>),
@@ -66,8 +66,8 @@ pub enum SetFreestyleLineSetTarget {
     ExcludeContour(Vec<bool>),
     ExcludeExternalContour(Vec<bool>),
     ExcludeEdgeMark(Vec<bool>),
-    QiStart(Vec<i64>),
-    QiEnd(Vec<i64>),
+    QiStart(Vec<i32>),
+    QiEnd(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for FreestyleLineSet<'py> {
     type GetTarget = GetFreestyleLineSetTarget;
@@ -130,8 +130,8 @@ impl BpyPropCollectionTarget for GetFreestyleLineSetTarget {
             Self::ExcludeContour(v) => TargetValues::Bool(v.as_slice()),
             Self::ExcludeExternalContour(v) => TargetValues::Bool(v.as_slice()),
             Self::ExcludeEdgeMark(v) => TargetValues::Bool(v.as_slice()),
-            Self::QiStart(v) => TargetValues::I64(v.as_slice()),
-            Self::QiEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::QiStart(v) => TargetValues::I32(v.as_slice()),
+            Self::QiEnd(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -305,14 +305,14 @@ impl BpyPropCollectionTarget for GetFreestyleLineSetTarget {
                 Ok(())
             },
             Self::QiStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetFreestyleLineSetTarget::QiStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::QiEnd(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetFreestyleLineSetTarget::QiEnd: wrong value kind"));
                 };
                 *v = raw;
@@ -378,8 +378,8 @@ impl BpyPropCollectionTarget for SetFreestyleLineSetTarget {
             Self::ExcludeContour(v) => TargetValues::Bool(v.as_slice()),
             Self::ExcludeExternalContour(v) => TargetValues::Bool(v.as_slice()),
             Self::ExcludeEdgeMark(v) => TargetValues::Bool(v.as_slice()),
-            Self::QiStart(v) => TargetValues::I64(v.as_slice()),
-            Self::QiEnd(v) => TargetValues::I64(v.as_slice()),
+            Self::QiStart(v) => TargetValues::I32(v.as_slice()),
+            Self::QiEnd(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -553,14 +553,14 @@ impl BpyPropCollectionTarget for SetFreestyleLineSetTarget {
                 Ok(())
             },
             Self::QiStart(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetFreestyleLineSetTarget::QiStart: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::QiEnd(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetFreestyleLineSetTarget::QiEnd: wrong value kind"));
                 };
                 *v = raw;
@@ -876,21 +876,21 @@ impl<'py> FreestyleLineSet<'py> {
         self.bound().setattr("visibility", v)
     }
     /// First QI value of the QI range.
-    pub fn get_qi_start(&self) -> PyResult<i64> {
+    pub fn get_qi_start(&self) -> PyResult<i32> {
         let x = self.bound().getattr("qi_start")?;
         x.extract()
     }
     /// First QI value of the QI range.
-    pub fn set_qi_start(&self, v: i64) -> PyResult<()> {
+    pub fn set_qi_start(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("qi_start", v)
     }
     /// Last QI value of the QI range.
-    pub fn get_qi_end(&self) -> PyResult<i64> {
+    pub fn get_qi_end(&self) -> PyResult<i32> {
         let x = self.bound().getattr("qi_end")?;
         x.extract()
     }
     /// Last QI value of the QI range.
-    pub fn set_qi_end(&self, v: i64) -> PyResult<()> {
+    pub fn set_qi_end(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("qi_end", v)
     }
 }

@@ -37,21 +37,21 @@ impl<'py> SceneGpencil<'py> {
         self.bound().setattr("antialias_threshold_render", v)
     }
     /// Number of supersampling anti-aliasing samples per pixel for final render.
-    pub fn get_aa_samples(&self) -> PyResult<i64> {
+    pub fn get_aa_samples(&self) -> PyResult<i32> {
         let x = self.bound().getattr("aa_samples")?;
         x.extract()
     }
     /// Number of supersampling anti-aliasing samples per pixel for final render.
-    pub fn set_aa_samples(&self, v: i64) -> PyResult<()> {
+    pub fn set_aa_samples(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("aa_samples", v)
     }
     /// Controls accuracy of motion blur, more steps result in longer render time. Only used when Motion Blur is enabled. Set to 0 to disable motion blur for Grease Pencil.
-    pub fn get_motion_blur_steps(&self) -> PyResult<i64> {
+    pub fn get_motion_blur_steps(&self) -> PyResult<i32> {
         let x = self.bound().getattr("motion_blur_steps")?;
         x.extract()
     }
     /// Controls accuracy of motion blur, more steps result in longer render time. Only used when Motion Blur is enabled. Set to 0 to disable motion blur for Grease Pencil.
-    pub fn set_motion_blur_steps(&self, v: i64) -> PyResult<()> {
+    pub fn set_motion_blur_steps(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("motion_blur_steps", v)
     }
 }

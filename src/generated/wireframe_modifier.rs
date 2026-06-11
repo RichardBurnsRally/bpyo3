@@ -101,12 +101,12 @@ impl<'py> WireframeModifier<'py> {
         self.bound().setattr("crease_weight", v)
     }
     /// Offset material index of generated faces.
-    pub fn get_material_offset(&self) -> PyResult<i64> {
+    pub fn get_material_offset(&self) -> PyResult<i32> {
         let x = self.bound().getattr("material_offset")?;
         x.extract()
     }
     /// Offset material index of generated faces.
-    pub fn set_material_offset(&self, v: i64) -> PyResult<()> {
+    pub fn set_material_offset(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("material_offset", v)
     }
     /// Vertex group name for selecting the affected areas.

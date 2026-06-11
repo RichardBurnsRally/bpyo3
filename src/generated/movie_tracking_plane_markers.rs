@@ -21,7 +21,7 @@ impl<'py> MovieTrackingPlaneMarkers<'py> {
     /// Get plane marker for specified frame.
     pub fn find_frame(
         &self,
-        frame: i64,
+        frame: i32,
         exact: Option<bool>,
     ) -> PyResult<(MovieTrackingPlaneMarker<'py>)>
     {
@@ -39,7 +39,7 @@ impl<'py> MovieTrackingPlaneMarkers<'py> {
     /// Insert a new plane marker at the specified frame.
     pub fn insert_frame(
         &self,
-        frame: i64,
+        frame: i32,
     ) -> PyResult<(MovieTrackingPlaneMarker<'py>)>
     {
         let py = self.bound().py();
@@ -52,7 +52,7 @@ impl<'py> MovieTrackingPlaneMarkers<'py> {
     /// Delete plane marker at specified frame.
     pub fn delete_frame(
         &self,
-        frame: i64,
+        frame: i32,
     ) -> PyResult<()>
     {
         let py = self.bound().py();

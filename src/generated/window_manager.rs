@@ -14,15 +14,15 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetWindowManagerTarget {
-    ExtensionsUpdates(Vec<i64>),
-    ExtensionsBlocked(Vec<i64>),
+    ExtensionsUpdates(Vec<i32>),
+    ExtensionsBlocked(Vec<i32>),
     IsInterfaceLocked(Vec<bool>),
     ExtensionShowPanelInstalled(Vec<bool>),
     ExtensionShowPanelAvailable(Vec<bool>),
 }
 pub enum SetWindowManagerTarget {
-    ExtensionsUpdates(Vec<i64>),
-    ExtensionsBlocked(Vec<i64>),
+    ExtensionsUpdates(Vec<i32>),
+    ExtensionsBlocked(Vec<i32>),
     ExtensionShowPanelInstalled(Vec<bool>),
     ExtensionShowPanelAvailable(Vec<bool>),
 }
@@ -42,8 +42,8 @@ impl BpyPropCollectionTarget for GetWindowManagerTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ExtensionsUpdates(v) => TargetValues::I64(v.as_slice()),
-            Self::ExtensionsBlocked(v) => TargetValues::I64(v.as_slice()),
+            Self::ExtensionsUpdates(v) => TargetValues::I32(v.as_slice()),
+            Self::ExtensionsBlocked(v) => TargetValues::I32(v.as_slice()),
             Self::IsInterfaceLocked(v) => TargetValues::Bool(v.as_slice()),
             Self::ExtensionShowPanelInstalled(v) => TargetValues::Bool(v.as_slice()),
             Self::ExtensionShowPanelAvailable(v) => TargetValues::Bool(v.as_slice()),
@@ -52,14 +52,14 @@ impl BpyPropCollectionTarget for GetWindowManagerTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ExtensionsUpdates(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetWindowManagerTarget::ExtensionsUpdates: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ExtensionsBlocked(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetWindowManagerTarget::ExtensionsBlocked: wrong value kind"));
                 };
                 *v = raw;
@@ -100,8 +100,8 @@ impl BpyPropCollectionTarget for SetWindowManagerTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ExtensionsUpdates(v) => TargetValues::I64(v.as_slice()),
-            Self::ExtensionsBlocked(v) => TargetValues::I64(v.as_slice()),
+            Self::ExtensionsUpdates(v) => TargetValues::I32(v.as_slice()),
+            Self::ExtensionsBlocked(v) => TargetValues::I32(v.as_slice()),
             Self::ExtensionShowPanelInstalled(v) => TargetValues::Bool(v.as_slice()),
             Self::ExtensionShowPanelAvailable(v) => TargetValues::Bool(v.as_slice()),
         }
@@ -109,14 +109,14 @@ impl BpyPropCollectionTarget for SetWindowManagerTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ExtensionsUpdates(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetWindowManagerTarget::ExtensionsUpdates: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::ExtensionsBlocked(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetWindowManagerTarget::ExtensionsBlocked: wrong value kind"));
                 };
                 *v = raw;
@@ -177,21 +177,21 @@ impl<'py> WindowManager<'py> {
         x.extract()
     }
     /// Number of extensions with available update.
-    pub fn get_extensions_updates(&self) -> PyResult<i64> {
+    pub fn get_extensions_updates(&self) -> PyResult<i32> {
         let x = self.bound().getattr("extensions_updates")?;
         x.extract()
     }
     /// Number of extensions with available update.
-    pub fn set_extensions_updates(&self, v: i64) -> PyResult<()> {
+    pub fn set_extensions_updates(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("extensions_updates", v)
     }
     /// Number of installed extensions which are blocked.
-    pub fn get_extensions_blocked(&self) -> PyResult<i64> {
+    pub fn get_extensions_blocked(&self) -> PyResult<i32> {
         let x = self.bound().getattr("extensions_blocked")?;
         x.extract()
     }
     /// Number of installed extensions which are blocked.
-    pub fn set_extensions_blocked(&self, v: i64) -> PyResult<()> {
+    pub fn set_extensions_blocked(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("extensions_blocked", v)
     }
     /// If true, the interface is currently locked by a running job and data should not be modified from application timers. Otherwise, the running job might conflict with the handler causing unexpected results or even crashes..

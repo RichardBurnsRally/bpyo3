@@ -107,7 +107,7 @@ impl<'py> HookModifier<'py> {
         self.bound().setattr("vertex_group", v)
     }
     /// Indices of vertices bound to the modifier. For Bézier curves, handles count as additional vertices..
-    pub fn get_vertex_indices(&self) -> PyResult<[i64; 64]> {
+    pub fn get_vertex_indices(&self) -> PyResult<[i32; 64]> {
         let x = self.bound().getattr("vertex_indices")?;
         x.extract()
     }
@@ -123,7 +123,7 @@ impl<'py> HookModifier<'py> {
     /// Validates and assigns the array of vertex indices bound to the modifier.
     pub fn vertex_indices_set(
         &self,
-        indices: [i64; 64],
+        indices: [i32; 64],
     ) -> PyResult<()>
     {
         let py = self.bound().py();

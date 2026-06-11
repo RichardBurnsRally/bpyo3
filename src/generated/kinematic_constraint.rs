@@ -38,12 +38,12 @@ impl<'py> KinematicConstraint<'py> {
         self.bound().setattr("subtarget", v)
     }
     /// Maximum number of solving iterations.
-    pub fn get_iterations(&self) -> PyResult<i64> {
+    pub fn get_iterations(&self) -> PyResult<i32> {
         let x = self.bound().getattr("iterations")?;
         x.extract()
     }
     /// Maximum number of solving iterations.
-    pub fn set_iterations(&self, v: i64) -> PyResult<()> {
+    pub fn set_iterations(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("iterations", v)
     }
     /// Object for pole rotation.
@@ -90,12 +90,12 @@ impl<'py> KinematicConstraint<'py> {
         self.bound().setattr("orient_weight", v)
     }
     /// How many bones are included in the IK effect - 0 uses all bones.
-    pub fn get_chain_count(&self) -> PyResult<i64> {
+    pub fn get_chain_count(&self) -> PyResult<i32> {
         let x = self.bound().getattr("chain_count")?;
         x.extract()
     }
     /// How many bones are included in the IK effect - 0 uses all bones.
-    pub fn set_chain_count(&self, v: i64) -> PyResult<()> {
+    pub fn set_chain_count(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("chain_count", v)
     }
     /// Include bone's tail as last element in chain.

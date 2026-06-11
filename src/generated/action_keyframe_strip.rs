@@ -45,7 +45,7 @@ impl<'py> ActionKeyframeStrip<'py> {
         &self,
         slot: &ActionSlot<'py>,
         data_path: &str,
-        array_index: i64,
+        array_index: i32,
         value: f32,
         time: f32,
     ) -> PyResult<(bool)>

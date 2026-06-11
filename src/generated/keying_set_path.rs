@@ -14,7 +14,7 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetKeyingSetPathTarget {
-    ArrayIndex(Vec<i64>),
+    ArrayIndex(Vec<i32>),
     UseEntireArray(Vec<bool>),
     UseInsertkeyOverrideNeeded(Vec<bool>),
     UseInsertkeyOverrideVisual(Vec<bool>),
@@ -22,7 +22,7 @@ pub enum GetKeyingSetPathTarget {
     UseInsertkeyVisual(Vec<bool>),
 }
 pub enum SetKeyingSetPathTarget {
-    ArrayIndex(Vec<i64>),
+    ArrayIndex(Vec<i32>),
     UseEntireArray(Vec<bool>),
     UseInsertkeyOverrideNeeded(Vec<bool>),
     UseInsertkeyOverrideVisual(Vec<bool>),
@@ -46,7 +46,7 @@ impl BpyPropCollectionTarget for GetKeyingSetPathTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ArrayIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ArrayIndex(v) => TargetValues::I32(v.as_slice()),
             Self::UseEntireArray(v) => TargetValues::Bool(v.as_slice()),
             Self::UseInsertkeyOverrideNeeded(v) => TargetValues::Bool(v.as_slice()),
             Self::UseInsertkeyOverrideVisual(v) => TargetValues::Bool(v.as_slice()),
@@ -57,7 +57,7 @@ impl BpyPropCollectionTarget for GetKeyingSetPathTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ArrayIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetKeyingSetPathTarget::ArrayIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -114,7 +114,7 @@ impl BpyPropCollectionTarget for SetKeyingSetPathTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::ArrayIndex(v) => TargetValues::I64(v.as_slice()),
+            Self::ArrayIndex(v) => TargetValues::I32(v.as_slice()),
             Self::UseEntireArray(v) => TargetValues::Bool(v.as_slice()),
             Self::UseInsertkeyOverrideNeeded(v) => TargetValues::Bool(v.as_slice()),
             Self::UseInsertkeyOverrideVisual(v) => TargetValues::Bool(v.as_slice()),
@@ -125,7 +125,7 @@ impl BpyPropCollectionTarget for SetKeyingSetPathTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::ArrayIndex(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetKeyingSetPathTarget::ArrayIndex: wrong value kind"));
                 };
                 *v = raw;
@@ -224,12 +224,12 @@ impl<'py> KeyingSetPath<'py> {
         self.bound().setattr("data_path", v)
     }
     /// Index to the specific setting if applicable.
-    pub fn get_array_index(&self) -> PyResult<i64> {
+    pub fn get_array_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr("array_index")?;
         x.extract()
     }
     /// Index to the specific setting if applicable.
-    pub fn set_array_index(&self, v: i64) -> PyResult<()> {
+    pub fn set_array_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("array_index", v)
     }
     /// When an 'array/vector' type is chosen (Location, Rotation, Color, etc.), entire array is to be used.

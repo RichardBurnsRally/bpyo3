@@ -14,12 +14,12 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetMovieTrackingPlaneMarkerTarget {
-    Frame(Vec<i64>),
+    Frame(Vec<i32>),
     Corners(Vec<[[f32; 2]; 4]>),
     Mute(Vec<bool>),
 }
 pub enum SetMovieTrackingPlaneMarkerTarget {
-    Frame(Vec<i64>),
+    Frame(Vec<i32>),
     Corners(Vec<[[f32; 2]; 4]>),
     Mute(Vec<bool>),
 }
@@ -37,7 +37,7 @@ impl BpyPropCollectionTarget for GetMovieTrackingPlaneMarkerTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Frame(v) => TargetValues::I64(v.as_slice()),
+            Self::Frame(v) => TargetValues::I32(v.as_slice()),
             Self::Corners(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
             Self::Mute(v) => TargetValues::Bool(v.as_slice()),
         }
@@ -45,7 +45,7 @@ impl BpyPropCollectionTarget for GetMovieTrackingPlaneMarkerTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Frame(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMovieTrackingPlaneMarkerTarget::Frame: wrong value kind"));
                 };
                 *v = raw;
@@ -79,7 +79,7 @@ impl BpyPropCollectionTarget for SetMovieTrackingPlaneMarkerTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
-            Self::Frame(v) => TargetValues::I64(v.as_slice()),
+            Self::Frame(v) => TargetValues::I32(v.as_slice()),
             Self::Corners(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
             Self::Mute(v) => TargetValues::Bool(v.as_slice()),
         }
@@ -87,7 +87,7 @@ impl BpyPropCollectionTarget for SetMovieTrackingPlaneMarkerTarget {
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
             Self::Frame(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetMovieTrackingPlaneMarkerTarget::Frame: wrong value kind"));
                 };
                 *v = raw;
@@ -118,12 +118,12 @@ bpy_struct!(
 );
 impl<'py> MovieTrackingPlaneMarker<'py> {
     /// Frame number marker is keyframed on.
-    pub fn get_frame(&self) -> PyResult<i64> {
+    pub fn get_frame(&self) -> PyResult<i32> {
         let x = self.bound().getattr("frame")?;
         x.extract()
     }
     /// Frame number marker is keyframed on.
-    pub fn set_frame(&self, v: i64) -> PyResult<()> {
+    pub fn set_frame(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("frame", v)
     }
     /// Array of coordinates which represents UI rectangle corners in frame normalized coordinates.

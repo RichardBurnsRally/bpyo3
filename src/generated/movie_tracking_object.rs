@@ -16,13 +16,13 @@ use super::*;
 pub enum GetMovieTrackingObjectTarget {
     IsCamera(Vec<bool>),
     Scale(Vec<f32>),
-    KeyframeA(Vec<i64>),
-    KeyframeB(Vec<i64>),
+    KeyframeA(Vec<i32>),
+    KeyframeB(Vec<i32>),
 }
 pub enum SetMovieTrackingObjectTarget {
     Scale(Vec<f32>),
-    KeyframeA(Vec<i64>),
-    KeyframeB(Vec<i64>),
+    KeyframeA(Vec<i32>),
+    KeyframeB(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for MovieTrackingObject<'py> {
     type GetTarget = GetMovieTrackingObjectTarget;
@@ -41,8 +41,8 @@ impl BpyPropCollectionTarget for GetMovieTrackingObjectTarget {
         match self {
             Self::IsCamera(v) => TargetValues::Bool(v.as_slice()),
             Self::Scale(v) => TargetValues::F32(v.as_slice()),
-            Self::KeyframeA(v) => TargetValues::I64(v.as_slice()),
-            Self::KeyframeB(v) => TargetValues::I64(v.as_slice()),
+            Self::KeyframeA(v) => TargetValues::I32(v.as_slice()),
+            Self::KeyframeB(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -62,14 +62,14 @@ impl BpyPropCollectionTarget for GetMovieTrackingObjectTarget {
                 Ok(())
             },
             Self::KeyframeA(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMovieTrackingObjectTarget::KeyframeA: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::KeyframeB(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetMovieTrackingObjectTarget::KeyframeB: wrong value kind"));
                 };
                 *v = raw;
@@ -89,8 +89,8 @@ impl BpyPropCollectionTarget for SetMovieTrackingObjectTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::Scale(v) => TargetValues::F32(v.as_slice()),
-            Self::KeyframeA(v) => TargetValues::I64(v.as_slice()),
-            Self::KeyframeB(v) => TargetValues::I64(v.as_slice()),
+            Self::KeyframeA(v) => TargetValues::I32(v.as_slice()),
+            Self::KeyframeB(v) => TargetValues::I32(v.as_slice()),
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -103,14 +103,14 @@ impl BpyPropCollectionTarget for SetMovieTrackingObjectTarget {
                 Ok(())
             },
             Self::KeyframeA(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetMovieTrackingObjectTarget::KeyframeA: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
             },
             Self::KeyframeB(v) => {
-                let OwnedTargetValues::I64(raw) = values else {
+                let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetMovieTrackingObjectTarget::KeyframeB: wrong value kind"));
                 };
                 *v = raw;
@@ -166,21 +166,21 @@ impl<'py> MovieTrackingObject<'py> {
         self.bound().setattr("scale", v)
     }
     /// First keyframe used for reconstruction initialization.
-    pub fn get_keyframe_a(&self) -> PyResult<i64> {
+    pub fn get_keyframe_a(&self) -> PyResult<i32> {
         let x = self.bound().getattr("keyframe_a")?;
         x.extract()
     }
     /// First keyframe used for reconstruction initialization.
-    pub fn set_keyframe_a(&self, v: i64) -> PyResult<()> {
+    pub fn set_keyframe_a(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("keyframe_a", v)
     }
     /// Second keyframe used for reconstruction initialization.
-    pub fn get_keyframe_b(&self) -> PyResult<i64> {
+    pub fn get_keyframe_b(&self) -> PyResult<i32> {
         let x = self.bound().getattr("keyframe_b")?;
         x.extract()
     }
     /// Second keyframe used for reconstruction initialization.
-    pub fn set_keyframe_b(&self, v: i64) -> PyResult<()> {
+    pub fn set_keyframe_b(&self, v: i32) -> PyResult<()> {
         self.bound().setattr("keyframe_b", v)
     }
 }
