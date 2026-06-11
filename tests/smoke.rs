@@ -43,7 +43,10 @@ fn run(py: Python<'_>) -> PyResult<()> {
         .getattr("app")?
         .getattr("version")?
         .extract()?;
-    assert_eq!(version, (5, 0, 1), "bpy wheel drifted from the bindings pin");
+    assert_eq!(
+        version, GENERATED_FOR_BLENDER,
+        "bpy wheel drifted from the bindings pin"
+    );
 
     let data = bpy.data()?;
 

@@ -1745,6 +1745,8 @@ def generate(output_dir: str) -> None:
     mod_file_path = os.path.join(output_dir, "mod.rs")
     with changed_file(mod_file_path) as f:
         f.write(f"{AUTOGEN_HEADER}\n\n")
+        f.write("/// The blender version these bindings were generated from.\n")
+        f.write(f"pub const GENERATED_FOR_BLENDER: (i64, i64, i64) = {EXPECTED_BLENDER_VERSION};\n\n")
         for module in sorted(set(module_names)):
             f.write(f"mod {module};\n")
         f.write("\n")
