@@ -23,7 +23,8 @@ pub enum CyclesRenderSettingsGuidingDistributionType {
     Vmm,
 }
 impl CyclesRenderSettingsGuidingDistributionType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::ParallaxAwareVmm => "PARALLAX_AWARE_VMM",
             Self::DirectionalQuadTree => "DIRECTIONAL_QUAD_TREE",
@@ -31,16 +32,27 @@ impl CyclesRenderSettingsGuidingDistributionType {
         }
     }
 }
+impl std::fmt::Display for CyclesRenderSettingsGuidingDistributionType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CyclesRenderSettingsGuidingDistributionType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "PARALLAX_AWARE_VMM" => Ok(Self::ParallaxAwareVmm),
+            "DIRECTIONAL_QUAD_TREE" => Ok(Self::DirectionalQuadTree),
+            "VMM" => Ok(Self::Vmm),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsGuidingDistributionType: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsGuidingDistributionType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "PARALLAX_AWARE_VMM" => Ok(Self::ParallaxAwareVmm),
-            "DIRECTIONAL_QUAD_TREE" => Ok(Self::DirectionalQuadTree),
-            "VMM" => Ok(Self::Vmm),
-            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsGuidingDistributionType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CyclesRenderSettingsGuidingDistributionType {

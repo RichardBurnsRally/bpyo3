@@ -23,7 +23,8 @@ pub enum RBRSceneSettingsActiveSurfaceAge {
     Worn,
 }
 impl RBRSceneSettingsActiveSurfaceAge {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::New => "NEW",
             Self::Normal => "NORMAL",
@@ -31,16 +32,27 @@ impl RBRSceneSettingsActiveSurfaceAge {
         }
     }
 }
+impl std::fmt::Display for RBRSceneSettingsActiveSurfaceAge {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RBRSceneSettingsActiveSurfaceAge {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "NEW" => Ok(Self::New),
+            "NORMAL" => Ok(Self::Normal),
+            "WORN" => Ok(Self::Worn),
+            _ => Err(PyValueError::new_err(format!("invalid RBRSceneSettingsActiveSurfaceAge: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for RBRSceneSettingsActiveSurfaceAge {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "NEW" => Ok(Self::New),
-            "NORMAL" => Ok(Self::Normal),
-            "WORN" => Ok(Self::Worn),
-            _ => Err(PyValueError::new_err(format!("invalid RBRSceneSettingsActiveSurfaceAge: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RBRSceneSettingsActiveSurfaceAge {

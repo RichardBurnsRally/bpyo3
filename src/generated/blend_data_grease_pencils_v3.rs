@@ -35,7 +35,7 @@ impl<'py> BlendDataGreasePencilsV3<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(GreasePencil<'py>)>
+    ) -> PyResult<GreasePencil<'py>>
     {
         let py = self.bound().py();
         let args = (

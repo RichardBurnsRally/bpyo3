@@ -23,7 +23,7 @@ impl<'py> ObjectShaderFx<'py> {
         &self,
         name: &str,
         type_: ObjectShaderfxTypeItems,
-    ) -> PyResult<(SomeShaderFx<'py>)>
+    ) -> PyResult<SomeShaderFx<'py>>
     {
         let py = self.bound().py();
         let args = (

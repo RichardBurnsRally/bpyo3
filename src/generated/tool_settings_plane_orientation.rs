@@ -21,10 +21,26 @@ pub enum ToolSettingsPlaneOrientation {
     Default,
 }
 impl ToolSettingsPlaneOrientation {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Surface => "SURFACE",
             Self::Default => "DEFAULT",
+        }
+    }
+}
+impl std::fmt::Display for ToolSettingsPlaneOrientation {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ToolSettingsPlaneOrientation {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "SURFACE" => Ok(Self::Surface),
+            "DEFAULT" => Ok(Self::Default),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsPlaneOrientation: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsPlaneOrientation {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "SURFACE" => Ok(Self::Surface),
-            "DEFAULT" => Ok(Self::Default),
-            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsPlaneOrientation: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ToolSettingsPlaneOrientation {

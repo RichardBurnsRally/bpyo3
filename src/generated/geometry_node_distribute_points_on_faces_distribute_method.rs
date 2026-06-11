@@ -21,10 +21,26 @@ pub enum GeometryNodeDistributePointsOnFacesDistributeMethod {
     Poisson,
 }
 impl GeometryNodeDistributePointsOnFacesDistributeMethod {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Random => "RANDOM",
             Self::Poisson => "POISSON",
+        }
+    }
+}
+impl std::fmt::Display for GeometryNodeDistributePointsOnFacesDistributeMethod {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryNodeDistributePointsOnFacesDistributeMethod {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "RANDOM" => Ok(Self::Random),
+            "POISSON" => Ok(Self::Poisson),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeDistributePointsOnFacesDistributeMethod: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeDistributePointsOnFacesDistr
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "RANDOM" => Ok(Self::Random),
-            "POISSON" => Ok(Self::Poisson),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeDistributePointsOnFacesDistributeMethod: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeDistributePointsOnFacesDistributeMethod {

@@ -43,7 +43,8 @@ pub enum StripBlendType {
     GammaCross,
 }
 impl StripBlendType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Replace => "REPLACE",
             Self::Cross => "CROSS",
@@ -74,11 +75,15 @@ impl StripBlendType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for StripBlendType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for StripBlendType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for StripBlendType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "REPLACE" => Ok(Self::Replace),
             "CROSS" => Ok(Self::Cross),
             "DARKEN" => Ok(Self::Darken),
@@ -105,8 +110,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StripBlendType {
             "ALPHA_OVER" => Ok(Self::AlphaOver),
             "ALPHA_UNDER" => Ok(Self::AlphaUnder),
             "GAMMA_CROSS" => Ok(Self::GammaCross),
-            _ => Err(PyValueError::new_err(format!("invalid StripBlendType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid StripBlendType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for StripBlendType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a StripBlendType {

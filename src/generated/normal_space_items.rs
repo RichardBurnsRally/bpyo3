@@ -21,10 +21,26 @@ pub enum NormalSpaceItems {
     Tangent,
 }
 impl NormalSpaceItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Object => "OBJECT",
             Self::Tangent => "TANGENT",
+        }
+    }
+}
+impl std::fmt::Display for NormalSpaceItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for NormalSpaceItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "OBJECT" => Ok(Self::Object),
+            "TANGENT" => Ok(Self::Tangent),
+            _ => Err(PyValueError::new_err(format!("invalid NormalSpaceItems: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NormalSpaceItems {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "OBJECT" => Ok(Self::Object),
-            "TANGENT" => Ok(Self::Tangent),
-            _ => Err(PyValueError::new_err(format!("invalid NormalSpaceItems: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a NormalSpaceItems {

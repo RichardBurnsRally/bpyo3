@@ -20,7 +20,8 @@ pub enum BooleanModifierDebugOptions {
     NoConnectRegions,
 }
 impl BooleanModifierDebugOptions {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Separate => "SEPARATE",
             Self::NoDissolve => "NO_DISSOLVE",
@@ -28,16 +29,27 @@ impl BooleanModifierDebugOptions {
         }
     }
 }
+impl std::fmt::Display for BooleanModifierDebugOptions {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BooleanModifierDebugOptions {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "SEPARATE" => Ok(Self::Separate),
+            "NO_DISSOLVE" => Ok(Self::NoDissolve),
+            "NO_CONNECT_REGIONS" => Ok(Self::NoConnectRegions),
+            _ => Err(PyValueError::new_err(format!("invalid BooleanModifierDebugOptions: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for BooleanModifierDebugOptions {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "SEPARATE" => Ok(Self::Separate),
-            "NO_DISSOLVE" => Ok(Self::NoDissolve),
-            "NO_CONNECT_REGIONS" => Ok(Self::NoConnectRegions),
-            _ => Err(PyValueError::new_err(format!("invalid BooleanModifierDebugOptions: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BooleanModifierDebugOptions {

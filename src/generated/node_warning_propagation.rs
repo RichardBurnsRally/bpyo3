@@ -21,7 +21,8 @@ pub enum NodeWarningPropagation {
     ErrorsAndWarnings,
 }
 impl NodeWarningPropagation {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::All => "ALL",
             Self::None => "NONE",
@@ -30,17 +31,28 @@ impl NodeWarningPropagation {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for NodeWarningPropagation {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for NodeWarningPropagation {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for NodeWarningPropagation {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "ALL" => Ok(Self::All),
             "NONE" => Ok(Self::None),
             "ERRORS" => Ok(Self::Errors),
             "ERRORS_AND_WARNINGS" => Ok(Self::ErrorsAndWarnings),
-            _ => Err(PyValueError::new_err(format!("invalid NodeWarningPropagation: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid NodeWarningPropagation: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for NodeWarningPropagation {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a NodeWarningPropagation {

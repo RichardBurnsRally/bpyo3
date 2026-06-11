@@ -271,7 +271,7 @@ impl<'py> Lattice<'py> {
         &self,
         lattice: Option<&Lattice<'py>>,
         threshold: Option<f32>,
-    ) -> PyResult<(String)>
+    ) -> PyResult<String>
     {
         let py = self.bound().py();
         let args = (

@@ -75,7 +75,8 @@ pub enum NodeVecMathItems {
     Tangent,
 }
 impl NodeVecMathItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Add => "ADD",
             Self::Subtract => "SUBTRACT",
@@ -109,11 +110,15 @@ impl NodeVecMathItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for NodeVecMathItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for NodeVecMathItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for NodeVecMathItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "ADD" => Ok(Self::Add),
             "SUBTRACT" => Ok(Self::Subtract),
             "MULTIPLY" => Ok(Self::Multiply),
@@ -143,8 +148,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeVecMathItems {
             "SINE" => Ok(Self::Sine),
             "COSINE" => Ok(Self::Cosine),
             "TANGENT" => Ok(Self::Tangent),
-            _ => Err(PyValueError::new_err(format!("invalid NodeVecMathItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid NodeVecMathItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for NodeVecMathItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a NodeVecMathItems {

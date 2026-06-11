@@ -23,7 +23,8 @@ pub enum RBRFenceSettingsFenceKind {
     BarbedWire,
 }
 impl RBRFenceSettingsFenceKind {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Tape => "TAPE",
             Self::Net => "NET",
@@ -31,16 +32,27 @@ impl RBRFenceSettingsFenceKind {
         }
     }
 }
+impl std::fmt::Display for RBRFenceSettingsFenceKind {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RBRFenceSettingsFenceKind {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "TAPE" => Ok(Self::Tape),
+            "NET" => Ok(Self::Net),
+            "BARBED_WIRE" => Ok(Self::BarbedWire),
+            _ => Err(PyValueError::new_err(format!("invalid RBRFenceSettingsFenceKind: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for RBRFenceSettingsFenceKind {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "TAPE" => Ok(Self::Tape),
-            "NET" => Ok(Self::Net),
-            "BARBED_WIRE" => Ok(Self::BarbedWire),
-            _ => Err(PyValueError::new_err(format!("invalid RBRFenceSettingsFenceKind: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RBRFenceSettingsFenceKind {

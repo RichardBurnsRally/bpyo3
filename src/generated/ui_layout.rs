@@ -143,7 +143,7 @@ impl<'py> UILayout<'py> {
         heading: Option<&str>,
         heading_ctxt: Option<&str>,
         translate: Option<bool>,
-    ) -> PyResult<(UILayout<'py>)>
+    ) -> PyResult<UILayout<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -171,7 +171,7 @@ impl<'py> UILayout<'py> {
         heading: Option<&str>,
         heading_ctxt: Option<&str>,
         translate: Option<bool>,
-    ) -> PyResult<(UILayout<'py>)>
+    ) -> PyResult<UILayout<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -230,7 +230,7 @@ impl<'py> UILayout<'py> {
         &self,
         columns: Option<i32>,
         align: Option<bool>,
-    ) -> PyResult<(UILayout<'py>)>
+    ) -> PyResult<UILayout<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -253,7 +253,7 @@ impl<'py> UILayout<'py> {
         even_columns: Option<bool>,
         even_rows: Option<bool>,
         align: Option<bool>,
-    ) -> PyResult<(UILayout<'py>)>
+    ) -> PyResult<UILayout<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -280,7 +280,7 @@ impl<'py> UILayout<'py> {
     /// Sublayout (items placed in this sublayout are placed under each other in a column and are surrounded by a box).
     pub fn box_(
         &self,
-    ) -> PyResult<(UILayout<'py>)>
+    ) -> PyResult<UILayout<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -293,7 +293,7 @@ impl<'py> UILayout<'py> {
         &self,
         factor: Option<f32>,
         align: Option<bool>,
-    ) -> PyResult<(UILayout<'py>)>
+    ) -> PyResult<UILayout<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -311,7 +311,7 @@ impl<'py> UILayout<'py> {
     /// Sublayout. Items placed in this sublayout are placed in a radial fashion around the menu center)..
     pub fn menu_pie(
         &self,
-    ) -> PyResult<(UILayout<'py>)>
+    ) -> PyResult<UILayout<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -656,7 +656,7 @@ impl<'py> UILayout<'py> {
         depress: Option<bool>,
         icon_value: Option<i32>,
         search_weight: Option<f32>,
-    ) -> PyResult<(OperatorProperties<'py>)>
+    ) -> PyResult<OperatorProperties<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -702,7 +702,7 @@ impl<'py> UILayout<'py> {
         depress: Option<bool>,
         icon_value: Option<i32>,
         menu: &str,
-    ) -> PyResult<(OperatorProperties<'py>)>
+    ) -> PyResult<OperatorProperties<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -763,7 +763,7 @@ impl<'py> UILayout<'py> {
         text_ctxt: Option<&str>,
         translate: Option<bool>,
         icon: Option<IconItems>,
-    ) -> PyResult<(OperatorProperties<'py>)>
+    ) -> PyResult<OperatorProperties<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -2286,7 +2286,7 @@ impl<'py> UILayout<'py> {
     pub fn template_recent_files(
         &self,
         rows: Option<i32>,
-    ) -> PyResult<(i32)>
+    ) -> PyResult<i32>
     {
         let py = self.bound().py();
         let args = (
@@ -2440,7 +2440,7 @@ impl<'py> UILayout<'py> {
         icon: Option<IconItems>,
         cancel_text: Option<&str>,
         cancel_default: Option<bool>,
-    ) -> PyResult<(OperatorProperties<'py>)>
+    ) -> PyResult<OperatorProperties<'py>>
     {
         let py = self.bound().py();
         let args = (

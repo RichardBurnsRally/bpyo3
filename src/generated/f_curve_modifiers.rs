@@ -34,7 +34,7 @@ impl<'py> FCurveModifiers<'py> {
     pub fn new(
         &self,
         type_: FmodifierTypeItems,
-    ) -> PyResult<(SomeFModifier<'py>)>
+    ) -> PyResult<SomeFModifier<'py>>
     {
         let py = self.bound().py();
         let args = (

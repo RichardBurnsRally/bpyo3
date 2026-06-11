@@ -25,7 +25,8 @@ pub enum MovieTrackingCameraDistortionModel {
     Brown,
 }
 impl MovieTrackingCameraDistortionModel {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Polynomial => "POLYNOMIAL",
             Self::Division => "DIVISION",
@@ -34,17 +35,28 @@ impl MovieTrackingCameraDistortionModel {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for MovieTrackingCameraDistortionModel {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for MovieTrackingCameraDistortionModel {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MovieTrackingCameraDistortionModel {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "POLYNOMIAL" => Ok(Self::Polynomial),
             "DIVISION" => Ok(Self::Division),
             "NUKE" => Ok(Self::Nuke),
             "BROWN" => Ok(Self::Brown),
-            _ => Err(PyValueError::new_err(format!("invalid MovieTrackingCameraDistortionModel: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid MovieTrackingCameraDistortionModel: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for MovieTrackingCameraDistortionModel {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MovieTrackingCameraDistortionModel {

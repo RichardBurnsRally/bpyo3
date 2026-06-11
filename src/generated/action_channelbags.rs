@@ -22,7 +22,7 @@ impl<'py> ActionChannelbags<'py> {
     pub fn new(
         &self,
         slot: &ActionSlot<'py>,
-    ) -> PyResult<(ActionChannelbag<'py>)>
+    ) -> PyResult<ActionChannelbag<'py>>
     {
         let py = self.bound().py();
         let args = (

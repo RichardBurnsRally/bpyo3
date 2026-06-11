@@ -22,7 +22,7 @@ impl<'py> BlendDataPalettes<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(Palette<'py>)>
+    ) -> PyResult<Palette<'py>>
     {
         let py = self.bound().py();
         let args = (

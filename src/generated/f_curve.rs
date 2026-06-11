@@ -345,7 +345,7 @@ impl<'py> FCurve<'py> {
     pub fn evaluate(
         &self,
         frame: f32,
-    ) -> PyResult<(f32)>
+    ) -> PyResult<f32>
     {
         let py = self.bound().py();
         let args = (
@@ -368,7 +368,7 @@ impl<'py> FCurve<'py> {
     /// Get the time extents for F-Curve.
     pub fn range(
         &self,
-    ) -> PyResult<([f32; 2])>
+    ) -> PyResult<[f32; 2]>
     {
         let py = self.bound().py();
         let args = (

@@ -168,7 +168,7 @@ impl<'py> Operator<'py> {
     /// is_repeat.
     pub fn is_repeat(
         &self,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (
@@ -180,7 +180,7 @@ impl<'py> Operator<'py> {
     pub fn execute(
         &self,
         context: &Context<'py>,
-    ) -> PyResult<(HashSet<OperatorReturnItems>)>
+    ) -> PyResult<HashSet<OperatorReturnItems>>
     {
         let py = self.bound().py();
         let args = (
@@ -193,7 +193,7 @@ impl<'py> Operator<'py> {
     pub fn check(
         &self,
         context: &Context<'py>,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (
@@ -207,7 +207,7 @@ impl<'py> Operator<'py> {
         &self,
         context: &Context<'py>,
         event: &Event<'py>,
-    ) -> PyResult<(HashSet<OperatorReturnItems>)>
+    ) -> PyResult<HashSet<OperatorReturnItems>>
     {
         let py = self.bound().py();
         let args = (
@@ -222,7 +222,7 @@ impl<'py> Operator<'py> {
         &self,
         context: &Context<'py>,
         event: &Event<'py>,
-    ) -> PyResult<(HashSet<OperatorReturnItems>)>
+    ) -> PyResult<HashSet<OperatorReturnItems>>
     {
         let py = self.bound().py();
         let args = (

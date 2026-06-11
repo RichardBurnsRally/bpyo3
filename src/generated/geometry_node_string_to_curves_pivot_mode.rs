@@ -31,7 +31,8 @@ pub enum GeometryNodeStringToCurvesPivotMode {
     BottomRight,
 }
 impl GeometryNodeStringToCurvesPivotMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Midpoint => "MIDPOINT",
             Self::TopLeft => "TOP_LEFT",
@@ -43,11 +44,15 @@ impl GeometryNodeStringToCurvesPivotMode {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeStringToCurvesPivotMode {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for GeometryNodeStringToCurvesPivotMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryNodeStringToCurvesPivotMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "MIDPOINT" => Ok(Self::Midpoint),
             "TOP_LEFT" => Ok(Self::TopLeft),
             "TOP_CENTER" => Ok(Self::TopCenter),
@@ -55,8 +60,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeStringToCurvesPivotMode {
             "BOTTOM_LEFT" => Ok(Self::BottomLeft),
             "BOTTOM_CENTER" => Ok(Self::BottomCenter),
             "BOTTOM_RIGHT" => Ok(Self::BottomRight),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeStringToCurvesPivotMode: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeStringToCurvesPivotMode: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeStringToCurvesPivotMode {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeStringToCurvesPivotMode {

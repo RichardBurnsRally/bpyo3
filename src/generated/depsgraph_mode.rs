@@ -21,10 +21,26 @@ pub enum DepsgraphMode {
     Render,
 }
 impl DepsgraphMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Viewport => "VIEWPORT",
             Self::Render => "RENDER",
+        }
+    }
+}
+impl std::fmt::Display for DepsgraphMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for DepsgraphMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "VIEWPORT" => Ok(Self::Viewport),
+            "RENDER" => Ok(Self::Render),
+            _ => Err(PyValueError::new_err(format!("invalid DepsgraphMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DepsgraphMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "VIEWPORT" => Ok(Self::Viewport),
-            "RENDER" => Ok(Self::Render),
-            _ => Err(PyValueError::new_err(format!("invalid DepsgraphMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a DepsgraphMode {

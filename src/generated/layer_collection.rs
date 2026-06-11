@@ -207,7 +207,7 @@ impl<'py> LayerCollection<'py> {
     /// Whether this collection is visible, take into account the collection parent and the viewport.
     pub fn visible_get(
         &self,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (
@@ -217,7 +217,7 @@ impl<'py> LayerCollection<'py> {
     }
     pub fn has_objects(
         &self,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (
@@ -228,7 +228,7 @@ impl<'py> LayerCollection<'py> {
     pub fn has_selected_objects(
         &self,
         view_layer: &ViewLayer<'py>,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (

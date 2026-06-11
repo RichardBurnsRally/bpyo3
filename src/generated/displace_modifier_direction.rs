@@ -29,7 +29,8 @@ pub enum DisplaceModifierDirection {
     RgbToXyz,
 }
 impl DisplaceModifierDirection {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::X => "X",
             Self::Y => "Y",
@@ -40,19 +41,30 @@ impl DisplaceModifierDirection {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for DisplaceModifierDirection {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for DisplaceModifierDirection {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for DisplaceModifierDirection {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "X" => Ok(Self::X),
             "Y" => Ok(Self::Y),
             "Z" => Ok(Self::Z),
             "NORMAL" => Ok(Self::Normal),
             "CUSTOM_NORMAL" => Ok(Self::CustomNormal),
             "RGB_TO_XYZ" => Ok(Self::RgbToXyz),
-            _ => Err(PyValueError::new_err(format!("invalid DisplaceModifierDirection: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid DisplaceModifierDirection: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for DisplaceModifierDirection {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a DisplaceModifierDirection {

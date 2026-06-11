@@ -25,7 +25,8 @@ pub enum SnapSourceItems {
     Active,
 }
 impl SnapSourceItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Closest => "CLOSEST",
             Self::Center => "CENTER",
@@ -34,17 +35,28 @@ impl SnapSourceItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for SnapSourceItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for SnapSourceItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SnapSourceItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "CLOSEST" => Ok(Self::Closest),
             "CENTER" => Ok(Self::Center),
             "MEDIAN" => Ok(Self::Median),
             "ACTIVE" => Ok(Self::Active),
-            _ => Err(PyValueError::new_err(format!("invalid SnapSourceItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid SnapSourceItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for SnapSourceItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SnapSourceItems {

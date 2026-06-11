@@ -20,7 +20,8 @@ pub enum RBRMaterialPickerCategory {
     Passthrough,
 }
 impl RBRMaterialPickerCategory {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Road => "ROAD",
             Self::Ground => "GROUND",
@@ -28,16 +29,27 @@ impl RBRMaterialPickerCategory {
         }
     }
 }
+impl std::fmt::Display for RBRMaterialPickerCategory {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RBRMaterialPickerCategory {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ROAD" => Ok(Self::Road),
+            "GROUND" => Ok(Self::Ground),
+            "PASSTHROUGH" => Ok(Self::Passthrough),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerCategory: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerCategory {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ROAD" => Ok(Self::Road),
-            "GROUND" => Ok(Self::Ground),
-            "PASSTHROUGH" => Ok(Self::Passthrough),
-            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerCategory: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RBRMaterialPickerCategory {

@@ -23,7 +23,8 @@ pub enum BooleanModifierOperation {
     Difference,
 }
 impl BooleanModifierOperation {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Intersect => "INTERSECT",
             Self::Union => "UNION",
@@ -31,16 +32,27 @@ impl BooleanModifierOperation {
         }
     }
 }
+impl std::fmt::Display for BooleanModifierOperation {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BooleanModifierOperation {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "INTERSECT" => Ok(Self::Intersect),
+            "UNION" => Ok(Self::Union),
+            "DIFFERENCE" => Ok(Self::Difference),
+            _ => Err(PyValueError::new_err(format!("invalid BooleanModifierOperation: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for BooleanModifierOperation {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "INTERSECT" => Ok(Self::Intersect),
-            "UNION" => Ok(Self::Union),
-            "DIFFERENCE" => Ok(Self::Difference),
-            _ => Err(PyValueError::new_err(format!("invalid BooleanModifierOperation: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BooleanModifierOperation {

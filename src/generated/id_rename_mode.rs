@@ -23,7 +23,8 @@ pub enum IDRenameMode {
     SameRoot,
 }
 impl IDRenameMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Never => "NEVER",
             Self::Always => "ALWAYS",
@@ -31,16 +32,27 @@ impl IDRenameMode {
         }
     }
 }
+impl std::fmt::Display for IDRenameMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for IDRenameMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "NEVER" => Ok(Self::Never),
+            "ALWAYS" => Ok(Self::Always),
+            "SAME_ROOT" => Ok(Self::SameRoot),
+            _ => Err(PyValueError::new_err(format!("invalid IDRenameMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for IDRenameMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "NEVER" => Ok(Self::Never),
-            "ALWAYS" => Ok(Self::Always),
-            "SAME_ROOT" => Ok(Self::SameRoot),
-            _ => Err(PyValueError::new_err(format!("invalid IDRenameMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a IDRenameMode {

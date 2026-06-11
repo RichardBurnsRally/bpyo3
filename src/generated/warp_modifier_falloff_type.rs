@@ -26,7 +26,8 @@ pub enum WarpModifierFalloffType {
     Constant,
 }
 impl WarpModifierFalloffType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::None => "NONE",
             Self::Curve => "CURVE",
@@ -40,11 +41,15 @@ impl WarpModifierFalloffType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for WarpModifierFalloffType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for WarpModifierFalloffType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for WarpModifierFalloffType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "NONE" => Ok(Self::None),
             "CURVE" => Ok(Self::Curve),
             "SMOOTH" => Ok(Self::Smooth),
@@ -54,8 +59,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for WarpModifierFalloffType {
             "SHARP" => Ok(Self::Sharp),
             "LINEAR" => Ok(Self::Linear),
             "CONSTANT" => Ok(Self::Constant),
-            _ => Err(PyValueError::new_err(format!("invalid WarpModifierFalloffType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid WarpModifierFalloffType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for WarpModifierFalloffType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a WarpModifierFalloffType {

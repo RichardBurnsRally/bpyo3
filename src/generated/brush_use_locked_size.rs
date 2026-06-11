@@ -21,10 +21,26 @@ pub enum BrushUseLockedSize {
     Scene,
 }
 impl BrushUseLockedSize {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::View => "VIEW",
             Self::Scene => "SCENE",
+        }
+    }
+}
+impl std::fmt::Display for BrushUseLockedSize {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BrushUseLockedSize {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "VIEW" => Ok(Self::View),
+            "SCENE" => Ok(Self::Scene),
+            _ => Err(PyValueError::new_err(format!("invalid BrushUseLockedSize: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushUseLockedSize {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "VIEW" => Ok(Self::View),
-            "SCENE" => Ok(Self::Scene),
-            _ => Err(PyValueError::new_err(format!("invalid BrushUseLockedSize: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BrushUseLockedSize {

@@ -23,7 +23,7 @@ impl<'py> NlaStripFCurves<'py> {
         &self,
         data_path: &str,
         index: Option<i32>,
-    ) -> PyResult<(Option<FCurve<'py>>)>
+    ) -> PyResult<Option<FCurve<'py>>>
     {
         let py = self.bound().py();
         let args = (

@@ -294,7 +294,7 @@ impl<'py> Action<'py> {
         data_path: &str,
         index: Option<i32>,
         group_name: Option<&str>,
-    ) -> PyResult<(FCurve<'py>)>
+    ) -> PyResult<FCurve<'py>>
     where
         T0: IsID<'py>,
     {

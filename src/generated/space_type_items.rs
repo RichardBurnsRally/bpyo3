@@ -54,7 +54,8 @@ pub enum SpaceTypeItems {
     Preferences,
 }
 impl SpaceTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Empty => "EMPTY",
             Self::View3D => "VIEW_3D",
@@ -78,11 +79,15 @@ impl SpaceTypeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for SpaceTypeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for SpaceTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SpaceTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "EMPTY" => Ok(Self::Empty),
             "VIEW_3D" => Ok(Self::View3D),
             "IMAGE_EDITOR" => Ok(Self::ImageEditor),
@@ -102,8 +107,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceTypeItems {
             "FILE_BROWSER" => Ok(Self::FileBrowser),
             "SPREADSHEET" => Ok(Self::Spreadsheet),
             "PREFERENCES" => Ok(Self::Preferences),
-            _ => Err(PyValueError::new_err(format!("invalid SpaceTypeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceTypeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for SpaceTypeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SpaceTypeItems {

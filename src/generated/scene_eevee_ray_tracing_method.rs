@@ -21,10 +21,26 @@ pub enum SceneEEVEERayTracingMethod {
     Screen,
 }
 impl SceneEEVEERayTracingMethod {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Probe => "PROBE",
             Self::Screen => "SCREEN",
+        }
+    }
+}
+impl std::fmt::Display for SceneEEVEERayTracingMethod {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SceneEEVEERayTracingMethod {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "PROBE" => Ok(Self::Probe),
+            "SCREEN" => Ok(Self::Screen),
+            _ => Err(PyValueError::new_err(format!("invalid SceneEEVEERayTracingMethod: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SceneEEVEERayTracingMethod {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "PROBE" => Ok(Self::Probe),
-            "SCREEN" => Ok(Self::Screen),
-            _ => Err(PyValueError::new_err(format!("invalid SceneEEVEERayTracingMethod: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SceneEEVEERayTracingMethod {

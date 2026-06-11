@@ -55,7 +55,7 @@ impl<'py> KeyConfigurations<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(KeyConfig<'py>)>
+    ) -> PyResult<KeyConfig<'py>>
     {
         let py = self.bound().py();
         let args = (

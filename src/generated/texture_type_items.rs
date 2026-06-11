@@ -40,7 +40,8 @@ pub enum TextureTypeItems {
     Wood,
 }
 impl TextureTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::None => "NONE",
             Self::Blend => "BLEND",
@@ -57,11 +58,15 @@ impl TextureTypeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for TextureTypeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for TextureTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for TextureTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "NONE" => Ok(Self::None),
             "BLEND" => Ok(Self::Blend),
             "CLOUDS" => Ok(Self::Clouds),
@@ -74,8 +79,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for TextureTypeItems {
             "STUCCI" => Ok(Self::Stucci),
             "VORONOI" => Ok(Self::Voronoi),
             "WOOD" => Ok(Self::Wood),
-            _ => Err(PyValueError::new_err(format!("invalid TextureTypeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid TextureTypeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for TextureTypeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a TextureTypeItems {

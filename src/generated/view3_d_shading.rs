@@ -379,7 +379,7 @@ impl<'py> View3DShading<'py> {
     pub fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
-    ) -> PyResult<(Option<SomePropertyGroup<'py>>)>
+    ) -> PyResult<Option<SomePropertyGroup<'py>>>
     {
         let py = self.bound().py();
         let args = (

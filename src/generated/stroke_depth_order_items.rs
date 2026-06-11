@@ -21,10 +21,26 @@ pub enum StrokeDepthOrderItems {
     N3D,
 }
 impl StrokeDepthOrderItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::N2D => "2D",
             Self::N3D => "3D",
+        }
+    }
+}
+impl std::fmt::Display for StrokeDepthOrderItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for StrokeDepthOrderItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "2D" => Ok(Self::N2D),
+            "3D" => Ok(Self::N3D),
+            _ => Err(PyValueError::new_err(format!("invalid StrokeDepthOrderItems: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StrokeDepthOrderItems {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "2D" => Ok(Self::N2D),
-            "3D" => Ok(Self::N3D),
-            _ => Err(PyValueError::new_err(format!("invalid StrokeDepthOrderItems: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a StrokeDepthOrderItems {

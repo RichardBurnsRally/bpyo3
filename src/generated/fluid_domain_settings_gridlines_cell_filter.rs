@@ -29,7 +29,8 @@ pub enum FluidDomainSettingsGridlinesCellFilter {
     Outflow,
 }
 impl FluidDomainSettingsGridlinesCellFilter {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::None => "NONE",
             Self::Fluid => "FLUID",
@@ -40,19 +41,30 @@ impl FluidDomainSettingsGridlinesCellFilter {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsGridlinesCellFilter {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for FluidDomainSettingsGridlinesCellFilter {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FluidDomainSettingsGridlinesCellFilter {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "NONE" => Ok(Self::None),
             "FLUID" => Ok(Self::Fluid),
             "OBSTACLE" => Ok(Self::Obstacle),
             "EMPTY" => Ok(Self::Empty),
             "INFLOW" => Ok(Self::Inflow),
             "OUTFLOW" => Ok(Self::Outflow),
-            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsGridlinesCellFilter: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsGridlinesCellFilter: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsGridlinesCellFilter {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FluidDomainSettingsGridlinesCellFilter {

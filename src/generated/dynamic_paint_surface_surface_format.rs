@@ -19,10 +19,26 @@ pub enum DynamicPaintSurfaceSurfaceFormat {
     Image,
 }
 impl DynamicPaintSurfaceSurfaceFormat {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Vertex => "VERTEX",
             Self::Image => "IMAGE",
+        }
+    }
+}
+impl std::fmt::Display for DynamicPaintSurfaceSurfaceFormat {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for DynamicPaintSurfaceSurfaceFormat {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "VERTEX" => Ok(Self::Vertex),
+            "IMAGE" => Ok(Self::Image),
+            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintSurfaceSurfaceFormat: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DynamicPaintSurfaceSurfaceFormat {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "VERTEX" => Ok(Self::Vertex),
-            "IMAGE" => Ok(Self::Image),
-            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintSurfaceSurfaceFormat: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a DynamicPaintSurfaceSurfaceFormat {

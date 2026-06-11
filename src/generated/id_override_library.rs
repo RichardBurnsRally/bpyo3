@@ -112,7 +112,7 @@ impl<'py> IDOverrideLibrary<'py> {
         residual_storage: Option<&Collection<'py>>,
         do_hierarchy_enforce: Option<bool>,
         do_whole_hierarchy: Option<bool>,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (

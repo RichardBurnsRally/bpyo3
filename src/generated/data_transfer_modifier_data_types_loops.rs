@@ -23,7 +23,8 @@ pub enum DataTransferModifierDataTypesLoops {
     Uv,
 }
 impl DataTransferModifierDataTypesLoops {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::CustomNormal => "CUSTOM_NORMAL",
             Self::ColorCorner => "COLOR_CORNER",
@@ -31,16 +32,27 @@ impl DataTransferModifierDataTypesLoops {
         }
     }
 }
+impl std::fmt::Display for DataTransferModifierDataTypesLoops {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for DataTransferModifierDataTypesLoops {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "CUSTOM_NORMAL" => Ok(Self::CustomNormal),
+            "COLOR_CORNER" => Ok(Self::ColorCorner),
+            "UV" => Ok(Self::Uv),
+            _ => Err(PyValueError::new_err(format!("invalid DataTransferModifierDataTypesLoops: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for DataTransferModifierDataTypesLoops {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "CUSTOM_NORMAL" => Ok(Self::CustomNormal),
-            "COLOR_CORNER" => Ok(Self::ColorCorner),
-            "UV" => Ok(Self::Uv),
-            _ => Err(PyValueError::new_err(format!("invalid DataTransferModifierDataTypesLoops: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a DataTransferModifierDataTypesLoops {

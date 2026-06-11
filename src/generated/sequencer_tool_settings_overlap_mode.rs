@@ -23,7 +23,8 @@ pub enum SequencerToolSettingsOverlapMode {
     Shuffle,
 }
 impl SequencerToolSettingsOverlapMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Expand => "EXPAND",
             Self::Overwrite => "OVERWRITE",
@@ -31,16 +32,27 @@ impl SequencerToolSettingsOverlapMode {
         }
     }
 }
+impl std::fmt::Display for SequencerToolSettingsOverlapMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SequencerToolSettingsOverlapMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "EXPAND" => Ok(Self::Expand),
+            "OVERWRITE" => Ok(Self::Overwrite),
+            "SHUFFLE" => Ok(Self::Shuffle),
+            _ => Err(PyValueError::new_err(format!("invalid SequencerToolSettingsOverlapMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for SequencerToolSettingsOverlapMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "EXPAND" => Ok(Self::Expand),
-            "OVERWRITE" => Ok(Self::Overwrite),
-            "SHUFFLE" => Ok(Self::Shuffle),
-            _ => Err(PyValueError::new_err(format!("invalid SequencerToolSettingsOverlapMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SequencerToolSettingsOverlapMode {

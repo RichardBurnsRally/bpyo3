@@ -21,10 +21,26 @@ pub enum SculptTransformMode {
     RadiusElastic,
 }
 impl SculptTransformMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::AllVertices => "ALL_VERTICES",
             Self::RadiusElastic => "RADIUS_ELASTIC",
+        }
+    }
+}
+impl std::fmt::Display for SculptTransformMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SculptTransformMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ALL_VERTICES" => Ok(Self::AllVertices),
+            "RADIUS_ELASTIC" => Ok(Self::RadiusElastic),
+            _ => Err(PyValueError::new_err(format!("invalid SculptTransformMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SculptTransformMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ALL_VERTICES" => Ok(Self::AllVertices),
-            "RADIUS_ELASTIC" => Ok(Self::RadiusElastic),
-            _ => Err(PyValueError::new_err(format!("invalid SculptTransformMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SculptTransformMode {

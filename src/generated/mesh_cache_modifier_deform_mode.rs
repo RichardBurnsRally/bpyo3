@@ -21,10 +21,26 @@ pub enum MeshCacheModifierDeformMode {
     Integrate,
 }
 impl MeshCacheModifierDeformMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Overwrite => "OVERWRITE",
             Self::Integrate => "INTEGRATE",
+        }
+    }
+}
+impl std::fmt::Display for MeshCacheModifierDeformMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MeshCacheModifierDeformMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "OVERWRITE" => Ok(Self::Overwrite),
+            "INTEGRATE" => Ok(Self::Integrate),
+            _ => Err(PyValueError::new_err(format!("invalid MeshCacheModifierDeformMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MeshCacheModifierDeformMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "OVERWRITE" => Ok(Self::Overwrite),
-            "INTEGRATE" => Ok(Self::Integrate),
-            _ => Err(PyValueError::new_err(format!("invalid MeshCacheModifierDeformMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MeshCacheModifierDeformMode {

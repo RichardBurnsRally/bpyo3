@@ -25,7 +25,8 @@ pub enum ShaderNodeTexWhiteNoiseNoiseDimensions {
     N4D,
 }
 impl ShaderNodeTexWhiteNoiseNoiseDimensions {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::N1D => "1D",
             Self::N2D => "2D",
@@ -34,17 +35,28 @@ impl ShaderNodeTexWhiteNoiseNoiseDimensions {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTexWhiteNoiseNoiseDimensions {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ShaderNodeTexWhiteNoiseNoiseDimensions {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ShaderNodeTexWhiteNoiseNoiseDimensions {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "1D" => Ok(Self::N1D),
             "2D" => Ok(Self::N2D),
             "3D" => Ok(Self::N3D),
             "4D" => Ok(Self::N4D),
-            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTexWhiteNoiseNoiseDimensions: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTexWhiteNoiseNoiseDimensions: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTexWhiteNoiseNoiseDimensions {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ShaderNodeTexWhiteNoiseNoiseDimensions {

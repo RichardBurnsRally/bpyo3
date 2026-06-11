@@ -23,7 +23,8 @@ pub enum ToolSettingsAnnotationStrokePlacementView3D {
     Surface,
 }
 impl ToolSettingsAnnotationStrokePlacementView3D {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Cursor => "CURSOR",
             Self::View => "VIEW",
@@ -31,16 +32,27 @@ impl ToolSettingsAnnotationStrokePlacementView3D {
         }
     }
 }
+impl std::fmt::Display for ToolSettingsAnnotationStrokePlacementView3D {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ToolSettingsAnnotationStrokePlacementView3D {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "CURSOR" => Ok(Self::Cursor),
+            "VIEW" => Ok(Self::View),
+            "SURFACE" => Ok(Self::Surface),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsAnnotationStrokePlacementView3D: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsAnnotationStrokePlacementView3D {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "CURSOR" => Ok(Self::Cursor),
-            "VIEW" => Ok(Self::View),
-            "SURFACE" => Ok(Self::Surface),
-            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsAnnotationStrokePlacementView3D: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ToolSettingsAnnotationStrokePlacementView3D {

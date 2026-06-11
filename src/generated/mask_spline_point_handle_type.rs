@@ -22,7 +22,8 @@ pub enum MaskSplinePointHandleType {
     Free,
 }
 impl MaskSplinePointHandleType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Auto => "AUTO",
             Self::Vector => "VECTOR",
@@ -32,18 +33,29 @@ impl MaskSplinePointHandleType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for MaskSplinePointHandleType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for MaskSplinePointHandleType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MaskSplinePointHandleType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "AUTO" => Ok(Self::Auto),
             "VECTOR" => Ok(Self::Vector),
             "ALIGNED" => Ok(Self::Aligned),
             "ALIGNED_DOUBLESIDE" => Ok(Self::AlignedDoubleside),
             "FREE" => Ok(Self::Free),
-            _ => Err(PyValueError::new_err(format!("invalid MaskSplinePointHandleType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid MaskSplinePointHandleType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for MaskSplinePointHandleType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MaskSplinePointHandleType {

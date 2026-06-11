@@ -1039,7 +1039,7 @@ impl<'py> Mesh<'py> {
         &self,
         mesh: Option<&Mesh<'py>>,
         threshold: Option<f32>,
-    ) -> PyResult<(String)>
+    ) -> PyResult<String>
     {
         let py = self.bound().py();
         let args = (
@@ -1070,7 +1070,7 @@ impl<'py> Mesh<'py> {
         &self,
         verbose: Option<bool>,
         clean_customdata: Option<bool>,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (
@@ -1088,7 +1088,7 @@ impl<'py> Mesh<'py> {
     /// Validate material indices of polygons, return True when the mesh has had invalid indices corrected (to default 0).
     pub fn validate_material_indices(
         &self,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (
@@ -1099,7 +1099,7 @@ impl<'py> Mesh<'py> {
     /// Return the number of selected items (vert, edge, face).
     pub fn count_selected_items(
         &self,
-    ) -> PyResult<([i32; 3])>
+    ) -> PyResult<[i32; 3]>
     {
         let py = self.bound().py();
         let args = (

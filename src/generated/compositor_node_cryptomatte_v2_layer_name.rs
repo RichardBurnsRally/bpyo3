@@ -23,7 +23,8 @@ pub enum CompositorNodeCryptomatteV2LayerName {
     Cryptoasset,
 }
 impl CompositorNodeCryptomatteV2LayerName {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Cryptoobject => "CryptoObject",
             Self::Cryptomaterial => "CryptoMaterial",
@@ -31,16 +32,27 @@ impl CompositorNodeCryptomatteV2LayerName {
         }
     }
 }
+impl std::fmt::Display for CompositorNodeCryptomatteV2LayerName {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CompositorNodeCryptomatteV2LayerName {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "CryptoObject" => Ok(Self::Cryptoobject),
+            "CryptoMaterial" => Ok(Self::Cryptomaterial),
+            "CryptoAsset" => Ok(Self::Cryptoasset),
+            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeCryptomatteV2LayerName: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for CompositorNodeCryptomatteV2LayerName {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "CryptoObject" => Ok(Self::Cryptoobject),
-            "CryptoMaterial" => Ok(Self::Cryptomaterial),
-            "CryptoAsset" => Ok(Self::Cryptoasset),
-            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeCryptomatteV2LayerName: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CompositorNodeCryptomatteV2LayerName {

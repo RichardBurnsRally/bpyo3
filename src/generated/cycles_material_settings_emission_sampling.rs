@@ -27,7 +27,8 @@ pub enum CyclesMaterialSettingsEmissionSampling {
     FrontBack,
 }
 impl CyclesMaterialSettingsEmissionSampling {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::None => "NONE",
             Self::Auto => "AUTO",
@@ -37,18 +38,29 @@ impl CyclesMaterialSettingsEmissionSampling {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for CyclesMaterialSettingsEmissionSampling {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for CyclesMaterialSettingsEmissionSampling {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CyclesMaterialSettingsEmissionSampling {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "NONE" => Ok(Self::None),
             "AUTO" => Ok(Self::Auto),
             "FRONT" => Ok(Self::Front),
             "BACK" => Ok(Self::Back),
             "FRONT_BACK" => Ok(Self::FrontBack),
-            _ => Err(PyValueError::new_err(format!("invalid CyclesMaterialSettingsEmissionSampling: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesMaterialSettingsEmissionSampling: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for CyclesMaterialSettingsEmissionSampling {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CyclesMaterialSettingsEmissionSampling {

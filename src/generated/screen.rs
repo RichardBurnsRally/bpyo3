@@ -424,7 +424,7 @@ impl<'py> Screen<'py> {
     /// statusbar_info.
     pub fn statusbar_info(
         &self,
-    ) -> PyResult<(String)>
+    ) -> PyResult<String>
     {
         let py = self.bound().py();
         let args = (

@@ -31,7 +31,8 @@ pub enum CameraPanoramaType {
     CentralCylindrical,
 }
 impl CameraPanoramaType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Equirectangular => "EQUIRECTANGULAR",
             Self::EquiangularCubemapFace => "EQUIANGULAR_CUBEMAP_FACE",
@@ -43,11 +44,15 @@ impl CameraPanoramaType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for CameraPanoramaType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for CameraPanoramaType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CameraPanoramaType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "EQUIRECTANGULAR" => Ok(Self::Equirectangular),
             "EQUIANGULAR_CUBEMAP_FACE" => Ok(Self::EquiangularCubemapFace),
             "MIRRORBALL" => Ok(Self::Mirrorball),
@@ -55,8 +60,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CameraPanoramaType {
             "FISHEYE_EQUISOLID" => Ok(Self::FisheyeEquisolid),
             "FISHEYE_LENS_POLYNOMIAL" => Ok(Self::FisheyeLensPolynomial),
             "CENTRAL_CYLINDRICAL" => Ok(Self::CentralCylindrical),
-            _ => Err(PyValueError::new_err(format!("invalid CameraPanoramaType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid CameraPanoramaType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for CameraPanoramaType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CameraPanoramaType {

@@ -27,7 +27,8 @@ pub enum SceneEEVEEFastGiResolution {
     N16,
 }
 impl SceneEEVEEFastGiResolution {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::N1 => "1",
             Self::N2 => "2",
@@ -37,18 +38,29 @@ impl SceneEEVEEFastGiResolution {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for SceneEEVEEFastGiResolution {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for SceneEEVEEFastGiResolution {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SceneEEVEEFastGiResolution {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "1" => Ok(Self::N1),
             "2" => Ok(Self::N2),
             "4" => Ok(Self::N4),
             "8" => Ok(Self::N8),
             "16" => Ok(Self::N16),
-            _ => Err(PyValueError::new_err(format!("invalid SceneEEVEEFastGiResolution: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid SceneEEVEEFastGiResolution: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for SceneEEVEEFastGiResolution {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SceneEEVEEFastGiResolution {

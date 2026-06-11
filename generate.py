@@ -378,19 +378,29 @@ class Enum:
     def write_impl(self, writer: RustWriter) -> None:
         """Generate enum implementation."""
         with writer.block(f"impl {self.rs_name} {{"):
-            with writer.block("fn to_py_name(self) -> &'static str {"):
+            writer.write("/// The python identifier for this enum value.")
+            with writer.block("pub fn to_py_name(self) -> &'static str {"):
                 with writer.block("match self {"):
                     for item in self.items:
                         writer.write(f"Self::{item.rs_name()} => \"{item.pyid}\",")
+
+        with writer.block(f"impl std::fmt::Display for {self.rs_name} {{"):
+            with writer.block("fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {"):
+                writer.write("f.write_str(self.to_py_name())")
+
+        with writer.block(f"impl std::str::FromStr for {self.rs_name} {{"):
+            writer.write("type Err = PyErr;")
+            with writer.block("fn from_str(s: &str) -> Result<Self, Self::Err> {"):
+                with writer.block("match s {"):
+                    for item in self.items:
+                        writer.write(f"\"{item.pyid}\" => Ok(Self::{item.rs_name()}),")
+                    writer.write(f"_ => Err(PyValueError::new_err(format!(\"invalid {self.rs_name}: '{{s}}'\"))),")
 
         with writer.block(f"impl<'a, 'py> FromPyObject<'a, 'py> for {self.rs_name} {{"):
             writer.write("type Error = PyErr;")
             with writer.block("fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {"):
                 writer.write("let str = ob.extract::<PyBackedStr>()?;")
-                with writer.block("match &*str {"):
-                    for item in self.items:
-                        writer.write(f"\"{item.pyid}\" => Ok(Self::{item.rs_name()}),")
-                    writer.write(f"_ => Err(PyValueError::new_err(format!(\"invalid {self.rs_name}: '{{}}'\", &*str))),")
+                writer.write("str.parse()")
 
         with writer.block(f"impl<'a, 'py> IntoPyObject<'py> for &'a {self.rs_name} {{"):
             writer.write("type Target = PyString;")
@@ -517,8 +527,9 @@ class Function:
                 parts.append(t.generic_type_param)
             else:
                 parts.append(x.result_type())
-        ret = ", ".join(parts)
-        return "(" + ret + ")"
+        if len(parts) == 1:
+            return parts[0]
+        return "(" + ", ".join(parts) + ")"
 
     def write_function(self, writer: RustWriter, visibility: bool = True) -> None:
         """Generate a function implementation."""

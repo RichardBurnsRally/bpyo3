@@ -31,7 +31,7 @@ impl<'py> NlaTracks<'py> {
     pub fn new(
         &self,
         prev: Option<&NlaTrack<'py>>,
-    ) -> PyResult<(NlaTrack<'py>)>
+    ) -> PyResult<NlaTrack<'py>>
     {
         let py = self.bound().py();
         let args = (

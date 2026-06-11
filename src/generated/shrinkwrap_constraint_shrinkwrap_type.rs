@@ -25,7 +25,8 @@ pub enum ShrinkwrapConstraintShrinkwrapType {
     TargetProject,
 }
 impl ShrinkwrapConstraintShrinkwrapType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::NearestSurface => "NEAREST_SURFACE",
             Self::Project => "PROJECT",
@@ -34,17 +35,28 @@ impl ShrinkwrapConstraintShrinkwrapType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ShrinkwrapConstraintShrinkwrapType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ShrinkwrapConstraintShrinkwrapType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ShrinkwrapConstraintShrinkwrapType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "NEAREST_SURFACE" => Ok(Self::NearestSurface),
             "PROJECT" => Ok(Self::Project),
             "NEAREST_VERTEX" => Ok(Self::NearestVertex),
             "TARGET_PROJECT" => Ok(Self::TargetProject),
-            _ => Err(PyValueError::new_err(format!("invalid ShrinkwrapConstraintShrinkwrapType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ShrinkwrapConstraintShrinkwrapType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ShrinkwrapConstraintShrinkwrapType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ShrinkwrapConstraintShrinkwrapType {

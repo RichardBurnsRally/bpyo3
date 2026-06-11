@@ -27,7 +27,8 @@ pub enum IDIdRenameResult {
     RenamedCollisionForced,
 }
 impl IDIdRenameResult {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Unchanged => "UNCHANGED",
             Self::UnchangedCollision => "UNCHANGED_COLLISION",
@@ -37,18 +38,29 @@ impl IDIdRenameResult {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for IDIdRenameResult {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for IDIdRenameResult {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for IDIdRenameResult {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "UNCHANGED" => Ok(Self::Unchanged),
             "UNCHANGED_COLLISION" => Ok(Self::UnchangedCollision),
             "RENAMED_NO_COLLISION" => Ok(Self::RenamedNoCollision),
             "RENAMED_COLLISION_ADJUSTED" => Ok(Self::RenamedCollisionAdjusted),
             "RENAMED_COLLISION_FORCED" => Ok(Self::RenamedCollisionForced),
-            _ => Err(PyValueError::new_err(format!("invalid IDIdRenameResult: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid IDIdRenameResult: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for IDIdRenameResult {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a IDIdRenameResult {

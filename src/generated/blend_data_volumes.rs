@@ -22,7 +22,7 @@ impl<'py> BlendDataVolumes<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(Volume<'py>)>
+    ) -> PyResult<Volume<'py>>
     {
         let py = self.bound().py();
         let args = (

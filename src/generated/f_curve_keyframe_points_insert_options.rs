@@ -23,7 +23,8 @@ pub enum FCurveKeyframePointsInsertOptions {
     Fast,
 }
 impl FCurveKeyframePointsInsertOptions {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Replace => "REPLACE",
             Self::Needed => "NEEDED",
@@ -31,16 +32,27 @@ impl FCurveKeyframePointsInsertOptions {
         }
     }
 }
+impl std::fmt::Display for FCurveKeyframePointsInsertOptions {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FCurveKeyframePointsInsertOptions {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "REPLACE" => Ok(Self::Replace),
+            "NEEDED" => Ok(Self::Needed),
+            "FAST" => Ok(Self::Fast),
+            _ => Err(PyValueError::new_err(format!("invalid FCurveKeyframePointsInsertOptions: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for FCurveKeyframePointsInsertOptions {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "REPLACE" => Ok(Self::Replace),
-            "NEEDED" => Ok(Self::Needed),
-            "FAST" => Ok(Self::Fast),
-            _ => Err(PyValueError::new_err(format!("invalid FCurveKeyframePointsInsertOptions: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FCurveKeyframePointsInsertOptions {

@@ -27,7 +27,8 @@ pub enum BevelModifierOffsetType {
     Absolute,
 }
 impl BevelModifierOffsetType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Offset => "OFFSET",
             Self::Width => "WIDTH",
@@ -37,18 +38,29 @@ impl BevelModifierOffsetType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for BevelModifierOffsetType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for BevelModifierOffsetType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BevelModifierOffsetType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "OFFSET" => Ok(Self::Offset),
             "WIDTH" => Ok(Self::Width),
             "DEPTH" => Ok(Self::Depth),
             "PERCENT" => Ok(Self::Percent),
             "ABSOLUTE" => Ok(Self::Absolute),
-            _ => Err(PyValueError::new_err(format!("invalid BevelModifierOffsetType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid BevelModifierOffsetType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for BevelModifierOffsetType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BevelModifierOffsetType {

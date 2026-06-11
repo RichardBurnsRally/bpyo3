@@ -168,7 +168,7 @@ impl<'py> MeshUVLoopLayer<'py> {
     /// pin_ensure.
     pub fn pin_ensure(
         &self,
-    ) -> PyResult<(BoolAttribute<'py>)>
+    ) -> PyResult<BoolAttribute<'py>>
     {
         let py = self.bound().py();
         let args = (

@@ -101,7 +101,7 @@ impl<'py> CurveProfile<'py> {
     pub fn evaluate(
         &self,
         length_portion: f32,
-    ) -> PyResult<([f32; 2])>
+    ) -> PyResult<[f32; 2]>
     {
         let py = self.bound().py();
         let args = (

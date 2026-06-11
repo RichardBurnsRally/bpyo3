@@ -27,7 +27,8 @@ pub enum ShaderNodeTexVoronoiFeature {
     NSphereRadius,
 }
 impl ShaderNodeTexVoronoiFeature {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::F1 => "F1",
             Self::F2 => "F2",
@@ -37,18 +38,29 @@ impl ShaderNodeTexVoronoiFeature {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTexVoronoiFeature {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ShaderNodeTexVoronoiFeature {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ShaderNodeTexVoronoiFeature {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "F1" => Ok(Self::F1),
             "F2" => Ok(Self::F2),
             "SMOOTH_F1" => Ok(Self::SmoothF1),
             "DISTANCE_TO_EDGE" => Ok(Self::DistanceToEdge),
             "N_SPHERE_RADIUS" => Ok(Self::NSphereRadius),
-            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTexVoronoiFeature: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTexVoronoiFeature: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTexVoronoiFeature {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ShaderNodeTexVoronoiFeature {

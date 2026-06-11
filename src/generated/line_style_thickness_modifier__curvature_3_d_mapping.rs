@@ -21,10 +21,26 @@ pub enum LineStyleThicknessModifier_Curvature_3DMapping {
     Curve,
 }
 impl LineStyleThicknessModifier_Curvature_3DMapping {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Linear => "LINEAR",
             Self::Curve => "CURVE",
+        }
+    }
+}
+impl std::fmt::Display for LineStyleThicknessModifier_Curvature_3DMapping {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for LineStyleThicknessModifier_Curvature_3DMapping {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "LINEAR" => Ok(Self::Linear),
+            "CURVE" => Ok(Self::Curve),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleThicknessModifier_Curvature_3DMapping: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleThicknessModifier_Curvature_3DM
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "LINEAR" => Ok(Self::Linear),
-            "CURVE" => Ok(Self::Curve),
-            _ => Err(PyValueError::new_err(format!("invalid LineStyleThicknessModifier_Curvature_3DMapping: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a LineStyleThicknessModifier_Curvature_3DMapping {

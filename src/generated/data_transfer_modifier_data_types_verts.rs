@@ -23,7 +23,8 @@ pub enum DataTransferModifierDataTypesVerts {
     ColorVertex,
 }
 impl DataTransferModifierDataTypesVerts {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::VgroupWeights => "VGROUP_WEIGHTS",
             Self::BevelWeightVert => "BEVEL_WEIGHT_VERT",
@@ -31,16 +32,27 @@ impl DataTransferModifierDataTypesVerts {
         }
     }
 }
+impl std::fmt::Display for DataTransferModifierDataTypesVerts {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for DataTransferModifierDataTypesVerts {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "VGROUP_WEIGHTS" => Ok(Self::VgroupWeights),
+            "BEVEL_WEIGHT_VERT" => Ok(Self::BevelWeightVert),
+            "COLOR_VERTEX" => Ok(Self::ColorVertex),
+            _ => Err(PyValueError::new_err(format!("invalid DataTransferModifierDataTypesVerts: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for DataTransferModifierDataTypesVerts {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "VGROUP_WEIGHTS" => Ok(Self::VgroupWeights),
-            "BEVEL_WEIGHT_VERT" => Ok(Self::BevelWeightVert),
-            "COLOR_VERTEX" => Ok(Self::ColorVertex),
-            _ => Err(PyValueError::new_err(format!("invalid DataTransferModifierDataTypesVerts: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a DataTransferModifierDataTypesVerts {

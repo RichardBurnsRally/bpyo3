@@ -29,7 +29,8 @@ pub enum BeztripleKeyframeTypeItems {
     Generated,
 }
 impl BeztripleKeyframeTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Keyframe => "KEYFRAME",
             Self::Breakdown => "BREAKDOWN",
@@ -40,19 +41,30 @@ impl BeztripleKeyframeTypeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for BeztripleKeyframeTypeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for BeztripleKeyframeTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BeztripleKeyframeTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "KEYFRAME" => Ok(Self::Keyframe),
             "BREAKDOWN" => Ok(Self::Breakdown),
             "MOVING_HOLD" => Ok(Self::MovingHold),
             "EXTREME" => Ok(Self::Extreme),
             "JITTER" => Ok(Self::Jitter),
             "GENERATED" => Ok(Self::Generated),
-            _ => Err(PyValueError::new_err(format!("invalid BeztripleKeyframeTypeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid BeztripleKeyframeTypeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for BeztripleKeyframeTypeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BeztripleKeyframeTypeItems {

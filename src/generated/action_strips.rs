@@ -22,7 +22,7 @@ impl<'py> ActionStrips<'py> {
     pub fn new(
         &self,
         type_: Option<ActionStripsNewType>,
-    ) -> PyResult<(ActionStrip<'py>)>
+    ) -> PyResult<ActionStrip<'py>>
     {
         let py = self.bound().py();
         let args = (

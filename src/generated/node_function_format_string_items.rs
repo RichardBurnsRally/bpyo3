@@ -23,7 +23,7 @@ impl<'py> NodeFunctionFormatStringItems<'py> {
         &self,
         socket_type: NodeSocketDataTypeItems,
         name: &str,
-    ) -> PyResult<(NodeFunctionFormatStringItem<'py>)>
+    ) -> PyResult<NodeFunctionFormatStringItem<'py>>
     {
         let py = self.bound().py();
         let args = (

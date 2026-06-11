@@ -54,6 +54,24 @@ macro_rules! bpy_struct {
         impl<'py> BpyStruct<'py> for $name<'py> {
             const PYTHON_TYPE: &'static str = $python_type;
             fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
+                // In debug builds, catch wrong wrapping early; types missing
+                // from bpy.types (or import failures) skip the check.
+                #[cfg(debug_assertions)]
+                {
+                    let is_instance = raw
+                        .py()
+                        .import("bpy")
+                        .and_then(|m| m.getattr("types"))
+                        .and_then(|t| t.getattr($python_type))
+                        .and_then(|cls| raw.is_instance(&cls));
+                    if let Ok(false) = is_instance {
+                        panic!(
+                            "unchecked_from_bound: expected {} but got python type '{}'",
+                            $python_type,
+                            raw.get_type()
+                        );
+                    }
+                }
                 Self(raw)
             }
             fn bound(&self) -> &Bound<'py, PyAny> {
@@ -266,8 +284,7 @@ pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
     }
 
     fn len(&self) -> PyResult<usize> {
-        let builtins = PyModule::import(self.bound().py(), "builtins")?;
-        builtins.call_method1("len", (self.bound(),))?.extract()
+        self.bound().len()
     }
 
     fn iter(&self) -> PyResult<BpyPropCollectionIterator<'py, Self::Item>> {
@@ -279,9 +296,8 @@ pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
         let py = self.bound().py();
         let attr = target.attribute_name();
         let values = target.values();
-        // Zero-copy fast path: blender reads straight out of our memory.
-        // i64 is staged through i32 (blender's raw int type); rust bools
-        // are single 0/1 bytes so they can be exposed directly as 'B'.
+        // Zero-copy fast path: blender reads straight out of our memory
+        // (rust bools are single 0/1 bytes so they can be exposed as 'B').
         let call = |buf: &Bound<'py, PyAny>| {
             self.bound().call_method1("foreach_set", (&attr, buf)).map(|_| ())
         };
@@ -296,14 +312,17 @@ pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
                 with_foreach_buffer(py, v.as_ptr() as *mut u8, v.len(), 1, b"B\0", true, call)?
             }
         };
-        if result.is_ok() {
-            return Ok(());
-        }
+        let buffer_err = match result {
+            Ok(()) => return Ok(()),
+            Err(e) => e,
+        };
         // Fallback: boxed list for props whose raw type isn't f32/i32/bool
         // (blender rejects buffers of mismatched item size).
         let list = foreach_list(py, &values)?;
         self.bound().call_method1("foreach_set", (&attr, &list)).map_err(|e| {
-            PyRuntimeError::new_err(format!("BpyPropCollection::foreach_set {attr}: {e}"))
+            PyRuntimeError::new_err(format!(
+                "BpyPropCollection::foreach_set {attr}: {e} (buffer fast path failed: {buffer_err})"
+            ))
         })?;
         Ok(())
     }
@@ -313,32 +332,35 @@ pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
         let attr = target.attribute_name();
         // Zero-copy fast path: blender writes straight into rust memory.
         let call = |buf: &Bound<'py, PyAny>| {
-            self.bound().call_method1("foreach_get", (&attr, buf)).is_ok()
+            self.bound().call_method1("foreach_get", (&attr, buf)).map(|_| ())
         };
-        let fast = match target.values() {
+        let fast: Result<OwnedTargetValues, PyErr> = match target.values() {
             TargetValues::F32(v) => {
                 let mut staging = vec![0f32; v.len()];
-                let ok = with_foreach_buffer(py, staging.as_mut_ptr() as *mut u8, staging.len(), 4, b"f\0", false, call)?;
-                ok.then(|| OwnedTargetValues::F32(staging))
+                with_foreach_buffer(py, staging.as_mut_ptr() as *mut u8, staging.len(), 4, b"f\0", false, call)?
+                    .map(|_| OwnedTargetValues::F32(staging))
             }
             TargetValues::I32(v) => {
                 let mut staging = vec![0i32; v.len()];
-                let ok = with_foreach_buffer(py, staging.as_mut_ptr() as *mut u8, staging.len(), 4, b"i\0", false, call)?;
-                ok.then(|| OwnedTargetValues::I32(staging))
+                with_foreach_buffer(py, staging.as_mut_ptr() as *mut u8, staging.len(), 4, b"i\0", false, call)?
+                    .map(|_| OwnedTargetValues::I32(staging))
             }
             TargetValues::Bool(v) => {
                 let mut staging = vec![0u8; v.len()];
-                let ok = with_foreach_buffer(py, staging.as_mut_ptr() as *mut u8, staging.len(), 1, b"B\0", false, call)?;
-                ok.then(|| OwnedTargetValues::Bool(staging.iter().map(|&x| x != 0).collect()))
+                with_foreach_buffer(py, staging.as_mut_ptr() as *mut u8, staging.len(), 1, b"B\0", false, call)?
+                    .map(|_| OwnedTargetValues::Bool(staging.iter().map(|&x| x != 0).collect()))
             }
         };
-        if let Some(values) = fast {
-            return target.set_values(values);
-        }
+        let buffer_err = match fast {
+            Ok(values) => return target.set_values(values),
+            Err(e) => e,
+        };
         // Fallback: boxed list for props whose raw type isn't f32/i32/bool.
         let list = foreach_list(py, &target.values())?;
         self.bound().call_method1("foreach_get", (&attr, &list)).map_err(|e| {
-            PyRuntimeError::new_err(format!("BpyPropCollection::foreach_get {attr}: {e}"))
+            PyRuntimeError::new_err(format!(
+                "BpyPropCollection::foreach_get {attr}: {e} (buffer fast path failed: {buffer_err})"
+            ))
         })?;
         target.set_values(foreach_read_list(&list, &target.values())?)
     }

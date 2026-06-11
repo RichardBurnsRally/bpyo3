@@ -23,7 +23,8 @@ pub enum SpacePropertiesOutlinerSync {
     Auto,
 }
 impl SpacePropertiesOutlinerSync {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Always => "ALWAYS",
             Self::Never => "NEVER",
@@ -31,16 +32,27 @@ impl SpacePropertiesOutlinerSync {
         }
     }
 }
+impl std::fmt::Display for SpacePropertiesOutlinerSync {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SpacePropertiesOutlinerSync {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ALWAYS" => Ok(Self::Always),
+            "NEVER" => Ok(Self::Never),
+            "AUTO" => Ok(Self::Auto),
+            _ => Err(PyValueError::new_err(format!("invalid SpacePropertiesOutlinerSync: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for SpacePropertiesOutlinerSync {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ALWAYS" => Ok(Self::Always),
-            "NEVER" => Ok(Self::Never),
-            "AUTO" => Ok(Self::Auto),
-            _ => Err(PyValueError::new_err(format!("invalid SpacePropertiesOutlinerSync: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SpacePropertiesOutlinerSync {

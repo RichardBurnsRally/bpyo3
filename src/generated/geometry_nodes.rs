@@ -19,7 +19,7 @@ bpy_struct!(
 impl<'py> GeometryNodes<'py> {
     pub fn new<A>(
         &self,
-    ) -> PyResult<(A)>
+    ) -> PyResult<A>
     where
         A: IsGeometryNode<'py>,
     {

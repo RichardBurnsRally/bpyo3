@@ -23,7 +23,8 @@ pub enum ScopesWaveformMode {
     Rgb,
 }
 impl ScopesWaveformMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Luma => "LUMA",
             Self::Parade => "PARADE",
@@ -34,19 +35,30 @@ impl ScopesWaveformMode {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ScopesWaveformMode {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ScopesWaveformMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ScopesWaveformMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "LUMA" => Ok(Self::Luma),
             "PARADE" => Ok(Self::Parade),
             "YCBCR601" => Ok(Self::Ycbcr601),
             "YCBCR709" => Ok(Self::Ycbcr709),
             "YCBCRJPG" => Ok(Self::Ycbcrjpg),
             "RGB" => Ok(Self::Rgb),
-            _ => Err(PyValueError::new_err(format!("invalid ScopesWaveformMode: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ScopesWaveformMode: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ScopesWaveformMode {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ScopesWaveformMode {

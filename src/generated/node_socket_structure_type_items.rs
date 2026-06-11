@@ -29,7 +29,8 @@ pub enum NodeSocketStructureTypeItems {
     Single,
 }
 impl NodeSocketStructureTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Auto => "AUTO",
             Self::Dynamic => "DYNAMIC",
@@ -40,19 +41,30 @@ impl NodeSocketStructureTypeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for NodeSocketStructureTypeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for NodeSocketStructureTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for NodeSocketStructureTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "AUTO" => Ok(Self::Auto),
             "DYNAMIC" => Ok(Self::Dynamic),
             "FIELD" => Ok(Self::Field),
             "GRID" => Ok(Self::Grid),
             "LIST" => Ok(Self::List),
             "SINGLE" => Ok(Self::Single),
-            _ => Err(PyValueError::new_err(format!("invalid NodeSocketStructureTypeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid NodeSocketStructureTypeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for NodeSocketStructureTypeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a NodeSocketStructureTypeItems {

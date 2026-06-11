@@ -22,7 +22,8 @@ pub enum KeyMapItemMapType {
     Timer,
 }
 impl KeyMapItemMapType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Keyboard => "KEYBOARD",
             Self::Mouse => "MOUSE",
@@ -32,18 +33,29 @@ impl KeyMapItemMapType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for KeyMapItemMapType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for KeyMapItemMapType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for KeyMapItemMapType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "KEYBOARD" => Ok(Self::Keyboard),
             "MOUSE" => Ok(Self::Mouse),
             "NDOF" => Ok(Self::Ndof),
             "TEXTINPUT" => Ok(Self::Textinput),
             "TIMER" => Ok(Self::Timer),
-            _ => Err(PyValueError::new_err(format!("invalid KeyMapItemMapType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid KeyMapItemMapType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for KeyMapItemMapType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a KeyMapItemMapType {

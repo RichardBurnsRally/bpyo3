@@ -20,7 +20,8 @@ pub enum FollowPathConstraintUpAxis {
     UpZ,
 }
 impl FollowPathConstraintUpAxis {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::UpX => "UP_X",
             Self::UpY => "UP_Y",
@@ -28,16 +29,27 @@ impl FollowPathConstraintUpAxis {
         }
     }
 }
+impl std::fmt::Display for FollowPathConstraintUpAxis {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FollowPathConstraintUpAxis {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "UP_X" => Ok(Self::UpX),
+            "UP_Y" => Ok(Self::UpY),
+            "UP_Z" => Ok(Self::UpZ),
+            _ => Err(PyValueError::new_err(format!("invalid FollowPathConstraintUpAxis: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for FollowPathConstraintUpAxis {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "UP_X" => Ok(Self::UpX),
-            "UP_Y" => Ok(Self::UpY),
-            "UP_Z" => Ok(Self::UpZ),
-            _ => Err(PyValueError::new_err(format!("invalid FollowPathConstraintUpAxis: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FollowPathConstraintUpAxis {

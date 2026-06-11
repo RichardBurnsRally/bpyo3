@@ -19,10 +19,26 @@ pub enum ToolSettingsWorkspaceToolType {
     Fallback,
 }
 impl ToolSettingsWorkspaceToolType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Default => "DEFAULT",
             Self::Fallback => "FALLBACK",
+        }
+    }
+}
+impl std::fmt::Display for ToolSettingsWorkspaceToolType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ToolSettingsWorkspaceToolType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "DEFAULT" => Ok(Self::Default),
+            "FALLBACK" => Ok(Self::Fallback),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsWorkspaceToolType: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsWorkspaceToolType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "DEFAULT" => Ok(Self::Default),
-            "FALLBACK" => Ok(Self::Fallback),
-            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsWorkspaceToolType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ToolSettingsWorkspaceToolType {

@@ -21,7 +21,7 @@ impl<'py> wmOwnerIDs<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(wmOwnerID<'py>)>
+    ) -> PyResult<wmOwnerID<'py>>
     {
         let py = self.bound().py();
         let args = (

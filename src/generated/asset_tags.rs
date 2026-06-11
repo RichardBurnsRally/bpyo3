@@ -23,7 +23,7 @@ impl<'py> AssetTags<'py> {
         &self,
         name: &str,
         skip_if_exists: Option<bool>,
-    ) -> PyResult<(AssetTag<'py>)>
+    ) -> PyResult<AssetTag<'py>>
     {
         let py = self.bound().py();
         let args = (

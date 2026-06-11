@@ -23,7 +23,8 @@ pub enum CurveBevelMode {
     Profile,
 }
 impl CurveBevelMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Round => "ROUND",
             Self::Object => "OBJECT",
@@ -31,16 +32,27 @@ impl CurveBevelMode {
         }
     }
 }
+impl std::fmt::Display for CurveBevelMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CurveBevelMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ROUND" => Ok(Self::Round),
+            "OBJECT" => Ok(Self::Object),
+            "PROFILE" => Ok(Self::Profile),
+            _ => Err(PyValueError::new_err(format!("invalid CurveBevelMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for CurveBevelMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ROUND" => Ok(Self::Round),
-            "OBJECT" => Ok(Self::Object),
-            "PROFILE" => Ok(Self::Profile),
-            _ => Err(PyValueError::new_err(format!("invalid CurveBevelMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CurveBevelMode {

@@ -21,10 +21,26 @@ pub enum AttributeDomainEdgeFaceItems {
     Face,
 }
 impl AttributeDomainEdgeFaceItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Edge => "EDGE",
             Self::Face => "FACE",
+        }
+    }
+}
+impl std::fmt::Display for AttributeDomainEdgeFaceItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for AttributeDomainEdgeFaceItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "EDGE" => Ok(Self::Edge),
+            "FACE" => Ok(Self::Face),
+            _ => Err(PyValueError::new_err(format!("invalid AttributeDomainEdgeFaceItems: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for AttributeDomainEdgeFaceItems {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "EDGE" => Ok(Self::Edge),
-            "FACE" => Ok(Self::Face),
-            _ => Err(PyValueError::new_err(format!("invalid AttributeDomainEdgeFaceItems: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a AttributeDomainEdgeFaceItems {

@@ -57,7 +57,8 @@ pub enum SpacePropertiesContext {
     StripModifier,
 }
 impl SpacePropertiesContext {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Tool => "TOOL",
             Self::Scene => "SCENE",
@@ -82,11 +83,15 @@ impl SpacePropertiesContext {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for SpacePropertiesContext {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for SpacePropertiesContext {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SpacePropertiesContext {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "TOOL" => Ok(Self::Tool),
             "SCENE" => Ok(Self::Scene),
             "RENDER" => Ok(Self::Render),
@@ -107,8 +112,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpacePropertiesContext {
             "SHADERFX" => Ok(Self::Shaderfx),
             "STRIP" => Ok(Self::Strip),
             "STRIP_MODIFIER" => Ok(Self::StripModifier),
-            _ => Err(PyValueError::new_err(format!("invalid SpacePropertiesContext: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid SpacePropertiesContext: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for SpacePropertiesContext {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SpacePropertiesContext {

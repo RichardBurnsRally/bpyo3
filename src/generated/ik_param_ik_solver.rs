@@ -21,10 +21,26 @@ pub enum IKParamIkSolver {
     Itasc,
 }
 impl IKParamIkSolver {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Legacy => "LEGACY",
             Self::Itasc => "ITASC",
+        }
+    }
+}
+impl std::fmt::Display for IKParamIkSolver {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for IKParamIkSolver {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "LEGACY" => Ok(Self::Legacy),
+            "ITASC" => Ok(Self::Itasc),
+            _ => Err(PyValueError::new_err(format!("invalid IKParamIkSolver: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for IKParamIkSolver {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "LEGACY" => Ok(Self::Legacy),
-            "ITASC" => Ok(Self::Itasc),
-            _ => Err(PyValueError::new_err(format!("invalid IKParamIkSolver: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a IKParamIkSolver {

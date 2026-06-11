@@ -20,7 +20,8 @@ pub enum GreasePencilLineartModifierSourceType {
     Scene,
 }
 impl GreasePencilLineartModifierSourceType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Collection => "COLLECTION",
             Self::Object => "OBJECT",
@@ -28,16 +29,27 @@ impl GreasePencilLineartModifierSourceType {
         }
     }
 }
+impl std::fmt::Display for GreasePencilLineartModifierSourceType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GreasePencilLineartModifierSourceType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "COLLECTION" => Ok(Self::Collection),
+            "OBJECT" => Ok(Self::Object),
+            "SCENE" => Ok(Self::Scene),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilLineartModifierSourceType: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilLineartModifierSourceType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "COLLECTION" => Ok(Self::Collection),
-            "OBJECT" => Ok(Self::Object),
-            "SCENE" => Ok(Self::Scene),
-            _ => Err(PyValueError::new_err(format!("invalid GreasePencilLineartModifierSourceType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GreasePencilLineartModifierSourceType {

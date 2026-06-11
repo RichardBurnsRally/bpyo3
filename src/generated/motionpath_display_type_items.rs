@@ -21,10 +21,26 @@ pub enum MotionpathDisplayTypeItems {
     Range,
 }
 impl MotionpathDisplayTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::CurrentFrame => "CURRENT_FRAME",
             Self::Range => "RANGE",
+        }
+    }
+}
+impl std::fmt::Display for MotionpathDisplayTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MotionpathDisplayTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "CURRENT_FRAME" => Ok(Self::CurrentFrame),
+            "RANGE" => Ok(Self::Range),
+            _ => Err(PyValueError::new_err(format!("invalid MotionpathDisplayTypeItems: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MotionpathDisplayTypeItems {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "CURRENT_FRAME" => Ok(Self::CurrentFrame),
-            "RANGE" => Ok(Self::Range),
-            _ => Err(PyValueError::new_err(format!("invalid MotionpathDisplayTypeItems: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MotionpathDisplayTypeItems {

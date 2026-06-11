@@ -365,7 +365,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
     fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
-    ) -> PyResult<(Option<SomePropertyGroup<'py>>)>
+    ) -> PyResult<Option<SomePropertyGroup<'py>>>
     {
         let py = self.bound().py();
         let args = (
@@ -382,7 +382,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         &self,
         name: &str,
         mode: Option<IDRenameMode>,
-    ) -> PyResult<(IDIdRenameResult)>
+    ) -> PyResult<IDIdRenameResult>
     {
         let py = self.bound().py();
         let args = (
@@ -399,7 +399,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
     fn evaluated_get(
         &self,
         depsgraph: &Depsgraph<'py>,
-    ) -> PyResult<(SomeID<'py>)>
+    ) -> PyResult<SomeID<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -411,7 +411,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
     /// Create a copy of this data-block (not supported for all data-blocks). The result is added to the Blend-File Data (Main database), with all references to other data-blocks ensured to be from within the same Blend-File Data..
     fn copy(
         &self,
-    ) -> PyResult<(SomeID<'py>)>
+    ) -> PyResult<SomeID<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -456,7 +456,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
     fn override_create(
         &self,
         remap_local_usages: Option<bool>,
-    ) -> PyResult<(SomeID<'py>)>
+    ) -> PyResult<SomeID<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -475,7 +475,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         view_layer: &ViewLayer<'py>,
         reference: Option<&T0>,
         do_fully_editable: Option<bool>,
-    ) -> PyResult<(SomeID<'py>)>
+    ) -> PyResult<SomeID<'py>>
     where
         T0: IsID<'py>,
     {
@@ -526,7 +526,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         clear_proxy: Option<bool>,
         clear_liboverride: Option<bool>,
         clear_asset_data: Option<bool>,
-    ) -> PyResult<(SomeID<'py>)>
+    ) -> PyResult<SomeID<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -548,7 +548,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
     fn user_of_id<T0>(
         &self,
         id: &T0,
-    ) -> PyResult<(i32)>
+    ) -> PyResult<i32>
     where
         T0: IsID<'py>,
     {
@@ -562,7 +562,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
     /// Create animation data to this ID, note that not all ID types support this.
     fn animation_data_create(
         &self,
-    ) -> PyResult<(AnimData<'py>)>
+    ) -> PyResult<AnimData<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -600,7 +600,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
     /// Ensure that this ID has preview data (if ID type supports it).
     fn preview_ensure(
         &self,
-    ) -> PyResult<(ImagePreview<'py>)>
+    ) -> PyResult<ImagePreview<'py>>
     {
         let py = self.bound().py();
         let args = (

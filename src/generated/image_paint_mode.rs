@@ -21,10 +21,26 @@ pub enum ImagePaintMode {
     Image,
 }
 impl ImagePaintMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Material => "MATERIAL",
             Self::Image => "IMAGE",
+        }
+    }
+}
+impl std::fmt::Display for ImagePaintMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ImagePaintMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "MATERIAL" => Ok(Self::Material),
+            "IMAGE" => Ok(Self::Image),
+            _ => Err(PyValueError::new_err(format!("invalid ImagePaintMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ImagePaintMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "MATERIAL" => Ok(Self::Material),
-            "IMAGE" => Ok(Self::Image),
-            _ => Err(PyValueError::new_err(format!("invalid ImagePaintMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ImagePaintMode {

@@ -35,7 +35,8 @@ pub enum BrushGpencilSculptTypesItems {
     Clone,
 }
 impl BrushGpencilSculptTypesItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Smooth => "SMOOTH",
             Self::Thickness => "THICKNESS",
@@ -49,11 +50,15 @@ impl BrushGpencilSculptTypesItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilSculptTypesItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for BrushGpencilSculptTypesItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BrushGpencilSculptTypesItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "SMOOTH" => Ok(Self::Smooth),
             "THICKNESS" => Ok(Self::Thickness),
             "STRENGTH" => Ok(Self::Strength),
@@ -63,8 +68,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilSculptTypesItems {
             "TWIST" => Ok(Self::Twist),
             "PINCH" => Ok(Self::Pinch),
             "CLONE" => Ok(Self::Clone),
-            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilSculptTypesItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilSculptTypesItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilSculptTypesItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BrushGpencilSculptTypesItems {

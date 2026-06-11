@@ -27,7 +27,8 @@ pub enum FFmpegSettingsAudioChannels {
     Surround71,
 }
 impl FFmpegSettingsAudioChannels {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Mono => "MONO",
             Self::Stereo => "STEREO",
@@ -37,18 +38,29 @@ impl FFmpegSettingsAudioChannels {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for FFmpegSettingsAudioChannels {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for FFmpegSettingsAudioChannels {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FFmpegSettingsAudioChannels {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "MONO" => Ok(Self::Mono),
             "STEREO" => Ok(Self::Stereo),
             "SURROUND4" => Ok(Self::Surround4),
             "SURROUND51" => Ok(Self::Surround51),
             "SURROUND71" => Ok(Self::Surround71),
-            _ => Err(PyValueError::new_err(format!("invalid FFmpegSettingsAudioChannels: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid FFmpegSettingsAudioChannels: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for FFmpegSettingsAudioChannels {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FFmpegSettingsAudioChannels {

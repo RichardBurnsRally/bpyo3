@@ -22,7 +22,7 @@ impl<'py> IDOverrideLibraryProperties<'py> {
     pub fn add(
         &self,
         rna_path: &str,
-    ) -> PyResult<(IDOverrideLibraryProperty<'py>)>
+    ) -> PyResult<IDOverrideLibraryProperty<'py>>
     {
         let py = self.bound().py();
         let args = (

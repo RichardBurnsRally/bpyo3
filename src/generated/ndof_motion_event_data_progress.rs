@@ -20,7 +20,8 @@ pub enum NDOFMotionEventDataProgress {
     Finishing,
 }
 impl NDOFMotionEventDataProgress {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Starting => "STARTING",
             Self::InProgress => "IN_PROGRESS",
@@ -28,16 +29,27 @@ impl NDOFMotionEventDataProgress {
         }
     }
 }
+impl std::fmt::Display for NDOFMotionEventDataProgress {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for NDOFMotionEventDataProgress {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "STARTING" => Ok(Self::Starting),
+            "IN_PROGRESS" => Ok(Self::InProgress),
+            "FINISHING" => Ok(Self::Finishing),
+            _ => Err(PyValueError::new_err(format!("invalid NDOFMotionEventDataProgress: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for NDOFMotionEventDataProgress {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "STARTING" => Ok(Self::Starting),
-            "IN_PROGRESS" => Ok(Self::InProgress),
-            "FINISHING" => Ok(Self::Finishing),
-            _ => Err(PyValueError::new_err(format!("invalid NDOFMotionEventDataProgress: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a NDOFMotionEventDataProgress {

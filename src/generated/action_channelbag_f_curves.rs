@@ -24,7 +24,7 @@ impl<'py> ActionChannelbagFCurves<'py> {
         data_path: &str,
         index: Option<i32>,
         group_name: Option<&str>,
-    ) -> PyResult<(FCurve<'py>)>
+    ) -> PyResult<FCurve<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -45,7 +45,7 @@ impl<'py> ActionChannelbagFCurves<'py> {
         &self,
         source: &FCurve<'py>,
         data_path: Option<&str>,
-    ) -> PyResult<(FCurve<'py>)>
+    ) -> PyResult<FCurve<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -64,7 +64,7 @@ impl<'py> ActionChannelbagFCurves<'py> {
         data_path: &str,
         index: Option<i32>,
         group_name: Option<&str>,
-    ) -> PyResult<(FCurve<'py>)>
+    ) -> PyResult<FCurve<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -85,7 +85,7 @@ impl<'py> ActionChannelbagFCurves<'py> {
         &self,
         data_path: &str,
         index: Option<i32>,
-    ) -> PyResult<(Option<FCurve<'py>>)>
+    ) -> PyResult<Option<FCurve<'py>>>
     {
         let py = self.bound().py();
         let args = (

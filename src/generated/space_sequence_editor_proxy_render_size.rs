@@ -23,7 +23,8 @@ pub enum SpaceSequenceEditorProxyRenderSize {
     Proxy100,
 }
 impl SpaceSequenceEditorProxyRenderSize {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::None => "NONE",
             Self::Scene => "SCENE",
@@ -34,19 +35,30 @@ impl SpaceSequenceEditorProxyRenderSize {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for SpaceSequenceEditorProxyRenderSize {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for SpaceSequenceEditorProxyRenderSize {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SpaceSequenceEditorProxyRenderSize {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "NONE" => Ok(Self::None),
             "SCENE" => Ok(Self::Scene),
             "PROXY_25" => Ok(Self::Proxy25),
             "PROXY_50" => Ok(Self::Proxy50),
             "PROXY_75" => Ok(Self::Proxy75),
             "PROXY_100" => Ok(Self::Proxy100),
-            _ => Err(PyValueError::new_err(format!("invalid SpaceSequenceEditorProxyRenderSize: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceSequenceEditorProxyRenderSize: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for SpaceSequenceEditorProxyRenderSize {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SpaceSequenceEditorProxyRenderSize {

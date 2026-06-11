@@ -40,7 +40,7 @@ impl<'py> RenderSlots<'py> {
     pub fn new(
         &self,
         name: Option<&str>,
-    ) -> PyResult<(RenderSlot<'py>)>
+    ) -> PyResult<RenderSlot<'py>>
     {
         let py = self.bound().py();
         let args = (

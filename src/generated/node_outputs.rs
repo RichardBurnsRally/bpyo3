@@ -25,7 +25,7 @@ impl<'py> NodeOutputs<'py> {
         name: &str,
         identifier: Option<&str>,
         use_multi_input: Option<bool>,
-    ) -> PyResult<(SomeNodeSocket<'py>)>
+    ) -> PyResult<SomeNodeSocket<'py>>
     {
         let py = self.bound().py();
         let args = (

@@ -22,7 +22,7 @@ impl<'py> BlendDataHairCurves<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(Curves<'py>)>
+    ) -> PyResult<Curves<'py>>
     {
         let py = self.bound().py();
         let args = (

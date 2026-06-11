@@ -25,7 +25,8 @@ pub enum VolumeDisplaySliceAxis {
     Z,
 }
 impl VolumeDisplaySliceAxis {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Auto => "AUTO",
             Self::X => "X",
@@ -34,17 +35,28 @@ impl VolumeDisplaySliceAxis {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for VolumeDisplaySliceAxis {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for VolumeDisplaySliceAxis {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for VolumeDisplaySliceAxis {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "AUTO" => Ok(Self::Auto),
             "X" => Ok(Self::X),
             "Y" => Ok(Self::Y),
             "Z" => Ok(Self::Z),
-            _ => Err(PyValueError::new_err(format!("invalid VolumeDisplaySliceAxis: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid VolumeDisplaySliceAxis: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for VolumeDisplaySliceAxis {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a VolumeDisplaySliceAxis {

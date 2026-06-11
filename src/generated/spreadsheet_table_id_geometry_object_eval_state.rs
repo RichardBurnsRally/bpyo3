@@ -23,7 +23,8 @@ pub enum SpreadsheetTableIDGeometryObjectEvalState {
     ViewerNode,
 }
 impl SpreadsheetTableIDGeometryObjectEvalState {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Evaluated => "EVALUATED",
             Self::Original => "ORIGINAL",
@@ -31,16 +32,27 @@ impl SpreadsheetTableIDGeometryObjectEvalState {
         }
     }
 }
+impl std::fmt::Display for SpreadsheetTableIDGeometryObjectEvalState {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SpreadsheetTableIDGeometryObjectEvalState {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "EVALUATED" => Ok(Self::Evaluated),
+            "ORIGINAL" => Ok(Self::Original),
+            "VIEWER_NODE" => Ok(Self::ViewerNode),
+            _ => Err(PyValueError::new_err(format!("invalid SpreadsheetTableIDGeometryObjectEvalState: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for SpreadsheetTableIDGeometryObjectEvalState {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "EVALUATED" => Ok(Self::Evaluated),
-            "ORIGINAL" => Ok(Self::Original),
-            "VIEWER_NODE" => Ok(Self::ViewerNode),
-            _ => Err(PyValueError::new_err(format!("invalid SpreadsheetTableIDGeometryObjectEvalState: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SpreadsheetTableIDGeometryObjectEvalState {

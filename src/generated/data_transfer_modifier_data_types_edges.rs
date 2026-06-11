@@ -27,7 +27,8 @@ pub enum DataTransferModifierDataTypesEdges {
     FreestyleEdge,
 }
 impl DataTransferModifierDataTypesEdges {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::SharpEdge => "SHARP_EDGE",
             Self::Seam => "SEAM",
@@ -37,18 +38,29 @@ impl DataTransferModifierDataTypesEdges {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for DataTransferModifierDataTypesEdges {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for DataTransferModifierDataTypesEdges {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for DataTransferModifierDataTypesEdges {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "SHARP_EDGE" => Ok(Self::SharpEdge),
             "SEAM" => Ok(Self::Seam),
             "CREASE" => Ok(Self::Crease),
             "BEVEL_WEIGHT_EDGE" => Ok(Self::BevelWeightEdge),
             "FREESTYLE_EDGE" => Ok(Self::FreestyleEdge),
-            _ => Err(PyValueError::new_err(format!("invalid DataTransferModifierDataTypesEdges: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid DataTransferModifierDataTypesEdges: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for DataTransferModifierDataTypesEdges {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a DataTransferModifierDataTypesEdges {

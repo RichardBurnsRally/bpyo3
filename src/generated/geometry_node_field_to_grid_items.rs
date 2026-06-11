@@ -23,7 +23,7 @@ impl<'py> GeometryNodeFieldToGridItems<'py> {
         &self,
         socket_type: NodeSocketDataTypeItems,
         name: &str,
-    ) -> PyResult<(GeometryNodeFieldToGridItem<'py>)>
+    ) -> PyResult<GeometryNodeFieldToGridItem<'py>>
     {
         let py = self.bound().py();
         let args = (

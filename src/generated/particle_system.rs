@@ -878,7 +878,7 @@ impl<'py> ParticleSystem<'py> {
         object: &Object<'py>,
         particle_no: Option<i32>,
         step: Option<i32>,
-    ) -> PyResult<([f32; 3])>
+    ) -> PyResult<[f32; 3]>
     {
         let py = self.bound().py();
         let args = (
@@ -901,7 +901,7 @@ impl<'py> ParticleSystem<'py> {
         particle: &Particle<'py>,
         particle_no: Option<i32>,
         uv_no: Option<i32>,
-    ) -> PyResult<([f32; 2])>
+    ) -> PyResult<[f32; 2]>
     {
         let py = self.bound().py();
         let args = (
@@ -925,7 +925,7 @@ impl<'py> ParticleSystem<'py> {
         particle: &Particle<'py>,
         particle_no: Option<i32>,
         vcol_no: Option<i32>,
-    ) -> PyResult<([f32; 3])>
+    ) -> PyResult<[f32; 3]>
     {
         let py = self.bound().py();
         let args = (

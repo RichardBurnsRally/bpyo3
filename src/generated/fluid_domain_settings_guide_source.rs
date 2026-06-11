@@ -21,10 +21,26 @@ pub enum FluidDomainSettingsGuideSource {
     Effector,
 }
 impl FluidDomainSettingsGuideSource {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Domain => "DOMAIN",
             Self::Effector => "EFFECTOR",
+        }
+    }
+}
+impl std::fmt::Display for FluidDomainSettingsGuideSource {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FluidDomainSettingsGuideSource {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "DOMAIN" => Ok(Self::Domain),
+            "EFFECTOR" => Ok(Self::Effector),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsGuideSource: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsGuideSource {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "DOMAIN" => Ok(Self::Domain),
-            "EFFECTOR" => Ok(Self::Effector),
-            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsGuideSource: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FluidDomainSettingsGuideSource {

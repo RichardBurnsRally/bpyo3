@@ -23,7 +23,7 @@ impl<'py> BlendDataBrushes<'py> {
         &self,
         name: &str,
         mode: Option<ObjectModeItems>,
-    ) -> PyResult<(Brush<'py>)>
+    ) -> PyResult<Brush<'py>>
     {
         let py = self.bound().py();
         let args = (

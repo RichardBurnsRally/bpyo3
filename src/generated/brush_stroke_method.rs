@@ -31,7 +31,8 @@ pub enum BrushStrokeMethod {
     Curve,
 }
 impl BrushStrokeMethod {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Dots => "DOTS",
             Self::DragDot => "DRAG_DOT",
@@ -43,11 +44,15 @@ impl BrushStrokeMethod {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for BrushStrokeMethod {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for BrushStrokeMethod {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BrushStrokeMethod {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "DOTS" => Ok(Self::Dots),
             "DRAG_DOT" => Ok(Self::DragDot),
             "SPACE" => Ok(Self::Space),
@@ -55,8 +60,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushStrokeMethod {
             "ANCHORED" => Ok(Self::Anchored),
             "LINE" => Ok(Self::Line),
             "CURVE" => Ok(Self::Curve),
-            _ => Err(PyValueError::new_err(format!("invalid BrushStrokeMethod: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid BrushStrokeMethod: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for BrushStrokeMethod {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BrushStrokeMethod {

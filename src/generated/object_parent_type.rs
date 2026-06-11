@@ -27,7 +27,8 @@ pub enum ObjectParentType {
     Bone,
 }
 impl ObjectParentType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Object => "OBJECT",
             Self::Armature => "ARMATURE",
@@ -38,19 +39,30 @@ impl ObjectParentType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ObjectParentType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ObjectParentType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ObjectParentType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "OBJECT" => Ok(Self::Object),
             "ARMATURE" => Ok(Self::Armature),
             "LATTICE" => Ok(Self::Lattice),
             "VERTEX" => Ok(Self::Vertex),
             "VERTEX_3" => Ok(Self::Vertex3),
             "BONE" => Ok(Self::Bone),
-            _ => Err(PyValueError::new_err(format!("invalid ObjectParentType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ObjectParentType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ObjectParentType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ObjectParentType {

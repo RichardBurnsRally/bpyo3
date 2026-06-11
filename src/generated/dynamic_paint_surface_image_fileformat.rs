@@ -19,10 +19,26 @@ pub enum DynamicPaintSurfaceImageFileformat {
     Openexr,
 }
 impl DynamicPaintSurfaceImageFileformat {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Png => "PNG",
             Self::Openexr => "OPENEXR",
+        }
+    }
+}
+impl std::fmt::Display for DynamicPaintSurfaceImageFileformat {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for DynamicPaintSurfaceImageFileformat {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "PNG" => Ok(Self::Png),
+            "OPENEXR" => Ok(Self::Openexr),
+            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintSurfaceImageFileformat: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DynamicPaintSurfaceImageFileformat {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "PNG" => Ok(Self::Png),
-            "OPENEXR" => Ok(Self::Openexr),
-            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintSurfaceImageFileformat: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a DynamicPaintSurfaceImageFileformat {

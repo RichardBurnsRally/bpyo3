@@ -20,7 +20,8 @@ pub enum CompositorNodeSeparateColorYccMode {
     Jfif,
 }
 impl CompositorNodeSeparateColorYccMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Itubt601 => "ITUBT601",
             Self::Itubt709 => "ITUBT709",
@@ -28,16 +29,27 @@ impl CompositorNodeSeparateColorYccMode {
         }
     }
 }
+impl std::fmt::Display for CompositorNodeSeparateColorYccMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CompositorNodeSeparateColorYccMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ITUBT601" => Ok(Self::Itubt601),
+            "ITUBT709" => Ok(Self::Itubt709),
+            "JFIF" => Ok(Self::Jfif),
+            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeSeparateColorYccMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for CompositorNodeSeparateColorYccMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ITUBT601" => Ok(Self::Itubt601),
-            "ITUBT709" => Ok(Self::Itubt709),
-            "JFIF" => Ok(Self::Jfif),
-            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeSeparateColorYccMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CompositorNodeSeparateColorYccMode {

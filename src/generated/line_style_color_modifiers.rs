@@ -23,7 +23,7 @@ impl<'py> LineStyleColorModifiers<'py> {
         &self,
         name: &str,
         type_: LinestyleColorModifierTypeItems,
-    ) -> PyResult<(SomeLineStyleColorModifier<'py>)>
+    ) -> PyResult<SomeLineStyleColorModifier<'py>>
     {
         let py = self.bound().py();
         let args = (

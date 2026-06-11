@@ -21,10 +21,26 @@ pub enum FluidDomainSettingsOpenvdbCacheCompressType {
     None,
 }
 impl FluidDomainSettingsOpenvdbCacheCompressType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Zip => "ZIP",
             Self::None => "NONE",
+        }
+    }
+}
+impl std::fmt::Display for FluidDomainSettingsOpenvdbCacheCompressType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FluidDomainSettingsOpenvdbCacheCompressType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ZIP" => Ok(Self::Zip),
+            "NONE" => Ok(Self::None),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsOpenvdbCacheCompressType: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsOpenvdbCacheCompressT
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ZIP" => Ok(Self::Zip),
-            "NONE" => Ok(Self::None),
-            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsOpenvdbCacheCompressType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FluidDomainSettingsOpenvdbCacheCompressType {

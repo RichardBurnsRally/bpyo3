@@ -21,10 +21,26 @@ pub enum ShaderNodeBsdfSheenDistribution {
     Microfiber,
 }
 impl ShaderNodeBsdfSheenDistribution {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Ashikhmin => "ASHIKHMIN",
             Self::Microfiber => "MICROFIBER",
+        }
+    }
+}
+impl std::fmt::Display for ShaderNodeBsdfSheenDistribution {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ShaderNodeBsdfSheenDistribution {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ASHIKHMIN" => Ok(Self::Ashikhmin),
+            "MICROFIBER" => Ok(Self::Microfiber),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeBsdfSheenDistribution: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeBsdfSheenDistribution {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ASHIKHMIN" => Ok(Self::Ashikhmin),
-            "MICROFIBER" => Ok(Self::Microfiber),
-            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeBsdfSheenDistribution: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ShaderNodeBsdfSheenDistribution {

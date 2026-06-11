@@ -23,7 +23,8 @@ pub enum View3DShadingLight {
     Flat,
 }
 impl View3DShadingLight {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Studio => "STUDIO",
             Self::Matcap => "MATCAP",
@@ -31,16 +32,27 @@ impl View3DShadingLight {
         }
     }
 }
+impl std::fmt::Display for View3DShadingLight {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for View3DShadingLight {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "STUDIO" => Ok(Self::Studio),
+            "MATCAP" => Ok(Self::Matcap),
+            "FLAT" => Ok(Self::Flat),
+            _ => Err(PyValueError::new_err(format!("invalid View3DShadingLight: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for View3DShadingLight {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "STUDIO" => Ok(Self::Studio),
-            "MATCAP" => Ok(Self::Matcap),
-            "FLAT" => Ok(Self::Flat),
-            _ => Err(PyValueError::new_err(format!("invalid View3DShadingLight: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a View3DShadingLight {

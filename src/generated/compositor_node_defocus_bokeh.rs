@@ -30,7 +30,8 @@ pub enum CompositorNodeDefocusBokeh {
     Circle,
 }
 impl CompositorNodeDefocusBokeh {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Octagon => "OCTAGON",
             Self::Heptagon => "HEPTAGON",
@@ -42,11 +43,15 @@ impl CompositorNodeDefocusBokeh {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for CompositorNodeDefocusBokeh {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for CompositorNodeDefocusBokeh {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CompositorNodeDefocusBokeh {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "OCTAGON" => Ok(Self::Octagon),
             "HEPTAGON" => Ok(Self::Heptagon),
             "HEXAGON" => Ok(Self::Hexagon),
@@ -54,8 +59,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CompositorNodeDefocusBokeh {
             "SQUARE" => Ok(Self::Square),
             "TRIANGLE" => Ok(Self::Triangle),
             "CIRCLE" => Ok(Self::Circle),
-            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeDefocusBokeh: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeDefocusBokeh: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for CompositorNodeDefocusBokeh {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CompositorNodeDefocusBokeh {

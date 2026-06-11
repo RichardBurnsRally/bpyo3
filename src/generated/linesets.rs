@@ -39,7 +39,7 @@ impl<'py> Linesets<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(FreestyleLineSet<'py>)>
+    ) -> PyResult<FreestyleLineSet<'py>>
     {
         let py = self.bound().py();
         let args = (

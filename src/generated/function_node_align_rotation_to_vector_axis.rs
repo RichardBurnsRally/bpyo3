@@ -23,7 +23,8 @@ pub enum FunctionNodeAlignRotationToVectorAxis {
     Z,
 }
 impl FunctionNodeAlignRotationToVectorAxis {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::X => "X",
             Self::Y => "Y",
@@ -31,16 +32,27 @@ impl FunctionNodeAlignRotationToVectorAxis {
         }
     }
 }
+impl std::fmt::Display for FunctionNodeAlignRotationToVectorAxis {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FunctionNodeAlignRotationToVectorAxis {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "X" => Ok(Self::X),
+            "Y" => Ok(Self::Y),
+            "Z" => Ok(Self::Z),
+            _ => Err(PyValueError::new_err(format!("invalid FunctionNodeAlignRotationToVectorAxis: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for FunctionNodeAlignRotationToVectorAxis {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "X" => Ok(Self::X),
-            "Y" => Ok(Self::Y),
-            "Z" => Ok(Self::Z),
-            _ => Err(PyValueError::new_err(format!("invalid FunctionNodeAlignRotationToVectorAxis: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FunctionNodeAlignRotationToVectorAxis {

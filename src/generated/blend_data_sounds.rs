@@ -23,7 +23,7 @@ impl<'py> BlendDataSounds<'py> {
         &self,
         filepath: &str,
         check_existing: Option<bool>,
-    ) -> PyResult<(Sound<'py>)>
+    ) -> PyResult<Sound<'py>>
     {
         let py = self.bound().py();
         let args = (

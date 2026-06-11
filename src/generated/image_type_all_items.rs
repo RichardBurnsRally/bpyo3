@@ -46,7 +46,8 @@ pub enum ImageTypeAllItems {
     Ffmpeg,
 }
 impl ImageTypeAllItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Jpeg => "JPEG",
             Self::OpenExr => "OPEN_EXR",
@@ -66,11 +67,15 @@ impl ImageTypeAllItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ImageTypeAllItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ImageTypeAllItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ImageTypeAllItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "JPEG" => Ok(Self::Jpeg),
             "OPEN_EXR" => Ok(Self::OpenExr),
             "PNG" => Ok(Self::Png),
@@ -86,8 +91,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ImageTypeAllItems {
             "TIFF" => Ok(Self::Tiff),
             "OPEN_EXR_MULTILAYER" => Ok(Self::OpenExrMultilayer),
             "FFMPEG" => Ok(Self::Ffmpeg),
-            _ => Err(PyValueError::new_err(format!("invalid ImageTypeAllItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ImageTypeAllItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ImageTypeAllItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ImageTypeAllItems {

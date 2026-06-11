@@ -31,7 +31,7 @@ impl<'py> CurveSplines<'py> {
     pub fn new(
         &self,
         type_: CurveSplinesNewType,
-    ) -> PyResult<(Spline<'py>)>
+    ) -> PyResult<Spline<'py>>
     {
         let py = self.bound().py();
         let args = (

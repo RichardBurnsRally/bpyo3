@@ -23,7 +23,8 @@ pub enum CyclesPreferencesKernelOptimizationLevel {
     Full,
 }
 impl CyclesPreferencesKernelOptimizationLevel {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Off => "OFF",
             Self::Intersect => "INTERSECT",
@@ -31,16 +32,27 @@ impl CyclesPreferencesKernelOptimizationLevel {
         }
     }
 }
+impl std::fmt::Display for CyclesPreferencesKernelOptimizationLevel {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CyclesPreferencesKernelOptimizationLevel {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "OFF" => Ok(Self::Off),
+            "INTERSECT" => Ok(Self::Intersect),
+            "FULL" => Ok(Self::Full),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesPreferencesKernelOptimizationLevel: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for CyclesPreferencesKernelOptimizationLevel {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "OFF" => Ok(Self::Off),
-            "INTERSECT" => Ok(Self::Intersect),
-            "FULL" => Ok(Self::Full),
-            _ => Err(PyValueError::new_err(format!("invalid CyclesPreferencesKernelOptimizationLevel: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CyclesPreferencesKernelOptimizationLevel {

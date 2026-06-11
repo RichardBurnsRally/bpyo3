@@ -35,7 +35,7 @@ impl<'py> StripModifiers<'py> {
         &self,
         name: &str,
         type_: StripModifierTypeItems,
-    ) -> PyResult<(SomeStripModifier<'py>)>
+    ) -> PyResult<SomeStripModifier<'py>>
     {
         let py = self.bound().py();
         let args = (

@@ -31,7 +31,8 @@ pub enum DtMixModeItems {
     Mul,
 }
 impl DtMixModeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Replace => "REPLACE",
             Self::AboveThreshold => "ABOVE_THRESHOLD",
@@ -43,11 +44,15 @@ impl DtMixModeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for DtMixModeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for DtMixModeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for DtMixModeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "REPLACE" => Ok(Self::Replace),
             "ABOVE_THRESHOLD" => Ok(Self::AboveThreshold),
             "BELOW_THRESHOLD" => Ok(Self::BelowThreshold),
@@ -55,8 +60,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DtMixModeItems {
             "ADD" => Ok(Self::Add),
             "SUB" => Ok(Self::Sub),
             "MUL" => Ok(Self::Mul),
-            _ => Err(PyValueError::new_err(format!("invalid DtMixModeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid DtMixModeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for DtMixModeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a DtMixModeItems {

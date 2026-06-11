@@ -23,7 +23,8 @@ pub enum GeometryNodeImageTextureInterpolation {
     Cubic,
 }
 impl GeometryNodeImageTextureInterpolation {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Linear => "Linear",
             Self::Closest => "Closest",
@@ -31,16 +32,27 @@ impl GeometryNodeImageTextureInterpolation {
         }
     }
 }
+impl std::fmt::Display for GeometryNodeImageTextureInterpolation {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryNodeImageTextureInterpolation {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "Linear" => Ok(Self::Linear),
+            "Closest" => Ok(Self::Closest),
+            "Cubic" => Ok(Self::Cubic),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeImageTextureInterpolation: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeImageTextureInterpolation {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "Linear" => Ok(Self::Linear),
-            "Closest" => Ok(Self::Closest),
-            "Cubic" => Ok(Self::Cubic),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeImageTextureInterpolation: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeImageTextureInterpolation {

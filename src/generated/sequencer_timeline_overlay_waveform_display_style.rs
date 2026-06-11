@@ -21,10 +21,26 @@ pub enum SequencerTimelineOverlayWaveformDisplayStyle {
     HalfWaveforms,
 }
 impl SequencerTimelineOverlayWaveformDisplayStyle {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::FullWaveforms => "FULL_WAVEFORMS",
             Self::HalfWaveforms => "HALF_WAVEFORMS",
+        }
+    }
+}
+impl std::fmt::Display for SequencerTimelineOverlayWaveformDisplayStyle {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SequencerTimelineOverlayWaveformDisplayStyle {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "FULL_WAVEFORMS" => Ok(Self::FullWaveforms),
+            "HALF_WAVEFORMS" => Ok(Self::HalfWaveforms),
+            _ => Err(PyValueError::new_err(format!("invalid SequencerTimelineOverlayWaveformDisplayStyle: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SequencerTimelineOverlayWaveformDisplayS
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "FULL_WAVEFORMS" => Ok(Self::FullWaveforms),
-            "HALF_WAVEFORMS" => Ok(Self::HalfWaveforms),
-            _ => Err(PyValueError::new_err(format!("invalid SequencerTimelineOverlayWaveformDisplayStyle: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SequencerTimelineOverlayWaveformDisplayStyle {

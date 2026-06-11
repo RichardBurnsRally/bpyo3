@@ -22,7 +22,8 @@ pub enum GeometryNodesGizmoColorItems {
     Z,
 }
 impl GeometryNodesGizmoColorItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Primary => "PRIMARY",
             Self::Secondary => "SECONDARY",
@@ -32,18 +33,29 @@ impl GeometryNodesGizmoColorItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodesGizmoColorItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for GeometryNodesGizmoColorItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryNodesGizmoColorItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "PRIMARY" => Ok(Self::Primary),
             "SECONDARY" => Ok(Self::Secondary),
             "X" => Ok(Self::X),
             "Y" => Ok(Self::Y),
             "Z" => Ok(Self::Z),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodesGizmoColorItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodesGizmoColorItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodesGizmoColorItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodesGizmoColorItems {

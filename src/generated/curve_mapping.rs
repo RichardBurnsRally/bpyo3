@@ -133,7 +133,7 @@ impl<'py> CurveMapping<'py> {
         &self,
         curve: &CurveMap<'py>,
         position: f32,
-    ) -> PyResult<(f32)>
+    ) -> PyResult<f32>
     {
         let py = self.bound().py();
         let args = (

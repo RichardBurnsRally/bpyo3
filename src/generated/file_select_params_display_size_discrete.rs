@@ -22,7 +22,8 @@ pub enum FileSelectParamsDisplaySizeDiscrete {
     Large,
 }
 impl FileSelectParamsDisplaySizeDiscrete {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Tiny => "TINY",
             Self::Small => "SMALL",
@@ -32,18 +33,29 @@ impl FileSelectParamsDisplaySizeDiscrete {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for FileSelectParamsDisplaySizeDiscrete {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for FileSelectParamsDisplaySizeDiscrete {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FileSelectParamsDisplaySizeDiscrete {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "TINY" => Ok(Self::Tiny),
             "SMALL" => Ok(Self::Small),
             "NORMAL" => Ok(Self::Normal),
             "BIG" => Ok(Self::Big),
             "LARGE" => Ok(Self::Large),
-            _ => Err(PyValueError::new_err(format!("invalid FileSelectParamsDisplaySizeDiscrete: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid FileSelectParamsDisplaySizeDiscrete: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for FileSelectParamsDisplaySizeDiscrete {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FileSelectParamsDisplaySizeDiscrete {

@@ -21,10 +21,26 @@ pub enum KeyingFlagItems {
     InsertkeyVisual,
 }
 impl KeyingFlagItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::InsertkeyNeeded => "INSERTKEY_NEEDED",
             Self::InsertkeyVisual => "INSERTKEY_VISUAL",
+        }
+    }
+}
+impl std::fmt::Display for KeyingFlagItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for KeyingFlagItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "INSERTKEY_NEEDED" => Ok(Self::InsertkeyNeeded),
+            "INSERTKEY_VISUAL" => Ok(Self::InsertkeyVisual),
+            _ => Err(PyValueError::new_err(format!("invalid KeyingFlagItems: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for KeyingFlagItems {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "INSERTKEY_NEEDED" => Ok(Self::InsertkeyNeeded),
-            "INSERTKEY_VISUAL" => Ok(Self::InsertkeyVisual),
-            _ => Err(PyValueError::new_err(format!("invalid KeyingFlagItems: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a KeyingFlagItems {

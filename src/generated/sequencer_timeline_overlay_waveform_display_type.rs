@@ -23,7 +23,8 @@ pub enum SequencerTimelineOverlayWaveformDisplayType {
     NoWaveforms,
 }
 impl SequencerTimelineOverlayWaveformDisplayType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::AllWaveforms => "ALL_WAVEFORMS",
             Self::DefaultWaveforms => "DEFAULT_WAVEFORMS",
@@ -31,16 +32,27 @@ impl SequencerTimelineOverlayWaveformDisplayType {
         }
     }
 }
+impl std::fmt::Display for SequencerTimelineOverlayWaveformDisplayType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SequencerTimelineOverlayWaveformDisplayType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ALL_WAVEFORMS" => Ok(Self::AllWaveforms),
+            "DEFAULT_WAVEFORMS" => Ok(Self::DefaultWaveforms),
+            "NO_WAVEFORMS" => Ok(Self::NoWaveforms),
+            _ => Err(PyValueError::new_err(format!("invalid SequencerTimelineOverlayWaveformDisplayType: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for SequencerTimelineOverlayWaveformDisplayType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ALL_WAVEFORMS" => Ok(Self::AllWaveforms),
-            "DEFAULT_WAVEFORMS" => Ok(Self::DefaultWaveforms),
-            "NO_WAVEFORMS" => Ok(Self::NoWaveforms),
-            _ => Err(PyValueError::new_err(format!("invalid SequencerTimelineOverlayWaveformDisplayType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SequencerTimelineOverlayWaveformDisplayType {

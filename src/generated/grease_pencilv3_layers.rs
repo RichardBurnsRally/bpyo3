@@ -33,7 +33,7 @@ impl<'py> GreasePencilv3Layers<'py> {
         name: &str,
         set_active: Option<bool>,
         layer_group: Option<&GreasePencilLayerGroup<'py>>,
-    ) -> PyResult<(GreasePencilLayer<'py>)>
+    ) -> PyResult<GreasePencilLayer<'py>>
     {
         let py = self.bound().py();
         let args = (

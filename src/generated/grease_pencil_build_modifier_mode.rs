@@ -23,7 +23,8 @@ pub enum GreasePencilBuildModifierMode {
     Additive,
 }
 impl GreasePencilBuildModifierMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Sequential => "SEQUENTIAL",
             Self::Concurrent => "CONCURRENT",
@@ -31,16 +32,27 @@ impl GreasePencilBuildModifierMode {
         }
     }
 }
+impl std::fmt::Display for GreasePencilBuildModifierMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GreasePencilBuildModifierMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "SEQUENTIAL" => Ok(Self::Sequential),
+            "CONCURRENT" => Ok(Self::Concurrent),
+            "ADDITIVE" => Ok(Self::Additive),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilBuildModifierMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilBuildModifierMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "SEQUENTIAL" => Ok(Self::Sequential),
-            "CONCURRENT" => Ok(Self::Concurrent),
-            "ADDITIVE" => Ok(Self::Additive),
-            _ => Err(PyValueError::new_err(format!("invalid GreasePencilBuildModifierMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GreasePencilBuildModifierMode {

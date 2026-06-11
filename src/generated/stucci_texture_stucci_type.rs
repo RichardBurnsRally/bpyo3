@@ -23,7 +23,8 @@ pub enum StucciTextureStucciType {
     WallOut,
 }
 impl StucciTextureStucciType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Plastic => "PLASTIC",
             Self::WallIn => "WALL_IN",
@@ -31,16 +32,27 @@ impl StucciTextureStucciType {
         }
     }
 }
+impl std::fmt::Display for StucciTextureStucciType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for StucciTextureStucciType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "PLASTIC" => Ok(Self::Plastic),
+            "WALL_IN" => Ok(Self::WallIn),
+            "WALL_OUT" => Ok(Self::WallOut),
+            _ => Err(PyValueError::new_err(format!("invalid StucciTextureStucciType: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for StucciTextureStucciType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "PLASTIC" => Ok(Self::Plastic),
-            "WALL_IN" => Ok(Self::WallIn),
-            "WALL_OUT" => Ok(Self::WallOut),
-            _ => Err(PyValueError::new_err(format!("invalid StucciTextureStucciType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a StucciTextureStucciType {

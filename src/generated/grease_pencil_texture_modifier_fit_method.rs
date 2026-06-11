@@ -21,10 +21,26 @@ pub enum GreasePencilTextureModifierFitMethod {
     FitStroke,
 }
 impl GreasePencilTextureModifierFitMethod {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::ConstantLength => "CONSTANT_LENGTH",
             Self::FitStroke => "FIT_STROKE",
+        }
+    }
+}
+impl std::fmt::Display for GreasePencilTextureModifierFitMethod {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GreasePencilTextureModifierFitMethod {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "CONSTANT_LENGTH" => Ok(Self::ConstantLength),
+            "FIT_STROKE" => Ok(Self::FitStroke),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilTextureModifierFitMethod: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilTextureModifierFitMethod {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "CONSTANT_LENGTH" => Ok(Self::ConstantLength),
-            "FIT_STROKE" => Ok(Self::FitStroke),
-            _ => Err(PyValueError::new_err(format!("invalid GreasePencilTextureModifierFitMethod: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GreasePencilTextureModifierFitMethod {

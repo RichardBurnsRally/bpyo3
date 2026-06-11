@@ -19,10 +19,26 @@ pub enum SpaceView3DStereo3DEye {
     RightEye,
 }
 impl SpaceView3DStereo3DEye {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::LeftEye => "LEFT_EYE",
             Self::RightEye => "RIGHT_EYE",
+        }
+    }
+}
+impl std::fmt::Display for SpaceView3DStereo3DEye {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SpaceView3DStereo3DEye {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "LEFT_EYE" => Ok(Self::LeftEye),
+            "RIGHT_EYE" => Ok(Self::RightEye),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceView3DStereo3DEye: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceView3DStereo3DEye {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "LEFT_EYE" => Ok(Self::LeftEye),
-            "RIGHT_EYE" => Ok(Self::RightEye),
-            _ => Err(PyValueError::new_err(format!("invalid SpaceView3DStereo3DEye: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SpaceView3DStereo3DEye {

@@ -20,7 +20,8 @@ pub enum FieldSettingsFalloffType {
     Tube,
 }
 impl FieldSettingsFalloffType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Cone => "CONE",
             Self::Sphere => "SPHERE",
@@ -28,16 +29,27 @@ impl FieldSettingsFalloffType {
         }
     }
 }
+impl std::fmt::Display for FieldSettingsFalloffType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FieldSettingsFalloffType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "CONE" => Ok(Self::Cone),
+            "SPHERE" => Ok(Self::Sphere),
+            "TUBE" => Ok(Self::Tube),
+            _ => Err(PyValueError::new_err(format!("invalid FieldSettingsFalloffType: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for FieldSettingsFalloffType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "CONE" => Ok(Self::Cone),
-            "SPHERE" => Ok(Self::Sphere),
-            "TUBE" => Ok(Self::Tube),
-            _ => Err(PyValueError::new_err(format!("invalid FieldSettingsFalloffType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FieldSettingsFalloffType {

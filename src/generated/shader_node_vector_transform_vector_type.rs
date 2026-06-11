@@ -23,7 +23,8 @@ pub enum ShaderNodeVectorTransformVectorType {
     Normal,
 }
 impl ShaderNodeVectorTransformVectorType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Point => "POINT",
             Self::Vector => "VECTOR",
@@ -31,16 +32,27 @@ impl ShaderNodeVectorTransformVectorType {
         }
     }
 }
+impl std::fmt::Display for ShaderNodeVectorTransformVectorType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ShaderNodeVectorTransformVectorType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "POINT" => Ok(Self::Point),
+            "VECTOR" => Ok(Self::Vector),
+            "NORMAL" => Ok(Self::Normal),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeVectorTransformVectorType: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeVectorTransformVectorType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "POINT" => Ok(Self::Point),
-            "VECTOR" => Ok(Self::Vector),
-            "NORMAL" => Ok(Self::Normal),
-            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeVectorTransformVectorType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ShaderNodeVectorTransformVectorType {

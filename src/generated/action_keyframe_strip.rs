@@ -27,7 +27,7 @@ impl<'py> ActionKeyframeStrip<'py> {
         &self,
         slot: &ActionSlot<'py>,
         ensure: Option<bool>,
-    ) -> PyResult<(ActionChannelbag<'py>)>
+    ) -> PyResult<ActionChannelbag<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -48,7 +48,7 @@ impl<'py> ActionKeyframeStrip<'py> {
         array_index: i32,
         value: f32,
         time: f32,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (

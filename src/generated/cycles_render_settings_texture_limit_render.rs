@@ -33,7 +33,8 @@ pub enum CyclesRenderSettingsTextureLimitRender {
     N8192,
 }
 impl CyclesRenderSettingsTextureLimitRender {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Off => "OFF",
             Self::N128 => "128",
@@ -46,11 +47,15 @@ impl CyclesRenderSettingsTextureLimitRender {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsTextureLimitRender {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for CyclesRenderSettingsTextureLimitRender {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CyclesRenderSettingsTextureLimitRender {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "OFF" => Ok(Self::Off),
             "128" => Ok(Self::N128),
             "256" => Ok(Self::N256),
@@ -59,8 +64,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsTextureLimitRender {
             "2048" => Ok(Self::N2048),
             "4096" => Ok(Self::N4096),
             "8192" => Ok(Self::N8192),
-            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsTextureLimitRender: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsTextureLimitRender: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsTextureLimitRender {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CyclesRenderSettingsTextureLimitRender {

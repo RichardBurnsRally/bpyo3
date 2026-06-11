@@ -25,7 +25,8 @@ pub enum NlaStripType {
     Sound,
 }
 impl NlaStripType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Clip => "CLIP",
             Self::Transition => "TRANSITION",
@@ -34,17 +35,28 @@ impl NlaStripType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for NlaStripType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for NlaStripType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for NlaStripType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "CLIP" => Ok(Self::Clip),
             "TRANSITION" => Ok(Self::Transition),
             "META" => Ok(Self::Meta),
             "SOUND" => Ok(Self::Sound),
-            _ => Err(PyValueError::new_err(format!("invalid NlaStripType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid NlaStripType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for NlaStripType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a NlaStripType {

@@ -21,10 +21,26 @@ pub enum GeometryNodeMergeLayersMode {
     MergeById,
 }
 impl GeometryNodeMergeLayersMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::MergeByName => "MERGE_BY_NAME",
             Self::MergeById => "MERGE_BY_ID",
+        }
+    }
+}
+impl std::fmt::Display for GeometryNodeMergeLayersMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryNodeMergeLayersMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "MERGE_BY_NAME" => Ok(Self::MergeByName),
+            "MERGE_BY_ID" => Ok(Self::MergeById),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeMergeLayersMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeMergeLayersMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "MERGE_BY_NAME" => Ok(Self::MergeByName),
-            "MERGE_BY_ID" => Ok(Self::MergeById),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeMergeLayersMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeMergeLayersMode {

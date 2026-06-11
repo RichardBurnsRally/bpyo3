@@ -27,7 +27,8 @@ pub enum FluidDomainSettingsSndparticleCombinedExport {
     SprayFoamBubbles,
 }
 impl FluidDomainSettingsSndparticleCombinedExport {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Off => "OFF",
             Self::SprayFoam => "SPRAY_FOAM",
@@ -37,18 +38,29 @@ impl FluidDomainSettingsSndparticleCombinedExport {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsSndparticleCombinedExport {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for FluidDomainSettingsSndparticleCombinedExport {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FluidDomainSettingsSndparticleCombinedExport {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "OFF" => Ok(Self::Off),
             "SPRAY_FOAM" => Ok(Self::SprayFoam),
             "SPRAY_BUBBLES" => Ok(Self::SprayBubbles),
             "FOAM_BUBBLES" => Ok(Self::FoamBubbles),
             "SPRAY_FOAM_BUBBLES" => Ok(Self::SprayFoamBubbles),
-            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsSndparticleCombinedExport: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsSndparticleCombinedExport: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsSndparticleCombinedExport {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FluidDomainSettingsSndparticleCombinedExport {

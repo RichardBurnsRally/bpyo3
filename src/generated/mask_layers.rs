@@ -31,7 +31,7 @@ impl<'py> MaskLayers<'py> {
     pub fn new(
         &self,
         name: Option<&str>,
-    ) -> PyResult<(MaskLayer<'py>)>
+    ) -> PyResult<MaskLayer<'py>>
     {
         let py = self.bound().py();
         let args = (

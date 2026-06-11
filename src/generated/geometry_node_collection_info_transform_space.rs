@@ -21,10 +21,26 @@ pub enum GeometryNodeCollectionInfoTransformSpace {
     Relative,
 }
 impl GeometryNodeCollectionInfoTransformSpace {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Original => "ORIGINAL",
             Self::Relative => "RELATIVE",
+        }
+    }
+}
+impl std::fmt::Display for GeometryNodeCollectionInfoTransformSpace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryNodeCollectionInfoTransformSpace {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ORIGINAL" => Ok(Self::Original),
+            "RELATIVE" => Ok(Self::Relative),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeCollectionInfoTransformSpace: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeCollectionInfoTransformSpace
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ORIGINAL" => Ok(Self::Original),
-            "RELATIVE" => Ok(Self::Relative),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeCollectionInfoTransformSpace: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeCollectionInfoTransformSpace {

@@ -20,7 +20,8 @@ pub enum RBRMaterialPickerHardness {
     Soft,
 }
 impl RBRMaterialPickerHardness {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Hard => "HARD",
             Self::Medium => "MEDIUM",
@@ -28,16 +29,27 @@ impl RBRMaterialPickerHardness {
         }
     }
 }
+impl std::fmt::Display for RBRMaterialPickerHardness {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RBRMaterialPickerHardness {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "HARD" => Ok(Self::Hard),
+            "MEDIUM" => Ok(Self::Medium),
+            "SOFT" => Ok(Self::Soft),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerHardness: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerHardness {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "HARD" => Ok(Self::Hard),
-            "MEDIUM" => Ok(Self::Medium),
-            "SOFT" => Ok(Self::Soft),
-            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerHardness: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RBRMaterialPickerHardness {

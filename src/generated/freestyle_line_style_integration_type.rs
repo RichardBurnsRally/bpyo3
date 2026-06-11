@@ -27,7 +27,8 @@ pub enum FreestyleLineStyleIntegrationType {
     Last,
 }
 impl FreestyleLineStyleIntegrationType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Mean => "MEAN",
             Self::Min => "MIN",
@@ -37,18 +38,29 @@ impl FreestyleLineStyleIntegrationType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleLineStyleIntegrationType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for FreestyleLineStyleIntegrationType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FreestyleLineStyleIntegrationType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "MEAN" => Ok(Self::Mean),
             "MIN" => Ok(Self::Min),
             "MAX" => Ok(Self::Max),
             "FIRST" => Ok(Self::First),
             "LAST" => Ok(Self::Last),
-            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineStyleIntegrationType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineStyleIntegrationType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleLineStyleIntegrationType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FreestyleLineStyleIntegrationType {

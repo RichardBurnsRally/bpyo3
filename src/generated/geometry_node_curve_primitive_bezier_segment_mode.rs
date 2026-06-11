@@ -21,10 +21,26 @@ pub enum GeometryNodeCurvePrimitiveBezierSegmentMode {
     Offset,
 }
 impl GeometryNodeCurvePrimitiveBezierSegmentMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Position => "POSITION",
             Self::Offset => "OFFSET",
+        }
+    }
+}
+impl std::fmt::Display for GeometryNodeCurvePrimitiveBezierSegmentMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryNodeCurvePrimitiveBezierSegmentMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "POSITION" => Ok(Self::Position),
+            "OFFSET" => Ok(Self::Offset),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeCurvePrimitiveBezierSegmentMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeCurvePrimitiveBezierSegmentM
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "POSITION" => Ok(Self::Position),
-            "OFFSET" => Ok(Self::Offset),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeCurvePrimitiveBezierSegmentMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeCurvePrimitiveBezierSegmentMode {

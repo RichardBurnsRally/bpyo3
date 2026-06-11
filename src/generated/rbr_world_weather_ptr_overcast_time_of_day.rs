@@ -23,7 +23,8 @@ pub enum RBRWorldWeatherPtrOvercastTimeOfDay {
     Evening,
 }
 impl RBRWorldWeatherPtrOvercastTimeOfDay {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Morning => "MORNING",
             Self::Noon => "NOON",
@@ -31,16 +32,27 @@ impl RBRWorldWeatherPtrOvercastTimeOfDay {
         }
     }
 }
+impl std::fmt::Display for RBRWorldWeatherPtrOvercastTimeOfDay {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RBRWorldWeatherPtrOvercastTimeOfDay {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "MORNING" => Ok(Self::Morning),
+            "NOON" => Ok(Self::Noon),
+            "EVENING" => Ok(Self::Evening),
+            _ => Err(PyValueError::new_err(format!("invalid RBRWorldWeatherPtrOvercastTimeOfDay: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for RBRWorldWeatherPtrOvercastTimeOfDay {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "MORNING" => Ok(Self::Morning),
-            "NOON" => Ok(Self::Noon),
-            "EVENING" => Ok(Self::Evening),
-            _ => Err(PyValueError::new_err(format!("invalid RBRWorldWeatherPtrOvercastTimeOfDay: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RBRWorldWeatherPtrOvercastTimeOfDay {

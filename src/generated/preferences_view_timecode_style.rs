@@ -27,7 +27,8 @@ pub enum PreferencesViewTimecodeStyle {
     SecondsOnly,
 }
 impl PreferencesViewTimecodeStyle {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Minimal => "MINIMAL",
             Self::Smpte => "SMPTE",
@@ -37,18 +38,29 @@ impl PreferencesViewTimecodeStyle {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesViewTimecodeStyle {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for PreferencesViewTimecodeStyle {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for PreferencesViewTimecodeStyle {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "MINIMAL" => Ok(Self::Minimal),
             "SMPTE" => Ok(Self::Smpte),
             "SMPTE_COMPACT" => Ok(Self::SmpteCompact),
             "MILLISECONDS" => Ok(Self::Milliseconds),
             "SECONDS_ONLY" => Ok(Self::SecondsOnly),
-            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewTimecodeStyle: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewTimecodeStyle: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesViewTimecodeStyle {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a PreferencesViewTimecodeStyle {

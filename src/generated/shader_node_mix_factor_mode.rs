@@ -21,10 +21,26 @@ pub enum ShaderNodeMixFactorMode {
     NonUniform,
 }
 impl ShaderNodeMixFactorMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Uniform => "UNIFORM",
             Self::NonUniform => "NON_UNIFORM",
+        }
+    }
+}
+impl std::fmt::Display for ShaderNodeMixFactorMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ShaderNodeMixFactorMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "UNIFORM" => Ok(Self::Uniform),
+            "NON_UNIFORM" => Ok(Self::NonUniform),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeMixFactorMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeMixFactorMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "UNIFORM" => Ok(Self::Uniform),
-            "NON_UNIFORM" => Ok(Self::NonUniform),
-            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeMixFactorMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ShaderNodeMixFactorMode {

@@ -21,7 +21,7 @@ impl<'py> ArmatureConstraintTargets<'py> {
     /// Add a new target to the constraint.
     pub fn new(
         &self,
-    ) -> PyResult<(ConstraintTargetBone<'py>)>
+    ) -> PyResult<ConstraintTargetBone<'py>>
     {
         let py = self.bound().py();
         let args = (

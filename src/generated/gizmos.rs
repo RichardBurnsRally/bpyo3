@@ -22,7 +22,7 @@ impl<'py> Gizmos<'py> {
     pub fn new(
         &self,
         type_: &str,
-    ) -> PyResult<(Gizmo<'py>)>
+    ) -> PyResult<Gizmo<'py>>
     {
         let py = self.bound().py();
         let args = (

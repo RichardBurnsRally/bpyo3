@@ -23,7 +23,7 @@ impl<'py> NodeGeometryForeachGeometryElementGenerationItems<'py> {
         &self,
         socket_type: NodeSocketDataTypeItems,
         name: &str,
-    ) -> PyResult<(ForeachGeometryElementGenerationItem<'py>)>
+    ) -> PyResult<ForeachGeometryElementGenerationItem<'py>>
     {
         let py = self.bound().py();
         let args = (

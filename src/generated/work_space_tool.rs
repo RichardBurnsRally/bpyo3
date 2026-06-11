@@ -197,7 +197,7 @@ impl<'py> WorkSpaceTool<'py> {
     pub fn operator_properties(
         &self,
         operator: &str,
-    ) -> PyResult<(OperatorProperties<'py>)>
+    ) -> PyResult<OperatorProperties<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -210,7 +210,7 @@ impl<'py> WorkSpaceTool<'py> {
     pub fn gizmo_group_properties(
         &self,
         group: &str,
-    ) -> PyResult<(GizmoGroupProperties<'py>)>
+    ) -> PyResult<GizmoGroupProperties<'py>>
     {
         let py = self.bound().py();
         let args = (

@@ -21,10 +21,26 @@ pub enum GeometryNodeToolSetSelectionSelectionType {
     Float,
 }
 impl GeometryNodeToolSetSelectionSelectionType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Boolean => "BOOLEAN",
             Self::Float => "FLOAT",
+        }
+    }
+}
+impl std::fmt::Display for GeometryNodeToolSetSelectionSelectionType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryNodeToolSetSelectionSelectionType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "BOOLEAN" => Ok(Self::Boolean),
+            "FLOAT" => Ok(Self::Float),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeToolSetSelectionSelectionType: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeToolSetSelectionSelectionTyp
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "BOOLEAN" => Ok(Self::Boolean),
-            "FLOAT" => Ok(Self::Float),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeToolSetSelectionSelectionType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeToolSetSelectionSelectionType {

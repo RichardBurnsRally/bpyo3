@@ -45,7 +45,7 @@ pub trait IsNodeSocketStandard<'py>: IsNodeSocket<'py> {
         &self,
         context: &Context<'py>,
         node: &T0,
-    ) -> PyResult<([f32; 4])>
+    ) -> PyResult<[f32; 4]>
     where
         T0: IsNode<'py>,
     {

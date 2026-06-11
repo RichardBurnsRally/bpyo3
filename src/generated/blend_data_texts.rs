@@ -22,7 +22,7 @@ impl<'py> BlendDataTexts<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(Text<'py>)>
+    ) -> PyResult<Text<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -62,7 +62,7 @@ impl<'py> BlendDataTexts<'py> {
         &self,
         filepath: &str,
         internal: Option<bool>,
-    ) -> PyResult<(Text<'py>)>
+    ) -> PyResult<Text<'py>>
     {
         let py = self.bound().py();
         let args = (

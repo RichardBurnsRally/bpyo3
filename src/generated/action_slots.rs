@@ -32,7 +32,7 @@ impl<'py> ActionSlots<'py> {
         &self,
         id_type: IdTypeItems,
         name: &str,
-    ) -> PyResult<(ActionSlot<'py>)>
+    ) -> PyResult<ActionSlot<'py>>
     {
         let py = self.bound().py();
         let args = (

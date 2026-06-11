@@ -26,7 +26,8 @@ pub enum StripModifierTypeItems {
     SoundEqualizer,
 }
 impl StripModifierTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::BrightContrast => "BRIGHT_CONTRAST",
             Self::ColorBalance => "COLOR_BALANCE",
@@ -40,11 +41,15 @@ impl StripModifierTypeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for StripModifierTypeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for StripModifierTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for StripModifierTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "BRIGHT_CONTRAST" => Ok(Self::BrightContrast),
             "COLOR_BALANCE" => Ok(Self::ColorBalance),
             "COMPOSITOR" => Ok(Self::Compositor),
@@ -54,8 +59,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StripModifierTypeItems {
             "TONEMAP" => Ok(Self::Tonemap),
             "WHITE_BALANCE" => Ok(Self::WhiteBalance),
             "SOUND_EQUALIZER" => Ok(Self::SoundEqualizer),
-            _ => Err(PyValueError::new_err(format!("invalid StripModifierTypeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid StripModifierTypeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for StripModifierTypeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a StripModifierTypeItems {

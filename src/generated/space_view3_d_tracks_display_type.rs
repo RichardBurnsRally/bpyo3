@@ -24,7 +24,8 @@ pub enum SpaceView3DTracksDisplayType {
     Cone,
 }
 impl SpaceView3DTracksDisplayType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::PlainAxes => "PLAIN_AXES",
             Self::Arrows => "ARROWS",
@@ -36,11 +37,15 @@ impl SpaceView3DTracksDisplayType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for SpaceView3DTracksDisplayType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for SpaceView3DTracksDisplayType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SpaceView3DTracksDisplayType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "PLAIN_AXES" => Ok(Self::PlainAxes),
             "ARROWS" => Ok(Self::Arrows),
             "SINGLE_ARROW" => Ok(Self::SingleArrow),
@@ -48,8 +53,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceView3DTracksDisplayType {
             "CUBE" => Ok(Self::Cube),
             "SPHERE" => Ok(Self::Sphere),
             "CONE" => Ok(Self::Cone),
-            _ => Err(PyValueError::new_err(format!("invalid SpaceView3DTracksDisplayType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceView3DTracksDisplayType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for SpaceView3DTracksDisplayType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SpaceView3DTracksDisplayType {

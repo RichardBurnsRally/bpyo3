@@ -22,7 +22,7 @@ impl<'py> BlendDataParticles<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(ParticleSettings<'py>)>
+    ) -> PyResult<ParticleSettings<'py>>
     {
         let py = self.bound().py();
         let args = (

@@ -23,7 +23,8 @@ pub enum CyclesRenderSettingsPreviewDenoisingInputPasses {
     RgbAlbedoNormal,
 }
 impl CyclesRenderSettingsPreviewDenoisingInputPasses {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Rgb => "RGB",
             Self::RgbAlbedo => "RGB_ALBEDO",
@@ -31,16 +32,27 @@ impl CyclesRenderSettingsPreviewDenoisingInputPasses {
         }
     }
 }
+impl std::fmt::Display for CyclesRenderSettingsPreviewDenoisingInputPasses {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CyclesRenderSettingsPreviewDenoisingInputPasses {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "RGB" => Ok(Self::Rgb),
+            "RGB_ALBEDO" => Ok(Self::RgbAlbedo),
+            "RGB_ALBEDO_NORMAL" => Ok(Self::RgbAlbedoNormal),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsPreviewDenoisingInputPasses: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsPreviewDenoisingInputPasses {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "RGB" => Ok(Self::Rgb),
-            "RGB_ALBEDO" => Ok(Self::RgbAlbedo),
-            "RGB_ALBEDO_NORMAL" => Ok(Self::RgbAlbedoNormal),
-            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsPreviewDenoisingInputPasses: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CyclesRenderSettingsPreviewDenoisingInputPasses {

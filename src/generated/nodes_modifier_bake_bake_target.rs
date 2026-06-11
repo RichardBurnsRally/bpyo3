@@ -23,7 +23,8 @@ pub enum NodesModifierBakeBakeTarget {
     Disk,
 }
 impl NodesModifierBakeBakeTarget {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Inherit => "INHERIT",
             Self::Packed => "PACKED",
@@ -31,16 +32,27 @@ impl NodesModifierBakeBakeTarget {
         }
     }
 }
+impl std::fmt::Display for NodesModifierBakeBakeTarget {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for NodesModifierBakeBakeTarget {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "INHERIT" => Ok(Self::Inherit),
+            "PACKED" => Ok(Self::Packed),
+            "DISK" => Ok(Self::Disk),
+            _ => Err(PyValueError::new_err(format!("invalid NodesModifierBakeBakeTarget: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for NodesModifierBakeBakeTarget {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "INHERIT" => Ok(Self::Inherit),
-            "PACKED" => Ok(Self::Packed),
-            "DISK" => Ok(Self::Disk),
-            _ => Err(PyValueError::new_err(format!("invalid NodesModifierBakeBakeTarget: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a NodesModifierBakeBakeTarget {

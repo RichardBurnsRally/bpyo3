@@ -21,10 +21,26 @@ pub enum ArmaturePosePosition {
     Rest,
 }
 impl ArmaturePosePosition {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Pose => "POSE",
             Self::Rest => "REST",
+        }
+    }
+}
+impl std::fmt::Display for ArmaturePosePosition {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ArmaturePosePosition {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "POSE" => Ok(Self::Pose),
+            "REST" => Ok(Self::Rest),
+            _ => Err(PyValueError::new_err(format!("invalid ArmaturePosePosition: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ArmaturePosePosition {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "POSE" => Ok(Self::Pose),
-            "REST" => Ok(Self::Rest),
-            _ => Err(PyValueError::new_err(format!("invalid ArmaturePosePosition: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ArmaturePosePosition {

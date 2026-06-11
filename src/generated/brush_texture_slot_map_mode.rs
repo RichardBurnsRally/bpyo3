@@ -23,7 +23,8 @@ pub enum BrushTextureSlotMapMode {
     Stencil,
 }
 impl BrushTextureSlotMapMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::ViewPlane => "VIEW_PLANE",
             Self::AreaPlane => "AREA_PLANE",
@@ -34,19 +35,30 @@ impl BrushTextureSlotMapMode {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for BrushTextureSlotMapMode {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for BrushTextureSlotMapMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BrushTextureSlotMapMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "VIEW_PLANE" => Ok(Self::ViewPlane),
             "AREA_PLANE" => Ok(Self::AreaPlane),
             "TILED" => Ok(Self::Tiled),
             "3D" => Ok(Self::N3D),
             "RANDOM" => Ok(Self::Random),
             "STENCIL" => Ok(Self::Stencil),
-            _ => Err(PyValueError::new_err(format!("invalid BrushTextureSlotMapMode: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid BrushTextureSlotMapMode: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for BrushTextureSlotMapMode {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BrushTextureSlotMapMode {

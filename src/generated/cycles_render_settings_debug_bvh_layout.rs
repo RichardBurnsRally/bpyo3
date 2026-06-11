@@ -19,10 +19,26 @@ pub enum CyclesRenderSettingsDebugBvhLayout {
     Embree,
 }
 impl CyclesRenderSettingsDebugBvhLayout {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Bvh2 => "BVH2",
             Self::Embree => "EMBREE",
+        }
+    }
+}
+impl std::fmt::Display for CyclesRenderSettingsDebugBvhLayout {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CyclesRenderSettingsDebugBvhLayout {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "BVH2" => Ok(Self::Bvh2),
+            "EMBREE" => Ok(Self::Embree),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsDebugBvhLayout: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsDebugBvhLayout {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "BVH2" => Ok(Self::Bvh2),
-            "EMBREE" => Ok(Self::Embree),
-            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsDebugBvhLayout: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CyclesRenderSettingsDebugBvhLayout {

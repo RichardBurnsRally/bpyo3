@@ -31,7 +31,8 @@ pub enum ParticleEditTool {
     Weight,
 }
 impl ParticleEditTool {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Comb => "COMB",
             Self::Smooth => "SMOOTH",
@@ -43,11 +44,15 @@ impl ParticleEditTool {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ParticleEditTool {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ParticleEditTool {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ParticleEditTool {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "COMB" => Ok(Self::Comb),
             "SMOOTH" => Ok(Self::Smooth),
             "ADD" => Ok(Self::Add),
@@ -55,8 +60,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleEditTool {
             "PUFF" => Ok(Self::Puff),
             "CUT" => Ok(Self::Cut),
             "WEIGHT" => Ok(Self::Weight),
-            _ => Err(PyValueError::new_err(format!("invalid ParticleEditTool: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleEditTool: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ParticleEditTool {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ParticleEditTool {

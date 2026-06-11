@@ -43,7 +43,7 @@ impl<'py> RenderViews<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(SceneRenderView<'py>)>
+    ) -> PyResult<SceneRenderView<'py>>
     {
         let py = self.bound().py();
         let args = (

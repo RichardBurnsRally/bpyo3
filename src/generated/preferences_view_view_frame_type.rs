@@ -20,7 +20,8 @@ pub enum PreferencesViewViewFrameType {
     Keyframes,
 }
 impl PreferencesViewViewFrameType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::KeepRange => "KEEP_RANGE",
             Self::Seconds => "SECONDS",
@@ -28,16 +29,27 @@ impl PreferencesViewViewFrameType {
         }
     }
 }
+impl std::fmt::Display for PreferencesViewViewFrameType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for PreferencesViewViewFrameType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "KEEP_RANGE" => Ok(Self::KeepRange),
+            "SECONDS" => Ok(Self::Seconds),
+            "KEYFRAMES" => Ok(Self::Keyframes),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewViewFrameType: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesViewViewFrameType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "KEEP_RANGE" => Ok(Self::KeepRange),
-            "SECONDS" => Ok(Self::Seconds),
-            "KEYFRAMES" => Ok(Self::Keyframes),
-            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewViewFrameType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a PreferencesViewViewFrameType {

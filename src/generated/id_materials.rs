@@ -35,7 +35,7 @@ impl<'py> IDMaterials<'py> {
     pub fn pop(
         &self,
         index: Option<i32>,
-    ) -> PyResult<(Material<'py>)>
+    ) -> PyResult<Material<'py>>
     {
         let py = self.bound().py();
         let args = (

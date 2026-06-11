@@ -27,7 +27,8 @@ pub enum CollectionColorItems {
     Color08,
 }
 impl CollectionColorItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::None => "NONE",
             Self::Color01 => "COLOR_01",
@@ -41,11 +42,15 @@ impl CollectionColorItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for CollectionColorItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for CollectionColorItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CollectionColorItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "NONE" => Ok(Self::None),
             "COLOR_01" => Ok(Self::Color01),
             "COLOR_02" => Ok(Self::Color02),
@@ -55,8 +60,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CollectionColorItems {
             "COLOR_06" => Ok(Self::Color06),
             "COLOR_07" => Ok(Self::Color07),
             "COLOR_08" => Ok(Self::Color08),
-            _ => Err(PyValueError::new_err(format!("invalid CollectionColorItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid CollectionColorItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for CollectionColorItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CollectionColorItems {

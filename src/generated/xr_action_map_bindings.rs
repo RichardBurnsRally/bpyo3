@@ -23,7 +23,7 @@ impl<'py> XrActionMapBindings<'py> {
         &self,
         name: &str,
         replace_existing: bool,
-    ) -> PyResult<(XrActionMapBinding<'py>)>
+    ) -> PyResult<XrActionMapBinding<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -37,7 +37,7 @@ impl<'py> XrActionMapBindings<'py> {
     pub fn new_from_binding(
         &self,
         binding: &XrActionMapBinding<'py>,
-    ) -> PyResult<(XrActionMapBinding<'py>)>
+    ) -> PyResult<XrActionMapBinding<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -63,7 +63,7 @@ impl<'py> XrActionMapBindings<'py> {
     pub fn find(
         &self,
         name: &str,
-    ) -> PyResult<(XrActionMapBinding<'py>)>
+    ) -> PyResult<XrActionMapBinding<'py>>
     {
         let py = self.bound().py();
         let args = (

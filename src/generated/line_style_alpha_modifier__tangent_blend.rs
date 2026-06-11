@@ -25,7 +25,8 @@ pub enum LineStyleAlphaModifier_TangentBlend {
     Maximum,
 }
 impl LineStyleAlphaModifier_TangentBlend {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Mix => "MIX",
             Self::Add => "ADD",
@@ -38,11 +39,15 @@ impl LineStyleAlphaModifier_TangentBlend {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleAlphaModifier_TangentBlend {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for LineStyleAlphaModifier_TangentBlend {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for LineStyleAlphaModifier_TangentBlend {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "MIX" => Ok(Self::Mix),
             "ADD" => Ok(Self::Add),
             "SUBTRACT" => Ok(Self::Subtract),
@@ -51,8 +56,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleAlphaModifier_TangentBlend {
             "DIFFERENCE" => Ok(Self::Difference),
             "MINIMUM" => Ok(Self::Minimum),
             "MAXIMUM" => Ok(Self::Maximum),
-            _ => Err(PyValueError::new_err(format!("invalid LineStyleAlphaModifier_TangentBlend: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleAlphaModifier_TangentBlend: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleAlphaModifier_TangentBlend {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a LineStyleAlphaModifier_TangentBlend {

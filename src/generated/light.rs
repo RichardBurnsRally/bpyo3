@@ -485,7 +485,7 @@ pub trait IsLight<'py>: IsID<'py> {
     fn area(
         &self,
         matrix_world: Option<[[f32; 4]; 4]>,
-    ) -> PyResult<(f32)>
+    ) -> PyResult<f32>
     {
         let py = self.bound().py();
         let args = (

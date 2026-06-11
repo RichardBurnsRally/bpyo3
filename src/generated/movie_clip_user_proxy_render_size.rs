@@ -22,7 +22,8 @@ pub enum MovieClipUserProxyRenderSize {
     Full,
 }
 impl MovieClipUserProxyRenderSize {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Proxy25 => "PROXY_25",
             Self::Proxy50 => "PROXY_50",
@@ -32,18 +33,29 @@ impl MovieClipUserProxyRenderSize {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for MovieClipUserProxyRenderSize {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for MovieClipUserProxyRenderSize {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MovieClipUserProxyRenderSize {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "PROXY_25" => Ok(Self::Proxy25),
             "PROXY_50" => Ok(Self::Proxy50),
             "PROXY_75" => Ok(Self::Proxy75),
             "PROXY_100" => Ok(Self::Proxy100),
             "FULL" => Ok(Self::Full),
-            _ => Err(PyValueError::new_err(format!("invalid MovieClipUserProxyRenderSize: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid MovieClipUserProxyRenderSize: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for MovieClipUserProxyRenderSize {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MovieClipUserProxyRenderSize {

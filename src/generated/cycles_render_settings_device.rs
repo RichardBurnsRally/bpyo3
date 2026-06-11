@@ -21,10 +21,26 @@ pub enum CyclesRenderSettingsDevice {
     Gpu,
 }
 impl CyclesRenderSettingsDevice {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Cpu => "CPU",
             Self::Gpu => "GPU",
+        }
+    }
+}
+impl std::fmt::Display for CyclesRenderSettingsDevice {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CyclesRenderSettingsDevice {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "CPU" => Ok(Self::Cpu),
+            "GPU" => Ok(Self::Gpu),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsDevice: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsDevice {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "CPU" => Ok(Self::Cpu),
-            "GPU" => Ok(Self::Gpu),
-            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsDevice: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CyclesRenderSettingsDevice {

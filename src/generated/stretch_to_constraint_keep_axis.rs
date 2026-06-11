@@ -23,7 +23,8 @@ pub enum StretchToConstraintKeepAxis {
     SwingY,
 }
 impl StretchToConstraintKeepAxis {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::PlaneX => "PLANE_X",
             Self::PlaneZ => "PLANE_Z",
@@ -31,16 +32,27 @@ impl StretchToConstraintKeepAxis {
         }
     }
 }
+impl std::fmt::Display for StretchToConstraintKeepAxis {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for StretchToConstraintKeepAxis {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "PLANE_X" => Ok(Self::PlaneX),
+            "PLANE_Z" => Ok(Self::PlaneZ),
+            "SWING_Y" => Ok(Self::SwingY),
+            _ => Err(PyValueError::new_err(format!("invalid StretchToConstraintKeepAxis: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for StretchToConstraintKeepAxis {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "PLANE_X" => Ok(Self::PlaneX),
-            "PLANE_Z" => Ok(Self::PlaneZ),
-            "SWING_Y" => Ok(Self::SwingY),
-            _ => Err(PyValueError::new_err(format!("invalid StretchToConstraintKeepAxis: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a StretchToConstraintKeepAxis {

@@ -22,7 +22,7 @@ impl<'py> MovieTrackingReconstructedCameras<'py> {
     pub fn find_frame(
         &self,
         frame: Option<i32>,
-    ) -> PyResult<(MovieReconstructedCamera<'py>)>
+    ) -> PyResult<MovieReconstructedCamera<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -38,7 +38,7 @@ impl<'py> MovieTrackingReconstructedCameras<'py> {
     pub fn matrix_from_frame(
         &self,
         frame: Option<i32>,
-    ) -> PyResult<([[f32; 4]; 4])>
+    ) -> PyResult<[[f32; 4]; 4]>
     {
         let py = self.bound().py();
         let args = (

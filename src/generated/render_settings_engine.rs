@@ -18,9 +18,24 @@ pub enum RenderSettingsEngine {
     BlenderEevee,
 }
 impl RenderSettingsEngine {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::BlenderEevee => "BLENDER_EEVEE",
+        }
+    }
+}
+impl std::fmt::Display for RenderSettingsEngine {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RenderSettingsEngine {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "BLENDER_EEVEE" => Ok(Self::BlenderEevee),
+            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsEngine: '{s}'"))),
         }
     }
 }
@@ -28,10 +43,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RenderSettingsEngine {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "BLENDER_EEVEE" => Ok(Self::BlenderEevee),
-            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsEngine: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RenderSettingsEngine {

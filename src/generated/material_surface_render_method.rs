@@ -21,10 +21,26 @@ pub enum MaterialSurfaceRenderMethod {
     Blended,
 }
 impl MaterialSurfaceRenderMethod {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Dithered => "DITHERED",
             Self::Blended => "BLENDED",
+        }
+    }
+}
+impl std::fmt::Display for MaterialSurfaceRenderMethod {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MaterialSurfaceRenderMethod {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "DITHERED" => Ok(Self::Dithered),
+            "BLENDED" => Ok(Self::Blended),
+            _ => Err(PyValueError::new_err(format!("invalid MaterialSurfaceRenderMethod: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaterialSurfaceRenderMethod {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "DITHERED" => Ok(Self::Dithered),
-            "BLENDED" => Ok(Self::Blended),
-            _ => Err(PyValueError::new_err(format!("invalid MaterialSurfaceRenderMethod: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MaterialSurfaceRenderMethod {

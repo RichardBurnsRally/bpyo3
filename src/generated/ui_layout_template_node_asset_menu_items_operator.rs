@@ -21,10 +21,26 @@ pub enum UILayoutTemplateNodeAssetMenuItemsOperator {
     Swap,
 }
 impl UILayoutTemplateNodeAssetMenuItemsOperator {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Add => "ADD",
             Self::Swap => "SWAP",
+        }
+    }
+}
+impl std::fmt::Display for UILayoutTemplateNodeAssetMenuItemsOperator {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for UILayoutTemplateNodeAssetMenuItemsOperator {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ADD" => Ok(Self::Add),
+            "SWAP" => Ok(Self::Swap),
+            _ => Err(PyValueError::new_err(format!("invalid UILayoutTemplateNodeAssetMenuItemsOperator: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for UILayoutTemplateNodeAssetMenuItemsOperat
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ADD" => Ok(Self::Add),
-            "SWAP" => Ok(Self::Swap),
-            _ => Err(PyValueError::new_err(format!("invalid UILayoutTemplateNodeAssetMenuItemsOperator: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a UILayoutTemplateNodeAssetMenuItemsOperator {

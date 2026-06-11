@@ -27,7 +27,8 @@ pub enum VertexWeightMixModifierMixSet {
     And,
 }
 impl VertexWeightMixModifierMixSet {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::All => "ALL",
             Self::A => "A",
@@ -37,18 +38,29 @@ impl VertexWeightMixModifierMixSet {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for VertexWeightMixModifierMixSet {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for VertexWeightMixModifierMixSet {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for VertexWeightMixModifierMixSet {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "ALL" => Ok(Self::All),
             "A" => Ok(Self::A),
             "B" => Ok(Self::B),
             "OR" => Ok(Self::Or),
             "AND" => Ok(Self::And),
-            _ => Err(PyValueError::new_err(format!("invalid VertexWeightMixModifierMixSet: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid VertexWeightMixModifierMixSet: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for VertexWeightMixModifierMixSet {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a VertexWeightMixModifierMixSet {

@@ -221,7 +221,7 @@ impl<'py> MovieStrip<'py> {
     /// reload_if_needed.
     pub fn reload_if_needed(
         &self,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (
@@ -232,7 +232,7 @@ impl<'py> MovieStrip<'py> {
     /// Retrieve metadata of the movie file.
     pub fn metadata(
         &self,
-    ) -> PyResult<(IDPropertyWrapPtr<'py>)>
+    ) -> PyResult<IDPropertyWrapPtr<'py>>
     {
         let py = self.bound().py();
         let args = (

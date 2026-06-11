@@ -22,7 +22,7 @@ impl<'py> XrUserPaths<'py> {
     pub fn new(
         &self,
         path: &str,
-    ) -> PyResult<(XrUserPath<'py>)>
+    ) -> PyResult<XrUserPath<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -48,7 +48,7 @@ impl<'py> XrUserPaths<'py> {
     pub fn find(
         &self,
         path: &str,
-    ) -> PyResult<(XrUserPath<'py>)>
+    ) -> PyResult<XrUserPath<'py>>
     {
         let py = self.bound().py();
         let args = (

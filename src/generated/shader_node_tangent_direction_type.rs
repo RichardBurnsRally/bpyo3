@@ -21,10 +21,26 @@ pub enum ShaderNodeTangentDirectionType {
     UvMap,
 }
 impl ShaderNodeTangentDirectionType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Radial => "RADIAL",
             Self::UvMap => "UV_MAP",
+        }
+    }
+}
+impl std::fmt::Display for ShaderNodeTangentDirectionType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ShaderNodeTangentDirectionType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "RADIAL" => Ok(Self::Radial),
+            "UV_MAP" => Ok(Self::UvMap),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTangentDirectionType: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTangentDirectionType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "RADIAL" => Ok(Self::Radial),
-            "UV_MAP" => Ok(Self::UvMap),
-            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTangentDirectionType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ShaderNodeTangentDirectionType {

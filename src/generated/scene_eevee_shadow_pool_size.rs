@@ -24,7 +24,8 @@ pub enum SceneEEVEEShadowPoolSize {
     N1024,
 }
 impl SceneEEVEEShadowPoolSize {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::N16 => "16",
             Self::N32 => "32",
@@ -36,11 +37,15 @@ impl SceneEEVEEShadowPoolSize {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for SceneEEVEEShadowPoolSize {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for SceneEEVEEShadowPoolSize {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SceneEEVEEShadowPoolSize {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "16" => Ok(Self::N16),
             "32" => Ok(Self::N32),
             "64" => Ok(Self::N64),
@@ -48,8 +53,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SceneEEVEEShadowPoolSize {
             "256" => Ok(Self::N256),
             "512" => Ok(Self::N512),
             "1024" => Ok(Self::N1024),
-            _ => Err(PyValueError::new_err(format!("invalid SceneEEVEEShadowPoolSize: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid SceneEEVEEShadowPoolSize: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for SceneEEVEEShadowPoolSize {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SceneEEVEEShadowPoolSize {

@@ -31,7 +31,8 @@ pub enum LinestyleGeometryModifierTypeItems {
     TipRemover,
 }
 impl LinestyleGeometryModifierTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::N2DOffset => "2D_OFFSET",
             Self::N2DTransform => "2D_TRANSFORM",
@@ -50,11 +51,15 @@ impl LinestyleGeometryModifierTypeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for LinestyleGeometryModifierTypeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for LinestyleGeometryModifierTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for LinestyleGeometryModifierTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "2D_OFFSET" => Ok(Self::N2DOffset),
             "2D_TRANSFORM" => Ok(Self::N2DTransform),
             "BACKBONE_STRETCHER" => Ok(Self::BackboneStretcher),
@@ -69,8 +74,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LinestyleGeometryModifierTypeItems {
             "SINUS_DISPLACEMENT" => Ok(Self::SinusDisplacement),
             "SPATIAL_NOISE" => Ok(Self::SpatialNoise),
             "TIP_REMOVER" => Ok(Self::TipRemover),
-            _ => Err(PyValueError::new_err(format!("invalid LinestyleGeometryModifierTypeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid LinestyleGeometryModifierTypeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for LinestyleGeometryModifierTypeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a LinestyleGeometryModifierTypeItems {

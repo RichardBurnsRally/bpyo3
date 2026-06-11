@@ -23,7 +23,8 @@ pub enum UILayoutSeparatorType {
     Line,
 }
 impl UILayoutSeparatorType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Auto => "AUTO",
             Self::Space => "SPACE",
@@ -31,16 +32,27 @@ impl UILayoutSeparatorType {
         }
     }
 }
+impl std::fmt::Display for UILayoutSeparatorType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for UILayoutSeparatorType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "AUTO" => Ok(Self::Auto),
+            "SPACE" => Ok(Self::Space),
+            "LINE" => Ok(Self::Line),
+            _ => Err(PyValueError::new_err(format!("invalid UILayoutSeparatorType: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for UILayoutSeparatorType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "AUTO" => Ok(Self::Auto),
-            "SPACE" => Ok(Self::Space),
-            "LINE" => Ok(Self::Line),
-            _ => Err(PyValueError::new_err(format!("invalid UILayoutSeparatorType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a UILayoutSeparatorType {

@@ -31,7 +31,8 @@ pub enum ObjectLineArtUsage {
     ForceIntersection,
 }
 impl ObjectLineArtUsage {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Inherit => "INHERIT",
             Self::Include => "INCLUDE",
@@ -43,11 +44,15 @@ impl ObjectLineArtUsage {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ObjectLineArtUsage {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ObjectLineArtUsage {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ObjectLineArtUsage {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "INHERIT" => Ok(Self::Inherit),
             "INCLUDE" => Ok(Self::Include),
             "OCCLUSION_ONLY" => Ok(Self::OcclusionOnly),
@@ -55,8 +60,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ObjectLineArtUsage {
             "INTERSECTION_ONLY" => Ok(Self::IntersectionOnly),
             "NO_INTERSECTION" => Ok(Self::NoIntersection),
             "FORCE_INTERSECTION" => Ok(Self::ForceIntersection),
-            _ => Err(PyValueError::new_err(format!("invalid ObjectLineArtUsage: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ObjectLineArtUsage: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ObjectLineArtUsage {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ObjectLineArtUsage {

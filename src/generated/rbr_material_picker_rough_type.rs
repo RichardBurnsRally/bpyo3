@@ -19,10 +19,26 @@ pub enum RBRMaterialPickerRoughType {
     Veryrough,
 }
 impl RBRMaterialPickerRoughType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Rough => "ROUGH",
             Self::Veryrough => "VERYROUGH",
+        }
+    }
+}
+impl std::fmt::Display for RBRMaterialPickerRoughType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RBRMaterialPickerRoughType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ROUGH" => Ok(Self::Rough),
+            "VERYROUGH" => Ok(Self::Veryrough),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerRoughType: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerRoughType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ROUGH" => Ok(Self::Rough),
-            "VERYROUGH" => Ok(Self::Veryrough),
-            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerRoughType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RBRMaterialPickerRoughType {

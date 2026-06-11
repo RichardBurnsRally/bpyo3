@@ -31,7 +31,7 @@ impl<'py> CacheFileLayers<'py> {
     pub fn new(
         &self,
         filepath: &str,
-    ) -> PyResult<(CacheFileLayer<'py>)>
+    ) -> PyResult<CacheFileLayer<'py>>
     {
         let py = self.bound().py();
         let args = (

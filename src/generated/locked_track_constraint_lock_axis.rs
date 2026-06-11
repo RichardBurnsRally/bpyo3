@@ -20,7 +20,8 @@ pub enum LockedTrackConstraintLockAxis {
     LockZ,
 }
 impl LockedTrackConstraintLockAxis {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::LockX => "LOCK_X",
             Self::LockY => "LOCK_Y",
@@ -28,16 +29,27 @@ impl LockedTrackConstraintLockAxis {
         }
     }
 }
+impl std::fmt::Display for LockedTrackConstraintLockAxis {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for LockedTrackConstraintLockAxis {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "LOCK_X" => Ok(Self::LockX),
+            "LOCK_Y" => Ok(Self::LockY),
+            "LOCK_Z" => Ok(Self::LockZ),
+            _ => Err(PyValueError::new_err(format!("invalid LockedTrackConstraintLockAxis: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for LockedTrackConstraintLockAxis {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "LOCK_X" => Ok(Self::LockX),
-            "LOCK_Y" => Ok(Self::LockY),
-            "LOCK_Z" => Ok(Self::LockZ),
-            _ => Err(PyValueError::new_err(format!("invalid LockedTrackConstraintLockAxis: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a LockedTrackConstraintLockAxis {

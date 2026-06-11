@@ -92,7 +92,7 @@ impl<'py> AttributeGroupMesh<'py> {
         &self,
         name: &str,
         domain: AttributeDomainItems,
-    ) -> PyResult<(A)>
+    ) -> PyResult<A>
     where
         A: IsAttribute<'py> + IntoItems<AttributeTypeItems>,
     {
@@ -124,7 +124,7 @@ impl<'py> AttributeGroupMesh<'py> {
     pub fn domain_size(
         &self,
         domain: AttributeDomainItems,
-    ) -> PyResult<(i32)>
+    ) -> PyResult<i32>
     {
         let py = self.bound().py();
         let args = (

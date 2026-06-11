@@ -23,7 +23,8 @@ pub enum BrushGpencilSettingsVertexMode {
     Both,
 }
 impl BrushGpencilSettingsVertexMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Stroke => "STROKE",
             Self::Fill => "FILL",
@@ -31,16 +32,27 @@ impl BrushGpencilSettingsVertexMode {
         }
     }
 }
+impl std::fmt::Display for BrushGpencilSettingsVertexMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BrushGpencilSettingsVertexMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "STROKE" => Ok(Self::Stroke),
+            "FILL" => Ok(Self::Fill),
+            "BOTH" => Ok(Self::Both),
+            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilSettingsVertexMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilSettingsVertexMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "STROKE" => Ok(Self::Stroke),
-            "FILL" => Ok(Self::Fill),
-            "BOTH" => Ok(Self::Both),
-            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilSettingsVertexMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BrushGpencilSettingsVertexMode {

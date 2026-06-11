@@ -20,7 +20,8 @@ pub enum ParticleSettingsEmitFrom {
     Volume,
 }
 impl ParticleSettingsEmitFrom {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Vert => "VERT",
             Self::Face => "FACE",
@@ -28,16 +29,27 @@ impl ParticleSettingsEmitFrom {
         }
     }
 }
+impl std::fmt::Display for ParticleSettingsEmitFrom {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ParticleSettingsEmitFrom {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "VERT" => Ok(Self::Vert),
+            "FACE" => Ok(Self::Face),
+            "VOLUME" => Ok(Self::Volume),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsEmitFrom: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsEmitFrom {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "VERT" => Ok(Self::Vert),
-            "FACE" => Ok(Self::Face),
-            "VOLUME" => Ok(Self::Volume),
-            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsEmitFrom: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ParticleSettingsEmitFrom {

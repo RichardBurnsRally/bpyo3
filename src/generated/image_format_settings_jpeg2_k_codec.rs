@@ -19,10 +19,26 @@ pub enum ImageFormatSettingsJpeg2KCodec {
     J2K,
 }
 impl ImageFormatSettingsJpeg2KCodec {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Jp2 => "JP2",
             Self::J2K => "J2K",
+        }
+    }
+}
+impl std::fmt::Display for ImageFormatSettingsJpeg2KCodec {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ImageFormatSettingsJpeg2KCodec {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "JP2" => Ok(Self::Jp2),
+            "J2K" => Ok(Self::J2K),
+            _ => Err(PyValueError::new_err(format!("invalid ImageFormatSettingsJpeg2KCodec: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ImageFormatSettingsJpeg2KCodec {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "JP2" => Ok(Self::Jp2),
-            "J2K" => Ok(Self::J2K),
-            _ => Err(PyValueError::new_err(format!("invalid ImageFormatSettingsJpeg2KCodec: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ImageFormatSettingsJpeg2KCodec {

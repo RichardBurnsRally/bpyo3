@@ -23,7 +23,8 @@ pub enum GreasePencilBuildModifierTimeMode {
     Percentage,
 }
 impl GreasePencilBuildModifierTimeMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Drawspeed => "DRAWSPEED",
             Self::Frames => "FRAMES",
@@ -31,16 +32,27 @@ impl GreasePencilBuildModifierTimeMode {
         }
     }
 }
+impl std::fmt::Display for GreasePencilBuildModifierTimeMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GreasePencilBuildModifierTimeMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "DRAWSPEED" => Ok(Self::Drawspeed),
+            "FRAMES" => Ok(Self::Frames),
+            "PERCENTAGE" => Ok(Self::Percentage),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilBuildModifierTimeMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilBuildModifierTimeMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "DRAWSPEED" => Ok(Self::Drawspeed),
-            "FRAMES" => Ok(Self::Frames),
-            "PERCENTAGE" => Ok(Self::Percentage),
-            _ => Err(PyValueError::new_err(format!("invalid GreasePencilBuildModifierTimeMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GreasePencilBuildModifierTimeMode {

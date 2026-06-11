@@ -35,7 +35,8 @@ pub enum ObjectShaderfxTypeItems {
     FxWave,
 }
 impl ObjectShaderfxTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::FxBlur => "FX_BLUR",
             Self::FxColorize => "FX_COLORIZE",
@@ -49,11 +50,15 @@ impl ObjectShaderfxTypeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ObjectShaderfxTypeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ObjectShaderfxTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ObjectShaderfxTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "FX_BLUR" => Ok(Self::FxBlur),
             "FX_COLORIZE" => Ok(Self::FxColorize),
             "FX_FLIP" => Ok(Self::FxFlip),
@@ -63,8 +68,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ObjectShaderfxTypeItems {
             "FX_SHADOW" => Ok(Self::FxShadow),
             "FX_SWIRL" => Ok(Self::FxSwirl),
             "FX_WAVE" => Ok(Self::FxWave),
-            _ => Err(PyValueError::new_err(format!("invalid ObjectShaderfxTypeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ObjectShaderfxTypeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ObjectShaderfxTypeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ObjectShaderfxTypeItems {

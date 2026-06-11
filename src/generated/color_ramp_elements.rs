@@ -22,7 +22,7 @@ impl<'py> ColorRampElements<'py> {
     pub fn new(
         &self,
         position: f32,
-    ) -> PyResult<(ColorRampElement<'py>)>
+    ) -> PyResult<ColorRampElement<'py>>
     {
         let py = self.bound().py();
         let args = (

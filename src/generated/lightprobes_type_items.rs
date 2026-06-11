@@ -20,7 +20,8 @@ pub enum LightprobesTypeItems {
     Volume,
 }
 impl LightprobesTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Sphere => "SPHERE",
             Self::Plane => "PLANE",
@@ -28,16 +29,27 @@ impl LightprobesTypeItems {
         }
     }
 }
+impl std::fmt::Display for LightprobesTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for LightprobesTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "SPHERE" => Ok(Self::Sphere),
+            "PLANE" => Ok(Self::Plane),
+            "VOLUME" => Ok(Self::Volume),
+            _ => Err(PyValueError::new_err(format!("invalid LightprobesTypeItems: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for LightprobesTypeItems {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "SPHERE" => Ok(Self::Sphere),
-            "PLANE" => Ok(Self::Plane),
-            "VOLUME" => Ok(Self::Volume),
-            _ => Err(PyValueError::new_err(format!("invalid LightprobesTypeItems: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a LightprobesTypeItems {

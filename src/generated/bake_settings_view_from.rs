@@ -21,10 +21,26 @@ pub enum BakeSettingsViewFrom {
     ActiveCamera,
 }
 impl BakeSettingsViewFrom {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::AboveSurface => "ABOVE_SURFACE",
             Self::ActiveCamera => "ACTIVE_CAMERA",
+        }
+    }
+}
+impl std::fmt::Display for BakeSettingsViewFrom {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BakeSettingsViewFrom {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ABOVE_SURFACE" => Ok(Self::AboveSurface),
+            "ACTIVE_CAMERA" => Ok(Self::ActiveCamera),
+            _ => Err(PyValueError::new_err(format!("invalid BakeSettingsViewFrom: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BakeSettingsViewFrom {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ABOVE_SURFACE" => Ok(Self::AboveSurface),
-            "ACTIVE_CAMERA" => Ok(Self::ActiveCamera),
-            _ => Err(PyValueError::new_err(format!("invalid BakeSettingsViewFrom: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BakeSettingsViewFrom {

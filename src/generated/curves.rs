@@ -356,7 +356,7 @@ impl<'py> Curves<'py> {
         &self,
         curves: Option<&Curves<'py>>,
         threshold: Option<f32>,
-    ) -> PyResult<(String)>
+    ) -> PyResult<String>
     {
         let py = self.bound().py();
         let args = (

@@ -23,7 +23,8 @@ pub enum ShaderNodeSubsurfaceScatteringFalloff {
     RandomWalkSkin,
 }
 impl ShaderNodeSubsurfaceScatteringFalloff {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Burley => "BURLEY",
             Self::RandomWalk => "RANDOM_WALK",
@@ -31,16 +32,27 @@ impl ShaderNodeSubsurfaceScatteringFalloff {
         }
     }
 }
+impl std::fmt::Display for ShaderNodeSubsurfaceScatteringFalloff {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ShaderNodeSubsurfaceScatteringFalloff {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "BURLEY" => Ok(Self::Burley),
+            "RANDOM_WALK" => Ok(Self::RandomWalk),
+            "RANDOM_WALK_SKIN" => Ok(Self::RandomWalkSkin),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeSubsurfaceScatteringFalloff: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeSubsurfaceScatteringFalloff {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "BURLEY" => Ok(Self::Burley),
-            "RANDOM_WALK" => Ok(Self::RandomWalk),
-            "RANDOM_WALK_SKIN" => Ok(Self::RandomWalkSkin),
-            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeSubsurfaceScatteringFalloff: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ShaderNodeSubsurfaceScatteringFalloff {

@@ -21,10 +21,26 @@ pub enum ToolSettingsSnapElementsTool {
     Default,
 }
 impl ToolSettingsSnapElementsTool {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Geometry => "GEOMETRY",
             Self::Default => "DEFAULT",
+        }
+    }
+}
+impl std::fmt::Display for ToolSettingsSnapElementsTool {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ToolSettingsSnapElementsTool {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "GEOMETRY" => Ok(Self::Geometry),
+            "DEFAULT" => Ok(Self::Default),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsSnapElementsTool: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsSnapElementsTool {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "GEOMETRY" => Ok(Self::Geometry),
-            "DEFAULT" => Ok(Self::Default),
-            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsSnapElementsTool: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ToolSettingsSnapElementsTool {

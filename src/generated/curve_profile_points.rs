@@ -23,7 +23,7 @@ impl<'py> CurveProfilePoints<'py> {
         &self,
         x: f32,
         y: f32,
-    ) -> PyResult<(CurveProfilePoint<'py>)>
+    ) -> PyResult<CurveProfilePoint<'py>>
     {
         let py = self.bound().py();
         let args = (

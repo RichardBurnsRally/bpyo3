@@ -33,7 +33,8 @@ pub enum TextureSlotBlendType {
     Value,
 }
 impl TextureSlotBlendType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Mix => "MIX",
             Self::Darken => "DARKEN",
@@ -54,11 +55,15 @@ impl TextureSlotBlendType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for TextureSlotBlendType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for TextureSlotBlendType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for TextureSlotBlendType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "MIX" => Ok(Self::Mix),
             "DARKEN" => Ok(Self::Darken),
             "MULTIPLY" => Ok(Self::Multiply),
@@ -75,8 +80,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for TextureSlotBlendType {
             "SATURATION" => Ok(Self::Saturation),
             "COLOR" => Ok(Self::Color),
             "VALUE" => Ok(Self::Value),
-            _ => Err(PyValueError::new_err(format!("invalid TextureSlotBlendType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid TextureSlotBlendType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for TextureSlotBlendType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a TextureSlotBlendType {

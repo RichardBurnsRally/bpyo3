@@ -23,7 +23,7 @@ impl<'py> CollectionExports<'py> {
         &self,
         type_: AnnotationLayersActiveNote,
         name: Option<&str>,
-    ) -> PyResult<(CollectionExport<'py>)>
+    ) -> PyResult<CollectionExport<'py>>
     {
         let py = self.bound().py();
         let args = (

@@ -21,10 +21,26 @@ pub enum NavigationModeItems {
     Fly,
 }
 impl NavigationModeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Walk => "WALK",
             Self::Fly => "FLY",
+        }
+    }
+}
+impl std::fmt::Display for NavigationModeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for NavigationModeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "WALK" => Ok(Self::Walk),
+            "FLY" => Ok(Self::Fly),
+            _ => Err(PyValueError::new_err(format!("invalid NavigationModeItems: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NavigationModeItems {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "WALK" => Ok(Self::Walk),
-            "FLY" => Ok(Self::Fly),
-            _ => Err(PyValueError::new_err(format!("invalid NavigationModeItems: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a NavigationModeItems {

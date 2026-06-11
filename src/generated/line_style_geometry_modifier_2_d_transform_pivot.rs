@@ -22,7 +22,8 @@ pub enum LineStyleGeometryModifier_2DTransformPivot {
     Absolute,
 }
 impl LineStyleGeometryModifier_2DTransformPivot {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Center => "CENTER",
             Self::Start => "START",
@@ -32,18 +33,29 @@ impl LineStyleGeometryModifier_2DTransformPivot {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleGeometryModifier_2DTransformPivot {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for LineStyleGeometryModifier_2DTransformPivot {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for LineStyleGeometryModifier_2DTransformPivot {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "CENTER" => Ok(Self::Center),
             "START" => Ok(Self::Start),
             "END" => Ok(Self::End),
             "PARAM" => Ok(Self::Param),
             "ABSOLUTE" => Ok(Self::Absolute),
-            _ => Err(PyValueError::new_err(format!("invalid LineStyleGeometryModifier_2DTransformPivot: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleGeometryModifier_2DTransformPivot: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleGeometryModifier_2DTransformPivot {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a LineStyleGeometryModifier_2DTransformPivot {

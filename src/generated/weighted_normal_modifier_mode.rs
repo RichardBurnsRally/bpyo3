@@ -23,7 +23,8 @@ pub enum WeightedNormalModifierMode {
     FaceAreaWithAngle,
 }
 impl WeightedNormalModifierMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::FaceArea => "FACE_AREA",
             Self::CornerAngle => "CORNER_ANGLE",
@@ -31,16 +32,27 @@ impl WeightedNormalModifierMode {
         }
     }
 }
+impl std::fmt::Display for WeightedNormalModifierMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for WeightedNormalModifierMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "FACE_AREA" => Ok(Self::FaceArea),
+            "CORNER_ANGLE" => Ok(Self::CornerAngle),
+            "FACE_AREA_WITH_ANGLE" => Ok(Self::FaceAreaWithAngle),
+            _ => Err(PyValueError::new_err(format!("invalid WeightedNormalModifierMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for WeightedNormalModifierMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "FACE_AREA" => Ok(Self::FaceArea),
-            "CORNER_ANGLE" => Ok(Self::CornerAngle),
-            "FACE_AREA_WITH_ANGLE" => Ok(Self::FaceAreaWithAngle),
-            _ => Err(PyValueError::new_err(format!("invalid WeightedNormalModifierMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a WeightedNormalModifierMode {

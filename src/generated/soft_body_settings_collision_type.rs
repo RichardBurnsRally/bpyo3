@@ -27,7 +27,8 @@ pub enum SoftBodySettingsCollisionType {
     Minmax,
 }
 impl SoftBodySettingsCollisionType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Manual => "MANUAL",
             Self::Average => "AVERAGE",
@@ -37,18 +38,29 @@ impl SoftBodySettingsCollisionType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for SoftBodySettingsCollisionType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for SoftBodySettingsCollisionType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SoftBodySettingsCollisionType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "MANUAL" => Ok(Self::Manual),
             "AVERAGE" => Ok(Self::Average),
             "MINIMAL" => Ok(Self::Minimal),
             "MAXIMAL" => Ok(Self::Maximal),
             "MINMAX" => Ok(Self::Minmax),
-            _ => Err(PyValueError::new_err(format!("invalid SoftBodySettingsCollisionType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid SoftBodySettingsCollisionType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for SoftBodySettingsCollisionType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SoftBodySettingsCollisionType {

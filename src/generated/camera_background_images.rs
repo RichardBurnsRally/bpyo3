@@ -21,7 +21,7 @@ impl<'py> CameraBackgroundImages<'py> {
     /// Add new background image.
     pub fn new(
         &self,
-    ) -> PyResult<(CameraBackgroundImage<'py>)>
+    ) -> PyResult<CameraBackgroundImage<'py>>
     {
         let py = self.bound().py();
         let args = (

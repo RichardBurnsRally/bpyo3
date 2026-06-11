@@ -27,7 +27,8 @@ pub enum CompositorNodeCombineColorMode {
     Yuv,
 }
 impl CompositorNodeCombineColorMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Rgb => "RGB",
             Self::Hsv => "HSV",
@@ -37,18 +38,29 @@ impl CompositorNodeCombineColorMode {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for CompositorNodeCombineColorMode {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for CompositorNodeCombineColorMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CompositorNodeCombineColorMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "RGB" => Ok(Self::Rgb),
             "HSV" => Ok(Self::Hsv),
             "HSL" => Ok(Self::Hsl),
             "YCC" => Ok(Self::Ycc),
             "YUV" => Ok(Self::Yuv),
-            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeCombineColorMode: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeCombineColorMode: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for CompositorNodeCombineColorMode {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CompositorNodeCombineColorMode {

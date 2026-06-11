@@ -23,7 +23,8 @@ pub enum GeometryNodeDuplicateElementsDomain {
     Instance,
 }
 impl GeometryNodeDuplicateElementsDomain {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Point => "POINT",
             Self::Edge => "EDGE",
@@ -34,19 +35,30 @@ impl GeometryNodeDuplicateElementsDomain {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeDuplicateElementsDomain {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for GeometryNodeDuplicateElementsDomain {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryNodeDuplicateElementsDomain {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "POINT" => Ok(Self::Point),
             "EDGE" => Ok(Self::Edge),
             "FACE" => Ok(Self::Face),
             "SPLINE" => Ok(Self::Spline),
             "LAYER" => Ok(Self::Layer),
             "INSTANCE" => Ok(Self::Instance),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeDuplicateElementsDomain: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeDuplicateElementsDomain: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeDuplicateElementsDomain {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeDuplicateElementsDomain {

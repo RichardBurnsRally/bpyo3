@@ -21,10 +21,26 @@ pub enum BrushGpencilSettingsFillDirection {
     Invert,
 }
 impl BrushGpencilSettingsFillDirection {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Normal => "NORMAL",
             Self::Invert => "INVERT",
+        }
+    }
+}
+impl std::fmt::Display for BrushGpencilSettingsFillDirection {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BrushGpencilSettingsFillDirection {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "NORMAL" => Ok(Self::Normal),
+            "INVERT" => Ok(Self::Invert),
+            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilSettingsFillDirection: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilSettingsFillDirection {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "NORMAL" => Ok(Self::Normal),
-            "INVERT" => Ok(Self::Invert),
-            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilSettingsFillDirection: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BrushGpencilSettingsFillDirection {

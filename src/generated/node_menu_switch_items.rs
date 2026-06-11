@@ -22,7 +22,7 @@ impl<'py> NodeMenuSwitchItems<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(NodeEnumItem<'py>)>
+    ) -> PyResult<NodeEnumItem<'py>>
     {
         let py = self.bound().py();
         let args = (

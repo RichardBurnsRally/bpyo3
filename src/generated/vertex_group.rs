@@ -142,7 +142,7 @@ impl<'py> VertexGroup<'py> {
     pub fn weight(
         &self,
         index: i32,
-    ) -> PyResult<(f32)>
+    ) -> PyResult<f32>
     {
         let py = self.bound().py();
         let args = (

@@ -19,10 +19,26 @@ pub enum KinematicConstraintIkType {
     Distance,
 }
 impl KinematicConstraintIkType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::CopyPose => "COPY_POSE",
             Self::Distance => "DISTANCE",
+        }
+    }
+}
+impl std::fmt::Display for KinematicConstraintIkType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for KinematicConstraintIkType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "COPY_POSE" => Ok(Self::CopyPose),
+            "DISTANCE" => Ok(Self::Distance),
+            _ => Err(PyValueError::new_err(format!("invalid KinematicConstraintIkType: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for KinematicConstraintIkType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "COPY_POSE" => Ok(Self::CopyPose),
-            "DISTANCE" => Ok(Self::Distance),
-            _ => Err(PyValueError::new_err(format!("invalid KinematicConstraintIkType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a KinematicConstraintIkType {

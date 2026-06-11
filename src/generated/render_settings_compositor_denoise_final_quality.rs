@@ -23,7 +23,8 @@ pub enum RenderSettingsCompositorDenoiseFinalQuality {
     Fast,
 }
 impl RenderSettingsCompositorDenoiseFinalQuality {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::High => "HIGH",
             Self::Balanced => "BALANCED",
@@ -31,16 +32,27 @@ impl RenderSettingsCompositorDenoiseFinalQuality {
         }
     }
 }
+impl std::fmt::Display for RenderSettingsCompositorDenoiseFinalQuality {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RenderSettingsCompositorDenoiseFinalQuality {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "HIGH" => Ok(Self::High),
+            "BALANCED" => Ok(Self::Balanced),
+            "FAST" => Ok(Self::Fast),
+            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsCompositorDenoiseFinalQuality: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for RenderSettingsCompositorDenoiseFinalQuality {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "HIGH" => Ok(Self::High),
-            "BALANCED" => Ok(Self::Balanced),
-            "FAST" => Ok(Self::Fast),
-            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsCompositorDenoiseFinalQuality: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RenderSettingsCompositorDenoiseFinalQuality {

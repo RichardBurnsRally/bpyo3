@@ -22,7 +22,8 @@ pub enum PreferencesSystemAnisotropicFilter {
     Filter16,
 }
 impl PreferencesSystemAnisotropicFilter {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Filter0 => "FILTER_0",
             Self::Filter2 => "FILTER_2",
@@ -32,18 +33,29 @@ impl PreferencesSystemAnisotropicFilter {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemAnisotropicFilter {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for PreferencesSystemAnisotropicFilter {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for PreferencesSystemAnisotropicFilter {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "FILTER_0" => Ok(Self::Filter0),
             "FILTER_2" => Ok(Self::Filter2),
             "FILTER_4" => Ok(Self::Filter4),
             "FILTER_8" => Ok(Self::Filter8),
             "FILTER_16" => Ok(Self::Filter16),
-            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemAnisotropicFilter: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemAnisotropicFilter: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemAnisotropicFilter {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a PreferencesSystemAnisotropicFilter {

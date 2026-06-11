@@ -27,7 +27,8 @@ pub enum FileAssetSelectParamsImportMethod {
     Pack,
 }
 impl FileAssetSelectParamsImportMethod {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::FollowPrefs => "FOLLOW_PREFS",
             Self::Link => "LINK",
@@ -37,18 +38,29 @@ impl FileAssetSelectParamsImportMethod {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for FileAssetSelectParamsImportMethod {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for FileAssetSelectParamsImportMethod {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FileAssetSelectParamsImportMethod {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "FOLLOW_PREFS" => Ok(Self::FollowPrefs),
             "LINK" => Ok(Self::Link),
             "APPEND" => Ok(Self::Append),
             "APPEND_REUSE" => Ok(Self::AppendReuse),
             "PACK" => Ok(Self::Pack),
-            _ => Err(PyValueError::new_err(format!("invalid FileAssetSelectParamsImportMethod: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid FileAssetSelectParamsImportMethod: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for FileAssetSelectParamsImportMethod {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FileAssetSelectParamsImportMethod {

@@ -21,10 +21,26 @@ pub enum MeshRemeshMode {
     Quad,
 }
 impl MeshRemeshMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Voxel => "VOXEL",
             Self::Quad => "QUAD",
+        }
+    }
+}
+impl std::fmt::Display for MeshRemeshMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MeshRemeshMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "VOXEL" => Ok(Self::Voxel),
+            "QUAD" => Ok(Self::Quad),
+            _ => Err(PyValueError::new_err(format!("invalid MeshRemeshMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MeshRemeshMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "VOXEL" => Ok(Self::Voxel),
-            "QUAD" => Ok(Self::Quad),
-            _ => Err(PyValueError::new_err(format!("invalid MeshRemeshMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MeshRemeshMode {

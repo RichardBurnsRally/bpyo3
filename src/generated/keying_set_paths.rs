@@ -44,7 +44,7 @@ impl<'py> KeyingSetPaths<'py> {
         index: Option<i32>,
         group_method: Option<KeyingsetPathGroupingItems>,
         group_name: Option<&str>,
-    ) -> PyResult<(KeyingSetPath<'py>)>
+    ) -> PyResult<KeyingSetPath<'py>>
     where
         T0: IsID<'py>,
     {

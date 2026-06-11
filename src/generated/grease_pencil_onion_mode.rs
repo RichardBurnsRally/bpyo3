@@ -23,7 +23,8 @@ pub enum GreasePencilOnionMode {
     Selected,
 }
 impl GreasePencilOnionMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Absolute => "ABSOLUTE",
             Self::Relative => "RELATIVE",
@@ -31,16 +32,27 @@ impl GreasePencilOnionMode {
         }
     }
 }
+impl std::fmt::Display for GreasePencilOnionMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GreasePencilOnionMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ABSOLUTE" => Ok(Self::Absolute),
+            "RELATIVE" => Ok(Self::Relative),
+            "SELECTED" => Ok(Self::Selected),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilOnionMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilOnionMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ABSOLUTE" => Ok(Self::Absolute),
-            "RELATIVE" => Ok(Self::Relative),
-            "SELECTED" => Ok(Self::Selected),
-            _ => Err(PyValueError::new_err(format!("invalid GreasePencilOnionMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GreasePencilOnionMode {

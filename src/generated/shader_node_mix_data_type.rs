@@ -21,7 +21,8 @@ pub enum ShaderNodeMixDataType {
     Rotation,
 }
 impl ShaderNodeMixDataType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Float => "FLOAT",
             Self::Vector => "VECTOR",
@@ -30,17 +31,28 @@ impl ShaderNodeMixDataType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeMixDataType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ShaderNodeMixDataType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ShaderNodeMixDataType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "FLOAT" => Ok(Self::Float),
             "VECTOR" => Ok(Self::Vector),
             "RGBA" => Ok(Self::Rgba),
             "ROTATION" => Ok(Self::Rotation),
-            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeMixDataType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeMixDataType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeMixDataType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ShaderNodeMixDataType {

@@ -31,7 +31,8 @@ pub enum SpaceDopeSheetEditorMode {
     Timeline,
 }
 impl SpaceDopeSheetEditorMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Dopesheet => "DOPESHEET",
             Self::Action => "ACTION",
@@ -43,11 +44,15 @@ impl SpaceDopeSheetEditorMode {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for SpaceDopeSheetEditorMode {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for SpaceDopeSheetEditorMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SpaceDopeSheetEditorMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "DOPESHEET" => Ok(Self::Dopesheet),
             "ACTION" => Ok(Self::Action),
             "SHAPEKEY" => Ok(Self::Shapekey),
@@ -55,8 +60,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceDopeSheetEditorMode {
             "MASK" => Ok(Self::Mask),
             "CACHEFILE" => Ok(Self::Cachefile),
             "TIMELINE" => Ok(Self::Timeline),
-            _ => Err(PyValueError::new_err(format!("invalid SpaceDopeSheetEditorMode: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceDopeSheetEditorMode: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for SpaceDopeSheetEditorMode {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SpaceDopeSheetEditorMode {

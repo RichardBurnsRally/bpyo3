@@ -44,7 +44,8 @@ pub enum ContextModeItems {
     VertexGreasePencil,
 }
 impl ContextModeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::EditMesh => "EDIT_MESH",
             Self::EditCurve => "EDIT_CURVE",
@@ -76,11 +77,15 @@ impl ContextModeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ContextModeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ContextModeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ContextModeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "EDIT_MESH" => Ok(Self::EditMesh),
             "EDIT_CURVE" => Ok(Self::EditCurve),
             "EDIT_CURVES" => Ok(Self::EditCurves),
@@ -108,8 +113,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ContextModeItems {
             "SCULPT_GREASE_PENCIL" => Ok(Self::SculptGreasePencil),
             "WEIGHT_GREASE_PENCIL" => Ok(Self::WeightGreasePencil),
             "VERTEX_GREASE_PENCIL" => Ok(Self::VertexGreasePencil),
-            _ => Err(PyValueError::new_err(format!("invalid ContextModeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ContextModeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ContextModeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ContextModeItems {

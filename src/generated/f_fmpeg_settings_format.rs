@@ -27,7 +27,8 @@ pub enum FFmpegSettingsFormat {
     Quicktime,
 }
 impl FFmpegSettingsFormat {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Mpeg4 => "MPEG4",
             Self::Mkv => "MKV",
@@ -42,11 +43,15 @@ impl FFmpegSettingsFormat {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for FFmpegSettingsFormat {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for FFmpegSettingsFormat {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FFmpegSettingsFormat {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "MPEG4" => Ok(Self::Mpeg4),
             "MKV" => Ok(Self::Mkv),
             "WEBM" => Ok(Self::Webm),
@@ -57,8 +62,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FFmpegSettingsFormat {
             "MPEG2" => Ok(Self::Mpeg2),
             "OGG" => Ok(Self::Ogg),
             "QUICKTIME" => Ok(Self::Quicktime),
-            _ => Err(PyValueError::new_err(format!("invalid FFmpegSettingsFormat: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid FFmpegSettingsFormat: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for FFmpegSettingsFormat {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FFmpegSettingsFormat {

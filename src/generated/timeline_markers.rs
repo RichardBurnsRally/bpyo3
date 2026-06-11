@@ -23,7 +23,7 @@ impl<'py> TimelineMarkers<'py> {
         &self,
         name: &str,
         frame: Option<i32>,
-    ) -> PyResult<(TimelineMarker<'py>)>
+    ) -> PyResult<TimelineMarker<'py>>
     {
         let py = self.bound().py();
         let args = (

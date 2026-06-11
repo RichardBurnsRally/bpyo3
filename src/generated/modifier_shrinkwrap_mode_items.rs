@@ -27,7 +27,8 @@ pub enum ModifierShrinkwrapModeItems {
     AboveSurface,
 }
 impl ModifierShrinkwrapModeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::OnSurface => "ON_SURFACE",
             Self::Inside => "INSIDE",
@@ -37,18 +38,29 @@ impl ModifierShrinkwrapModeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ModifierShrinkwrapModeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ModifierShrinkwrapModeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ModifierShrinkwrapModeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "ON_SURFACE" => Ok(Self::OnSurface),
             "INSIDE" => Ok(Self::Inside),
             "OUTSIDE" => Ok(Self::Outside),
             "OUTSIDE_SURFACE" => Ok(Self::OutsideSurface),
             "ABOVE_SURFACE" => Ok(Self::AboveSurface),
-            _ => Err(PyValueError::new_err(format!("invalid ModifierShrinkwrapModeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ModifierShrinkwrapModeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ModifierShrinkwrapModeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ModifierShrinkwrapModeItems {

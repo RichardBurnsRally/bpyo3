@@ -21,7 +21,8 @@ pub enum CurveFillMode {
     Half,
 }
 impl CurveFillMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Full => "FULL",
             Self::Back => "BACK",
@@ -30,17 +31,28 @@ impl CurveFillMode {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for CurveFillMode {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for CurveFillMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CurveFillMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "FULL" => Ok(Self::Full),
             "BACK" => Ok(Self::Back),
             "FRONT" => Ok(Self::Front),
             "HALF" => Ok(Self::Half),
-            _ => Err(PyValueError::new_err(format!("invalid CurveFillMode: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid CurveFillMode: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for CurveFillMode {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CurveFillMode {

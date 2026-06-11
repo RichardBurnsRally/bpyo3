@@ -25,7 +25,7 @@ impl<'py> FCurveKeyframePoints<'py> {
         value: f32,
         options: Option<HashSet<FCurveKeyframePointsInsertOptions>>,
         keyframe_type: Option<BeztripleKeyframeTypeItems>,
-    ) -> PyResult<(Keyframe<'py>)>
+    ) -> PyResult<Keyframe<'py>>
     {
         let py = self.bound().py();
         let args = (

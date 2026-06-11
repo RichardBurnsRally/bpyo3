@@ -35,7 +35,7 @@ impl<'py> BlendDataLineStyles<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(FreestyleLineStyle<'py>)>
+    ) -> PyResult<FreestyleLineStyle<'py>>
     {
         let py = self.bound().py();
         let args = (

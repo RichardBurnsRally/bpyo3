@@ -21,10 +21,26 @@ pub enum MaterialGPencilStyleStrokeStyle {
     Texture,
 }
 impl MaterialGPencilStyleStrokeStyle {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Solid => "SOLID",
             Self::Texture => "TEXTURE",
+        }
+    }
+}
+impl std::fmt::Display for MaterialGPencilStyleStrokeStyle {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MaterialGPencilStyleStrokeStyle {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "SOLID" => Ok(Self::Solid),
+            "TEXTURE" => Ok(Self::Texture),
+            _ => Err(PyValueError::new_err(format!("invalid MaterialGPencilStyleStrokeStyle: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaterialGPencilStyleStrokeStyle {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "SOLID" => Ok(Self::Solid),
-            "TEXTURE" => Ok(Self::Texture),
-            _ => Err(PyValueError::new_err(format!("invalid MaterialGPencilStyleStrokeStyle: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MaterialGPencilStyleStrokeStyle {

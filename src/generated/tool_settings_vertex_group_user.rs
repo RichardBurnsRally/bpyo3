@@ -22,7 +22,8 @@ pub enum ToolSettingsVertexGroupUser {
     All,
 }
 impl ToolSettingsVertexGroupUser {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::None => "NONE",
             Self::Active => "ACTIVE",
@@ -30,16 +31,27 @@ impl ToolSettingsVertexGroupUser {
         }
     }
 }
+impl std::fmt::Display for ToolSettingsVertexGroupUser {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ToolSettingsVertexGroupUser {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "NONE" => Ok(Self::None),
+            "ACTIVE" => Ok(Self::Active),
+            "ALL" => Ok(Self::All),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsVertexGroupUser: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsVertexGroupUser {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "NONE" => Ok(Self::None),
-            "ACTIVE" => Ok(Self::Active),
-            "ALL" => Ok(Self::All),
-            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsVertexGroupUser: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ToolSettingsVertexGroupUser {

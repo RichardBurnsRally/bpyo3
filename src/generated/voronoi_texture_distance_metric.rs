@@ -31,7 +31,8 @@ pub enum VoronoiTextureDistanceMetric {
     Minkovsky,
 }
 impl VoronoiTextureDistanceMetric {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Distance => "DISTANCE",
             Self::DistanceSquared => "DISTANCE_SQUARED",
@@ -43,11 +44,15 @@ impl VoronoiTextureDistanceMetric {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for VoronoiTextureDistanceMetric {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for VoronoiTextureDistanceMetric {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for VoronoiTextureDistanceMetric {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "DISTANCE" => Ok(Self::Distance),
             "DISTANCE_SQUARED" => Ok(Self::DistanceSquared),
             "MANHATTAN" => Ok(Self::Manhattan),
@@ -55,8 +60,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VoronoiTextureDistanceMetric {
             "MINKOVSKY_HALF" => Ok(Self::MinkovskyHalf),
             "MINKOVSKY_FOUR" => Ok(Self::MinkovskyFour),
             "MINKOVSKY" => Ok(Self::Minkovsky),
-            _ => Err(PyValueError::new_err(format!("invalid VoronoiTextureDistanceMetric: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid VoronoiTextureDistanceMetric: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for VoronoiTextureDistanceMetric {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a VoronoiTextureDistanceMetric {

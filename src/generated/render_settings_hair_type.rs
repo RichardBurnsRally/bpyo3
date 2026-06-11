@@ -20,7 +20,8 @@ pub enum RenderSettingsHairType {
     Cylinder,
 }
 impl RenderSettingsHairType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Strand => "STRAND",
             Self::Strip => "STRIP",
@@ -28,16 +29,27 @@ impl RenderSettingsHairType {
         }
     }
 }
+impl std::fmt::Display for RenderSettingsHairType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RenderSettingsHairType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "STRAND" => Ok(Self::Strand),
+            "STRIP" => Ok(Self::Strip),
+            "CYLINDER" => Ok(Self::Cylinder),
+            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsHairType: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for RenderSettingsHairType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "STRAND" => Ok(Self::Strand),
-            "STRIP" => Ok(Self::Strip),
-            "CYLINDER" => Ok(Self::Cylinder),
-            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsHairType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RenderSettingsHairType {

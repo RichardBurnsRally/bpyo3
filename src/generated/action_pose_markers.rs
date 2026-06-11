@@ -40,7 +40,7 @@ impl<'py> ActionPoseMarkers<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(TimelineMarker<'py>)>
+    ) -> PyResult<TimelineMarker<'py>>
     {
         let py = self.bound().py();
         let args = (

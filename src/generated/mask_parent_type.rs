@@ -19,10 +19,26 @@ pub enum MaskParentType {
     PlaneTrack,
 }
 impl MaskParentType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::PointTrack => "POINT_TRACK",
             Self::PlaneTrack => "PLANE_TRACK",
+        }
+    }
+}
+impl std::fmt::Display for MaskParentType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MaskParentType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "POINT_TRACK" => Ok(Self::PointTrack),
+            "PLANE_TRACK" => Ok(Self::PlaneTrack),
+            _ => Err(PyValueError::new_err(format!("invalid MaskParentType: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaskParentType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "POINT_TRACK" => Ok(Self::PointTrack),
-            "PLANE_TRACK" => Ok(Self::PlaneTrack),
-            _ => Err(PyValueError::new_err(format!("invalid MaskParentType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MaskParentType {

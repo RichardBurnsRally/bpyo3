@@ -22,7 +22,7 @@ impl<'py> BlendDataActions<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(Action<'py>)>
+    ) -> PyResult<Action<'py>>
     {
         let py = self.bound().py();
         let args = (

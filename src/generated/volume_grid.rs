@@ -111,7 +111,7 @@ impl<'py> VolumeGrid<'py> {
     /// Load grid tree from file.
     pub fn load(
         &self,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (

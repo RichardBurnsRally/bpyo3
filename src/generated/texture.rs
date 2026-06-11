@@ -376,7 +376,7 @@ pub trait IsTexture<'py>: IsID<'py> {
     fn evaluate(
         &self,
         value: [f32; 3],
-    ) -> PyResult<([f32; 4])>
+    ) -> PyResult<[f32; 4]>
     {
         let py = self.bound().py();
         let args = (

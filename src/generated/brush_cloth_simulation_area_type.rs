@@ -23,7 +23,8 @@ pub enum BrushClothSimulationAreaType {
     Dynamic,
 }
 impl BrushClothSimulationAreaType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Local => "LOCAL",
             Self::Global => "GLOBAL",
@@ -31,16 +32,27 @@ impl BrushClothSimulationAreaType {
         }
     }
 }
+impl std::fmt::Display for BrushClothSimulationAreaType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BrushClothSimulationAreaType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "LOCAL" => Ok(Self::Local),
+            "GLOBAL" => Ok(Self::Global),
+            "DYNAMIC" => Ok(Self::Dynamic),
+            _ => Err(PyValueError::new_err(format!("invalid BrushClothSimulationAreaType: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for BrushClothSimulationAreaType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "LOCAL" => Ok(Self::Local),
-            "GLOBAL" => Ok(Self::Global),
-            "DYNAMIC" => Ok(Self::Dynamic),
-            _ => Err(PyValueError::new_err(format!("invalid BrushClothSimulationAreaType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BrushClothSimulationAreaType {

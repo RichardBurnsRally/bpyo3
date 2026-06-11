@@ -26,7 +26,8 @@ pub enum MaskLayerBlend {
     Difference,
 }
 impl MaskLayerBlend {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::MergeAdd => "MERGE_ADD",
             Self::MergeSubtract => "MERGE_SUBTRACT",
@@ -40,11 +41,15 @@ impl MaskLayerBlend {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for MaskLayerBlend {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for MaskLayerBlend {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MaskLayerBlend {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "MERGE_ADD" => Ok(Self::MergeAdd),
             "MERGE_SUBTRACT" => Ok(Self::MergeSubtract),
             "ADD" => Ok(Self::Add),
@@ -54,8 +59,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaskLayerBlend {
             "MUL" => Ok(Self::Mul),
             "REPLACE" => Ok(Self::Replace),
             "DIFFERENCE" => Ok(Self::Difference),
-            _ => Err(PyValueError::new_err(format!("invalid MaskLayerBlend: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid MaskLayerBlend: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for MaskLayerBlend {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MaskLayerBlend {

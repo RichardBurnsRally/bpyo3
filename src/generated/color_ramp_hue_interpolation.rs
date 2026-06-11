@@ -21,7 +21,8 @@ pub enum ColorRampHueInterpolation {
     Ccw,
 }
 impl ColorRampHueInterpolation {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Near => "NEAR",
             Self::Far => "FAR",
@@ -30,17 +31,28 @@ impl ColorRampHueInterpolation {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ColorRampHueInterpolation {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ColorRampHueInterpolation {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ColorRampHueInterpolation {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "NEAR" => Ok(Self::Near),
             "FAR" => Ok(Self::Far),
             "CW" => Ok(Self::Cw),
             "CCW" => Ok(Self::Ccw),
-            _ => Err(PyValueError::new_err(format!("invalid ColorRampHueInterpolation: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ColorRampHueInterpolation: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ColorRampHueInterpolation {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ColorRampHueInterpolation {

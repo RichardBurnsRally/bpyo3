@@ -21,10 +21,26 @@ pub enum NodeTreeInterfaceNewSocketInOut {
     Output,
 }
 impl NodeTreeInterfaceNewSocketInOut {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Input => "INPUT",
             Self::Output => "OUTPUT",
+        }
+    }
+}
+impl std::fmt::Display for NodeTreeInterfaceNewSocketInOut {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for NodeTreeInterfaceNewSocketInOut {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "INPUT" => Ok(Self::Input),
+            "OUTPUT" => Ok(Self::Output),
+            _ => Err(PyValueError::new_err(format!("invalid NodeTreeInterfaceNewSocketInOut: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeTreeInterfaceNewSocketInOut {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "INPUT" => Ok(Self::Input),
-            "OUTPUT" => Ok(Self::Output),
-            _ => Err(PyValueError::new_err(format!("invalid NodeTreeInterfaceNewSocketInOut: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a NodeTreeInterfaceNewSocketInOut {

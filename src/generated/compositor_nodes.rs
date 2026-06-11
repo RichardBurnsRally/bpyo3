@@ -19,7 +19,7 @@ bpy_struct!(
 impl<'py> CompositorNodes<'py> {
     pub fn new<A>(
         &self,
-    ) -> PyResult<(A)>
+    ) -> PyResult<A>
     where
         A: IsCompositorNode<'py>,
     {

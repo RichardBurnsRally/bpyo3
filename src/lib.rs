@@ -1,6 +1,5 @@
 #![allow(non_camel_case_types)]
 #![allow(non_snake_case)]
-#![allow(unused_parens)]
 #![allow(unused_variables)]
 
 use pyo3::prelude::*;

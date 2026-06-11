@@ -30,7 +30,7 @@ impl<'py> MetaBallElements<'py> {
     pub fn new(
         &self,
         type_: Option<MetaelemTypeItems>,
-    ) -> PyResult<(MetaElement<'py>)>
+    ) -> PyResult<MetaElement<'py>>
     {
         let py = self.bound().py();
         let args = (

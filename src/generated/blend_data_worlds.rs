@@ -22,7 +22,7 @@ impl<'py> BlendDataWorlds<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(World<'py>)>
+    ) -> PyResult<World<'py>>
     {
         let py = self.bound().py();
         let args = (

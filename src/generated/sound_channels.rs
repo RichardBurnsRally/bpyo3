@@ -35,7 +35,8 @@ pub enum SoundChannels {
     Surround71,
 }
 impl SoundChannels {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Invalid => "INVALID",
             Self::Mono => "MONO",
@@ -49,11 +50,15 @@ impl SoundChannels {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for SoundChannels {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for SoundChannels {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SoundChannels {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "INVALID" => Ok(Self::Invalid),
             "MONO" => Ok(Self::Mono),
             "STEREO" => Ok(Self::Stereo),
@@ -63,8 +68,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SoundChannels {
             "SURROUND_51" => Ok(Self::Surround51),
             "SURROUND_61" => Ok(Self::Surround61),
             "SURROUND_71" => Ok(Self::Surround71),
-            _ => Err(PyValueError::new_err(format!("invalid SoundChannels: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid SoundChannels: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for SoundChannels {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SoundChannels {

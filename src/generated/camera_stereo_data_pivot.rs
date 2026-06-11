@@ -20,7 +20,8 @@ pub enum CameraStereoDataPivot {
     Center,
 }
 impl CameraStereoDataPivot {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Left => "LEFT",
             Self::Right => "RIGHT",
@@ -28,16 +29,27 @@ impl CameraStereoDataPivot {
         }
     }
 }
+impl std::fmt::Display for CameraStereoDataPivot {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CameraStereoDataPivot {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "LEFT" => Ok(Self::Left),
+            "RIGHT" => Ok(Self::Right),
+            "CENTER" => Ok(Self::Center),
+            _ => Err(PyValueError::new_err(format!("invalid CameraStereoDataPivot: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for CameraStereoDataPivot {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "LEFT" => Ok(Self::Left),
-            "RIGHT" => Ok(Self::Right),
-            "CENTER" => Ok(Self::Center),
-            _ => Err(PyValueError::new_err(format!("invalid CameraStereoDataPivot: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CameraStereoDataPivot {

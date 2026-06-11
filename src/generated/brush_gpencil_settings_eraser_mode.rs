@@ -23,7 +23,8 @@ pub enum BrushGpencilSettingsEraserMode {
     Stroke,
 }
 impl BrushGpencilSettingsEraserMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Soft => "SOFT",
             Self::Hard => "HARD",
@@ -31,16 +32,27 @@ impl BrushGpencilSettingsEraserMode {
         }
     }
 }
+impl std::fmt::Display for BrushGpencilSettingsEraserMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BrushGpencilSettingsEraserMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "SOFT" => Ok(Self::Soft),
+            "HARD" => Ok(Self::Hard),
+            "STROKE" => Ok(Self::Stroke),
+            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilSettingsEraserMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilSettingsEraserMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "SOFT" => Ok(Self::Soft),
-            "HARD" => Ok(Self::Hard),
-            "STROKE" => Ok(Self::Stroke),
-            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilSettingsEraserMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BrushGpencilSettingsEraserMode {

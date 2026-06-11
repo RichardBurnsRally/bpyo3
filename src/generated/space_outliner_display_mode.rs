@@ -31,7 +31,8 @@ pub enum SpaceOutlinerDisplayMode {
     OrphanData,
 }
 impl SpaceOutlinerDisplayMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Scenes => "SCENES",
             Self::ViewLayer => "VIEW_LAYER",
@@ -43,11 +44,15 @@ impl SpaceOutlinerDisplayMode {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for SpaceOutlinerDisplayMode {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for SpaceOutlinerDisplayMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SpaceOutlinerDisplayMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "SCENES" => Ok(Self::Scenes),
             "VIEW_LAYER" => Ok(Self::ViewLayer),
             "SEQUENCE" => Ok(Self::Sequence),
@@ -55,8 +60,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceOutlinerDisplayMode {
             "DATA_API" => Ok(Self::DataApi),
             "LIBRARY_OVERRIDES" => Ok(Self::LibraryOverrides),
             "ORPHAN_DATA" => Ok(Self::OrphanData),
-            _ => Err(PyValueError::new_err(format!("invalid SpaceOutlinerDisplayMode: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceOutlinerDisplayMode: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for SpaceOutlinerDisplayMode {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SpaceOutlinerDisplayMode {

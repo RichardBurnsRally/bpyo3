@@ -18,9 +18,24 @@ pub enum View3DShadingStudioLight {
     Default,
 }
 impl View3DShadingStudioLight {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Default => "DEFAULT",
+        }
+    }
+}
+impl std::fmt::Display for View3DShadingStudioLight {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for View3DShadingStudioLight {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "DEFAULT" => Ok(Self::Default),
+            _ => Err(PyValueError::new_err(format!("invalid View3DShadingStudioLight: '{s}'"))),
         }
     }
 }
@@ -28,10 +43,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for View3DShadingStudioLight {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "DEFAULT" => Ok(Self::Default),
-            _ => Err(PyValueError::new_err(format!("invalid View3DShadingStudioLight: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a View3DShadingStudioLight {

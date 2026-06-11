@@ -21,10 +21,26 @@ pub enum GeometryNodeScaleElementsDomain {
     Edge,
 }
 impl GeometryNodeScaleElementsDomain {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Face => "FACE",
             Self::Edge => "EDGE",
+        }
+    }
+}
+impl std::fmt::Display for GeometryNodeScaleElementsDomain {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryNodeScaleElementsDomain {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "FACE" => Ok(Self::Face),
+            "EDGE" => Ok(Self::Edge),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeScaleElementsDomain: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeScaleElementsDomain {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "FACE" => Ok(Self::Face),
-            "EDGE" => Ok(Self::Edge),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeScaleElementsDomain: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeScaleElementsDomain {

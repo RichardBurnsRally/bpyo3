@@ -21,10 +21,26 @@ pub enum MovieClipSource {
     Movie,
 }
 impl MovieClipSource {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Sequence => "SEQUENCE",
             Self::Movie => "MOVIE",
+        }
+    }
+}
+impl std::fmt::Display for MovieClipSource {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MovieClipSource {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "SEQUENCE" => Ok(Self::Sequence),
+            "MOVIE" => Ok(Self::Movie),
+            _ => Err(PyValueError::new_err(format!("invalid MovieClipSource: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MovieClipSource {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "SEQUENCE" => Ok(Self::Sequence),
-            "MOVIE" => Ok(Self::Movie),
-            _ => Err(PyValueError::new_err(format!("invalid MovieClipSource: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MovieClipSource {

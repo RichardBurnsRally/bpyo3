@@ -23,7 +23,8 @@ pub enum RigidBodyObjectMeshSource {
     Final,
 }
 impl RigidBodyObjectMeshSource {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Base => "BASE",
             Self::Deform => "DEFORM",
@@ -31,16 +32,27 @@ impl RigidBodyObjectMeshSource {
         }
     }
 }
+impl std::fmt::Display for RigidBodyObjectMeshSource {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RigidBodyObjectMeshSource {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "BASE" => Ok(Self::Base),
+            "DEFORM" => Ok(Self::Deform),
+            "FINAL" => Ok(Self::Final),
+            _ => Err(PyValueError::new_err(format!("invalid RigidBodyObjectMeshSource: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for RigidBodyObjectMeshSource {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "BASE" => Ok(Self::Base),
-            "DEFORM" => Ok(Self::Deform),
-            "FINAL" => Ok(Self::Final),
-            _ => Err(PyValueError::new_err(format!("invalid RigidBodyObjectMeshSource: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RigidBodyObjectMeshSource {

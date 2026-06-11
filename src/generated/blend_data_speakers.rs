@@ -22,7 +22,7 @@ impl<'py> BlendDataSpeakers<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(Speaker<'py>)>
+    ) -> PyResult<Speaker<'py>>
     {
         let py = self.bound().py();
         let args = (

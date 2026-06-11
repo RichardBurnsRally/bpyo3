@@ -78,7 +78,7 @@ impl<'py> Depsgraph<'py> {
     pub fn debug_relations_graphviz(
         &self,
         filepath: Option<&str>,
-    ) -> PyResult<(String)>
+    ) -> PyResult<String>
     {
         let py = self.bound().py();
         let args = (
@@ -119,7 +119,7 @@ impl<'py> Depsgraph<'py> {
     /// Report the number of elements in the Dependency Graph.
     pub fn debug_stats(
         &self,
-    ) -> PyResult<(String)>
+    ) -> PyResult<String>
     {
         let py = self.bound().py();
         let args = (
@@ -142,7 +142,7 @@ impl<'py> Depsgraph<'py> {
     pub fn id_eval_get<T0>(
         &self,
         id: &T0,
-    ) -> PyResult<(SomeID<'py>)>
+    ) -> PyResult<SomeID<'py>>
     where
         T0: IsID<'py>,
     {
@@ -157,7 +157,7 @@ impl<'py> Depsgraph<'py> {
     pub fn id_type_updated(
         &self,
         id_type: IdTypeItems,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (

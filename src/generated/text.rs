@@ -325,7 +325,7 @@ impl<'py> Text<'py> {
     /// Return the text as a string.
     pub fn as_string(
         &self,
-    ) -> PyResult<(String)>
+    ) -> PyResult<String>
     {
         let py = self.bound().py();
         let args = (
@@ -336,7 +336,7 @@ impl<'py> Text<'py> {
     /// Returns True if the editor supports syntax highlighting for the current text data-block.
     pub fn is_syntax_highlight_supported(
         &self,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (

@@ -29,7 +29,8 @@ pub enum BrushGpencilSettingsFillLayerMode {
     AllBelow,
 }
 impl BrushGpencilSettingsFillLayerMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Visible => "VISIBLE",
             Self::Active => "ACTIVE",
@@ -40,19 +41,30 @@ impl BrushGpencilSettingsFillLayerMode {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilSettingsFillLayerMode {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for BrushGpencilSettingsFillLayerMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BrushGpencilSettingsFillLayerMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "VISIBLE" => Ok(Self::Visible),
             "ACTIVE" => Ok(Self::Active),
             "ABOVE" => Ok(Self::Above),
             "BELOW" => Ok(Self::Below),
             "ALL_ABOVE" => Ok(Self::AllAbove),
             "ALL_BELOW" => Ok(Self::AllBelow),
-            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilSettingsFillLayerMode: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilSettingsFillLayerMode: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilSettingsFillLayerMode {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BrushGpencilSettingsFillLayerMode {

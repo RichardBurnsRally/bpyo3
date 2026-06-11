@@ -29,7 +29,8 @@ pub enum DtMethodLoopItems {
     PolyinterpLnorproj,
 }
 impl DtMethodLoopItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Topology => "TOPOLOGY",
             Self::NearestNormal => "NEAREST_NORMAL",
@@ -40,19 +41,30 @@ impl DtMethodLoopItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for DtMethodLoopItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for DtMethodLoopItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for DtMethodLoopItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "TOPOLOGY" => Ok(Self::Topology),
             "NEAREST_NORMAL" => Ok(Self::NearestNormal),
             "NEAREST_POLYNOR" => Ok(Self::NearestPolynor),
             "NEAREST_POLY" => Ok(Self::NearestPoly),
             "POLYINTERP_NEAREST" => Ok(Self::PolyinterpNearest),
             "POLYINTERP_LNORPROJ" => Ok(Self::PolyinterpLnorproj),
-            _ => Err(PyValueError::new_err(format!("invalid DtMethodLoopItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid DtMethodLoopItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for DtMethodLoopItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a DtMethodLoopItems {

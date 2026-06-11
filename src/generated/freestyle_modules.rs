@@ -21,7 +21,7 @@ impl<'py> FreestyleModules<'py> {
     /// Add a style module to scene render layer Freestyle settings.
     pub fn new(
         &self,
-    ) -> PyResult<(FreestyleModuleSettings<'py>)>
+    ) -> PyResult<FreestyleModuleSettings<'py>>
     {
         let py = self.bound().py();
         let args = (

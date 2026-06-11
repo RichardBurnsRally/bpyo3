@@ -22,7 +22,7 @@ impl<'py> BlendDataArmatures<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(Armature<'py>)>
+    ) -> PyResult<Armature<'py>>
     {
         let py = self.bound().py();
         let args = (

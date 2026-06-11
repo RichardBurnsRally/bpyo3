@@ -34,7 +34,7 @@ impl<'py> ObjectModifiers<'py> {
     pub fn new<A>(
         &self,
         name: &str,
-    ) -> PyResult<(A)>
+    ) -> PyResult<A>
     where
         A: IsModifier<'py> + IntoItems<ObjectModifierTypeItems>,
     {

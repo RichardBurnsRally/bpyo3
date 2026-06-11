@@ -20,7 +20,8 @@ pub enum DynamicPaintBrushSettingsProximityFalloff {
     Ramp,
 }
 impl DynamicPaintBrushSettingsProximityFalloff {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Smooth => "SMOOTH",
             Self::Constant => "CONSTANT",
@@ -28,16 +29,27 @@ impl DynamicPaintBrushSettingsProximityFalloff {
         }
     }
 }
+impl std::fmt::Display for DynamicPaintBrushSettingsProximityFalloff {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for DynamicPaintBrushSettingsProximityFalloff {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "SMOOTH" => Ok(Self::Smooth),
+            "CONSTANT" => Ok(Self::Constant),
+            "RAMP" => Ok(Self::Ramp),
+            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintBrushSettingsProximityFalloff: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for DynamicPaintBrushSettingsProximityFalloff {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "SMOOTH" => Ok(Self::Smooth),
-            "CONSTANT" => Ok(Self::Constant),
-            "RAMP" => Ok(Self::Ramp),
-            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintBrushSettingsProximityFalloff: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a DynamicPaintBrushSettingsProximityFalloff {

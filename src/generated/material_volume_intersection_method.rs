@@ -21,10 +21,26 @@ pub enum MaterialVolumeIntersectionMethod {
     Accurate,
 }
 impl MaterialVolumeIntersectionMethod {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Fast => "FAST",
             Self::Accurate => "ACCURATE",
+        }
+    }
+}
+impl std::fmt::Display for MaterialVolumeIntersectionMethod {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MaterialVolumeIntersectionMethod {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "FAST" => Ok(Self::Fast),
+            "ACCURATE" => Ok(Self::Accurate),
+            _ => Err(PyValueError::new_err(format!("invalid MaterialVolumeIntersectionMethod: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaterialVolumeIntersectionMethod {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "FAST" => Ok(Self::Fast),
-            "ACCURATE" => Ok(Self::Accurate),
-            _ => Err(PyValueError::new_err(format!("invalid MaterialVolumeIntersectionMethod: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MaterialVolumeIntersectionMethod {

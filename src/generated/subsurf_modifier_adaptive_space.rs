@@ -21,10 +21,26 @@ pub enum SubsurfModifierAdaptiveSpace {
     Object,
 }
 impl SubsurfModifierAdaptiveSpace {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Pixel => "PIXEL",
             Self::Object => "OBJECT",
+        }
+    }
+}
+impl std::fmt::Display for SubsurfModifierAdaptiveSpace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SubsurfModifierAdaptiveSpace {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "PIXEL" => Ok(Self::Pixel),
+            "OBJECT" => Ok(Self::Object),
+            _ => Err(PyValueError::new_err(format!("invalid SubsurfModifierAdaptiveSpace: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SubsurfModifierAdaptiveSpace {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "PIXEL" => Ok(Self::Pixel),
-            "OBJECT" => Ok(Self::Object),
-            _ => Err(PyValueError::new_err(format!("invalid SubsurfModifierAdaptiveSpace: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SubsurfModifierAdaptiveSpace {

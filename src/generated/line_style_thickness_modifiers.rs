@@ -23,7 +23,7 @@ impl<'py> LineStyleThicknessModifiers<'py> {
         &self,
         name: &str,
         type_: LinestyleThicknessModifierTypeItems,
-    ) -> PyResult<(SomeLineStyleThicknessModifier<'py>)>
+    ) -> PyResult<SomeLineStyleThicknessModifier<'py>>
     {
         let py = self.bound().py();
         let args = (

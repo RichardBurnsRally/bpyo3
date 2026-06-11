@@ -22,7 +22,7 @@ impl<'py> BlendDataMeshes<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(Mesh<'py>)>
+    ) -> PyResult<Mesh<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -37,7 +37,7 @@ impl<'py> BlendDataMeshes<'py> {
         object: &Object<'py>,
         preserve_all_data_layers: Option<bool>,
         depsgraph: Option<&Depsgraph<'py>>,
-    ) -> PyResult<(Mesh<'py>)>
+    ) -> PyResult<Mesh<'py>>
     {
         let py = self.bound().py();
         let args = (

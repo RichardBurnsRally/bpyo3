@@ -21,7 +21,8 @@ pub enum SplineRadiusInterpolation {
     Ease,
 }
 impl SplineRadiusInterpolation {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Linear => "LINEAR",
             Self::Cardinal => "CARDINAL",
@@ -30,17 +31,28 @@ impl SplineRadiusInterpolation {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for SplineRadiusInterpolation {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for SplineRadiusInterpolation {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SplineRadiusInterpolation {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "LINEAR" => Ok(Self::Linear),
             "CARDINAL" => Ok(Self::Cardinal),
             "BSPLINE" => Ok(Self::Bspline),
             "EASE" => Ok(Self::Ease),
-            _ => Err(PyValueError::new_err(format!("invalid SplineRadiusInterpolation: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid SplineRadiusInterpolation: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for SplineRadiusInterpolation {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SplineRadiusInterpolation {

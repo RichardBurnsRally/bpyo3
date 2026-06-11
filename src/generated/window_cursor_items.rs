@@ -43,7 +43,8 @@ pub enum WindowCursorItems {
     ZoomOut,
 }
 impl WindowCursorItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Default => "DEFAULT",
             Self::None => "NONE",
@@ -74,11 +75,15 @@ impl WindowCursorItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for WindowCursorItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for WindowCursorItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for WindowCursorItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "DEFAULT" => Ok(Self::Default),
             "NONE" => Ok(Self::None),
             "WAIT" => Ok(Self::Wait),
@@ -105,8 +110,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for WindowCursorItems {
             "MUTE" => Ok(Self::Mute),
             "ZOOM_IN" => Ok(Self::ZoomIn),
             "ZOOM_OUT" => Ok(Self::ZoomOut),
-            _ => Err(PyValueError::new_err(format!("invalid WindowCursorItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid WindowCursorItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for WindowCursorItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a WindowCursorItems {

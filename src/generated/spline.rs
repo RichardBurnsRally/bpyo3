@@ -518,7 +518,7 @@ impl<'py> Spline<'py> {
     pub fn calc_length(
         &self,
         resolution: Option<i32>,
-    ) -> PyResult<(f32)>
+    ) -> PyResult<f32>
     {
         let py = self.bound().py();
         let args = (
@@ -534,7 +534,7 @@ impl<'py> Spline<'py> {
     pub fn valid_message(
         &self,
         direction: i32,
-    ) -> PyResult<(String)>
+    ) -> PyResult<String>
     {
         let py = self.bound().py();
         let args = (

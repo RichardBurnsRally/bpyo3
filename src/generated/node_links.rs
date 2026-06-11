@@ -25,7 +25,7 @@ impl<'py> NodeLinks<'py> {
         output: &T1,
         verify_limits: Option<bool>,
         handle_dynamic_sockets: Option<bool>,
-    ) -> PyResult<(NodeLink<'py>)>
+    ) -> PyResult<NodeLink<'py>>
     where
         T0: IsNodeSocket<'py>,
         T1: IsNodeSocket<'py>,

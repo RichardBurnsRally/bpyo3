@@ -21,7 +21,8 @@ pub enum UILayoutAlignment {
     Right,
 }
 impl UILayoutAlignment {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Expand => "EXPAND",
             Self::Left => "LEFT",
@@ -30,17 +31,28 @@ impl UILayoutAlignment {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for UILayoutAlignment {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for UILayoutAlignment {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for UILayoutAlignment {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "EXPAND" => Ok(Self::Expand),
             "LEFT" => Ok(Self::Left),
             "CENTER" => Ok(Self::Center),
             "RIGHT" => Ok(Self::Right),
-            _ => Err(PyValueError::new_err(format!("invalid UILayoutAlignment: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid UILayoutAlignment: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for UILayoutAlignment {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a UILayoutAlignment {

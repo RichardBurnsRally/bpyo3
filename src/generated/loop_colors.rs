@@ -41,7 +41,7 @@ impl<'py> LoopColors<'py> {
         &self,
         name: Option<&str>,
         do_init: Option<bool>,
-    ) -> PyResult<(MeshLoopColorLayer<'py>)>
+    ) -> PyResult<MeshLoopColorLayer<'py>>
     {
         let py = self.bound().py();
         let args = (

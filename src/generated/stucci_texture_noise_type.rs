@@ -21,10 +21,26 @@ pub enum StucciTextureNoiseType {
     HardNoise,
 }
 impl StucciTextureNoiseType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::SoftNoise => "SOFT_NOISE",
             Self::HardNoise => "HARD_NOISE",
+        }
+    }
+}
+impl std::fmt::Display for StucciTextureNoiseType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for StucciTextureNoiseType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "SOFT_NOISE" => Ok(Self::SoftNoise),
+            "HARD_NOISE" => Ok(Self::HardNoise),
+            _ => Err(PyValueError::new_err(format!("invalid StucciTextureNoiseType: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StucciTextureNoiseType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "SOFT_NOISE" => Ok(Self::SoftNoise),
-            "HARD_NOISE" => Ok(Self::HardNoise),
-            _ => Err(PyValueError::new_err(format!("invalid StucciTextureNoiseType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a StucciTextureNoiseType {

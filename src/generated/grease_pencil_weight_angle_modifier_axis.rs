@@ -20,7 +20,8 @@ pub enum GreasePencilWeightAngleModifierAxis {
     Z,
 }
 impl GreasePencilWeightAngleModifierAxis {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::X => "X",
             Self::Y => "Y",
@@ -28,16 +29,27 @@ impl GreasePencilWeightAngleModifierAxis {
         }
     }
 }
+impl std::fmt::Display for GreasePencilWeightAngleModifierAxis {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GreasePencilWeightAngleModifierAxis {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "X" => Ok(Self::X),
+            "Y" => Ok(Self::Y),
+            "Z" => Ok(Self::Z),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilWeightAngleModifierAxis: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilWeightAngleModifierAxis {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "X" => Ok(Self::X),
-            "Y" => Ok(Self::Y),
-            "Z" => Ok(Self::Z),
-            _ => Err(PyValueError::new_err(format!("invalid GreasePencilWeightAngleModifierAxis: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GreasePencilWeightAngleModifierAxis {

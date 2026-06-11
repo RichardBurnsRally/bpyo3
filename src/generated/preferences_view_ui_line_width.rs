@@ -23,7 +23,8 @@ pub enum PreferencesViewUiLineWidth {
     Thick,
 }
 impl PreferencesViewUiLineWidth {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Thin => "THIN",
             Self::Auto => "AUTO",
@@ -31,16 +32,27 @@ impl PreferencesViewUiLineWidth {
         }
     }
 }
+impl std::fmt::Display for PreferencesViewUiLineWidth {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for PreferencesViewUiLineWidth {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "THIN" => Ok(Self::Thin),
+            "AUTO" => Ok(Self::Auto),
+            "THICK" => Ok(Self::Thick),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewUiLineWidth: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesViewUiLineWidth {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "THIN" => Ok(Self::Thin),
-            "AUTO" => Ok(Self::Auto),
-            "THICK" => Ok(Self::Thick),
-            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewUiLineWidth: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a PreferencesViewUiLineWidth {

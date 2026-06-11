@@ -20,7 +20,8 @@ pub enum FieldSettingsZDirection {
     Both,
 }
 impl FieldSettingsZDirection {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Positive => "POSITIVE",
             Self::Negative => "NEGATIVE",
@@ -28,16 +29,27 @@ impl FieldSettingsZDirection {
         }
     }
 }
+impl std::fmt::Display for FieldSettingsZDirection {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FieldSettingsZDirection {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "POSITIVE" => Ok(Self::Positive),
+            "NEGATIVE" => Ok(Self::Negative),
+            "BOTH" => Ok(Self::Both),
+            _ => Err(PyValueError::new_err(format!("invalid FieldSettingsZDirection: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for FieldSettingsZDirection {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "POSITIVE" => Ok(Self::Positive),
-            "NEGATIVE" => Ok(Self::Negative),
-            "BOTH" => Ok(Self::Both),
-            _ => Err(PyValueError::new_err(format!("invalid FieldSettingsZDirection: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FieldSettingsZDirection {

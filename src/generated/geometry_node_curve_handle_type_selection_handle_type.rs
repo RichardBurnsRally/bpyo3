@@ -25,7 +25,8 @@ pub enum GeometryNodeCurveHandleTypeSelectionHandleType {
     Align,
 }
 impl GeometryNodeCurveHandleTypeSelectionHandleType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Free => "FREE",
             Self::Auto => "AUTO",
@@ -34,17 +35,28 @@ impl GeometryNodeCurveHandleTypeSelectionHandleType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeCurveHandleTypeSelectionHandleType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for GeometryNodeCurveHandleTypeSelectionHandleType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryNodeCurveHandleTypeSelectionHandleType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "FREE" => Ok(Self::Free),
             "AUTO" => Ok(Self::Auto),
             "VECTOR" => Ok(Self::Vector),
             "ALIGN" => Ok(Self::Align),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeCurveHandleTypeSelectionHandleType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeCurveHandleTypeSelectionHandleType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeCurveHandleTypeSelectionHandleType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeCurveHandleTypeSelectionHandleType {

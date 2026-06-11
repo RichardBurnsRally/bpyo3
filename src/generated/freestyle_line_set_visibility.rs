@@ -23,7 +23,8 @@ pub enum FreestyleLineSetVisibility {
     Range,
 }
 impl FreestyleLineSetVisibility {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Visible => "VISIBLE",
             Self::Hidden => "HIDDEN",
@@ -31,16 +32,27 @@ impl FreestyleLineSetVisibility {
         }
     }
 }
+impl std::fmt::Display for FreestyleLineSetVisibility {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FreestyleLineSetVisibility {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "VISIBLE" => Ok(Self::Visible),
+            "HIDDEN" => Ok(Self::Hidden),
+            "RANGE" => Ok(Self::Range),
+            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineSetVisibility: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleLineSetVisibility {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "VISIBLE" => Ok(Self::Visible),
-            "HIDDEN" => Ok(Self::Hidden),
-            "RANGE" => Ok(Self::Range),
-            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineSetVisibility: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FreestyleLineSetVisibility {

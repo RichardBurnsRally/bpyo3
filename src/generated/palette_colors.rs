@@ -28,7 +28,7 @@ impl<'py> PaletteColors<'py> {
     /// Add a new color to the palette.
     pub fn new(
         &self,
-    ) -> PyResult<(PaletteColor<'py>)>
+    ) -> PyResult<PaletteColor<'py>>
     {
         let py = self.bound().py();
         let args = (

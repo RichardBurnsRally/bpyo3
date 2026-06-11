@@ -23,7 +23,7 @@ impl<'py> AnimDataDrivers<'py> {
         &self,
         data_path: &str,
         index: Option<i32>,
-    ) -> PyResult<(FCurve<'py>)>
+    ) -> PyResult<FCurve<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -53,7 +53,7 @@ impl<'py> AnimDataDrivers<'py> {
     pub fn from_existing(
         &self,
         src_driver: Option<&FCurve<'py>>,
-    ) -> PyResult<(FCurve<'py>)>
+    ) -> PyResult<FCurve<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -70,7 +70,7 @@ impl<'py> AnimDataDrivers<'py> {
         &self,
         data_path: &str,
         index: Option<i32>,
-    ) -> PyResult<(Option<FCurve<'py>>)>
+    ) -> PyResult<Option<FCurve<'py>>>
     {
         let py = self.bound().py();
         let args = (

@@ -21,10 +21,26 @@ pub enum FluidDomainSettingsMeshGenerator {
     Union,
 }
 impl FluidDomainSettingsMeshGenerator {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Improved => "IMPROVED",
             Self::Union => "UNION",
+        }
+    }
+}
+impl std::fmt::Display for FluidDomainSettingsMeshGenerator {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FluidDomainSettingsMeshGenerator {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "IMPROVED" => Ok(Self::Improved),
+            "UNION" => Ok(Self::Union),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsMeshGenerator: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsMeshGenerator {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "IMPROVED" => Ok(Self::Improved),
-            "UNION" => Ok(Self::Union),
-            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsMeshGenerator: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FluidDomainSettingsMeshGenerator {

@@ -35,7 +35,8 @@ pub enum VertexWeightMixModifierMixMode {
     Max,
 }
 impl VertexWeightMixModifierMixMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Set => "SET",
             Self::Add => "ADD",
@@ -49,11 +50,15 @@ impl VertexWeightMixModifierMixMode {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for VertexWeightMixModifierMixMode {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for VertexWeightMixModifierMixMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for VertexWeightMixModifierMixMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "SET" => Ok(Self::Set),
             "ADD" => Ok(Self::Add),
             "SUB" => Ok(Self::Sub),
@@ -63,8 +68,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VertexWeightMixModifierMixMode {
             "AVG" => Ok(Self::Avg),
             "MIN" => Ok(Self::Min),
             "MAX" => Ok(Self::Max),
-            _ => Err(PyValueError::new_err(format!("invalid VertexWeightMixModifierMixMode: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid VertexWeightMixModifierMixMode: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for VertexWeightMixModifierMixMode {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a VertexWeightMixModifierMixMode {

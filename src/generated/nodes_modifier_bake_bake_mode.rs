@@ -21,10 +21,26 @@ pub enum NodesModifierBakeBakeMode {
     Still,
 }
 impl NodesModifierBakeBakeMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Animation => "ANIMATION",
             Self::Still => "STILL",
+        }
+    }
+}
+impl std::fmt::Display for NodesModifierBakeBakeMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for NodesModifierBakeBakeMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ANIMATION" => Ok(Self::Animation),
+            "STILL" => Ok(Self::Still),
+            _ => Err(PyValueError::new_err(format!("invalid NodesModifierBakeBakeMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodesModifierBakeBakeMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ANIMATION" => Ok(Self::Animation),
-            "STILL" => Ok(Self::Still),
-            _ => Err(PyValueError::new_err(format!("invalid NodesModifierBakeBakeMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a NodesModifierBakeBakeMode {

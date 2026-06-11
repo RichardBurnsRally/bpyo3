@@ -23,7 +23,8 @@ pub enum SolidifyModifierNonmanifoldThicknessMode {
     Constraints,
 }
 impl SolidifyModifierNonmanifoldThicknessMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Fixed => "FIXED",
             Self::Even => "EVEN",
@@ -31,16 +32,27 @@ impl SolidifyModifierNonmanifoldThicknessMode {
         }
     }
 }
+impl std::fmt::Display for SolidifyModifierNonmanifoldThicknessMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SolidifyModifierNonmanifoldThicknessMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "FIXED" => Ok(Self::Fixed),
+            "EVEN" => Ok(Self::Even),
+            "CONSTRAINTS" => Ok(Self::Constraints),
+            _ => Err(PyValueError::new_err(format!("invalid SolidifyModifierNonmanifoldThicknessMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for SolidifyModifierNonmanifoldThicknessMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "FIXED" => Ok(Self::Fixed),
-            "EVEN" => Ok(Self::Even),
-            "CONSTRAINTS" => Ok(Self::Constraints),
-            _ => Err(PyValueError::new_err(format!("invalid SolidifyModifierNonmanifoldThicknessMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SolidifyModifierNonmanifoldThicknessMode {

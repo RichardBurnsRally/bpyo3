@@ -26,7 +26,8 @@ pub enum ActionConstraintTransformChannel {
     ScaleZ,
 }
 impl ActionConstraintTransformChannel {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::LocationX => "LOCATION_X",
             Self::LocationY => "LOCATION_Y",
@@ -40,11 +41,15 @@ impl ActionConstraintTransformChannel {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ActionConstraintTransformChannel {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ActionConstraintTransformChannel {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ActionConstraintTransformChannel {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "LOCATION_X" => Ok(Self::LocationX),
             "LOCATION_Y" => Ok(Self::LocationY),
             "LOCATION_Z" => Ok(Self::LocationZ),
@@ -54,8 +59,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ActionConstraintTransformChannel {
             "SCALE_X" => Ok(Self::ScaleX),
             "SCALE_Y" => Ok(Self::ScaleY),
             "SCALE_Z" => Ok(Self::ScaleZ),
-            _ => Err(PyValueError::new_err(format!("invalid ActionConstraintTransformChannel: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ActionConstraintTransformChannel: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ActionConstraintTransformChannel {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ActionConstraintTransformChannel {

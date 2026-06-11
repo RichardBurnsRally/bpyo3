@@ -23,7 +23,8 @@ pub enum ShaderNodeTreeGetOutputNodeTarget {
     Cycles,
 }
 impl ShaderNodeTreeGetOutputNodeTarget {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::All => "ALL",
             Self::Eevee => "EEVEE",
@@ -31,16 +32,27 @@ impl ShaderNodeTreeGetOutputNodeTarget {
         }
     }
 }
+impl std::fmt::Display for ShaderNodeTreeGetOutputNodeTarget {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ShaderNodeTreeGetOutputNodeTarget {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ALL" => Ok(Self::All),
+            "EEVEE" => Ok(Self::Eevee),
+            "CYCLES" => Ok(Self::Cycles),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTreeGetOutputNodeTarget: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTreeGetOutputNodeTarget {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ALL" => Ok(Self::All),
-            "EEVEE" => Ok(Self::Eevee),
-            "CYCLES" => Ok(Self::Cycles),
-            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTreeGetOutputNodeTarget: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ShaderNodeTreeGetOutputNodeTarget {

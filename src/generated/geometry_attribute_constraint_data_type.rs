@@ -23,7 +23,8 @@ pub enum GeometryAttributeConstraintDataType {
     Float4X4,
 }
 impl GeometryAttributeConstraintDataType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Vector => "VECTOR",
             Self::Quaternion => "QUATERNION",
@@ -31,16 +32,27 @@ impl GeometryAttributeConstraintDataType {
         }
     }
 }
+impl std::fmt::Display for GeometryAttributeConstraintDataType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryAttributeConstraintDataType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "VECTOR" => Ok(Self::Vector),
+            "QUATERNION" => Ok(Self::Quaternion),
+            "FLOAT4X4" => Ok(Self::Float4X4),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryAttributeConstraintDataType: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for GeometryAttributeConstraintDataType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "VECTOR" => Ok(Self::Vector),
-            "QUATERNION" => Ok(Self::Quaternion),
-            "FLOAT4X4" => Ok(Self::Float4X4),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryAttributeConstraintDataType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryAttributeConstraintDataType {

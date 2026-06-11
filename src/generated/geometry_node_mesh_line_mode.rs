@@ -21,10 +21,26 @@ pub enum GeometryNodeMeshLineMode {
     EndPoints,
 }
 impl GeometryNodeMeshLineMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Offset => "OFFSET",
             Self::EndPoints => "END_POINTS",
+        }
+    }
+}
+impl std::fmt::Display for GeometryNodeMeshLineMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryNodeMeshLineMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "OFFSET" => Ok(Self::Offset),
+            "END_POINTS" => Ok(Self::EndPoints),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeMeshLineMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeMeshLineMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "OFFSET" => Ok(Self::Offset),
-            "END_POINTS" => Ok(Self::EndPoints),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeMeshLineMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeMeshLineMode {

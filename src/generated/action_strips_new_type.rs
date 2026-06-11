@@ -19,9 +19,24 @@ pub enum ActionStripsNewType {
     Keyframe,
 }
 impl ActionStripsNewType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Keyframe => "KEYFRAME",
+        }
+    }
+}
+impl std::fmt::Display for ActionStripsNewType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ActionStripsNewType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "KEYFRAME" => Ok(Self::Keyframe),
+            _ => Err(PyValueError::new_err(format!("invalid ActionStripsNewType: '{s}'"))),
         }
     }
 }
@@ -29,10 +44,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ActionStripsNewType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "KEYFRAME" => Ok(Self::Keyframe),
-            _ => Err(PyValueError::new_err(format!("invalid ActionStripsNewType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ActionStripsNewType {

@@ -23,7 +23,8 @@ pub enum PreferencesInputTabletApi {
     Wintab,
 }
 impl PreferencesInputTabletApi {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Automatic => "AUTOMATIC",
             Self::WindowsInk => "WINDOWS_INK",
@@ -31,16 +32,27 @@ impl PreferencesInputTabletApi {
         }
     }
 }
+impl std::fmt::Display for PreferencesInputTabletApi {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for PreferencesInputTabletApi {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "AUTOMATIC" => Ok(Self::Automatic),
+            "WINDOWS_INK" => Ok(Self::WindowsInk),
+            "WINTAB" => Ok(Self::Wintab),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesInputTabletApi: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesInputTabletApi {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "AUTOMATIC" => Ok(Self::Automatic),
-            "WINDOWS_INK" => Ok(Self::WindowsInk),
-            "WINTAB" => Ok(Self::Wintab),
-            _ => Err(PyValueError::new_err(format!("invalid PreferencesInputTabletApi: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a PreferencesInputTabletApi {

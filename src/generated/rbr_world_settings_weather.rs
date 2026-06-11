@@ -37,7 +37,8 @@ pub enum RBRWorldSettingsWeather {
     HeavySnow,
 }
 impl RBRWorldSettingsWeather {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Crisp => "CRISP",
             Self::Hazy => "HAZY",
@@ -52,11 +53,15 @@ impl RBRWorldSettingsWeather {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for RBRWorldSettingsWeather {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for RBRWorldSettingsWeather {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RBRWorldSettingsWeather {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "CRISP" => Ok(Self::Crisp),
             "HAZY" => Ok(Self::Hazy),
             "LIGHT_FOG" => Ok(Self::LightFog),
@@ -67,8 +72,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRWorldSettingsWeather {
             "NO_SNOW" => Ok(Self::NoSnow),
             "LIGHT_SNOW" => Ok(Self::LightSnow),
             "HEAVY_SNOW" => Ok(Self::HeavySnow),
-            _ => Err(PyValueError::new_err(format!("invalid RBRWorldSettingsWeather: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid RBRWorldSettingsWeather: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for RBRWorldSettingsWeather {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RBRWorldSettingsWeather {

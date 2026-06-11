@@ -20,7 +20,8 @@ pub enum NodeWarningTypeItems {
     Info,
 }
 impl NodeWarningTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Error => "ERROR",
             Self::Warning => "WARNING",
@@ -28,16 +29,27 @@ impl NodeWarningTypeItems {
         }
     }
 }
+impl std::fmt::Display for NodeWarningTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for NodeWarningTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ERROR" => Ok(Self::Error),
+            "WARNING" => Ok(Self::Warning),
+            "INFO" => Ok(Self::Info),
+            _ => Err(PyValueError::new_err(format!("invalid NodeWarningTypeItems: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for NodeWarningTypeItems {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ERROR" => Ok(Self::Error),
-            "WARNING" => Ok(Self::Warning),
-            "INFO" => Ok(Self::Info),
-            _ => Err(PyValueError::new_err(format!("invalid NodeWarningTypeItems: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a NodeWarningTypeItems {

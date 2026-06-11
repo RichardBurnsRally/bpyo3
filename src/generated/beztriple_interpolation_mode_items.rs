@@ -43,7 +43,8 @@ pub enum BeztripleInterpolationModeItems {
     Elastic,
 }
 impl BeztripleInterpolationModeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Constant => "CONSTANT",
             Self::Linear => "LINEAR",
@@ -61,11 +62,15 @@ impl BeztripleInterpolationModeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for BeztripleInterpolationModeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for BeztripleInterpolationModeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BeztripleInterpolationModeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "CONSTANT" => Ok(Self::Constant),
             "LINEAR" => Ok(Self::Linear),
             "BEZIER" => Ok(Self::Bezier),
@@ -79,8 +84,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BeztripleInterpolationModeItems {
             "BACK" => Ok(Self::Back),
             "BOUNCE" => Ok(Self::Bounce),
             "ELASTIC" => Ok(Self::Elastic),
-            _ => Err(PyValueError::new_err(format!("invalid BeztripleInterpolationModeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid BeztripleInterpolationModeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for BeztripleInterpolationModeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BeztripleInterpolationModeItems {

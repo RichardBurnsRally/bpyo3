@@ -2549,7 +2549,7 @@ impl<'py> Object<'py> {
     pub fn select_get(
         &self,
         view_layer: Option<&ViewLayer<'py>>,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (
@@ -2583,7 +2583,7 @@ impl<'py> Object<'py> {
     pub fn hide_get(
         &self,
         view_layer: Option<&ViewLayer<'py>>,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (
@@ -2618,7 +2618,7 @@ impl<'py> Object<'py> {
         &self,
         view_layer: Option<&ViewLayer<'py>>,
         viewport: Option<&SpaceView3D<'py>>,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (
@@ -2637,7 +2637,7 @@ impl<'py> Object<'py> {
     pub fn holdout_get(
         &self,
         view_layer: Option<&ViewLayer<'py>>,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (
@@ -2653,7 +2653,7 @@ impl<'py> Object<'py> {
     pub fn indirect_only_get(
         &self,
         view_layer: Option<&ViewLayer<'py>>,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (
@@ -2669,7 +2669,7 @@ impl<'py> Object<'py> {
     pub fn local_view_get(
         &self,
         viewport: &SpaceView3D<'py>,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (
@@ -2697,7 +2697,7 @@ impl<'py> Object<'py> {
     pub fn visible_in_viewport_get(
         &self,
         viewport: &SpaceView3D<'py>,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (
@@ -2713,7 +2713,7 @@ impl<'py> Object<'py> {
         matrix: Option<[[f32; 4]; 4]>,
         from_space: Option<ObjectConvertSpaceFromSpace>,
         to_space: Option<ObjectConvertSpaceToSpace>,
-    ) -> PyResult<([[f32; 4]; 4])>
+    ) -> PyResult<[[f32; 4]; 4]>
     {
         let py = self.bound().py();
         let args = (
@@ -2742,7 +2742,7 @@ impl<'py> Object<'py> {
         y: Option<i32>,
         scale_x: Option<f32>,
         scale_y: Option<f32>,
-    ) -> PyResult<([[f32; 4]; 4])>
+    ) -> PyResult<[[f32; 4]; 4]>
     {
         let py = self.bound().py();
         let args = (
@@ -2799,7 +2799,7 @@ impl<'py> Object<'py> {
         &self,
         vertex_index: Option<i32>,
         displacement: Option<[f32; 3]>,
-    ) -> PyResult<([f32; 3])>
+    ) -> PyResult<[f32; 3]>
     {
         let py = self.bound().py();
         let args = (
@@ -2819,7 +2819,7 @@ impl<'py> Object<'py> {
         &self,
         vertex_index: Option<i32>,
         displacement: Option<[f32; 3]>,
-    ) -> PyResult<([f32; 3])>
+    ) -> PyResult<[f32; 3]>
     {
         let py = self.bound().py();
         let args = (
@@ -2850,7 +2850,7 @@ impl<'py> Object<'py> {
         &self,
         preserve_all_data_layers: Option<bool>,
         depsgraph: Option<&Depsgraph<'py>>,
-    ) -> PyResult<(Mesh<'py>)>
+    ) -> PyResult<Mesh<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -2881,7 +2881,7 @@ impl<'py> Object<'py> {
         &self,
         depsgraph: &Depsgraph<'py>,
         apply_modifiers: Option<bool>,
-    ) -> PyResult<(SomeCurve<'py>)>
+    ) -> PyResult<SomeCurve<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -2908,7 +2908,7 @@ impl<'py> Object<'py> {
     /// Find armature influencing this object as a parent or via a modifier.
     pub fn find_armature(
         &self,
-    ) -> PyResult<(Object<'py>)>
+    ) -> PyResult<Object<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -2921,7 +2921,7 @@ impl<'py> Object<'py> {
         &self,
         name: Option<&str>,
         from_mix: Option<bool>,
-    ) -> PyResult<(ShapeKey<'py>)>
+    ) -> PyResult<ShapeKey<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -3011,7 +3011,7 @@ impl<'py> Object<'py> {
         &self,
         scene: &Scene<'py>,
         settings: ObjectIsModifiedSettings,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (
@@ -3026,7 +3026,7 @@ impl<'py> Object<'py> {
         &self,
         scene: &Scene<'py>,
         settings: ObjectIsDeformModifiedSettings,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (
@@ -3039,7 +3039,7 @@ impl<'py> Object<'py> {
     /// Load the objects edit-mode data into the object data.
     pub fn update_from_editmode(
         &self,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (

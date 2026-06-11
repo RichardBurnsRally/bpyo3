@@ -20,7 +20,8 @@ pub enum RBRMaterialPickerWetness {
     Wet,
 }
 impl RBRMaterialPickerWetness {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Dry => "DRY",
             Self::Damp => "DAMP",
@@ -28,16 +29,27 @@ impl RBRMaterialPickerWetness {
         }
     }
 }
+impl std::fmt::Display for RBRMaterialPickerWetness {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RBRMaterialPickerWetness {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "DRY" => Ok(Self::Dry),
+            "DAMP" => Ok(Self::Damp),
+            "WET" => Ok(Self::Wet),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerWetness: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerWetness {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "DRY" => Ok(Self::Dry),
-            "DAMP" => Ok(Self::Damp),
-            "WET" => Ok(Self::Wet),
-            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerWetness: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RBRMaterialPickerWetness {

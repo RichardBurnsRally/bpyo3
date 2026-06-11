@@ -21,10 +21,26 @@ pub enum ItascSolver {
     Dls,
 }
 impl ItascSolver {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Sdls => "SDLS",
             Self::Dls => "DLS",
+        }
+    }
+}
+impl std::fmt::Display for ItascSolver {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ItascSolver {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "SDLS" => Ok(Self::Sdls),
+            "DLS" => Ok(Self::Dls),
+            _ => Err(PyValueError::new_err(format!("invalid ItascSolver: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ItascSolver {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "SDLS" => Ok(Self::Sdls),
-            "DLS" => Ok(Self::Dls),
-            _ => Err(PyValueError::new_err(format!("invalid ItascSolver: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ItascSolver {

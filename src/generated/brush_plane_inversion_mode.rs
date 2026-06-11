@@ -21,10 +21,26 @@ pub enum BrushPlaneInversionMode {
     SwapDepthAndHeight,
 }
 impl BrushPlaneInversionMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::InvertDisplacement => "INVERT_DISPLACEMENT",
             Self::SwapDepthAndHeight => "SWAP_DEPTH_AND_HEIGHT",
+        }
+    }
+}
+impl std::fmt::Display for BrushPlaneInversionMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BrushPlaneInversionMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "INVERT_DISPLACEMENT" => Ok(Self::InvertDisplacement),
+            "SWAP_DEPTH_AND_HEIGHT" => Ok(Self::SwapDepthAndHeight),
+            _ => Err(PyValueError::new_err(format!("invalid BrushPlaneInversionMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushPlaneInversionMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "INVERT_DISPLACEMENT" => Ok(Self::InvertDisplacement),
-            "SWAP_DEPTH_AND_HEIGHT" => Ok(Self::SwapDepthAndHeight),
-            _ => Err(PyValueError::new_err(format!("invalid BrushPlaneInversionMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BrushPlaneInversionMode {

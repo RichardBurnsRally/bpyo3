@@ -27,7 +27,8 @@ pub enum ParticleSettingsRotationMode {
     ObZ,
 }
 impl ParticleSettingsRotationMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::None => "NONE",
             Self::Nor => "NOR",
@@ -42,11 +43,15 @@ impl ParticleSettingsRotationMode {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsRotationMode {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ParticleSettingsRotationMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ParticleSettingsRotationMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "NONE" => Ok(Self::None),
             "NOR" => Ok(Self::Nor),
             "NOR_TAN" => Ok(Self::NorTan),
@@ -57,8 +62,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsRotationMode {
             "OB_X" => Ok(Self::ObX),
             "OB_Y" => Ok(Self::ObY),
             "OB_Z" => Ok(Self::ObZ),
-            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsRotationMode: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsRotationMode: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsRotationMode {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ParticleSettingsRotationMode {

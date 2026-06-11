@@ -19,10 +19,26 @@ pub enum DynamicPaintSurfaceDisplaceType {
     Depth,
 }
 impl DynamicPaintSurfaceDisplaceType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Displace => "DISPLACE",
             Self::Depth => "DEPTH",
+        }
+    }
+}
+impl std::fmt::Display for DynamicPaintSurfaceDisplaceType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for DynamicPaintSurfaceDisplaceType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "DISPLACE" => Ok(Self::Displace),
+            "DEPTH" => Ok(Self::Depth),
+            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintSurfaceDisplaceType: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DynamicPaintSurfaceDisplaceType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "DISPLACE" => Ok(Self::Displace),
-            "DEPTH" => Ok(Self::Depth),
-            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintSurfaceDisplaceType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a DynamicPaintSurfaceDisplaceType {

@@ -21,10 +21,26 @@ pub enum FreestyleSettingsMode {
     Editor,
 }
 impl FreestyleSettingsMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Script => "SCRIPT",
             Self::Editor => "EDITOR",
+        }
+    }
+}
+impl std::fmt::Display for FreestyleSettingsMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FreestyleSettingsMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "SCRIPT" => Ok(Self::Script),
+            "EDITOR" => Ok(Self::Editor),
+            _ => Err(PyValueError::new_err(format!("invalid FreestyleSettingsMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleSettingsMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "SCRIPT" => Ok(Self::Script),
-            "EDITOR" => Ok(Self::Editor),
-            _ => Err(PyValueError::new_err(format!("invalid FreestyleSettingsMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FreestyleSettingsMode {

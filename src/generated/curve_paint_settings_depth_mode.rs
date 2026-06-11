@@ -19,10 +19,26 @@ pub enum CurvePaintSettingsDepthMode {
     Surface,
 }
 impl CurvePaintSettingsDepthMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Cursor => "CURSOR",
             Self::Surface => "SURFACE",
+        }
+    }
+}
+impl std::fmt::Display for CurvePaintSettingsDepthMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CurvePaintSettingsDepthMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "CURSOR" => Ok(Self::Cursor),
+            "SURFACE" => Ok(Self::Surface),
+            _ => Err(PyValueError::new_err(format!("invalid CurvePaintSettingsDepthMode: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CurvePaintSettingsDepthMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "CURSOR" => Ok(Self::Cursor),
-            "SURFACE" => Ok(Self::Surface),
-            _ => Err(PyValueError::new_err(format!("invalid CurvePaintSettingsDepthMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CurvePaintSettingsDepthMode {

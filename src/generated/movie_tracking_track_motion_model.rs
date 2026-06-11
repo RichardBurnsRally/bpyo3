@@ -29,7 +29,8 @@ pub enum MovieTrackingTrackMotionModel {
     Loc,
 }
 impl MovieTrackingTrackMotionModel {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Perspective => "Perspective",
             Self::Affine => "Affine",
@@ -40,19 +41,30 @@ impl MovieTrackingTrackMotionModel {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for MovieTrackingTrackMotionModel {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for MovieTrackingTrackMotionModel {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MovieTrackingTrackMotionModel {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "Perspective" => Ok(Self::Perspective),
             "Affine" => Ok(Self::Affine),
             "LocRotScale" => Ok(Self::Locrotscale),
             "LocScale" => Ok(Self::Locscale),
             "LocRot" => Ok(Self::Locrot),
             "Loc" => Ok(Self::Loc),
-            _ => Err(PyValueError::new_err(format!("invalid MovieTrackingTrackMotionModel: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid MovieTrackingTrackMotionModel: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for MovieTrackingTrackMotionModel {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MovieTrackingTrackMotionModel {

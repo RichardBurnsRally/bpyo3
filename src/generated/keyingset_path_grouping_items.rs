@@ -20,7 +20,8 @@ pub enum KeyingsetPathGroupingItems {
     Keyingset,
 }
 impl KeyingsetPathGroupingItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Named => "NAMED",
             Self::None => "NONE",
@@ -28,16 +29,27 @@ impl KeyingsetPathGroupingItems {
         }
     }
 }
+impl std::fmt::Display for KeyingsetPathGroupingItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for KeyingsetPathGroupingItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "NAMED" => Ok(Self::Named),
+            "NONE" => Ok(Self::None),
+            "KEYINGSET" => Ok(Self::Keyingset),
+            _ => Err(PyValueError::new_err(format!("invalid KeyingsetPathGroupingItems: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for KeyingsetPathGroupingItems {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "NAMED" => Ok(Self::Named),
-            "NONE" => Ok(Self::None),
-            "KEYINGSET" => Ok(Self::Keyingset),
-            _ => Err(PyValueError::new_err(format!("invalid KeyingsetPathGroupingItems: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a KeyingsetPathGroupingItems {

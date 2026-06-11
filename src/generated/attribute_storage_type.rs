@@ -21,10 +21,26 @@ pub enum AttributeStorageType {
     Single,
 }
 impl AttributeStorageType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Array => "ARRAY",
             Self::Single => "SINGLE",
+        }
+    }
+}
+impl std::fmt::Display for AttributeStorageType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for AttributeStorageType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ARRAY" => Ok(Self::Array),
+            "SINGLE" => Ok(Self::Single),
+            _ => Err(PyValueError::new_err(format!("invalid AttributeStorageType: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for AttributeStorageType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ARRAY" => Ok(Self::Array),
-            "SINGLE" => Ok(Self::Single),
-            _ => Err(PyValueError::new_err(format!("invalid AttributeStorageType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a AttributeStorageType {

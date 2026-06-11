@@ -21,7 +21,7 @@ impl<'py> NodeIndexSwitchItems<'py> {
     /// Add an item at the end.
     pub fn new(
         &self,
-    ) -> PyResult<(IndexSwitchItem<'py>)>
+    ) -> PyResult<IndexSwitchItem<'py>>
     {
         let py = self.bound().py();
         let args = (

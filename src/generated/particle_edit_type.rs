@@ -20,7 +20,8 @@ pub enum ParticleEditType {
     Cloth,
 }
 impl ParticleEditType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Particles => "PARTICLES",
             Self::SoftBody => "SOFT_BODY",
@@ -28,16 +29,27 @@ impl ParticleEditType {
         }
     }
 }
+impl std::fmt::Display for ParticleEditType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ParticleEditType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "PARTICLES" => Ok(Self::Particles),
+            "SOFT_BODY" => Ok(Self::SoftBody),
+            "CLOTH" => Ok(Self::Cloth),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleEditType: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for ParticleEditType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "PARTICLES" => Ok(Self::Particles),
-            "SOFT_BODY" => Ok(Self::SoftBody),
-            "CLOTH" => Ok(Self::Cloth),
-            _ => Err(PyValueError::new_err(format!("invalid ParticleEditType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ParticleEditType {

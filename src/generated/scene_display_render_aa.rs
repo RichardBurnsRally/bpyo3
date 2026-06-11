@@ -31,7 +31,8 @@ pub enum SceneDisplayRenderAa {
     N32,
 }
 impl SceneDisplayRenderAa {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Off => "OFF",
             Self::Fxaa => "FXAA",
@@ -43,11 +44,15 @@ impl SceneDisplayRenderAa {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for SceneDisplayRenderAa {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for SceneDisplayRenderAa {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SceneDisplayRenderAa {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "OFF" => Ok(Self::Off),
             "FXAA" => Ok(Self::Fxaa),
             "5" => Ok(Self::N5),
@@ -55,8 +60,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SceneDisplayRenderAa {
             "11" => Ok(Self::N11),
             "16" => Ok(Self::N16),
             "32" => Ok(Self::N32),
-            _ => Err(PyValueError::new_err(format!("invalid SceneDisplayRenderAa: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid SceneDisplayRenderAa: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for SceneDisplayRenderAa {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SceneDisplayRenderAa {

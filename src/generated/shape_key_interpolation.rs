@@ -21,7 +21,8 @@ pub enum ShapeKeyInterpolation {
     KeyBspline,
 }
 impl ShapeKeyInterpolation {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::KeyLinear => "KEY_LINEAR",
             Self::KeyCardinal => "KEY_CARDINAL",
@@ -30,17 +31,28 @@ impl ShapeKeyInterpolation {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ShapeKeyInterpolation {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ShapeKeyInterpolation {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ShapeKeyInterpolation {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "KEY_LINEAR" => Ok(Self::KeyLinear),
             "KEY_CARDINAL" => Ok(Self::KeyCardinal),
             "KEY_CATMULL_ROM" => Ok(Self::KeyCatmullRom),
             "KEY_BSPLINE" => Ok(Self::KeyBspline),
-            _ => Err(PyValueError::new_err(format!("invalid ShapeKeyInterpolation: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ShapeKeyInterpolation: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ShapeKeyInterpolation {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ShapeKeyInterpolation {

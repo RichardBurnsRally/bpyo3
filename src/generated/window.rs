@@ -261,7 +261,7 @@ impl<'py> Window<'py> {
         alt: Option<bool>,
         oskey: Option<bool>,
         hyper: Option<bool>,
-    ) -> PyResult<(Event<'py>)>
+    ) -> PyResult<Event<'py>>
     {
         let py = self.bound().py();
         let args = (

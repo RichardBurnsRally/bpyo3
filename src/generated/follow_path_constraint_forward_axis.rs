@@ -23,7 +23,8 @@ pub enum FollowPathConstraintForwardAxis {
     TrackNegativeZ,
 }
 impl FollowPathConstraintForwardAxis {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::ForwardX => "FORWARD_X",
             Self::ForwardY => "FORWARD_Y",
@@ -34,19 +35,30 @@ impl FollowPathConstraintForwardAxis {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for FollowPathConstraintForwardAxis {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for FollowPathConstraintForwardAxis {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FollowPathConstraintForwardAxis {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "FORWARD_X" => Ok(Self::ForwardX),
             "FORWARD_Y" => Ok(Self::ForwardY),
             "FORWARD_Z" => Ok(Self::ForwardZ),
             "TRACK_NEGATIVE_X" => Ok(Self::TrackNegativeX),
             "TRACK_NEGATIVE_Y" => Ok(Self::TrackNegativeY),
             "TRACK_NEGATIVE_Z" => Ok(Self::TrackNegativeZ),
-            _ => Err(PyValueError::new_err(format!("invalid FollowPathConstraintForwardAxis: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid FollowPathConstraintForwardAxis: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for FollowPathConstraintForwardAxis {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FollowPathConstraintForwardAxis {

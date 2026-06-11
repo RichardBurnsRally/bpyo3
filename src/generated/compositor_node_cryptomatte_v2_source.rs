@@ -21,10 +21,26 @@ pub enum CompositorNodeCryptomatteV2Source {
     Image,
 }
 impl CompositorNodeCryptomatteV2Source {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Render => "RENDER",
             Self::Image => "IMAGE",
+        }
+    }
+}
+impl std::fmt::Display for CompositorNodeCryptomatteV2Source {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CompositorNodeCryptomatteV2Source {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "RENDER" => Ok(Self::Render),
+            "IMAGE" => Ok(Self::Image),
+            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeCryptomatteV2Source: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CompositorNodeCryptomatteV2Source {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "RENDER" => Ok(Self::Render),
-            "IMAGE" => Ok(Self::Image),
-            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeCryptomatteV2Source: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CompositorNodeCryptomatteV2Source {

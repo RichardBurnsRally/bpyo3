@@ -23,7 +23,7 @@ impl<'py> BlendDataProbes<'py> {
         &self,
         name: &str,
         type_: LightprobesTypeItems,
-    ) -> PyResult<(SomeLightProbe<'py>)>
+    ) -> PyResult<SomeLightProbe<'py>>
     {
         let py = self.bound().py();
         let args = (

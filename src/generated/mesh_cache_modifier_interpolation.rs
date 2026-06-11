@@ -19,10 +19,26 @@ pub enum MeshCacheModifierInterpolation {
     Linear,
 }
 impl MeshCacheModifierInterpolation {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::None => "NONE",
             Self::Linear => "LINEAR",
+        }
+    }
+}
+impl std::fmt::Display for MeshCacheModifierInterpolation {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MeshCacheModifierInterpolation {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "NONE" => Ok(Self::None),
+            "LINEAR" => Ok(Self::Linear),
+            _ => Err(PyValueError::new_err(format!("invalid MeshCacheModifierInterpolation: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MeshCacheModifierInterpolation {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "NONE" => Ok(Self::None),
-            "LINEAR" => Ok(Self::Linear),
-            _ => Err(PyValueError::new_err(format!("invalid MeshCacheModifierInterpolation: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MeshCacheModifierInterpolation {

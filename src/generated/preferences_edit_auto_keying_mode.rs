@@ -19,10 +19,26 @@ pub enum PreferencesEditAutoKeyingMode {
     ReplaceKeys,
 }
 impl PreferencesEditAutoKeyingMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::AddReplaceKeys => "ADD_REPLACE_KEYS",
             Self::ReplaceKeys => "REPLACE_KEYS",
+        }
+    }
+}
+impl std::fmt::Display for PreferencesEditAutoKeyingMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for PreferencesEditAutoKeyingMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ADD_REPLACE_KEYS" => Ok(Self::AddReplaceKeys),
+            "REPLACE_KEYS" => Ok(Self::ReplaceKeys),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesEditAutoKeyingMode: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesEditAutoKeyingMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ADD_REPLACE_KEYS" => Ok(Self::AddReplaceKeys),
-            "REPLACE_KEYS" => Ok(Self::ReplaceKeys),
-            _ => Err(PyValueError::new_err(format!("invalid PreferencesEditAutoKeyingMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a PreferencesEditAutoKeyingMode {

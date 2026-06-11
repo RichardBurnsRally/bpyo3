@@ -27,7 +27,8 @@ pub enum ToolSettingsTransformPivotPoint {
     ActiveElement,
 }
 impl ToolSettingsTransformPivotPoint {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::BoundingBoxCenter => "BOUNDING_BOX_CENTER",
             Self::Cursor => "CURSOR",
@@ -37,18 +38,29 @@ impl ToolSettingsTransformPivotPoint {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsTransformPivotPoint {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ToolSettingsTransformPivotPoint {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ToolSettingsTransformPivotPoint {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "BOUNDING_BOX_CENTER" => Ok(Self::BoundingBoxCenter),
             "CURSOR" => Ok(Self::Cursor),
             "INDIVIDUAL_ORIGINS" => Ok(Self::IndividualOrigins),
             "MEDIAN_POINT" => Ok(Self::MedianPoint),
             "ACTIVE_ELEMENT" => Ok(Self::ActiveElement),
-            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsTransformPivotPoint: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsTransformPivotPoint: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsTransformPivotPoint {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ToolSettingsTransformPivotPoint {

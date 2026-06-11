@@ -39,7 +39,7 @@ impl<'py> MaskSplines<'py> {
     /// Add a new spline to the layer.
     pub fn new(
         &self,
-    ) -> PyResult<(MaskSpline<'py>)>
+    ) -> PyResult<MaskSpline<'py>>
     {
         let py = self.bound().py();
         let args = (

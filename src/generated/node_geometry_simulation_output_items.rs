@@ -23,7 +23,7 @@ impl<'py> NodeGeometrySimulationOutputItems<'py> {
         &self,
         socket_type: NodeSocketDataTypeItems,
         name: &str,
-    ) -> PyResult<(SimulationStateItem<'py>)>
+    ) -> PyResult<SimulationStateItem<'py>>
     {
         let py = self.bound().py();
         let args = (

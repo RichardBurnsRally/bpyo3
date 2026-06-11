@@ -296,7 +296,7 @@ impl<'py> WindowManager<'py> {
         &self,
         time_step: f32,
         window: Option<&Window<'py>>,
-    ) -> PyResult<(Timer<'py>)>
+    ) -> PyResult<Timer<'py>>
     {
         let py = self.bound().py();
         let args = (

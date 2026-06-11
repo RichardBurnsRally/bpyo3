@@ -31,7 +31,8 @@ pub enum ActionConstraintMixMode {
     AfterSplit,
 }
 impl ActionConstraintMixMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Replace => "REPLACE",
             Self::BeforeFull => "BEFORE_FULL",
@@ -43,11 +44,15 @@ impl ActionConstraintMixMode {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ActionConstraintMixMode {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ActionConstraintMixMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ActionConstraintMixMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "REPLACE" => Ok(Self::Replace),
             "BEFORE_FULL" => Ok(Self::BeforeFull),
             "BEFORE" => Ok(Self::Before),
@@ -55,8 +60,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ActionConstraintMixMode {
             "AFTER_FULL" => Ok(Self::AfterFull),
             "AFTER" => Ok(Self::After),
             "AFTER_SPLIT" => Ok(Self::AfterSplit),
-            _ => Err(PyValueError::new_err(format!("invalid ActionConstraintMixMode: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ActionConstraintMixMode: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ActionConstraintMixMode {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ActionConstraintMixMode {

@@ -21,10 +21,26 @@ pub enum RenderSettingsViewsFormat {
     Multiview,
 }
 impl RenderSettingsViewsFormat {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Stereo3D => "STEREO_3D",
             Self::Multiview => "MULTIVIEW",
+        }
+    }
+}
+impl std::fmt::Display for RenderSettingsViewsFormat {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RenderSettingsViewsFormat {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "STEREO_3D" => Ok(Self::Stereo3D),
+            "MULTIVIEW" => Ok(Self::Multiview),
+            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsViewsFormat: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RenderSettingsViewsFormat {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "STEREO_3D" => Ok(Self::Stereo3D),
-            "MULTIVIEW" => Ok(Self::Multiview),
-            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsViewsFormat: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RenderSettingsViewsFormat {

@@ -27,7 +27,8 @@ pub enum VertexWeightProximityModifierFalloffType {
     Step,
 }
 impl VertexWeightProximityModifierFalloffType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Linear => "LINEAR",
             Self::Curve => "CURVE",
@@ -40,11 +41,15 @@ impl VertexWeightProximityModifierFalloffType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for VertexWeightProximityModifierFalloffType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for VertexWeightProximityModifierFalloffType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for VertexWeightProximityModifierFalloffType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "LINEAR" => Ok(Self::Linear),
             "CURVE" => Ok(Self::Curve),
             "SHARP" => Ok(Self::Sharp),
@@ -53,8 +58,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VertexWeightProximityModifierFalloffType
             "ICON_SPHERECURVE" => Ok(Self::IconSpherecurve),
             "RANDOM" => Ok(Self::Random),
             "STEP" => Ok(Self::Step),
-            _ => Err(PyValueError::new_err(format!("invalid VertexWeightProximityModifierFalloffType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid VertexWeightProximityModifierFalloffType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for VertexWeightProximityModifierFalloffType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a VertexWeightProximityModifierFalloffType {

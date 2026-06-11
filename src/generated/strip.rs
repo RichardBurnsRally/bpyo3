@@ -593,7 +593,7 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
     fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
-    ) -> PyResult<(Option<SomePropertyGroup<'py>>)>
+    ) -> PyResult<Option<SomePropertyGroup<'py>>>
     {
         let py = self.bound().py();
         let args = (
@@ -609,7 +609,7 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
     fn strip_elem_from_frame(
         &self,
         frame: i32,
-    ) -> PyResult<(StripElement<'py>)>
+    ) -> PyResult<StripElement<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -651,7 +651,7 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
     /// Parent meta.
     fn parent_meta(
         &self,
-    ) -> PyResult<(SomeStrip<'py>)>
+    ) -> PyResult<SomeStrip<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -678,7 +678,7 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
         frame: i32,
         split_method: StripSplitSplitMethod,
         ignore_connections: Option<bool>,
-    ) -> PyResult<(SomeStrip<'py>)>
+    ) -> PyResult<SomeStrip<'py>>
     {
         let py = self.bound().py();
         let args = (

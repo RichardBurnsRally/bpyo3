@@ -21,10 +21,26 @@ pub enum FluidDomainSettingsSimulationMethod {
     Apic,
 }
 impl FluidDomainSettingsSimulationMethod {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Flip => "FLIP",
             Self::Apic => "APIC",
+        }
+    }
+}
+impl std::fmt::Display for FluidDomainSettingsSimulationMethod {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FluidDomainSettingsSimulationMethod {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "FLIP" => Ok(Self::Flip),
+            "APIC" => Ok(Self::Apic),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsSimulationMethod: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsSimulationMethod {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "FLIP" => Ok(Self::Flip),
-            "APIC" => Ok(Self::Apic),
-            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsSimulationMethod: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FluidDomainSettingsSimulationMethod {

@@ -33,7 +33,8 @@ pub enum PreferencesSystemAudioMixingBuffer {
     Samples32768,
 }
 impl PreferencesSystemAudioMixingBuffer {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Samples256 => "SAMPLES_256",
             Self::Samples512 => "SAMPLES_512",
@@ -46,11 +47,15 @@ impl PreferencesSystemAudioMixingBuffer {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemAudioMixingBuffer {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for PreferencesSystemAudioMixingBuffer {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for PreferencesSystemAudioMixingBuffer {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "SAMPLES_256" => Ok(Self::Samples256),
             "SAMPLES_512" => Ok(Self::Samples512),
             "SAMPLES_1024" => Ok(Self::Samples1024),
@@ -59,8 +64,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemAudioMixingBuffer {
             "SAMPLES_8192" => Ok(Self::Samples8192),
             "SAMPLES_16384" => Ok(Self::Samples16384),
             "SAMPLES_32768" => Ok(Self::Samples32768),
-            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemAudioMixingBuffer: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemAudioMixingBuffer: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemAudioMixingBuffer {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a PreferencesSystemAudioMixingBuffer {

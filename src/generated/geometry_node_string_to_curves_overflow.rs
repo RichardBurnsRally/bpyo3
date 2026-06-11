@@ -23,7 +23,8 @@ pub enum GeometryNodeStringToCurvesOverflow {
     Truncate,
 }
 impl GeometryNodeStringToCurvesOverflow {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Overflow => "OVERFLOW",
             Self::ScaleToFit => "SCALE_TO_FIT",
@@ -31,16 +32,27 @@ impl GeometryNodeStringToCurvesOverflow {
         }
     }
 }
+impl std::fmt::Display for GeometryNodeStringToCurvesOverflow {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryNodeStringToCurvesOverflow {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "OVERFLOW" => Ok(Self::Overflow),
+            "SCALE_TO_FIT" => Ok(Self::ScaleToFit),
+            "TRUNCATE" => Ok(Self::Truncate),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeStringToCurvesOverflow: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeStringToCurvesOverflow {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "OVERFLOW" => Ok(Self::Overflow),
-            "SCALE_TO_FIT" => Ok(Self::ScaleToFit),
-            "TRUNCATE" => Ok(Self::Truncate),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeStringToCurvesOverflow: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeStringToCurvesOverflow {

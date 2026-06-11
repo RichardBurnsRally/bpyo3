@@ -23,7 +23,7 @@ impl<'py> View2D<'py> {
         &self,
         x: f32,
         y: f32,
-    ) -> PyResult<([f32; 2])>
+    ) -> PyResult<[f32; 2]>
     {
         let py = self.bound().py();
         let args = (
@@ -39,7 +39,7 @@ impl<'py> View2D<'py> {
         x: f32,
         y: f32,
         clip: Option<bool>,
-    ) -> PyResult<([i32; 2])>
+    ) -> PyResult<[i32; 2]>
     {
         let py = self.bound().py();
         let args = (

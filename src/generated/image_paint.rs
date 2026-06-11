@@ -202,7 +202,7 @@ impl<'py> ImagePaint<'py> {
     /// Check if required texpaint data exist.
     pub fn detect_data(
         &self,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (

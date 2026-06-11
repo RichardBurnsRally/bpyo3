@@ -21,7 +21,8 @@ pub enum DynamicPaintBrushSettingsWaveType {
     Reflect,
 }
 impl DynamicPaintBrushSettingsWaveType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Change => "CHANGE",
             Self::Depth => "DEPTH",
@@ -30,17 +31,28 @@ impl DynamicPaintBrushSettingsWaveType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for DynamicPaintBrushSettingsWaveType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for DynamicPaintBrushSettingsWaveType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for DynamicPaintBrushSettingsWaveType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "CHANGE" => Ok(Self::Change),
             "DEPTH" => Ok(Self::Depth),
             "FORCE" => Ok(Self::Force),
             "REFLECT" => Ok(Self::Reflect),
-            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintBrushSettingsWaveType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintBrushSettingsWaveType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for DynamicPaintBrushSettingsWaveType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a DynamicPaintBrushSettingsWaveType {

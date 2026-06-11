@@ -19,9 +19,24 @@ pub enum PreferencesViewLanguage {
     Default,
 }
 impl PreferencesViewLanguage {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Default => "DEFAULT",
+        }
+    }
+}
+impl std::fmt::Display for PreferencesViewLanguage {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for PreferencesViewLanguage {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "DEFAULT" => Ok(Self::Default),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewLanguage: '{s}'"))),
         }
     }
 }
@@ -29,10 +44,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesViewLanguage {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "DEFAULT" => Ok(Self::Default),
-            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewLanguage: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a PreferencesViewLanguage {

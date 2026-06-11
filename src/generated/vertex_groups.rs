@@ -40,7 +40,7 @@ impl<'py> VertexGroups<'py> {
     pub fn new(
         &self,
         name: Option<&str>,
-    ) -> PyResult<(VertexGroup<'py>)>
+    ) -> PyResult<VertexGroup<'py>>
     {
         let py = self.bound().py();
         let args = (

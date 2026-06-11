@@ -27,7 +27,8 @@ pub enum ShaderNodeVolumeScatterPhase {
     Mie,
 }
 impl ShaderNodeVolumeScatterPhase {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::HenyeyGreenstein => "HENYEY_GREENSTEIN",
             Self::FournierForand => "FOURNIER_FORAND",
@@ -37,18 +38,29 @@ impl ShaderNodeVolumeScatterPhase {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeVolumeScatterPhase {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ShaderNodeVolumeScatterPhase {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ShaderNodeVolumeScatterPhase {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "HENYEY_GREENSTEIN" => Ok(Self::HenyeyGreenstein),
             "FOURNIER_FORAND" => Ok(Self::FournierForand),
             "DRAINE" => Ok(Self::Draine),
             "RAYLEIGH" => Ok(Self::Rayleigh),
             "MIE" => Ok(Self::Mie),
-            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeVolumeScatterPhase: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeVolumeScatterPhase: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeVolumeScatterPhase {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ShaderNodeVolumeScatterPhase {

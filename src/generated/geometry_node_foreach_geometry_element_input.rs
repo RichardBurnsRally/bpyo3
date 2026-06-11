@@ -32,7 +32,7 @@ impl<'py> GeometryNodeForeachGeometryElementInput<'py> {
     pub fn pair_with_output<T0>(
         &self,
         output_node: &T0,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     where
         T0: IsNodeInternal<'py>,
     {

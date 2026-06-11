@@ -26,7 +26,7 @@ impl<'py> KeyMaps<'py> {
         region_type: Option<RegionTypeItems>,
         modal: Option<bool>,
         tool: Option<bool>,
-    ) -> PyResult<(KeyMap<'py>)>
+    ) -> PyResult<KeyMap<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -78,7 +78,7 @@ impl<'py> KeyMaps<'py> {
         name: &str,
         space_type: Option<SpaceTypeItems>,
         region_type: Option<RegionTypeItems>,
-    ) -> PyResult<(KeyMap<'py>)>
+    ) -> PyResult<KeyMap<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -98,7 +98,7 @@ impl<'py> KeyMaps<'py> {
     pub fn find_match(
         &self,
         keymap: &KeyMap<'py>,
-    ) -> PyResult<(KeyMap<'py>)>
+    ) -> PyResult<KeyMap<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -111,7 +111,7 @@ impl<'py> KeyMaps<'py> {
     pub fn find_modal(
         &self,
         name: &str,
-    ) -> PyResult<(KeyMap<'py>)>
+    ) -> PyResult<KeyMap<'py>>
     {
         let py = self.bound().py();
         let args = (

@@ -52,7 +52,7 @@ impl<'py> NodeTreeInterface<'py> {
         in_out: Option<NodeTreeInterfaceNewSocketInOut>,
         socket_type: Option<AnnotationLayersActiveNote>,
         parent: Option<&NodeTreeInterfacePanel<'py>>,
-    ) -> PyResult<(SomeNodeTreeInterfaceSocket<'py>)>
+    ) -> PyResult<SomeNodeTreeInterfaceSocket<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -80,7 +80,7 @@ impl<'py> NodeTreeInterface<'py> {
         name: &str,
         description: Option<&str>,
         default_closed: Option<bool>,
-    ) -> PyResult<(NodeTreeInterfacePanel<'py>)>
+    ) -> PyResult<NodeTreeInterfacePanel<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -100,7 +100,7 @@ impl<'py> NodeTreeInterface<'py> {
     pub fn copy<T0>(
         &self,
         item: &T0,
-    ) -> PyResult<(SomeNodeTreeInterfaceItem<'py>)>
+    ) -> PyResult<SomeNodeTreeInterfaceItem<'py>>
     where
         T0: IsNodeTreeInterfaceItem<'py>,
     {

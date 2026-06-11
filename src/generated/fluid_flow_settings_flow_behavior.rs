@@ -23,7 +23,8 @@ pub enum FluidFlowSettingsFlowBehavior {
     Geometry,
 }
 impl FluidFlowSettingsFlowBehavior {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Inflow => "INFLOW",
             Self::Outflow => "OUTFLOW",
@@ -31,16 +32,27 @@ impl FluidFlowSettingsFlowBehavior {
         }
     }
 }
+impl std::fmt::Display for FluidFlowSettingsFlowBehavior {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FluidFlowSettingsFlowBehavior {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "INFLOW" => Ok(Self::Inflow),
+            "OUTFLOW" => Ok(Self::Outflow),
+            "GEOMETRY" => Ok(Self::Geometry),
+            _ => Err(PyValueError::new_err(format!("invalid FluidFlowSettingsFlowBehavior: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for FluidFlowSettingsFlowBehavior {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "INFLOW" => Ok(Self::Inflow),
-            "OUTFLOW" => Ok(Self::Outflow),
-            "GEOMETRY" => Ok(Self::Geometry),
-            _ => Err(PyValueError::new_err(format!("invalid FluidFlowSettingsFlowBehavior: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FluidFlowSettingsFlowBehavior {

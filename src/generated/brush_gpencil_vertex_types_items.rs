@@ -27,7 +27,8 @@ pub enum BrushGpencilVertexTypesItems {
     Replace,
 }
 impl BrushGpencilVertexTypesItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Draw => "DRAW",
             Self::Blur => "BLUR",
@@ -37,18 +38,29 @@ impl BrushGpencilVertexTypesItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilVertexTypesItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for BrushGpencilVertexTypesItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BrushGpencilVertexTypesItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "DRAW" => Ok(Self::Draw),
             "BLUR" => Ok(Self::Blur),
             "AVERAGE" => Ok(Self::Average),
             "SMEAR" => Ok(Self::Smear),
             "REPLACE" => Ok(Self::Replace),
-            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilVertexTypesItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid BrushGpencilVertexTypesItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for BrushGpencilVertexTypesItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BrushGpencilVertexTypesItems {

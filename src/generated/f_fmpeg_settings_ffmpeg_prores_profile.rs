@@ -23,7 +23,8 @@ pub enum FFmpegSettingsFfmpegProresProfile {
     N4444Xq,
 }
 impl FFmpegSettingsFfmpegProresProfile {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::N422Proxy => "422_PROXY",
             Self::N422Lt => "422_LT",
@@ -34,19 +35,30 @@ impl FFmpegSettingsFfmpegProresProfile {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for FFmpegSettingsFfmpegProresProfile {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for FFmpegSettingsFfmpegProresProfile {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FFmpegSettingsFfmpegProresProfile {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "422_PROXY" => Ok(Self::N422Proxy),
             "422_LT" => Ok(Self::N422Lt),
             "422_STD" => Ok(Self::N422Std),
             "422_HQ" => Ok(Self::N422Hq),
             "4444" => Ok(Self::N4444),
             "4444_XQ" => Ok(Self::N4444Xq),
-            _ => Err(PyValueError::new_err(format!("invalid FFmpegSettingsFfmpegProresProfile: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid FFmpegSettingsFfmpegProresProfile: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for FFmpegSettingsFfmpegProresProfile {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FFmpegSettingsFfmpegProresProfile {

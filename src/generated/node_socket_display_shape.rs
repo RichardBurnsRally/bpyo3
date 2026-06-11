@@ -26,7 +26,8 @@ pub enum NodeSocketDisplayShape {
     List,
 }
 impl NodeSocketDisplayShape {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Circle => "CIRCLE",
             Self::Square => "SQUARE",
@@ -40,11 +41,15 @@ impl NodeSocketDisplayShape {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for NodeSocketDisplayShape {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for NodeSocketDisplayShape {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for NodeSocketDisplayShape {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "CIRCLE" => Ok(Self::Circle),
             "SQUARE" => Ok(Self::Square),
             "DIAMOND" => Ok(Self::Diamond),
@@ -54,8 +59,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeSocketDisplayShape {
             "LINE" => Ok(Self::Line),
             "VOLUME_GRID" => Ok(Self::VolumeGrid),
             "LIST" => Ok(Self::List),
-            _ => Err(PyValueError::new_err(format!("invalid NodeSocketDisplayShape: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid NodeSocketDisplayShape: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for NodeSocketDisplayShape {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a NodeSocketDisplayShape {

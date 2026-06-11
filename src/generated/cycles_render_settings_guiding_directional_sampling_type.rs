@@ -23,7 +23,8 @@ pub enum CyclesRenderSettingsGuidingDirectionalSamplingType {
     Roughness,
 }
 impl CyclesRenderSettingsGuidingDirectionalSamplingType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Mis => "MIS",
             Self::Ris => "RIS",
@@ -31,16 +32,27 @@ impl CyclesRenderSettingsGuidingDirectionalSamplingType {
         }
     }
 }
+impl std::fmt::Display for CyclesRenderSettingsGuidingDirectionalSamplingType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CyclesRenderSettingsGuidingDirectionalSamplingType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "MIS" => Ok(Self::Mis),
+            "RIS" => Ok(Self::Ris),
+            "ROUGHNESS" => Ok(Self::Roughness),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsGuidingDirectionalSamplingType: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsGuidingDirectionalSamplingType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "MIS" => Ok(Self::Mis),
-            "RIS" => Ok(Self::Ris),
-            "ROUGHNESS" => Ok(Self::Roughness),
-            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsGuidingDirectionalSamplingType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CyclesRenderSettingsGuidingDirectionalSamplingType {

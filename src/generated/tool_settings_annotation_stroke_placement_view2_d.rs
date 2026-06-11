@@ -21,10 +21,26 @@ pub enum ToolSettingsAnnotationStrokePlacementView2D {
     View,
 }
 impl ToolSettingsAnnotationStrokePlacementView2D {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Image => "IMAGE",
             Self::View => "VIEW",
+        }
+    }
+}
+impl std::fmt::Display for ToolSettingsAnnotationStrokePlacementView2D {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ToolSettingsAnnotationStrokePlacementView2D {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "IMAGE" => Ok(Self::Image),
+            "VIEW" => Ok(Self::View),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsAnnotationStrokePlacementView2D: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsAnnotationStrokePlacementVie
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "IMAGE" => Ok(Self::Image),
-            "VIEW" => Ok(Self::View),
-            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsAnnotationStrokePlacementView2D: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ToolSettingsAnnotationStrokePlacementView2D {

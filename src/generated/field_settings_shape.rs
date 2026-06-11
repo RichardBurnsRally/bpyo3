@@ -27,7 +27,8 @@ pub enum FieldSettingsShape {
     Points,
 }
 impl FieldSettingsShape {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Point => "POINT",
             Self::Line => "LINE",
@@ -37,18 +38,29 @@ impl FieldSettingsShape {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for FieldSettingsShape {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for FieldSettingsShape {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FieldSettingsShape {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "POINT" => Ok(Self::Point),
             "LINE" => Ok(Self::Line),
             "PLANE" => Ok(Self::Plane),
             "SURFACE" => Ok(Self::Surface),
             "POINTS" => Ok(Self::Points),
-            _ => Err(PyValueError::new_err(format!("invalid FieldSettingsShape: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid FieldSettingsShape: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for FieldSettingsShape {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FieldSettingsShape {

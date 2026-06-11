@@ -27,7 +27,8 @@ pub enum ImageColorDepthItems {
     N32,
 }
 impl ImageColorDepthItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::N8 => "8",
             Self::N10 => "10",
@@ -37,18 +38,29 @@ impl ImageColorDepthItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ImageColorDepthItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ImageColorDepthItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ImageColorDepthItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "8" => Ok(Self::N8),
             "10" => Ok(Self::N10),
             "12" => Ok(Self::N12),
             "16" => Ok(Self::N16),
             "32" => Ok(Self::N32),
-            _ => Err(PyValueError::new_err(format!("invalid ImageColorDepthItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ImageColorDepthItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ImageColorDepthItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ImageColorDepthItems {

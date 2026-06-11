@@ -25,7 +25,8 @@ pub enum MetaBallUpdateMethod {
     Never,
 }
 impl MetaBallUpdateMethod {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::UpdateAlways => "UPDATE_ALWAYS",
             Self::Halfres => "HALFRES",
@@ -34,17 +35,28 @@ impl MetaBallUpdateMethod {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for MetaBallUpdateMethod {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for MetaBallUpdateMethod {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MetaBallUpdateMethod {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "UPDATE_ALWAYS" => Ok(Self::UpdateAlways),
             "HALFRES" => Ok(Self::Halfres),
             "FAST" => Ok(Self::Fast),
             "NEVER" => Ok(Self::Never),
-            _ => Err(PyValueError::new_err(format!("invalid MetaBallUpdateMethod: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid MetaBallUpdateMethod: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for MetaBallUpdateMethod {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MetaBallUpdateMethod {

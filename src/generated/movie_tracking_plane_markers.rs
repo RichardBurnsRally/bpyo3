@@ -23,7 +23,7 @@ impl<'py> MovieTrackingPlaneMarkers<'py> {
         &self,
         frame: i32,
         exact: Option<bool>,
-    ) -> PyResult<(MovieTrackingPlaneMarker<'py>)>
+    ) -> PyResult<MovieTrackingPlaneMarker<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -40,7 +40,7 @@ impl<'py> MovieTrackingPlaneMarkers<'py> {
     pub fn insert_frame(
         &self,
         frame: i32,
-    ) -> PyResult<(MovieTrackingPlaneMarker<'py>)>
+    ) -> PyResult<MovieTrackingPlaneMarker<'py>>
     {
         let py = self.bound().py();
         let args = (

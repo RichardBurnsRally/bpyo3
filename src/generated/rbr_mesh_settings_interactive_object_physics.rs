@@ -28,7 +28,8 @@ pub enum RBRMeshSettingsInteractiveObjectPhysics {
     WoodenFencePole,
 }
 impl RBRMeshSettingsInteractiveObjectPhysics {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::TrafficCone => "TRAFFIC_CONE",
             Self::TrafficPig => "TRAFFIC_PIG",
@@ -41,11 +42,15 @@ impl RBRMeshSettingsInteractiveObjectPhysics {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for RBRMeshSettingsInteractiveObjectPhysics {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for RBRMeshSettingsInteractiveObjectPhysics {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RBRMeshSettingsInteractiveObjectPhysics {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "TRAFFIC_CONE" => Ok(Self::TrafficCone),
             "TRAFFIC_PIG" => Ok(Self::TrafficPig),
             "STREET_SIGN" => Ok(Self::StreetSign),
@@ -54,8 +59,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMeshSettingsInteractiveObjectPhysics 
             "LOG_POLE" => Ok(Self::LogPole),
             "WOODEN_FENCE_BAR" => Ok(Self::WoodenFenceBar),
             "WOODEN_FENCE_POLE" => Ok(Self::WoodenFencePole),
-            _ => Err(PyValueError::new_err(format!("invalid RBRMeshSettingsInteractiveObjectPhysics: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMeshSettingsInteractiveObjectPhysics: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for RBRMeshSettingsInteractiveObjectPhysics {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RBRMeshSettingsInteractiveObjectPhysics {

@@ -21,7 +21,8 @@ pub enum CurveProfilePointHandleType2 {
     Align,
 }
 impl CurveProfilePointHandleType2 {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Auto => "AUTO",
             Self::Vector => "VECTOR",
@@ -30,17 +31,28 @@ impl CurveProfilePointHandleType2 {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for CurveProfilePointHandleType2 {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for CurveProfilePointHandleType2 {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CurveProfilePointHandleType2 {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "AUTO" => Ok(Self::Auto),
             "VECTOR" => Ok(Self::Vector),
             "FREE" => Ok(Self::Free),
             "ALIGN" => Ok(Self::Align),
-            _ => Err(PyValueError::new_err(format!("invalid CurveProfilePointHandleType2: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid CurveProfilePointHandleType2: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for CurveProfilePointHandleType2 {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CurveProfilePointHandleType2 {

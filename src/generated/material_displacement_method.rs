@@ -23,7 +23,8 @@ pub enum MaterialDisplacementMethod {
     Both,
 }
 impl MaterialDisplacementMethod {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Bump => "BUMP",
             Self::Displacement => "DISPLACEMENT",
@@ -31,16 +32,27 @@ impl MaterialDisplacementMethod {
         }
     }
 }
+impl std::fmt::Display for MaterialDisplacementMethod {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MaterialDisplacementMethod {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "BUMP" => Ok(Self::Bump),
+            "DISPLACEMENT" => Ok(Self::Displacement),
+            "BOTH" => Ok(Self::Both),
+            _ => Err(PyValueError::new_err(format!("invalid MaterialDisplacementMethod: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for MaterialDisplacementMethod {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "BUMP" => Ok(Self::Bump),
-            "DISPLACEMENT" => Ok(Self::Displacement),
-            "BOTH" => Ok(Self::Both),
-            _ => Err(PyValueError::new_err(format!("invalid MaterialDisplacementMethod: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MaterialDisplacementMethod {

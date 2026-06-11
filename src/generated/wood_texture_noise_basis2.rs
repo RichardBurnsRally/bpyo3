@@ -23,7 +23,8 @@ pub enum WoodTextureNoiseBasis2 {
     Tri,
 }
 impl WoodTextureNoiseBasis2 {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Sin => "SIN",
             Self::Saw => "SAW",
@@ -31,16 +32,27 @@ impl WoodTextureNoiseBasis2 {
         }
     }
 }
+impl std::fmt::Display for WoodTextureNoiseBasis2 {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for WoodTextureNoiseBasis2 {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "SIN" => Ok(Self::Sin),
+            "SAW" => Ok(Self::Saw),
+            "TRI" => Ok(Self::Tri),
+            _ => Err(PyValueError::new_err(format!("invalid WoodTextureNoiseBasis2: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for WoodTextureNoiseBasis2 {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "SIN" => Ok(Self::Sin),
-            "SAW" => Ok(Self::Saw),
-            "TRI" => Ok(Self::Tri),
-            _ => Err(PyValueError::new_err(format!("invalid WoodTextureNoiseBasis2: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a WoodTextureNoiseBasis2 {

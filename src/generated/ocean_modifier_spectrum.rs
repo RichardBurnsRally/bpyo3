@@ -25,7 +25,8 @@ pub enum OceanModifierSpectrum {
     TexelMarsenArsloe,
 }
 impl OceanModifierSpectrum {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Phillips => "PHILLIPS",
             Self::PiersonMoskowitz => "PIERSON_MOSKOWITZ",
@@ -34,17 +35,28 @@ impl OceanModifierSpectrum {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for OceanModifierSpectrum {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for OceanModifierSpectrum {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for OceanModifierSpectrum {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "PHILLIPS" => Ok(Self::Phillips),
             "PIERSON_MOSKOWITZ" => Ok(Self::PiersonMoskowitz),
             "JONSWAP" => Ok(Self::Jonswap),
             "TEXEL_MARSEN_ARSLOE" => Ok(Self::TexelMarsenArsloe),
-            _ => Err(PyValueError::new_err(format!("invalid OceanModifierSpectrum: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid OceanModifierSpectrum: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for OceanModifierSpectrum {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a OceanModifierSpectrum {

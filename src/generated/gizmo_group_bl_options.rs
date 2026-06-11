@@ -36,7 +36,8 @@ pub enum GizmoGroupBlOptions {
     VrRedraws,
 }
 impl GizmoGroupBlOptions {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::N3D => "3D",
             Self::Scale => "SCALE",
@@ -51,11 +52,15 @@ impl GizmoGroupBlOptions {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for GizmoGroupBlOptions {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for GizmoGroupBlOptions {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GizmoGroupBlOptions {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "3D" => Ok(Self::N3D),
             "SCALE" => Ok(Self::Scale),
             "DEPTH_3D" => Ok(Self::Depth3D),
@@ -66,8 +71,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GizmoGroupBlOptions {
             "TOOL_INIT" => Ok(Self::ToolInit),
             "TOOL_FALLBACK_KEYMAP" => Ok(Self::ToolFallbackKeymap),
             "VR_REDRAWS" => Ok(Self::VrRedraws),
-            _ => Err(PyValueError::new_err(format!("invalid GizmoGroupBlOptions: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid GizmoGroupBlOptions: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for GizmoGroupBlOptions {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GizmoGroupBlOptions {

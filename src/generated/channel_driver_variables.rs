@@ -21,7 +21,7 @@ impl<'py> ChannelDriverVariables<'py> {
     /// Add a new variable for the driver.
     pub fn new(
         &self,
-    ) -> PyResult<(DriverVariable<'py>)>
+    ) -> PyResult<DriverVariable<'py>>
     {
         let py = self.bound().py();
         let args = (

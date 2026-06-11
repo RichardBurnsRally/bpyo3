@@ -23,7 +23,8 @@ pub enum TrackToConstraintTrackAxis {
     TrackNegativeZ,
 }
 impl TrackToConstraintTrackAxis {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::TrackX => "TRACK_X",
             Self::TrackY => "TRACK_Y",
@@ -34,19 +35,30 @@ impl TrackToConstraintTrackAxis {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for TrackToConstraintTrackAxis {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for TrackToConstraintTrackAxis {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for TrackToConstraintTrackAxis {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "TRACK_X" => Ok(Self::TrackX),
             "TRACK_Y" => Ok(Self::TrackY),
             "TRACK_Z" => Ok(Self::TrackZ),
             "TRACK_NEGATIVE_X" => Ok(Self::TrackNegativeX),
             "TRACK_NEGATIVE_Y" => Ok(Self::TrackNegativeY),
             "TRACK_NEGATIVE_Z" => Ok(Self::TrackNegativeZ),
-            _ => Err(PyValueError::new_err(format!("invalid TrackToConstraintTrackAxis: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid TrackToConstraintTrackAxis: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for TrackToConstraintTrackAxis {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a TrackToConstraintTrackAxis {

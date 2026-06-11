@@ -277,7 +277,7 @@ impl<'py> BoneCollection<'py> {
     pub fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
-    ) -> PyResult<(Option<SomePropertyGroup<'py>>)>
+    ) -> PyResult<Option<SomePropertyGroup<'py>>>
     {
         let py = self.bound().py();
         let args = (
@@ -293,7 +293,7 @@ impl<'py> BoneCollection<'py> {
     pub fn assign(
         &self,
         bone: &AnyType<'py>,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (
@@ -306,7 +306,7 @@ impl<'py> BoneCollection<'py> {
     pub fn unassign(
         &self,
         bone: &AnyType<'py>,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (

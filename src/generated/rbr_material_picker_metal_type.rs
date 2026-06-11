@@ -19,10 +19,26 @@ pub enum RBRMaterialPickerMetalType {
     MetalBarrier,
 }
 impl RBRMaterialPickerMetalType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::MetalPole => "METAL_POLE",
             Self::MetalBarrier => "METAL_BARRIER",
+        }
+    }
+}
+impl std::fmt::Display for RBRMaterialPickerMetalType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RBRMaterialPickerMetalType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "METAL_POLE" => Ok(Self::MetalPole),
+            "METAL_BARRIER" => Ok(Self::MetalBarrier),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerMetalType: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerMetalType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "METAL_POLE" => Ok(Self::MetalPole),
-            "METAL_BARRIER" => Ok(Self::MetalBarrier),
-            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerMetalType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RBRMaterialPickerMetalType {

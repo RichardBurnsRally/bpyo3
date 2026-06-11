@@ -19,10 +19,26 @@ pub enum PropDynamicpaintTypeItems {
     Brush,
 }
 impl PropDynamicpaintTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Canvas => "CANVAS",
             Self::Brush => "BRUSH",
+        }
+    }
+}
+impl std::fmt::Display for PropDynamicpaintTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for PropDynamicpaintTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "CANVAS" => Ok(Self::Canvas),
+            "BRUSH" => Ok(Self::Brush),
+            _ => Err(PyValueError::new_err(format!("invalid PropDynamicpaintTypeItems: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PropDynamicpaintTypeItems {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "CANVAS" => Ok(Self::Canvas),
-            "BRUSH" => Ok(Self::Brush),
-            _ => Err(PyValueError::new_err(format!("invalid PropDynamicpaintTypeItems: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a PropDynamicpaintTypeItems {

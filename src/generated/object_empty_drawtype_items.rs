@@ -25,7 +25,8 @@ pub enum ObjectEmptyDrawtypeItems {
     Image,
 }
 impl ObjectEmptyDrawtypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::PlainAxes => "PLAIN_AXES",
             Self::Arrows => "ARROWS",
@@ -38,11 +39,15 @@ impl ObjectEmptyDrawtypeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ObjectEmptyDrawtypeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ObjectEmptyDrawtypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ObjectEmptyDrawtypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "PLAIN_AXES" => Ok(Self::PlainAxes),
             "ARROWS" => Ok(Self::Arrows),
             "SINGLE_ARROW" => Ok(Self::SingleArrow),
@@ -51,8 +56,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ObjectEmptyDrawtypeItems {
             "SPHERE" => Ok(Self::Sphere),
             "CONE" => Ok(Self::Cone),
             "IMAGE" => Ok(Self::Image),
-            _ => Err(PyValueError::new_err(format!("invalid ObjectEmptyDrawtypeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ObjectEmptyDrawtypeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ObjectEmptyDrawtypeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ObjectEmptyDrawtypeItems {

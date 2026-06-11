@@ -23,7 +23,8 @@ pub enum ShaderFxRimMode {
     Divide,
 }
 impl ShaderFxRimMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Normal => "NORMAL",
             Self::Overlay => "OVERLAY",
@@ -34,19 +35,30 @@ impl ShaderFxRimMode {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ShaderFxRimMode {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ShaderFxRimMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ShaderFxRimMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "NORMAL" => Ok(Self::Normal),
             "OVERLAY" => Ok(Self::Overlay),
             "ADD" => Ok(Self::Add),
             "SUBTRACT" => Ok(Self::Subtract),
             "MULTIPLY" => Ok(Self::Multiply),
             "DIVIDE" => Ok(Self::Divide),
-            _ => Err(PyValueError::new_err(format!("invalid ShaderFxRimMode: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderFxRimMode: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ShaderFxRimMode {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ShaderFxRimMode {

@@ -20,7 +20,8 @@ pub enum GeometryNodesLinearGizmoDrawStyleItems {
     Box,
 }
 impl GeometryNodesLinearGizmoDrawStyleItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Arrow => "ARROW",
             Self::Cross => "CROSS",
@@ -28,16 +29,27 @@ impl GeometryNodesLinearGizmoDrawStyleItems {
         }
     }
 }
+impl std::fmt::Display for GeometryNodesLinearGizmoDrawStyleItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryNodesLinearGizmoDrawStyleItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ARROW" => Ok(Self::Arrow),
+            "CROSS" => Ok(Self::Cross),
+            "BOX" => Ok(Self::Box),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodesLinearGizmoDrawStyleItems: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodesLinearGizmoDrawStyleItems {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ARROW" => Ok(Self::Arrow),
-            "CROSS" => Ok(Self::Cross),
-            "BOX" => Ok(Self::Box),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodesLinearGizmoDrawStyleItems: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodesLinearGizmoDrawStyleItems {

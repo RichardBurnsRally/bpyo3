@@ -20,7 +20,8 @@ pub enum DynamicPaintSurfaceEffectUi {
     Shrink,
 }
 impl DynamicPaintSurfaceEffectUi {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Spread => "SPREAD",
             Self::Drip => "DRIP",
@@ -28,16 +29,27 @@ impl DynamicPaintSurfaceEffectUi {
         }
     }
 }
+impl std::fmt::Display for DynamicPaintSurfaceEffectUi {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for DynamicPaintSurfaceEffectUi {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "SPREAD" => Ok(Self::Spread),
+            "DRIP" => Ok(Self::Drip),
+            "SHRINK" => Ok(Self::Shrink),
+            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintSurfaceEffectUi: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for DynamicPaintSurfaceEffectUi {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "SPREAD" => Ok(Self::Spread),
-            "DRIP" => Ok(Self::Drip),
-            "SHRINK" => Ok(Self::Shrink),
-            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintSurfaceEffectUi: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a DynamicPaintSurfaceEffectUi {

@@ -25,7 +25,8 @@ pub enum PreferencesSystemGlTextureLimit {
     Clamp128,
 }
 impl PreferencesSystemGlTextureLimit {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::ClampOff => "CLAMP_OFF",
             Self::Clamp8192 => "CLAMP_8192",
@@ -38,11 +39,15 @@ impl PreferencesSystemGlTextureLimit {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemGlTextureLimit {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for PreferencesSystemGlTextureLimit {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for PreferencesSystemGlTextureLimit {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "CLAMP_OFF" => Ok(Self::ClampOff),
             "CLAMP_8192" => Ok(Self::Clamp8192),
             "CLAMP_4096" => Ok(Self::Clamp4096),
@@ -51,8 +56,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemGlTextureLimit {
             "CLAMP_512" => Ok(Self::Clamp512),
             "CLAMP_256" => Ok(Self::Clamp256),
             "CLAMP_128" => Ok(Self::Clamp128),
-            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemGlTextureLimit: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemGlTextureLimit: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemGlTextureLimit {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a PreferencesSystemGlTextureLimit {

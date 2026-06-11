@@ -23,7 +23,8 @@ pub enum GreasePencilSelectmodeItems {
     Segment,
 }
 impl GreasePencilSelectmodeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Point => "POINT",
             Self::Stroke => "STROKE",
@@ -31,16 +32,27 @@ impl GreasePencilSelectmodeItems {
         }
     }
 }
+impl std::fmt::Display for GreasePencilSelectmodeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GreasePencilSelectmodeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "POINT" => Ok(Self::Point),
+            "STROKE" => Ok(Self::Stroke),
+            "SEGMENT" => Ok(Self::Segment),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilSelectmodeItems: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilSelectmodeItems {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "POINT" => Ok(Self::Point),
-            "STROKE" => Ok(Self::Stroke),
-            "SEGMENT" => Ok(Self::Segment),
-            _ => Err(PyValueError::new_err(format!("invalid GreasePencilSelectmodeItems: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GreasePencilSelectmodeItems {

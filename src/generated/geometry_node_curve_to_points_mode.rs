@@ -23,7 +23,8 @@ pub enum GeometryNodeCurveToPointsMode {
     Length,
 }
 impl GeometryNodeCurveToPointsMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Evaluated => "EVALUATED",
             Self::Count => "COUNT",
@@ -31,16 +32,27 @@ impl GeometryNodeCurveToPointsMode {
         }
     }
 }
+impl std::fmt::Display for GeometryNodeCurveToPointsMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryNodeCurveToPointsMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "EVALUATED" => Ok(Self::Evaluated),
+            "COUNT" => Ok(Self::Count),
+            "LENGTH" => Ok(Self::Length),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeCurveToPointsMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeCurveToPointsMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "EVALUATED" => Ok(Self::Evaluated),
-            "COUNT" => Ok(Self::Count),
-            "LENGTH" => Ok(Self::Length),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeCurveToPointsMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeCurveToPointsMode {

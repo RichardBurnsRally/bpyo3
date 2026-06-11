@@ -23,7 +23,8 @@ pub enum GreasePencilColorModifierColorMode {
     Fill,
 }
 impl GreasePencilColorModifierColorMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Both => "BOTH",
             Self::Stroke => "STROKE",
@@ -31,16 +32,27 @@ impl GreasePencilColorModifierColorMode {
         }
     }
 }
+impl std::fmt::Display for GreasePencilColorModifierColorMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GreasePencilColorModifierColorMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "BOTH" => Ok(Self::Both),
+            "STROKE" => Ok(Self::Stroke),
+            "FILL" => Ok(Self::Fill),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilColorModifierColorMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilColorModifierColorMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "BOTH" => Ok(Self::Both),
-            "STROKE" => Ok(Self::Stroke),
-            "FILL" => Ok(Self::Fill),
-            _ => Err(PyValueError::new_err(format!("invalid GreasePencilColorModifierColorMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GreasePencilColorModifierColorMode {

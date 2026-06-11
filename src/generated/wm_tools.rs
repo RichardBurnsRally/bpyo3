@@ -21,7 +21,7 @@ impl<'py> wmTools<'py> {
         &self,
         mode: ContextModeItems,
         create: Option<bool>,
-    ) -> PyResult<(WorkSpaceTool<'py>)>
+    ) -> PyResult<WorkSpaceTool<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -38,7 +38,7 @@ impl<'py> wmTools<'py> {
         &self,
         mode: SpaceImageModeAllItems,
         create: Option<bool>,
-    ) -> PyResult<(WorkSpaceTool<'py>)>
+    ) -> PyResult<WorkSpaceTool<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -54,7 +54,7 @@ impl<'py> wmTools<'py> {
     pub fn from_space_node(
         &self,
         create: Option<bool>,
-    ) -> PyResult<(WorkSpaceTool<'py>)>
+    ) -> PyResult<WorkSpaceTool<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -70,7 +70,7 @@ impl<'py> wmTools<'py> {
         &self,
         mode: SpaceSequencerViewTypeItems,
         create: Option<bool>,
-    ) -> PyResult<(WorkSpaceTool<'py>)>
+    ) -> PyResult<WorkSpaceTool<'py>>
     {
         let py = self.bound().py();
         let args = (

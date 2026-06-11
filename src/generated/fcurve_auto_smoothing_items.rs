@@ -21,10 +21,26 @@ pub enum FcurveAutoSmoothingItems {
     ContAccel,
 }
 impl FcurveAutoSmoothingItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::None => "NONE",
             Self::ContAccel => "CONT_ACCEL",
+        }
+    }
+}
+impl std::fmt::Display for FcurveAutoSmoothingItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FcurveAutoSmoothingItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "NONE" => Ok(Self::None),
+            "CONT_ACCEL" => Ok(Self::ContAccel),
+            _ => Err(PyValueError::new_err(format!("invalid FcurveAutoSmoothingItems: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FcurveAutoSmoothingItems {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "NONE" => Ok(Self::None),
-            "CONT_ACCEL" => Ok(Self::ContAccel),
-            _ => Err(PyValueError::new_err(format!("invalid FcurveAutoSmoothingItems: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FcurveAutoSmoothingItems {

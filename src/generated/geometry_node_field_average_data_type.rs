@@ -21,10 +21,26 @@ pub enum GeometryNodeFieldAverageDataType {
     FloatVector,
 }
 impl GeometryNodeFieldAverageDataType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Float => "FLOAT",
             Self::FloatVector => "FLOAT_VECTOR",
+        }
+    }
+}
+impl std::fmt::Display for GeometryNodeFieldAverageDataType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryNodeFieldAverageDataType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "FLOAT" => Ok(Self::Float),
+            "FLOAT_VECTOR" => Ok(Self::FloatVector),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeFieldAverageDataType: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeFieldAverageDataType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "FLOAT" => Ok(Self::Float),
-            "FLOAT_VECTOR" => Ok(Self::FloatVector),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeFieldAverageDataType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeFieldAverageDataType {

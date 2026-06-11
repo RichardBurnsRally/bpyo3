@@ -827,7 +827,7 @@ impl<'py> Gizmo<'py> {
         &self,
         context: &Context<'py>,
         location: [i32; 2],
-    ) -> PyResult<(i32)>
+    ) -> PyResult<i32>
     {
         let py = self.bound().py();
         let args = (
@@ -842,7 +842,7 @@ impl<'py> Gizmo<'py> {
         context: &Context<'py>,
         event: &Event<'py>,
         tweak: HashSet<GizmoModalTweak>,
-    ) -> PyResult<(HashSet<OperatorReturnItems>)>
+    ) -> PyResult<HashSet<OperatorReturnItems>>
     {
         let py = self.bound().py();
         let args = (
@@ -867,7 +867,7 @@ impl<'py> Gizmo<'py> {
         &self,
         context: &Context<'py>,
         event: &Event<'py>,
-    ) -> PyResult<(HashSet<OperatorReturnItems>)>
+    ) -> PyResult<HashSet<OperatorReturnItems>>
     {
         let py = self.bound().py();
         let args = (
@@ -989,7 +989,7 @@ impl<'py> Gizmo<'py> {
         &self,
         operator: &str,
         index: Option<i32>,
-    ) -> PyResult<(OperatorProperties<'py>)>
+    ) -> PyResult<OperatorProperties<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -1005,7 +1005,7 @@ impl<'py> Gizmo<'py> {
     pub fn target_is_valid(
         &self,
         property: &str,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (

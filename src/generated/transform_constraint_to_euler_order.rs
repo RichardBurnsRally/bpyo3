@@ -31,7 +31,8 @@ pub enum TransformConstraintToEulerOrder {
     Zyx,
 }
 impl TransformConstraintToEulerOrder {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Auto => "AUTO",
             Self::Xyz => "XYZ",
@@ -43,11 +44,15 @@ impl TransformConstraintToEulerOrder {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for TransformConstraintToEulerOrder {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for TransformConstraintToEulerOrder {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for TransformConstraintToEulerOrder {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "AUTO" => Ok(Self::Auto),
             "XYZ" => Ok(Self::Xyz),
             "XZY" => Ok(Self::Xzy),
@@ -55,8 +60,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for TransformConstraintToEulerOrder {
             "YZX" => Ok(Self::Yzx),
             "ZXY" => Ok(Self::Zxy),
             "ZYX" => Ok(Self::Zyx),
-            _ => Err(PyValueError::new_err(format!("invalid TransformConstraintToEulerOrder: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid TransformConstraintToEulerOrder: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for TransformConstraintToEulerOrder {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a TransformConstraintToEulerOrder {

@@ -25,7 +25,8 @@ pub enum FreestyleLineStyleSortKey {
     ProjectedY,
 }
 impl FreestyleLineStyleSortKey {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::DistanceFromCamera => "DISTANCE_FROM_CAMERA",
             Self::N2DLength => "2D_LENGTH",
@@ -34,17 +35,28 @@ impl FreestyleLineStyleSortKey {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleLineStyleSortKey {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for FreestyleLineStyleSortKey {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FreestyleLineStyleSortKey {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "DISTANCE_FROM_CAMERA" => Ok(Self::DistanceFromCamera),
             "2D_LENGTH" => Ok(Self::N2DLength),
             "PROJECTED_X" => Ok(Self::ProjectedX),
             "PROJECTED_Y" => Ok(Self::ProjectedY),
-            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineStyleSortKey: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineStyleSortKey: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleLineStyleSortKey {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FreestyleLineStyleSortKey {

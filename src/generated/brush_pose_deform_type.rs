@@ -20,7 +20,8 @@ pub enum BrushPoseDeformType {
     SquashStretch,
 }
 impl BrushPoseDeformType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::RotateTwist => "ROTATE_TWIST",
             Self::ScaleTranslate => "SCALE_TRANSLATE",
@@ -28,16 +29,27 @@ impl BrushPoseDeformType {
         }
     }
 }
+impl std::fmt::Display for BrushPoseDeformType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BrushPoseDeformType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ROTATE_TWIST" => Ok(Self::RotateTwist),
+            "SCALE_TRANSLATE" => Ok(Self::ScaleTranslate),
+            "SQUASH_STRETCH" => Ok(Self::SquashStretch),
+            _ => Err(PyValueError::new_err(format!("invalid BrushPoseDeformType: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for BrushPoseDeformType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ROTATE_TWIST" => Ok(Self::RotateTwist),
-            "SCALE_TRANSLATE" => Ok(Self::ScaleTranslate),
-            "SQUASH_STRETCH" => Ok(Self::SquashStretch),
-            _ => Err(PyValueError::new_err(format!("invalid BrushPoseDeformType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BrushPoseDeformType {

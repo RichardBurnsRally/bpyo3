@@ -25,7 +25,8 @@ pub enum SplineIKConstraintXzScaleMode {
     VolumePreserve,
 }
 impl SplineIKConstraintXzScaleMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::None => "NONE",
             Self::BoneOriginal => "BONE_ORIGINAL",
@@ -34,17 +35,28 @@ impl SplineIKConstraintXzScaleMode {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for SplineIKConstraintXzScaleMode {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for SplineIKConstraintXzScaleMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SplineIKConstraintXzScaleMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "NONE" => Ok(Self::None),
             "BONE_ORIGINAL" => Ok(Self::BoneOriginal),
             "INVERSE_PRESERVE" => Ok(Self::InversePreserve),
             "VOLUME_PRESERVE" => Ok(Self::VolumePreserve),
-            _ => Err(PyValueError::new_err(format!("invalid SplineIKConstraintXzScaleMode: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid SplineIKConstraintXzScaleMode: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for SplineIKConstraintXzScaleMode {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SplineIKConstraintXzScaleMode {

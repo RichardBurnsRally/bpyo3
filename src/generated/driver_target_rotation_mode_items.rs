@@ -39,7 +39,8 @@ pub enum DriverTargetRotationModeItems {
     SwingTwistZ,
 }
 impl DriverTargetRotationModeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Auto => "AUTO",
             Self::Xyz => "XYZ",
@@ -55,11 +56,15 @@ impl DriverTargetRotationModeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for DriverTargetRotationModeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for DriverTargetRotationModeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for DriverTargetRotationModeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "AUTO" => Ok(Self::Auto),
             "XYZ" => Ok(Self::Xyz),
             "XZY" => Ok(Self::Xzy),
@@ -71,8 +76,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DriverTargetRotationModeItems {
             "SWING_TWIST_X" => Ok(Self::SwingTwistX),
             "SWING_TWIST_Y" => Ok(Self::SwingTwistY),
             "SWING_TWIST_Z" => Ok(Self::SwingTwistZ),
-            _ => Err(PyValueError::new_err(format!("invalid DriverTargetRotationModeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid DriverTargetRotationModeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for DriverTargetRotationModeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a DriverTargetRotationModeItems {

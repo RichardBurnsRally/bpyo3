@@ -33,7 +33,8 @@ pub enum NodeCompareOperationItems {
     Darker,
 }
 impl NodeCompareOperationItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::LessThan => "LESS_THAN",
             Self::LessEqual => "LESS_EQUAL",
@@ -46,11 +47,15 @@ impl NodeCompareOperationItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for NodeCompareOperationItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for NodeCompareOperationItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for NodeCompareOperationItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "LESS_THAN" => Ok(Self::LessThan),
             "LESS_EQUAL" => Ok(Self::LessEqual),
             "GREATER_THAN" => Ok(Self::GreaterThan),
@@ -59,8 +64,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeCompareOperationItems {
             "NOT_EQUAL" => Ok(Self::NotEqual),
             "BRIGHTER" => Ok(Self::Brighter),
             "DARKER" => Ok(Self::Darker),
-            _ => Err(PyValueError::new_err(format!("invalid NodeCompareOperationItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid NodeCompareOperationItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for NodeCompareOperationItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a NodeCompareOperationItems {

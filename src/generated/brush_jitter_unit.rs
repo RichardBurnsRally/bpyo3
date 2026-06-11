@@ -21,10 +21,26 @@ pub enum BrushJitterUnit {
     Brush,
 }
 impl BrushJitterUnit {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::View => "VIEW",
             Self::Brush => "BRUSH",
+        }
+    }
+}
+impl std::fmt::Display for BrushJitterUnit {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BrushJitterUnit {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "VIEW" => Ok(Self::View),
+            "BRUSH" => Ok(Self::Brush),
+            _ => Err(PyValueError::new_err(format!("invalid BrushJitterUnit: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushJitterUnit {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "VIEW" => Ok(Self::View),
-            "BRUSH" => Ok(Self::Brush),
-            _ => Err(PyValueError::new_err(format!("invalid BrushJitterUnit: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BrushJitterUnit {

@@ -20,10 +20,26 @@ pub enum UnitSettingsSystemRotation {
     Radians,
 }
 impl UnitSettingsSystemRotation {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Degrees => "DEGREES",
             Self::Radians => "RADIANS",
+        }
+    }
+}
+impl std::fmt::Display for UnitSettingsSystemRotation {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for UnitSettingsSystemRotation {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "DEGREES" => Ok(Self::Degrees),
+            "RADIANS" => Ok(Self::Radians),
+            _ => Err(PyValueError::new_err(format!("invalid UnitSettingsSystemRotation: '{s}'"))),
         }
     }
 }
@@ -31,11 +47,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for UnitSettingsSystemRotation {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "DEGREES" => Ok(Self::Degrees),
-            "RADIANS" => Ok(Self::Radians),
-            _ => Err(PyValueError::new_err(format!("invalid UnitSettingsSystemRotation: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a UnitSettingsSystemRotation {

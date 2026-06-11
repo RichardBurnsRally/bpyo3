@@ -23,7 +23,8 @@ pub enum SpaceUVEditorGridShapeSource {
     Pixel,
 }
 impl SpaceUVEditorGridShapeSource {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Dynamic => "DYNAMIC",
             Self::Fixed => "FIXED",
@@ -31,16 +32,27 @@ impl SpaceUVEditorGridShapeSource {
         }
     }
 }
+impl std::fmt::Display for SpaceUVEditorGridShapeSource {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SpaceUVEditorGridShapeSource {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "DYNAMIC" => Ok(Self::Dynamic),
+            "FIXED" => Ok(Self::Fixed),
+            "PIXEL" => Ok(Self::Pixel),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceUVEditorGridShapeSource: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for SpaceUVEditorGridShapeSource {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "DYNAMIC" => Ok(Self::Dynamic),
-            "FIXED" => Ok(Self::Fixed),
-            "PIXEL" => Ok(Self::Pixel),
-            _ => Err(PyValueError::new_err(format!("invalid SpaceUVEditorGridShapeSource: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SpaceUVEditorGridShapeSource {

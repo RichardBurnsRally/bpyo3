@@ -31,7 +31,8 @@ pub enum GreasePencilOnionKeyframeType {
     Generated,
 }
 impl GreasePencilOnionKeyframeType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::All => "ALL",
             Self::Keyframe => "KEYFRAME",
@@ -43,11 +44,15 @@ impl GreasePencilOnionKeyframeType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilOnionKeyframeType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for GreasePencilOnionKeyframeType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GreasePencilOnionKeyframeType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "ALL" => Ok(Self::All),
             "KEYFRAME" => Ok(Self::Keyframe),
             "BREAKDOWN" => Ok(Self::Breakdown),
@@ -55,8 +60,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilOnionKeyframeType {
             "EXTREME" => Ok(Self::Extreme),
             "JITTER" => Ok(Self::Jitter),
             "GENERATED" => Ok(Self::Generated),
-            _ => Err(PyValueError::new_err(format!("invalid GreasePencilOnionKeyframeType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilOnionKeyframeType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilOnionKeyframeType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GreasePencilOnionKeyframeType {

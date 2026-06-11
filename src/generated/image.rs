@@ -780,7 +780,7 @@ impl<'py> Image<'py> {
         frame: Option<i32>,
         layer_index: Option<i32>,
         pass_index: Option<i32>,
-    ) -> PyResult<(i32)>
+    ) -> PyResult<i32>
     {
         let py = self.bound().py();
         let args = (
@@ -804,7 +804,7 @@ impl<'py> Image<'py> {
         frame: Option<i32>,
         layer_index: Option<i32>,
         pass_index: Option<i32>,
-    ) -> PyResult<(i32)>
+    ) -> PyResult<i32>
     {
         let py = self.bound().py();
         let args = (
@@ -837,7 +837,7 @@ impl<'py> Image<'py> {
     pub fn filepath_from_user(
         &self,
         image_user: Option<&ImageUser<'py>>,
-    ) -> PyResult<(String)>
+    ) -> PyResult<String>
     {
         let py = self.bound().py();
         let args = (

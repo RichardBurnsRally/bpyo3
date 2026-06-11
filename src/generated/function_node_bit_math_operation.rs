@@ -29,7 +29,8 @@ pub enum FunctionNodeBitMathOperation {
     Rotate,
 }
 impl FunctionNodeBitMathOperation {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::And => "AND",
             Self::Or => "OR",
@@ -40,19 +41,30 @@ impl FunctionNodeBitMathOperation {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for FunctionNodeBitMathOperation {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for FunctionNodeBitMathOperation {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FunctionNodeBitMathOperation {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "AND" => Ok(Self::And),
             "OR" => Ok(Self::Or),
             "XOR" => Ok(Self::Xor),
             "NOT" => Ok(Self::Not),
             "SHIFT" => Ok(Self::Shift),
             "ROTATE" => Ok(Self::Rotate),
-            _ => Err(PyValueError::new_err(format!("invalid FunctionNodeBitMathOperation: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid FunctionNodeBitMathOperation: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for FunctionNodeBitMathOperation {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FunctionNodeBitMathOperation {

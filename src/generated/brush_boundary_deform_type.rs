@@ -23,7 +23,8 @@ pub enum BrushBoundaryDeformType {
     Smooth,
 }
 impl BrushBoundaryDeformType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Bend => "BEND",
             Self::Expand => "EXPAND",
@@ -34,19 +35,30 @@ impl BrushBoundaryDeformType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for BrushBoundaryDeformType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for BrushBoundaryDeformType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BrushBoundaryDeformType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "BEND" => Ok(Self::Bend),
             "EXPAND" => Ok(Self::Expand),
             "INFLATE" => Ok(Self::Inflate),
             "GRAB" => Ok(Self::Grab),
             "TWIST" => Ok(Self::Twist),
             "SMOOTH" => Ok(Self::Smooth),
-            _ => Err(PyValueError::new_err(format!("invalid BrushBoundaryDeformType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid BrushBoundaryDeformType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for BrushBoundaryDeformType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BrushBoundaryDeformType {

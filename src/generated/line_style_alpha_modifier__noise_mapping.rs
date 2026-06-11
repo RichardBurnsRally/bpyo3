@@ -21,10 +21,26 @@ pub enum LineStyleAlphaModifier_NoiseMapping {
     Curve,
 }
 impl LineStyleAlphaModifier_NoiseMapping {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Linear => "LINEAR",
             Self::Curve => "CURVE",
+        }
+    }
+}
+impl std::fmt::Display for LineStyleAlphaModifier_NoiseMapping {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for LineStyleAlphaModifier_NoiseMapping {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "LINEAR" => Ok(Self::Linear),
+            "CURVE" => Ok(Self::Curve),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleAlphaModifier_NoiseMapping: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleAlphaModifier_NoiseMapping {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "LINEAR" => Ok(Self::Linear),
-            "CURVE" => Ok(Self::Curve),
-            _ => Err(PyValueError::new_err(format!("invalid LineStyleAlphaModifier_NoiseMapping: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a LineStyleAlphaModifier_NoiseMapping {

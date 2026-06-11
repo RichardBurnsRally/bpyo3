@@ -21,7 +21,8 @@ pub enum RBRMaterialPickerTreeSize {
     Large,
 }
 impl RBRMaterialPickerTreeSize {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Bendable => "BENDABLE",
             Self::Small => "SMALL",
@@ -30,17 +31,28 @@ impl RBRMaterialPickerTreeSize {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerTreeSize {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for RBRMaterialPickerTreeSize {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RBRMaterialPickerTreeSize {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "BENDABLE" => Ok(Self::Bendable),
             "SMALL" => Ok(Self::Small),
             "MEDIUM" => Ok(Self::Medium),
             "LARGE" => Ok(Self::Large),
-            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerTreeSize: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerTreeSize: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerTreeSize {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RBRMaterialPickerTreeSize {

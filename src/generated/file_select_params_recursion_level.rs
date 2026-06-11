@@ -27,7 +27,8 @@ pub enum FileSelectParamsRecursionLevel {
     All3,
 }
 impl FileSelectParamsRecursionLevel {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::None => "NONE",
             Self::Blend => "BLEND",
@@ -37,18 +38,29 @@ impl FileSelectParamsRecursionLevel {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for FileSelectParamsRecursionLevel {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for FileSelectParamsRecursionLevel {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FileSelectParamsRecursionLevel {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "NONE" => Ok(Self::None),
             "BLEND" => Ok(Self::Blend),
             "ALL_1" => Ok(Self::All1),
             "ALL_2" => Ok(Self::All2),
             "ALL_3" => Ok(Self::All3),
-            _ => Err(PyValueError::new_err(format!("invalid FileSelectParamsRecursionLevel: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid FileSelectParamsRecursionLevel: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for FileSelectParamsRecursionLevel {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FileSelectParamsRecursionLevel {

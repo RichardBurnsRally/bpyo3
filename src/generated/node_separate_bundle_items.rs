@@ -23,7 +23,7 @@ impl<'py> NodeSeparateBundleItems<'py> {
         &self,
         socket_type: NodeSocketDataTypeItems,
         name: &str,
-    ) -> PyResult<(NodeSeparateBundleItem<'py>)>
+    ) -> PyResult<NodeSeparateBundleItem<'py>>
     {
         let py = self.bound().py();
         let args = (

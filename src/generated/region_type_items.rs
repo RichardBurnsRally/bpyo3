@@ -33,7 +33,8 @@ pub enum RegionTypeItems {
     Xr,
 }
 impl RegionTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Window => "WINDOW",
             Self::Header => "HEADER",
@@ -54,11 +55,15 @@ impl RegionTypeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for RegionTypeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for RegionTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RegionTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "WINDOW" => Ok(Self::Window),
             "HEADER" => Ok(Self::Header),
             "CHANNELS" => Ok(Self::Channels),
@@ -75,8 +80,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RegionTypeItems {
             "FOOTER" => Ok(Self::Footer),
             "TOOL_HEADER" => Ok(Self::ToolHeader),
             "XR" => Ok(Self::Xr),
-            _ => Err(PyValueError::new_err(format!("invalid RegionTypeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid RegionTypeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for RegionTypeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RegionTypeItems {

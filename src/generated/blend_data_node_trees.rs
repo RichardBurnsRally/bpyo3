@@ -23,7 +23,7 @@ impl<'py> BlendDataNodeTrees<'py> {
         &self,
         name: &str,
         type_: AnnotationLayersActiveNote,
-    ) -> PyResult<(SomeNodeTree<'py>)>
+    ) -> PyResult<SomeNodeTree<'py>>
     {
         let py = self.bound().py();
         let args = (

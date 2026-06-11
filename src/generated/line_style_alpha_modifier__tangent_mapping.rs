@@ -21,10 +21,26 @@ pub enum LineStyleAlphaModifier_TangentMapping {
     Curve,
 }
 impl LineStyleAlphaModifier_TangentMapping {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Linear => "LINEAR",
             Self::Curve => "CURVE",
+        }
+    }
+}
+impl std::fmt::Display for LineStyleAlphaModifier_TangentMapping {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for LineStyleAlphaModifier_TangentMapping {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "LINEAR" => Ok(Self::Linear),
+            "CURVE" => Ok(Self::Curve),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleAlphaModifier_TangentMapping: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleAlphaModifier_TangentMapping {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "LINEAR" => Ok(Self::Linear),
-            "CURVE" => Ok(Self::Curve),
-            _ => Err(PyValueError::new_err(format!("invalid LineStyleAlphaModifier_TangentMapping: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a LineStyleAlphaModifier_TangentMapping {

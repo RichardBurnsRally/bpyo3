@@ -266,7 +266,7 @@ impl<'py> ShapeKey<'py> {
     /// Compute local space vertices' normals for this shape key.
     pub fn normals_vertex_get(
         &self,
-    ) -> PyResult<(f32)>
+    ) -> PyResult<f32>
     {
         let py = self.bound().py();
         let args = (
@@ -277,7 +277,7 @@ impl<'py> ShapeKey<'py> {
     /// Compute local space faces' normals for this shape key.
     pub fn normals_polygon_get(
         &self,
-    ) -> PyResult<(f32)>
+    ) -> PyResult<f32>
     {
         let py = self.bound().py();
         let args = (
@@ -288,7 +288,7 @@ impl<'py> ShapeKey<'py> {
     /// Compute local space face corners' normals for this shape key.
     pub fn normals_split_get(
         &self,
-    ) -> PyResult<(f32)>
+    ) -> PyResult<f32>
     {
         let py = self.bound().py();
         let args = (

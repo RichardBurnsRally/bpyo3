@@ -21,10 +21,26 @@ pub enum BlendTextureUseFlipAxis {
     Vertical,
 }
 impl BlendTextureUseFlipAxis {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Horizontal => "HORIZONTAL",
             Self::Vertical => "VERTICAL",
+        }
+    }
+}
+impl std::fmt::Display for BlendTextureUseFlipAxis {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BlendTextureUseFlipAxis {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "HORIZONTAL" => Ok(Self::Horizontal),
+            "VERTICAL" => Ok(Self::Vertical),
+            _ => Err(PyValueError::new_err(format!("invalid BlendTextureUseFlipAxis: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BlendTextureUseFlipAxis {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "HORIZONTAL" => Ok(Self::Horizontal),
-            "VERTICAL" => Ok(Self::Vertical),
-            _ => Err(PyValueError::new_err(format!("invalid BlendTextureUseFlipAxis: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BlendTextureUseFlipAxis {

@@ -27,7 +27,8 @@ pub enum PreferencesViewColorPickerType {
     SquareHv,
 }
 impl PreferencesViewColorPickerType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::CircleHsv => "CIRCLE_HSV",
             Self::CircleHsl => "CIRCLE_HSL",
@@ -37,18 +38,29 @@ impl PreferencesViewColorPickerType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesViewColorPickerType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for PreferencesViewColorPickerType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for PreferencesViewColorPickerType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "CIRCLE_HSV" => Ok(Self::CircleHsv),
             "CIRCLE_HSL" => Ok(Self::CircleHsl),
             "SQUARE_SV" => Ok(Self::SquareSv),
             "SQUARE_HS" => Ok(Self::SquareHs),
             "SQUARE_HV" => Ok(Self::SquareHv),
-            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewColorPickerType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewColorPickerType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesViewColorPickerType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a PreferencesViewColorPickerType {

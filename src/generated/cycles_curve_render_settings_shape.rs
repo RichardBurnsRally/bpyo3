@@ -23,7 +23,8 @@ pub enum CyclesCurveRenderSettingsShape {
     ThickLinear,
 }
 impl CyclesCurveRenderSettingsShape {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Ribbons => "RIBBONS",
             Self::Thick => "THICK",
@@ -31,16 +32,27 @@ impl CyclesCurveRenderSettingsShape {
         }
     }
 }
+impl std::fmt::Display for CyclesCurveRenderSettingsShape {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CyclesCurveRenderSettingsShape {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "RIBBONS" => Ok(Self::Ribbons),
+            "THICK" => Ok(Self::Thick),
+            "THICK_LINEAR" => Ok(Self::ThickLinear),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesCurveRenderSettingsShape: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for CyclesCurveRenderSettingsShape {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "RIBBONS" => Ok(Self::Ribbons),
-            "THICK" => Ok(Self::Thick),
-            "THICK_LINEAR" => Ok(Self::ThickLinear),
-            _ => Err(PyValueError::new_err(format!("invalid CyclesCurveRenderSettingsShape: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CyclesCurveRenderSettingsShape {

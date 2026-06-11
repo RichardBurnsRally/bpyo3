@@ -25,7 +25,8 @@ pub enum VolumeSequenceMode {
     PingPong,
 }
 impl VolumeSequenceMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Clip => "CLIP",
             Self::Extend => "EXTEND",
@@ -34,17 +35,28 @@ impl VolumeSequenceMode {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for VolumeSequenceMode {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for VolumeSequenceMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for VolumeSequenceMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "CLIP" => Ok(Self::Clip),
             "EXTEND" => Ok(Self::Extend),
             "REPEAT" => Ok(Self::Repeat),
             "PING_PONG" => Ok(Self::PingPong),
-            _ => Err(PyValueError::new_err(format!("invalid VolumeSequenceMode: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid VolumeSequenceMode: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for VolumeSequenceMode {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a VolumeSequenceMode {

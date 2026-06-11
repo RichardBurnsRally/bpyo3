@@ -22,7 +22,7 @@ impl<'py> XrComponentPaths<'py> {
     pub fn new(
         &self,
         path: &str,
-    ) -> PyResult<(XrComponentPath<'py>)>
+    ) -> PyResult<XrComponentPath<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -48,7 +48,7 @@ impl<'py> XrComponentPaths<'py> {
     pub fn find(
         &self,
         path: &str,
-    ) -> PyResult<(XrComponentPath<'py>)>
+    ) -> PyResult<XrComponentPath<'py>>
     {
         let py = self.bound().py();
         let args = (

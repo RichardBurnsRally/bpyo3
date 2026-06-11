@@ -49,7 +49,8 @@ pub enum StripsMetaNewEffectType {
     Colormix,
 }
 impl StripsMetaNewEffectType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Cross => "CROSS",
             Self::Add => "ADD",
@@ -70,11 +71,15 @@ impl StripsMetaNewEffectType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for StripsMetaNewEffectType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for StripsMetaNewEffectType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for StripsMetaNewEffectType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "CROSS" => Ok(Self::Cross),
             "ADD" => Ok(Self::Add),
             "SUBTRACT" => Ok(Self::Subtract),
@@ -91,8 +96,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for StripsMetaNewEffectType {
             "GAUSSIAN_BLUR" => Ok(Self::GaussianBlur),
             "TEXT" => Ok(Self::Text),
             "COLORMIX" => Ok(Self::Colormix),
-            _ => Err(PyValueError::new_err(format!("invalid StripsMetaNewEffectType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid StripsMetaNewEffectType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for StripsMetaNewEffectType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a StripsMetaNewEffectType {

@@ -21,10 +21,26 @@ pub enum ShaderNodeBsdfHairPrincipledModel {
     Huang,
 }
 impl ShaderNodeBsdfHairPrincipledModel {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Chiang => "CHIANG",
             Self::Huang => "HUANG",
+        }
+    }
+}
+impl std::fmt::Display for ShaderNodeBsdfHairPrincipledModel {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ShaderNodeBsdfHairPrincipledModel {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "CHIANG" => Ok(Self::Chiang),
+            "HUANG" => Ok(Self::Huang),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeBsdfHairPrincipledModel: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeBsdfHairPrincipledModel {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "CHIANG" => Ok(Self::Chiang),
-            "HUANG" => Ok(Self::Huang),
-            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeBsdfHairPrincipledModel: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ShaderNodeBsdfHairPrincipledModel {

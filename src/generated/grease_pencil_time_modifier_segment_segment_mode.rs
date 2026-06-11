@@ -23,7 +23,8 @@ pub enum GreasePencilTimeModifierSegmentSegmentMode {
     Pingpong,
 }
 impl GreasePencilTimeModifierSegmentSegmentMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Normal => "NORMAL",
             Self::Reverse => "REVERSE",
@@ -31,16 +32,27 @@ impl GreasePencilTimeModifierSegmentSegmentMode {
         }
     }
 }
+impl std::fmt::Display for GreasePencilTimeModifierSegmentSegmentMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GreasePencilTimeModifierSegmentSegmentMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "NORMAL" => Ok(Self::Normal),
+            "REVERSE" => Ok(Self::Reverse),
+            "PINGPONG" => Ok(Self::Pingpong),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilTimeModifierSegmentSegmentMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilTimeModifierSegmentSegmentMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "NORMAL" => Ok(Self::Normal),
-            "REVERSE" => Ok(Self::Reverse),
-            "PINGPONG" => Ok(Self::Pingpong),
-            _ => Err(PyValueError::new_err(format!("invalid GreasePencilTimeModifierSegmentSegmentMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GreasePencilTimeModifierSegmentSegmentMode {

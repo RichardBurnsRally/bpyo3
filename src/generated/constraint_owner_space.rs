@@ -27,7 +27,8 @@ pub enum ConstraintOwnerSpace {
     Local,
 }
 impl ConstraintOwnerSpace {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::World => "WORLD",
             Self::Custom => "CUSTOM",
@@ -37,18 +38,29 @@ impl ConstraintOwnerSpace {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ConstraintOwnerSpace {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ConstraintOwnerSpace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ConstraintOwnerSpace {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "WORLD" => Ok(Self::World),
             "CUSTOM" => Ok(Self::Custom),
             "POSE" => Ok(Self::Pose),
             "LOCAL_WITH_PARENT" => Ok(Self::LocalWithParent),
             "LOCAL" => Ok(Self::Local),
-            _ => Err(PyValueError::new_err(format!("invalid ConstraintOwnerSpace: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ConstraintOwnerSpace: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ConstraintOwnerSpace {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ConstraintOwnerSpace {

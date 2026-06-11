@@ -20,7 +20,8 @@ pub enum ParticleSettingsDistribution {
     Grid,
 }
 impl ParticleSettingsDistribution {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Jit => "JIT",
             Self::Rand => "RAND",
@@ -28,16 +29,27 @@ impl ParticleSettingsDistribution {
         }
     }
 }
+impl std::fmt::Display for ParticleSettingsDistribution {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ParticleSettingsDistribution {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "JIT" => Ok(Self::Jit),
+            "RAND" => Ok(Self::Rand),
+            "GRID" => Ok(Self::Grid),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsDistribution: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsDistribution {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "JIT" => Ok(Self::Jit),
-            "RAND" => Ok(Self::Rand),
-            "GRID" => Ok(Self::Grid),
-            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsDistribution: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ParticleSettingsDistribution {

@@ -21,10 +21,26 @@ pub enum CyclesWorldSettingsVolumeInterpolation {
     Cubic,
 }
 impl CyclesWorldSettingsVolumeInterpolation {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Linear => "LINEAR",
             Self::Cubic => "CUBIC",
+        }
+    }
+}
+impl std::fmt::Display for CyclesWorldSettingsVolumeInterpolation {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CyclesWorldSettingsVolumeInterpolation {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "LINEAR" => Ok(Self::Linear),
+            "CUBIC" => Ok(Self::Cubic),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesWorldSettingsVolumeInterpolation: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesWorldSettingsVolumeInterpolation {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "LINEAR" => Ok(Self::Linear),
-            "CUBIC" => Ok(Self::Cubic),
-            _ => Err(PyValueError::new_err(format!("invalid CyclesWorldSettingsVolumeInterpolation: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CyclesWorldSettingsVolumeInterpolation {

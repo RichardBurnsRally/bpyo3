@@ -187,7 +187,7 @@ impl<'py> ActionSlot<'py> {
     /// Return the data-blocks that are animated by this slot of this action.
     pub fn users(
         &self,
-    ) -> PyResult<(BpyPropCollection<'py, SomeID<'py>>)>
+    ) -> PyResult<BpyPropCollection<'py, SomeID<'py>>>
     {
         let py = self.bound().py();
         let args = (
@@ -198,7 +198,7 @@ impl<'py> ActionSlot<'py> {
     /// Duplicate this slot, including all the animation data associated with it.
     pub fn duplicate(
         &self,
-    ) -> PyResult<(ActionSlot<'py>)>
+    ) -> PyResult<ActionSlot<'py>>
     {
         let py = self.bound().py();
         let args = (

@@ -22,7 +22,7 @@ impl<'py> BlendDataMaterials<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(Material<'py>)>
+    ) -> PyResult<Material<'py>>
     {
         let py = self.bound().py();
         let args = (

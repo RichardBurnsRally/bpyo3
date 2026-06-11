@@ -21,10 +21,26 @@ pub enum CameraLensUnit {
     Fov,
 }
 impl CameraLensUnit {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Millimeters => "MILLIMETERS",
             Self::Fov => "FOV",
+        }
+    }
+}
+impl std::fmt::Display for CameraLensUnit {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CameraLensUnit {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "MILLIMETERS" => Ok(Self::Millimeters),
+            "FOV" => Ok(Self::Fov),
+            _ => Err(PyValueError::new_err(format!("invalid CameraLensUnit: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CameraLensUnit {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "MILLIMETERS" => Ok(Self::Millimeters),
-            "FOV" => Ok(Self::Fov),
-            _ => Err(PyValueError::new_err(format!("invalid CameraLensUnit: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CameraLensUnit {

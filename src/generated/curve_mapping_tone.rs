@@ -21,10 +21,26 @@ pub enum CurveMappingTone {
     Filmlike,
 }
 impl CurveMappingTone {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Standard => "STANDARD",
             Self::Filmlike => "FILMLIKE",
+        }
+    }
+}
+impl std::fmt::Display for CurveMappingTone {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CurveMappingTone {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "STANDARD" => Ok(Self::Standard),
+            "FILMLIKE" => Ok(Self::Filmlike),
+            _ => Err(PyValueError::new_err(format!("invalid CurveMappingTone: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CurveMappingTone {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "STANDARD" => Ok(Self::Standard),
-            "FILMLIKE" => Ok(Self::Filmlike),
-            _ => Err(PyValueError::new_err(format!("invalid CurveMappingTone: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CurveMappingTone {

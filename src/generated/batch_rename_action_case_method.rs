@@ -20,7 +20,8 @@ pub enum BatchRenameActionCaseMethod {
     Title,
 }
 impl BatchRenameActionCaseMethod {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Upper => "UPPER",
             Self::Lower => "LOWER",
@@ -28,16 +29,27 @@ impl BatchRenameActionCaseMethod {
         }
     }
 }
+impl std::fmt::Display for BatchRenameActionCaseMethod {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BatchRenameActionCaseMethod {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "UPPER" => Ok(Self::Upper),
+            "LOWER" => Ok(Self::Lower),
+            "TITLE" => Ok(Self::Title),
+            _ => Err(PyValueError::new_err(format!("invalid BatchRenameActionCaseMethod: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for BatchRenameActionCaseMethod {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "UPPER" => Ok(Self::Upper),
-            "LOWER" => Ok(Self::Lower),
-            "TITLE" => Ok(Self::Title),
-            _ => Err(PyValueError::new_err(format!("invalid BatchRenameActionCaseMethod: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BatchRenameActionCaseMethod {

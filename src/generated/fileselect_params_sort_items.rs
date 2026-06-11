@@ -27,7 +27,8 @@ pub enum FileselectParamsSortItems {
     AssetCatalog,
 }
 impl FileselectParamsSortItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::FileSortAlpha => "FILE_SORT_ALPHA",
             Self::FileSortExtension => "FILE_SORT_EXTENSION",
@@ -37,18 +38,29 @@ impl FileselectParamsSortItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for FileselectParamsSortItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for FileselectParamsSortItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FileselectParamsSortItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "FILE_SORT_ALPHA" => Ok(Self::FileSortAlpha),
             "FILE_SORT_EXTENSION" => Ok(Self::FileSortExtension),
             "FILE_SORT_TIME" => Ok(Self::FileSortTime),
             "FILE_SORT_SIZE" => Ok(Self::FileSortSize),
             "ASSET_CATALOG" => Ok(Self::AssetCatalog),
-            _ => Err(PyValueError::new_err(format!("invalid FileselectParamsSortItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid FileselectParamsSortItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for FileselectParamsSortItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FileselectParamsSortItems {

@@ -1054,7 +1054,7 @@ impl<'py> Scene<'py> {
     pub fn statistics(
         &self,
         view_layer: &ViewLayer<'py>,
-    ) -> PyResult<(String)>
+    ) -> PyResult<String>
     {
         let py = self.bound().py();
         let args = (
@@ -1085,7 +1085,7 @@ impl<'py> Scene<'py> {
     pub fn uvedit_aspect(
         &self,
         object: &Object<'py>,
-    ) -> PyResult<([f32; 2])>
+    ) -> PyResult<[f32; 2]>
     {
         let py = self.bound().py();
         let args = (
@@ -1119,7 +1119,7 @@ impl<'py> Scene<'py> {
     /// Ensure sequence editor is valid in this scene.
     pub fn sequence_editor_create(
         &self,
-    ) -> PyResult<(SequenceEditor<'py>)>
+    ) -> PyResult<SequenceEditor<'py>>
     {
         let py = self.bound().py();
         let args = (

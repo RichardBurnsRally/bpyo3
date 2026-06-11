@@ -902,7 +902,7 @@ impl<'py> Material<'py> {
     }
     pub fn inline_shader_nodes(
         &self,
-    ) -> PyResult<(InlineShaderNodes<'py>)>
+    ) -> PyResult<InlineShaderNodes<'py>>
     {
         let py = self.bound().py();
         let args = (

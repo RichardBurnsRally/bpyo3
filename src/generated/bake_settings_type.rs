@@ -23,7 +23,8 @@ pub enum BakeSettingsType {
     VectorDisplacement,
 }
 impl BakeSettingsType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Normals => "NORMALS",
             Self::Displacement => "DISPLACEMENT",
@@ -31,16 +32,27 @@ impl BakeSettingsType {
         }
     }
 }
+impl std::fmt::Display for BakeSettingsType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BakeSettingsType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "NORMALS" => Ok(Self::Normals),
+            "DISPLACEMENT" => Ok(Self::Displacement),
+            "VECTOR_DISPLACEMENT" => Ok(Self::VectorDisplacement),
+            _ => Err(PyValueError::new_err(format!("invalid BakeSettingsType: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for BakeSettingsType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "NORMALS" => Ok(Self::Normals),
-            "DISPLACEMENT" => Ok(Self::Displacement),
-            "VECTOR_DISPLACEMENT" => Ok(Self::VectorDisplacement),
-            _ => Err(PyValueError::new_err(format!("invalid BakeSettingsType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BakeSettingsType {

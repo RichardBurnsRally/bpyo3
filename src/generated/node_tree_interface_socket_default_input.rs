@@ -33,7 +33,8 @@ pub enum NodeTreeInterfaceSocketDefaultInput {
     HandleRight,
 }
 impl NodeTreeInterfaceSocketDefaultInput {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Value => "VALUE",
             Self::Index => "INDEX",
@@ -46,11 +47,15 @@ impl NodeTreeInterfaceSocketDefaultInput {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for NodeTreeInterfaceSocketDefaultInput {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for NodeTreeInterfaceSocketDefaultInput {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for NodeTreeInterfaceSocketDefaultInput {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "VALUE" => Ok(Self::Value),
             "INDEX" => Ok(Self::Index),
             "ID_OR_INDEX" => Ok(Self::IdOrIndex),
@@ -59,8 +64,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for NodeTreeInterfaceSocketDefaultInput {
             "INSTANCE_TRANSFORM" => Ok(Self::InstanceTransform),
             "HANDLE_LEFT" => Ok(Self::HandleLeft),
             "HANDLE_RIGHT" => Ok(Self::HandleRight),
-            _ => Err(PyValueError::new_err(format!("invalid NodeTreeInterfaceSocketDefaultInput: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid NodeTreeInterfaceSocketDefaultInput: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for NodeTreeInterfaceSocketDefaultInput {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a NodeTreeInterfaceSocketDefaultInput {

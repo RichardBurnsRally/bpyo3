@@ -29,7 +29,8 @@ pub enum CollectionLineartUsage {
     ForceIntersection,
 }
 impl CollectionLineartUsage {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Include => "INCLUDE",
             Self::OcclusionOnly => "OCCLUSION_ONLY",
@@ -40,19 +41,30 @@ impl CollectionLineartUsage {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for CollectionLineartUsage {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for CollectionLineartUsage {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CollectionLineartUsage {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "INCLUDE" => Ok(Self::Include),
             "OCCLUSION_ONLY" => Ok(Self::OcclusionOnly),
             "EXCLUDE" => Ok(Self::Exclude),
             "INTERSECTION_ONLY" => Ok(Self::IntersectionOnly),
             "NO_INTERSECTION" => Ok(Self::NoIntersection),
             "FORCE_INTERSECTION" => Ok(Self::ForceIntersection),
-            _ => Err(PyValueError::new_err(format!("invalid CollectionLineartUsage: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid CollectionLineartUsage: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for CollectionLineartUsage {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CollectionLineartUsage {

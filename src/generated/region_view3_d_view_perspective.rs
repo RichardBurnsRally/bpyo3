@@ -20,7 +20,8 @@ pub enum RegionView3DViewPerspective {
     Camera,
 }
 impl RegionView3DViewPerspective {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Persp => "PERSP",
             Self::Ortho => "ORTHO",
@@ -28,16 +29,27 @@ impl RegionView3DViewPerspective {
         }
     }
 }
+impl std::fmt::Display for RegionView3DViewPerspective {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RegionView3DViewPerspective {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "PERSP" => Ok(Self::Persp),
+            "ORTHO" => Ok(Self::Ortho),
+            "CAMERA" => Ok(Self::Camera),
+            _ => Err(PyValueError::new_err(format!("invalid RegionView3DViewPerspective: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for RegionView3DViewPerspective {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "PERSP" => Ok(Self::Persp),
-            "ORTHO" => Ok(Self::Ortho),
-            "CAMERA" => Ok(Self::Camera),
-            _ => Err(PyValueError::new_err(format!("invalid RegionView3DViewPerspective: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RegionView3DViewPerspective {

@@ -25,7 +25,8 @@ pub enum VertexWeightEditModifierMaskTexUseChannel {
     Alpha,
 }
 impl VertexWeightEditModifierMaskTexUseChannel {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Int => "INT",
             Self::Red => "RED",
@@ -38,11 +39,15 @@ impl VertexWeightEditModifierMaskTexUseChannel {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for VertexWeightEditModifierMaskTexUseChannel {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for VertexWeightEditModifierMaskTexUseChannel {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for VertexWeightEditModifierMaskTexUseChannel {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "INT" => Ok(Self::Int),
             "RED" => Ok(Self::Red),
             "GREEN" => Ok(Self::Green),
@@ -51,8 +56,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VertexWeightEditModifierMaskTexUseChanne
             "SAT" => Ok(Self::Sat),
             "VAL" => Ok(Self::Val),
             "ALPHA" => Ok(Self::Alpha),
-            _ => Err(PyValueError::new_err(format!("invalid VertexWeightEditModifierMaskTexUseChannel: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid VertexWeightEditModifierMaskTexUseChannel: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for VertexWeightEditModifierMaskTexUseChannel {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a VertexWeightEditModifierMaskTexUseChannel {

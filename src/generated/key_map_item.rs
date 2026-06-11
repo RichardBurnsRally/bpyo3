@@ -584,7 +584,7 @@ impl<'py> KeyMapItem<'py> {
     pub fn compare(
         &self,
         item: &KeyMapItem<'py>,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (
@@ -597,7 +597,7 @@ impl<'py> KeyMapItem<'py> {
     pub fn to_string(
         &self,
         compact: Option<bool>,
-    ) -> PyResult<(String)>
+    ) -> PyResult<String>
     {
         let py = self.bound().py();
         let args = (

@@ -41,7 +41,7 @@ impl<'py> AnnotationLayers<'py> {
         &self,
         name: &str,
         set_active: Option<bool>,
-    ) -> PyResult<(AnnotationLayer<'py>)>
+    ) -> PyResult<AnnotationLayer<'py>>
     {
         let py = self.bound().py();
         let args = (

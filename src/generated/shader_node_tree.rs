@@ -31,7 +31,7 @@ impl<'py> ShaderNodeTree<'py> {
     pub fn get_output_node(
         &self,
         target: ShaderNodeTreeGetOutputNodeTarget,
-    ) -> PyResult<(SomeShaderNode<'py>)>
+    ) -> PyResult<SomeShaderNode<'py>>
     {
         let py = self.bound().py();
         let args = (

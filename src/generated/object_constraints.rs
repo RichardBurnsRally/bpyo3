@@ -33,7 +33,7 @@ impl<'py> ObjectConstraints<'py> {
     /// Add a new constraint to this object.
     pub fn new<A>(
         &self,
-    ) -> PyResult<(A)>
+    ) -> PyResult<A>
     where
         A: IsConstraint<'py> + IntoItems<ConstraintTypeItems>,
     {
@@ -89,7 +89,7 @@ impl<'py> ObjectConstraints<'py> {
     pub fn copy<T0>(
         &self,
         constraint: &T0,
-    ) -> PyResult<(SomeConstraint<'py>)>
+    ) -> PyResult<SomeConstraint<'py>>
     where
         T0: IsConstraint<'py>,
     {

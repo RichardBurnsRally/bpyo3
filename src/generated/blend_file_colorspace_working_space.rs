@@ -23,7 +23,8 @@ pub enum BlendFileColorspaceWorkingSpace {
     Acescg,
 }
 impl BlendFileColorspaceWorkingSpace {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::LinearRec709 => "Linear Rec.709",
             Self::LinearRec2020 => "Linear Rec.2020",
@@ -31,16 +32,27 @@ impl BlendFileColorspaceWorkingSpace {
         }
     }
 }
+impl std::fmt::Display for BlendFileColorspaceWorkingSpace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BlendFileColorspaceWorkingSpace {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "Linear Rec.709" => Ok(Self::LinearRec709),
+            "Linear Rec.2020" => Ok(Self::LinearRec2020),
+            "ACEScg" => Ok(Self::Acescg),
+            _ => Err(PyValueError::new_err(format!("invalid BlendFileColorspaceWorkingSpace: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for BlendFileColorspaceWorkingSpace {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "Linear Rec.709" => Ok(Self::LinearRec709),
-            "Linear Rec.2020" => Ok(Self::LinearRec2020),
-            "ACEScg" => Ok(Self::Acescg),
-            _ => Err(PyValueError::new_err(format!("invalid BlendFileColorspaceWorkingSpace: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BlendFileColorspaceWorkingSpace {

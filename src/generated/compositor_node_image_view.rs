@@ -18,9 +18,24 @@ pub enum CompositorNodeImageView {
     All,
 }
 impl CompositorNodeImageView {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::All => "ALL",
+        }
+    }
+}
+impl std::fmt::Display for CompositorNodeImageView {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CompositorNodeImageView {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ALL" => Ok(Self::All),
+            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeImageView: '{s}'"))),
         }
     }
 }
@@ -28,10 +43,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CompositorNodeImageView {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ALL" => Ok(Self::All),
-            _ => Err(PyValueError::new_err(format!("invalid CompositorNodeImageView: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CompositorNodeImageView {

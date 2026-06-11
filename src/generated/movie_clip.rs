@@ -302,7 +302,7 @@ impl<'py> MovieClip<'py> {
     /// Retrieve metadata of the movie file.
     pub fn metadata(
         &self,
-    ) -> PyResult<(IDPropertyWrapPtr<'py>)>
+    ) -> PyResult<IDPropertyWrapPtr<'py>>
     {
         let py = self.bound().py();
         let args = (

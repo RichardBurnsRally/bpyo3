@@ -23,7 +23,8 @@ pub enum GeometryNodeFieldMinAndMaxDataType {
     FloatVector,
 }
 impl GeometryNodeFieldMinAndMaxDataType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Float => "FLOAT",
             Self::Int => "INT",
@@ -31,16 +32,27 @@ impl GeometryNodeFieldMinAndMaxDataType {
         }
     }
 }
+impl std::fmt::Display for GeometryNodeFieldMinAndMaxDataType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryNodeFieldMinAndMaxDataType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "FLOAT" => Ok(Self::Float),
+            "INT" => Ok(Self::Int),
+            "FLOAT_VECTOR" => Ok(Self::FloatVector),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeFieldMinAndMaxDataType: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeFieldMinAndMaxDataType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "FLOAT" => Ok(Self::Float),
-            "INT" => Ok(Self::Int),
-            "FLOAT_VECTOR" => Ok(Self::FloatVector),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeFieldMinAndMaxDataType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeFieldMinAndMaxDataType {

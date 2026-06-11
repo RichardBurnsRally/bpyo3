@@ -20,7 +20,8 @@ pub enum RBRMaterialPickerSnowDepth {
     Deep,
 }
 impl RBRMaterialPickerSnowDepth {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Shallow => "SHALLOW",
             Self::Medium => "MEDIUM",
@@ -28,16 +29,27 @@ impl RBRMaterialPickerSnowDepth {
         }
     }
 }
+impl std::fmt::Display for RBRMaterialPickerSnowDepth {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RBRMaterialPickerSnowDepth {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "SHALLOW" => Ok(Self::Shallow),
+            "MEDIUM" => Ok(Self::Medium),
+            "DEEP" => Ok(Self::Deep),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerSnowDepth: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerSnowDepth {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "SHALLOW" => Ok(Self::Shallow),
-            "MEDIUM" => Ok(Self::Medium),
-            "DEEP" => Ok(Self::Deep),
-            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerSnowDepth: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RBRMaterialPickerSnowDepth {

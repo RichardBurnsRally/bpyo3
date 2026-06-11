@@ -23,7 +23,7 @@ impl<'py> NodeCompositorFileOutputItems<'py> {
         &self,
         socket_type: NodeSocketDataTypeItems,
         name: &str,
-    ) -> PyResult<(NodeCompositorFileOutputItem<'py>)>
+    ) -> PyResult<NodeCompositorFileOutputItem<'py>>
     {
         let py = self.bound().py();
         let args = (

@@ -24,7 +24,8 @@ pub enum FieldSettingsGuideKinkType {
     Wave,
 }
 impl FieldSettingsGuideKinkType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::None => "NONE",
             Self::Braid => "BRAID",
@@ -36,11 +37,15 @@ impl FieldSettingsGuideKinkType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for FieldSettingsGuideKinkType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for FieldSettingsGuideKinkType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FieldSettingsGuideKinkType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "NONE" => Ok(Self::None),
             "BRAID" => Ok(Self::Braid),
             "CURL" => Ok(Self::Curl),
@@ -48,8 +53,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FieldSettingsGuideKinkType {
             "ROLL" => Ok(Self::Roll),
             "ROTATION" => Ok(Self::Rotation),
             "WAVE" => Ok(Self::Wave),
-            _ => Err(PyValueError::new_err(format!("invalid FieldSettingsGuideKinkType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid FieldSettingsGuideKinkType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for FieldSettingsGuideKinkType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FieldSettingsGuideKinkType {

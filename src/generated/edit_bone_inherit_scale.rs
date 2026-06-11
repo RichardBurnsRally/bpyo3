@@ -29,7 +29,8 @@ pub enum EditBoneInheritScale {
     NoneLegacy,
 }
 impl EditBoneInheritScale {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Full => "FULL",
             Self::FixShear => "FIX_SHEAR",
@@ -40,19 +41,30 @@ impl EditBoneInheritScale {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for EditBoneInheritScale {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for EditBoneInheritScale {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for EditBoneInheritScale {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "FULL" => Ok(Self::Full),
             "FIX_SHEAR" => Ok(Self::FixShear),
             "ALIGNED" => Ok(Self::Aligned),
             "AVERAGE" => Ok(Self::Average),
             "NONE" => Ok(Self::None),
             "NONE_LEGACY" => Ok(Self::NoneLegacy),
-            _ => Err(PyValueError::new_err(format!("invalid EditBoneInheritScale: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid EditBoneInheritScale: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for EditBoneInheritScale {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a EditBoneInheritScale {

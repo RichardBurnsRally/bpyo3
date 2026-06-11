@@ -23,7 +23,8 @@ pub enum FloorConstraintFloorLocation {
     FloorNegativeZ,
 }
 impl FloorConstraintFloorLocation {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::FloorX => "FLOOR_X",
             Self::FloorY => "FLOOR_Y",
@@ -34,19 +35,30 @@ impl FloorConstraintFloorLocation {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for FloorConstraintFloorLocation {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for FloorConstraintFloorLocation {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FloorConstraintFloorLocation {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "FLOOR_X" => Ok(Self::FloorX),
             "FLOOR_Y" => Ok(Self::FloorY),
             "FLOOR_Z" => Ok(Self::FloorZ),
             "FLOOR_NEGATIVE_X" => Ok(Self::FloorNegativeX),
             "FLOOR_NEGATIVE_Y" => Ok(Self::FloorNegativeY),
             "FLOOR_NEGATIVE_Z" => Ok(Self::FloorNegativeZ),
-            _ => Err(PyValueError::new_err(format!("invalid FloorConstraintFloorLocation: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid FloorConstraintFloorLocation: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for FloorConstraintFloorLocation {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FloorConstraintFloorLocation {

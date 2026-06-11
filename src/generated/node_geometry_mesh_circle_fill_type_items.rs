@@ -20,7 +20,8 @@ pub enum NodeGeometryMeshCircleFillTypeItems {
     TriangleFan,
 }
 impl NodeGeometryMeshCircleFillTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::None => "NONE",
             Self::Ngon => "NGON",
@@ -28,16 +29,27 @@ impl NodeGeometryMeshCircleFillTypeItems {
         }
     }
 }
+impl std::fmt::Display for NodeGeometryMeshCircleFillTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for NodeGeometryMeshCircleFillTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "NONE" => Ok(Self::None),
+            "NGON" => Ok(Self::Ngon),
+            "TRIANGLE_FAN" => Ok(Self::TriangleFan),
+            _ => Err(PyValueError::new_err(format!("invalid NodeGeometryMeshCircleFillTypeItems: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for NodeGeometryMeshCircleFillTypeItems {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "NONE" => Ok(Self::None),
-            "NGON" => Ok(Self::Ngon),
-            "TRIANGLE_FAN" => Ok(Self::TriangleFan),
-            _ => Err(PyValueError::new_err(format!("invalid NodeGeometryMeshCircleFillTypeItems: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a NodeGeometryMeshCircleFillTypeItems {

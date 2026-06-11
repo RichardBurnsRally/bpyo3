@@ -194,7 +194,7 @@ impl<'py> KeyMap<'py> {
     /// active.
     pub fn active(
         &self,
-    ) -> PyResult<(KeyMap<'py>)>
+    ) -> PyResult<KeyMap<'py>>
     {
         let py = self.bound().py();
         let args = (

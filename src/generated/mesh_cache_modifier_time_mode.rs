@@ -23,7 +23,8 @@ pub enum MeshCacheModifierTimeMode {
     Factor,
 }
 impl MeshCacheModifierTimeMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Frame => "FRAME",
             Self::Time => "TIME",
@@ -31,16 +32,27 @@ impl MeshCacheModifierTimeMode {
         }
     }
 }
+impl std::fmt::Display for MeshCacheModifierTimeMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MeshCacheModifierTimeMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "FRAME" => Ok(Self::Frame),
+            "TIME" => Ok(Self::Time),
+            "FACTOR" => Ok(Self::Factor),
+            _ => Err(PyValueError::new_err(format!("invalid MeshCacheModifierTimeMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for MeshCacheModifierTimeMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "FRAME" => Ok(Self::Frame),
-            "TIME" => Ok(Self::Time),
-            "FACTOR" => Ok(Self::Factor),
-            _ => Err(PyValueError::new_err(format!("invalid MeshCacheModifierTimeMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MeshCacheModifierTimeMode {

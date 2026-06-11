@@ -22,7 +22,8 @@ pub enum MetaelemTypeItems {
     Cube,
 }
 impl MetaelemTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Ball => "BALL",
             Self::Capsule => "CAPSULE",
@@ -32,18 +33,29 @@ impl MetaelemTypeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for MetaelemTypeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for MetaelemTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MetaelemTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "BALL" => Ok(Self::Ball),
             "CAPSULE" => Ok(Self::Capsule),
             "PLANE" => Ok(Self::Plane),
             "ELLIPSOID" => Ok(Self::Ellipsoid),
             "CUBE" => Ok(Self::Cube),
-            _ => Err(PyValueError::new_err(format!("invalid MetaelemTypeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid MetaelemTypeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for MetaelemTypeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MetaelemTypeItems {

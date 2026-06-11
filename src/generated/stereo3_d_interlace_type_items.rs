@@ -20,7 +20,8 @@ pub enum Stereo3DInterlaceTypeItems {
     CheckerboardInterleaved,
 }
 impl Stereo3DInterlaceTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::RowInterleaved => "ROW_INTERLEAVED",
             Self::ColumnInterleaved => "COLUMN_INTERLEAVED",
@@ -28,16 +29,27 @@ impl Stereo3DInterlaceTypeItems {
         }
     }
 }
+impl std::fmt::Display for Stereo3DInterlaceTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for Stereo3DInterlaceTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ROW_INTERLEAVED" => Ok(Self::RowInterleaved),
+            "COLUMN_INTERLEAVED" => Ok(Self::ColumnInterleaved),
+            "CHECKERBOARD_INTERLEAVED" => Ok(Self::CheckerboardInterleaved),
+            _ => Err(PyValueError::new_err(format!("invalid Stereo3DInterlaceTypeItems: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for Stereo3DInterlaceTypeItems {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ROW_INTERLEAVED" => Ok(Self::RowInterleaved),
-            "COLUMN_INTERLEAVED" => Ok(Self::ColumnInterleaved),
-            "CHECKERBOARD_INTERLEAVED" => Ok(Self::CheckerboardInterleaved),
-            _ => Err(PyValueError::new_err(format!("invalid Stereo3DInterlaceTypeItems: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a Stereo3DInterlaceTypeItems {

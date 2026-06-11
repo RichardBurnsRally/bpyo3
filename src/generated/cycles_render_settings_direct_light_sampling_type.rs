@@ -23,7 +23,8 @@ pub enum CyclesRenderSettingsDirectLightSamplingType {
     NextEventEstimation,
 }
 impl CyclesRenderSettingsDirectLightSamplingType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::MultipleImportanceSampling => "MULTIPLE_IMPORTANCE_SAMPLING",
             Self::ForwardPathTracing => "FORWARD_PATH_TRACING",
@@ -31,16 +32,27 @@ impl CyclesRenderSettingsDirectLightSamplingType {
         }
     }
 }
+impl std::fmt::Display for CyclesRenderSettingsDirectLightSamplingType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CyclesRenderSettingsDirectLightSamplingType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "MULTIPLE_IMPORTANCE_SAMPLING" => Ok(Self::MultipleImportanceSampling),
+            "FORWARD_PATH_TRACING" => Ok(Self::ForwardPathTracing),
+            "NEXT_EVENT_ESTIMATION" => Ok(Self::NextEventEstimation),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsDirectLightSamplingType: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsDirectLightSamplingType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "MULTIPLE_IMPORTANCE_SAMPLING" => Ok(Self::MultipleImportanceSampling),
-            "FORWARD_PATH_TRACING" => Ok(Self::ForwardPathTracing),
-            "NEXT_EVENT_ESTIMATION" => Ok(Self::NextEventEstimation),
-            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsDirectLightSamplingType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CyclesRenderSettingsDirectLightSamplingType {

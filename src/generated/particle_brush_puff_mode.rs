@@ -21,10 +21,26 @@ pub enum ParticleBrushPuffMode {
     Sub,
 }
 impl ParticleBrushPuffMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Add => "ADD",
             Self::Sub => "SUB",
+        }
+    }
+}
+impl std::fmt::Display for ParticleBrushPuffMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ParticleBrushPuffMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ADD" => Ok(Self::Add),
+            "SUB" => Ok(Self::Sub),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleBrushPuffMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleBrushPuffMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ADD" => Ok(Self::Add),
-            "SUB" => Ok(Self::Sub),
-            _ => Err(PyValueError::new_err(format!("invalid ParticleBrushPuffMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ParticleBrushPuffMode {

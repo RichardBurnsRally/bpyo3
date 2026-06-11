@@ -21,10 +21,26 @@ pub enum SubdivisionBoundarySmoothItems {
     All,
 }
 impl SubdivisionBoundarySmoothItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::PreserveCorners => "PRESERVE_CORNERS",
             Self::All => "ALL",
+        }
+    }
+}
+impl std::fmt::Display for SubdivisionBoundarySmoothItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SubdivisionBoundarySmoothItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "PRESERVE_CORNERS" => Ok(Self::PreserveCorners),
+            "ALL" => Ok(Self::All),
+            _ => Err(PyValueError::new_err(format!("invalid SubdivisionBoundarySmoothItems: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SubdivisionBoundarySmoothItems {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "PRESERVE_CORNERS" => Ok(Self::PreserveCorners),
-            "ALL" => Ok(Self::All),
-            _ => Err(PyValueError::new_err(format!("invalid SubdivisionBoundarySmoothItems: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SubdivisionBoundarySmoothItems {

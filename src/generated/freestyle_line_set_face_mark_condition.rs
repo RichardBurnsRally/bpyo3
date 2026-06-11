@@ -21,10 +21,26 @@ pub enum FreestyleLineSetFaceMarkCondition {
     Both,
 }
 impl FreestyleLineSetFaceMarkCondition {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::One => "ONE",
             Self::Both => "BOTH",
+        }
+    }
+}
+impl std::fmt::Display for FreestyleLineSetFaceMarkCondition {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FreestyleLineSetFaceMarkCondition {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ONE" => Ok(Self::One),
+            "BOTH" => Ok(Self::Both),
+            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineSetFaceMarkCondition: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleLineSetFaceMarkCondition {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ONE" => Ok(Self::One),
-            "BOTH" => Ok(Self::Both),
-            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineSetFaceMarkCondition: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FreestyleLineSetFaceMarkCondition {

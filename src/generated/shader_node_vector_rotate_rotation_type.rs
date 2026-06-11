@@ -27,7 +27,8 @@ pub enum ShaderNodeVectorRotateRotationType {
     EulerXyz,
 }
 impl ShaderNodeVectorRotateRotationType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::AxisAngle => "AXIS_ANGLE",
             Self::XAxis => "X_AXIS",
@@ -37,18 +38,29 @@ impl ShaderNodeVectorRotateRotationType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeVectorRotateRotationType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ShaderNodeVectorRotateRotationType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ShaderNodeVectorRotateRotationType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "AXIS_ANGLE" => Ok(Self::AxisAngle),
             "X_AXIS" => Ok(Self::XAxis),
             "Y_AXIS" => Ok(Self::YAxis),
             "Z_AXIS" => Ok(Self::ZAxis),
             "EULER_XYZ" => Ok(Self::EulerXyz),
-            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeVectorRotateRotationType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeVectorRotateRotationType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeVectorRotateRotationType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ShaderNodeVectorRotateRotationType {

@@ -22,7 +22,7 @@ impl<'py> RetimingKeys<'py> {
     pub fn add(
         &self,
         timeline_frame: Option<i32>,
-    ) -> PyResult<(RetimingKey<'py>)>
+    ) -> PyResult<RetimingKey<'py>>
     {
         let py = self.bound().py();
         let args = (

@@ -28,7 +28,8 @@ pub enum BrushCurvesSculptBrushTypeItems {
     Slide,
 }
 impl BrushCurvesSculptBrushTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::SelectionPaint => "SELECTION_PAINT",
             Self::Add => "ADD",
@@ -44,11 +45,15 @@ impl BrushCurvesSculptBrushTypeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for BrushCurvesSculptBrushTypeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for BrushCurvesSculptBrushTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BrushCurvesSculptBrushTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "SELECTION_PAINT" => Ok(Self::SelectionPaint),
             "ADD" => Ok(Self::Add),
             "DELETE" => Ok(Self::Delete),
@@ -60,8 +65,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushCurvesSculptBrushTypeItems {
             "PUFF" => Ok(Self::Puff),
             "SMOOTH" => Ok(Self::Smooth),
             "SLIDE" => Ok(Self::Slide),
-            _ => Err(PyValueError::new_err(format!("invalid BrushCurvesSculptBrushTypeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid BrushCurvesSculptBrushTypeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for BrushCurvesSculptBrushTypeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BrushCurvesSculptBrushTypeItems {

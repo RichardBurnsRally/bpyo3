@@ -19,10 +19,26 @@ pub enum GizmoModalTweak {
     Snap,
 }
 impl GizmoModalTweak {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Precise => "PRECISE",
             Self::Snap => "SNAP",
+        }
+    }
+}
+impl std::fmt::Display for GizmoModalTweak {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GizmoModalTweak {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "PRECISE" => Ok(Self::Precise),
+            "SNAP" => Ok(Self::Snap),
+            _ => Err(PyValueError::new_err(format!("invalid GizmoModalTweak: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GizmoModalTweak {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "PRECISE" => Ok(Self::Precise),
-            "SNAP" => Ok(Self::Snap),
-            _ => Err(PyValueError::new_err(format!("invalid GizmoModalTweak: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GizmoModalTweak {

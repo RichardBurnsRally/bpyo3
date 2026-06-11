@@ -21,7 +21,7 @@ impl<'py> AOVs<'py> {
     /// add.
     pub fn add(
         &self,
-    ) -> PyResult<(AOV<'py>)>
+    ) -> PyResult<AOV<'py>>
     {
         let py = self.bound().py();
         let args = (

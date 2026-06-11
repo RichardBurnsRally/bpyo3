@@ -29,7 +29,8 @@ pub enum RegionAlignment {
     QuadSplit,
 }
 impl RegionAlignment {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::None => "NONE",
             Self::Top => "TOP",
@@ -43,11 +44,15 @@ impl RegionAlignment {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for RegionAlignment {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for RegionAlignment {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RegionAlignment {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "NONE" => Ok(Self::None),
             "TOP" => Ok(Self::Top),
             "BOTTOM" => Ok(Self::Bottom),
@@ -57,8 +62,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RegionAlignment {
             "VERTICAL_SPLIT" => Ok(Self::VerticalSplit),
             "FLOAT" => Ok(Self::Float),
             "QUAD_SPLIT" => Ok(Self::QuadSplit),
-            _ => Err(PyValueError::new_err(format!("invalid RegionAlignment: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid RegionAlignment: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for RegionAlignment {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RegionAlignment {

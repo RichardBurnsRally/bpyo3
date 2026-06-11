@@ -62,7 +62,7 @@ impl<'py> BlendDataMovieClips<'py> {
         &self,
         filepath: &str,
         check_existing: Option<bool>,
-    ) -> PyResult<(MovieClip<'py>)>
+    ) -> PyResult<MovieClip<'py>>
     {
         let py = self.bound().py();
         let args = (

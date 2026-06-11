@@ -426,7 +426,7 @@ impl<'py> Particle<'py> {
     pub fn uv_on_emitter(
         &self,
         modifier: &ParticleSystemModifier<'py>,
-    ) -> PyResult<([f32; 2])>
+    ) -> PyResult<[f32; 2]>
     {
         let py = self.bound().py();
         let args = (

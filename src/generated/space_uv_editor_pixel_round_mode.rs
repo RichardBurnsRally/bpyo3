@@ -23,7 +23,8 @@ pub enum SpaceUVEditorPixelRoundMode {
     Center,
 }
 impl SpaceUVEditorPixelRoundMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Disabled => "DISABLED",
             Self::Corner => "CORNER",
@@ -31,16 +32,27 @@ impl SpaceUVEditorPixelRoundMode {
         }
     }
 }
+impl std::fmt::Display for SpaceUVEditorPixelRoundMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SpaceUVEditorPixelRoundMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "DISABLED" => Ok(Self::Disabled),
+            "CORNER" => Ok(Self::Corner),
+            "CENTER" => Ok(Self::Center),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceUVEditorPixelRoundMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for SpaceUVEditorPixelRoundMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "DISABLED" => Ok(Self::Disabled),
-            "CORNER" => Ok(Self::Corner),
-            "CENTER" => Ok(Self::Center),
-            _ => Err(PyValueError::new_err(format!("invalid SpaceUVEditorPixelRoundMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SpaceUVEditorPixelRoundMode {

@@ -20,7 +20,8 @@ pub enum StudioLightsLoadType {
     Matcap,
 }
 impl StudioLightsLoadType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Studio => "STUDIO",
             Self::World => "WORLD",
@@ -28,16 +29,27 @@ impl StudioLightsLoadType {
         }
     }
 }
+impl std::fmt::Display for StudioLightsLoadType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for StudioLightsLoadType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "STUDIO" => Ok(Self::Studio),
+            "WORLD" => Ok(Self::World),
+            "MATCAP" => Ok(Self::Matcap),
+            _ => Err(PyValueError::new_err(format!("invalid StudioLightsLoadType: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for StudioLightsLoadType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "STUDIO" => Ok(Self::Studio),
-            "WORLD" => Ok(Self::World),
-            "MATCAP" => Ok(Self::Matcap),
-            _ => Err(PyValueError::new_err(format!("invalid StudioLightsLoadType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a StudioLightsLoadType {

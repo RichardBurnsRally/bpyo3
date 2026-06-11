@@ -19,10 +19,26 @@ pub enum ParticleSettingsType {
     Hair,
 }
 impl ParticleSettingsType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Emitter => "EMITTER",
             Self::Hair => "HAIR",
+        }
+    }
+}
+impl std::fmt::Display for ParticleSettingsType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ParticleSettingsType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "EMITTER" => Ok(Self::Emitter),
+            "HAIR" => Ok(Self::Hair),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsType: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "EMITTER" => Ok(Self::Emitter),
-            "HAIR" => Ok(Self::Hair),
-            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ParticleSettingsType {

@@ -44,7 +44,7 @@ impl<'py> UDIMTiles<'py> {
         &self,
         tile_number: i32,
         label: Option<&str>,
-    ) -> PyResult<(UDIMTile<'py>)>
+    ) -> PyResult<UDIMTile<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -61,7 +61,7 @@ impl<'py> UDIMTiles<'py> {
     pub fn get(
         &self,
         tile_number: i32,
-    ) -> PyResult<(UDIMTile<'py>)>
+    ) -> PyResult<UDIMTile<'py>>
     {
         let py = self.bound().py();
         let args = (

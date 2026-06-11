@@ -21,10 +21,26 @@ pub enum GeometryNodeMeshLineCountMode {
     Resolution,
 }
 impl GeometryNodeMeshLineCountMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Total => "TOTAL",
             Self::Resolution => "RESOLUTION",
+        }
+    }
+}
+impl std::fmt::Display for GeometryNodeMeshLineCountMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryNodeMeshLineCountMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "TOTAL" => Ok(Self::Total),
+            "RESOLUTION" => Ok(Self::Resolution),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeMeshLineCountMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeMeshLineCountMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "TOTAL" => Ok(Self::Total),
-            "RESOLUTION" => Ok(Self::Resolution),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeMeshLineCountMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeMeshLineCountMode {

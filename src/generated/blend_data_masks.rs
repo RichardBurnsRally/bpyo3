@@ -35,7 +35,7 @@ impl<'py> BlendDataMasks<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(Mask<'py>)>
+    ) -> PyResult<Mask<'py>>
     {
         let py = self.bound().py();
         let args = (

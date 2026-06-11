@@ -21,10 +21,26 @@ pub enum FunctionNodeRotateEulerRotationType {
     Euler,
 }
 impl FunctionNodeRotateEulerRotationType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::AxisAngle => "AXIS_ANGLE",
             Self::Euler => "EULER",
+        }
+    }
+}
+impl std::fmt::Display for FunctionNodeRotateEulerRotationType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FunctionNodeRotateEulerRotationType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "AXIS_ANGLE" => Ok(Self::AxisAngle),
+            "EULER" => Ok(Self::Euler),
+            _ => Err(PyValueError::new_err(format!("invalid FunctionNodeRotateEulerRotationType: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for FunctionNodeRotateEulerRotationType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "AXIS_ANGLE" => Ok(Self::AxisAngle),
-            "EULER" => Ok(Self::Euler),
-            _ => Err(PyValueError::new_err(format!("invalid FunctionNodeRotateEulerRotationType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FunctionNodeRotateEulerRotationType {

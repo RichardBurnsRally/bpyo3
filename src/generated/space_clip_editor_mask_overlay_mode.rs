@@ -21,10 +21,26 @@ pub enum SpaceClipEditorMaskOverlayMode {
     Combined,
 }
 impl SpaceClipEditorMaskOverlayMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Alphachannel => "ALPHACHANNEL",
             Self::Combined => "COMBINED",
+        }
+    }
+}
+impl std::fmt::Display for SpaceClipEditorMaskOverlayMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SpaceClipEditorMaskOverlayMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ALPHACHANNEL" => Ok(Self::Alphachannel),
+            "COMBINED" => Ok(Self::Combined),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceClipEditorMaskOverlayMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SpaceClipEditorMaskOverlayMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ALPHACHANNEL" => Ok(Self::Alphachannel),
-            "COMBINED" => Ok(Self::Combined),
-            _ => Err(PyValueError::new_err(format!("invalid SpaceClipEditorMaskOverlayMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SpaceClipEditorMaskOverlayMode {

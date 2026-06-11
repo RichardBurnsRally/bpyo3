@@ -21,7 +21,8 @@ pub enum FModifierNoiseBlendType {
     Multiply,
 }
 impl FModifierNoiseBlendType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Replace => "REPLACE",
             Self::Add => "ADD",
@@ -30,17 +31,28 @@ impl FModifierNoiseBlendType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for FModifierNoiseBlendType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for FModifierNoiseBlendType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FModifierNoiseBlendType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "REPLACE" => Ok(Self::Replace),
             "ADD" => Ok(Self::Add),
             "SUBTRACT" => Ok(Self::Subtract),
             "MULTIPLY" => Ok(Self::Multiply),
-            _ => Err(PyValueError::new_err(format!("invalid FModifierNoiseBlendType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid FModifierNoiseBlendType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for FModifierNoiseBlendType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FModifierNoiseBlendType {

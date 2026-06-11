@@ -21,10 +21,26 @@ pub enum MeshToVolumeModifierResolutionMode {
     VoxelSize,
 }
 impl MeshToVolumeModifierResolutionMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::VoxelAmount => "VOXEL_AMOUNT",
             Self::VoxelSize => "VOXEL_SIZE",
+        }
+    }
+}
+impl std::fmt::Display for MeshToVolumeModifierResolutionMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MeshToVolumeModifierResolutionMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "VOXEL_AMOUNT" => Ok(Self::VoxelAmount),
+            "VOXEL_SIZE" => Ok(Self::VoxelSize),
+            _ => Err(PyValueError::new_err(format!("invalid MeshToVolumeModifierResolutionMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MeshToVolumeModifierResolutionMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "VOXEL_AMOUNT" => Ok(Self::VoxelAmount),
-            "VOXEL_SIZE" => Ok(Self::VoxelSize),
-            _ => Err(PyValueError::new_err(format!("invalid MeshToVolumeModifierResolutionMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MeshToVolumeModifierResolutionMode {

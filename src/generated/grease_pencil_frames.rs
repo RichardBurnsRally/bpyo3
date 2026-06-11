@@ -22,7 +22,7 @@ impl<'py> GreasePencilFrames<'py> {
     pub fn new(
         &self,
         frame_number: i32,
-    ) -> PyResult<(GreasePencilFrame<'py>)>
+    ) -> PyResult<GreasePencilFrame<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -50,7 +50,7 @@ impl<'py> GreasePencilFrames<'py> {
         from_frame_number: i32,
         to_frame_number: i32,
         instance_drawing: Option<bool>,
-    ) -> PyResult<(GreasePencilFrame<'py>)>
+    ) -> PyResult<GreasePencilFrame<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -69,7 +69,7 @@ impl<'py> GreasePencilFrames<'py> {
         &self,
         from_frame_number: i32,
         to_frame_number: i32,
-    ) -> PyResult<(GreasePencilFrame<'py>)>
+    ) -> PyResult<GreasePencilFrame<'py>>
     {
         let py = self.bound().py();
         let args = (

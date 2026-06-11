@@ -34,7 +34,7 @@ impl<'py> KeyMapItems<'py> {
         direction: Option<EventDirectionItems>,
         repeat: Option<bool>,
         head: Option<bool>,
-    ) -> PyResult<(KeyMapItem<'py>)>
+    ) -> PyResult<KeyMapItem<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -91,7 +91,7 @@ impl<'py> KeyMapItems<'py> {
         key_modifier: Option<EventTypeItems>,
         direction: Option<EventDirectionItems>,
         repeat: Option<bool>,
-    ) -> PyResult<(KeyMapItem<'py>)>
+    ) -> PyResult<KeyMapItem<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -135,7 +135,7 @@ impl<'py> KeyMapItems<'py> {
         &self,
         item: &KeyMapItem<'py>,
         head: Option<bool>,
-    ) -> PyResult<(KeyMapItem<'py>)>
+    ) -> PyResult<KeyMapItem<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -165,7 +165,7 @@ impl<'py> KeyMapItems<'py> {
     pub fn from_id(
         &self,
         id: i32,
-    ) -> PyResult<(KeyMapItem<'py>)>
+    ) -> PyResult<KeyMapItem<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -181,7 +181,7 @@ impl<'py> KeyMapItems<'py> {
         properties: Option<&OperatorProperties<'py>>,
         include: Option<HashSet<EventTypeMaskItems>>,
         exclude: Option<HashSet<EventTypeMaskItems>>,
-    ) -> PyResult<(KeyMapItem<'py>)>
+    ) -> PyResult<KeyMapItem<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -205,7 +205,7 @@ impl<'py> KeyMapItems<'py> {
         &self,
         keymap: &KeyMap<'py>,
         item: &KeyMapItem<'py>,
-    ) -> PyResult<(KeyMapItem<'py>)>
+    ) -> PyResult<KeyMapItem<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -219,7 +219,7 @@ impl<'py> KeyMapItems<'py> {
     pub fn match_event(
         &self,
         event: &Event<'py>,
-    ) -> PyResult<(KeyMapItem<'py>)>
+    ) -> PyResult<KeyMapItem<'py>>
     {
         let py = self.bound().py();
         let args = (

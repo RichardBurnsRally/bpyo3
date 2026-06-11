@@ -19,10 +19,26 @@ pub enum ImageFormatSettingsColorManagement {
     Override,
 }
 impl ImageFormatSettingsColorManagement {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::FollowScene => "FOLLOW_SCENE",
             Self::Override => "OVERRIDE",
+        }
+    }
+}
+impl std::fmt::Display for ImageFormatSettingsColorManagement {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ImageFormatSettingsColorManagement {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "FOLLOW_SCENE" => Ok(Self::FollowScene),
+            "OVERRIDE" => Ok(Self::Override),
+            _ => Err(PyValueError::new_err(format!("invalid ImageFormatSettingsColorManagement: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ImageFormatSettingsColorManagement {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "FOLLOW_SCENE" => Ok(Self::FollowScene),
-            "OVERRIDE" => Ok(Self::Override),
-            _ => Err(PyValueError::new_err(format!("invalid ImageFormatSettingsColorManagement: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ImageFormatSettingsColorManagement {

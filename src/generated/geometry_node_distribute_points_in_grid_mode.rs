@@ -21,10 +21,26 @@ pub enum GeometryNodeDistributePointsInGridMode {
     DensityGrid,
 }
 impl GeometryNodeDistributePointsInGridMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::DensityRandom => "DENSITY_RANDOM",
             Self::DensityGrid => "DENSITY_GRID",
+        }
+    }
+}
+impl std::fmt::Display for GeometryNodeDistributePointsInGridMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryNodeDistributePointsInGridMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "DENSITY_RANDOM" => Ok(Self::DensityRandom),
+            "DENSITY_GRID" => Ok(Self::DensityGrid),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeDistributePointsInGridMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeDistributePointsInGridMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "DENSITY_RANDOM" => Ok(Self::DensityRandom),
-            "DENSITY_GRID" => Ok(Self::DensityGrid),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeDistributePointsInGridMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeDistributePointsInGridMode {

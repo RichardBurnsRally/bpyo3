@@ -22,7 +22,7 @@ impl<'py> Lightgroups<'py> {
     pub fn add(
         &self,
         name: Option<&str>,
-    ) -> PyResult<(Lightgroup<'py>)>
+    ) -> PyResult<Lightgroup<'py>>
     {
         let py = self.bound().py();
         let args = (

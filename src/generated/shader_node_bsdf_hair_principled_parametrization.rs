@@ -23,7 +23,8 @@ pub enum ShaderNodeBsdfHairPrincipledParametrization {
     Color,
 }
 impl ShaderNodeBsdfHairPrincipledParametrization {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Absorption => "ABSORPTION",
             Self::Melanin => "MELANIN",
@@ -31,16 +32,27 @@ impl ShaderNodeBsdfHairPrincipledParametrization {
         }
     }
 }
+impl std::fmt::Display for ShaderNodeBsdfHairPrincipledParametrization {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ShaderNodeBsdfHairPrincipledParametrization {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ABSORPTION" => Ok(Self::Absorption),
+            "MELANIN" => Ok(Self::Melanin),
+            "COLOR" => Ok(Self::Color),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeBsdfHairPrincipledParametrization: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeBsdfHairPrincipledParametrization {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ABSORPTION" => Ok(Self::Absorption),
-            "MELANIN" => Ok(Self::Melanin),
-            "COLOR" => Ok(Self::Color),
-            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeBsdfHairPrincipledParametrization: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ShaderNodeBsdfHairPrincipledParametrization {

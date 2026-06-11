@@ -23,7 +23,8 @@ pub enum DriverTargetTransformSpace {
     LocalSpace,
 }
 impl DriverTargetTransformSpace {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::WorldSpace => "WORLD_SPACE",
             Self::TransformSpace => "TRANSFORM_SPACE",
@@ -31,16 +32,27 @@ impl DriverTargetTransformSpace {
         }
     }
 }
+impl std::fmt::Display for DriverTargetTransformSpace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for DriverTargetTransformSpace {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "WORLD_SPACE" => Ok(Self::WorldSpace),
+            "TRANSFORM_SPACE" => Ok(Self::TransformSpace),
+            "LOCAL_SPACE" => Ok(Self::LocalSpace),
+            _ => Err(PyValueError::new_err(format!("invalid DriverTargetTransformSpace: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for DriverTargetTransformSpace {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "WORLD_SPACE" => Ok(Self::WorldSpace),
-            "TRANSFORM_SPACE" => Ok(Self::TransformSpace),
-            "LOCAL_SPACE" => Ok(Self::LocalSpace),
-            _ => Err(PyValueError::new_err(format!("invalid DriverTargetTransformSpace: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a DriverTargetTransformSpace {

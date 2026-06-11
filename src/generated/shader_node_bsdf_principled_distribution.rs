@@ -20,10 +20,26 @@ pub enum ShaderNodeBsdfPrincipledDistribution {
     MultiGgx,
 }
 impl ShaderNodeBsdfPrincipledDistribution {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Ggx => "GGX",
             Self::MultiGgx => "MULTI_GGX",
+        }
+    }
+}
+impl std::fmt::Display for ShaderNodeBsdfPrincipledDistribution {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ShaderNodeBsdfPrincipledDistribution {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "GGX" => Ok(Self::Ggx),
+            "MULTI_GGX" => Ok(Self::MultiGgx),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeBsdfPrincipledDistribution: '{s}'"))),
         }
     }
 }
@@ -31,11 +47,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeBsdfPrincipledDistribution {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "GGX" => Ok(Self::Ggx),
-            "MULTI_GGX" => Ok(Self::MultiGgx),
-            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeBsdfPrincipledDistribution: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ShaderNodeBsdfPrincipledDistribution {

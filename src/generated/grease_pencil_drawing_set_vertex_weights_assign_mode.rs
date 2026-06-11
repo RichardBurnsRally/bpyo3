@@ -23,7 +23,8 @@ pub enum GreasePencilDrawingSetVertexWeightsAssignMode {
     Subtract,
 }
 impl GreasePencilDrawingSetVertexWeightsAssignMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Replace => "REPLACE",
             Self::Add => "ADD",
@@ -31,16 +32,27 @@ impl GreasePencilDrawingSetVertexWeightsAssignMode {
         }
     }
 }
+impl std::fmt::Display for GreasePencilDrawingSetVertexWeightsAssignMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GreasePencilDrawingSetVertexWeightsAssignMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "REPLACE" => Ok(Self::Replace),
+            "ADD" => Ok(Self::Add),
+            "SUBTRACT" => Ok(Self::Subtract),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilDrawingSetVertexWeightsAssignMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilDrawingSetVertexWeightsAssignMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "REPLACE" => Ok(Self::Replace),
-            "ADD" => Ok(Self::Add),
-            "SUBTRACT" => Ok(Self::Subtract),
-            _ => Err(PyValueError::new_err(format!("invalid GreasePencilDrawingSetVertexWeightsAssignMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GreasePencilDrawingSetVertexWeightsAssignMode {

@@ -23,7 +23,8 @@ pub enum ImageColorModeItems {
     Rgba,
 }
 impl ImageColorModeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Bw => "BW",
             Self::Rgb => "RGB",
@@ -31,16 +32,27 @@ impl ImageColorModeItems {
         }
     }
 }
+impl std::fmt::Display for ImageColorModeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ImageColorModeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "BW" => Ok(Self::Bw),
+            "RGB" => Ok(Self::Rgb),
+            "RGBA" => Ok(Self::Rgba),
+            _ => Err(PyValueError::new_err(format!("invalid ImageColorModeItems: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for ImageColorModeItems {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "BW" => Ok(Self::Bw),
-            "RGB" => Ok(Self::Rgb),
-            "RGBA" => Ok(Self::Rgba),
-            _ => Err(PyValueError::new_err(format!("invalid ImageColorModeItems: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ImageColorModeItems {

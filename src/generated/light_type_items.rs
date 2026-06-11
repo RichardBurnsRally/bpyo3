@@ -25,7 +25,8 @@ pub enum LightTypeItems {
     Area,
 }
 impl LightTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Point => "POINT",
             Self::Sun => "SUN",
@@ -34,17 +35,28 @@ impl LightTypeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for LightTypeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for LightTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for LightTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "POINT" => Ok(Self::Point),
             "SUN" => Ok(Self::Sun),
             "SPOT" => Ok(Self::Spot),
             "AREA" => Ok(Self::Area),
-            _ => Err(PyValueError::new_err(format!("invalid LightTypeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid LightTypeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for LightTypeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a LightTypeItems {

@@ -22,7 +22,7 @@ impl<'py> BlendDataLights<'py> {
     pub fn new<A>(
         &self,
         name: &str,
-    ) -> PyResult<(A)>
+    ) -> PyResult<A>
     where
         A: IsLight<'py> + IntoItems<LightTypeItems>,
     {

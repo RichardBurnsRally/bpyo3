@@ -23,7 +23,8 @@ pub enum CyclesPreferencesMetalrt {
     Auto,
 }
 impl CyclesPreferencesMetalrt {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Off => "OFF",
             Self::On => "ON",
@@ -31,16 +32,27 @@ impl CyclesPreferencesMetalrt {
         }
     }
 }
+impl std::fmt::Display for CyclesPreferencesMetalrt {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CyclesPreferencesMetalrt {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "OFF" => Ok(Self::Off),
+            "ON" => Ok(Self::On),
+            "AUTO" => Ok(Self::Auto),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesPreferencesMetalrt: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for CyclesPreferencesMetalrt {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "OFF" => Ok(Self::Off),
-            "ON" => Ok(Self::On),
-            "AUTO" => Ok(Self::Auto),
-            _ => Err(PyValueError::new_err(format!("invalid CyclesPreferencesMetalrt: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CyclesPreferencesMetalrt {

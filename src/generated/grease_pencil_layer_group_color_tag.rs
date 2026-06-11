@@ -26,7 +26,8 @@ pub enum GreasePencilLayerGroupColorTag {
     Color8,
 }
 impl GreasePencilLayerGroupColorTag {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::None => "NONE",
             Self::Color1 => "COLOR1",
@@ -40,11 +41,15 @@ impl GreasePencilLayerGroupColorTag {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilLayerGroupColorTag {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for GreasePencilLayerGroupColorTag {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GreasePencilLayerGroupColorTag {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "NONE" => Ok(Self::None),
             "COLOR1" => Ok(Self::Color1),
             "COLOR2" => Ok(Self::Color2),
@@ -54,8 +59,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilLayerGroupColorTag {
             "COLOR6" => Ok(Self::Color6),
             "COLOR7" => Ok(Self::Color7),
             "COLOR8" => Ok(Self::Color8),
-            _ => Err(PyValueError::new_err(format!("invalid GreasePencilLayerGroupColorTag: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilLayerGroupColorTag: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilLayerGroupColorTag {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GreasePencilLayerGroupColorTag {

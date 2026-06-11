@@ -22,7 +22,7 @@ impl<'py> BlendDataLattices<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(Lattice<'py>)>
+    ) -> PyResult<Lattice<'py>>
     {
         let py = self.bound().py();
         let args = (

@@ -21,10 +21,26 @@ pub enum ShaderNodeTexWaveWaveType {
     Rings,
 }
 impl ShaderNodeTexWaveWaveType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Bands => "BANDS",
             Self::Rings => "RINGS",
+        }
+    }
+}
+impl std::fmt::Display for ShaderNodeTexWaveWaveType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ShaderNodeTexWaveWaveType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "BANDS" => Ok(Self::Bands),
+            "RINGS" => Ok(Self::Rings),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTexWaveWaveType: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTexWaveWaveType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "BANDS" => Ok(Self::Bands),
-            "RINGS" => Ok(Self::Rings),
-            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTexWaveWaveType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ShaderNodeTexWaveWaveType {

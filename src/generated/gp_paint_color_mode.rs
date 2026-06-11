@@ -21,10 +21,26 @@ pub enum GpPaintColorMode {
     Vertexcolor,
 }
 impl GpPaintColorMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Material => "MATERIAL",
             Self::Vertexcolor => "VERTEXCOLOR",
+        }
+    }
+}
+impl std::fmt::Display for GpPaintColorMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GpPaintColorMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "MATERIAL" => Ok(Self::Material),
+            "VERTEXCOLOR" => Ok(Self::Vertexcolor),
+            _ => Err(PyValueError::new_err(format!("invalid GpPaintColorMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GpPaintColorMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "MATERIAL" => Ok(Self::Material),
-            "VERTEXCOLOR" => Ok(Self::Vertexcolor),
-            _ => Err(PyValueError::new_err(format!("invalid GpPaintColorMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GpPaintColorMode {

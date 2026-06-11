@@ -25,7 +25,8 @@ pub enum XrActionMapItemHapticMode {
     Repeat,
 }
 impl XrActionMapItemHapticMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Press => "PRESS",
             Self::Release => "RELEASE",
@@ -34,17 +35,28 @@ impl XrActionMapItemHapticMode {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for XrActionMapItemHapticMode {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for XrActionMapItemHapticMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for XrActionMapItemHapticMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "PRESS" => Ok(Self::Press),
             "RELEASE" => Ok(Self::Release),
             "PRESS_RELEASE" => Ok(Self::PressRelease),
             "REPEAT" => Ok(Self::Repeat),
-            _ => Err(PyValueError::new_err(format!("invalid XrActionMapItemHapticMode: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid XrActionMapItemHapticMode: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for XrActionMapItemHapticMode {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a XrActionMapItemHapticMode {

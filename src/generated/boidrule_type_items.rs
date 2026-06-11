@@ -33,7 +33,8 @@ pub enum BoidruleTypeItems {
     Fight,
 }
 impl BoidruleTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Goal => "GOAL",
             Self::Avoid => "AVOID",
@@ -46,11 +47,15 @@ impl BoidruleTypeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for BoidruleTypeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for BoidruleTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BoidruleTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "GOAL" => Ok(Self::Goal),
             "AVOID" => Ok(Self::Avoid),
             "AVOID_COLLISION" => Ok(Self::AvoidCollision),
@@ -59,8 +64,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BoidruleTypeItems {
             "FOLLOW_LEADER" => Ok(Self::FollowLeader),
             "AVERAGE_SPEED" => Ok(Self::AverageSpeed),
             "FIGHT" => Ok(Self::Fight),
-            _ => Err(PyValueError::new_err(format!("invalid BoidruleTypeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid BoidruleTypeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for BoidruleTypeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BoidruleTypeItems {

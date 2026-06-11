@@ -22,7 +22,7 @@ impl<'py> StripElements<'py> {
     pub fn append(
         &self,
         filename: &str,
-    ) -> PyResult<(StripElement<'py>)>
+    ) -> PyResult<StripElement<'py>>
     {
         let py = self.bound().py();
         let args = (

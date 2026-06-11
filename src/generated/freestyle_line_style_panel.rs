@@ -29,7 +29,8 @@ pub enum FreestyleLineStylePanel {
     Texture,
 }
 impl FreestyleLineStylePanel {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Strokes => "STROKES",
             Self::Color => "COLOR",
@@ -40,19 +41,30 @@ impl FreestyleLineStylePanel {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleLineStylePanel {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for FreestyleLineStylePanel {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FreestyleLineStylePanel {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "STROKES" => Ok(Self::Strokes),
             "COLOR" => Ok(Self::Color),
             "ALPHA" => Ok(Self::Alpha),
             "THICKNESS" => Ok(Self::Thickness),
             "GEOMETRY" => Ok(Self::Geometry),
             "TEXTURE" => Ok(Self::Texture),
-            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineStylePanel: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid FreestyleLineStylePanel: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for FreestyleLineStylePanel {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FreestyleLineStylePanel {

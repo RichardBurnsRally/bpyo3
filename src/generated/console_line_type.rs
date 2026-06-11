@@ -21,7 +21,8 @@ pub enum ConsoleLineType {
     Error,
 }
 impl ConsoleLineType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Output => "OUTPUT",
             Self::Input => "INPUT",
@@ -30,17 +31,28 @@ impl ConsoleLineType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ConsoleLineType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ConsoleLineType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ConsoleLineType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "OUTPUT" => Ok(Self::Output),
             "INPUT" => Ok(Self::Input),
             "INFO" => Ok(Self::Info),
             "ERROR" => Ok(Self::Error),
-            _ => Err(PyValueError::new_err(format!("invalid ConsoleLineType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ConsoleLineType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ConsoleLineType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ConsoleLineType {

@@ -25,7 +25,8 @@ pub enum GreasePencilSimplifyModifierMode {
     Merge,
 }
 impl GreasePencilSimplifyModifierMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Fixed => "FIXED",
             Self::Adaptive => "ADAPTIVE",
@@ -34,17 +35,28 @@ impl GreasePencilSimplifyModifierMode {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilSimplifyModifierMode {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for GreasePencilSimplifyModifierMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GreasePencilSimplifyModifierMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "FIXED" => Ok(Self::Fixed),
             "ADAPTIVE" => Ok(Self::Adaptive),
             "SAMPLE" => Ok(Self::Sample),
             "MERGE" => Ok(Self::Merge),
-            _ => Err(PyValueError::new_err(format!("invalid GreasePencilSimplifyModifierMode: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilSimplifyModifierMode: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilSimplifyModifierMode {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GreasePencilSimplifyModifierMode {

@@ -21,7 +21,8 @@ pub enum DynamicPaintSurfaceInitColorType {
     VertexColor,
 }
 impl DynamicPaintSurfaceInitColorType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::None => "NONE",
             Self::Color => "COLOR",
@@ -30,17 +31,28 @@ impl DynamicPaintSurfaceInitColorType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for DynamicPaintSurfaceInitColorType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for DynamicPaintSurfaceInitColorType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for DynamicPaintSurfaceInitColorType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "NONE" => Ok(Self::None),
             "COLOR" => Ok(Self::Color),
             "TEXTURE" => Ok(Self::Texture),
             "VERTEX_COLOR" => Ok(Self::VertexColor),
-            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintSurfaceInitColorType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid DynamicPaintSurfaceInitColorType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for DynamicPaintSurfaceInitColorType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a DynamicPaintSurfaceInitColorType {

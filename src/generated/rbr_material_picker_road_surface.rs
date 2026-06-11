@@ -21,7 +21,8 @@ pub enum RBRMaterialPickerRoadSurface {
     Cobble,
 }
 impl RBRMaterialPickerRoadSurface {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Tarmac => "TARMAC",
             Self::Gravel => "GRAVEL",
@@ -30,17 +31,28 @@ impl RBRMaterialPickerRoadSurface {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerRoadSurface {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for RBRMaterialPickerRoadSurface {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RBRMaterialPickerRoadSurface {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "TARMAC" => Ok(Self::Tarmac),
             "GRAVEL" => Ok(Self::Gravel),
             "SNOW" => Ok(Self::Snow),
             "COBBLE" => Ok(Self::Cobble),
-            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerRoadSurface: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerRoadSurface: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerRoadSurface {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RBRMaterialPickerRoadSurface {

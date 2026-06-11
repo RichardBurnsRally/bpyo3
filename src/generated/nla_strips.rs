@@ -24,7 +24,7 @@ impl<'py> NlaStrips<'py> {
         name: &str,
         start: i32,
         action: &Action<'py>,
-    ) -> PyResult<(NlaStrip<'py>)>
+    ) -> PyResult<NlaStrip<'py>>
     {
         let py = self.bound().py();
         let args = (

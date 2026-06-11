@@ -35,7 +35,7 @@ impl<'py> BlendDataAnnotations<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(Annotation<'py>)>
+    ) -> PyResult<Annotation<'py>>
     {
         let py = self.bound().py();
         let args = (

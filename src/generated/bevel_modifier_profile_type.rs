@@ -21,10 +21,26 @@ pub enum BevelModifierProfileType {
     Custom,
 }
 impl BevelModifierProfileType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Superellipse => "SUPERELLIPSE",
             Self::Custom => "CUSTOM",
+        }
+    }
+}
+impl std::fmt::Display for BevelModifierProfileType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BevelModifierProfileType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "SUPERELLIPSE" => Ok(Self::Superellipse),
+            "CUSTOM" => Ok(Self::Custom),
+            _ => Err(PyValueError::new_err(format!("invalid BevelModifierProfileType: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BevelModifierProfileType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "SUPERELLIPSE" => Ok(Self::Superellipse),
-            "CUSTOM" => Ok(Self::Custom),
-            _ => Err(PyValueError::new_err(format!("invalid BevelModifierProfileType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BevelModifierProfileType {

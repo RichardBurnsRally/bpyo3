@@ -21,10 +21,26 @@ pub enum TextIndentation {
     Spaces,
 }
 impl TextIndentation {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Tabs => "TABS",
             Self::Spaces => "SPACES",
+        }
+    }
+}
+impl std::fmt::Display for TextIndentation {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for TextIndentation {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "TABS" => Ok(Self::Tabs),
+            "SPACES" => Ok(Self::Spaces),
+            _ => Err(PyValueError::new_err(format!("invalid TextIndentation: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for TextIndentation {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "TABS" => Ok(Self::Tabs),
-            "SPACES" => Ok(Self::Spaces),
-            _ => Err(PyValueError::new_err(format!("invalid TextIndentation: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a TextIndentation {

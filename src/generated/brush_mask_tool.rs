@@ -19,10 +19,26 @@ pub enum BrushMaskTool {
     Smooth,
 }
 impl BrushMaskTool {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Draw => "DRAW",
             Self::Smooth => "SMOOTH",
+        }
+    }
+}
+impl std::fmt::Display for BrushMaskTool {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BrushMaskTool {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "DRAW" => Ok(Self::Draw),
+            "SMOOTH" => Ok(Self::Smooth),
+            _ => Err(PyValueError::new_err(format!("invalid BrushMaskTool: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushMaskTool {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "DRAW" => Ok(Self::Draw),
-            "SMOOTH" => Ok(Self::Smooth),
-            _ => Err(PyValueError::new_err(format!("invalid BrushMaskTool: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BrushMaskTool {

@@ -21,10 +21,26 @@ pub enum RigidBodyConstraintSpringType {
     Spring2,
 }
 impl RigidBodyConstraintSpringType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Spring1 => "SPRING1",
             Self::Spring2 => "SPRING2",
+        }
+    }
+}
+impl std::fmt::Display for RigidBodyConstraintSpringType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RigidBodyConstraintSpringType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "SPRING1" => Ok(Self::Spring1),
+            "SPRING2" => Ok(Self::Spring2),
+            _ => Err(PyValueError::new_err(format!("invalid RigidBodyConstraintSpringType: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RigidBodyConstraintSpringType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "SPRING1" => Ok(Self::Spring1),
-            "SPRING2" => Ok(Self::Spring2),
-            _ => Err(PyValueError::new_err(format!("invalid RigidBodyConstraintSpringType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RigidBodyConstraintSpringType {

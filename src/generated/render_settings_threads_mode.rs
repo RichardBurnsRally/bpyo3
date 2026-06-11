@@ -21,10 +21,26 @@ pub enum RenderSettingsThreadsMode {
     Fixed,
 }
 impl RenderSettingsThreadsMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Auto => "AUTO",
             Self::Fixed => "FIXED",
+        }
+    }
+}
+impl std::fmt::Display for RenderSettingsThreadsMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RenderSettingsThreadsMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "AUTO" => Ok(Self::Auto),
+            "FIXED" => Ok(Self::Fixed),
+            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsThreadsMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RenderSettingsThreadsMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "AUTO" => Ok(Self::Auto),
-            "FIXED" => Ok(Self::Fixed),
-            _ => Err(PyValueError::new_err(format!("invalid RenderSettingsThreadsMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RenderSettingsThreadsMode {

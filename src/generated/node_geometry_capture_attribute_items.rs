@@ -23,7 +23,7 @@ impl<'py> NodeGeometryCaptureAttributeItems<'py> {
         &self,
         socket_type: NodeSocketDataTypeItems,
         name: &str,
-    ) -> PyResult<(NodeGeometryCaptureAttributeItem<'py>)>
+    ) -> PyResult<NodeGeometryCaptureAttributeItem<'py>>
     {
         let py = self.bound().py();
         let args = (

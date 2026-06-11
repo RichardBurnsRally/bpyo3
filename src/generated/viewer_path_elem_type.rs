@@ -25,7 +25,8 @@ pub enum ViewerPathElemType {
     EvaluateClosure,
 }
 impl ViewerPathElemType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Id => "ID",
             Self::Modifier => "MODIFIER",
@@ -38,11 +39,15 @@ impl ViewerPathElemType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ViewerPathElemType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ViewerPathElemType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ViewerPathElemType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "ID" => Ok(Self::Id),
             "MODIFIER" => Ok(Self::Modifier),
             "GROUP_NODE" => Ok(Self::GroupNode),
@@ -51,8 +56,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ViewerPathElemType {
             "REPEAT_ZONE" => Ok(Self::RepeatZone),
             "FOREACH_GEOMETRY_ELEMENT_ZONE" => Ok(Self::ForeachGeometryElementZone),
             "EVALUATE_CLOSURE" => Ok(Self::EvaluateClosure),
-            _ => Err(PyValueError::new_err(format!("invalid ViewerPathElemType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ViewerPathElemType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ViewerPathElemType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ViewerPathElemType {

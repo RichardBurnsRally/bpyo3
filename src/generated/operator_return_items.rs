@@ -27,7 +27,8 @@ pub enum OperatorReturnItems {
     Interface,
 }
 impl OperatorReturnItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::RunningModal => "RUNNING_MODAL",
             Self::Cancelled => "CANCELLED",
@@ -37,18 +38,29 @@ impl OperatorReturnItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for OperatorReturnItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for OperatorReturnItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for OperatorReturnItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "RUNNING_MODAL" => Ok(Self::RunningModal),
             "CANCELLED" => Ok(Self::Cancelled),
             "FINISHED" => Ok(Self::Finished),
             "PASS_THROUGH" => Ok(Self::PassThrough),
             "INTERFACE" => Ok(Self::Interface),
-            _ => Err(PyValueError::new_err(format!("invalid OperatorReturnItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid OperatorReturnItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for OperatorReturnItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a OperatorReturnItems {

@@ -25,7 +25,8 @@ pub enum ParticleSettingsTextureSlotMapping {
     Sphere,
 }
 impl ParticleSettingsTextureSlotMapping {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Flat => "FLAT",
             Self::Cube => "CUBE",
@@ -34,17 +35,28 @@ impl ParticleSettingsTextureSlotMapping {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsTextureSlotMapping {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ParticleSettingsTextureSlotMapping {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ParticleSettingsTextureSlotMapping {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "FLAT" => Ok(Self::Flat),
             "CUBE" => Ok(Self::Cube),
             "TUBE" => Ok(Self::Tube),
             "SPHERE" => Ok(Self::Sphere),
-            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsTextureSlotMapping: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsTextureSlotMapping: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsTextureSlotMapping {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ParticleSettingsTextureSlotMapping {

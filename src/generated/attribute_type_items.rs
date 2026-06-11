@@ -43,7 +43,8 @@ pub enum AttributeTypeItems {
     ByteColor,
 }
 impl AttributeTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Float => "FLOAT",
             Self::Int => "INT",
@@ -61,11 +62,15 @@ impl AttributeTypeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for AttributeTypeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for AttributeTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for AttributeTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "FLOAT" => Ok(Self::Float),
             "INT" => Ok(Self::Int),
             "BOOLEAN" => Ok(Self::Boolean),
@@ -79,8 +84,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for AttributeTypeItems {
             "INT32_2D" => Ok(Self::Int322D),
             "FLOAT2" => Ok(Self::Float2),
             "BYTE_COLOR" => Ok(Self::ByteColor),
-            _ => Err(PyValueError::new_err(format!("invalid AttributeTypeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid AttributeTypeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for AttributeTypeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a AttributeTypeItems {

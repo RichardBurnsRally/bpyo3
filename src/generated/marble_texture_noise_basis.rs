@@ -37,7 +37,8 @@ pub enum MarbleTextureNoiseBasis {
     CellNoise,
 }
 impl MarbleTextureNoiseBasis {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::BlenderOriginal => "BLENDER_ORIGINAL",
             Self::OriginalPerlin => "ORIGINAL_PERLIN",
@@ -52,11 +53,15 @@ impl MarbleTextureNoiseBasis {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for MarbleTextureNoiseBasis {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for MarbleTextureNoiseBasis {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MarbleTextureNoiseBasis {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "BLENDER_ORIGINAL" => Ok(Self::BlenderOriginal),
             "ORIGINAL_PERLIN" => Ok(Self::OriginalPerlin),
             "IMPROVED_PERLIN" => Ok(Self::ImprovedPerlin),
@@ -67,8 +72,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MarbleTextureNoiseBasis {
             "VORONOI_F2_F1" => Ok(Self::VoronoiF2F1),
             "VORONOI_CRACKLE" => Ok(Self::VoronoiCrackle),
             "CELL_NOISE" => Ok(Self::CellNoise),
-            _ => Err(PyValueError::new_err(format!("invalid MarbleTextureNoiseBasis: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid MarbleTextureNoiseBasis: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for MarbleTextureNoiseBasis {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MarbleTextureNoiseBasis {

@@ -21,10 +21,26 @@ pub enum VolumeDisplayWireframeDetail {
     Fine,
 }
 impl VolumeDisplayWireframeDetail {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Coarse => "COARSE",
             Self::Fine => "FINE",
+        }
+    }
+}
+impl std::fmt::Display for VolumeDisplayWireframeDetail {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for VolumeDisplayWireframeDetail {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "COARSE" => Ok(Self::Coarse),
+            "FINE" => Ok(Self::Fine),
+            _ => Err(PyValueError::new_err(format!("invalid VolumeDisplayWireframeDetail: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VolumeDisplayWireframeDetail {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "COARSE" => Ok(Self::Coarse),
-            "FINE" => Ok(Self::Fine),
-            _ => Err(PyValueError::new_err(format!("invalid VolumeDisplayWireframeDetail: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a VolumeDisplayWireframeDetail {

@@ -23,7 +23,7 @@ impl<'py> BlendDataFonts<'py> {
         &self,
         filepath: &str,
         check_existing: Option<bool>,
-    ) -> PyResult<(VectorFont<'py>)>
+    ) -> PyResult<VectorFont<'py>>
     {
         let py = self.bound().py();
         let args = (

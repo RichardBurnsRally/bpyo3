@@ -33,7 +33,8 @@ pub enum ProportionalFalloffItems {
     Random,
 }
 impl ProportionalFalloffItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Smooth => "SMOOTH",
             Self::Sphere => "SPHERE",
@@ -46,11 +47,15 @@ impl ProportionalFalloffItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ProportionalFalloffItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ProportionalFalloffItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ProportionalFalloffItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "SMOOTH" => Ok(Self::Smooth),
             "SPHERE" => Ok(Self::Sphere),
             "ROOT" => Ok(Self::Root),
@@ -59,8 +64,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ProportionalFalloffItems {
             "LINEAR" => Ok(Self::Linear),
             "CONSTANT" => Ok(Self::Constant),
             "RANDOM" => Ok(Self::Random),
-            _ => Err(PyValueError::new_err(format!("invalid ProportionalFalloffItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ProportionalFalloffItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ProportionalFalloffItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ProportionalFalloffItems {

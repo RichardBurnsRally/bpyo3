@@ -23,7 +23,8 @@ pub enum ToolSettingsVertexGroupSubset {
     OtherDeform,
 }
 impl ToolSettingsVertexGroupSubset {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::All => "ALL",
             Self::BoneDeform => "BONE_DEFORM",
@@ -31,16 +32,27 @@ impl ToolSettingsVertexGroupSubset {
         }
     }
 }
+impl std::fmt::Display for ToolSettingsVertexGroupSubset {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ToolSettingsVertexGroupSubset {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ALL" => Ok(Self::All),
+            "BONE_DEFORM" => Ok(Self::BoneDeform),
+            "OTHER_DEFORM" => Ok(Self::OtherDeform),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsVertexGroupSubset: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsVertexGroupSubset {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ALL" => Ok(Self::All),
-            "BONE_DEFORM" => Ok(Self::BoneDeform),
-            "OTHER_DEFORM" => Ok(Self::OtherDeform),
-            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsVertexGroupSubset: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ToolSettingsVertexGroupSubset {

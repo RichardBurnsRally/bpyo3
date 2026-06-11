@@ -23,7 +23,8 @@ pub enum XrActionMapBindingAxis0Region {
     Negative,
 }
 impl XrActionMapBindingAxis0Region {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Any => "ANY",
             Self::Positive => "POSITIVE",
@@ -31,16 +32,27 @@ impl XrActionMapBindingAxis0Region {
         }
     }
 }
+impl std::fmt::Display for XrActionMapBindingAxis0Region {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for XrActionMapBindingAxis0Region {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ANY" => Ok(Self::Any),
+            "POSITIVE" => Ok(Self::Positive),
+            "NEGATIVE" => Ok(Self::Negative),
+            _ => Err(PyValueError::new_err(format!("invalid XrActionMapBindingAxis0Region: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for XrActionMapBindingAxis0Region {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ANY" => Ok(Self::Any),
-            "POSITIVE" => Ok(Self::Positive),
-            "NEGATIVE" => Ok(Self::Negative),
-            _ => Err(PyValueError::new_err(format!("invalid XrActionMapBindingAxis0Region: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a XrActionMapBindingAxis0Region {

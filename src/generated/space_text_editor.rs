@@ -194,7 +194,7 @@ impl<'py> SpaceTextEditor<'py> {
     /// Returns True if the editor supports syntax highlighting for the current text data-block.
     pub fn is_syntax_highlight_supported(
         &self,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (
@@ -207,7 +207,7 @@ impl<'py> SpaceTextEditor<'py> {
         &self,
         line: i32,
         column: i32,
-    ) -> PyResult<([i32; 2])>
+    ) -> PyResult<[i32; 2]>
     {
         let py = self.bound().py();
         let args = (

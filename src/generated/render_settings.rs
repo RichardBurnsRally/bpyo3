@@ -863,7 +863,7 @@ impl<'py> RenderSettings<'py> {
         frame: Option<i32>,
         preview: Option<bool>,
         view: Option<&str>,
-    ) -> PyResult<(String)>
+    ) -> PyResult<String>
     {
         let py = self.bound().py();
         let args = (

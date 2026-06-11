@@ -23,7 +23,7 @@ impl<'py> NodeGeometryViewerItems<'py> {
         &self,
         socket_type: NodeSocketDataTypeItems,
         name: &str,
-    ) -> PyResult<(NodeGeometryViewerItem<'py>)>
+    ) -> PyResult<NodeGeometryViewerItem<'py>>
     {
         let py = self.bound().py();
         let args = (

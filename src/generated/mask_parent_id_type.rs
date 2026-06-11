@@ -18,9 +18,24 @@ pub enum MaskParentIdType {
     Movieclip,
 }
 impl MaskParentIdType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Movieclip => "MOVIECLIP",
+        }
+    }
+}
+impl std::fmt::Display for MaskParentIdType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MaskParentIdType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "MOVIECLIP" => Ok(Self::Movieclip),
+            _ => Err(PyValueError::new_err(format!("invalid MaskParentIdType: '{s}'"))),
         }
     }
 }
@@ -28,10 +43,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaskParentIdType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "MOVIECLIP" => Ok(Self::Movieclip),
-            _ => Err(PyValueError::new_err(format!("invalid MaskParentIdType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MaskParentIdType {

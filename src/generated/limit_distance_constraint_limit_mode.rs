@@ -23,7 +23,8 @@ pub enum LimitDistanceConstraintLimitMode {
     LimitdistOnsurface,
 }
 impl LimitDistanceConstraintLimitMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::LimitdistInside => "LIMITDIST_INSIDE",
             Self::LimitdistOutside => "LIMITDIST_OUTSIDE",
@@ -31,16 +32,27 @@ impl LimitDistanceConstraintLimitMode {
         }
     }
 }
+impl std::fmt::Display for LimitDistanceConstraintLimitMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for LimitDistanceConstraintLimitMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "LIMITDIST_INSIDE" => Ok(Self::LimitdistInside),
+            "LIMITDIST_OUTSIDE" => Ok(Self::LimitdistOutside),
+            "LIMITDIST_ONSURFACE" => Ok(Self::LimitdistOnsurface),
+            _ => Err(PyValueError::new_err(format!("invalid LimitDistanceConstraintLimitMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for LimitDistanceConstraintLimitMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "LIMITDIST_INSIDE" => Ok(Self::LimitdistInside),
-            "LIMITDIST_OUTSIDE" => Ok(Self::LimitdistOutside),
-            "LIMITDIST_ONSURFACE" => Ok(Self::LimitdistOnsurface),
-            _ => Err(PyValueError::new_err(format!("invalid LimitDistanceConstraintLimitMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a LimitDistanceConstraintLimitMode {

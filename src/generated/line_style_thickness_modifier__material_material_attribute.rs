@@ -32,7 +32,8 @@ pub enum LineStyleThicknessModifier_MaterialMaterialAttribute {
     Alpha,
 }
 impl LineStyleThicknessModifier_MaterialMaterialAttribute {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Line => "LINE",
             Self::LineR => "LINE_R",
@@ -52,11 +53,15 @@ impl LineStyleThicknessModifier_MaterialMaterialAttribute {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleThicknessModifier_MaterialMaterialAttribute {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for LineStyleThicknessModifier_MaterialMaterialAttribute {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for LineStyleThicknessModifier_MaterialMaterialAttribute {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "LINE" => Ok(Self::Line),
             "LINE_R" => Ok(Self::LineR),
             "LINE_G" => Ok(Self::LineG),
@@ -72,8 +77,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleThicknessModifier_MaterialMater
             "SPEC_B" => Ok(Self::SpecB),
             "SPEC_HARD" => Ok(Self::SpecHard),
             "ALPHA" => Ok(Self::Alpha),
-            _ => Err(PyValueError::new_err(format!("invalid LineStyleThicknessModifier_MaterialMaterialAttribute: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleThicknessModifier_MaterialMaterialAttribute: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleThicknessModifier_MaterialMaterialAttribute {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a LineStyleThicknessModifier_MaterialMaterialAttribute {

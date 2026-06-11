@@ -23,7 +23,8 @@ pub enum ObjectAxisItems {
     NegZ,
 }
 impl ObjectAxisItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::PosX => "POS_X",
             Self::PosY => "POS_Y",
@@ -34,19 +35,30 @@ impl ObjectAxisItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ObjectAxisItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ObjectAxisItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ObjectAxisItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "POS_X" => Ok(Self::PosX),
             "POS_Y" => Ok(Self::PosY),
             "POS_Z" => Ok(Self::PosZ),
             "NEG_X" => Ok(Self::NegX),
             "NEG_Y" => Ok(Self::NegY),
             "NEG_Z" => Ok(Self::NegZ),
-            _ => Err(PyValueError::new_err(format!("invalid ObjectAxisItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ObjectAxisItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ObjectAxisItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ObjectAxisItems {

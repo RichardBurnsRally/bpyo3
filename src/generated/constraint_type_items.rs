@@ -72,7 +72,8 @@ pub enum ConstraintTypeItems {
     Shrinkwrap,
 }
 impl ConstraintTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::CameraSolver => "CAMERA_SOLVER",
             Self::FollowTrack => "FOLLOW_TRACK",
@@ -106,11 +107,15 @@ impl ConstraintTypeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ConstraintTypeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ConstraintTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ConstraintTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "CAMERA_SOLVER" => Ok(Self::CameraSolver),
             "FOLLOW_TRACK" => Ok(Self::FollowTrack),
             "OBJECT_SOLVER" => Ok(Self::ObjectSolver),
@@ -140,8 +145,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ConstraintTypeItems {
             "GEOMETRY_ATTRIBUTE" => Ok(Self::GeometryAttribute),
             "PIVOT" => Ok(Self::Pivot),
             "SHRINKWRAP" => Ok(Self::Shrinkwrap),
-            _ => Err(PyValueError::new_err(format!("invalid ConstraintTypeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ConstraintTypeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ConstraintTypeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ConstraintTypeItems {

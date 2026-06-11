@@ -21,10 +21,26 @@ pub enum MaskSplineOffsetMode {
     Smooth,
 }
 impl MaskSplineOffsetMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Even => "EVEN",
             Self::Smooth => "SMOOTH",
+        }
+    }
+}
+impl std::fmt::Display for MaskSplineOffsetMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MaskSplineOffsetMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "EVEN" => Ok(Self::Even),
+            "SMOOTH" => Ok(Self::Smooth),
+            _ => Err(PyValueError::new_err(format!("invalid MaskSplineOffsetMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaskSplineOffsetMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "EVEN" => Ok(Self::Even),
-            "SMOOTH" => Ok(Self::Smooth),
-            _ => Err(PyValueError::new_err(format!("invalid MaskSplineOffsetMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MaskSplineOffsetMode {

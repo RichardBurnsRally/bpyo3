@@ -232,7 +232,7 @@ pub trait IsNodeTree<'py>: IsID<'py> {
     fn contains_tree<T0>(
         &self,
         sub_tree: &T0,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     where
         T0: IsNodeTree<'py>,
     {
@@ -257,7 +257,7 @@ pub trait IsNodeTree<'py>: IsID<'py> {
     /// Get the internal lazy-function graph for this node tree.
     fn debug_lazy_function_graph(
         &self,
-    ) -> PyResult<(String)>
+    ) -> PyResult<String>
     {
         let py = self.bound().py();
         let args = (

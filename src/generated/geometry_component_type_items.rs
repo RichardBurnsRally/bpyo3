@@ -27,7 +27,8 @@ pub enum GeometryComponentTypeItems {
     Greasepencil,
 }
 impl GeometryComponentTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Mesh => "MESH",
             Self::Pointcloud => "POINTCLOUD",
@@ -37,18 +38,29 @@ impl GeometryComponentTypeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for GeometryComponentTypeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for GeometryComponentTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryComponentTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "MESH" => Ok(Self::Mesh),
             "POINTCLOUD" => Ok(Self::Pointcloud),
             "CURVE" => Ok(Self::Curve),
             "INSTANCES" => Ok(Self::Instances),
             "GREASEPENCIL" => Ok(Self::Greasepencil),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryComponentTypeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryComponentTypeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for GeometryComponentTypeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryComponentTypeItems {

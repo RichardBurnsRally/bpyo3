@@ -25,7 +25,8 @@ pub enum Stereo3dFormatDisplayMode {
     Topbottom,
 }
 impl Stereo3dFormatDisplayMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Anaglyph => "ANAGLYPH",
             Self::Interlace => "INTERLACE",
@@ -34,17 +35,28 @@ impl Stereo3dFormatDisplayMode {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for Stereo3dFormatDisplayMode {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for Stereo3dFormatDisplayMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for Stereo3dFormatDisplayMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "ANAGLYPH" => Ok(Self::Anaglyph),
             "INTERLACE" => Ok(Self::Interlace),
             "SIDEBYSIDE" => Ok(Self::Sidebyside),
             "TOPBOTTOM" => Ok(Self::Topbottom),
-            _ => Err(PyValueError::new_err(format!("invalid Stereo3dFormatDisplayMode: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid Stereo3dFormatDisplayMode: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for Stereo3dFormatDisplayMode {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a Stereo3dFormatDisplayMode {

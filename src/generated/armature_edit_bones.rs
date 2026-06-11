@@ -31,7 +31,7 @@ impl<'py> ArmatureEditBones<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(EditBone<'py>)>
+    ) -> PyResult<EditBone<'py>>
     {
         let py = self.bound().py();
         let args = (

@@ -19,10 +19,26 @@ pub enum RBRMaterialPickerCobbleType {
     Sett,
 }
 impl RBRMaterialPickerCobbleType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Cobble => "COBBLE",
             Self::Sett => "SETT",
+        }
+    }
+}
+impl std::fmt::Display for RBRMaterialPickerCobbleType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RBRMaterialPickerCobbleType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "COBBLE" => Ok(Self::Cobble),
+            "SETT" => Ok(Self::Sett),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerCobbleType: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMaterialPickerCobbleType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "COBBLE" => Ok(Self::Cobble),
-            "SETT" => Ok(Self::Sett),
-            _ => Err(PyValueError::new_err(format!("invalid RBRMaterialPickerCobbleType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RBRMaterialPickerCobbleType {

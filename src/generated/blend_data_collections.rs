@@ -22,7 +22,7 @@ impl<'py> BlendDataCollections<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(Collection<'py>)>
+    ) -> PyResult<Collection<'py>>
     {
         let py = self.bound().py();
         let args = (

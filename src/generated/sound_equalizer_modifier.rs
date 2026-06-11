@@ -29,7 +29,7 @@ impl<'py> SoundEqualizerModifier<'py> {
         &self,
         min_freq: f32,
         max_freq: f32,
-    ) -> PyResult<(EQCurveMappingData<'py>)>
+    ) -> PyResult<EQCurveMappingData<'py>>
     {
         let py = self.bound().py();
         let args = (

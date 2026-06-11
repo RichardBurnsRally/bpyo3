@@ -23,7 +23,8 @@ pub enum FluidDomainSettingsCacheMeshFormat {
     Raw,
 }
 impl FluidDomainSettingsCacheMeshFormat {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Uni => "UNI",
             Self::Openvdb => "OPENVDB",
@@ -31,16 +32,27 @@ impl FluidDomainSettingsCacheMeshFormat {
         }
     }
 }
+impl std::fmt::Display for FluidDomainSettingsCacheMeshFormat {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FluidDomainSettingsCacheMeshFormat {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "UNI" => Ok(Self::Uni),
+            "OPENVDB" => Ok(Self::Openvdb),
+            "RAW" => Ok(Self::Raw),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsCacheMeshFormat: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsCacheMeshFormat {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "UNI" => Ok(Self::Uni),
-            "OPENVDB" => Ok(Self::Openvdb),
-            "RAW" => Ok(Self::Raw),
-            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsCacheMeshFormat: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FluidDomainSettingsCacheMeshFormat {

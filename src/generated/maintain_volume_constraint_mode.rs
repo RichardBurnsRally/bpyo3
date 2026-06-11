@@ -23,7 +23,8 @@ pub enum MaintainVolumeConstraintMode {
     SingleAxis,
 }
 impl MaintainVolumeConstraintMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Strict => "STRICT",
             Self::Uniform => "UNIFORM",
@@ -31,16 +32,27 @@ impl MaintainVolumeConstraintMode {
         }
     }
 }
+impl std::fmt::Display for MaintainVolumeConstraintMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MaintainVolumeConstraintMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "STRICT" => Ok(Self::Strict),
+            "UNIFORM" => Ok(Self::Uniform),
+            "SINGLE_AXIS" => Ok(Self::SingleAxis),
+            _ => Err(PyValueError::new_err(format!("invalid MaintainVolumeConstraintMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for MaintainVolumeConstraintMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "STRICT" => Ok(Self::Strict),
-            "UNIFORM" => Ok(Self::Uniform),
-            "SINGLE_AXIS" => Ok(Self::SingleAxis),
-            _ => Err(PyValueError::new_err(format!("invalid MaintainVolumeConstraintMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MaintainVolumeConstraintMode {

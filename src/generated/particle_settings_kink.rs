@@ -23,7 +23,8 @@ pub enum ParticleSettingsKink {
     Spiral,
 }
 impl ParticleSettingsKink {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::No => "NO",
             Self::Curl => "CURL",
@@ -34,19 +35,30 @@ impl ParticleSettingsKink {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsKink {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ParticleSettingsKink {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ParticleSettingsKink {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "NO" => Ok(Self::No),
             "CURL" => Ok(Self::Curl),
             "RADIAL" => Ok(Self::Radial),
             "WAVE" => Ok(Self::Wave),
             "BRAID" => Ok(Self::Braid),
             "SPIRAL" => Ok(Self::Spiral),
-            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsKink: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsKink: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsKink {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ParticleSettingsKink {

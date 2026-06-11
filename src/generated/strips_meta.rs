@@ -25,7 +25,7 @@ impl<'py> StripsMeta<'py> {
         clip: &MovieClip<'py>,
         channel: i32,
         frame_start: i32,
-    ) -> PyResult<(SomeStrip<'py>)>
+    ) -> PyResult<SomeStrip<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -44,7 +44,7 @@ impl<'py> StripsMeta<'py> {
         mask: &Mask<'py>,
         channel: i32,
         frame_start: i32,
-    ) -> PyResult<(SomeStrip<'py>)>
+    ) -> PyResult<SomeStrip<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -63,7 +63,7 @@ impl<'py> StripsMeta<'py> {
         scene: &Scene<'py>,
         channel: i32,
         frame_start: i32,
-    ) -> PyResult<(SomeStrip<'py>)>
+    ) -> PyResult<SomeStrip<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -83,7 +83,7 @@ impl<'py> StripsMeta<'py> {
         channel: i32,
         frame_start: i32,
         fit_method: Option<StripScaleMethodItems>,
-    ) -> PyResult<(SomeStrip<'py>)>
+    ) -> PyResult<SomeStrip<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -107,7 +107,7 @@ impl<'py> StripsMeta<'py> {
         channel: i32,
         frame_start: i32,
         fit_method: Option<StripScaleMethodItems>,
-    ) -> PyResult<(SomeStrip<'py>)>
+    ) -> PyResult<SomeStrip<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -130,7 +130,7 @@ impl<'py> StripsMeta<'py> {
         filepath: &str,
         channel: i32,
         frame_start: i32,
-    ) -> PyResult<(SomeStrip<'py>)>
+    ) -> PyResult<SomeStrip<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -148,7 +148,7 @@ impl<'py> StripsMeta<'py> {
         name: &str,
         channel: i32,
         frame_start: i32,
-    ) -> PyResult<(SomeStrip<'py>)>
+    ) -> PyResult<SomeStrip<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -169,7 +169,7 @@ impl<'py> StripsMeta<'py> {
         length: Option<i32>,
         input1: Option<&T0>,
         input2: Option<&T1>,
-    ) -> PyResult<(SomeStrip<'py>)>
+    ) -> PyResult<SomeStrip<'py>>
     where
         T0: IsStrip<'py>,
         T1: IsStrip<'py>,

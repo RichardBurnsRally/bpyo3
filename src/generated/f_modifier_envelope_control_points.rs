@@ -22,7 +22,7 @@ impl<'py> FModifierEnvelopeControlPoints<'py> {
     pub fn add(
         &self,
         frame: f32,
-    ) -> PyResult<(FModifierEnvelopeControlPoint<'py>)>
+    ) -> PyResult<FModifierEnvelopeControlPoint<'py>>
     {
         let py = self.bound().py();
         let args = (

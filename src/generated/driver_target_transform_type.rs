@@ -28,7 +28,8 @@ pub enum DriverTargetTransformType {
     ScaleAvg,
 }
 impl DriverTargetTransformType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::LocX => "LOC_X",
             Self::LocY => "LOC_Y",
@@ -44,11 +45,15 @@ impl DriverTargetTransformType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for DriverTargetTransformType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for DriverTargetTransformType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for DriverTargetTransformType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "LOC_X" => Ok(Self::LocX),
             "LOC_Y" => Ok(Self::LocY),
             "LOC_Z" => Ok(Self::LocZ),
@@ -60,8 +65,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for DriverTargetTransformType {
             "SCALE_Y" => Ok(Self::ScaleY),
             "SCALE_Z" => Ok(Self::ScaleZ),
             "SCALE_AVG" => Ok(Self::ScaleAvg),
-            _ => Err(PyValueError::new_err(format!("invalid DriverTargetTransformType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid DriverTargetTransformType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for DriverTargetTransformType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a DriverTargetTransformType {

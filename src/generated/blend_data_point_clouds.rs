@@ -22,7 +22,7 @@ impl<'py> BlendDataPointClouds<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(PointCloud<'py>)>
+    ) -> PyResult<PointCloud<'py>>
     {
         let py = self.bound().py();
         let args = (

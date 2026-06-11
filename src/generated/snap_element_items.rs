@@ -37,7 +37,8 @@ pub enum SnapElementItems {
     FaceNearest,
 }
 impl SnapElementItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Increment => "INCREMENT",
             Self::Grid => "GRID",
@@ -52,11 +53,15 @@ impl SnapElementItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for SnapElementItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for SnapElementItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SnapElementItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "INCREMENT" => Ok(Self::Increment),
             "GRID" => Ok(Self::Grid),
             "VERTEX" => Ok(Self::Vertex),
@@ -67,8 +72,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SnapElementItems {
             "EDGE_PERPENDICULAR" => Ok(Self::EdgePerpendicular),
             "FACE_PROJECT" => Ok(Self::FaceProject),
             "FACE_NEAREST" => Ok(Self::FaceNearest),
-            _ => Err(PyValueError::new_err(format!("invalid SnapElementItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid SnapElementItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for SnapElementItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SnapElementItems {

@@ -1708,7 +1708,7 @@ impl<'py> PoseBone<'py> {
     pub fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
-    ) -> PyResult<(Option<SomePropertyGroup<'py>>)>
+    ) -> PyResult<Option<SomePropertyGroup<'py>>>
     {
         let py = self.bound().py();
         let args = (
@@ -1724,7 +1724,7 @@ impl<'py> PoseBone<'py> {
     pub fn evaluate_envelope(
         &self,
         point: [f32; 3],
-    ) -> PyResult<(f32)>
+    ) -> PyResult<f32>
     {
         let py = self.bound().py();
         let args = (
@@ -1751,7 +1751,7 @@ impl<'py> PoseBone<'py> {
         &self,
         index: i32,
         rest: Option<bool>,
-    ) -> PyResult<([[f32; 4]; 4])>
+    ) -> PyResult<[[f32; 4]; 4]>
     {
         let py = self.bound().py();
         let args = (

@@ -21,10 +21,26 @@ pub enum ImagePaintInterpolation {
     Closest,
 }
 impl ImagePaintInterpolation {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Linear => "LINEAR",
             Self::Closest => "CLOSEST",
+        }
+    }
+}
+impl std::fmt::Display for ImagePaintInterpolation {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ImagePaintInterpolation {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "LINEAR" => Ok(Self::Linear),
+            "CLOSEST" => Ok(Self::Closest),
+            _ => Err(PyValueError::new_err(format!("invalid ImagePaintInterpolation: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ImagePaintInterpolation {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "LINEAR" => Ok(Self::Linear),
-            "CLOSEST" => Ok(Self::Closest),
-            _ => Err(PyValueError::new_err(format!("invalid ImagePaintInterpolation: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ImagePaintInterpolation {

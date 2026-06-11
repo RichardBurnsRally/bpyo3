@@ -23,7 +23,8 @@ pub enum ToolSettingsUvStickySelectMode {
     SharedVertex,
 }
 impl ToolSettingsUvStickySelectMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Disabled => "DISABLED",
             Self::SharedLocation => "SHARED_LOCATION",
@@ -31,16 +32,27 @@ impl ToolSettingsUvStickySelectMode {
         }
     }
 }
+impl std::fmt::Display for ToolSettingsUvStickySelectMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ToolSettingsUvStickySelectMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "DISABLED" => Ok(Self::Disabled),
+            "SHARED_LOCATION" => Ok(Self::SharedLocation),
+            "SHARED_VERTEX" => Ok(Self::SharedVertex),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsUvStickySelectMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsUvStickySelectMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "DISABLED" => Ok(Self::Disabled),
-            "SHARED_LOCATION" => Ok(Self::SharedLocation),
-            "SHARED_VERTEX" => Ok(Self::SharedVertex),
-            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsUvStickySelectMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ToolSettingsUvStickySelectMode {

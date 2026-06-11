@@ -26,7 +26,8 @@ pub enum WmReportItems {
     ErrorOutOfMemory,
 }
 impl WmReportItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Debug => "DEBUG",
             Self::Info => "INFO",
@@ -40,11 +41,15 @@ impl WmReportItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for WmReportItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for WmReportItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for WmReportItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "DEBUG" => Ok(Self::Debug),
             "INFO" => Ok(Self::Info),
             "OPERATOR" => Ok(Self::Operator),
@@ -54,8 +59,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for WmReportItems {
             "ERROR_INVALID_INPUT" => Ok(Self::ErrorInvalidInput),
             "ERROR_INVALID_CONTEXT" => Ok(Self::ErrorInvalidContext),
             "ERROR_OUT_OF_MEMORY" => Ok(Self::ErrorOutOfMemory),
-            _ => Err(PyValueError::new_err(format!("invalid WmReportItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid WmReportItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for WmReportItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a WmReportItems {

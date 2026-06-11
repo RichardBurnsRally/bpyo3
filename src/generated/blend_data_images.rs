@@ -29,7 +29,7 @@ impl<'py> BlendDataImages<'py> {
         stereo3d: Option<bool>,
         is_data: Option<bool>,
         tiled: Option<bool>,
-    ) -> PyResult<(Image<'py>)>
+    ) -> PyResult<Image<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -61,7 +61,7 @@ impl<'py> BlendDataImages<'py> {
         &self,
         filepath: &str,
         check_existing: Option<bool>,
-    ) -> PyResult<(Image<'py>)>
+    ) -> PyResult<Image<'py>>
     {
         let py = self.bound().py();
         let args = (

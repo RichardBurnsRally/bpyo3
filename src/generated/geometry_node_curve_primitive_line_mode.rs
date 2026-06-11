@@ -21,10 +21,26 @@ pub enum GeometryNodeCurvePrimitiveLineMode {
     Direction,
 }
 impl GeometryNodeCurvePrimitiveLineMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Points => "POINTS",
             Self::Direction => "DIRECTION",
+        }
+    }
+}
+impl std::fmt::Display for GeometryNodeCurvePrimitiveLineMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryNodeCurvePrimitiveLineMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "POINTS" => Ok(Self::Points),
+            "DIRECTION" => Ok(Self::Direction),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeCurvePrimitiveLineMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeCurvePrimitiveLineMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "POINTS" => Ok(Self::Points),
-            "DIRECTION" => Ok(Self::Direction),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeCurvePrimitiveLineMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeCurvePrimitiveLineMode {

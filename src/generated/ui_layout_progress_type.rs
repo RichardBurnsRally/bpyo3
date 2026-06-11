@@ -19,10 +19,26 @@ pub enum UILayoutProgressType {
     Ring,
 }
 impl UILayoutProgressType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Bar => "BAR",
             Self::Ring => "RING",
+        }
+    }
+}
+impl std::fmt::Display for UILayoutProgressType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for UILayoutProgressType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "BAR" => Ok(Self::Bar),
+            "RING" => Ok(Self::Ring),
+            _ => Err(PyValueError::new_err(format!("invalid UILayoutProgressType: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for UILayoutProgressType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "BAR" => Ok(Self::Bar),
-            "RING" => Ok(Self::Ring),
-            _ => Err(PyValueError::new_err(format!("invalid UILayoutProgressType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a UILayoutProgressType {

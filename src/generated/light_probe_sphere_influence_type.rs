@@ -19,10 +19,26 @@ pub enum LightProbeSphereInfluenceType {
     Box,
 }
 impl LightProbeSphereInfluenceType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Elipsoid => "ELIPSOID",
             Self::Box => "BOX",
+        }
+    }
+}
+impl std::fmt::Display for LightProbeSphereInfluenceType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for LightProbeSphereInfluenceType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ELIPSOID" => Ok(Self::Elipsoid),
+            "BOX" => Ok(Self::Box),
+            _ => Err(PyValueError::new_err(format!("invalid LightProbeSphereInfluenceType: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LightProbeSphereInfluenceType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ELIPSOID" => Ok(Self::Elipsoid),
-            "BOX" => Ok(Self::Box),
-            _ => Err(PyValueError::new_err(format!("invalid LightProbeSphereInfluenceType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a LightProbeSphereInfluenceType {

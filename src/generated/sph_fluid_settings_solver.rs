@@ -21,10 +21,26 @@ pub enum SPHFluidSettingsSolver {
     Classical,
 }
 impl SPHFluidSettingsSolver {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Ddr => "DDR",
             Self::Classical => "CLASSICAL",
+        }
+    }
+}
+impl std::fmt::Display for SPHFluidSettingsSolver {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SPHFluidSettingsSolver {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "DDR" => Ok(Self::Ddr),
+            "CLASSICAL" => Ok(Self::Classical),
+            _ => Err(PyValueError::new_err(format!("invalid SPHFluidSettingsSolver: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SPHFluidSettingsSolver {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "DDR" => Ok(Self::Ddr),
-            "CLASSICAL" => Ok(Self::Classical),
-            _ => Err(PyValueError::new_err(format!("invalid SPHFluidSettingsSolver: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SPHFluidSettingsSolver {

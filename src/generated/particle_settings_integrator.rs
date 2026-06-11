@@ -21,7 +21,8 @@ pub enum ParticleSettingsIntegrator {
     Rk4,
 }
 impl ParticleSettingsIntegrator {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Euler => "EULER",
             Self::Verlet => "VERLET",
@@ -30,17 +31,28 @@ impl ParticleSettingsIntegrator {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsIntegrator {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ParticleSettingsIntegrator {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ParticleSettingsIntegrator {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "EULER" => Ok(Self::Euler),
             "VERLET" => Ok(Self::Verlet),
             "MIDPOINT" => Ok(Self::Midpoint),
             "RK4" => Ok(Self::Rk4),
-            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsIntegrator: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ParticleSettingsIntegrator: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ParticleSettingsIntegrator {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ParticleSettingsIntegrator {

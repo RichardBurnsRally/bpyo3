@@ -22,7 +22,7 @@ impl<'py> BlendDataMetaBalls<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(MetaBall<'py>)>
+    ) -> PyResult<MetaBall<'py>>
     {
         let py = self.bound().py();
         let args = (

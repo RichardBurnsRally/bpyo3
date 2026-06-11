@@ -23,7 +23,8 @@ pub enum CyclesRenderSettingsUseLayerSamples {
     Ignore,
 }
 impl CyclesRenderSettingsUseLayerSamples {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Use => "USE",
             Self::Bounded => "BOUNDED",
@@ -31,16 +32,27 @@ impl CyclesRenderSettingsUseLayerSamples {
         }
     }
 }
+impl std::fmt::Display for CyclesRenderSettingsUseLayerSamples {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CyclesRenderSettingsUseLayerSamples {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "USE" => Ok(Self::Use),
+            "BOUNDED" => Ok(Self::Bounded),
+            "IGNORE" => Ok(Self::Ignore),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsUseLayerSamples: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for CyclesRenderSettingsUseLayerSamples {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "USE" => Ok(Self::Use),
-            "BOUNDED" => Ok(Self::Bounded),
-            "IGNORE" => Ok(Self::Ignore),
-            _ => Err(PyValueError::new_err(format!("invalid CyclesRenderSettingsUseLayerSamples: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CyclesRenderSettingsUseLayerSamples {

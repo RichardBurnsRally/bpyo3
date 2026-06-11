@@ -21,10 +21,26 @@ pub enum CameraCustomMode {
     External,
 }
 impl CameraCustomMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Internal => "INTERNAL",
             Self::External => "EXTERNAL",
+        }
+    }
+}
+impl std::fmt::Display for CameraCustomMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CameraCustomMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "INTERNAL" => Ok(Self::Internal),
+            "EXTERNAL" => Ok(Self::External),
+            _ => Err(PyValueError::new_err(format!("invalid CameraCustomMode: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CameraCustomMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "INTERNAL" => Ok(Self::Internal),
-            "EXTERNAL" => Ok(Self::External),
-            _ => Err(PyValueError::new_err(format!("invalid CameraCustomMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CameraCustomMode {

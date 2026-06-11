@@ -1249,7 +1249,7 @@ impl<'py> DynamicPaintSurface<'py> {
         &self,
         object: &Object<'py>,
         index: i32,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (

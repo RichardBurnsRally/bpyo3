@@ -22,7 +22,7 @@ impl<'py> BlendDataCameras<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(Camera<'py>)>
+    ) -> PyResult<Camera<'py>>
     {
         let py = self.bound().py();
         let args = (

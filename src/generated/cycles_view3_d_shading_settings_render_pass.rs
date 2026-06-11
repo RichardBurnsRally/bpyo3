@@ -63,7 +63,8 @@ pub enum CyclesView3DShadingSettingsRenderPass {
     SampleCount,
 }
 impl CyclesView3DShadingSettingsRenderPass {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Combined => "COMBINED",
             Self::Emission => "EMISSION",
@@ -91,11 +92,15 @@ impl CyclesView3DShadingSettingsRenderPass {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for CyclesView3DShadingSettingsRenderPass {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for CyclesView3DShadingSettingsRenderPass {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CyclesView3DShadingSettingsRenderPass {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "COMBINED" => Ok(Self::Combined),
             "EMISSION" => Ok(Self::Emission),
             "BACKGROUND" => Ok(Self::Background),
@@ -119,8 +124,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CyclesView3DShadingSettingsRenderPass {
             "DENOISING_ALBEDO" => Ok(Self::DenoisingAlbedo),
             "DENOISING_NORMAL" => Ok(Self::DenoisingNormal),
             "SAMPLE_COUNT" => Ok(Self::SampleCount),
-            _ => Err(PyValueError::new_err(format!("invalid CyclesView3DShadingSettingsRenderPass: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid CyclesView3DShadingSettingsRenderPass: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for CyclesView3DShadingSettingsRenderPass {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CyclesView3DShadingSettingsRenderPass {

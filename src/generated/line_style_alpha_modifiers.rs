@@ -23,7 +23,7 @@ impl<'py> LineStyleAlphaModifiers<'py> {
         &self,
         name: &str,
         type_: LinestyleAlphaModifierTypeItems,
-    ) -> PyResult<(SomeLineStyleAlphaModifier<'py>)>
+    ) -> PyResult<SomeLineStyleAlphaModifier<'py>>
     {
         let py = self.bound().py();
         let args = (

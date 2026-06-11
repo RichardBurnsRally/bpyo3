@@ -53,7 +53,7 @@ impl<'py> ColorRamp<'py> {
     pub fn evaluate(
         &self,
         position: f32,
-    ) -> PyResult<([f32; 4])>
+    ) -> PyResult<[f32; 4]>
     {
         let py = self.bound().py();
         let args = (

@@ -21,10 +21,26 @@ pub enum SceneStripSceneInput {
     Sequencer,
 }
 impl SceneStripSceneInput {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Camera => "CAMERA",
             Self::Sequencer => "SEQUENCER",
+        }
+    }
+}
+impl std::fmt::Display for SceneStripSceneInput {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SceneStripSceneInput {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "CAMERA" => Ok(Self::Camera),
+            "SEQUENCER" => Ok(Self::Sequencer),
+            _ => Err(PyValueError::new_err(format!("invalid SceneStripSceneInput: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SceneStripSceneInput {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "CAMERA" => Ok(Self::Camera),
-            "SEQUENCER" => Ok(Self::Sequencer),
-            _ => Err(PyValueError::new_err(format!("invalid SceneStripSceneInput: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SceneStripSceneInput {

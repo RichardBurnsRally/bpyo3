@@ -23,7 +23,8 @@ pub enum GeometryNodeMeshBooleanSolver {
     Manifold,
 }
 impl GeometryNodeMeshBooleanSolver {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Exact => "EXACT",
             Self::Float => "FLOAT",
@@ -31,16 +32,27 @@ impl GeometryNodeMeshBooleanSolver {
         }
     }
 }
+impl std::fmt::Display for GeometryNodeMeshBooleanSolver {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GeometryNodeMeshBooleanSolver {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "EXACT" => Ok(Self::Exact),
+            "FLOAT" => Ok(Self::Float),
+            "MANIFOLD" => Ok(Self::Manifold),
+            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeMeshBooleanSolver: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeMeshBooleanSolver {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "EXACT" => Ok(Self::Exact),
-            "FLOAT" => Ok(Self::Float),
-            "MANIFOLD" => Ok(Self::Manifold),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeMeshBooleanSolver: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeMeshBooleanSolver {

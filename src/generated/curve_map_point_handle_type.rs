@@ -20,7 +20,8 @@ pub enum CurveMapPointHandleType {
     Vector,
 }
 impl CurveMapPointHandleType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Auto => "AUTO",
             Self::AutoClamped => "AUTO_CLAMPED",
@@ -28,16 +29,27 @@ impl CurveMapPointHandleType {
         }
     }
 }
+impl std::fmt::Display for CurveMapPointHandleType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CurveMapPointHandleType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "AUTO" => Ok(Self::Auto),
+            "AUTO_CLAMPED" => Ok(Self::AutoClamped),
+            "VECTOR" => Ok(Self::Vector),
+            _ => Err(PyValueError::new_err(format!("invalid CurveMapPointHandleType: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for CurveMapPointHandleType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "AUTO" => Ok(Self::Auto),
-            "AUTO_CLAMPED" => Ok(Self::AutoClamped),
-            "VECTOR" => Ok(Self::Vector),
-            _ => Err(PyValueError::new_err(format!("invalid CurveMapPointHandleType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CurveMapPointHandleType {

@@ -21,10 +21,26 @@ pub enum BakeMarginTypeItems {
     Extend,
 }
 impl BakeMarginTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::AdjacentFaces => "ADJACENT_FACES",
             Self::Extend => "EXTEND",
+        }
+    }
+}
+impl std::fmt::Display for BakeMarginTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BakeMarginTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ADJACENT_FACES" => Ok(Self::AdjacentFaces),
+            "EXTEND" => Ok(Self::Extend),
+            _ => Err(PyValueError::new_err(format!("invalid BakeMarginTypeItems: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BakeMarginTypeItems {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ADJACENT_FACES" => Ok(Self::AdjacentFaces),
-            "EXTEND" => Ok(Self::Extend),
-            _ => Err(PyValueError::new_err(format!("invalid BakeMarginTypeItems: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BakeMarginTypeItems {

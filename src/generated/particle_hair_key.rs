@@ -177,7 +177,7 @@ impl<'py> ParticleHairKey<'py> {
         object: &Object<'py>,
         modifier: &ParticleSystemModifier<'py>,
         particle: &Particle<'py>,
-    ) -> PyResult<([f32; 3])>
+    ) -> PyResult<[f32; 3]>
     {
         let py = self.bound().py();
         let args = (

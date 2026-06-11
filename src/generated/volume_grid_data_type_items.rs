@@ -39,7 +39,8 @@ pub enum VolumeGridDataTypeItems {
     Unknown,
 }
 impl VolumeGridDataTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Boolean => "BOOLEAN",
             Self::Float => "FLOAT",
@@ -55,11 +56,15 @@ impl VolumeGridDataTypeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for VolumeGridDataTypeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for VolumeGridDataTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for VolumeGridDataTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "BOOLEAN" => Ok(Self::Boolean),
             "FLOAT" => Ok(Self::Float),
             "DOUBLE" => Ok(Self::Double),
@@ -71,8 +76,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for VolumeGridDataTypeItems {
             "VECTOR_INT" => Ok(Self::VectorInt),
             "POINTS" => Ok(Self::Points),
             "UNKNOWN" => Ok(Self::Unknown),
-            _ => Err(PyValueError::new_err(format!("invalid VolumeGridDataTypeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid VolumeGridDataTypeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for VolumeGridDataTypeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a VolumeGridDataTypeItems {

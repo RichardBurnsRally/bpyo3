@@ -25,7 +25,8 @@ pub enum PreferencesSystemAudioSampleRate {
     Rate192000,
 }
 impl PreferencesSystemAudioSampleRate {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Rate44100 => "RATE_44100",
             Self::Rate48000 => "RATE_48000",
@@ -34,17 +35,28 @@ impl PreferencesSystemAudioSampleRate {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemAudioSampleRate {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for PreferencesSystemAudioSampleRate {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for PreferencesSystemAudioSampleRate {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "RATE_44100" => Ok(Self::Rate44100),
             "RATE_48000" => Ok(Self::Rate48000),
             "RATE_96000" => Ok(Self::Rate96000),
             "RATE_192000" => Ok(Self::Rate192000),
-            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemAudioSampleRate: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemAudioSampleRate: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemAudioSampleRate {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a PreferencesSystemAudioSampleRate {

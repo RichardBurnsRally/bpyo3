@@ -32,7 +32,8 @@ pub enum LineStyleAlphaModifier_MaterialMaterialAttribute {
     Alpha,
 }
 impl LineStyleAlphaModifier_MaterialMaterialAttribute {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Line => "LINE",
             Self::LineR => "LINE_R",
@@ -52,11 +53,15 @@ impl LineStyleAlphaModifier_MaterialMaterialAttribute {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleAlphaModifier_MaterialMaterialAttribute {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for LineStyleAlphaModifier_MaterialMaterialAttribute {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for LineStyleAlphaModifier_MaterialMaterialAttribute {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "LINE" => Ok(Self::Line),
             "LINE_R" => Ok(Self::LineR),
             "LINE_G" => Ok(Self::LineG),
@@ -72,8 +77,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleAlphaModifier_MaterialMaterialA
             "SPEC_B" => Ok(Self::SpecB),
             "SPEC_HARD" => Ok(Self::SpecHard),
             "ALPHA" => Ok(Self::Alpha),
-            _ => Err(PyValueError::new_err(format!("invalid LineStyleAlphaModifier_MaterialMaterialAttribute: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid LineStyleAlphaModifier_MaterialMaterialAttribute: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for LineStyleAlphaModifier_MaterialMaterialAttribute {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a LineStyleAlphaModifier_MaterialMaterialAttribute {

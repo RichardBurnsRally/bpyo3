@@ -21,10 +21,26 @@ pub enum PreferencesSystemShaderCompilationMethod {
     Subprocess,
 }
 impl PreferencesSystemShaderCompilationMethod {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Thread => "THREAD",
             Self::Subprocess => "SUBPROCESS",
+        }
+    }
+}
+impl std::fmt::Display for PreferencesSystemShaderCompilationMethod {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for PreferencesSystemShaderCompilationMethod {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "THREAD" => Ok(Self::Thread),
+            "SUBPROCESS" => Ok(Self::Subprocess),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemShaderCompilationMethod: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemShaderCompilationMethod
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "THREAD" => Ok(Self::Thread),
-            "SUBPROCESS" => Ok(Self::Subprocess),
-            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemShaderCompilationMethod: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a PreferencesSystemShaderCompilationMethod {

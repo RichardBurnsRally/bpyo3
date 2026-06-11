@@ -32,7 +32,7 @@ impl<'py> MovieTrackingObjectTracks<'py> {
         &self,
         name: Option<&str>,
         frame: Option<i32>,
-    ) -> PyResult<(MovieTrackingTrack<'py>)>
+    ) -> PyResult<MovieTrackingTrack<'py>>
     {
         let py = self.bound().py();
         let args = (

@@ -35,7 +35,8 @@ pub enum RBRMeshSettingsScmPhysics {
     Rock,
 }
 impl RBRMeshSettingsScmPhysics {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Undefined => "UNDEFINED",
             Self::Bush => "BUSH",
@@ -49,11 +50,15 @@ impl RBRMeshSettingsScmPhysics {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for RBRMeshSettingsScmPhysics {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for RBRMeshSettingsScmPhysics {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RBRMeshSettingsScmPhysics {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "UNDEFINED" => Ok(Self::Undefined),
             "BUSH" => Ok(Self::Bush),
             "BENDABLE_TREE" => Ok(Self::BendableTree),
@@ -63,8 +68,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRMeshSettingsScmPhysics {
             "METAL_BARRIER" => Ok(Self::MetalBarrier),
             "METAL_POLE" => Ok(Self::MetalPole),
             "ROCK" => Ok(Self::Rock),
-            _ => Err(PyValueError::new_err(format!("invalid RBRMeshSettingsScmPhysics: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMeshSettingsScmPhysics: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for RBRMeshSettingsScmPhysics {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RBRMeshSettingsScmPhysics {

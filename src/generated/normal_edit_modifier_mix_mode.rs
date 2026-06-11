@@ -25,7 +25,8 @@ pub enum NormalEditModifierMixMode {
     Mul,
 }
 impl NormalEditModifierMixMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Copy => "COPY",
             Self::Add => "ADD",
@@ -34,17 +35,28 @@ impl NormalEditModifierMixMode {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for NormalEditModifierMixMode {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for NormalEditModifierMixMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for NormalEditModifierMixMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "COPY" => Ok(Self::Copy),
             "ADD" => Ok(Self::Add),
             "SUB" => Ok(Self::Sub),
             "MUL" => Ok(Self::Mul),
-            _ => Err(PyValueError::new_err(format!("invalid NormalEditModifierMixMode: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid NormalEditModifierMixMode: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for NormalEditModifierMixMode {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a NormalEditModifierMixMode {

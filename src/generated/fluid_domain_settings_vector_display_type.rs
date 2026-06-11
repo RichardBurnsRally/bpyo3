@@ -23,7 +23,8 @@ pub enum FluidDomainSettingsVectorDisplayType {
     Mac,
 }
 impl FluidDomainSettingsVectorDisplayType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Needle => "NEEDLE",
             Self::Streamline => "STREAMLINE",
@@ -31,16 +32,27 @@ impl FluidDomainSettingsVectorDisplayType {
         }
     }
 }
+impl std::fmt::Display for FluidDomainSettingsVectorDisplayType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FluidDomainSettingsVectorDisplayType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "NEEDLE" => Ok(Self::Needle),
+            "STREAMLINE" => Ok(Self::Streamline),
+            "MAC" => Ok(Self::Mac),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsVectorDisplayType: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsVectorDisplayType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "NEEDLE" => Ok(Self::Needle),
-            "STREAMLINE" => Ok(Self::Streamline),
-            "MAC" => Ok(Self::Mac),
-            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsVectorDisplayType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FluidDomainSettingsVectorDisplayType {

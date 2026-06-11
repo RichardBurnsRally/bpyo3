@@ -22,7 +22,7 @@ impl<'py> ViewLayers<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(ViewLayer<'py>)>
+    ) -> PyResult<ViewLayer<'py>>
     {
         let py = self.bound().py();
         let args = (

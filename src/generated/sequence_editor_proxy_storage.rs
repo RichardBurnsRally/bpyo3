@@ -21,10 +21,26 @@ pub enum SequenceEditorProxyStorage {
     Project,
 }
 impl SequenceEditorProxyStorage {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::PerStrip => "PER_STRIP",
             Self::Project => "PROJECT",
+        }
+    }
+}
+impl std::fmt::Display for SequenceEditorProxyStorage {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SequenceEditorProxyStorage {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "PER_STRIP" => Ok(Self::PerStrip),
+            "PROJECT" => Ok(Self::Project),
+            _ => Err(PyValueError::new_err(format!("invalid SequenceEditorProxyStorage: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for SequenceEditorProxyStorage {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "PER_STRIP" => Ok(Self::PerStrip),
-            "PROJECT" => Ok(Self::Project),
-            _ => Err(PyValueError::new_err(format!("invalid SequenceEditorProxyStorage: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SequenceEditorProxyStorage {

@@ -23,7 +23,8 @@ pub enum VolumeDisplayInterpolationMethod {
     Closest,
 }
 impl VolumeDisplayInterpolationMethod {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Linear => "LINEAR",
             Self::Cubic => "CUBIC",
@@ -31,16 +32,27 @@ impl VolumeDisplayInterpolationMethod {
         }
     }
 }
+impl std::fmt::Display for VolumeDisplayInterpolationMethod {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for VolumeDisplayInterpolationMethod {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "LINEAR" => Ok(Self::Linear),
+            "CUBIC" => Ok(Self::Cubic),
+            "CLOSEST" => Ok(Self::Closest),
+            _ => Err(PyValueError::new_err(format!("invalid VolumeDisplayInterpolationMethod: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for VolumeDisplayInterpolationMethod {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "LINEAR" => Ok(Self::Linear),
-            "CUBIC" => Ok(Self::Cubic),
-            "CLOSEST" => Ok(Self::Closest),
-            _ => Err(PyValueError::new_err(format!("invalid VolumeDisplayInterpolationMethod: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a VolumeDisplayInterpolationMethod {

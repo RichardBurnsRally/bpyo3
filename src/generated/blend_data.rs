@@ -254,7 +254,7 @@ impl<'py> BlendData<'py> {
     pub fn pack_linked_ids_hierarchy<T0>(
         &self,
         root_id: &T0,
-    ) -> PyResult<(SomeID<'py>)>
+    ) -> PyResult<SomeID<'py>>
     where
         T0: IsID<'py>,
     {

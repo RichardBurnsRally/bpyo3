@@ -486,7 +486,7 @@ impl<'py> GreasePencilLayer<'py> {
     pub fn get_frame_at(
         &self,
         frame_number: i32,
-    ) -> PyResult<(GreasePencilFrame<'py>)>
+    ) -> PyResult<GreasePencilFrame<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -498,7 +498,7 @@ impl<'py> GreasePencilLayer<'py> {
     /// The Grease Pencil frame at the current scene time on this layer.
     pub fn current_frame(
         &self,
-    ) -> PyResult<(GreasePencilFrame<'py>)>
+    ) -> PyResult<GreasePencilFrame<'py>>
     {
         let py = self.bound().py();
         let args = (

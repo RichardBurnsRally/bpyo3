@@ -424,7 +424,7 @@ pub trait IsNodeSocket<'py>: BpyStruct<'py> {
     fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
-    ) -> PyResult<(Option<SomePropertyGroup<'py>>)>
+    ) -> PyResult<Option<SomePropertyGroup<'py>>>
     {
         let py = self.bound().py();
         let args = (
@@ -462,7 +462,7 @@ pub trait IsNodeSocket<'py>: BpyStruct<'py> {
         &self,
         context: &Context<'py>,
         node: &T0,
-    ) -> PyResult<([f32; 4])>
+    ) -> PyResult<[f32; 4]>
     where
         T0: IsNode<'py>,
     {

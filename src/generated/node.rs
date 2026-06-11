@@ -677,7 +677,7 @@ pub trait IsNode<'py>: BpyStruct<'py> {
     fn bl_system_properties_get(
         &self,
         do_create: Option<bool>,
-    ) -> PyResult<(Option<SomePropertyGroup<'py>>)>
+    ) -> PyResult<Option<SomePropertyGroup<'py>>>
     {
         let py = self.bound().py();
         let args = (
@@ -706,7 +706,7 @@ pub trait IsNode<'py>: BpyStruct<'py> {
     fn poll_instance<T0>(
         &self,
         node_tree: &T0,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     where
         T0: IsNodeTree<'py>,
     {
@@ -813,7 +813,7 @@ pub trait IsNode<'py>: BpyStruct<'py> {
     /// Returns a dynamic label string.
     fn draw_label(
         &self,
-    ) -> PyResult<(String)>
+    ) -> PyResult<String>
     {
         let py = self.bound().py();
         let args = (
@@ -824,7 +824,7 @@ pub trait IsNode<'py>: BpyStruct<'py> {
     /// Get the internal lazy-function graph for the body of this zone.
     fn debug_zone_body_lazy_function_graph(
         &self,
-    ) -> PyResult<(String)>
+    ) -> PyResult<String>
     {
         let py = self.bound().py();
         let args = (
@@ -835,7 +835,7 @@ pub trait IsNode<'py>: BpyStruct<'py> {
     /// Get the internal lazy-function graph for this zone.
     fn debug_zone_lazy_function_graph(
         &self,
-    ) -> PyResult<(String)>
+    ) -> PyResult<String>
     {
         let py = self.bound().py();
         let args = (

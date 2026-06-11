@@ -22,7 +22,7 @@ impl<'py> BlendDataCurves<'py> {
     pub fn new<A>(
         &self,
         name: &str,
-    ) -> PyResult<(A)>
+    ) -> PyResult<A>
     where
         A: IsCurve<'py> + IntoItems<ObjectTypeCurveItems>,
     {

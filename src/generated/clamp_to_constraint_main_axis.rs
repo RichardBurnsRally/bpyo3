@@ -21,7 +21,8 @@ pub enum ClampToConstraintMainAxis {
     ClamptoZ,
 }
 impl ClampToConstraintMainAxis {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::ClamptoAuto => "CLAMPTO_AUTO",
             Self::ClamptoX => "CLAMPTO_X",
@@ -30,17 +31,28 @@ impl ClampToConstraintMainAxis {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ClampToConstraintMainAxis {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ClampToConstraintMainAxis {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ClampToConstraintMainAxis {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "CLAMPTO_AUTO" => Ok(Self::ClamptoAuto),
             "CLAMPTO_X" => Ok(Self::ClamptoX),
             "CLAMPTO_Y" => Ok(Self::ClamptoY),
             "CLAMPTO_Z" => Ok(Self::ClamptoZ),
-            _ => Err(PyValueError::new_err(format!("invalid ClampToConstraintMainAxis: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ClampToConstraintMainAxis: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ClampToConstraintMainAxis {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ClampToConstraintMainAxis {

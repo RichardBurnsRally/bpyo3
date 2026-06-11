@@ -23,7 +23,8 @@ pub enum BrushImageBrushTypeItems {
     Mask,
 }
 impl BrushImageBrushTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Draw => "DRAW",
             Self::Soften => "SOFTEN",
@@ -34,19 +35,30 @@ impl BrushImageBrushTypeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for BrushImageBrushTypeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for BrushImageBrushTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BrushImageBrushTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "DRAW" => Ok(Self::Draw),
             "SOFTEN" => Ok(Self::Soften),
             "SMEAR" => Ok(Self::Smear),
             "CLONE" => Ok(Self::Clone),
             "FILL" => Ok(Self::Fill),
             "MASK" => Ok(Self::Mask),
-            _ => Err(PyValueError::new_err(format!("invalid BrushImageBrushTypeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid BrushImageBrushTypeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for BrushImageBrushTypeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BrushImageBrushTypeItems {

@@ -19,10 +19,26 @@ pub enum MaskModifierMode {
     Armature,
 }
 impl MaskModifierMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::VertexGroup => "VERTEX_GROUP",
             Self::Armature => "ARMATURE",
+        }
+    }
+}
+impl std::fmt::Display for MaskModifierMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MaskModifierMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "VERTEX_GROUP" => Ok(Self::VertexGroup),
+            "ARMATURE" => Ok(Self::Armature),
+            _ => Err(PyValueError::new_err(format!("invalid MaskModifierMode: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for MaskModifierMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "VERTEX_GROUP" => Ok(Self::VertexGroup),
-            "ARMATURE" => Ok(Self::Armature),
-            _ => Err(PyValueError::new_err(format!("invalid MaskModifierMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MaskModifierMode {

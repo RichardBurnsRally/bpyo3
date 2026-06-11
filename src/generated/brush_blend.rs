@@ -65,7 +65,8 @@ pub enum BrushBlend {
     AddAlpha,
 }
 impl BrushBlend {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Mix => "MIX",
             Self::Darken => "DARKEN",
@@ -94,11 +95,15 @@ impl BrushBlend {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for BrushBlend {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for BrushBlend {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BrushBlend {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "MIX" => Ok(Self::Mix),
             "DARKEN" => Ok(Self::Darken),
             "MUL" => Ok(Self::Mul),
@@ -123,8 +128,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BrushBlend {
             "LUMINOSITY" => Ok(Self::Luminosity),
             "ERASE_ALPHA" => Ok(Self::EraseAlpha),
             "ADD_ALPHA" => Ok(Self::AddAlpha),
-            _ => Err(PyValueError::new_err(format!("invalid BrushBlend: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid BrushBlend: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for BrushBlend {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BrushBlend {

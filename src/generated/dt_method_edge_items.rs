@@ -27,7 +27,8 @@ pub enum DtMethodEdgeItems {
     EdgeinterpVnorproj,
 }
 impl DtMethodEdgeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Topology => "TOPOLOGY",
             Self::VertNearest => "VERT_NEAREST",
@@ -37,18 +38,29 @@ impl DtMethodEdgeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for DtMethodEdgeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for DtMethodEdgeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for DtMethodEdgeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "TOPOLOGY" => Ok(Self::Topology),
             "VERT_NEAREST" => Ok(Self::VertNearest),
             "NEAREST" => Ok(Self::Nearest),
             "POLY_NEAREST" => Ok(Self::PolyNearest),
             "EDGEINTERP_VNORPROJ" => Ok(Self::EdgeinterpVnorproj),
-            _ => Err(PyValueError::new_err(format!("invalid DtMethodEdgeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid DtMethodEdgeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for DtMethodEdgeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a DtMethodEdgeItems {

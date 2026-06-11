@@ -23,7 +23,8 @@ pub enum ToolSettingsPlaneDepth {
     CursorView,
 }
 impl ToolSettingsPlaneDepth {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Surface => "SURFACE",
             Self::CursorPlane => "CURSOR_PLANE",
@@ -31,16 +32,27 @@ impl ToolSettingsPlaneDepth {
         }
     }
 }
+impl std::fmt::Display for ToolSettingsPlaneDepth {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ToolSettingsPlaneDepth {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "SURFACE" => Ok(Self::Surface),
+            "CURSOR_PLANE" => Ok(Self::CursorPlane),
+            "CURSOR_VIEW" => Ok(Self::CursorView),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsPlaneDepth: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsPlaneDepth {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "SURFACE" => Ok(Self::Surface),
-            "CURSOR_PLANE" => Ok(Self::CursorPlane),
-            "CURSOR_VIEW" => Ok(Self::CursorView),
-            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsPlaneDepth: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ToolSettingsPlaneDepth {

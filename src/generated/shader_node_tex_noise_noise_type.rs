@@ -27,7 +27,8 @@ pub enum ShaderNodeTexNoiseNoiseType {
     HeteroTerrain,
 }
 impl ShaderNodeTexNoiseNoiseType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Multifractal => "MULTIFRACTAL",
             Self::RidgedMultifractal => "RIDGED_MULTIFRACTAL",
@@ -37,18 +38,29 @@ impl ShaderNodeTexNoiseNoiseType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTexNoiseNoiseType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ShaderNodeTexNoiseNoiseType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ShaderNodeTexNoiseNoiseType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "MULTIFRACTAL" => Ok(Self::Multifractal),
             "RIDGED_MULTIFRACTAL" => Ok(Self::RidgedMultifractal),
             "HYBRID_MULTIFRACTAL" => Ok(Self::HybridMultifractal),
             "FBM" => Ok(Self::Fbm),
             "HETERO_TERRAIN" => Ok(Self::HeteroTerrain),
-            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTexNoiseNoiseType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderNodeTexNoiseNoiseType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ShaderNodeTexNoiseNoiseType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ShaderNodeTexNoiseNoiseType {

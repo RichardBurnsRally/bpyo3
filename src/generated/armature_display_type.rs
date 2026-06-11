@@ -27,7 +27,8 @@ pub enum ArmatureDisplayType {
     Wire,
 }
 impl ArmatureDisplayType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Octahedral => "OCTAHEDRAL",
             Self::Stick => "STICK",
@@ -37,18 +38,29 @@ impl ArmatureDisplayType {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ArmatureDisplayType {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ArmatureDisplayType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ArmatureDisplayType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "OCTAHEDRAL" => Ok(Self::Octahedral),
             "STICK" => Ok(Self::Stick),
             "BBONE" => Ok(Self::Bbone),
             "ENVELOPE" => Ok(Self::Envelope),
             "WIRE" => Ok(Self::Wire),
-            _ => Err(PyValueError::new_err(format!("invalid ArmatureDisplayType: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ArmatureDisplayType: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ArmatureDisplayType {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ArmatureDisplayType {

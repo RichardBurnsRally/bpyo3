@@ -29,7 +29,8 @@ pub enum RBRMeshSettingsScmPhysicsBushDensity {
     VeryDense,
 }
 impl RBRMeshSettingsScmPhysicsBushDensity {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::VerySparse => "VERY_SPARSE",
             Self::Sparse => "SPARSE",
@@ -40,19 +41,30 @@ impl RBRMeshSettingsScmPhysicsBushDensity {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for RBRMeshSettingsScmPhysicsBushDensity {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for RBRMeshSettingsScmPhysicsBushDensity {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RBRMeshSettingsScmPhysicsBushDensity {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "VERY_SPARSE" => Ok(Self::VerySparse),
             "SPARSE" => Ok(Self::Sparse),
             "LEAFY" => Ok(Self::Leafy),
             "STRAGGLY" => Ok(Self::Straggly),
             "DENSE" => Ok(Self::Dense),
             "VERY_DENSE" => Ok(Self::VeryDense),
-            _ => Err(PyValueError::new_err(format!("invalid RBRMeshSettingsScmPhysicsBushDensity: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid RBRMeshSettingsScmPhysicsBushDensity: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for RBRMeshSettingsScmPhysicsBushDensity {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RBRMeshSettingsScmPhysicsBushDensity {

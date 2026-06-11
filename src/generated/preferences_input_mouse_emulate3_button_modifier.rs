@@ -19,10 +19,26 @@ pub enum PreferencesInputMouseEmulate3ButtonModifier {
     Oskey,
 }
 impl PreferencesInputMouseEmulate3ButtonModifier {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Alt => "ALT",
             Self::Oskey => "OSKEY",
+        }
+    }
+}
+impl std::fmt::Display for PreferencesInputMouseEmulate3ButtonModifier {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for PreferencesInputMouseEmulate3ButtonModifier {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "ALT" => Ok(Self::Alt),
+            "OSKEY" => Ok(Self::Oskey),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesInputMouseEmulate3ButtonModifier: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesInputMouseEmulate3ButtonModif
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "ALT" => Ok(Self::Alt),
-            "OSKEY" => Ok(Self::Oskey),
-            _ => Err(PyValueError::new_err(format!("invalid PreferencesInputMouseEmulate3ButtonModifier: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a PreferencesInputMouseEmulate3ButtonModifier {

@@ -27,7 +27,8 @@ pub enum ToolSettingsSnapPlayheadElement {
     Strip,
 }
 impl ToolSettingsSnapPlayheadElement {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Frame => "FRAME",
             Self::Second => "SECOND",
@@ -37,18 +38,29 @@ impl ToolSettingsSnapPlayheadElement {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsSnapPlayheadElement {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ToolSettingsSnapPlayheadElement {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ToolSettingsSnapPlayheadElement {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "FRAME" => Ok(Self::Frame),
             "SECOND" => Ok(Self::Second),
             "MARKER" => Ok(Self::Marker),
             "KEY" => Ok(Self::Key),
             "Strip" => Ok(Self::Strip),
-            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsSnapPlayheadElement: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsSnapPlayheadElement: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsSnapPlayheadElement {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ToolSettingsSnapPlayheadElement {

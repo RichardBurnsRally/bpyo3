@@ -22,7 +22,8 @@ pub enum ShaderFxColorizeMode {
     Custom,
 }
 impl ShaderFxColorizeMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Grayscale => "GRAYSCALE",
             Self::Sepia => "SEPIA",
@@ -32,18 +33,29 @@ impl ShaderFxColorizeMode {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for ShaderFxColorizeMode {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for ShaderFxColorizeMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ShaderFxColorizeMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "GRAYSCALE" => Ok(Self::Grayscale),
             "SEPIA" => Ok(Self::Sepia),
             "DUOTONE" => Ok(Self::Duotone),
             "TRANSPARENT" => Ok(Self::Transparent),
             "CUSTOM" => Ok(Self::Custom),
-            _ => Err(PyValueError::new_err(format!("invalid ShaderFxColorizeMode: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid ShaderFxColorizeMode: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for ShaderFxColorizeMode {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ShaderFxColorizeMode {

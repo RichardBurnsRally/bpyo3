@@ -23,7 +23,8 @@ pub enum ToolSettingsSnapUvElement {
     Vertex,
 }
 impl ToolSettingsSnapUvElement {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Increment => "INCREMENT",
             Self::Grid => "GRID",
@@ -31,16 +32,27 @@ impl ToolSettingsSnapUvElement {
         }
     }
 }
+impl std::fmt::Display for ToolSettingsSnapUvElement {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ToolSettingsSnapUvElement {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "INCREMENT" => Ok(Self::Increment),
+            "GRID" => Ok(Self::Grid),
+            "VERTEX" => Ok(Self::Vertex),
+            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsSnapUvElement: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for ToolSettingsSnapUvElement {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "INCREMENT" => Ok(Self::Increment),
-            "GRID" => Ok(Self::Grid),
-            "VERTEX" => Ok(Self::Vertex),
-            _ => Err(PyValueError::new_err(format!("invalid ToolSettingsSnapUvElement: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ToolSettingsSnapUvElement {

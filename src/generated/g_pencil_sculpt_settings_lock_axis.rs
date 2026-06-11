@@ -27,7 +27,8 @@ pub enum GPencilSculptSettingsLockAxis {
     Cursor,
 }
 impl GPencilSculptSettingsLockAxis {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::View => "VIEW",
             Self::AxisY => "AXIS_Y",
@@ -37,18 +38,29 @@ impl GPencilSculptSettingsLockAxis {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for GPencilSculptSettingsLockAxis {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for GPencilSculptSettingsLockAxis {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GPencilSculptSettingsLockAxis {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "VIEW" => Ok(Self::View),
             "AXIS_Y" => Ok(Self::AxisY),
             "AXIS_X" => Ok(Self::AxisX),
             "AXIS_Z" => Ok(Self::AxisZ),
             "CURSOR" => Ok(Self::Cursor),
-            _ => Err(PyValueError::new_err(format!("invalid GPencilSculptSettingsLockAxis: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid GPencilSculptSettingsLockAxis: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for GPencilSculptSettingsLockAxis {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GPencilSculptSettingsLockAxis {

@@ -23,7 +23,8 @@ pub enum FluidDomainSettingsCacheType {
     All,
 }
 impl FluidDomainSettingsCacheType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Replay => "REPLAY",
             Self::Modular => "MODULAR",
@@ -31,16 +32,27 @@ impl FluidDomainSettingsCacheType {
         }
     }
 }
+impl std::fmt::Display for FluidDomainSettingsCacheType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FluidDomainSettingsCacheType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "REPLAY" => Ok(Self::Replay),
+            "MODULAR" => Ok(Self::Modular),
+            "ALL" => Ok(Self::All),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsCacheType: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsCacheType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "REPLAY" => Ok(Self::Replay),
-            "MODULAR" => Ok(Self::Modular),
-            "ALL" => Ok(Self::All),
-            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsCacheType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FluidDomainSettingsCacheType {

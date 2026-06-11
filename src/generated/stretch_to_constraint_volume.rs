@@ -21,7 +21,8 @@ pub enum StretchToConstraintVolume {
     NoVolume,
 }
 impl StretchToConstraintVolume {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::VolumeXzx => "VOLUME_XZX",
             Self::VolumeX => "VOLUME_X",
@@ -30,17 +31,28 @@ impl StretchToConstraintVolume {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for StretchToConstraintVolume {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for StretchToConstraintVolume {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for StretchToConstraintVolume {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "VOLUME_XZX" => Ok(Self::VolumeXzx),
             "VOLUME_X" => Ok(Self::VolumeX),
             "VOLUME_Z" => Ok(Self::VolumeZ),
             "NO_VOLUME" => Ok(Self::NoVolume),
-            _ => Err(PyValueError::new_err(format!("invalid StretchToConstraintVolume: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid StretchToConstraintVolume: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for StretchToConstraintVolume {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a StretchToConstraintVolume {

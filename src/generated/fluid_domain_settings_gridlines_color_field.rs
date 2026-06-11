@@ -23,7 +23,8 @@ pub enum FluidDomainSettingsGridlinesColorField {
     Range,
 }
 impl FluidDomainSettingsGridlinesColorField {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::None => "NONE",
             Self::Flags => "FLAGS",
@@ -31,16 +32,27 @@ impl FluidDomainSettingsGridlinesColorField {
         }
     }
 }
+impl std::fmt::Display for FluidDomainSettingsGridlinesColorField {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for FluidDomainSettingsGridlinesColorField {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "NONE" => Ok(Self::None),
+            "FLAGS" => Ok(Self::Flags),
+            "RANGE" => Ok(Self::Range),
+            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsGridlinesColorField: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for FluidDomainSettingsGridlinesColorField {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "NONE" => Ok(Self::None),
-            "FLAGS" => Ok(Self::Flags),
-            "RANGE" => Ok(Self::Range),
-            _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsGridlinesColorField: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a FluidDomainSettingsGridlinesColorField {

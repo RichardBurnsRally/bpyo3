@@ -23,7 +23,8 @@ pub enum WorldMistSettingsFalloff {
     InverseQuadratic,
 }
 impl WorldMistSettingsFalloff {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Quadratic => "QUADRATIC",
             Self::Linear => "LINEAR",
@@ -31,16 +32,27 @@ impl WorldMistSettingsFalloff {
         }
     }
 }
+impl std::fmt::Display for WorldMistSettingsFalloff {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for WorldMistSettingsFalloff {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "QUADRATIC" => Ok(Self::Quadratic),
+            "LINEAR" => Ok(Self::Linear),
+            "INVERSE_QUADRATIC" => Ok(Self::InverseQuadratic),
+            _ => Err(PyValueError::new_err(format!("invalid WorldMistSettingsFalloff: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for WorldMistSettingsFalloff {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "QUADRATIC" => Ok(Self::Quadratic),
-            "LINEAR" => Ok(Self::Linear),
-            "INVERSE_QUADRATIC" => Ok(Self::InverseQuadratic),
-            _ => Err(PyValueError::new_err(format!("invalid WorldMistSettingsFalloff: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a WorldMistSettingsFalloff {

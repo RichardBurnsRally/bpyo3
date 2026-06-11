@@ -31,7 +31,8 @@ pub enum IDOverrideLibraryPropertyOperationOperation {
     InsertBefore,
 }
 impl IDOverrideLibraryPropertyOperationOperation {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Noop => "NOOP",
             Self::Replace => "REPLACE",
@@ -43,11 +44,15 @@ impl IDOverrideLibraryPropertyOperationOperation {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for IDOverrideLibraryPropertyOperationOperation {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for IDOverrideLibraryPropertyOperationOperation {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for IDOverrideLibraryPropertyOperationOperation {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "NOOP" => Ok(Self::Noop),
             "REPLACE" => Ok(Self::Replace),
             "DIFF_ADD" => Ok(Self::DiffAdd),
@@ -55,8 +60,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for IDOverrideLibraryPropertyOperationOperat
             "FACT_MULTIPLY" => Ok(Self::FactMultiply),
             "INSERT_AFTER" => Ok(Self::InsertAfter),
             "INSERT_BEFORE" => Ok(Self::InsertBefore),
-            _ => Err(PyValueError::new_err(format!("invalid IDOverrideLibraryPropertyOperationOperation: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid IDOverrideLibraryPropertyOperationOperation: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for IDOverrideLibraryPropertyOperationOperation {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a IDOverrideLibraryPropertyOperationOperation {

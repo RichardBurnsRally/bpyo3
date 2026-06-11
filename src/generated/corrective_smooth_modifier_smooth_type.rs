@@ -21,10 +21,26 @@ pub enum CorrectiveSmoothModifierSmoothType {
     LengthWeighted,
 }
 impl CorrectiveSmoothModifierSmoothType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Simple => "SIMPLE",
             Self::LengthWeighted => "LENGTH_WEIGHTED",
+        }
+    }
+}
+impl std::fmt::Display for CorrectiveSmoothModifierSmoothType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for CorrectiveSmoothModifierSmoothType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "SIMPLE" => Ok(Self::Simple),
+            "LENGTH_WEIGHTED" => Ok(Self::LengthWeighted),
+            _ => Err(PyValueError::new_err(format!("invalid CorrectiveSmoothModifierSmoothType: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for CorrectiveSmoothModifierSmoothType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "SIMPLE" => Ok(Self::Simple),
-            "LENGTH_WEIGHTED" => Ok(Self::LengthWeighted),
-            _ => Err(PyValueError::new_err(format!("invalid CorrectiveSmoothModifierSmoothType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a CorrectiveSmoothModifierSmoothType {

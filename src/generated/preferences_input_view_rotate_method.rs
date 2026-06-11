@@ -21,10 +21,26 @@ pub enum PreferencesInputViewRotateMethod {
     Trackball,
 }
 impl PreferencesInputViewRotateMethod {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Turntable => "TURNTABLE",
             Self::Trackball => "TRACKBALL",
+        }
+    }
+}
+impl std::fmt::Display for PreferencesInputViewRotateMethod {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for PreferencesInputViewRotateMethod {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "TURNTABLE" => Ok(Self::Turntable),
+            "TRACKBALL" => Ok(Self::Trackball),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesInputViewRotateMethod: '{s}'"))),
         }
     }
 }
@@ -32,11 +48,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesInputViewRotateMethod {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "TURNTABLE" => Ok(Self::Turntable),
-            "TRACKBALL" => Ok(Self::Trackball),
-            _ => Err(PyValueError::new_err(format!("invalid PreferencesInputViewRotateMethod: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a PreferencesInputViewRotateMethod {

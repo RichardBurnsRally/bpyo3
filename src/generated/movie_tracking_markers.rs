@@ -23,7 +23,7 @@ impl<'py> MovieTrackingMarkers<'py> {
         &self,
         frame: i32,
         exact: Option<bool>,
-    ) -> PyResult<(MovieTrackingMarker<'py>)>
+    ) -> PyResult<MovieTrackingMarker<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -41,7 +41,7 @@ impl<'py> MovieTrackingMarkers<'py> {
         &self,
         frame: i32,
         co: Option<[f32; 2]>,
-    ) -> PyResult<(MovieTrackingMarker<'py>)>
+    ) -> PyResult<MovieTrackingMarker<'py>>
     {
         let py = self.bound().py();
         let args = (

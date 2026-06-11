@@ -23,7 +23,7 @@ impl<'py> BlendDataObjects<'py> {
         &self,
         name: &str,
         object_data: Option<&T0>,
-    ) -> PyResult<(Object<'py>)>
+    ) -> PyResult<Object<'py>>
     where
         T0: IsID<'py>,
     {

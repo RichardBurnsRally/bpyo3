@@ -25,7 +25,8 @@ pub enum LinestyleAlphaModifierTypeItems {
     Tangent,
 }
 impl LinestyleAlphaModifierTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::AlongStroke => "ALONG_STROKE",
             Self::CreaseAngle => "CREASE_ANGLE",
@@ -38,11 +39,15 @@ impl LinestyleAlphaModifierTypeItems {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for LinestyleAlphaModifierTypeItems {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for LinestyleAlphaModifierTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for LinestyleAlphaModifierTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "ALONG_STROKE" => Ok(Self::AlongStroke),
             "CREASE_ANGLE" => Ok(Self::CreaseAngle),
             "CURVATURE_3D" => Ok(Self::Curvature3D),
@@ -51,8 +56,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for LinestyleAlphaModifierTypeItems {
             "MATERIAL" => Ok(Self::Material),
             "NOISE" => Ok(Self::Noise),
             "TANGENT" => Ok(Self::Tangent),
-            _ => Err(PyValueError::new_err(format!("invalid LinestyleAlphaModifierTypeItems: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid LinestyleAlphaModifierTypeItems: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for LinestyleAlphaModifierTypeItems {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a LinestyleAlphaModifierTypeItems {

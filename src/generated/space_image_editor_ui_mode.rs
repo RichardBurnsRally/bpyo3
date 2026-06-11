@@ -23,7 +23,8 @@ pub enum SpaceImageEditorUiMode {
     Mask,
 }
 impl SpaceImageEditorUiMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::View => "VIEW",
             Self::Paint => "PAINT",
@@ -31,16 +32,27 @@ impl SpaceImageEditorUiMode {
         }
     }
 }
+impl std::fmt::Display for SpaceImageEditorUiMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for SpaceImageEditorUiMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "VIEW" => Ok(Self::View),
+            "PAINT" => Ok(Self::Paint),
+            "MASK" => Ok(Self::Mask),
+            _ => Err(PyValueError::new_err(format!("invalid SpaceImageEditorUiMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for SpaceImageEditorUiMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "VIEW" => Ok(Self::View),
-            "PAINT" => Ok(Self::Paint),
-            "MASK" => Ok(Self::Mask),
-            _ => Err(PyValueError::new_err(format!("invalid SpaceImageEditorUiMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a SpaceImageEditorUiMode {

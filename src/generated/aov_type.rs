@@ -19,10 +19,26 @@ pub enum AOVType {
     Value,
 }
 impl AOVType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Color => "COLOR",
             Self::Value => "VALUE",
+        }
+    }
+}
+impl std::fmt::Display for AOVType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for AOVType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "COLOR" => Ok(Self::Color),
+            "VALUE" => Ok(Self::Value),
+            _ => Err(PyValueError::new_err(format!("invalid AOVType: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for AOVType {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "COLOR" => Ok(Self::Color),
-            "VALUE" => Ok(Self::Value),
-            _ => Err(PyValueError::new_err(format!("invalid AOVType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a AOVType {

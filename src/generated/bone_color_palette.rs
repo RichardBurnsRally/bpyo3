@@ -39,7 +39,8 @@ pub enum BoneColorPalette {
     Custom,
 }
 impl BoneColorPalette {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Default => "DEFAULT",
             Self::Theme01 => "THEME01",
@@ -66,11 +67,15 @@ impl BoneColorPalette {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for BoneColorPalette {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for BoneColorPalette {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BoneColorPalette {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "DEFAULT" => Ok(Self::Default),
             "THEME01" => Ok(Self::Theme01),
             "THEME02" => Ok(Self::Theme02),
@@ -93,8 +98,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BoneColorPalette {
             "THEME19" => Ok(Self::Theme19),
             "THEME20" => Ok(Self::Theme20),
             "CUSTOM" => Ok(Self::Custom),
-            _ => Err(PyValueError::new_err(format!("invalid BoneColorPalette: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid BoneColorPalette: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for BoneColorPalette {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BoneColorPalette {

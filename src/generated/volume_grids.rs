@@ -50,7 +50,7 @@ impl<'py> VolumeGrids<'py> {
     /// Load list of grids and metadata from file.
     pub fn load(
         &self,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (
@@ -73,7 +73,7 @@ impl<'py> VolumeGrids<'py> {
     pub fn save(
         &self,
         filepath: &str,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (

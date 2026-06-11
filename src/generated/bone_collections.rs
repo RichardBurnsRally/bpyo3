@@ -55,7 +55,7 @@ impl<'py> BoneCollections<'py> {
         &self,
         name: &str,
         parent: Option<&BoneCollection<'py>>,
-    ) -> PyResult<(BoneCollection<'py>)>
+    ) -> PyResult<BoneCollection<'py>>
     {
         let py = self.bound().py();
         let args = (

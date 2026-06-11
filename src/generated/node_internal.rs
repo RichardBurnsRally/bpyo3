@@ -23,7 +23,7 @@ pub trait IsNodeInternal<'py>: IsNode<'py> {
     fn poll_instance<T0>(
         &self,
         node_tree: &T0,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     where
         T0: IsNodeTree<'py>,
     {

@@ -914,7 +914,7 @@ pub trait IsCurve<'py>: IsID<'py> {
     /// Validate material indices of splines or letters, return True when the curve has had invalid indices corrected (to default 0).
     fn validate_material_indices(
         &self,
-    ) -> PyResult<(bool)>
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (

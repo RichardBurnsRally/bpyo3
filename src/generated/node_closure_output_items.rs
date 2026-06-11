@@ -22,7 +22,7 @@ impl<'py> NodeClosureOutputItems<'py> {
         &self,
         socket_type: NodeSocketDataTypeItems,
         name: &str,
-    ) -> PyResult<(NodeClosureOutputItem<'py>)>
+    ) -> PyResult<NodeClosureOutputItem<'py>>
     {
         let py = self.bound().py();
         let args = (

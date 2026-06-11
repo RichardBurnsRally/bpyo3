@@ -23,7 +23,7 @@ impl<'py> AnnotationFrames<'py> {
         &self,
         frame_number: i32,
         active: Option<bool>,
-    ) -> PyResult<(AnnotationFrame<'py>)>
+    ) -> PyResult<AnnotationFrame<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -53,7 +53,7 @@ impl<'py> AnnotationFrames<'py> {
     pub fn copy(
         &self,
         source: &AnnotationFrame<'py>,
-    ) -> PyResult<(AnnotationFrame<'py>)>
+    ) -> PyResult<AnnotationFrame<'py>>
     {
         let py = self.bound().py();
         let args = (

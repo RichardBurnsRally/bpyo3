@@ -19,10 +19,26 @@ pub enum GreasePencilSubdivModifierSubdivisionType {
     Simple,
 }
 impl GreasePencilSubdivModifierSubdivisionType {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::CatmullClark => "CATMULL_CLARK",
             Self::Simple => "SIMPLE",
+        }
+    }
+}
+impl std::fmt::Display for GreasePencilSubdivModifierSubdivisionType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for GreasePencilSubdivModifierSubdivisionType {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "CATMULL_CLARK" => Ok(Self::CatmullClark),
+            "SIMPLE" => Ok(Self::Simple),
+            _ => Err(PyValueError::new_err(format!("invalid GreasePencilSubdivModifierSubdivisionType: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for GreasePencilSubdivModifierSubdivisionTyp
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "CATMULL_CLARK" => Ok(Self::CatmullClark),
-            "SIMPLE" => Ok(Self::Simple),
-            _ => Err(PyValueError::new_err(format!("invalid GreasePencilSubdivModifierSubdivisionType: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a GreasePencilSubdivModifierSubdivisionType {

@@ -22,7 +22,7 @@ impl<'py> ActionLayers<'py> {
     pub fn new(
         &self,
         name: &str,
-    ) -> PyResult<(ActionLayer<'py>)>
+    ) -> PyResult<ActionLayer<'py>>
     {
         let py = self.bound().py();
         let args = (

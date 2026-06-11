@@ -144,7 +144,7 @@ impl<'py> AnimData<'py> {
         &self,
         frame: f32,
         invert: Option<bool>,
-    ) -> PyResult<(f32)>
+    ) -> PyResult<f32>
     {
         let py = self.bound().py();
         let args = (

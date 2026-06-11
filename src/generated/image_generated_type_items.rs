@@ -23,7 +23,8 @@ pub enum ImageGeneratedTypeItems {
     ColorGrid,
 }
 impl ImageGeneratedTypeItems {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Blank => "BLANK",
             Self::UvGrid => "UV_GRID",
@@ -31,16 +32,27 @@ impl ImageGeneratedTypeItems {
         }
     }
 }
+impl std::fmt::Display for ImageGeneratedTypeItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ImageGeneratedTypeItems {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "BLANK" => Ok(Self::Blank),
+            "UV_GRID" => Ok(Self::UvGrid),
+            "COLOR_GRID" => Ok(Self::ColorGrid),
+            _ => Err(PyValueError::new_err(format!("invalid ImageGeneratedTypeItems: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for ImageGeneratedTypeItems {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "BLANK" => Ok(Self::Blank),
-            "UV_GRID" => Ok(Self::UvGrid),
-            "COLOR_GRID" => Ok(Self::ColorGrid),
-            _ => Err(PyValueError::new_err(format!("invalid ImageGeneratedTypeItems: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ImageGeneratedTypeItems {

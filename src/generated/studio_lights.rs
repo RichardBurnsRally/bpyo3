@@ -23,7 +23,7 @@ impl<'py> StudioLights<'py> {
         &self,
         path: &str,
         type_: StudioLightsLoadType,
-    ) -> PyResult<(StudioLight<'py>)>
+    ) -> PyResult<StudioLight<'py>>
     {
         let py = self.bound().py();
         let args = (
@@ -37,7 +37,7 @@ impl<'py> StudioLights<'py> {
     pub fn new(
         &self,
         path: &str,
-    ) -> PyResult<(StudioLight<'py>)>
+    ) -> PyResult<StudioLight<'py>>
     {
         let py = self.bound().py();
         let args = (

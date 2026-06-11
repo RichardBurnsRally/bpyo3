@@ -23,7 +23,7 @@ impl<'py> BlendDataTextures<'py> {
         &self,
         name: &str,
         type_: TextureTypeItems,
-    ) -> PyResult<(SomeTexture<'py>)>
+    ) -> PyResult<SomeTexture<'py>>
     {
         let py = self.bound().py();
         let args = (

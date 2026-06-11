@@ -19,10 +19,26 @@ pub enum BatchRenameActionStripPart {
     End,
 }
 impl BatchRenameActionStripPart {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Start => "START",
             Self::End => "END",
+        }
+    }
+}
+impl std::fmt::Display for BatchRenameActionStripPart {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for BatchRenameActionStripPart {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "START" => Ok(Self::Start),
+            "END" => Ok(Self::End),
+            _ => Err(PyValueError::new_err(format!("invalid BatchRenameActionStripPart: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for BatchRenameActionStripPart {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "START" => Ok(Self::Start),
-            "END" => Ok(Self::End),
-            _ => Err(PyValueError::new_err(format!("invalid BatchRenameActionStripPart: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a BatchRenameActionStripPart {

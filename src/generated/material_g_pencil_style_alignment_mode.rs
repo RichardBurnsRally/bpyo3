@@ -23,7 +23,8 @@ pub enum MaterialGPencilStyleAlignmentMode {
     Fixed,
 }
 impl MaterialGPencilStyleAlignmentMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Path => "PATH",
             Self::Object => "OBJECT",
@@ -31,16 +32,27 @@ impl MaterialGPencilStyleAlignmentMode {
         }
     }
 }
+impl std::fmt::Display for MaterialGPencilStyleAlignmentMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for MaterialGPencilStyleAlignmentMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "PATH" => Ok(Self::Path),
+            "OBJECT" => Ok(Self::Object),
+            "FIXED" => Ok(Self::Fixed),
+            _ => Err(PyValueError::new_err(format!("invalid MaterialGPencilStyleAlignmentMode: '{s}'"))),
+        }
+    }
+}
 impl<'a, 'py> FromPyObject<'a, 'py> for MaterialGPencilStyleAlignmentMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "PATH" => Ok(Self::Path),
-            "OBJECT" => Ok(Self::Object),
-            "FIXED" => Ok(Self::Fixed),
-            _ => Err(PyValueError::new_err(format!("invalid MaterialGPencilStyleAlignmentMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a MaterialGPencilStyleAlignmentMode {

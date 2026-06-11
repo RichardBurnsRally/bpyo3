@@ -19,10 +19,26 @@ pub enum ScopesVectorscopeMode {
     Rgb,
 }
 impl ScopesVectorscopeMode {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Luma => "LUMA",
             Self::Rgb => "RGB",
+        }
+    }
+}
+impl std::fmt::Display for ScopesVectorscopeMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for ScopesVectorscopeMode {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "LUMA" => Ok(Self::Luma),
+            "RGB" => Ok(Self::Rgb),
+            _ => Err(PyValueError::new_err(format!("invalid ScopesVectorscopeMode: '{s}'"))),
         }
     }
 }
@@ -30,11 +46,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for ScopesVectorscopeMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
-            "LUMA" => Ok(Self::Luma),
-            "RGB" => Ok(Self::Rgb),
-            _ => Err(PyValueError::new_err(format!("invalid ScopesVectorscopeMode: '{}'", &*str))),
-        }
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a ScopesVectorscopeMode {

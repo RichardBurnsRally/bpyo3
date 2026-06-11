@@ -39,7 +39,8 @@ pub enum RBRWorldSettingsCloudName {
     Precipitation02Pc,
 }
 impl RBRWorldSettingsCloudName {
-    fn to_py_name(self) -> &'static str {
+    /// The python identifier for this enum value.
+    pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Clear => "CLEAR",
             Self::Clear02 => "CLEAR02",
@@ -55,11 +56,15 @@ impl RBRWorldSettingsCloudName {
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for RBRWorldSettingsCloudName {
-    type Error = PyErr;
-    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
-        let str = ob.extract::<PyBackedStr>()?;
-        match &*str {
+impl std::fmt::Display for RBRWorldSettingsCloudName {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.to_py_name())
+    }
+}
+impl std::str::FromStr for RBRWorldSettingsCloudName {
+    type Err = PyErr;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
             "CLEAR" => Ok(Self::Clear),
             "CLEAR02" => Ok(Self::Clear02),
             "CLOUDED" => Ok(Self::Clouded),
@@ -71,8 +76,15 @@ impl<'a, 'py> FromPyObject<'a, 'py> for RBRWorldSettingsCloudName {
             "PRECIPITATION" => Ok(Self::Precipitation),
             "PRECIPITATION_PC" => Ok(Self::PrecipitationPc),
             "PRECIPITATION02_PC" => Ok(Self::Precipitation02Pc),
-            _ => Err(PyValueError::new_err(format!("invalid RBRWorldSettingsCloudName: '{}'", &*str))),
+            _ => Err(PyValueError::new_err(format!("invalid RBRWorldSettingsCloudName: '{s}'"))),
         }
+    }
+}
+impl<'a, 'py> FromPyObject<'a, 'py> for RBRWorldSettingsCloudName {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
+        let str = ob.extract::<PyBackedStr>()?;
+        str.parse()
     }
 }
 impl<'a, 'py> IntoPyObject<'py> for &'a RBRWorldSettingsCloudName {

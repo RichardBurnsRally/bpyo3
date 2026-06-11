@@ -23,7 +23,7 @@ impl<'py> LineStyleGeometryModifiers<'py> {
         &self,
         name: &str,
         type_: LinestyleGeometryModifierTypeItems,
-    ) -> PyResult<(SomeLineStyleGeometryModifier<'py>)>
+    ) -> PyResult<SomeLineStyleGeometryModifier<'py>>
     {
         let py = self.bound().py();
         let args = (
