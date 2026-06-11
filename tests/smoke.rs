@@ -196,5 +196,54 @@ fn run(py: Python<'_>) -> PyResult<()> {
     let new_obj = data.get_objects()?.new("smoke-object", Some(&new_mesh))?;
     assert_eq!(new_obj.get_name()?, "smoke-object");
 
+    if std::env::var_os("BPYO3_BENCH").is_some() {
+        bench(&data, &cube)?;
+    }
+
+    Ok(())
+}
+
+/// Opt-in micro benchmarks (BPYO3_BENCH=1; combine with `./test.sh --release`
+/// for meaningful numbers). Not asserted on, just printed.
+fn bench(data: &BlendData<'_>, cube: &Object<'_>) -> PyResult<()> {
+    use std::time::Instant;
+
+    let mesh = data.get_meshes()?.new("bench-mesh")?;
+    let mut vertices = mesh.get_vertices()?;
+    vertices.add(1_000_000)?;
+    let n = vertices.len()?;
+
+    let mut best = f64::MAX;
+    for _ in 0..3 {
+        let mut target = GetMeshVertexTarget::Co(vec![[0.0; 3]; n]);
+        let t = Instant::now();
+        vertices.foreach_get(&mut target)?;
+        best = best.min(t.elapsed().as_secs_f64());
+        std::hint::black_box(&target);
+    }
+    println!("bench: foreach_get co x{n}: {:.2}ms", best * 1e3);
+
+    let coords = vec![[0.5f32; 3]; n];
+    let mut best = f64::MAX;
+    for _ in 0..3 {
+        let target = SetMeshVertexTarget::Co(coords.clone());
+        let t = Instant::now();
+        vertices.foreach_set(target)?;
+        best = best.min(t.elapsed().as_secs_f64());
+    }
+    println!("bench: foreach_set co x{n}: {:.2}ms", best * 1e3);
+
+    let t = Instant::now();
+    for _ in 0..100_000 {
+        std::hint::black_box(cube.get_location()?);
+    }
+    println!("bench: get_location x100k: {:.2}ms", t.elapsed().as_secs_f64() * 1e3);
+
+    let t = Instant::now();
+    for _ in 0..100_000 {
+        cube.set_location([1.0, 2.0, 3.0])?;
+    }
+    println!("bench: set_location x100k: {:.2}ms", t.elapsed().as_secs_f64() * 1e3);
+
     Ok(())
 }
