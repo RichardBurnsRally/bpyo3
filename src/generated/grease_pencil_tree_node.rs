@@ -111,6 +111,8 @@ pub trait IsGreasePencilTreeNode<'py>: BpyStruct<'py> {
 pub enum SomeGreasePencilTreeNode<'py> {
     GreasePencilLayer(GreasePencilLayer<'py>),
     GreasePencilLayerGroup(GreasePencilLayerGroup<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsGreasePencilTreeNode<'py> for SomeGreasePencilTreeNode<'py> {}
 impl<'py> SomeGreasePencilTreeNode<'py> {
@@ -136,7 +138,7 @@ impl<'py> SomeGreasePencilTreeNode<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeGreasePencilTreeNode: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeGreasePencilTreeNode<'py> {
@@ -148,6 +150,7 @@ impl<'py> BpyStruct<'py> for SomeGreasePencilTreeNode<'py> {
         match self {
             Self::GreasePencilLayer(x) => x.bound(),
             Self::GreasePencilLayerGroup(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -159,6 +162,7 @@ impl<'py> IntoPyObject<'py> for SomeGreasePencilTreeNode<'py> {
         match self {
             Self::GreasePencilLayer(x) => x.into_pyobject(py),
             Self::GreasePencilLayerGroup(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

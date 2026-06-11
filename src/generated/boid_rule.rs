@@ -134,6 +134,8 @@ pub enum SomeBoidRule<'py> {
     BoidRuleFight(BoidRuleFight<'py>),
     BoidRuleFollowLeader(BoidRuleFollowLeader<'py>),
     BoidRuleGoal(BoidRuleGoal<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsBoidRule<'py> for SomeBoidRule<'py> {}
 impl<'py> SomeBoidRule<'py> {
@@ -163,7 +165,7 @@ impl<'py> SomeBoidRule<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeBoidRule: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeBoidRule<'py> {
@@ -179,6 +181,7 @@ impl<'py> BpyStruct<'py> for SomeBoidRule<'py> {
             Self::BoidRuleFight(x) => x.bound(),
             Self::BoidRuleFollowLeader(x) => x.bound(),
             Self::BoidRuleGoal(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -194,6 +197,7 @@ impl<'py> IntoPyObject<'py> for SomeBoidRule<'py> {
             Self::BoidRuleFight(x) => x.into_pyobject(py),
             Self::BoidRuleFollowLeader(x) => x.into_pyobject(py),
             Self::BoidRuleGoal(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

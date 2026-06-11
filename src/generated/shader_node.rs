@@ -125,6 +125,8 @@ pub enum SomeShaderNode<'py> {
     ShaderNodeVolumeScatter(ShaderNodeVolumeScatter<'py>),
     ShaderNodeWavelength(ShaderNodeWavelength<'py>),
     ShaderNodeWireframe(ShaderNodeWireframe<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsNodeInternal<'py> for SomeShaderNode<'py> {}
 impl<'py> IsNode<'py> for SomeShaderNode<'py> {}
@@ -251,7 +253,7 @@ impl<'py> SomeShaderNode<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeShaderNode: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeShaderNode<'py> {
@@ -362,6 +364,7 @@ impl<'py> BpyStruct<'py> for SomeShaderNode<'py> {
             Self::ShaderNodeVolumeScatter(x) => x.bound(),
             Self::ShaderNodeWavelength(x) => x.bound(),
             Self::ShaderNodeWireframe(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -472,6 +475,7 @@ impl<'py> IntoPyObject<'py> for SomeShaderNode<'py> {
             Self::ShaderNodeVolumeScatter(x) => x.into_pyobject(py),
             Self::ShaderNodeWavelength(x) => x.into_pyobject(py),
             Self::ShaderNodeWireframe(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

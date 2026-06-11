@@ -109,6 +109,8 @@ pub enum SomeKeyingSetInfo<'py> {
     Scaling(Scaling<'py>),
     WholeCharacter(WholeCharacter<'py>),
     WholeCharacterSelected(WholeCharacterSelected<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsKeyingSetInfo<'py> for SomeKeyingSetInfo<'py> {}
 impl<'py> SomeKeyingSetInfo<'py> {
@@ -140,7 +142,7 @@ impl<'py> SomeKeyingSetInfo<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeKeyingSetInfo: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeKeyingSetInfo<'py> {
@@ -158,6 +160,7 @@ impl<'py> BpyStruct<'py> for SomeKeyingSetInfo<'py> {
             Self::Scaling(x) => x.bound(),
             Self::WholeCharacter(x) => x.bound(),
             Self::WholeCharacterSelected(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -175,6 +178,7 @@ impl<'py> IntoPyObject<'py> for SomeKeyingSetInfo<'py> {
             Self::Scaling(x) => x.into_pyobject(py),
             Self::WholeCharacter(x) => x.into_pyobject(py),
             Self::WholeCharacterSelected(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

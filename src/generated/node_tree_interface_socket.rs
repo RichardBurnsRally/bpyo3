@@ -304,6 +304,8 @@ pub enum SomeNodeTreeInterfaceSocket<'py> {
     NodeTreeInterfaceSocketVectorXYZ(NodeTreeInterfaceSocketVectorXYZ<'py>),
     NodeTreeInterfaceSocketVectorXYZ2D(NodeTreeInterfaceSocketVectorXYZ2D<'py>),
     NodeTreeInterfaceSocketVectorXYZ4D(NodeTreeInterfaceSocketVectorXYZ4D<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsNodeTreeInterfaceItem<'py> for SomeNodeTreeInterfaceSocket<'py> {}
 impl<'py> IsNodeTreeInterfaceSocket<'py> for SomeNodeTreeInterfaceSocket<'py> {}
@@ -386,7 +388,7 @@ impl<'py> SomeNodeTreeInterfaceSocket<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeNodeTreeInterfaceSocket: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeNodeTreeInterfaceSocket<'py> {
@@ -454,6 +456,7 @@ impl<'py> BpyStruct<'py> for SomeNodeTreeInterfaceSocket<'py> {
             Self::NodeTreeInterfaceSocketVectorXYZ(x) => x.bound(),
             Self::NodeTreeInterfaceSocketVectorXYZ2D(x) => x.bound(),
             Self::NodeTreeInterfaceSocketVectorXYZ4D(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -521,6 +524,7 @@ impl<'py> IntoPyObject<'py> for SomeNodeTreeInterfaceSocket<'py> {
             Self::NodeTreeInterfaceSocketVectorXYZ(x) => x.into_pyobject(py),
             Self::NodeTreeInterfaceSocketVectorXYZ2D(x) => x.into_pyobject(py),
             Self::NodeTreeInterfaceSocketVectorXYZ4D(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

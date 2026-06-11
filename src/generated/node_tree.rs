@@ -271,6 +271,8 @@ pub enum SomeNodeTree<'py> {
     GeometryNodeTree(GeometryNodeTree<'py>),
     ShaderNodeTree(ShaderNodeTree<'py>),
     TextureNodeTree(TextureNodeTree<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsID<'py> for SomeNodeTree<'py> {}
 impl<'py> IsNodeTree<'py> for SomeNodeTree<'py> {}
@@ -299,7 +301,7 @@ impl<'py> SomeNodeTree<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeNodeTree: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeNodeTree<'py> {
@@ -313,6 +315,7 @@ impl<'py> BpyStruct<'py> for SomeNodeTree<'py> {
             Self::GeometryNodeTree(x) => x.bound(),
             Self::ShaderNodeTree(x) => x.bound(),
             Self::TextureNodeTree(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -326,6 +329,7 @@ impl<'py> IntoPyObject<'py> for SomeNodeTree<'py> {
             Self::GeometryNodeTree(x) => x.into_pyobject(py),
             Self::ShaderNodeTree(x) => x.into_pyobject(py),
             Self::TextureNodeTree(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

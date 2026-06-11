@@ -71,6 +71,8 @@ pub enum SomeLineStyleColorModifier<'py> {
     LineStyleColorModifier_Material(LineStyleColorModifier_Material<'py>),
     LineStyleColorModifier_Noise(LineStyleColorModifier_Noise<'py>),
     LineStyleColorModifier_Tangent(LineStyleColorModifier_Tangent<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsLineStyleModifier<'py> for SomeLineStyleColorModifier<'py> {}
 impl<'py> IsLineStyleColorModifier<'py> for SomeLineStyleColorModifier<'py> {}
@@ -103,7 +105,7 @@ impl<'py> SomeLineStyleColorModifier<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeLineStyleColorModifier: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeLineStyleColorModifier<'py> {
@@ -121,6 +123,7 @@ impl<'py> BpyStruct<'py> for SomeLineStyleColorModifier<'py> {
             Self::LineStyleColorModifier_Material(x) => x.bound(),
             Self::LineStyleColorModifier_Noise(x) => x.bound(),
             Self::LineStyleColorModifier_Tangent(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -138,6 +141,7 @@ impl<'py> IntoPyObject<'py> for SomeLineStyleColorModifier<'py> {
             Self::LineStyleColorModifier_Material(x) => x.into_pyobject(py),
             Self::LineStyleColorModifier_Noise(x) => x.into_pyobject(py),
             Self::LineStyleColorModifier_Tangent(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

@@ -71,6 +71,8 @@ pub enum SomeLineStyleAlphaModifier<'py> {
     LineStyleAlphaModifier_Material(LineStyleAlphaModifier_Material<'py>),
     LineStyleAlphaModifier_Noise(LineStyleAlphaModifier_Noise<'py>),
     LineStyleAlphaModifier_Tangent(LineStyleAlphaModifier_Tangent<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsLineStyleModifier<'py> for SomeLineStyleAlphaModifier<'py> {}
 impl<'py> IsLineStyleAlphaModifier<'py> for SomeLineStyleAlphaModifier<'py> {}
@@ -103,7 +105,7 @@ impl<'py> SomeLineStyleAlphaModifier<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeLineStyleAlphaModifier: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeLineStyleAlphaModifier<'py> {
@@ -121,6 +123,7 @@ impl<'py> BpyStruct<'py> for SomeLineStyleAlphaModifier<'py> {
             Self::LineStyleAlphaModifier_Material(x) => x.bound(),
             Self::LineStyleAlphaModifier_Noise(x) => x.bound(),
             Self::LineStyleAlphaModifier_Tangent(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -138,6 +141,7 @@ impl<'py> IntoPyObject<'py> for SomeLineStyleAlphaModifier<'py> {
             Self::LineStyleAlphaModifier_Material(x) => x.into_pyobject(py),
             Self::LineStyleAlphaModifier_Noise(x) => x.into_pyobject(py),
             Self::LineStyleAlphaModifier_Tangent(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

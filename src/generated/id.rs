@@ -669,6 +669,8 @@ pub enum SomeID<'py> {
     WoodTexture(WoodTexture<'py>),
     WorkSpace(WorkSpace<'py>),
     World(World<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsID<'py> for SomeID<'py> {}
 impl<'py> SomeID<'py> {
@@ -751,7 +753,7 @@ impl<'py> SomeID<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeID: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeID<'py> {
@@ -820,6 +822,7 @@ impl<'py> BpyStruct<'py> for SomeID<'py> {
             Self::WoodTexture(x) => x.bound(),
             Self::WorkSpace(x) => x.bound(),
             Self::World(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -888,6 +891,7 @@ impl<'py> IntoPyObject<'py> for SomeID<'py> {
             Self::WoodTexture(x) => x.into_pyobject(py),
             Self::WorkSpace(x) => x.into_pyobject(py),
             Self::World(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

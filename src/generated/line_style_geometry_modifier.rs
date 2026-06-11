@@ -77,6 +77,8 @@ pub enum SomeLineStyleGeometryModifier<'py> {
     LineStyleGeometryModifier_SinusDisplacement(LineStyleGeometryModifier_SinusDisplacement<'py>),
     LineStyleGeometryModifier_SpatialNoise(LineStyleGeometryModifier_SpatialNoise<'py>),
     LineStyleGeometryModifier_TipRemover(LineStyleGeometryModifier_TipRemover<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsLineStyleModifier<'py> for SomeLineStyleGeometryModifier<'py> {}
 impl<'py> IsLineStyleGeometryModifier<'py> for SomeLineStyleGeometryModifier<'py> {}
@@ -115,7 +117,7 @@ impl<'py> SomeLineStyleGeometryModifier<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeLineStyleGeometryModifier: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeLineStyleGeometryModifier<'py> {
@@ -139,6 +141,7 @@ impl<'py> BpyStruct<'py> for SomeLineStyleGeometryModifier<'py> {
             Self::LineStyleGeometryModifier_SinusDisplacement(x) => x.bound(),
             Self::LineStyleGeometryModifier_SpatialNoise(x) => x.bound(),
             Self::LineStyleGeometryModifier_TipRemover(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -162,6 +165,7 @@ impl<'py> IntoPyObject<'py> for SomeLineStyleGeometryModifier<'py> {
             Self::LineStyleGeometryModifier_SinusDisplacement(x) => x.into_pyobject(py),
             Self::LineStyleGeometryModifier_SpatialNoise(x) => x.into_pyobject(py),
             Self::LineStyleGeometryModifier_TipRemover(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

@@ -404,6 +404,8 @@ pub enum SomeLightProbe<'py> {
     LightProbePlane(LightProbePlane<'py>),
     LightProbeSphere(LightProbeSphere<'py>),
     LightProbeVolume(LightProbeVolume<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsID<'py> for SomeLightProbe<'py> {}
 impl<'py> IsLightProbe<'py> for SomeLightProbe<'py> {}
@@ -431,7 +433,7 @@ impl<'py> SomeLightProbe<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeLightProbe: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeLightProbe<'py> {
@@ -444,6 +446,7 @@ impl<'py> BpyStruct<'py> for SomeLightProbe<'py> {
             Self::LightProbePlane(x) => x.bound(),
             Self::LightProbeSphere(x) => x.bound(),
             Self::LightProbeVolume(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -456,6 +459,7 @@ impl<'py> IntoPyObject<'py> for SomeLightProbe<'py> {
             Self::LightProbePlane(x) => x.into_pyobject(py),
             Self::LightProbeSphere(x) => x.into_pyobject(py),
             Self::LightProbeVolume(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

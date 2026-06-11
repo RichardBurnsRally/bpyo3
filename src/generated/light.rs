@@ -513,6 +513,8 @@ pub enum SomeLight<'py> {
     PointLight(PointLight<'py>),
     SpotLight(SpotLight<'py>),
     SunLight(SunLight<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsID<'py> for SomeLight<'py> {}
 impl<'py> IsLight<'py> for SomeLight<'py> {}
@@ -541,7 +543,7 @@ impl<'py> SomeLight<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeLight: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeLight<'py> {
@@ -555,6 +557,7 @@ impl<'py> BpyStruct<'py> for SomeLight<'py> {
             Self::PointLight(x) => x.bound(),
             Self::SpotLight(x) => x.bound(),
             Self::SunLight(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -568,6 +571,7 @@ impl<'py> IntoPyObject<'py> for SomeLight<'py> {
             Self::PointLight(x) => x.into_pyobject(py),
             Self::SpotLight(x) => x.into_pyobject(py),
             Self::SunLight(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

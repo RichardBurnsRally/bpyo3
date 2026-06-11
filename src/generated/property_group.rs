@@ -119,6 +119,8 @@ pub enum SomePropertyGroup<'py> {
     SelectedUvElement(SelectedUvElement<'py>),
     SelectionEntry(SelectionEntry<'py>),
     SelectionSet(SelectionSet<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsPropertyGroup<'py> for SomePropertyGroup<'py> {}
 impl<'py> SomePropertyGroup<'py> {
@@ -183,7 +185,7 @@ impl<'py> SomePropertyGroup<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomePropertyGroup: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomePropertyGroup<'py> {
@@ -234,6 +236,7 @@ impl<'py> BpyStruct<'py> for SomePropertyGroup<'py> {
             Self::SelectedUvElement(x) => x.bound(),
             Self::SelectionEntry(x) => x.bound(),
             Self::SelectionSet(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -284,6 +287,7 @@ impl<'py> IntoPyObject<'py> for SomePropertyGroup<'py> {
             Self::SelectedUvElement(x) => x.into_pyobject(py),
             Self::SelectionEntry(x) => x.into_pyobject(py),
             Self::SelectionSet(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

@@ -96,6 +96,8 @@ pub enum SomeTextureSlot<'py> {
     BrushTextureSlot(BrushTextureSlot<'py>),
     LineStyleTextureSlot(LineStyleTextureSlot<'py>),
     ParticleSettingsTextureSlot(ParticleSettingsTextureSlot<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsTextureSlot<'py> for SomeTextureSlot<'py> {}
 impl<'py> SomeTextureSlot<'py> {
@@ -122,7 +124,7 @@ impl<'py> SomeTextureSlot<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeTextureSlot: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeTextureSlot<'py> {
@@ -135,6 +137,7 @@ impl<'py> BpyStruct<'py> for SomeTextureSlot<'py> {
             Self::BrushTextureSlot(x) => x.bound(),
             Self::LineStyleTextureSlot(x) => x.bound(),
             Self::ParticleSettingsTextureSlot(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -147,6 +150,7 @@ impl<'py> IntoPyObject<'py> for SomeTextureSlot<'py> {
             Self::BrushTextureSlot(x) => x.into_pyobject(py),
             Self::LineStyleTextureSlot(x) => x.into_pyobject(py),
             Self::ParticleSettingsTextureSlot(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

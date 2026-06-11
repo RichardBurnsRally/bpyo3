@@ -342,6 +342,8 @@ pub enum SomeConstraint<'py> {
     TrackToConstraint(TrackToConstraint<'py>),
     TransformCacheConstraint(TransformCacheConstraint<'py>),
     TransformConstraint(TransformConstraint<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsConstraint<'py> for SomeConstraint<'py> {}
 impl<'py> SomeConstraint<'py> {
@@ -394,7 +396,7 @@ impl<'py> SomeConstraint<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeConstraint: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeConstraint<'py> {
@@ -433,6 +435,7 @@ impl<'py> BpyStruct<'py> for SomeConstraint<'py> {
             Self::TrackToConstraint(x) => x.bound(),
             Self::TransformCacheConstraint(x) => x.bound(),
             Self::TransformConstraint(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -471,6 +474,7 @@ impl<'py> IntoPyObject<'py> for SomeConstraint<'py> {
             Self::TrackToConstraint(x) => x.into_pyobject(py),
             Self::TransformCacheConstraint(x) => x.into_pyobject(py),
             Self::TransformConstraint(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

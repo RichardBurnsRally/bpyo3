@@ -46,6 +46,8 @@ pub enum SomeAddonPreferences<'py> {
     CyclesPreferences(CyclesPreferences<'py>),
     GLTF_AddonPreferences(GLTF_AddonPreferences<'py>),
     RBRAddonPreferences(RBRAddonPreferences<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsAddonPreferences<'py> for SomeAddonPreferences<'py> {}
 impl<'py> SomeAddonPreferences<'py> {
@@ -72,7 +74,7 @@ impl<'py> SomeAddonPreferences<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeAddonPreferences: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeAddonPreferences<'py> {
@@ -85,6 +87,7 @@ impl<'py> BpyStruct<'py> for SomeAddonPreferences<'py> {
             Self::CyclesPreferences(x) => x.bound(),
             Self::GLTF_AddonPreferences(x) => x.bound(),
             Self::RBRAddonPreferences(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -97,6 +100,7 @@ impl<'py> IntoPyObject<'py> for SomeAddonPreferences<'py> {
             Self::CyclesPreferences(x) => x.into_pyobject(py),
             Self::GLTF_AddonPreferences(x) => x.into_pyobject(py),
             Self::RBRAddonPreferences(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

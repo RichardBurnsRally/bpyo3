@@ -717,6 +717,8 @@ pub enum SomeStrip<'py> {
     SubtractStrip(SubtractStrip<'py>),
     TextStrip(TextStrip<'py>),
     WipeStrip(WipeStrip<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsStrip<'py> for SomeStrip<'py> {}
 impl<'py> SomeStrip<'py> {
@@ -763,7 +765,7 @@ impl<'py> SomeStrip<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeStrip: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeStrip<'py> {
@@ -796,6 +798,7 @@ impl<'py> BpyStruct<'py> for SomeStrip<'py> {
             Self::SubtractStrip(x) => x.bound(),
             Self::TextStrip(x) => x.bound(),
             Self::WipeStrip(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -828,6 +831,7 @@ impl<'py> IntoPyObject<'py> for SomeStrip<'py> {
             Self::SubtractStrip(x) => x.into_pyobject(py),
             Self::TextStrip(x) => x.into_pyobject(py),
             Self::WipeStrip(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

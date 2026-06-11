@@ -136,6 +136,8 @@ pub enum SomeSpace<'py> {
     SpaceSpreadsheet(SpaceSpreadsheet<'py>),
     SpaceTextEditor(SpaceTextEditor<'py>),
     SpaceView3D(SpaceView3D<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsSpace<'py> for SomeSpace<'py> {}
 impl<'py> SomeSpace<'py> {
@@ -175,7 +177,7 @@ impl<'py> SomeSpace<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeSpace: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeSpace<'py> {
@@ -201,6 +203,7 @@ impl<'py> BpyStruct<'py> for SomeSpace<'py> {
             Self::SpaceSpreadsheet(x) => x.bound(),
             Self::SpaceTextEditor(x) => x.bound(),
             Self::SpaceView3D(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -226,6 +229,7 @@ impl<'py> IntoPyObject<'py> for SomeSpace<'py> {
             Self::SpaceSpreadsheet(x) => x.into_pyobject(py),
             Self::SpaceTextEditor(x) => x.into_pyobject(py),
             Self::SpaceView3D(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

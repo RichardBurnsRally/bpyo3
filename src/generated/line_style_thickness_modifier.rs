@@ -72,6 +72,8 @@ pub enum SomeLineStyleThicknessModifier<'py> {
     LineStyleThicknessModifier_Material(LineStyleThicknessModifier_Material<'py>),
     LineStyleThicknessModifier_Noise(LineStyleThicknessModifier_Noise<'py>),
     LineStyleThicknessModifier_Tangent(LineStyleThicknessModifier_Tangent<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsLineStyleModifier<'py> for SomeLineStyleThicknessModifier<'py> {}
 impl<'py> IsLineStyleThicknessModifier<'py> for SomeLineStyleThicknessModifier<'py> {}
@@ -105,7 +107,7 @@ impl<'py> SomeLineStyleThicknessModifier<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeLineStyleThicknessModifier: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeLineStyleThicknessModifier<'py> {
@@ -124,6 +126,7 @@ impl<'py> BpyStruct<'py> for SomeLineStyleThicknessModifier<'py> {
             Self::LineStyleThicknessModifier_Material(x) => x.bound(),
             Self::LineStyleThicknessModifier_Noise(x) => x.bound(),
             Self::LineStyleThicknessModifier_Tangent(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -142,6 +145,7 @@ impl<'py> IntoPyObject<'py> for SomeLineStyleThicknessModifier<'py> {
             Self::LineStyleThicknessModifier_Material(x) => x.into_pyobject(py),
             Self::LineStyleThicknessModifier_Noise(x) => x.into_pyobject(py),
             Self::LineStyleThicknessModifier_Tangent(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

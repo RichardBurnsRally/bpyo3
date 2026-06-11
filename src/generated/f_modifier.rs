@@ -385,6 +385,8 @@ pub enum SomeFModifier<'py> {
     FModifierLimits(FModifierLimits<'py>),
     FModifierNoise(FModifierNoise<'py>),
     FModifierStepped(FModifierStepped<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsFModifier<'py> for SomeFModifier<'py> {}
 impl<'py> SomeFModifier<'py> {
@@ -415,7 +417,7 @@ impl<'py> SomeFModifier<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeFModifier: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeFModifier<'py> {
@@ -432,6 +434,7 @@ impl<'py> BpyStruct<'py> for SomeFModifier<'py> {
             Self::FModifierLimits(x) => x.bound(),
             Self::FModifierNoise(x) => x.bound(),
             Self::FModifierStepped(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -448,6 +451,7 @@ impl<'py> IntoPyObject<'py> for SomeFModifier<'py> {
             Self::FModifierLimits(x) => x.into_pyobject(py),
             Self::FModifierNoise(x) => x.into_pyobject(py),
             Self::FModifierStepped(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

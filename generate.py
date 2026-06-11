@@ -1670,6 +1670,8 @@ def generate(output_dir: str) -> None:
                     with writer.block(f"pub enum Some{trait.pyid}<'py> {{"):
                         for impl_pyid in sorted(trait.concrete_impl_pyids):
                             writer.write(f"{impl_pyid}({impl_pyid}<'py>),")
+                        writer.write("/// A subtype these bindings don't know (e.g. from an addon).")
+                        writer.write("Unknown(Bound<'py, PyAny>),")
                     for trait_pyid in trait.trait_pyids:
                         other = reachable_types[trait_pyid]
                         assert isinstance(other, Trait)
@@ -1692,7 +1694,7 @@ def generate(output_dir: str) -> None:
                                     with writer.block("if let Ok(cls) = types.getattr(*name) {"):
                                         with writer.block("if raw.is_instance(&cls).unwrap_or(false) {"):
                                             writer.write("return Ok(ctor(raw));")
-                            writer.write(f"Err(PyValueError::new_err(format!(\"Some{trait.pyid}: unhandled python type '{{typ}}'\")))")
+                            writer.write("Ok(Self::Unknown(raw))")
                     with writer.block(f"impl<'py> BpyStruct<'py> for Some{trait.pyid}<'py> {{"):
                         writer.write(f"const PYTHON_TYPE: &'static str = \"{trait.pyid}\";")
                         with writer.block("fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {"):
@@ -1701,6 +1703,7 @@ def generate(output_dir: str) -> None:
                             with writer.block("match self {"):
                                 for impl_pyid in sorted(trait.concrete_impl_pyids):
                                     writer.write(f"Self::{impl_pyid}(x) => x.bound(),")
+                                writer.write("Self::Unknown(b) => b,")
                     with writer.block(f"impl<'py> IntoPyObject<'py> for Some{trait.pyid}<'py> {{"):
                         writer.write("type Target = PyAny;")
                         writer.write("type Output = Bound<'py, Self::Target>;")
@@ -1709,6 +1712,7 @@ def generate(output_dir: str) -> None:
                             with writer.block("match self {"):
                                 for impl_pyid in sorted(trait.concrete_impl_pyids):
                                     writer.write(f"Self::{impl_pyid}(x) => x.into_pyobject(py),")
+                                writer.write("Self::Unknown(b) => Ok(b),")
                     with writer.block(f"impl<'py> FromPyObject<'_, 'py> for Some{trait.pyid}<'py> {{"):
                         writer.write("type Error = PyErr;")
                         with writer.block("fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {"):

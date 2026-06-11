@@ -398,6 +398,8 @@ pub enum SomeTexture<'py> {
     StucciTexture(StucciTexture<'py>),
     VoronoiTexture(VoronoiTexture<'py>),
     WoodTexture(WoodTexture<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsID<'py> for SomeTexture<'py> {}
 impl<'py> IsTexture<'py> for SomeTexture<'py> {}
@@ -433,7 +435,7 @@ impl<'py> SomeTexture<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeTexture: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeTexture<'py> {
@@ -454,6 +456,7 @@ impl<'py> BpyStruct<'py> for SomeTexture<'py> {
             Self::StucciTexture(x) => x.bound(),
             Self::VoronoiTexture(x) => x.bound(),
             Self::WoodTexture(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -474,6 +477,7 @@ impl<'py> IntoPyObject<'py> for SomeTexture<'py> {
             Self::StucciTexture(x) => x.into_pyobject(py),
             Self::VoronoiTexture(x) => x.into_pyobject(py),
             Self::WoodTexture(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

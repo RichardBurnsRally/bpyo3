@@ -71,6 +71,8 @@ pub enum SomeViewerPathElem<'py> {
     RepeatZoneViewerPathElem(RepeatZoneViewerPathElem<'py>),
     SimulationZoneViewerPathElem(SimulationZoneViewerPathElem<'py>),
     ViewerNodeViewerPathElem(ViewerNodeViewerPathElem<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsViewerPathElem<'py> for SomeViewerPathElem<'py> {}
 impl<'py> SomeViewerPathElem<'py> {
@@ -102,7 +104,7 @@ impl<'py> SomeViewerPathElem<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeViewerPathElem: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeViewerPathElem<'py> {
@@ -120,6 +122,7 @@ impl<'py> BpyStruct<'py> for SomeViewerPathElem<'py> {
             Self::RepeatZoneViewerPathElem(x) => x.bound(),
             Self::SimulationZoneViewerPathElem(x) => x.bound(),
             Self::ViewerNodeViewerPathElem(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -137,6 +140,7 @@ impl<'py> IntoPyObject<'py> for SomeViewerPathElem<'py> {
             Self::RepeatZoneViewerPathElem(x) => x.into_pyobject(py),
             Self::SimulationZoneViewerPathElem(x) => x.into_pyobject(py),
             Self::ViewerNodeViewerPathElem(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

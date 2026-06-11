@@ -432,6 +432,8 @@ pub enum SomeModifier<'py> {
     WeightedNormalModifier(WeightedNormalModifier<'py>),
     WeldModifier(WeldModifier<'py>),
     WireframeModifier(WireframeModifier<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsModifier<'py> for SomeModifier<'py> {}
 impl<'py> SomeModifier<'py> {
@@ -538,7 +540,7 @@ impl<'py> SomeModifier<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeModifier: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeModifier<'py> {
@@ -631,6 +633,7 @@ impl<'py> BpyStruct<'py> for SomeModifier<'py> {
             Self::WeightedNormalModifier(x) => x.bound(),
             Self::WeldModifier(x) => x.bound(),
             Self::WireframeModifier(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -723,6 +726,7 @@ impl<'py> IntoPyObject<'py> for SomeModifier<'py> {
             Self::WeightedNormalModifier(x) => x.into_pyobject(py),
             Self::WeldModifier(x) => x.into_pyobject(py),
             Self::WireframeModifier(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

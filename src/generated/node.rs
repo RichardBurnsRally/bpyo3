@@ -1364,6 +1364,8 @@ pub enum SomeNode<'py> {
     TextureNodeValToNor(TextureNodeValToNor<'py>),
     TextureNodeValToRGB(TextureNodeValToRGB<'py>),
     TextureNodeViewer(TextureNodeViewer<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsNode<'py> for SomeNode<'py> {}
 impl<'py> SomeNode<'py> {
@@ -1906,7 +1908,7 @@ impl<'py> SomeNode<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeNode: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeNode<'py> {
@@ -2435,6 +2437,7 @@ impl<'py> BpyStruct<'py> for SomeNode<'py> {
             Self::TextureNodeValToNor(x) => x.bound(),
             Self::TextureNodeValToRGB(x) => x.bound(),
             Self::TextureNodeViewer(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -2963,6 +2966,7 @@ impl<'py> IntoPyObject<'py> for SomeNode<'py> {
             Self::TextureNodeValToNor(x) => x.into_pyobject(py),
             Self::TextureNodeValToRGB(x) => x.into_pyobject(py),
             Self::TextureNodeViewer(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

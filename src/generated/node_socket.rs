@@ -535,6 +535,8 @@ pub enum SomeNodeSocket<'py> {
     NodeSocketVectorXYZ2D(NodeSocketVectorXYZ2D<'py>),
     NodeSocketVectorXYZ4D(NodeSocketVectorXYZ4D<'py>),
     NodeSocketVirtual(NodeSocketVirtual<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsNodeSocket<'py> for SomeNodeSocket<'py> {}
 impl<'py> SomeNodeSocket<'py> {
@@ -617,7 +619,7 @@ impl<'py> SomeNodeSocket<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeNodeSocket: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeNodeSocket<'py> {
@@ -686,6 +688,7 @@ impl<'py> BpyStruct<'py> for SomeNodeSocket<'py> {
             Self::NodeSocketVectorXYZ2D(x) => x.bound(),
             Self::NodeSocketVectorXYZ4D(x) => x.bound(),
             Self::NodeSocketVirtual(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -754,6 +757,7 @@ impl<'py> IntoPyObject<'py> for SomeNodeSocket<'py> {
             Self::NodeSocketVectorXYZ2D(x) => x.into_pyobject(py),
             Self::NodeSocketVectorXYZ4D(x) => x.into_pyobject(py),
             Self::NodeSocketVirtual(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

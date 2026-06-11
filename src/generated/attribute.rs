@@ -123,6 +123,8 @@ pub enum SomeAttribute<'py> {
     QuaternionAttribute(QuaternionAttribute<'py>),
     Short2Attribute(Short2Attribute<'py>),
     StringAttribute(StringAttribute<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsAttribute<'py> for SomeAttribute<'py> {}
 impl<'py> SomeAttribute<'py> {
@@ -159,7 +161,7 @@ impl<'py> SomeAttribute<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeAttribute: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeAttribute<'py> {
@@ -182,6 +184,7 @@ impl<'py> BpyStruct<'py> for SomeAttribute<'py> {
             Self::QuaternionAttribute(x) => x.bound(),
             Self::Short2Attribute(x) => x.bound(),
             Self::StringAttribute(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -204,6 +207,7 @@ impl<'py> IntoPyObject<'py> for SomeAttribute<'py> {
             Self::QuaternionAttribute(x) => x.into_pyobject(py),
             Self::Short2Attribute(x) => x.into_pyobject(py),
             Self::StringAttribute(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

@@ -234,6 +234,8 @@ pub enum SomeStripModifier<'py> {
     SequencerTonemapModifierData(SequencerTonemapModifierData<'py>),
     SoundEqualizerModifier(SoundEqualizerModifier<'py>),
     WhiteBalanceModifier(WhiteBalanceModifier<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsStripModifier<'py> for SomeStripModifier<'py> {}
 impl<'py> SomeStripModifier<'py> {
@@ -266,7 +268,7 @@ impl<'py> SomeStripModifier<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeStripModifier: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeStripModifier<'py> {
@@ -285,6 +287,7 @@ impl<'py> BpyStruct<'py> for SomeStripModifier<'py> {
             Self::SequencerTonemapModifierData(x) => x.bound(),
             Self::SoundEqualizerModifier(x) => x.bound(),
             Self::WhiteBalanceModifier(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -303,6 +306,7 @@ impl<'py> IntoPyObject<'py> for SomeStripModifier<'py> {
             Self::SequencerTonemapModifierData(x) => x.into_pyobject(py),
             Self::SoundEqualizerModifier(x) => x.into_pyobject(py),
             Self::WhiteBalanceModifier(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

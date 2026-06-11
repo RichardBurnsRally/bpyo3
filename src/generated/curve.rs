@@ -938,6 +938,8 @@ pub enum SomeCurve<'py> {
     Curve(Curve<'py>),
     SurfaceCurve(SurfaceCurve<'py>),
     TextCurve(TextCurve<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsID<'py> for SomeCurve<'py> {}
 impl<'py> IsCurve<'py> for SomeCurve<'py> {}
@@ -965,7 +967,7 @@ impl<'py> SomeCurve<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeCurve: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeCurve<'py> {
@@ -978,6 +980,7 @@ impl<'py> BpyStruct<'py> for SomeCurve<'py> {
             Self::Curve(x) => x.bound(),
             Self::SurfaceCurve(x) => x.bound(),
             Self::TextCurve(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -990,6 +993,7 @@ impl<'py> IntoPyObject<'py> for SomeCurve<'py> {
             Self::Curve(x) => x.into_pyobject(py),
             Self::SurfaceCurve(x) => x.into_pyobject(py),
             Self::TextCurve(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }

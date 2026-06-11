@@ -197,6 +197,8 @@ pub enum SomeShaderFx<'py> {
     ShaderFxShadow(ShaderFxShadow<'py>),
     ShaderFxSwirl(ShaderFxSwirl<'py>),
     ShaderFxWave(ShaderFxWave<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
 }
 impl<'py> IsShaderFx<'py> for SomeShaderFx<'py> {}
 impl<'py> SomeShaderFx<'py> {
@@ -229,7 +231,7 @@ impl<'py> SomeShaderFx<'py> {
                 }
             }
         }
-        Err(PyValueError::new_err(format!("SomeShaderFx: unhandled python type '{typ}'")))
+        Ok(Self::Unknown(raw))
     }
 }
 impl<'py> BpyStruct<'py> for SomeShaderFx<'py> {
@@ -248,6 +250,7 @@ impl<'py> BpyStruct<'py> for SomeShaderFx<'py> {
             Self::ShaderFxShadow(x) => x.bound(),
             Self::ShaderFxSwirl(x) => x.bound(),
             Self::ShaderFxWave(x) => x.bound(),
+            Self::Unknown(b) => b,
         }
     }
 }
@@ -266,6 +269,7 @@ impl<'py> IntoPyObject<'py> for SomeShaderFx<'py> {
             Self::ShaderFxShadow(x) => x.into_pyobject(py),
             Self::ShaderFxSwirl(x) => x.into_pyobject(py),
             Self::ShaderFxWave(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
         }
     }
 }
