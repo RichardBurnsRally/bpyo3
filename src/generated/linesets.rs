@@ -66,3 +66,10 @@ impl<'py> Linesets<'py> {
 impl<'py> IsBpyPropCollection<'py> for Linesets<'py> {
     type Item = FreestyleLineSet<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a Linesets<'py> {
+    type Item = PyResult<FreestyleLineSet<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, FreestyleLineSet<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

@@ -36,3 +36,10 @@ impl<'py> BlendDataPaintCurves<'py> {
 impl<'py> IsBpyPropCollection<'py> for BlendDataPaintCurves<'py> {
     type Item = PaintCurve<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a BlendDataPaintCurves<'py> {
+    type Item = PyResult<PaintCurve<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, PaintCurve<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

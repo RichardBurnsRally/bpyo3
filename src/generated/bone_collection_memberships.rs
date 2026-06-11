@@ -34,3 +34,10 @@ impl<'py> BoneCollectionMemberships<'py> {
 impl<'py> IsBpyPropCollection<'py> for BoneCollectionMemberships<'py> {
     type Item = BoneCollection<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a BoneCollectionMemberships<'py> {
+    type Item = PyResult<BoneCollection<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, BoneCollection<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

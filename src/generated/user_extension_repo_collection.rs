@@ -23,3 +23,10 @@ impl<'py> UserExtensionRepoCollection<'py> {
 impl<'py> IsBpyPropCollection<'py> for UserExtensionRepoCollection<'py> {
     type Item = UserExtensionRepo<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a UserExtensionRepoCollection<'py> {
+    type Item = PyResult<UserExtensionRepo<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, UserExtensionRepo<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

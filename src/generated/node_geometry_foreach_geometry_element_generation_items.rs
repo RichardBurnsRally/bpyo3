@@ -77,3 +77,10 @@ impl<'py> NodeGeometryForeachGeometryElementGenerationItems<'py> {
 impl<'py> IsBpyPropCollection<'py> for NodeGeometryForeachGeometryElementGenerationItems<'py> {
     type Item = ForeachGeometryElementGenerationItem<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a NodeGeometryForeachGeometryElementGenerationItems<'py> {
+    type Item = PyResult<ForeachGeometryElementGenerationItem<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, ForeachGeometryElementGenerationItem<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

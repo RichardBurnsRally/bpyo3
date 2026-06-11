@@ -77,3 +77,10 @@ impl<'py> NodeSeparateBundleItems<'py> {
 impl<'py> IsBpyPropCollection<'py> for NodeSeparateBundleItems<'py> {
     type Item = NodeSeparateBundleItem<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a NodeSeparateBundleItems<'py> {
+    type Item = PyResult<NodeSeparateBundleItem<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, NodeSeparateBundleItem<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

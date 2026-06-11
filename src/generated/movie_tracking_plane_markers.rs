@@ -67,3 +67,10 @@ impl<'py> MovieTrackingPlaneMarkers<'py> {
 impl<'py> IsBpyPropCollection<'py> for MovieTrackingPlaneMarkers<'py> {
     type Item = MovieTrackingPlaneMarker<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a MovieTrackingPlaneMarkers<'py> {
+    type Item = PyResult<MovieTrackingPlaneMarker<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, MovieTrackingPlaneMarker<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

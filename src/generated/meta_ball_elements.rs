@@ -71,3 +71,10 @@ impl<'py> MetaBallElements<'py> {
 impl<'py> IsBpyPropCollection<'py> for MetaBallElements<'py> {
     type Item = MetaElement<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a MetaBallElements<'py> {
+    type Item = PyResult<MetaElement<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, MetaElement<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

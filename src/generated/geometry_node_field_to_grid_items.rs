@@ -77,3 +77,10 @@ impl<'py> GeometryNodeFieldToGridItems<'py> {
 impl<'py> IsBpyPropCollection<'py> for GeometryNodeFieldToGridItems<'py> {
     type Item = GeometryNodeFieldToGridItem<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a GeometryNodeFieldToGridItems<'py> {
+    type Item = PyResult<GeometryNodeFieldToGridItem<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, GeometryNodeFieldToGridItem<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

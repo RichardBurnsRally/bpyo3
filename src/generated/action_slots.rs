@@ -60,3 +60,10 @@ impl<'py> ActionSlots<'py> {
 impl<'py> IsBpyPropCollection<'py> for ActionSlots<'py> {
     type Item = ActionSlot<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a ActionSlots<'py> {
+    type Item = PyResult<ActionSlot<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, ActionSlot<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

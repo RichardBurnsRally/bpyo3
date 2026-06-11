@@ -30,3 +30,10 @@ impl<'py> SpreadsheetTables<'py> {
 impl<'py> IsBpyPropCollection<'py> for SpreadsheetTables<'py> {
     type Item = SpreadsheetTable<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a SpreadsheetTables<'py> {
+    type Item = PyResult<SpreadsheetTable<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, SpreadsheetTable<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

@@ -80,3 +80,10 @@ impl<'py> BlendDataArmatures<'py> {
 impl<'py> IsBpyPropCollection<'py> for BlendDataArmatures<'py> {
     type Item = Armature<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a BlendDataArmatures<'py> {
+    type Item = PyResult<Armature<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Armature<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

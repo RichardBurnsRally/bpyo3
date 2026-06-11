@@ -23,3 +23,10 @@ impl<'py> MeshLoopTriangles<'py> {
 impl<'py> IsBpyPropCollection<'py> for MeshLoopTriangles<'py> {
     type Item = MeshLoopTriangle<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a MeshLoopTriangles<'py> {
+    type Item = PyResult<MeshLoopTriangle<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, MeshLoopTriangle<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

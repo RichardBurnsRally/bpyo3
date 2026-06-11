@@ -52,3 +52,10 @@ impl<'py> ActionStrips<'py> {
 impl<'py> IsBpyPropCollection<'py> for ActionStrips<'py> {
     type Item = ActionStrip<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a ActionStrips<'py> {
+    type Item = PyResult<ActionStrip<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, ActionStrip<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

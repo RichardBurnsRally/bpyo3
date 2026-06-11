@@ -63,3 +63,10 @@ impl<'py> IDMaterials<'py> {
 impl<'py> IsBpyPropCollection<'py> for IDMaterials<'py> {
     type Item = Material<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a IDMaterials<'py> {
+    type Item = PyResult<Material<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Material<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

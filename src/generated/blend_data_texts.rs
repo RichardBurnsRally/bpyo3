@@ -98,3 +98,10 @@ impl<'py> BlendDataTexts<'py> {
 impl<'py> IsBpyPropCollection<'py> for BlendDataTexts<'py> {
     type Item = Text<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a BlendDataTexts<'py> {
+    type Item = PyResult<Text<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Text<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

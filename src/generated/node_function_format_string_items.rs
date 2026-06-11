@@ -77,3 +77,10 @@ impl<'py> NodeFunctionFormatStringItems<'py> {
 impl<'py> IsBpyPropCollection<'py> for NodeFunctionFormatStringItems<'py> {
     type Item = NodeFunctionFormatStringItem<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a NodeFunctionFormatStringItems<'py> {
+    type Item = PyResult<NodeFunctionFormatStringItem<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, NodeFunctionFormatStringItem<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

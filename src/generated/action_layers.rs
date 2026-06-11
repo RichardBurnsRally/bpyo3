@@ -49,3 +49,10 @@ impl<'py> ActionLayers<'py> {
 impl<'py> IsBpyPropCollection<'py> for ActionLayers<'py> {
     type Item = ActionLayer<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a ActionLayers<'py> {
+    type Item = PyResult<ActionLayer<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, ActionLayer<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

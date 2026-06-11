@@ -50,3 +50,10 @@ impl<'py> RetimingKeys<'py> {
 impl<'py> IsBpyPropCollection<'py> for RetimingKeys<'py> {
     type Item = RetimingKey<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a RetimingKeys<'py> {
+    type Item = PyResult<RetimingKey<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, RetimingKey<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

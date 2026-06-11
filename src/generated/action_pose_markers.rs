@@ -67,3 +67,10 @@ impl<'py> ActionPoseMarkers<'py> {
 impl<'py> IsBpyPropCollection<'py> for ActionPoseMarkers<'py> {
     type Item = TimelineMarker<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a ActionPoseMarkers<'py> {
+    type Item = PyResult<TimelineMarker<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, TimelineMarker<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

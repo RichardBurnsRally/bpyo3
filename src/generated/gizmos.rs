@@ -60,3 +60,10 @@ impl<'py> Gizmos<'py> {
 impl<'py> IsBpyPropCollection<'py> for Gizmos<'py> {
     type Item = Gizmo<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a Gizmos<'py> {
+    type Item = PyResult<Gizmo<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Gizmo<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

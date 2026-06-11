@@ -85,3 +85,10 @@ impl<'py> SpaceNodeEditorPath<'py> {
 impl<'py> IsBpyPropCollection<'py> for SpaceNodeEditorPath<'py> {
     type Item = NodeTreePath<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a SpaceNodeEditorPath<'py> {
+    type Item = PyResult<NodeTreePath<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, NodeTreePath<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

@@ -36,3 +36,10 @@ impl<'py> BlendDataWindowManagers<'py> {
 impl<'py> IsBpyPropCollection<'py> for BlendDataWindowManagers<'py> {
     type Item = WindowManager<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a BlendDataWindowManagers<'py> {
+    type Item = PyResult<WindowManager<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, WindowManager<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

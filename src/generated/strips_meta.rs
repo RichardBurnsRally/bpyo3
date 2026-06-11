@@ -214,3 +214,10 @@ impl<'py> StripsMeta<'py> {
 impl<'py> IsBpyPropCollection<'py> for StripsMeta<'py> {
     type Item = Strip<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a StripsMeta<'py> {
+    type Item = PyResult<Strip<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Strip<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

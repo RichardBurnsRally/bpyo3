@@ -100,3 +100,10 @@ impl<'py> KeyingSetPaths<'py> {
 impl<'py> IsBpyPropCollection<'py> for KeyingSetPaths<'py> {
     type Item = KeyingSetPath<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a KeyingSetPaths<'py> {
+    type Item = PyResult<KeyingSetPath<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, KeyingSetPath<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

@@ -23,3 +23,10 @@ impl<'py> NodesModifierBakes<'py> {
 impl<'py> IsBpyPropCollection<'py> for NodesModifierBakes<'py> {
     type Item = NodesModifierBake<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a NodesModifierBakes<'py> {
+    type Item = PyResult<NodesModifierBake<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, NodesModifierBake<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

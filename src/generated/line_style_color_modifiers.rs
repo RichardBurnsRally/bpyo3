@@ -53,3 +53,10 @@ impl<'py> LineStyleColorModifiers<'py> {
 impl<'py> IsBpyPropCollection<'py> for LineStyleColorModifiers<'py> {
     type Item = LineStyleColorModifier<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a LineStyleColorModifiers<'py> {
+    type Item = PyResult<LineStyleColorModifier<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, LineStyleColorModifier<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

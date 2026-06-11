@@ -49,3 +49,10 @@ impl<'py> ColorRampElements<'py> {
 impl<'py> IsBpyPropCollection<'py> for ColorRampElements<'py> {
     type Item = ColorRampElement<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a ColorRampElements<'py> {
+    type Item = PyResult<ColorRampElement<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, ColorRampElement<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

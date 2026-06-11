@@ -51,3 +51,10 @@ impl<'py> CurveMapPoints<'py> {
 impl<'py> IsBpyPropCollection<'py> for CurveMapPoints<'py> {
     type Item = CurveMapPoint<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a CurveMapPoints<'py> {
+    type Item = PyResult<CurveMapPoint<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, CurveMapPoint<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

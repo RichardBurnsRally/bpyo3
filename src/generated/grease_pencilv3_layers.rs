@@ -123,3 +123,10 @@ impl<'py> GreasePencilv3Layers<'py> {
 impl<'py> IsBpyPropCollection<'py> for GreasePencilv3Layers<'py> {
     type Item = GreasePencilLayer<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a GreasePencilv3Layers<'py> {
+    type Item = PyResult<GreasePencilLayer<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, GreasePencilLayer<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

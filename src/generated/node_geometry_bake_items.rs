@@ -77,3 +77,10 @@ impl<'py> NodeGeometryBakeItems<'py> {
 impl<'py> IsBpyPropCollection<'py> for NodeGeometryBakeItems<'py> {
     type Item = NodeGeometryBakeItem<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a NodeGeometryBakeItems<'py> {
+    type Item = PyResult<NodeGeometryBakeItem<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, NodeGeometryBakeItem<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

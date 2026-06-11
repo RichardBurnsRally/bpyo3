@@ -59,3 +59,10 @@ impl<'py> wmOwnerIDs<'py> {
 impl<'py> IsBpyPropCollection<'py> for wmOwnerIDs<'py> {
     type Item = wmOwnerID<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a wmOwnerIDs<'py> {
+    type Item = PyResult<wmOwnerID<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, wmOwnerID<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

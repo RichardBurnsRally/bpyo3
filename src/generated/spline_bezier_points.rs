@@ -36,3 +36,10 @@ impl<'py> SplineBezierPoints<'py> {
 impl<'py> IsBpyPropCollection<'py> for SplineBezierPoints<'py> {
     type Item = BezierSplinePoint<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a SplineBezierPoints<'py> {
+    type Item = PyResult<BezierSplinePoint<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, BezierSplinePoint<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

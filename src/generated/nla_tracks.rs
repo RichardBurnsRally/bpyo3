@@ -61,3 +61,10 @@ impl<'py> NlaTracks<'py> {
 impl<'py> IsBpyPropCollection<'py> for NlaTracks<'py> {
     type Item = NlaTrack<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a NlaTracks<'py> {
+    type Item = PyResult<NlaTrack<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, NlaTrack<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

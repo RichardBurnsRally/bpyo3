@@ -38,3 +38,10 @@ impl<'py> DynamicPaintSurfaces<'py> {
 impl<'py> IsBpyPropCollection<'py> for DynamicPaintSurfaces<'py> {
     type Item = DynamicPaintSurface<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a DynamicPaintSurfaces<'py> {
+    type Item = PyResult<DynamicPaintSurface<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, DynamicPaintSurface<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

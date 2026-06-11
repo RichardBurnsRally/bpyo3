@@ -47,3 +47,10 @@ impl<'py> FreestyleModules<'py> {
 impl<'py> IsBpyPropCollection<'py> for FreestyleModules<'py> {
     type Item = FreestyleModuleSettings<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a FreestyleModules<'py> {
+    type Item = PyResult<FreestyleModuleSettings<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, FreestyleModuleSettings<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

@@ -92,3 +92,10 @@ impl<'py> ObjectModifiers<'py> {
 impl<'py> IsBpyPropCollection<'py> for ObjectModifiers<'py> {
     type Item = SomeModifier<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a ObjectModifiers<'py> {
+    type Item = PyResult<SomeModifier<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, SomeModifier<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

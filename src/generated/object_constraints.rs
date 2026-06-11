@@ -105,3 +105,10 @@ impl<'py> ObjectConstraints<'py> {
 impl<'py> IsBpyPropCollection<'py> for ObjectConstraints<'py> {
     type Item = SomeConstraint<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a ObjectConstraints<'py> {
+    type Item = PyResult<SomeConstraint<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, SomeConstraint<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

@@ -32,3 +32,10 @@ impl<'py> ArmatureBones<'py> {
 impl<'py> IsBpyPropCollection<'py> for ArmatureBones<'py> {
     type Item = Bone<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a ArmatureBones<'py> {
+    type Item = PyResult<Bone<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Bone<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

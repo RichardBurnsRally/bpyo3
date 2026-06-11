@@ -109,18 +109,50 @@ macro_rules! bpy_struct {
     };
 }
 
+enum IterState<'py> {
+    /// __iter__ not called yet; holds the collection.
+    Pending(Bound<'py, PyAny>),
+    /// Holds the python iterator.
+    Active(Bound<'py, PyAny>),
+    Done,
+}
+
+/// Lazy iterator over a bpy collection: `__iter__` runs on the first
+/// `next()`, so obtaining the iterator is infallible and errors surface
+/// as the first item.
 pub struct BpyPropCollectionIterator<'py, A> {
     phantom: PhantomData<A>,
-    iterator: Bound<'py, PyAny>,
+    state: IterState<'py>,
+}
+
+impl<'py, A> BpyPropCollectionIterator<'py, A> {
+    fn new(collection: Bound<'py, PyAny>) -> Self {
+        Self { phantom: PhantomData, state: IterState::Pending(collection) }
+    }
 }
 
 impl<'py, A: BpyStruct<'py>> Iterator for BpyPropCollectionIterator<'py, A> {
     type Item = PyResult<A>;
     fn next(&mut self) -> Option<PyResult<A>> {
-        match self.iterator.call_method0("__next__") {
-            Ok(x) => Some(Ok(A::unchecked_from_bound(x))),
-            Err(e) if e.is_instance_of::<PyStopIteration>(self.iterator.py()) => None,
-            Err(e) => Some(Err(e)),
+        loop {
+            match std::mem::replace(&mut self.state, IterState::Done) {
+                IterState::Done => return None,
+                IterState::Pending(collection) => match collection.call_method0("__iter__") {
+                    Ok(iterator) => self.state = IterState::Active(iterator),
+                    Err(e) => return Some(Err(e)),
+                },
+                IterState::Active(iterator) => match iterator.call_method0("__next__") {
+                    Ok(x) => {
+                        self.state = IterState::Active(iterator);
+                        return Some(Ok(A::unchecked_from_bound(x)));
+                    }
+                    Err(e) if e.is_instance_of::<PyStopIteration>(iterator.py()) => return None,
+                    Err(e) => {
+                        self.state = IterState::Active(iterator);
+                        return Some(Err(e));
+                    }
+                },
+            }
         }
     }
 }
@@ -298,9 +330,12 @@ pub trait IsBpyPropCollection<'py>: BpyStruct<'py> {
         self.bound().len()
     }
 
-    fn iter(&self) -> PyResult<BpyPropCollectionIterator<'py, Self::Item>> {
-        let iterator = self.bound().call_method0("__iter__")?;
-        Ok(BpyPropCollectionIterator { phantom: PhantomData, iterator })
+    fn is_empty(&self) -> PyResult<bool> {
+        Ok(self.len()? == 0)
+    }
+
+    fn iter(&self) -> BpyPropCollectionIterator<'py, Self::Item> {
+        BpyPropCollectionIterator::new(self.bound().clone())
     }
 
     fn foreach_set(&mut self, target: <Self::Item as HasBpyPropCollectionTargets>::SetTarget) -> PyResult<()>
@@ -432,6 +467,14 @@ impl<'py, A> BpyStruct<'py> for BpyPropCollection<'py, A> {
 // structs (e.g. BlendDataObjects) get generated impls instead.
 impl<'py, A: BpyStruct<'py>> IsBpyPropCollection<'py> for BpyPropCollection<'py, A> {
     type Item = A;
+}
+
+impl<'a, 'py, A: BpyStruct<'py>> IntoIterator for &'a BpyPropCollection<'py, A> {
+    type Item = PyResult<A>;
+    type IntoIter = BpyPropCollectionIterator<'py, A>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
 }
 
 pub trait IndexedNodeSocket<'py> {

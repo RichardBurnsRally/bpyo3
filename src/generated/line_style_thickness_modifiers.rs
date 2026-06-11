@@ -53,3 +53,10 @@ impl<'py> LineStyleThicknessModifiers<'py> {
 impl<'py> IsBpyPropCollection<'py> for LineStyleThicknessModifiers<'py> {
     type Item = LineStyleThicknessModifier<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a LineStyleThicknessModifiers<'py> {
+    type Item = PyResult<LineStyleThicknessModifier<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, LineStyleThicknessModifier<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

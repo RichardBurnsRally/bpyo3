@@ -80,3 +80,10 @@ impl<'py> BlendDataLattices<'py> {
 impl<'py> IsBpyPropCollection<'py> for BlendDataLattices<'py> {
     type Item = Lattice<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a BlendDataLattices<'py> {
+    type Item = PyResult<Lattice<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Lattice<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

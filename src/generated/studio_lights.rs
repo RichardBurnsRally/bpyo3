@@ -75,3 +75,10 @@ impl<'py> StudioLights<'py> {
 impl<'py> IsBpyPropCollection<'py> for StudioLights<'py> {
     type Item = StudioLight<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a StudioLights<'py> {
+    type Item = PyResult<StudioLight<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, StudioLight<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

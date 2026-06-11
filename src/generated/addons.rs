@@ -23,3 +23,10 @@ impl<'py> Addons<'py> {
 impl<'py> IsBpyPropCollection<'py> for Addons<'py> {
     type Item = Addon<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a Addons<'py> {
+    type Item = PyResult<Addon<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Addon<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

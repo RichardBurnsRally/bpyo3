@@ -72,3 +72,10 @@ impl<'py> AnnotationLayers<'py> {
 impl<'py> IsBpyPropCollection<'py> for AnnotationLayers<'py> {
     type Item = AnnotationLayer<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a AnnotationLayers<'py> {
+    type Item = PyResult<AnnotationLayer<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, AnnotationLayer<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

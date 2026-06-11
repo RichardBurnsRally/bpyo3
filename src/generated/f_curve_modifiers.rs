@@ -63,3 +63,10 @@ impl<'py> FCurveModifiers<'py> {
 impl<'py> IsBpyPropCollection<'py> for FCurveModifiers<'py> {
     type Item = FModifier<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a FCurveModifiers<'py> {
+    type Item = PyResult<FModifier<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, FModifier<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

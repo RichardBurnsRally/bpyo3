@@ -74,3 +74,10 @@ impl<'py> LoopColors<'py> {
 impl<'py> IsBpyPropCollection<'py> for LoopColors<'py> {
     type Item = MeshLoopColorLayer<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a LoopColors<'py> {
+    type Item = PyResult<MeshLoopColorLayer<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, MeshLoopColorLayer<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

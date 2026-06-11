@@ -88,3 +88,10 @@ impl<'py> AnimDataDrivers<'py> {
 impl<'py> IsBpyPropCollection<'py> for AnimDataDrivers<'py> {
     type Item = FCurve<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a AnimDataDrivers<'py> {
+    type Item = PyResult<FCurve<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, FCurve<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

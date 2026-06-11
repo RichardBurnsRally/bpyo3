@@ -23,3 +23,10 @@ impl<'py> ParticleSettingsTextureSlots<'py> {
 impl<'py> IsBpyPropCollection<'py> for ParticleSettingsTextureSlots<'py> {
     type Item = ParticleSettingsTextureSlot<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a ParticleSettingsTextureSlots<'py> {
+    type Item = PyResult<ParticleSettingsTextureSlot<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, ParticleSettingsTextureSlot<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

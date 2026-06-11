@@ -47,3 +47,10 @@ impl<'py> AOVs<'py> {
 impl<'py> IsBpyPropCollection<'py> for AOVs<'py> {
     type Item = AOV<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a AOVs<'py> {
+    type Item = PyResult<AOV<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, AOV<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

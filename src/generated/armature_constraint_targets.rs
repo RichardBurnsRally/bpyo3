@@ -58,3 +58,10 @@ impl<'py> ArmatureConstraintTargets<'py> {
 impl<'py> IsBpyPropCollection<'py> for ArmatureConstraintTargets<'py> {
     type Item = ConstraintTargetBone<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a ArmatureConstraintTargets<'py> {
+    type Item = PyResult<ConstraintTargetBone<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, ConstraintTargetBone<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

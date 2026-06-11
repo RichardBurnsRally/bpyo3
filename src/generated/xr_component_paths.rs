@@ -62,3 +62,10 @@ impl<'py> XrComponentPaths<'py> {
 impl<'py> IsBpyPropCollection<'py> for XrComponentPaths<'py> {
     type Item = XrComponentPath<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a XrComponentPaths<'py> {
+    type Item = PyResult<XrComponentPath<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, XrComponentPath<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

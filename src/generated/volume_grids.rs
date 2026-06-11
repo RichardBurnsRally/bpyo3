@@ -87,3 +87,10 @@ impl<'py> VolumeGrids<'py> {
 impl<'py> IsBpyPropCollection<'py> for VolumeGrids<'py> {
     type Item = VolumeGrid<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a VolumeGrids<'py> {
+    type Item = PyResult<VolumeGrid<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, VolumeGrid<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

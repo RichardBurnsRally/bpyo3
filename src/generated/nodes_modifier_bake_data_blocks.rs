@@ -30,3 +30,10 @@ impl<'py> NodesModifierBakeDataBlocks<'py> {
 impl<'py> IsBpyPropCollection<'py> for NodesModifierBakeDataBlocks<'py> {
     type Item = NodesModifierDataBlock<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a NodesModifierBakeDataBlocks<'py> {
+    type Item = PyResult<NodesModifierDataBlock<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, NodesModifierDataBlock<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

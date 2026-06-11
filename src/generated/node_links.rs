@@ -74,3 +74,10 @@ impl<'py> NodeLinks<'py> {
 impl<'py> IsBpyPropCollection<'py> for NodeLinks<'py> {
     type Item = NodeLink<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a NodeLinks<'py> {
+    type Item = PyResult<NodeLink<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, NodeLink<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

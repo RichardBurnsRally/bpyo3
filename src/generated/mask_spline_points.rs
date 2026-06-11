@@ -49,3 +49,10 @@ impl<'py> MaskSplinePoints<'py> {
 impl<'py> IsBpyPropCollection<'py> for MaskSplinePoints<'py> {
     type Item = MaskSplinePoint<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a MaskSplinePoints<'py> {
+    type Item = PyResult<MaskSplinePoint<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, MaskSplinePoint<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

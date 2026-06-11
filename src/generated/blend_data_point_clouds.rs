@@ -80,3 +80,10 @@ impl<'py> BlendDataPointClouds<'py> {
 impl<'py> IsBpyPropCollection<'py> for BlendDataPointClouds<'py> {
     type Item = PointCloud<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a BlendDataPointClouds<'py> {
+    type Item = PyResult<PointCloud<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, PointCloud<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

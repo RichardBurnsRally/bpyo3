@@ -72,3 +72,10 @@ impl<'py> MaskLayers<'py> {
 impl<'py> IsBpyPropCollection<'py> for MaskLayers<'py> {
     type Item = MaskLayer<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a MaskLayers<'py> {
+    type Item = PyResult<MaskLayer<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, MaskLayer<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

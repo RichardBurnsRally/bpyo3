@@ -36,3 +36,10 @@ impl<'py> MeshVertices<'py> {
 impl<'py> IsBpyPropCollection<'py> for MeshVertices<'py> {
     type Item = MeshVertex<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a MeshVertices<'py> {
+    type Item = PyResult<MeshVertex<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, MeshVertex<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

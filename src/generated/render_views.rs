@@ -70,3 +70,10 @@ impl<'py> RenderViews<'py> {
 impl<'py> IsBpyPropCollection<'py> for RenderViews<'py> {
     type Item = SceneRenderView<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a RenderViews<'py> {
+    type Item = PyResult<SceneRenderView<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, SceneRenderView<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

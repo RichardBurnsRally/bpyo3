@@ -23,3 +23,10 @@ impl<'py> PathCompareCollection<'py> {
 impl<'py> IsBpyPropCollection<'py> for PathCompareCollection<'py> {
     type Item = PathCompare<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a PathCompareCollection<'py> {
+    type Item = PyResult<PathCompare<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, PathCompare<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

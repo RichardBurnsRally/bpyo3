@@ -80,3 +80,10 @@ impl<'py> BlendDataVolumes<'py> {
 impl<'py> IsBpyPropCollection<'py> for BlendDataVolumes<'py> {
     type Item = Volume<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a BlendDataVolumes<'py> {
+    type Item = PyResult<Volume<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Volume<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

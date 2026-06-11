@@ -69,3 +69,10 @@ impl<'py> CollectionExports<'py> {
 impl<'py> IsBpyPropCollection<'py> for CollectionExports<'py> {
     type Item = CollectionExport<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a CollectionExports<'py> {
+    type Item = PyResult<CollectionExport<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, CollectionExport<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

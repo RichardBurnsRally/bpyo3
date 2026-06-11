@@ -85,3 +85,10 @@ impl<'py> BlendDataMovieClips<'py> {
 impl<'py> IsBpyPropCollection<'py> for BlendDataMovieClips<'py> {
     type Item = MovieClip<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a BlendDataMovieClips<'py> {
+    type Item = PyResult<MovieClip<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, MovieClip<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

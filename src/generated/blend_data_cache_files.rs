@@ -36,3 +36,10 @@ impl<'py> BlendDataCacheFiles<'py> {
 impl<'py> IsBpyPropCollection<'py> for BlendDataCacheFiles<'py> {
     type Item = CacheFile<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a BlendDataCacheFiles<'py> {
+    type Item = PyResult<CacheFile<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, CacheFile<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

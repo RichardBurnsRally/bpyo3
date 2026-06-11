@@ -80,3 +80,10 @@ impl<'py> BlendDataLineStyles<'py> {
 impl<'py> IsBpyPropCollection<'py> for BlendDataLineStyles<'py> {
     type Item = FreestyleLineStyle<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a BlendDataLineStyles<'py> {
+    type Item = PyResult<FreestyleLineStyle<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, FreestyleLineStyle<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

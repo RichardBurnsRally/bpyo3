@@ -30,3 +30,10 @@ impl<'py> PointCaches<'py> {
 impl<'py> IsBpyPropCollection<'py> for PointCaches<'py> {
     type Item = PointCacheItem<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a PointCaches<'py> {
+    type Item = PyResult<PointCacheItem<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, PointCacheItem<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

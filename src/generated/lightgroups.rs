@@ -52,3 +52,10 @@ impl<'py> Lightgroups<'py> {
 impl<'py> IsBpyPropCollection<'py> for Lightgroups<'py> {
     type Item = Lightgroup<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a Lightgroups<'py> {
+    type Item = PyResult<Lightgroup<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Lightgroup<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

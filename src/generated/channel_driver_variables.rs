@@ -47,3 +47,10 @@ impl<'py> ChannelDriverVariables<'py> {
 impl<'py> IsBpyPropCollection<'py> for ChannelDriverVariables<'py> {
     type Item = DriverVariable<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a ChannelDriverVariables<'py> {
+    type Item = PyResult<DriverVariable<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, DriverVariable<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

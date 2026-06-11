@@ -94,3 +94,10 @@ impl<'py> PoseBoneConstraints<'py> {
 impl<'py> IsBpyPropCollection<'py> for PoseBoneConstraints<'py> {
     type Item = SomeConstraint<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a PoseBoneConstraints<'py> {
+    type Item = PyResult<SomeConstraint<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, SomeConstraint<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

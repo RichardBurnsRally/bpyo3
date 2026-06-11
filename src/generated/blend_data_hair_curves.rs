@@ -80,3 +80,10 @@ impl<'py> BlendDataHairCurves<'py> {
 impl<'py> IsBpyPropCollection<'py> for BlendDataHairCurves<'py> {
     type Item = Curves<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a BlendDataHairCurves<'py> {
+    type Item = PyResult<Curves<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Curves<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

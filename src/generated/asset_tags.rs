@@ -54,3 +54,10 @@ impl<'py> AssetTags<'py> {
 impl<'py> IsBpyPropCollection<'py> for AssetTags<'py> {
     type Item = AssetTag<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a AssetTags<'py> {
+    type Item = PyResult<AssetTag<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, AssetTag<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

@@ -75,3 +75,10 @@ impl<'py> NodeMenuSwitchItems<'py> {
 impl<'py> IsBpyPropCollection<'py> for NodeMenuSwitchItems<'py> {
     type Item = NodeEnumItem<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a NodeMenuSwitchItems<'py> {
+    type Item = PyResult<NodeEnumItem<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, NodeEnumItem<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

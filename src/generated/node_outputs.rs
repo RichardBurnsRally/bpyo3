@@ -88,3 +88,10 @@ impl<'py> NodeOutputs<'py> {
 impl<'py> IsBpyPropCollection<'py> for NodeOutputs<'py> {
     type Item = NodeSocket<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a NodeOutputs<'py> {
+    type Item = PyResult<NodeSocket<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, NodeSocket<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

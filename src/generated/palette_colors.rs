@@ -65,3 +65,10 @@ impl<'py> PaletteColors<'py> {
 impl<'py> IsBpyPropCollection<'py> for PaletteColors<'py> {
     type Item = PaletteColor<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a PaletteColors<'py> {
+    type Item = PyResult<PaletteColor<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, PaletteColor<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

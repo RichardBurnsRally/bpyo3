@@ -23,3 +23,10 @@ impl<'py> AssetLibraryCollection<'py> {
 impl<'py> IsBpyPropCollection<'py> for AssetLibraryCollection<'py> {
     type Item = UserAssetLibrary<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a AssetLibraryCollection<'py> {
+    type Item = PyResult<UserAssetLibrary<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, UserAssetLibrary<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

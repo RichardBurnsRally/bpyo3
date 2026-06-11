@@ -23,3 +23,10 @@ impl<'py> LineStyleTextureSlots<'py> {
 impl<'py> IsBpyPropCollection<'py> for LineStyleTextureSlots<'py> {
     type Item = LineStyleTextureSlot<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a LineStyleTextureSlots<'py> {
+    type Item = PyResult<LineStyleTextureSlot<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, LineStyleTextureSlot<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

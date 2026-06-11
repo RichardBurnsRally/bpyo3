@@ -85,3 +85,10 @@ impl<'py> BlendDataSounds<'py> {
 impl<'py> IsBpyPropCollection<'py> for BlendDataSounds<'py> {
     type Item = Sound<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a BlendDataSounds<'py> {
+    type Item = PyResult<Sound<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Sound<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

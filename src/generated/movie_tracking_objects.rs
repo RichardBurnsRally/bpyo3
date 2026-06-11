@@ -58,3 +58,10 @@ impl<'py> MovieTrackingObjects<'py> {
 impl<'py> IsBpyPropCollection<'py> for MovieTrackingObjects<'py> {
     type Item = MovieTrackingObject<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a MovieTrackingObjects<'py> {
+    type Item = PyResult<MovieTrackingObject<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, MovieTrackingObject<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

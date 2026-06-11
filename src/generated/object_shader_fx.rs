@@ -64,3 +64,10 @@ impl<'py> ObjectShaderFx<'py> {
 impl<'py> IsBpyPropCollection<'py> for ObjectShaderFx<'py> {
     type Item = ShaderFx<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a ObjectShaderFx<'py> {
+    type Item = PyResult<ShaderFx<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, ShaderFx<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

@@ -37,3 +37,10 @@ impl<'py> LayerObjects<'py> {
 impl<'py> IsBpyPropCollection<'py> for LayerObjects<'py> {
     type Item = Object<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a LayerObjects<'py> {
+    type Item = PyResult<Object<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Object<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

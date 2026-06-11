@@ -53,3 +53,10 @@ impl<'py> NlaStrips<'py> {
 impl<'py> IsBpyPropCollection<'py> for NlaStrips<'py> {
     type Item = NlaStrip<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a NlaStrips<'py> {
+    type Item = PyResult<NlaStrip<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, NlaStrip<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

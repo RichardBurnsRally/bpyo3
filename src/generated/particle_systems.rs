@@ -40,3 +40,10 @@ impl<'py> ParticleSystems<'py> {
 impl<'py> IsBpyPropCollection<'py> for ParticleSystems<'py> {
     type Item = ParticleSystem<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a ParticleSystems<'py> {
+    type Item = PyResult<ParticleSystem<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, ParticleSystem<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

@@ -56,10 +56,16 @@ fn run(py: Python<'_>) -> PyResult<()> {
     let cube = objects.get("Cube")?.expect("factory scene has a Cube");
     assert_eq!(cube.get_name()?, "Cube");
     let names: Vec<String> = objects
-        .iter()?
+        .iter()
         .map(|o| o.and_then(|o| o.get_name()))
         .collect::<PyResult<_>>()?;
     assert!(names.contains(&"Cube".to_string()));
+    assert!(!objects.is_empty()?);
+    let mut seen_cube = false;
+    for obj in &objects {
+        seen_cube |= obj?.get_name()? == "Cube";
+    }
+    assert!(seen_cube);
     assert!(objects.get("NoSuchObject")?.is_none());
     assert!(objects.get_index(0)?.is_some());
     assert!(objects.get_index(999)?.is_none());

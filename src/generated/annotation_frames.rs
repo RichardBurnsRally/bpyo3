@@ -67,3 +67,10 @@ impl<'py> AnnotationFrames<'py> {
 impl<'py> IsBpyPropCollection<'py> for AnnotationFrames<'py> {
     type Item = AnnotationFrame<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a AnnotationFrames<'py> {
+    type Item = PyResult<AnnotationFrame<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, AnnotationFrame<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

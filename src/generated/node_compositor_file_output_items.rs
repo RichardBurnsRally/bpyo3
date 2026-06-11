@@ -77,3 +77,10 @@ impl<'py> NodeCompositorFileOutputItems<'py> {
 impl<'py> IsBpyPropCollection<'py> for NodeCompositorFileOutputItems<'py> {
     type Item = NodeCompositorFileOutputItem<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a NodeCompositorFileOutputItems<'py> {
+    type Item = PyResult<NodeCompositorFileOutputItem<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, NodeCompositorFileOutputItem<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

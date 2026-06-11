@@ -58,3 +58,10 @@ impl<'py> CameraBackgroundImages<'py> {
 impl<'py> IsBpyPropCollection<'py> for CameraBackgroundImages<'py> {
     type Item = CameraBackgroundImage<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a CameraBackgroundImages<'py> {
+    type Item = PyResult<CameraBackgroundImage<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, CameraBackgroundImage<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

@@ -49,3 +49,10 @@ impl<'py> ActionChannelbags<'py> {
 impl<'py> IsBpyPropCollection<'py> for ActionChannelbags<'py> {
     type Item = ActionChannelbag<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a ActionChannelbags<'py> {
+    type Item = PyResult<ActionChannelbag<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, ActionChannelbag<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

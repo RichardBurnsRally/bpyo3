@@ -49,3 +49,10 @@ impl<'py> StripElements<'py> {
 impl<'py> IsBpyPropCollection<'py> for StripElements<'py> {
     type Item = StripElement<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a StripElements<'py> {
+    type Item = PyResult<StripElement<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, StripElement<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

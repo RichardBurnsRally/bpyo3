@@ -98,3 +98,10 @@ impl<'py> BlendDataBrushes<'py> {
 impl<'py> IsBpyPropCollection<'py> for BlendDataBrushes<'py> {
     type Item = Brush<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a BlendDataBrushes<'py> {
+    type Item = PyResult<Brush<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Brush<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

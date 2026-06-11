@@ -84,3 +84,10 @@ impl<'py> BlendDataTextures<'py> {
 impl<'py> IsBpyPropCollection<'py> for BlendDataTextures<'py> {
     type Item = Texture<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a BlendDataTextures<'py> {
+    type Item = PyResult<Texture<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Texture<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

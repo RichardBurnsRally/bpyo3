@@ -122,3 +122,10 @@ impl<'py> FCurveKeyframePoints<'py> {
 impl<'py> IsBpyPropCollection<'py> for FCurveKeyframePoints<'py> {
     type Item = Keyframe<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a FCurveKeyframePoints<'py> {
+    type Item = PyResult<Keyframe<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Keyframe<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

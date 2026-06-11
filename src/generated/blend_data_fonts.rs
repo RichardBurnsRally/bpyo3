@@ -85,3 +85,10 @@ impl<'py> BlendDataFonts<'py> {
 impl<'py> IsBpyPropCollection<'py> for BlendDataFonts<'py> {
     type Item = VectorFont<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a BlendDataFonts<'py> {
+    type Item = PyResult<VectorFont<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, VectorFont<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

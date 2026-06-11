@@ -80,3 +80,10 @@ impl<'py> BlendDataSpeakers<'py> {
 impl<'py> IsBpyPropCollection<'py> for BlendDataSpeakers<'py> {
     type Item = Speaker<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a BlendDataSpeakers<'py> {
+    type Item = PyResult<Speaker<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Speaker<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

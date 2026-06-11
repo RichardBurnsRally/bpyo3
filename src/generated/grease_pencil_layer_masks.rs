@@ -32,3 +32,10 @@ impl<'py> GreasePencilLayerMasks<'py> {
 impl<'py> IsBpyPropCollection<'py> for GreasePencilLayerMasks<'py> {
     type Item = GreasePencilLayerMask<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a GreasePencilLayerMasks<'py> {
+    type Item = PyResult<GreasePencilLayerMask<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, GreasePencilLayerMask<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

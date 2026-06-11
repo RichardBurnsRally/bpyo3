@@ -81,3 +81,10 @@ impl<'py> VertexGroups<'py> {
 impl<'py> IsBpyPropCollection<'py> for VertexGroups<'py> {
     type Item = VertexGroup<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a VertexGroups<'py> {
+    type Item = PyResult<VertexGroup<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, VertexGroup<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

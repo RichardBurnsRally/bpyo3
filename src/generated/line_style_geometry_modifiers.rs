@@ -53,3 +53,10 @@ impl<'py> LineStyleGeometryModifiers<'py> {
 impl<'py> IsBpyPropCollection<'py> for LineStyleGeometryModifiers<'py> {
     type Item = LineStyleGeometryModifier<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a LineStyleGeometryModifiers<'py> {
+    type Item = PyResult<LineStyleGeometryModifier<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, LineStyleGeometryModifier<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

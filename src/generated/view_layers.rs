@@ -64,3 +64,10 @@ impl<'py> ViewLayers<'py> {
 impl<'py> IsBpyPropCollection<'py> for ViewLayers<'py> {
     type Item = ViewLayer<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a ViewLayers<'py> {
+    type Item = PyResult<ViewLayer<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, ViewLayer<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

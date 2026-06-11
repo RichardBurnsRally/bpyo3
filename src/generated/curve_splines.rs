@@ -69,3 +69,10 @@ impl<'py> CurveSplines<'py> {
 impl<'py> IsBpyPropCollection<'py> for CurveSplines<'py> {
     type Item = Spline<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a CurveSplines<'py> {
+    type Item = PyResult<Spline<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Spline<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

@@ -90,3 +90,10 @@ impl<'py> AttributeGroupGreasePencil<'py> {
 impl<'py> IsBpyPropCollection<'py> for AttributeGroupGreasePencil<'py> {
     type Item = SomeAttribute<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a AttributeGroupGreasePencil<'py> {
+    type Item = PyResult<SomeAttribute<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, SomeAttribute<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

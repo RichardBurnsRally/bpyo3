@@ -73,3 +73,10 @@ impl<'py> NodeIndexSwitchItems<'py> {
 impl<'py> IsBpyPropCollection<'py> for NodeIndexSwitchItems<'py> {
     type Item = IndexSwitchItem<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a NodeIndexSwitchItems<'py> {
+    type Item = PyResult<IndexSwitchItem<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, IndexSwitchItem<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

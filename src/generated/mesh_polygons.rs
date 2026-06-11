@@ -45,3 +45,10 @@ impl<'py> MeshPolygons<'py> {
 impl<'py> IsBpyPropCollection<'py> for MeshPolygons<'py> {
     type Item = MeshPolygon<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a MeshPolygons<'py> {
+    type Item = PyResult<MeshPolygon<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, MeshPolygon<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

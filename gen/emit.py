@@ -701,6 +701,11 @@ def generate(output_dir: str, state: GenState) -> None:
                     for struct_name, item_name in collection_impls_by_type[trait.pyid]:
                         with writer.block(f"impl<'py> IsBpyPropCollection<'py> for {struct_name} {{"):
                             writer.write(f"type Item = {item_name}<'py>;")
+                        with writer.block(f"impl<'a, 'py> IntoIterator for &'a {struct_name} {{"):
+                            writer.write(f"type Item = PyResult<{item_name}<'py>>;")
+                            writer.write(f"type IntoIter = BpyPropCollectionIterator<'py, {item_name}<'py>>;")
+                            with writer.block("fn into_iter(self) -> Self::IntoIter {"):
+                                writer.write("self.iter()")
 
                 # Write IntoItems impls for this type
                 if trait.pyid in into_items_impls_by_type:

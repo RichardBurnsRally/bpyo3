@@ -130,3 +130,10 @@ impl<'py> KeyMaps<'py> {
 impl<'py> IsBpyPropCollection<'py> for KeyMaps<'py> {
     type Item = KeyMap<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a KeyMaps<'py> {
+    type Item = PyResult<KeyMap<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, KeyMap<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

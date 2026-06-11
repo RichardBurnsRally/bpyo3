@@ -88,3 +88,10 @@ impl<'py> UDIMTiles<'py> {
 impl<'py> IsBpyPropCollection<'py> for UDIMTiles<'py> {
     type Item = UDIMTile<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a UDIMTiles<'py> {
+    type Item = PyResult<UDIMTile<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, UDIMTile<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

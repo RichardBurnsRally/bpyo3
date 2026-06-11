@@ -23,3 +23,10 @@ impl<'py> CacheObjectPaths<'py> {
 impl<'py> IsBpyPropCollection<'py> for CacheObjectPaths<'py> {
     type Item = CacheObjectPath<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a CacheObjectPaths<'py> {
+    type Item = PyResult<CacheObjectPath<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, CacheObjectPath<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

@@ -90,3 +90,10 @@ impl<'py> AttributeGroupPointCloud<'py> {
 impl<'py> IsBpyPropCollection<'py> for AttributeGroupPointCloud<'py> {
     type Item = SomeAttribute<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a AttributeGroupPointCloud<'py> {
+    type Item = PyResult<SomeAttribute<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, SomeAttribute<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

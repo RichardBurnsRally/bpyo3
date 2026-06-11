@@ -77,3 +77,10 @@ impl<'py> XrActionMapItems<'py> {
 impl<'py> IsBpyPropCollection<'py> for XrActionMapItems<'py> {
     type Item = XrActionMapItem<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a XrActionMapItems<'py> {
+    type Item = PyResult<XrActionMapItem<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, XrActionMapItem<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

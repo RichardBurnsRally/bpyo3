@@ -57,3 +57,10 @@ impl<'py> RenderSlots<'py> {
 impl<'py> IsBpyPropCollection<'py> for RenderSlots<'py> {
     type Item = RenderSlot<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a RenderSlots<'py> {
+    type Item = PyResult<RenderSlot<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, RenderSlot<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

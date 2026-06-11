@@ -74,3 +74,10 @@ impl<'py> UVLoopLayers<'py> {
 impl<'py> IsBpyPropCollection<'py> for UVLoopLayers<'py> {
     type Item = MeshUVLoopLayer<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a UVLoopLayers<'py> {
+    type Item = PyResult<MeshUVLoopLayer<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, MeshUVLoopLayer<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

@@ -127,3 +127,10 @@ impl<'py> ActionChannelbagFCurves<'py> {
 impl<'py> IsBpyPropCollection<'py> for ActionChannelbagFCurves<'py> {
     type Item = FCurve<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a ActionChannelbagFCurves<'py> {
+    type Item = PyResult<FCurve<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, FCurve<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

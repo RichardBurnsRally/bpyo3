@@ -22,3 +22,10 @@ impl<'py> ScriptDirectoryCollection<'py> {
 impl<'py> IsBpyPropCollection<'py> for ScriptDirectoryCollection<'py> {
     type Item = ScriptDirectory<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a ScriptDirectoryCollection<'py> {
+    type Item = PyResult<ScriptDirectory<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, ScriptDirectory<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

@@ -128,3 +128,10 @@ impl<'py> BlendDataImages<'py> {
 impl<'py> IsBpyPropCollection<'py> for BlendDataImages<'py> {
     type Item = Image<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a BlendDataImages<'py> {
+    type Item = PyResult<Image<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Image<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

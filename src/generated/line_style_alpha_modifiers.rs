@@ -53,3 +53,10 @@ impl<'py> LineStyleAlphaModifiers<'py> {
 impl<'py> IsBpyPropCollection<'py> for LineStyleAlphaModifiers<'py> {
     type Item = LineStyleAlphaModifier<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a LineStyleAlphaModifiers<'py> {
+    type Item = PyResult<LineStyleAlphaModifier<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, LineStyleAlphaModifier<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

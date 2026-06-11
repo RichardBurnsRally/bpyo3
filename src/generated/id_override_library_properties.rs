@@ -49,3 +49,10 @@ impl<'py> IDOverrideLibraryProperties<'py> {
 impl<'py> IsBpyPropCollection<'py> for IDOverrideLibraryProperties<'py> {
     type Item = IDOverrideLibraryProperty<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a IDOverrideLibraryProperties<'py> {
+    type Item = PyResult<IDOverrideLibraryProperty<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, IDOverrideLibraryProperty<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

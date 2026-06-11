@@ -58,3 +58,10 @@ impl<'py> CacheFileLayers<'py> {
 impl<'py> IsBpyPropCollection<'py> for CacheFileLayers<'py> {
     type Item = CacheFileLayer<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a CacheFileLayers<'py> {
+    type Item = PyResult<CacheFileLayer<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, CacheFileLayer<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

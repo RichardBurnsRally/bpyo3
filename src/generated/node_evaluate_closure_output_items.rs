@@ -76,3 +76,10 @@ impl<'py> NodeEvaluateClosureOutputItems<'py> {
 impl<'py> IsBpyPropCollection<'py> for NodeEvaluateClosureOutputItems<'py> {
     type Item = NodeEvaluateClosureOutputItem<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a NodeEvaluateClosureOutputItems<'py> {
+    type Item = PyResult<NodeEvaluateClosureOutputItem<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, NodeEvaluateClosureOutputItem<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

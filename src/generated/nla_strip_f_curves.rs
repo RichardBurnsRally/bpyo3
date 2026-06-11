@@ -41,3 +41,10 @@ impl<'py> NlaStripFCurves<'py> {
 impl<'py> IsBpyPropCollection<'py> for NlaStripFCurves<'py> {
     type Item = FCurve<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a NlaStripFCurves<'py> {
+    type Item = PyResult<FCurve<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, FCurve<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

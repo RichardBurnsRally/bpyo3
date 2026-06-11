@@ -41,3 +41,10 @@ impl<'py> KeyingSetsAll<'py> {
 impl<'py> IsBpyPropCollection<'py> for KeyingSetsAll<'py> {
     type Item = KeyingSet<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a KeyingSetsAll<'py> {
+    type Item = PyResult<KeyingSet<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, KeyingSet<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

@@ -88,3 +88,10 @@ impl<'py> wmTools<'py> {
 impl<'py> IsBpyPropCollection<'py> for wmTools<'py> {
     type Item = WorkSpaceTool<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a wmTools<'py> {
+    type Item = PyResult<WorkSpaceTool<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, WorkSpaceTool<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

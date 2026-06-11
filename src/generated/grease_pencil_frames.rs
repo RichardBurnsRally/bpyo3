@@ -84,3 +84,10 @@ impl<'py> GreasePencilFrames<'py> {
 impl<'py> IsBpyPropCollection<'py> for GreasePencilFrames<'py> {
     type Item = GreasePencilFrame<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a GreasePencilFrames<'py> {
+    type Item = PyResult<GreasePencilFrame<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, GreasePencilFrame<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

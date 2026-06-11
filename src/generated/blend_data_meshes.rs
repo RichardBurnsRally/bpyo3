@@ -102,3 +102,10 @@ impl<'py> BlendDataMeshes<'py> {
 impl<'py> IsBpyPropCollection<'py> for BlendDataMeshes<'py> {
     type Item = Mesh<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a BlendDataMeshes<'py> {
+    type Item = PyResult<Mesh<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Mesh<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

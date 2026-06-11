@@ -36,3 +36,10 @@ impl<'py> BlendDataWorkSpaces<'py> {
 impl<'py> IsBpyPropCollection<'py> for BlendDataWorkSpaces<'py> {
     type Item = WorkSpace<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a BlendDataWorkSpaces<'py> {
+    type Item = PyResult<WorkSpace<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, WorkSpace<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

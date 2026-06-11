@@ -80,3 +80,10 @@ impl<'py> BlendDataMasks<'py> {
 impl<'py> IsBpyPropCollection<'py> for BlendDataMasks<'py> {
     type Item = Mask<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a BlendDataMasks<'py> {
+    type Item = PyResult<Mask<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Mask<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}

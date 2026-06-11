@@ -31,3 +31,10 @@ impl<'py> AreaSpaces<'py> {
 impl<'py> IsBpyPropCollection<'py> for AreaSpaces<'py> {
     type Item = Space<'py>;
 }
+impl<'a, 'py> IntoIterator for &'a AreaSpaces<'py> {
+    type Item = PyResult<Space<'py>>;
+    type IntoIter = BpyPropCollectionIterator<'py, Space<'py>>;
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}
