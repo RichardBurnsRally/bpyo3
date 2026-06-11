@@ -3,6 +3,10 @@ name = "bpyo3"
 version = "0.1.0"
 edition = "2021"
 
+# bpyo3 is its own workspace even when checked out inside another
+# workspace's directory tree (e.g. as a git submodule).
+[workspace]
+
 [dependencies]
 # abi3-py311: blender >= 4.2 ships python 3.11, and the stable-ABI buffer
 # protocol (used for zero-copy foreach) needs 3.11+.
