@@ -1,0 +1,21 @@
+# Tool configuration for the generator. The project is never installed; it
+# runs from the checkout (regen.py puts src/ on sys.path, pytest/mypy get it
+# from the config below). Dev deps live in requirements-dev.txt.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+files = ["src/gen", "regen.py"]
+mypy_path = "src"
+python_version = "3.13"
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+
+# blender-embedded modules have no stubs
+[[tool.mypy.overrides]]
+module = ["bpy.*", "_bpy", "_rna_info"]
+ignore_missing_imports = true

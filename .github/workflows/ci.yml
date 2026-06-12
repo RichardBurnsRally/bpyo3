@@ -36,7 +36,7 @@ jobs:
           cache: pip
           cache-dependency-path: |
             blender-version
-            requirements-dev.txt
+            generator/requirements-dev.txt
 
       # rustup respects rust-toolchain.toml; `rustup show` installs it.
       - name: Install toolchain
@@ -50,9 +50,9 @@ jobs:
       # Fast, blender-free checks first: generator unit tests + types.
       - name: Generator tests and mypy
         run: |
-          pip install -r requirements-dev.txt
-          python -m pytest gen/tests -q
-          python -m mypy
+          pip install -r generator/requirements-dev.txt
+          python -m pytest generator/tests -q
+          (cd generator && python -m mypy)
 
       - name: System libraries for headless blender
         run: |

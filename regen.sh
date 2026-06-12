@@ -6,4 +6,4 @@ cd "$(dirname "$0")"
 ./ensure-venv.sh
 
 # Deterministic set/dict iteration so regeneration is diff-stable.
-PYTHONHASHSEED=0 exec .venv/bin/python regen.py
+PYTHONHASHSEED=0 exec .venv/bin/python generator/regen.py

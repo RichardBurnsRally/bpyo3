@@ -6,7 +6,7 @@ from gen.emit import RustWriter
 from gen.extension import InjectedMembers, check_collection_targets, classify
 from gen.ir import Enum, EnumItem, Prim, PrimFloat, Prop, SomeType, Trait
 
-from gen.tests.test_emit import check_golden, render
+from test_emit import check_golden, render
 
 # Synthetic version: these tests exercise the machinery, not the real pin.
 BLENDER = (1, 2, 3)

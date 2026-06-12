@@ -27,10 +27,16 @@ from gen.ir import (
 )
 
 # Bindings are version-specific. The pin lives in the blender-version file
-# at the repo root, so a version bump is a single-file change.
+# at the repo root (found by walking up, so this file can move freely), and
+# a version bump is a single-file change.
 def _pinned_blender_version() -> Tuple[int, int, int]:
-    path = os.path.join(os.path.dirname(__file__), "..", "blender-version")
-    with open(path) as f:
+    d = os.path.dirname(os.path.abspath(__file__))
+    while not os.path.isfile(os.path.join(d, "blender-version")):
+        parent = os.path.dirname(d)
+        if parent == d:
+            raise RuntimeError("blender-version not found above " + __file__)
+        d = parent
+    with open(os.path.join(d, "blender-version")) as f:
         major, minor, patch = f.read().strip().split(".")
     return (int(major), int(minor), int(patch))
 

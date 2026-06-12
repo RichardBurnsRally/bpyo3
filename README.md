@@ -2,22 +2,22 @@
 
 Generated Rust bindings to Blender's `bpy` python API, via [pyo3].
 
-The generator (the `gen/` python package) walks Blender's RNA type
+The generator (the `gen` python package in `generator/`) walks Blender's RNA type
 information (`_rna_info.BuildRNAInfo`) and emits one Rust module per type
 into `src/generated/` (~2700 files, checked in). The handwritten core lives
 in `src/traits.rs` and `src/lib.rs`.
 
 Generator layout:
 
-- `gen/ir.py` — the intermediate representation (dataclasses), blender-free
-- `gen/collect.py` — RNA -> IR; the only module that imports `bpy`
-- `gen/patches.py` — hand-maintained fixups and pins (`MANUAL PATCHES`)
-- `gen/emit.py` — IR -> Rust source
-- `gen/extension.py` — classification for extension crates (see below)
-- `gen/manifest.py` — the core-surface manifest extension crates diff against
-- `gen/tests/` — pytest suite, runs without blender (`python -m pytest
-  gen/tests`); emitter changes are golden-file diffs (`UPDATE_GOLDEN=1`).
-  `mypy` covers the whole package.
+- `generator/src/gen/ir.py` — the intermediate representation (dataclasses), blender-free
+- `generator/src/gen/collect.py` — RNA -> IR; the only module that imports `bpy`
+- `generator/src/gen/patches.py` — hand-maintained fixups (`MANUAL PATCHES`)
+- `generator/src/gen/emit.py` — IR -> Rust source
+- `generator/src/gen/extension.py` — classification for extension crates (see below)
+- `generator/src/gen/manifest.py` — the core-surface manifest extension crates diff against
+- `generator/tests/` — pytest suite, runs without blender (`python -m pytest
+  generator/tests`); emitter changes are golden-file diffs (`UPDATE_GOLDEN=1`).
+  `mypy` covers the package (`cd generator && python -m mypy`).
 
 [pyo3]: https://pyo3.rs
 

@@ -10,7 +10,7 @@ from gen.ir import (
 )
 from gen.manifest import build_manifest, render_manifest
 
-from gen.tests.test_emit import check_golden
+from test_emit import check_golden
 
 
 def test_manifest() -> None:

@@ -21,7 +21,7 @@ def main() -> None:
     parser.add_argument("--manifest-out", default=None)
     parser.add_argument("--ext-name", default=None, help="extension crate type prefix, e.g. MyAddon")
     parser.add_argument("--manifest", default=None, help="core manifest to diff against (extension mode)")
-    parser.add_argument("--out", default=None, help="output directory (extension mode)")
+    parser.add_argument("--out", default=None, help="output directory (default: <blend dir>/src/generated)")
     args = parser.parse_args()
 
     # Paths are relative to the directory of the open .blend file
@@ -70,7 +70,7 @@ def main() -> None:
         type_directed_pairs=patches.TYPE_DIRECTED_PAIRS,
         expected_blender_version=patches.EXPECTED_BLENDER_VERSION,
     )
-    output_dir = os.path.join(cwd, "src", "generated")
+    output_dir = args.out or os.path.join(cwd, "src", "generated")
     emit.generate(output_dir, gen_state)
 
 
