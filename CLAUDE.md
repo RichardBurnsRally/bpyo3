@@ -1,1 +1,0 @@
-This project uses generate.py to generate rust bindings to the blender python API via the rust library pyo3.

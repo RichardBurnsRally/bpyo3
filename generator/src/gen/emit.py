@@ -180,7 +180,10 @@ def write_getter_setter(writer: RustWriter, prop: Prop, visibility: bool = True)
         if isinstance(prop.prop_type, Trait) and len(prop.prop_type.concrete_impl_pyids) > 1:
             # Use a generic parameter for trait types (passed by reference to
             # avoid clone). The value is passed to python via BpyStruct::bound
-            # so no IntoPyObject bound is needed.
+            # so no IntoPyObject bound is needed. Never add `&T: IntoPyObject`
+            # bounds to generated generics: they cause trait-solver overflow
+            # (E0275) at ordinary call sites and force viral where-clauses on
+            # callers.
             generic = "<T>"
             param_type = "&T" if not prop.nullable else "Option<&T>"
             writer.write(f"{pub}fn set_{prop.pyid}{generic}(&self, v: {param_type}) -> PyResult<()>")
