@@ -14,7 +14,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       # Headroom for rustc's ~5GB peak on the 7GB runner. The image already
       # has a small /swapfile, so put ours on the /mnt scratch disk. Swap
@@ -30,7 +30,7 @@ jobs:
 
       # The CPython version is pinned next to the blender pin; both feed
       # the pip cache key (the bpy wheel is the big download).
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version-file: .python-version
           cache: pip
