@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Regenerate src/generated from the pinned Blender version (see blender-version).
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
-./ensure-venv.sh
+scripts/ensure-venv.sh
 
 # Deterministic set/dict iteration so regeneration is diff-stable.
 PYTHONHASHSEED=0 exec .venv/bin/python generator/regen.py

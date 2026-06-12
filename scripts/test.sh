@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Run the smoke test against the pinned bpy wheel (see blender-version).
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
-./ensure-venv.sh
+scripts/ensure-venv.sh
 
 # PYO3_PYTHON is a stable path into .venv, so its value doesn't change when
 # the pinned python version does. pyo3 only regenerates its interpreter

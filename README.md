@@ -21,8 +21,8 @@ hand-maintained knowledge that can rot across releases.
 ## Commands
 
 ```
-./regen.sh                          regenerate src/generated + manifest.json
-./test.sh                           smoke test against real Blender
+scripts/regen.sh                    regenerate src/generated + manifest.json
+scripts/test.sh                     smoke test against real Blender
 python -m pytest generator/tests    generator unit tests (no blender)
 cd generator && python -m mypy      types
 ```

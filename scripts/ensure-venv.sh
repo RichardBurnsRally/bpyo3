@@ -7,7 +7,7 @@
 # A stamp records what the venv was built with, so re-running this is free
 # until a pin changes (it is run from direnv and the regen scripts).
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 BLENDER=$(cat blender-version)
 PY=$(cat .python-version)

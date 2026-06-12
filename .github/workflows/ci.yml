@@ -69,7 +69,7 @@ jobs:
       # no-op against the committed bindings and manifest.
       - name: Regen drift gate
         run: |
-          ./regen.sh
+          scripts/regen.sh
           git diff --exit-code src/generated manifest.json
 
       # No separate `cargo build` step: it would use a different PYO3_PYTHON
@@ -79,5 +79,5 @@ jobs:
         run: |
           (while true; do free -m | sed -n '2,3p'; sleep 15; done) &
           MONITOR=$!
-          ./test.sh
+          scripts/test.sh
           kill "$MONITOR"
