@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the smoke test against the pinned bpy wheel (see blender-version).
+# Run the smoke test against the pinned bpy wheel (see .blender-version).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

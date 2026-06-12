@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerate src/generated from the pinned Blender version (see blender-version).
+# Regenerate src/generated from the pinned Blender version (see .blender-version).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

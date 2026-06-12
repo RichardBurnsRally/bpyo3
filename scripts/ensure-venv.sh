@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Create or update .venv with the pinned bpy wheel. The Blender pin lives in
-# blender-version, and the CPython version the wheel is built for lives in
+# .blender-version, and the CPython version the wheel is built for lives in
 # .python-version: those two files are the single source of truth for
 # everything downstream.
 #
@@ -9,7 +9,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-BLENDER=$(cat blender-version)
+BLENDER=$(cat .blender-version)
 PY=$(cat .python-version)
 PYTHON="python$PY"
 STAMP=".venv/stamp"

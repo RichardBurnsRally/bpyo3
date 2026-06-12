@@ -41,7 +41,7 @@ fn run(py: Python<'_>) -> PyResult<()> {
     let bpy = Bpy::import(py)?;
 
     // The bindings are generated against a pinned blender version
-    // (blender-version); fail loudly on drift.
+    // (.blender-version); fail loudly on drift.
     let version: (i64, i64, i64) = py
         .import("bpy")?
         .getattr("app")?

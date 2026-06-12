@@ -35,7 +35,7 @@ jobs:
           python-version-file: .python-version
           cache: pip
           cache-dependency-path: |
-            blender-version
+            .blender-version
             generator/requirements-dev.txt
 
       # rustup respects rust-toolchain.toml; `rustup show` installs it.

@@ -1,7 +1,7 @@
 """MANUAL PATCHES: hand-maintained fixups layered over the RNA data.
 
 Everything here is knowledge that is not derivable from BuildRNAInfo.
-Review these when bumping the pin in the blender-version file.
+Review these when bumping the pin in the .blender-version file.
 
 This module must not import bpy at module level; patch functions receive the
 collected state they manipulate.
@@ -26,17 +26,17 @@ from gen.ir import (
     TypeDirectedPair,
 )
 
-# Bindings are version-specific. The pin lives in the blender-version file
+# Bindings are version-specific. The pin lives in the .blender-version file
 # at the repo root (found by walking up, so this file can move freely), and
 # a version bump is a single-file change.
 def _pinned_blender_version() -> Tuple[int, int, int]:
     d = os.path.dirname(os.path.abspath(__file__))
-    while not os.path.isfile(os.path.join(d, "blender-version")):
+    while not os.path.isfile(os.path.join(d, ".blender-version")):
         parent = os.path.dirname(d)
         if parent == d:
-            raise RuntimeError("blender-version not found above " + __file__)
+            raise RuntimeError(".blender-version not found above " + __file__)
         d = parent
-    with open(os.path.join(d, "blender-version")) as f:
+    with open(os.path.join(d, ".blender-version")) as f:
         major, minor, patch = f.read().strip().split(".")
     return (int(major), int(minor), int(patch))
 

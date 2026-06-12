@@ -12,7 +12,7 @@ companions; `foreach_get`/`foreach_set` are zero-copy where possible.
 
 ## Version pin
 
-The bindings target exactly one Blender version: the `blender-version` file
+The bindings target exactly one Blender version: the `.blender-version` file
 (plus `.python-version` for the wheel's CPython). Everything derives from
 those two files, and `Bpy::import` rejects other Blender versions at
 runtime. When bumping, review `generator/src/gen/patches.py` — it encodes
