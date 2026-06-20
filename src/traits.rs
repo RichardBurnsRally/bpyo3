@@ -27,6 +27,12 @@ pub trait BpyStruct<'py>: IntoPyObject<'py>
         self.bound().set_item(key, value)
     }
 
+    /// Python item access (`obj[key]`). Counterpart to `set_item`; reads
+    /// custom/ID properties and geometry-nodes modifier socket values.
+    fn get_item(&self, key: &str) -> PyResult<Bound<'py, PyAny>> {
+        self.bound().get_item(key)
+    }
+
     fn as_pointer(&self) -> PyResult<usize> {
         self.bound().call_method0(intern!(self.bound().py(), "as_pointer"))?.extract()
     }
