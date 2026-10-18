@@ -37,11 +37,11 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeInpaintInputNodeSocketColor {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum CompositorNodeInpaintInputNodeSocketInt {
+pub enum CompositorNodeInpaintInputNodeSocketIntPixel {
     Size,
 }
-impl<'py> IndexedNodeSocket<'py> for CompositorNodeInpaintInputNodeSocketInt {
-    type SocketType = NodeSocketInt<'py>;
+impl<'py> IndexedNodeSocket<'py> for CompositorNodeInpaintInputNodeSocketIntPixel {
+    type SocketType = NodeSocketIntPixel<'py>;
     fn socket_index(self) -> usize {
         match self {
             Self::Size => 1,
@@ -61,5 +61,5 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeInpaintOutputNodeSocketColor 
     }
 }
 impl<'py> HasInputSocket<'py, CompositorNodeInpaintInputNodeSocketColor> for CompositorNodeInpaint<'py> {}
-impl<'py> HasInputSocket<'py, CompositorNodeInpaintInputNodeSocketInt> for CompositorNodeInpaint<'py> {}
+impl<'py> HasInputSocket<'py, CompositorNodeInpaintInputNodeSocketIntPixel> for CompositorNodeInpaint<'py> {}
 impl<'py> HasOutputSocket<'py, CompositorNodeInpaintOutputNodeSocketColor> for CompositorNodeInpaint<'py> {}

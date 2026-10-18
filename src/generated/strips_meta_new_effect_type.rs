@@ -29,6 +29,8 @@ pub enum StripsMetaNewEffectType {
     AlphaUnder,
     /// Crossfade with color correction.
     GammaCross,
+    /// Compositor based effect.
+    Compositor,
     /// Multiply color channels from two videos.
     Multiply,
     /// Sweep a transition line across the frame.
@@ -60,6 +62,7 @@ impl StripsMetaNewEffectType {
             Self::AlphaOver => "ALPHA_OVER",
             Self::AlphaUnder => "ALPHA_UNDER",
             Self::GammaCross => "GAMMA_CROSS",
+            Self::Compositor => "COMPOSITOR",
             Self::Multiply => "MULTIPLY",
             Self::Wipe => "WIPE",
             Self::Glow => "GLOW",
@@ -88,6 +91,7 @@ impl std::str::FromStr for StripsMetaNewEffectType {
             "ALPHA_OVER" => Ok(Self::AlphaOver),
             "ALPHA_UNDER" => Ok(Self::AlphaUnder),
             "GAMMA_CROSS" => Ok(Self::GammaCross),
+            "COMPOSITOR" => Ok(Self::Compositor),
             "MULTIPLY" => Ok(Self::Multiply),
             "WIPE" => Ok(Self::Wipe),
             "GLOW" => Ok(Self::Glow),

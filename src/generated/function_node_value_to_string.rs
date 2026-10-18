@@ -47,12 +47,16 @@ impl<'py> IndexedNodeSocket<'py> for FunctionNodeValueToStringInputNodeSocketFlo
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeValueToStringInputNodeSocketInt {
     Decimals,
+    Base,
+    Padding,
 }
 impl<'py> IndexedNodeSocket<'py> for FunctionNodeValueToStringInputNodeSocketInt {
     type SocketType = NodeSocketInt<'py>;
     fn socket_index(self) -> usize {
         match self {
             Self::Decimals => 1,
+            Self::Base => 2,
+            Self::Padding => 3,
         }
     }
 }

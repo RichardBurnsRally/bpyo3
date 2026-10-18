@@ -127,6 +127,15 @@ impl<'py> SequencerToolSettings<'py> {
     pub fn set_use_snap_current_frame_to_strips(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_snap_current_frame_to_strips"), v)
     }
+    /// Allow snapping to any channel. If disabled, only snap to strips currently on the same channel as transformed strips.
+    pub fn get_snap_to_all_channels(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "snap_to_all_channels"))?;
+        x.extract()
+    }
+    /// Allow snapping to any channel. If disabled, only snap to strips currently on the same channel as transformed strips.
+    pub fn set_snap_to_all_channels(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "snap_to_all_channels"), v)
+    }
     /// Maximum distance for snapping in pixels.
     pub fn get_snap_distance(&self) -> PyResult<i32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "snap_distance"))?;

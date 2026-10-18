@@ -37,7 +37,6 @@ pub enum GetStripTarget {
     FrameOffsetEnd(Vec<f32>),
     RightHandleOffset(Vec<f32>),
     Channel(Vec<i32>),
-    UseLinearModifiers(Vec<bool>),
     BlendAlpha(Vec<f32>),
     EffectFader(Vec<f32>),
     UseDefaultFade(Vec<bool>),
@@ -62,7 +61,6 @@ pub enum SetStripTarget {
     FrameOffsetEnd(Vec<f32>),
     RightHandleOffset(Vec<f32>),
     Channel(Vec<i32>),
-    UseLinearModifiers(Vec<bool>),
     BlendAlpha(Vec<f32>),
     EffectFader(Vec<f32>),
     UseDefaultFade(Vec<bool>),
@@ -96,7 +94,6 @@ impl BpyPropCollectionTarget for GetStripTarget {
             Self::FrameOffsetEnd(_) => "frame_offset_end".into(),
             Self::RightHandleOffset(_) => "right_handle_offset".into(),
             Self::Channel(_) => "channel".into(),
-            Self::UseLinearModifiers(_) => "use_linear_modifiers".into(),
             Self::BlendAlpha(_) => "blend_alpha".into(),
             Self::EffectFader(_) => "effect_fader".into(),
             Self::UseDefaultFade(_) => "use_default_fade".into(),
@@ -126,7 +123,6 @@ impl BpyPropCollectionTarget for GetStripTarget {
             Self::FrameOffsetEnd(v) => TargetValues::F32(v.as_slice()),
             Self::RightHandleOffset(v) => TargetValues::F32(v.as_slice()),
             Self::Channel(v) => TargetValues::U32(v.as_slice()),
-            Self::UseLinearModifiers(v) => TargetValues::Bool(v.as_slice()),
             Self::BlendAlpha(v) => TargetValues::F32(v.as_slice()),
             Self::EffectFader(v) => TargetValues::F32(v.as_slice()),
             Self::UseDefaultFade(v) => TargetValues::Bool(v.as_slice()),
@@ -156,7 +152,6 @@ impl BpyPropCollectionTarget for GetStripTarget {
             Self::FrameOffsetEnd(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::RightHandleOffset(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::Channel(v) => TargetValuesMut::U32(v.as_mut_slice()),
-            Self::UseLinearModifiers(_) => TargetValuesMut::Staged,
             Self::BlendAlpha(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::EffectFader(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::UseDefaultFade(_) => TargetValuesMut::Staged,
@@ -312,13 +307,6 @@ impl BpyPropCollectionTarget for GetStripTarget {
                 *v = raw;
                 Ok(())
             },
-            Self::UseLinearModifiers(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("GetStripTarget::UseLinearModifiers: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
             Self::BlendAlpha(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetStripTarget::BlendAlpha: wrong value kind"));
@@ -371,7 +359,6 @@ impl BpyPropCollectionTarget for SetStripTarget {
             Self::FrameOffsetEnd(_) => "frame_offset_end".into(),
             Self::RightHandleOffset(_) => "right_handle_offset".into(),
             Self::Channel(_) => "channel".into(),
-            Self::UseLinearModifiers(_) => "use_linear_modifiers".into(),
             Self::BlendAlpha(_) => "blend_alpha".into(),
             Self::EffectFader(_) => "effect_fader".into(),
             Self::UseDefaultFade(_) => "use_default_fade".into(),
@@ -398,7 +385,6 @@ impl BpyPropCollectionTarget for SetStripTarget {
             Self::FrameOffsetEnd(v) => TargetValues::F32(v.as_slice()),
             Self::RightHandleOffset(v) => TargetValues::F32(v.as_slice()),
             Self::Channel(v) => TargetValues::U32(v.as_slice()),
-            Self::UseLinearModifiers(v) => TargetValues::Bool(v.as_slice()),
             Self::BlendAlpha(v) => TargetValues::F32(v.as_slice()),
             Self::EffectFader(v) => TargetValues::F32(v.as_slice()),
             Self::UseDefaultFade(v) => TargetValues::Bool(v.as_slice()),
@@ -425,7 +411,6 @@ impl BpyPropCollectionTarget for SetStripTarget {
             Self::FrameOffsetEnd(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::RightHandleOffset(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::Channel(v) => TargetValuesMut::U32(v.as_mut_slice()),
-            Self::UseLinearModifiers(_) => TargetValuesMut::Staged,
             Self::BlendAlpha(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::EffectFader(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::UseDefaultFade(_) => TargetValuesMut::Staged,
@@ -556,13 +541,6 @@ impl BpyPropCollectionTarget for SetStripTarget {
             Self::Channel(v) => {
                 let OwnedTargetValues::U32(raw) = values else {
                     return Err(PyValueError::new_err("SetStripTarget::Channel: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseLinearModifiers(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("SetStripTarget::UseLinearModifiers: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
@@ -794,15 +772,6 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
     fn set_channel(&self, v: i32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "channel"), v)
     }
-    /// Calculate modifiers in linear space instead of sequencer's space.
-    fn get_use_linear_modifiers(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_linear_modifiers"))?;
-        x.extract()
-    }
-    /// Calculate modifiers in linear space instead of sequencer's space.
-    fn set_use_linear_modifiers(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_linear_modifiers"), v)
-    }
     /// Method for controlling how the strip combines with other strips.
     fn get_blend_type(&self) -> PyResult<StripBlendType> {
         let x = self.bound().getattr(intern!(self.bound().py(), "blend_type"))?;
@@ -861,6 +830,11 @@ pub trait IsStrip<'py>: BpyStruct<'py> {
     /// Show retiming keys, so they can be moved.
     fn set_show_retiming_keys(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_retiming_keys"), v)
+    }
+    /// Other strips currently connected to this strip.
+    fn get_connections(&self) -> PyResult<BpyPropCollection<'py, SomeStrip<'py>>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "connections"))?;
+        x.extract()
     }
     /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.
     fn bl_system_properties_get(
@@ -973,6 +947,7 @@ pub enum SomeStrip<'py> {
     AlphaUnderStrip(AlphaUnderStrip<'py>),
     ColorMixStrip(ColorMixStrip<'py>),
     ColorStrip(ColorStrip<'py>),
+    CompositorStrip(CompositorStrip<'py>),
     CrossStrip(CrossStrip<'py>),
     GammaCrossStrip(GammaCrossStrip<'py>),
     GaussianBlurStrip(GaussianBlurStrip<'py>),
@@ -1003,6 +978,7 @@ impl<'py> SomeStrip<'py> {
             ("AlphaUnderStrip", |b| Self::AlphaUnderStrip(AlphaUnderStrip::unchecked_from_bound(b))),
             ("ColorMixStrip", |b| Self::ColorMixStrip(ColorMixStrip::unchecked_from_bound(b))),
             ("ColorStrip", |b| Self::ColorStrip(ColorStrip::unchecked_from_bound(b))),
+            ("CompositorStrip", |b| Self::CompositorStrip(CompositorStrip::unchecked_from_bound(b))),
             ("CrossStrip", |b| Self::CrossStrip(CrossStrip::unchecked_from_bound(b))),
             ("GammaCrossStrip", |b| Self::GammaCrossStrip(GammaCrossStrip::unchecked_from_bound(b))),
             ("GaussianBlurStrip", |b| Self::GaussianBlurStrip(GaussianBlurStrip::unchecked_from_bound(b))),
@@ -1054,6 +1030,7 @@ impl<'py> BpyStruct<'py> for SomeStrip<'py> {
             Self::AlphaUnderStrip(x) => x.bound(),
             Self::ColorMixStrip(x) => x.bound(),
             Self::ColorStrip(x) => x.bound(),
+            Self::CompositorStrip(x) => x.bound(),
             Self::CrossStrip(x) => x.bound(),
             Self::GammaCrossStrip(x) => x.bound(),
             Self::GaussianBlurStrip(x) => x.bound(),
@@ -1087,6 +1064,7 @@ impl<'py> IntoPyObject<'py> for SomeStrip<'py> {
             Self::AlphaUnderStrip(x) => x.into_pyobject(py),
             Self::ColorMixStrip(x) => x.into_pyobject(py),
             Self::ColorStrip(x) => x.into_pyobject(py),
+            Self::CompositorStrip(x) => x.into_pyobject(py),
             Self::CrossStrip(x) => x.into_pyobject(py),
             Self::GammaCrossStrip(x) => x.into_pyobject(py),
             Self::GaussianBlurStrip(x) => x.into_pyobject(py),

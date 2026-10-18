@@ -219,6 +219,15 @@ impl<'py> ThemeUserInterface<'py> {
     pub fn set_widget_emboss(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "widget_emboss"), v)
     }
+    /// Color of link widgets.
+    pub fn get_link(&self) -> PyResult<[f32; 4]> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "link"))?;
+        x.extract()
+    }
+    /// Color of link widgets.
+    pub fn set_link(&self, v: [f32; 4]) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "link"), v)
+    }
     /// Color of the border between editors.
     pub fn get_editor_border(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr(intern!(self.bound().py(), "editor_border"))?;

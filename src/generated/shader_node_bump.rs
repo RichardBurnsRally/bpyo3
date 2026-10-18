@@ -48,7 +48,6 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeBumpInputNodeSocketFloatFactor {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeBumpInputNodeSocketFloat {
     Distance,
-    FilterWidth,
     Height,
 }
 impl<'py> IndexedNodeSocket<'py> for ShaderNodeBumpInputNodeSocketFloat {
@@ -56,8 +55,19 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeBumpInputNodeSocketFloat {
     fn socket_index(self) -> usize {
         match self {
             Self::Distance => 1,
-            Self::FilterWidth => 2,
             Self::Height => 3,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum ShaderNodeBumpInputNodeSocketFloatPixel {
+    FilterWidth,
+}
+impl<'py> IndexedNodeSocket<'py> for ShaderNodeBumpInputNodeSocketFloatPixel {
+    type SocketType = NodeSocketFloatPixel<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::FilterWidth => 2,
         }
     }
 }
@@ -87,5 +97,6 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeBumpOutputNodeSocketVector {
 }
 impl<'py> HasInputSocket<'py, ShaderNodeBumpInputNodeSocketFloatFactor> for ShaderNodeBump<'py> {}
 impl<'py> HasInputSocket<'py, ShaderNodeBumpInputNodeSocketFloat> for ShaderNodeBump<'py> {}
+impl<'py> HasInputSocket<'py, ShaderNodeBumpInputNodeSocketFloatPixel> for ShaderNodeBump<'py> {}
 impl<'py> HasInputSocket<'py, ShaderNodeBumpInputNodeSocketVector> for ShaderNodeBump<'py> {}
 impl<'py> HasOutputSocket<'py, ShaderNodeBumpOutputNodeSocketVector> for ShaderNodeBump<'py> {}

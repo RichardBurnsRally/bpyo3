@@ -17,11 +17,11 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum BrushGpencilSettingsVertexMode {
-    /// Vertex Color affects to Stroke only.
+    /// Painting affects only strokes, not fills.
     Stroke,
-    /// Vertex Color affects to Fill only.
+    /// Painting affects only fills, not strokes.
     Fill,
-    /// Vertex Color affects to Stroke and Fill.
+    /// Painting affects both strokes and fills.
     Both,
 }
 impl BrushGpencilSettingsVertexMode {

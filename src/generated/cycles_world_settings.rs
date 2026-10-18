@@ -83,4 +83,13 @@ impl<'py> CyclesWorldSettings<'py> {
     pub fn set_volume_step_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "volume_step_size"), v)
     }
+    /// Enable shadow casting from the world.
+    pub fn get_use_shadows(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_shadows"))?;
+        x.extract()
+    }
+    /// Enable shadow casting from the world.
+    pub fn set_use_shadows(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_shadows"), v)
+    }
 }

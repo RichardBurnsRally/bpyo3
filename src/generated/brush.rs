@@ -17,6 +17,7 @@ use super::*;
 
 pub enum GetBrushTarget {
     HasUnsavedChanges(Vec<bool>),
+    MinimumDistance(Vec<f32>),
     Size(Vec<i32>),
     UnprojectedSize(Vec<f32>),
     InputSamples(Vec<i32>),
@@ -87,7 +88,6 @@ pub enum GetBrushTarget {
     ClothSimFalloff(Vec<f32>),
     ClothConstraintSoftbodyStrength(Vec<f32>),
     Hardness(Vec<f32>),
-    AutomaskingBoundaryEdgesPropagationSteps(Vec<i32>),
     AutoSmoothFactor(Vec<f32>),
     TopologyRakeFactor(Vec<f32>),
     TiltStrengthFactor(Vec<f32>),
@@ -104,22 +104,6 @@ pub enum GetBrushTarget {
     FalloffAngle(Vec<f32>),
     UseOriginalNormal(Vec<bool>),
     UseOriginalPlane(Vec<bool>),
-    UseAutomaskingTopology(Vec<bool>),
-    UseAutomaskingFaceSets(Vec<bool>),
-    UseAutomaskingBoundaryEdges(Vec<bool>),
-    UseAutomaskingBoundaryFaceSets(Vec<bool>),
-    UseAutomaskingCavity(Vec<bool>),
-    UseAutomaskingCavityInverted(Vec<bool>),
-    UseAutomaskingCustomCavityCurve(Vec<bool>),
-    AutomaskingCavityFactor(Vec<f32>),
-    AutomaskingCavityBlurSteps(Vec<i32>),
-    UseAutomaskingStartNormal(Vec<bool>),
-    AutomaskingStartNormalLimit(Vec<f32>),
-    AutomaskingStartNormalFalloff(Vec<f32>),
-    UseAutomaskingViewNormal(Vec<bool>),
-    UseAutomaskingViewOcclusion(Vec<bool>),
-    AutomaskingViewNormalLimit(Vec<f32>),
-    AutomaskingViewNormalFalloff(Vec<f32>),
     UseGrabActiveVertex(Vec<bool>),
     UseGrabSilhouette(Vec<bool>),
     UsePaintAntialiasing(Vec<bool>),
@@ -143,6 +127,7 @@ pub enum GetBrushTarget {
     UseFrontfaceFalloff(Vec<bool>),
     UseSmoothStroke(Vec<bool>),
     UsePersistent(Vec<bool>),
+    UseBidirectional(Vec<bool>),
     UseAccumulate(Vec<bool>),
     UseSpaceAttenuation(Vec<bool>),
     UseAdaptiveSpace(Vec<bool>),
@@ -169,6 +154,7 @@ pub enum GetBrushTarget {
     CursorColorSubtract(Vec<[f32; 4]>),
 }
 pub enum SetBrushTarget {
+    MinimumDistance(Vec<f32>),
     Size(Vec<i32>),
     UnprojectedSize(Vec<f32>),
     InputSamples(Vec<i32>),
@@ -239,7 +225,6 @@ pub enum SetBrushTarget {
     ClothSimFalloff(Vec<f32>),
     ClothConstraintSoftbodyStrength(Vec<f32>),
     Hardness(Vec<f32>),
-    AutomaskingBoundaryEdgesPropagationSteps(Vec<i32>),
     AutoSmoothFactor(Vec<f32>),
     TopologyRakeFactor(Vec<f32>),
     TiltStrengthFactor(Vec<f32>),
@@ -256,22 +241,6 @@ pub enum SetBrushTarget {
     FalloffAngle(Vec<f32>),
     UseOriginalNormal(Vec<bool>),
     UseOriginalPlane(Vec<bool>),
-    UseAutomaskingTopology(Vec<bool>),
-    UseAutomaskingFaceSets(Vec<bool>),
-    UseAutomaskingBoundaryEdges(Vec<bool>),
-    UseAutomaskingBoundaryFaceSets(Vec<bool>),
-    UseAutomaskingCavity(Vec<bool>),
-    UseAutomaskingCavityInverted(Vec<bool>),
-    UseAutomaskingCustomCavityCurve(Vec<bool>),
-    AutomaskingCavityFactor(Vec<f32>),
-    AutomaskingCavityBlurSteps(Vec<i32>),
-    UseAutomaskingStartNormal(Vec<bool>),
-    AutomaskingStartNormalLimit(Vec<f32>),
-    AutomaskingStartNormalFalloff(Vec<f32>),
-    UseAutomaskingViewNormal(Vec<bool>),
-    UseAutomaskingViewOcclusion(Vec<bool>),
-    AutomaskingViewNormalLimit(Vec<f32>),
-    AutomaskingViewNormalFalloff(Vec<f32>),
     UseGrabActiveVertex(Vec<bool>),
     UseGrabSilhouette(Vec<bool>),
     UsePaintAntialiasing(Vec<bool>),
@@ -295,6 +264,7 @@ pub enum SetBrushTarget {
     UseFrontfaceFalloff(Vec<bool>),
     UseSmoothStroke(Vec<bool>),
     UsePersistent(Vec<bool>),
+    UseBidirectional(Vec<bool>),
     UseAccumulate(Vec<bool>),
     UseSpaceAttenuation(Vec<bool>),
     UseAdaptiveSpace(Vec<bool>),
@@ -328,6 +298,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
     fn attribute_name(&self) -> String {
         match self {
             Self::HasUnsavedChanges(_) => "has_unsaved_changes".into(),
+            Self::MinimumDistance(_) => "minimum_distance".into(),
             Self::Size(_) => "size".into(),
             Self::UnprojectedSize(_) => "unprojected_size".into(),
             Self::InputSamples(_) => "input_samples".into(),
@@ -398,7 +369,6 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::ClothSimFalloff(_) => "cloth_sim_falloff".into(),
             Self::ClothConstraintSoftbodyStrength(_) => "cloth_constraint_softbody_strength".into(),
             Self::Hardness(_) => "hardness".into(),
-            Self::AutomaskingBoundaryEdgesPropagationSteps(_) => "automasking_boundary_edges_propagation_steps".into(),
             Self::AutoSmoothFactor(_) => "auto_smooth_factor".into(),
             Self::TopologyRakeFactor(_) => "topology_rake_factor".into(),
             Self::TiltStrengthFactor(_) => "tilt_strength_factor".into(),
@@ -415,22 +385,6 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::FalloffAngle(_) => "falloff_angle".into(),
             Self::UseOriginalNormal(_) => "use_original_normal".into(),
             Self::UseOriginalPlane(_) => "use_original_plane".into(),
-            Self::UseAutomaskingTopology(_) => "use_automasking_topology".into(),
-            Self::UseAutomaskingFaceSets(_) => "use_automasking_face_sets".into(),
-            Self::UseAutomaskingBoundaryEdges(_) => "use_automasking_boundary_edges".into(),
-            Self::UseAutomaskingBoundaryFaceSets(_) => "use_automasking_boundary_face_sets".into(),
-            Self::UseAutomaskingCavity(_) => "use_automasking_cavity".into(),
-            Self::UseAutomaskingCavityInverted(_) => "use_automasking_cavity_inverted".into(),
-            Self::UseAutomaskingCustomCavityCurve(_) => "use_automasking_custom_cavity_curve".into(),
-            Self::AutomaskingCavityFactor(_) => "automasking_cavity_factor".into(),
-            Self::AutomaskingCavityBlurSteps(_) => "automasking_cavity_blur_steps".into(),
-            Self::UseAutomaskingStartNormal(_) => "use_automasking_start_normal".into(),
-            Self::AutomaskingStartNormalLimit(_) => "automasking_start_normal_limit".into(),
-            Self::AutomaskingStartNormalFalloff(_) => "automasking_start_normal_falloff".into(),
-            Self::UseAutomaskingViewNormal(_) => "use_automasking_view_normal".into(),
-            Self::UseAutomaskingViewOcclusion(_) => "use_automasking_view_occlusion".into(),
-            Self::AutomaskingViewNormalLimit(_) => "automasking_view_normal_limit".into(),
-            Self::AutomaskingViewNormalFalloff(_) => "automasking_view_normal_falloff".into(),
             Self::UseGrabActiveVertex(_) => "use_grab_active_vertex".into(),
             Self::UseGrabSilhouette(_) => "use_grab_silhouette".into(),
             Self::UsePaintAntialiasing(_) => "use_paint_antialiasing".into(),
@@ -454,6 +408,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::UseFrontfaceFalloff(_) => "use_frontface_falloff".into(),
             Self::UseSmoothStroke(_) => "use_smooth_stroke".into(),
             Self::UsePersistent(_) => "use_persistent".into(),
+            Self::UseBidirectional(_) => "use_bidirectional".into(),
             Self::UseAccumulate(_) => "use_accumulate".into(),
             Self::UseSpaceAttenuation(_) => "use_space_attenuation".into(),
             Self::UseAdaptiveSpace(_) => "use_adaptive_space".into(),
@@ -483,6 +438,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::HasUnsavedChanges(v) => TargetValues::Bool(v.as_slice()),
+            Self::MinimumDistance(v) => TargetValues::F32(v.as_slice()),
             Self::Size(v) => TargetValues::I32(v.as_slice()),
             Self::UnprojectedSize(v) => TargetValues::F32(v.as_slice()),
             Self::InputSamples(v) => TargetValues::U32(v.as_slice()),
@@ -553,7 +509,6 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::ClothSimFalloff(v) => TargetValues::F32(v.as_slice()),
             Self::ClothConstraintSoftbodyStrength(v) => TargetValues::F32(v.as_slice()),
             Self::Hardness(v) => TargetValues::F32(v.as_slice()),
-            Self::AutomaskingBoundaryEdgesPropagationSteps(v) => TargetValues::U32(v.as_slice()),
             Self::AutoSmoothFactor(v) => TargetValues::F32(v.as_slice()),
             Self::TopologyRakeFactor(v) => TargetValues::F32(v.as_slice()),
             Self::TiltStrengthFactor(v) => TargetValues::F32(v.as_slice()),
@@ -570,22 +525,6 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::FalloffAngle(v) => TargetValues::F32(v.as_slice()),
             Self::UseOriginalNormal(v) => TargetValues::Bool(v.as_slice()),
             Self::UseOriginalPlane(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseAutomaskingTopology(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseAutomaskingFaceSets(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseAutomaskingBoundaryEdges(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseAutomaskingBoundaryFaceSets(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseAutomaskingCavity(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseAutomaskingCavityInverted(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseAutomaskingCustomCavityCurve(v) => TargetValues::Bool(v.as_slice()),
-            Self::AutomaskingCavityFactor(v) => TargetValues::F32(v.as_slice()),
-            Self::AutomaskingCavityBlurSteps(v) => TargetValues::I32(v.as_slice()),
-            Self::UseAutomaskingStartNormal(v) => TargetValues::Bool(v.as_slice()),
-            Self::AutomaskingStartNormalLimit(v) => TargetValues::F32(v.as_slice()),
-            Self::AutomaskingStartNormalFalloff(v) => TargetValues::F32(v.as_slice()),
-            Self::UseAutomaskingViewNormal(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseAutomaskingViewOcclusion(v) => TargetValues::Bool(v.as_slice()),
-            Self::AutomaskingViewNormalLimit(v) => TargetValues::F32(v.as_slice()),
-            Self::AutomaskingViewNormalFalloff(v) => TargetValues::F32(v.as_slice()),
             Self::UseGrabActiveVertex(v) => TargetValues::Bool(v.as_slice()),
             Self::UseGrabSilhouette(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePaintAntialiasing(v) => TargetValues::Bool(v.as_slice()),
@@ -609,6 +548,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::UseFrontfaceFalloff(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSmoothStroke(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePersistent(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseBidirectional(v) => TargetValues::Bool(v.as_slice()),
             Self::UseAccumulate(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSpaceAttenuation(v) => TargetValues::Bool(v.as_slice()),
             Self::UseAdaptiveSpace(v) => TargetValues::Bool(v.as_slice()),
@@ -638,6 +578,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
     fn values_mut(&mut self) -> TargetValuesMut<'_> {
         match self {
             Self::HasUnsavedChanges(_) => TargetValuesMut::Staged,
+            Self::MinimumDistance(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::Size(v) => TargetValuesMut::I32(v.as_mut_slice()),
             Self::UnprojectedSize(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::InputSamples(v) => TargetValuesMut::U32(v.as_mut_slice()),
@@ -708,7 +649,6 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::ClothSimFalloff(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::ClothConstraintSoftbodyStrength(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::Hardness(v) => TargetValuesMut::F32(v.as_mut_slice()),
-            Self::AutomaskingBoundaryEdgesPropagationSteps(v) => TargetValuesMut::U32(v.as_mut_slice()),
             Self::AutoSmoothFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::TopologyRakeFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::TiltStrengthFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
@@ -725,22 +665,6 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::FalloffAngle(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::UseOriginalNormal(_) => TargetValuesMut::Staged,
             Self::UseOriginalPlane(_) => TargetValuesMut::Staged,
-            Self::UseAutomaskingTopology(_) => TargetValuesMut::Staged,
-            Self::UseAutomaskingFaceSets(_) => TargetValuesMut::Staged,
-            Self::UseAutomaskingBoundaryEdges(_) => TargetValuesMut::Staged,
-            Self::UseAutomaskingBoundaryFaceSets(_) => TargetValuesMut::Staged,
-            Self::UseAutomaskingCavity(_) => TargetValuesMut::Staged,
-            Self::UseAutomaskingCavityInverted(_) => TargetValuesMut::Staged,
-            Self::UseAutomaskingCustomCavityCurve(_) => TargetValuesMut::Staged,
-            Self::AutomaskingCavityFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
-            Self::AutomaskingCavityBlurSteps(v) => TargetValuesMut::I32(v.as_mut_slice()),
-            Self::UseAutomaskingStartNormal(_) => TargetValuesMut::Staged,
-            Self::AutomaskingStartNormalLimit(v) => TargetValuesMut::F32(v.as_mut_slice()),
-            Self::AutomaskingStartNormalFalloff(v) => TargetValuesMut::F32(v.as_mut_slice()),
-            Self::UseAutomaskingViewNormal(_) => TargetValuesMut::Staged,
-            Self::UseAutomaskingViewOcclusion(_) => TargetValuesMut::Staged,
-            Self::AutomaskingViewNormalLimit(v) => TargetValuesMut::F32(v.as_mut_slice()),
-            Self::AutomaskingViewNormalFalloff(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::UseGrabActiveVertex(_) => TargetValuesMut::Staged,
             Self::UseGrabSilhouette(_) => TargetValuesMut::Staged,
             Self::UsePaintAntialiasing(_) => TargetValuesMut::Staged,
@@ -764,6 +688,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::UseFrontfaceFalloff(_) => TargetValuesMut::Staged,
             Self::UseSmoothStroke(_) => TargetValuesMut::Staged,
             Self::UsePersistent(_) => TargetValuesMut::Staged,
+            Self::UseBidirectional(_) => TargetValuesMut::Staged,
             Self::UseAccumulate(_) => TargetValuesMut::Staged,
             Self::UseSpaceAttenuation(_) => TargetValuesMut::Staged,
             Self::UseAdaptiveSpace(_) => TargetValuesMut::Staged,
@@ -795,6 +720,13 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::HasUnsavedChanges(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::HasUnsavedChanges: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::MinimumDistance(v) => {
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::MinimumDistance: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
@@ -1289,13 +1221,6 @@ impl BpyPropCollectionTarget for GetBrushTarget {
                 *v = raw;
                 Ok(())
             },
-            Self::AutomaskingBoundaryEdgesPropagationSteps(v) => {
-                let OwnedTargetValues::U32(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::AutomaskingBoundaryEdgesPropagationSteps: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
             Self::AutoSmoothFactor(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::AutoSmoothFactor: wrong value kind"));
@@ -1404,118 +1329,6 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::UseOriginalPlane(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::UseOriginalPlane: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseAutomaskingTopology(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::UseAutomaskingTopology: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseAutomaskingFaceSets(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::UseAutomaskingFaceSets: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseAutomaskingBoundaryEdges(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::UseAutomaskingBoundaryEdges: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseAutomaskingBoundaryFaceSets(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::UseAutomaskingBoundaryFaceSets: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseAutomaskingCavity(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::UseAutomaskingCavity: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseAutomaskingCavityInverted(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::UseAutomaskingCavityInverted: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseAutomaskingCustomCavityCurve(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::UseAutomaskingCustomCavityCurve: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::AutomaskingCavityFactor(v) => {
-                let OwnedTargetValues::F32(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::AutomaskingCavityFactor: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::AutomaskingCavityBlurSteps(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::AutomaskingCavityBlurSteps: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseAutomaskingStartNormal(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::UseAutomaskingStartNormal: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::AutomaskingStartNormalLimit(v) => {
-                let OwnedTargetValues::F32(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::AutomaskingStartNormalLimit: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::AutomaskingStartNormalFalloff(v) => {
-                let OwnedTargetValues::F32(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::AutomaskingStartNormalFalloff: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseAutomaskingViewNormal(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::UseAutomaskingViewNormal: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseAutomaskingViewOcclusion(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::UseAutomaskingViewOcclusion: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::AutomaskingViewNormalLimit(v) => {
-                let OwnedTargetValues::F32(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::AutomaskingViewNormalLimit: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::AutomaskingViewNormalFalloff(v) => {
-                let OwnedTargetValues::F32(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::AutomaskingViewNormalFalloff: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
@@ -1677,6 +1490,13 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::UsePersistent(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetBrushTarget::UsePersistent: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::UseBidirectional(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseBidirectional: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
@@ -1855,6 +1675,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
 impl BpyPropCollectionTarget for SetBrushTarget {
     fn attribute_name(&self) -> String {
         match self {
+            Self::MinimumDistance(_) => "minimum_distance".into(),
             Self::Size(_) => "size".into(),
             Self::UnprojectedSize(_) => "unprojected_size".into(),
             Self::InputSamples(_) => "input_samples".into(),
@@ -1925,7 +1746,6 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::ClothSimFalloff(_) => "cloth_sim_falloff".into(),
             Self::ClothConstraintSoftbodyStrength(_) => "cloth_constraint_softbody_strength".into(),
             Self::Hardness(_) => "hardness".into(),
-            Self::AutomaskingBoundaryEdgesPropagationSteps(_) => "automasking_boundary_edges_propagation_steps".into(),
             Self::AutoSmoothFactor(_) => "auto_smooth_factor".into(),
             Self::TopologyRakeFactor(_) => "topology_rake_factor".into(),
             Self::TiltStrengthFactor(_) => "tilt_strength_factor".into(),
@@ -1942,22 +1762,6 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::FalloffAngle(_) => "falloff_angle".into(),
             Self::UseOriginalNormal(_) => "use_original_normal".into(),
             Self::UseOriginalPlane(_) => "use_original_plane".into(),
-            Self::UseAutomaskingTopology(_) => "use_automasking_topology".into(),
-            Self::UseAutomaskingFaceSets(_) => "use_automasking_face_sets".into(),
-            Self::UseAutomaskingBoundaryEdges(_) => "use_automasking_boundary_edges".into(),
-            Self::UseAutomaskingBoundaryFaceSets(_) => "use_automasking_boundary_face_sets".into(),
-            Self::UseAutomaskingCavity(_) => "use_automasking_cavity".into(),
-            Self::UseAutomaskingCavityInverted(_) => "use_automasking_cavity_inverted".into(),
-            Self::UseAutomaskingCustomCavityCurve(_) => "use_automasking_custom_cavity_curve".into(),
-            Self::AutomaskingCavityFactor(_) => "automasking_cavity_factor".into(),
-            Self::AutomaskingCavityBlurSteps(_) => "automasking_cavity_blur_steps".into(),
-            Self::UseAutomaskingStartNormal(_) => "use_automasking_start_normal".into(),
-            Self::AutomaskingStartNormalLimit(_) => "automasking_start_normal_limit".into(),
-            Self::AutomaskingStartNormalFalloff(_) => "automasking_start_normal_falloff".into(),
-            Self::UseAutomaskingViewNormal(_) => "use_automasking_view_normal".into(),
-            Self::UseAutomaskingViewOcclusion(_) => "use_automasking_view_occlusion".into(),
-            Self::AutomaskingViewNormalLimit(_) => "automasking_view_normal_limit".into(),
-            Self::AutomaskingViewNormalFalloff(_) => "automasking_view_normal_falloff".into(),
             Self::UseGrabActiveVertex(_) => "use_grab_active_vertex".into(),
             Self::UseGrabSilhouette(_) => "use_grab_silhouette".into(),
             Self::UsePaintAntialiasing(_) => "use_paint_antialiasing".into(),
@@ -1981,6 +1785,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::UseFrontfaceFalloff(_) => "use_frontface_falloff".into(),
             Self::UseSmoothStroke(_) => "use_smooth_stroke".into(),
             Self::UsePersistent(_) => "use_persistent".into(),
+            Self::UseBidirectional(_) => "use_bidirectional".into(),
             Self::UseAccumulate(_) => "use_accumulate".into(),
             Self::UseSpaceAttenuation(_) => "use_space_attenuation".into(),
             Self::UseAdaptiveSpace(_) => "use_adaptive_space".into(),
@@ -2009,6 +1814,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
+            Self::MinimumDistance(v) => TargetValues::F32(v.as_slice()),
             Self::Size(v) => TargetValues::I32(v.as_slice()),
             Self::UnprojectedSize(v) => TargetValues::F32(v.as_slice()),
             Self::InputSamples(v) => TargetValues::U32(v.as_slice()),
@@ -2079,7 +1885,6 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::ClothSimFalloff(v) => TargetValues::F32(v.as_slice()),
             Self::ClothConstraintSoftbodyStrength(v) => TargetValues::F32(v.as_slice()),
             Self::Hardness(v) => TargetValues::F32(v.as_slice()),
-            Self::AutomaskingBoundaryEdgesPropagationSteps(v) => TargetValues::U32(v.as_slice()),
             Self::AutoSmoothFactor(v) => TargetValues::F32(v.as_slice()),
             Self::TopologyRakeFactor(v) => TargetValues::F32(v.as_slice()),
             Self::TiltStrengthFactor(v) => TargetValues::F32(v.as_slice()),
@@ -2096,22 +1901,6 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::FalloffAngle(v) => TargetValues::F32(v.as_slice()),
             Self::UseOriginalNormal(v) => TargetValues::Bool(v.as_slice()),
             Self::UseOriginalPlane(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseAutomaskingTopology(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseAutomaskingFaceSets(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseAutomaskingBoundaryEdges(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseAutomaskingBoundaryFaceSets(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseAutomaskingCavity(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseAutomaskingCavityInverted(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseAutomaskingCustomCavityCurve(v) => TargetValues::Bool(v.as_slice()),
-            Self::AutomaskingCavityFactor(v) => TargetValues::F32(v.as_slice()),
-            Self::AutomaskingCavityBlurSteps(v) => TargetValues::I32(v.as_slice()),
-            Self::UseAutomaskingStartNormal(v) => TargetValues::Bool(v.as_slice()),
-            Self::AutomaskingStartNormalLimit(v) => TargetValues::F32(v.as_slice()),
-            Self::AutomaskingStartNormalFalloff(v) => TargetValues::F32(v.as_slice()),
-            Self::UseAutomaskingViewNormal(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseAutomaskingViewOcclusion(v) => TargetValues::Bool(v.as_slice()),
-            Self::AutomaskingViewNormalLimit(v) => TargetValues::F32(v.as_slice()),
-            Self::AutomaskingViewNormalFalloff(v) => TargetValues::F32(v.as_slice()),
             Self::UseGrabActiveVertex(v) => TargetValues::Bool(v.as_slice()),
             Self::UseGrabSilhouette(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePaintAntialiasing(v) => TargetValues::Bool(v.as_slice()),
@@ -2135,6 +1924,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::UseFrontfaceFalloff(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSmoothStroke(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePersistent(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseBidirectional(v) => TargetValues::Bool(v.as_slice()),
             Self::UseAccumulate(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSpaceAttenuation(v) => TargetValues::Bool(v.as_slice()),
             Self::UseAdaptiveSpace(v) => TargetValues::Bool(v.as_slice()),
@@ -2163,6 +1953,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
     }
     fn values_mut(&mut self) -> TargetValuesMut<'_> {
         match self {
+            Self::MinimumDistance(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::Size(v) => TargetValuesMut::I32(v.as_mut_slice()),
             Self::UnprojectedSize(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::InputSamples(v) => TargetValuesMut::U32(v.as_mut_slice()),
@@ -2233,7 +2024,6 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::ClothSimFalloff(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::ClothConstraintSoftbodyStrength(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::Hardness(v) => TargetValuesMut::F32(v.as_mut_slice()),
-            Self::AutomaskingBoundaryEdgesPropagationSteps(v) => TargetValuesMut::U32(v.as_mut_slice()),
             Self::AutoSmoothFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::TopologyRakeFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::TiltStrengthFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
@@ -2250,22 +2040,6 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::FalloffAngle(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::UseOriginalNormal(_) => TargetValuesMut::Staged,
             Self::UseOriginalPlane(_) => TargetValuesMut::Staged,
-            Self::UseAutomaskingTopology(_) => TargetValuesMut::Staged,
-            Self::UseAutomaskingFaceSets(_) => TargetValuesMut::Staged,
-            Self::UseAutomaskingBoundaryEdges(_) => TargetValuesMut::Staged,
-            Self::UseAutomaskingBoundaryFaceSets(_) => TargetValuesMut::Staged,
-            Self::UseAutomaskingCavity(_) => TargetValuesMut::Staged,
-            Self::UseAutomaskingCavityInverted(_) => TargetValuesMut::Staged,
-            Self::UseAutomaskingCustomCavityCurve(_) => TargetValuesMut::Staged,
-            Self::AutomaskingCavityFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
-            Self::AutomaskingCavityBlurSteps(v) => TargetValuesMut::I32(v.as_mut_slice()),
-            Self::UseAutomaskingStartNormal(_) => TargetValuesMut::Staged,
-            Self::AutomaskingStartNormalLimit(v) => TargetValuesMut::F32(v.as_mut_slice()),
-            Self::AutomaskingStartNormalFalloff(v) => TargetValuesMut::F32(v.as_mut_slice()),
-            Self::UseAutomaskingViewNormal(_) => TargetValuesMut::Staged,
-            Self::UseAutomaskingViewOcclusion(_) => TargetValuesMut::Staged,
-            Self::AutomaskingViewNormalLimit(v) => TargetValuesMut::F32(v.as_mut_slice()),
-            Self::AutomaskingViewNormalFalloff(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::UseGrabActiveVertex(_) => TargetValuesMut::Staged,
             Self::UseGrabSilhouette(_) => TargetValuesMut::Staged,
             Self::UsePaintAntialiasing(_) => TargetValuesMut::Staged,
@@ -2289,6 +2063,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::UseFrontfaceFalloff(_) => TargetValuesMut::Staged,
             Self::UseSmoothStroke(_) => TargetValuesMut::Staged,
             Self::UsePersistent(_) => TargetValuesMut::Staged,
+            Self::UseBidirectional(_) => TargetValuesMut::Staged,
             Self::UseAccumulate(_) => TargetValuesMut::Staged,
             Self::UseSpaceAttenuation(_) => TargetValuesMut::Staged,
             Self::UseAdaptiveSpace(_) => TargetValuesMut::Staged,
@@ -2317,6 +2092,13 @@ impl BpyPropCollectionTarget for SetBrushTarget {
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
         match self {
+            Self::MinimumDistance(v) => {
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::MinimumDistance: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
             Self::Size(v) => {
                 let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::Size: wrong value kind"));
@@ -2807,13 +2589,6 @@ impl BpyPropCollectionTarget for SetBrushTarget {
                 *v = raw;
                 Ok(())
             },
-            Self::AutomaskingBoundaryEdgesPropagationSteps(v) => {
-                let OwnedTargetValues::U32(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::AutomaskingBoundaryEdgesPropagationSteps: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
             Self::AutoSmoothFactor(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::AutoSmoothFactor: wrong value kind"));
@@ -2922,118 +2697,6 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::UseOriginalPlane(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::UseOriginalPlane: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseAutomaskingTopology(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::UseAutomaskingTopology: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseAutomaskingFaceSets(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::UseAutomaskingFaceSets: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseAutomaskingBoundaryEdges(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::UseAutomaskingBoundaryEdges: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseAutomaskingBoundaryFaceSets(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::UseAutomaskingBoundaryFaceSets: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseAutomaskingCavity(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::UseAutomaskingCavity: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseAutomaskingCavityInverted(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::UseAutomaskingCavityInverted: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseAutomaskingCustomCavityCurve(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::UseAutomaskingCustomCavityCurve: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::AutomaskingCavityFactor(v) => {
-                let OwnedTargetValues::F32(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::AutomaskingCavityFactor: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::AutomaskingCavityBlurSteps(v) => {
-                let OwnedTargetValues::I32(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::AutomaskingCavityBlurSteps: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseAutomaskingStartNormal(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::UseAutomaskingStartNormal: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::AutomaskingStartNormalLimit(v) => {
-                let OwnedTargetValues::F32(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::AutomaskingStartNormalLimit: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::AutomaskingStartNormalFalloff(v) => {
-                let OwnedTargetValues::F32(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::AutomaskingStartNormalFalloff: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseAutomaskingViewNormal(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::UseAutomaskingViewNormal: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::UseAutomaskingViewOcclusion(v) => {
-                let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::UseAutomaskingViewOcclusion: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::AutomaskingViewNormalLimit(v) => {
-                let OwnedTargetValues::F32(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::AutomaskingViewNormalLimit: wrong value kind"));
-                };
-                *v = raw;
-                Ok(())
-            },
-            Self::AutomaskingViewNormalFalloff(v) => {
-                let OwnedTargetValues::F32(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::AutomaskingViewNormalFalloff: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
@@ -3195,6 +2858,13 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::UsePersistent(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("SetBrushTarget::UsePersistent: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::UseBidirectional(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseBidirectional: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
@@ -3524,6 +3194,24 @@ impl<'py> Brush<'py> {
     /// Inversion Mode.
     pub fn set_plane_inversion_mode(&self, v: BrushPlaneInversionMode) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "plane_inversion_mode"), v)
+    }
+    /// Ray Direction.
+    pub fn get_project_ray_direction_type(&self) -> PyResult<BrushProjectRayDirectionType> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "project_ray_direction_type"))?;
+        x.extract()
+    }
+    /// Ray Direction.
+    pub fn set_project_ray_direction_type(&self, v: BrushProjectRayDirectionType) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "project_ray_direction_type"), v)
+    }
+    /// Minimum distance to other scene objects after projecting onto them.
+    pub fn get_minimum_distance(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "minimum_distance"))?;
+        x.extract()
+    }
+    /// Minimum distance to other scene objects after projecting onto them.
+    pub fn set_minimum_distance(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "minimum_distance"), v)
     }
     /// Deformation type that is used in the brush.
     pub fn get_cloth_deform_type(&self) -> PyResult<BrushClothDeformType> {
@@ -4307,15 +3995,6 @@ impl<'py> Brush<'py> {
     pub fn set_hardness(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "hardness"), v)
     }
-    /// Distance where boundary edge automasking is going to protect vertices from the fully masked edge.
-    pub fn get_automasking_boundary_edges_propagation_steps(&self) -> PyResult<i32> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "automasking_boundary_edges_propagation_steps"))?;
-        x.extract()
-    }
-    /// Distance where boundary edge automasking is going to protect vertices from the fully masked edge.
-    pub fn set_automasking_boundary_edges_propagation_steps(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "automasking_boundary_edges_propagation_steps"), v)
-    }
     /// Amount of smoothing to automatically apply to each stroke.
     pub fn get_auto_smooth_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "auto_smooth_factor"))?;
@@ -4466,158 +4145,6 @@ impl<'py> Brush<'py> {
     /// When locked keep using the plane origin of surface where stroke was initiated.
     pub fn set_use_original_plane(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_original_plane"), v)
-    }
-    /// Affect only vertices connected to the active vertex under the brush.
-    pub fn get_use_automasking_topology(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_automasking_topology"))?;
-        x.extract()
-    }
-    /// Affect only vertices connected to the active vertex under the brush.
-    pub fn set_use_automasking_topology(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_automasking_topology"), v)
-    }
-    /// Affect only vertices that share face sets with the active vertex.
-    pub fn get_use_automasking_face_sets(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_automasking_face_sets"))?;
-        x.extract()
-    }
-    /// Affect only vertices that share face sets with the active vertex.
-    pub fn set_use_automasking_face_sets(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_automasking_face_sets"), v)
-    }
-    /// Do not affect non manifold boundary edges.
-    pub fn get_use_automasking_boundary_edges(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_automasking_boundary_edges"))?;
-        x.extract()
-    }
-    /// Do not affect non manifold boundary edges.
-    pub fn set_use_automasking_boundary_edges(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_automasking_boundary_edges"), v)
-    }
-    /// Do not affect vertices that belong to a face set boundary.
-    pub fn get_use_automasking_boundary_face_sets(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_automasking_boundary_face_sets"))?;
-        x.extract()
-    }
-    /// Do not affect vertices that belong to a face set boundary.
-    pub fn set_use_automasking_boundary_face_sets(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_automasking_boundary_face_sets"), v)
-    }
-    /// Do not affect vertices on peaks, based on the surface curvature.
-    pub fn get_use_automasking_cavity(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_automasking_cavity"))?;
-        x.extract()
-    }
-    /// Do not affect vertices on peaks, based on the surface curvature.
-    pub fn set_use_automasking_cavity(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_automasking_cavity"), v)
-    }
-    /// Do not affect vertices within crevices, based on the surface curvature.
-    pub fn get_use_automasking_cavity_inverted(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_automasking_cavity_inverted"))?;
-        x.extract()
-    }
-    /// Do not affect vertices within crevices, based on the surface curvature.
-    pub fn set_use_automasking_cavity_inverted(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_automasking_cavity_inverted"), v)
-    }
-    /// Use custom curve.
-    pub fn get_use_automasking_custom_cavity_curve(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_automasking_custom_cavity_curve"))?;
-        x.extract()
-    }
-    /// Use custom curve.
-    pub fn set_use_automasking_custom_cavity_curve(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_automasking_custom_cavity_curve"), v)
-    }
-    /// The contrast of the cavity mask.
-    pub fn get_automasking_cavity_factor(&self) -> PyResult<f32> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "automasking_cavity_factor"))?;
-        x.extract()
-    }
-    /// The contrast of the cavity mask.
-    pub fn set_automasking_cavity_factor(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "automasking_cavity_factor"), v)
-    }
-    /// The number of times the cavity mask is blurred.
-    pub fn get_automasking_cavity_blur_steps(&self) -> PyResult<i32> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "automasking_cavity_blur_steps"))?;
-        x.extract()
-    }
-    /// The number of times the cavity mask is blurred.
-    pub fn set_automasking_cavity_blur_steps(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "automasking_cavity_blur_steps"), v)
-    }
-    /// Curve used for the sensitivity.
-    pub fn get_automasking_cavity_curve(&self) -> PyResult<CurveMapping<'py>> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "automasking_cavity_curve"))?;
-        if x.is_none() {
-            return Err(PyValueError::new_err(format!("{}.automasking_cavity_curve: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
-        }
-        x.extract()
-    }
-    /// Affect only vertices with a similar normal to where the stroke starts.
-    pub fn get_use_automasking_start_normal(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_automasking_start_normal"))?;
-        x.extract()
-    }
-    /// Affect only vertices with a similar normal to where the stroke starts.
-    pub fn set_use_automasking_start_normal(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_automasking_start_normal"), v)
-    }
-    /// The range of angles that will be affected.
-    pub fn get_automasking_start_normal_limit(&self) -> PyResult<f32> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "automasking_start_normal_limit"))?;
-        x.extract()
-    }
-    /// The range of angles that will be affected.
-    pub fn set_automasking_start_normal_limit(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "automasking_start_normal_limit"), v)
-    }
-    /// Extend the angular range with a falloff gradient.
-    pub fn get_automasking_start_normal_falloff(&self) -> PyResult<f32> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "automasking_start_normal_falloff"))?;
-        x.extract()
-    }
-    /// Extend the angular range with a falloff gradient.
-    pub fn set_automasking_start_normal_falloff(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "automasking_start_normal_falloff"), v)
-    }
-    /// Affect only vertices with a normal that faces the viewer.
-    pub fn get_use_automasking_view_normal(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_automasking_view_normal"))?;
-        x.extract()
-    }
-    /// Affect only vertices with a normal that faces the viewer.
-    pub fn set_use_automasking_view_normal(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_automasking_view_normal"), v)
-    }
-    /// Only affect vertices that are not occluded by other faces (slower performance).
-    pub fn get_use_automasking_view_occlusion(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_automasking_view_occlusion"))?;
-        x.extract()
-    }
-    /// Only affect vertices that are not occluded by other faces (slower performance).
-    pub fn set_use_automasking_view_occlusion(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_automasking_view_occlusion"), v)
-    }
-    /// The range of angles that will be affected.
-    pub fn get_automasking_view_normal_limit(&self) -> PyResult<f32> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "automasking_view_normal_limit"))?;
-        x.extract()
-    }
-    /// The range of angles that will be affected.
-    pub fn set_automasking_view_normal_limit(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "automasking_view_normal_limit"), v)
-    }
-    /// Extend the angular range with a falloff gradient.
-    pub fn get_automasking_view_normal_falloff(&self) -> PyResult<f32> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "automasking_view_normal_falloff"))?;
-        x.extract()
-    }
-    /// Extend the angular range with a falloff gradient.
-    pub fn set_automasking_view_normal_falloff(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "automasking_view_normal_falloff"), v)
     }
     /// Calculate the brush spacing using view or scene distance.
     pub fn get_use_scene_spacing(&self) -> PyResult<BrushUseSceneSpacing> {
@@ -4843,6 +4370,15 @@ impl<'py> Brush<'py> {
     /// Sculpt on a persistent layer of the mesh.
     pub fn set_use_persistent(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_persistent"), v)
+    }
+    /// Project vertices both along the projection direction and its inverse, choosing the closest intersection..
+    pub fn get_use_bidirectional(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_bidirectional"))?;
+        x.extract()
+    }
+    /// Project vertices both along the projection direction and its inverse, choosing the closest intersection..
+    pub fn set_use_bidirectional(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_bidirectional"), v)
     }
     /// Accumulate stroke daubs on top of each other.
     pub fn get_use_accumulate(&self) -> PyResult<bool> {
@@ -5191,6 +4727,13 @@ impl<'py> Brush<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "curves_sculpt_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.curves_sculpt_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
+        x.extract()
+    }
+    pub fn get_mesh_automasking_settings(&self) -> PyResult<MeshAutomaskingSettings<'py>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "mesh_automasking_settings"))?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.mesh_automasking_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }

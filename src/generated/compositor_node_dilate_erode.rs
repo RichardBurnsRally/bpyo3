@@ -27,23 +27,21 @@ impl<'py> CompositorNodeDilateErode<'py> {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeDilateErodeInputNodeSocketFloat {
     Mask,
-    FalloffSize,
 }
 impl<'py> IndexedNodeSocket<'py> for CompositorNodeDilateErodeInputNodeSocketFloat {
     type SocketType = NodeSocketFloat<'py>;
     fn socket_index(self) -> usize {
         match self {
             Self::Mask => 0,
-            Self::FalloffSize => 3,
         }
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum CompositorNodeDilateErodeInputNodeSocketInt {
+pub enum CompositorNodeDilateErodeInputNodeSocketIntPixel {
     Size,
 }
-impl<'py> IndexedNodeSocket<'py> for CompositorNodeDilateErodeInputNodeSocketInt {
-    type SocketType = NodeSocketInt<'py>;
+impl<'py> IndexedNodeSocket<'py> for CompositorNodeDilateErodeInputNodeSocketIntPixel {
+    type SocketType = NodeSocketIntPixel<'py>;
     fn socket_index(self) -> usize {
         match self {
             Self::Size => 1,
@@ -65,6 +63,18 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeDilateErodeInputNodeSocketMen
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
+pub enum CompositorNodeDilateErodeInputNodeSocketFloatPixel {
+    FalloffSize,
+}
+impl<'py> IndexedNodeSocket<'py> for CompositorNodeDilateErodeInputNodeSocketFloatPixel {
+    type SocketType = NodeSocketFloatPixel<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::FalloffSize => 3,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeDilateErodeOutputNodeSocketFloat {
     Mask,
 }
@@ -77,6 +87,7 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeDilateErodeOutputNodeSocketFl
     }
 }
 impl<'py> HasInputSocket<'py, CompositorNodeDilateErodeInputNodeSocketFloat> for CompositorNodeDilateErode<'py> {}
-impl<'py> HasInputSocket<'py, CompositorNodeDilateErodeInputNodeSocketInt> for CompositorNodeDilateErode<'py> {}
+impl<'py> HasInputSocket<'py, CompositorNodeDilateErodeInputNodeSocketIntPixel> for CompositorNodeDilateErode<'py> {}
 impl<'py> HasInputSocket<'py, CompositorNodeDilateErodeInputNodeSocketMenu> for CompositorNodeDilateErode<'py> {}
+impl<'py> HasInputSocket<'py, CompositorNodeDilateErodeInputNodeSocketFloatPixel> for CompositorNodeDilateErode<'py> {}
 impl<'py> HasOutputSocket<'py, CompositorNodeDilateErodeOutputNodeSocketFloat> for CompositorNodeDilateErode<'py> {}

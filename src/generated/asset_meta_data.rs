@@ -84,4 +84,20 @@ impl<'py> AssetMetaData<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "catalog_simple_name"))?;
         x.extract()
     }
+    /// When "Follow Asset or Preferences" is selected for the import method in the Asset Browser, use the preferred import method of this asset.
+    pub fn get_use_preferred_import_method(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_preferred_import_method"))?;
+        x.extract()
+    }
+    /// When "Follow Asset or Preferences" is selected for the import method in the Asset Browser, use the preferred import method of this asset.
+    pub fn set_use_preferred_import_method(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_preferred_import_method"), v)
+    }
+    pub fn get_preferred_import_method(&self) -> PyResult<AssetImportMethodItems> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "preferred_import_method"))?;
+        x.extract()
+    }
+    pub fn set_preferred_import_method(&self, v: AssetImportMethodItems) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "preferred_import_method"), v)
+    }
 }

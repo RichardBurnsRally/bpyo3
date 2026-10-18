@@ -675,12 +675,12 @@ impl<'py> Image<'py> {
     pub fn set_alpha_mode(&self, v: ImageAlphaMode) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "alpha_mode"), v)
     }
-    /// Use 16 bits per channel to lower the memory usage during rendering.
+    /// Use 16 bits per channel to lower the memory usage during rendering. Note: Not supported by Cycles.
     pub fn get_use_half_precision(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_half_precision"))?;
         x.extract()
     }
-    /// Use 16 bits per channel to lower the memory usage during rendering.
+    /// Use 16 bits per channel to lower the memory usage during rendering. Note: Not supported by Cycles.
     pub fn set_use_half_precision(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_half_precision"), v)
     }

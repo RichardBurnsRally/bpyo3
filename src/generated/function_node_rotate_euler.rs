@@ -58,30 +58,6 @@ impl<'py> IndexedNodeSocket<'py> for FunctionNodeRotateEulerInputNodeSocketVecto
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum FunctionNodeRotateEulerInputNodeSocketVectorXYZ {
-    Axis,
-}
-impl<'py> IndexedNodeSocket<'py> for FunctionNodeRotateEulerInputNodeSocketVectorXYZ {
-    type SocketType = NodeSocketVectorXYZ<'py>;
-    fn socket_index(self) -> usize {
-        match self {
-            Self::Axis => 2,
-        }
-    }
-}
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub enum FunctionNodeRotateEulerInputNodeSocketFloatAngle {
-    Angle,
-}
-impl<'py> IndexedNodeSocket<'py> for FunctionNodeRotateEulerInputNodeSocketFloatAngle {
-    type SocketType = NodeSocketFloatAngle<'py>;
-    fn socket_index(self) -> usize {
-        match self {
-            Self::Angle => 3,
-        }
-    }
-}
-#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeRotateEulerOutputNodeSocketVector {
     Rotation,
 }
@@ -94,6 +70,4 @@ impl<'py> IndexedNodeSocket<'py> for FunctionNodeRotateEulerOutputNodeSocketVect
     }
 }
 impl<'py> HasInputSocket<'py, FunctionNodeRotateEulerInputNodeSocketVectorEuler> for FunctionNodeRotateEuler<'py> {}
-impl<'py> HasInputSocket<'py, FunctionNodeRotateEulerInputNodeSocketVectorXYZ> for FunctionNodeRotateEuler<'py> {}
-impl<'py> HasInputSocket<'py, FunctionNodeRotateEulerInputNodeSocketFloatAngle> for FunctionNodeRotateEuler<'py> {}
 impl<'py> HasOutputSocket<'py, FunctionNodeRotateEulerOutputNodeSocketVector> for FunctionNodeRotateEuler<'py> {}

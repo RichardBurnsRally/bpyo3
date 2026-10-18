@@ -33,11 +33,25 @@ impl<'py> SequencerCompositorModifierData<'py> {
     {
         self.bound().setattr(intern!(self.bound().py(), "node_group"), v.map(|x| x.bound()))
     }
+    pub fn get_show_group_selector(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_group_selector"))?;
+        x.extract()
+    }
+    pub fn set_show_group_selector(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_group_selector"), v)
+    }
     pub fn get_open_mask_input_panel(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "open_mask_input_panel"))?;
         x.extract()
     }
     pub fn set_open_mask_input_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "open_mask_input_panel"), v)
+    }
+    pub fn get_properties(&self) -> PyResult<SequencerCompositorModifierProperties<'py>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "properties"))?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.properties: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
+        x.extract()
     }
 }

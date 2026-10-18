@@ -31,6 +31,8 @@ pub enum IDOverrideLibraryPropertyOperationOperation {
     InsertAfter,
     /// Insert a new item into collection before the one referenced in subitem_reference_name/_id or _index (NOT USED).
     InsertBefore,
+    /// Custom operation, specific to a RNA property, and handled through dedicated callbacks (used in specific cases, e.g. to handle data not actually exposed in RNA).
+    Custom,
 }
 impl IDOverrideLibraryPropertyOperationOperation {
     /// The python identifier for this enum value.
@@ -43,6 +45,7 @@ impl IDOverrideLibraryPropertyOperationOperation {
             Self::FactMultiply => "FACT_MULTIPLY",
             Self::InsertAfter => "INSERT_AFTER",
             Self::InsertBefore => "INSERT_BEFORE",
+            Self::Custom => "CUSTOM",
         }
     }
 }
@@ -62,6 +65,7 @@ impl std::str::FromStr for IDOverrideLibraryPropertyOperationOperation {
             "FACT_MULTIPLY" => Ok(Self::FactMultiply),
             "INSERT_AFTER" => Ok(Self::InsertAfter),
             "INSERT_BEFORE" => Ok(Self::InsertBefore),
+            "CUSTOM" => Ok(Self::Custom),
             _ => Err(PyValueError::new_err(format!("invalid IDOverrideLibraryPropertyOperationOperation: '{s}'"))),
         }
     }

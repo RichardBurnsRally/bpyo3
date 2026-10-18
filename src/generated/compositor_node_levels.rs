@@ -52,6 +52,8 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeLevelsInputNodeSocketMenu {
 pub enum CompositorNodeLevelsOutputNodeSocketFloat {
     Mean,
     StandardDeviation,
+    Minimum,
+    Maximum,
 }
 impl<'py> IndexedNodeSocket<'py> for CompositorNodeLevelsOutputNodeSocketFloat {
     type SocketType = NodeSocketFloat<'py>;
@@ -59,6 +61,8 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeLevelsOutputNodeSocketFloat {
         match self {
             Self::Mean => 0,
             Self::StandardDeviation => 1,
+            Self::Minimum => 2,
+            Self::Maximum => 3,
         }
     }
 }

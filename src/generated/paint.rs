@@ -36,23 +36,6 @@ pub trait IsPaint<'py>: BpyStruct<'py> {
         }
         x.extract()
     }
-    /// Default eraser brush for quickly alternating with the main brush.
-    fn get_eraser_brush(&self) -> PyResult<Option<Brush<'py>>> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "eraser_brush"))?;
-        x.extract()
-    }
-    /// Default eraser brush for quickly alternating with the main brush.
-    fn set_eraser_brush(&self, v: Option<&Brush<'py>>) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "eraser_brush"), v)
-    }
-    /// A weak reference to the matching brush asset, used e.g. to restore the last used brush on file load.
-    fn get_eraser_brush_asset_reference(&self) -> PyResult<AssetWeakReference<'py>> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "eraser_brush_asset_reference"))?;
-        if x.is_none() {
-            return Err(PyValueError::new_err(format!("{}.eraser_brush_asset_reference: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
-        }
-        x.extract()
-    }
     /// Active Palette.
     fn get_palette(&self) -> PyResult<Option<Palette<'py>>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "palette"))?;
@@ -217,6 +200,13 @@ pub trait IsPaint<'py>: BpyStruct<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "unified_paint_settings"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.unified_paint_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
+        x.extract()
+    }
+    fn get_mesh_automasking_settings(&self) -> PyResult<MeshAutomaskingSettings<'py>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "mesh_automasking_settings"))?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.mesh_automasking_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }

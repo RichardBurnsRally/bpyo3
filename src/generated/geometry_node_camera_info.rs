@@ -69,12 +69,12 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeCameraInfoOutputNodeSocketFloat
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum GeometryNodeCameraInfoOutputNodeSocketVector {
+pub enum GeometryNodeCameraInfoOutputNodeSocketVector2D {
     Sensor,
     Shift,
 }
-impl<'py> IndexedNodeSocket<'py> for GeometryNodeCameraInfoOutputNodeSocketVector {
-    type SocketType = NodeSocketVector<'py>;
+impl<'py> IndexedNodeSocket<'py> for GeometryNodeCameraInfoOutputNodeSocketVector2D {
+    type SocketType = NodeSocketVector2D<'py>;
     fn socket_index(self) -> usize {
         match self {
             Self::Sensor => 2,
@@ -97,5 +97,5 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeCameraInfoOutputNodeSocketBool 
 impl<'py> HasInputSocket<'py, GeometryNodeCameraInfoInputNodeSocketObject> for GeometryNodeCameraInfo<'py> {}
 impl<'py> HasOutputSocket<'py, GeometryNodeCameraInfoOutputNodeSocketMatrix> for GeometryNodeCameraInfo<'py> {}
 impl<'py> HasOutputSocket<'py, GeometryNodeCameraInfoOutputNodeSocketFloat> for GeometryNodeCameraInfo<'py> {}
-impl<'py> HasOutputSocket<'py, GeometryNodeCameraInfoOutputNodeSocketVector> for GeometryNodeCameraInfo<'py> {}
+impl<'py> HasOutputSocket<'py, GeometryNodeCameraInfoOutputNodeSocketVector2D> for GeometryNodeCameraInfo<'py> {}
 impl<'py> HasOutputSocket<'py, GeometryNodeCameraInfoOutputNodeSocketBool> for GeometryNodeCameraInfo<'py> {}

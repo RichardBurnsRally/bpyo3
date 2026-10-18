@@ -39,6 +39,15 @@ impl<'py> SceneStrip<'py> {
     pub fn set_scene_camera(&self, v: Option<&Object<'py>>) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "scene_camera"), v)
     }
+    /// View Layer of the scene to render (uses the default if unset).
+    pub fn get_view_layer(&self) -> PyResult<Option<ViewLayer<'py>>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "view_layer"))?;
+        x.extract()
+    }
+    /// View Layer of the scene to render (uses the default if unset).
+    pub fn set_view_layer(&self, v: Option<&ViewLayer<'py>>) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "view_layer"), v)
+    }
     /// Input type to use for the Scene strip.
     pub fn get_scene_input(&self) -> PyResult<SceneStripSceneInput> {
         let x = self.bound().getattr(intern!(self.bound().py(), "scene_input"))?;
@@ -172,12 +181,12 @@ impl<'py> SceneStrip<'py> {
         }
         x.extract()
     }
-    /// Use a preview proxy and/or time-code index for this strip.
+    /// Use a preview proxy for this strip.
     pub fn get_use_proxy(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_proxy"))?;
         x.extract()
     }
-    /// Use a preview proxy and/or time-code index for this strip.
+    /// Use a preview proxy for this strip.
     pub fn set_use_proxy(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_proxy"), v)
     }

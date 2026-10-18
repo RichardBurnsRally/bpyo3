@@ -38,6 +38,24 @@ impl<'py> UVLoopLayers<'py> {
     pub fn set_active_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "active_index"), v)
     }
+    /// Active Render UV Map layer.
+    pub fn get_active_render(&self) -> PyResult<Option<MeshUVLoopLayer<'py>>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_render"))?;
+        x.extract()
+    }
+    /// Active Render UV Map layer.
+    pub fn set_active_render(&self, v: Option<&MeshUVLoopLayer<'py>>) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "active_render"), v)
+    }
+    /// Active Render UV map index.
+    pub fn get_active_render_index(&self) -> PyResult<i32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_render_index"))?;
+        x.extract()
+    }
+    /// Active Render UV map index.
+    pub fn set_active_render_index(&self, v: i32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "active_render_index"), v)
+    }
     /// Add a UV map layer to Mesh.
     pub fn new(
         &self,

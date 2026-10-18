@@ -25,6 +25,7 @@ pub enum GetSceneTarget {
     TimeJumpDelta(Vec<f32>),
     FrameCurrentFinal(Vec<f32>),
     LockFrameSelectionToRange(Vec<bool>),
+    AllowPreroll(Vec<bool>),
     UsePreviewRange(Vec<bool>),
     FramePreviewStart(Vec<i32>),
     FramePreviewEnd(Vec<i32>),
@@ -52,6 +53,7 @@ pub enum SetSceneTarget {
     FrameStep(Vec<i32>),
     TimeJumpDelta(Vec<f32>),
     LockFrameSelectionToRange(Vec<bool>),
+    AllowPreroll(Vec<bool>),
     UsePreviewRange(Vec<bool>),
     FramePreviewStart(Vec<i32>),
     FramePreviewEnd(Vec<i32>),
@@ -85,6 +87,7 @@ impl BpyPropCollectionTarget for GetSceneTarget {
             Self::TimeJumpDelta(_) => "time_jump_delta".into(),
             Self::FrameCurrentFinal(_) => "frame_current_final".into(),
             Self::LockFrameSelectionToRange(_) => "lock_frame_selection_to_range".into(),
+            Self::AllowPreroll(_) => "allow_preroll".into(),
             Self::UsePreviewRange(_) => "use_preview_range".into(),
             Self::FramePreviewStart(_) => "frame_preview_start".into(),
             Self::FramePreviewEnd(_) => "frame_preview_end".into(),
@@ -115,6 +118,7 @@ impl BpyPropCollectionTarget for GetSceneTarget {
             Self::TimeJumpDelta(v) => TargetValues::F32(v.as_slice()),
             Self::FrameCurrentFinal(v) => TargetValues::F32(v.as_slice()),
             Self::LockFrameSelectionToRange(v) => TargetValues::Bool(v.as_slice()),
+            Self::AllowPreroll(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePreviewRange(v) => TargetValues::Bool(v.as_slice()),
             Self::FramePreviewStart(v) => TargetValues::I32(v.as_slice()),
             Self::FramePreviewEnd(v) => TargetValues::I32(v.as_slice()),
@@ -145,6 +149,7 @@ impl BpyPropCollectionTarget for GetSceneTarget {
             Self::TimeJumpDelta(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::FrameCurrentFinal(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::LockFrameSelectionToRange(_) => TargetValuesMut::Staged,
+            Self::AllowPreroll(_) => TargetValuesMut::Staged,
             Self::UsePreviewRange(_) => TargetValuesMut::Staged,
             Self::FramePreviewStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
             Self::FramePreviewEnd(v) => TargetValuesMut::I32(v.as_mut_slice()),
@@ -225,6 +230,13 @@ impl BpyPropCollectionTarget for GetSceneTarget {
             Self::LockFrameSelectionToRange(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetSceneTarget::LockFrameSelectionToRange: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::AllowPreroll(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::AllowPreroll: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
@@ -362,6 +374,7 @@ impl BpyPropCollectionTarget for SetSceneTarget {
             Self::FrameStep(_) => "frame_step".into(),
             Self::TimeJumpDelta(_) => "time_jump_delta".into(),
             Self::LockFrameSelectionToRange(_) => "lock_frame_selection_to_range".into(),
+            Self::AllowPreroll(_) => "allow_preroll".into(),
             Self::UsePreviewRange(_) => "use_preview_range".into(),
             Self::FramePreviewStart(_) => "frame_preview_start".into(),
             Self::FramePreviewEnd(_) => "frame_preview_end".into(),
@@ -390,6 +403,7 @@ impl BpyPropCollectionTarget for SetSceneTarget {
             Self::FrameStep(v) => TargetValues::I32(v.as_slice()),
             Self::TimeJumpDelta(v) => TargetValues::F32(v.as_slice()),
             Self::LockFrameSelectionToRange(v) => TargetValues::Bool(v.as_slice()),
+            Self::AllowPreroll(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePreviewRange(v) => TargetValues::Bool(v.as_slice()),
             Self::FramePreviewStart(v) => TargetValues::I32(v.as_slice()),
             Self::FramePreviewEnd(v) => TargetValues::I32(v.as_slice()),
@@ -418,6 +432,7 @@ impl BpyPropCollectionTarget for SetSceneTarget {
             Self::FrameStep(v) => TargetValuesMut::I32(v.as_mut_slice()),
             Self::TimeJumpDelta(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::LockFrameSelectionToRange(_) => TargetValuesMut::Staged,
+            Self::AllowPreroll(_) => TargetValuesMut::Staged,
             Self::UsePreviewRange(_) => TargetValuesMut::Staged,
             Self::FramePreviewStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
             Self::FramePreviewEnd(v) => TargetValuesMut::I32(v.as_mut_slice()),
@@ -490,6 +505,13 @@ impl BpyPropCollectionTarget for SetSceneTarget {
             Self::LockFrameSelectionToRange(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("SetSceneTarget::LockFrameSelectionToRange: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::AllowPreroll(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::AllowPreroll: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
@@ -729,6 +751,15 @@ impl<'py> Scene<'py> {
     pub fn set_lock_frame_selection_to_range(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "lock_frame_selection_to_range"), v)
     }
+    /// Allows playing back frames before the playback start frame.
+    pub fn get_allow_preroll(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "allow_preroll"))?;
+        x.extract()
+    }
+    /// Allows playing back frames before the playback start frame.
+    pub fn set_allow_preroll(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "allow_preroll"), v)
+    }
     /// Use an alternative start/end frame range for animation playback and view renders.
     pub fn get_use_preview_range(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_preview_range"))?;
@@ -831,6 +862,15 @@ impl<'py> Scene<'py> {
     /// How to sync playback.
     pub fn set_sync_mode(&self, v: SceneSyncMode) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "sync_mode"), v)
+    }
+    /// What to do when playback reaches the last frame.
+    pub fn get_playback_loop_mode(&self) -> PyResult<ScenePlaybackLoopMode> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "playback_loop_mode"))?;
+        x.extract()
+    }
+    /// What to do when playback reaches the last frame.
+    pub fn set_playback_loop_mode(&self, v: ScenePlaybackLoopMode) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "playback_loop_mode"), v)
     }
     /// Compositor Nodes.
     pub fn get_compositing_node_group(&self) -> PyResult<Option<SomeNodeTree<'py>>> {

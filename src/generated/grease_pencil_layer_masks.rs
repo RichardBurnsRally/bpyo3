@@ -29,6 +29,32 @@ impl<'py> GreasePencilLayerMasks<'py> {
     pub fn set_active_mask_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "active_mask_index"), v)
     }
+    /// Add an existing layer as a mask to this layer.
+    pub fn add(
+        &self,
+        layer: &GreasePencilLayer<'py>,
+    ) -> PyResult<GreasePencilLayerMask<'py>>
+    {
+        let py = self.bound().py();
+        let args = (
+            layer,
+        );
+        let result = self.bound().call_method(intern!(py, "add"), args, None)?;
+        Ok(result.extract()?)
+    }
+    /// Remove a mask from the layer.
+    pub fn remove(
+        &self,
+        mask: &GreasePencilLayerMask<'py>,
+    ) -> PyResult<()>
+    {
+        let py = self.bound().py();
+        let args = (
+            mask,
+        );
+        let result = self.bound().call_method(intern!(py, "remove"), args, None)?;
+        Ok(())
+    }
 }
 impl<'py> IsBpyPropCollection<'py> for GreasePencilLayerMasks<'py> {
     type Item = GreasePencilLayerMask<'py>;

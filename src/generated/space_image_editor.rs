@@ -259,6 +259,15 @@ impl<'py> SpaceImageEditor<'py> {
     pub fn set_show_gizmo_navigate(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_gizmo_navigate"), v)
     }
+    /// Context sensitive gizmo for the active node.
+    pub fn get_show_gizmo_active_node(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_gizmo_active_node"))?;
+        x.extract()
+    }
+    /// Context sensitive gizmo for the active node.
+    pub fn set_show_gizmo_active_node(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_gizmo_active_node"), v)
+    }
     /// Settings for display of overlays in the UV/Image editor.
     pub fn get_overlay(&self) -> PyResult<SpaceImageOverlay<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "overlay"))?;

@@ -380,12 +380,12 @@ impl<'py> CyclesRenderSettings<'py> {
     pub fn set_caustics_refractive(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "caustics_refractive"), v)
     }
-    /// Adaptively blur glossy shaders after blurry bounces, to reduce noise at the cost of accuracy.
+    /// Adaptively blur glossy shaders and image textures after blurry bounces, to reduce noise and improve texture cache efficiency at the cost of accuracy. Lower this value to render caustics.
     pub fn get_blur_glossy(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "blur_glossy"))?;
         x.extract()
     }
-    /// Adaptively blur glossy shaders after blurry bounces, to reduce noise at the cost of accuracy.
+    /// Adaptively blur glossy shaders and image textures after blurry bounces, to reduce noise and improve texture cache efficiency at the cost of accuracy. Lower this value to render caustics.
     pub fn set_blur_glossy(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "blur_glossy"), v)
     }
@@ -677,6 +677,13 @@ impl<'py> CyclesRenderSettings<'py> {
     pub fn set_filter_width(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "filter_width"), v)
     }
+    pub fn get_use_pixel_jitter(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_pixel_jitter"))?;
+        x.extract()
+    }
+    pub fn set_use_pixel_jitter(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_pixel_jitter"), v)
+    }
     /// Seed value for integrator to get different noise patterns.
     pub fn get_seed(&self) -> PyResult<i32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "seed"))?;
@@ -821,6 +828,24 @@ impl<'py> CyclesRenderSettings<'py> {
     pub fn set_rolling_shutter_duration(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "rolling_shutter_duration"), v)
     }
+    /// Scale factor for texture resolution used by viewport rendering.
+    pub fn get_texture_resolution(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_resolution"))?;
+        x.extract()
+    }
+    /// Scale factor for texture resolution used by viewport rendering.
+    pub fn set_texture_resolution(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "texture_resolution"), v)
+    }
+    /// Scale factor for texture resolution used by final rendering.
+    pub fn get_texture_resolution_render(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_resolution_render"))?;
+        x.extract()
+    }
+    /// Scale factor for texture resolution used by final rendering.
+    pub fn set_texture_resolution_render(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "texture_resolution_render"), v)
+    }
     /// Limit texture size used by viewport rendering.
     pub fn get_texture_limit(&self) -> PyResult<CyclesRenderSettingsTextureLimit> {
         let x = self.bound().getattr(intern!(self.bound().py(), "texture_limit"))?;
@@ -949,5 +974,23 @@ impl<'py> CyclesRenderSettings<'py> {
     /// Compile the Cycles GPU kernel with only the feature set required for the current scene.
     pub fn set_debug_use_metal_adaptive_compile(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "debug_use_metal_adaptive_compile"), v)
+    }
+    /// Evict unused tiles from the texture cache to free up memory.
+    pub fn get_debug_use_texture_cache_eviction(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "debug_use_texture_cache_eviction"))?;
+        x.extract()
+    }
+    /// Evict unused tiles from the texture cache to free up memory.
+    pub fn set_debug_use_texture_cache_eviction(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "debug_use_texture_cache_eviction"), v)
+    }
+    /// Preserve unused texture cache data, up to this amount of memory.
+    pub fn get_debug_texture_cache_preserve_unused(&self) -> PyResult<i32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "debug_texture_cache_preserve_unused"))?;
+        x.extract()
+    }
+    /// Preserve unused texture cache data, up to this amount of memory.
+    pub fn set_debug_texture_cache_preserve_unused(&self, v: i32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "debug_texture_cache_preserve_unused"), v)
     }
 }

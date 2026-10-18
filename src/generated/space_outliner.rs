@@ -91,6 +91,15 @@ impl<'py> SpaceOutliner<'py> {
     pub fn set_show_mode_column(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_mode_column"), v)
     }
+    /// Scroll the active item into view when it changes outside of the Outliner.
+    pub fn get_scroll_to_active(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "scroll_to_active"))?;
+        x.extract()
+    }
+    /// Scroll the active item into view when it changes outside of the Outliner.
+    pub fn set_scroll_to_active(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "scroll_to_active"), v)
+    }
     /// Exclude from view layer.
     pub fn get_show_restrict_column_enable(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "show_restrict_column_enable"))?;

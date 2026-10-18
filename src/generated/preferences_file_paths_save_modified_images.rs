@@ -16,48 +16,48 @@ use crate::traits::*;
 use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
-pub enum MovieClipProxyTimecode {
-    /// Ignore generated timecodes, seek in movie stream based on calculated timestamp.
-    None,
-    /// Seek based on timestamps read from movie stream, giving the best match between scene and movie times.
-    RecordRun,
-    /// Effectively convert movie to an image sequence, ignoring incomplete or dropped frames, and changes in frame rate.
-    FreeRunNoGaps,
+pub enum PreferencesFilePathsSaveModifiedImages {
+    /// Show dialog to save modified images when saving the .blend file.
+    Ask,
+    /// Always save modified images when saving the .blend file.
+    AlwaysSave,
+    /// Never save modified images when saving the .blend file.
+    NeverSave,
 }
-impl MovieClipProxyTimecode {
+impl PreferencesFilePathsSaveModifiedImages {
     /// The python identifier for this enum value.
     pub fn to_py_name(self) -> &'static str {
         match self {
-            Self::None => "NONE",
-            Self::RecordRun => "RECORD_RUN",
-            Self::FreeRunNoGaps => "FREE_RUN_NO_GAPS",
+            Self::Ask => "ASK",
+            Self::AlwaysSave => "ALWAYS_SAVE",
+            Self::NeverSave => "NEVER_SAVE",
         }
     }
 }
-impl std::fmt::Display for MovieClipProxyTimecode {
+impl std::fmt::Display for PreferencesFilePathsSaveModifiedImages {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.to_py_name())
     }
 }
-impl std::str::FromStr for MovieClipProxyTimecode {
+impl std::str::FromStr for PreferencesFilePathsSaveModifiedImages {
     type Err = PyErr;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "NONE" => Ok(Self::None),
-            "RECORD_RUN" => Ok(Self::RecordRun),
-            "FREE_RUN_NO_GAPS" => Ok(Self::FreeRunNoGaps),
-            _ => Err(PyValueError::new_err(format!("invalid MovieClipProxyTimecode: '{s}'"))),
+            "ASK" => Ok(Self::Ask),
+            "ALWAYS_SAVE" => Ok(Self::AlwaysSave),
+            "NEVER_SAVE" => Ok(Self::NeverSave),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesFilePathsSaveModifiedImages: '{s}'"))),
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for MovieClipProxyTimecode {
+impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesFilePathsSaveModifiedImages {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
         str.parse()
     }
 }
-impl<'a, 'py> IntoPyObject<'py> for &'a MovieClipProxyTimecode {
+impl<'a, 'py> IntoPyObject<'py> for &'a PreferencesFilePathsSaveModifiedImages {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;
@@ -65,7 +65,7 @@ impl<'a, 'py> IntoPyObject<'py> for &'a MovieClipProxyTimecode {
         Ok(PyString::new(py, self.to_py_name()))
     }
 }
-impl<'py> IntoPyObject<'py> for MovieClipProxyTimecode {
+impl<'py> IntoPyObject<'py> for PreferencesFilePathsSaveModifiedImages {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;

@@ -40,6 +40,18 @@ impl<'py> IndexedNodeSocket<'py> for FunctionNodeFindInStringInputNodeSocketStri
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
+pub enum FunctionNodeFindInStringInputNodeSocketMenu {
+    Mode,
+}
+impl<'py> IndexedNodeSocket<'py> for FunctionNodeFindInStringInputNodeSocketMenu {
+    type SocketType = NodeSocketMenu<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::Mode => 2,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeFindInStringOutputNodeSocketInt {
     FirstFound,
     Count,
@@ -54,4 +66,5 @@ impl<'py> IndexedNodeSocket<'py> for FunctionNodeFindInStringOutputNodeSocketInt
     }
 }
 impl<'py> HasInputSocket<'py, FunctionNodeFindInStringInputNodeSocketString> for FunctionNodeFindInString<'py> {}
+impl<'py> HasInputSocket<'py, FunctionNodeFindInStringInputNodeSocketMenu> for FunctionNodeFindInString<'py> {}
 impl<'py> HasOutputSocket<'py, FunctionNodeFindInStringOutputNodeSocketInt> for FunctionNodeFindInString<'py> {}

@@ -70,4 +70,13 @@ impl<'py> CompositorNodeOutputFile<'py> {
     pub fn set_save_as_render(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "save_as_render"), v)
     }
+    /// Add the file format extensions to the saved file name (eg: filename + .jpg).
+    pub fn get_use_file_extension(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_file_extension"))?;
+        x.extract()
+    }
+    /// Add the file format extensions to the saved file name (eg: filename + .jpg).
+    pub fn set_use_file_extension(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_file_extension"), v)
+    }
 }

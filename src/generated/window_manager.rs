@@ -18,6 +18,7 @@ use super::*;
 pub enum GetWindowManagerTarget {
     ExtensionsUpdates(Vec<i32>),
     ExtensionsBlocked(Vec<i32>),
+    IsEventHandlingBreak(Vec<bool>),
     IsInterfaceLocked(Vec<bool>),
     ExtensionUseFilter(Vec<bool>),
     ExtensionShowPanelInstalled(Vec<bool>),
@@ -39,6 +40,7 @@ impl BpyPropCollectionTarget for GetWindowManagerTarget {
         match self {
             Self::ExtensionsUpdates(_) => "extensions_updates".into(),
             Self::ExtensionsBlocked(_) => "extensions_blocked".into(),
+            Self::IsEventHandlingBreak(_) => "is_event_handling_break".into(),
             Self::IsInterfaceLocked(_) => "is_interface_locked".into(),
             Self::ExtensionUseFilter(_) => "extension_use_filter".into(),
             Self::ExtensionShowPanelInstalled(_) => "extension_show_panel_installed".into(),
@@ -49,6 +51,7 @@ impl BpyPropCollectionTarget for GetWindowManagerTarget {
         match self {
             Self::ExtensionsUpdates(v) => TargetValues::I32(v.as_slice()),
             Self::ExtensionsBlocked(v) => TargetValues::I32(v.as_slice()),
+            Self::IsEventHandlingBreak(v) => TargetValues::Bool(v.as_slice()),
             Self::IsInterfaceLocked(v) => TargetValues::Bool(v.as_slice()),
             Self::ExtensionUseFilter(v) => TargetValues::Bool(v.as_slice()),
             Self::ExtensionShowPanelInstalled(v) => TargetValues::Bool(v.as_slice()),
@@ -59,6 +62,7 @@ impl BpyPropCollectionTarget for GetWindowManagerTarget {
         match self {
             Self::ExtensionsUpdates(v) => TargetValuesMut::I32(v.as_mut_slice()),
             Self::ExtensionsBlocked(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::IsEventHandlingBreak(_) => TargetValuesMut::Staged,
             Self::IsInterfaceLocked(_) => TargetValuesMut::Staged,
             Self::ExtensionUseFilter(_) => TargetValuesMut::Staged,
             Self::ExtensionShowPanelInstalled(_) => TargetValuesMut::Staged,
@@ -77,6 +81,13 @@ impl BpyPropCollectionTarget for GetWindowManagerTarget {
             Self::ExtensionsBlocked(v) => {
                 let OwnedTargetValues::I32(raw) = values else {
                     return Err(PyValueError::new_err("GetWindowManagerTarget::ExtensionsBlocked: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::IsEventHandlingBreak(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetWindowManagerTarget::IsEventHandlingBreak: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
@@ -192,6 +203,11 @@ impl<'py> WindowManager<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "operators"))?;
         x.extract()
     }
+    /// Collection of reports.
+    pub fn get_reports(&self) -> PyResult<BpyPropCollection<'py, Report<'py>>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "reports"))?;
+        x.extract()
+    }
     /// Open windows.
     pub fn get_windows(&self) -> PyResult<Windows<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "windows"))?;
@@ -234,6 +250,11 @@ impl<'py> WindowManager<'py> {
     /// Number of installed extensions which are blocked.
     pub fn set_extensions_blocked(&self, v: i32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "extensions_blocked"), v)
+    }
+    /// Remaining events in the queue are delayed until the next main loop iteration.
+    pub fn get_is_event_handling_break(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_event_handling_break"))?;
+        x.extract()
     }
     /// If true, the interface is currently locked by a running job and data should not be modified from application timers. Otherwise, the running job might conflict with the handler causing unexpected results or even crashes..
     pub fn get_is_interface_locked(&self) -> PyResult<bool> {
@@ -280,13 +301,6 @@ impl<'py> WindowManager<'py> {
     /// Display support level.
     pub fn set_addon_support(&self, v: HashSet<WindowManagerAddonSupport>) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "addon_support"), v)
-    }
-    pub fn get_poselib_previous_action(&self) -> PyResult<Option<Action<'py>>> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "poselib_previous_action"))?;
-        x.extract()
-    }
-    pub fn set_poselib_previous_action(&self, v: Option<&Action<'py>>) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "poselib_previous_action"), v)
     }
     pub fn get_addon_tags(&self) -> PyResult<BpyPropCollection<'py, BlExtDummyGroup<'py>>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "addon_tags"))?;
@@ -349,6 +363,13 @@ impl<'py> WindowManager<'py> {
     /// Filter extensions by repository.
     pub fn set_extension_repo_filter(&self, v: DummyNullItems) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "extension_repo_filter"), v)
+    }
+    pub fn get_poselib_previous_action(&self) -> PyResult<Option<Action<'py>>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "poselib_previous_action"))?;
+        x.extract()
+    }
+    pub fn set_poselib_previous_action(&self, v: Option<&Action<'py>>) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "poselib_previous_action"), v)
     }
     /// Add a timer to the given window, to generate periodic 'TIMER' events.
     pub fn event_timer_add(

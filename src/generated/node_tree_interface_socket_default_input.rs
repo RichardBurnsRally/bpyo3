@@ -33,6 +33,12 @@ pub enum NodeTreeInterfaceSocketDefaultInput {
     HandleLeft,
     /// The right Bézier control point handle from the context.
     HandleRight,
+    /// The current frame in the scene.
+    SceneFrame,
+    /// The uniform image coordinates of the compositing space.
+    UniformImageCoordinates,
+    /// The object that contains the geometry nodes modifier currently being executed.
+    SelfObject,
 }
 impl NodeTreeInterfaceSocketDefaultInput {
     /// The python identifier for this enum value.
@@ -46,6 +52,9 @@ impl NodeTreeInterfaceSocketDefaultInput {
             Self::InstanceTransform => "INSTANCE_TRANSFORM",
             Self::HandleLeft => "HANDLE_LEFT",
             Self::HandleRight => "HANDLE_RIGHT",
+            Self::SceneFrame => "SCENE_FRAME",
+            Self::UniformImageCoordinates => "UNIFORM_IMAGE_COORDINATES",
+            Self::SelfObject => "SELF_OBJECT",
         }
     }
 }
@@ -66,6 +75,9 @@ impl std::str::FromStr for NodeTreeInterfaceSocketDefaultInput {
             "INSTANCE_TRANSFORM" => Ok(Self::InstanceTransform),
             "HANDLE_LEFT" => Ok(Self::HandleLeft),
             "HANDLE_RIGHT" => Ok(Self::HandleRight),
+            "SCENE_FRAME" => Ok(Self::SceneFrame),
+            "UNIFORM_IMAGE_COORDINATES" => Ok(Self::UniformImageCoordinates),
+            "SELF_OBJECT" => Ok(Self::SelfObject),
             _ => Err(PyValueError::new_err(format!("invalid NodeTreeInterfaceSocketDefaultInput: '{s}'"))),
         }
     }

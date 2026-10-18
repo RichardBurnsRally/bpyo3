@@ -360,6 +360,15 @@ impl<'py> BrushGpencilSettings<'py> {
     pub fn set_outline_thickness_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "outline_thickness_factor"), v)
     }
+    /// Threshold distance between points for conversion.
+    pub fn get_conversion_threshold(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "conversion_threshold"))?;
+        x.extract()
+    }
+    /// Threshold distance between points for conversion.
+    pub fn set_conversion_threshold(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "conversion_threshold"), v)
+    }
     /// Use tablet pressure.
     pub fn get_use_pressure(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_pressure"))?;
@@ -558,6 +567,24 @@ impl<'py> BrushGpencilSettings<'py> {
     pub fn set_fill_direction(&self, v: BrushGpencilSettingsFillDirection) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "fill_direction"), v)
     }
+    /// Method used for when filling.
+    pub fn get_fill_solver(&self) -> PyResult<BrushGpencilSettingsFillSolver> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "fill_solver"))?;
+        x.extract()
+    }
+    /// Method used for when filling.
+    pub fn set_fill_solver(&self, v: BrushGpencilSettingsFillSolver) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "fill_solver"), v)
+    }
+    /// The sensitivity of the gap detection. Higher values results in more gaps detected and as such can create smaller fills.
+    pub fn get_fill_gap_factor(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "fill_gap_factor"))?;
+        x.extract()
+    }
+    /// The sensitivity of the gap detection. Higher values results in more gaps detected and as such can create smaller fills.
+    pub fn set_fill_gap_factor(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "fill_gap_factor"), v)
+    }
     /// Pin the mode to the brush.
     pub fn get_pin_draw_mode(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "pin_draw_mode"))?;
@@ -693,6 +720,24 @@ impl<'py> BrushGpencilSettings<'py> {
     pub fn set_use_auto_remove_fill_guides(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_auto_remove_fill_guides"), v)
     }
+    /// Stop at internal gaps.
+    pub fn get_fill_internal_gaps(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "fill_internal_gaps"))?;
+        x.extract()
+    }
+    /// Stop at internal gaps.
+    pub fn set_fill_internal_gaps(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "fill_internal_gaps"), v)
+    }
+    /// Type of curves.
+    pub fn get_curve_type(&self) -> PyResult<CurvesTypeItems> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "curve_type"))?;
+        x.extract()
+    }
+    /// Type of curves.
+    pub fn set_curve_type(&self, v: CurvesTypeItems) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "curve_type"), v)
+    }
     /// Fill only visible areas in viewport.
     pub fn get_use_fill_limit(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_fill_limit"))?;
@@ -729,12 +774,12 @@ impl<'py> BrushGpencilSettings<'py> {
     pub fn set_use_material_pin(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_material_pin"), v)
     }
-    /// Do not display fill color while drawing the stroke.
+    /// Display fill color while drawing the stroke.
     pub fn get_show_lasso(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "show_lasso"))?;
         x.extract()
     }
-    /// Do not display fill color while drawing the stroke.
+    /// Display fill color while drawing the stroke.
     pub fn set_show_lasso(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_lasso"), v)
     }

@@ -17,7 +17,7 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesRenderSettingsDenoisingInputPasses {
-    /// Don't use utility passes for denoising.
+    /// Do not use utility passes for denoising.
     Rgb,
     /// Use albedo pass for denoising.
     RgbAlbedo,

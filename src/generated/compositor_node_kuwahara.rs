@@ -37,11 +37,11 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeKuwaharaInputNodeSocketColor 
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum CompositorNodeKuwaharaInputNodeSocketFloat {
+pub enum CompositorNodeKuwaharaInputNodeSocketFloatPixel {
     Size,
 }
-impl<'py> IndexedNodeSocket<'py> for CompositorNodeKuwaharaInputNodeSocketFloat {
-    type SocketType = NodeSocketFloat<'py>;
+impl<'py> IndexedNodeSocket<'py> for CompositorNodeKuwaharaInputNodeSocketFloatPixel {
+    type SocketType = NodeSocketFloatPixel<'py>;
     fn socket_index(self) -> usize {
         match self {
             Self::Size => 1,
@@ -111,7 +111,7 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeKuwaharaOutputNodeSocketColor
     }
 }
 impl<'py> HasInputSocket<'py, CompositorNodeKuwaharaInputNodeSocketColor> for CompositorNodeKuwahara<'py> {}
-impl<'py> HasInputSocket<'py, CompositorNodeKuwaharaInputNodeSocketFloat> for CompositorNodeKuwahara<'py> {}
+impl<'py> HasInputSocket<'py, CompositorNodeKuwaharaInputNodeSocketFloatPixel> for CompositorNodeKuwahara<'py> {}
 impl<'py> HasInputSocket<'py, CompositorNodeKuwaharaInputNodeSocketMenu> for CompositorNodeKuwahara<'py> {}
 impl<'py> HasInputSocket<'py, CompositorNodeKuwaharaInputNodeSocketInt> for CompositorNodeKuwahara<'py> {}
 impl<'py> HasInputSocket<'py, CompositorNodeKuwaharaInputNodeSocketFloatFactor> for CompositorNodeKuwahara<'py> {}

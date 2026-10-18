@@ -83,15 +83,6 @@ impl<'py> StripProxy<'py> {
     pub fn set_build_100(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "build_100"), v)
     }
-    /// Build record run time code index.
-    pub fn get_build_record_run(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "build_record_run"))?;
-        x.extract()
-    }
-    /// Build record run time code index.
-    pub fn set_build_record_run(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "build_record_run"), v)
-    }
     /// Quality of proxies to build.
     pub fn get_quality(&self) -> PyResult<i32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "quality"))?;
@@ -100,15 +91,6 @@ impl<'py> StripProxy<'py> {
     /// Quality of proxies to build.
     pub fn set_quality(&self, v: i32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "quality"), v)
-    }
-    /// Method for reading the inputs timecode.
-    pub fn get_timecode(&self) -> PyResult<StripProxyTimecode> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "timecode"))?;
-        x.extract()
-    }
-    /// Method for reading the inputs timecode.
-    pub fn set_timecode(&self, v: StripProxyTimecode) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "timecode"), v)
     }
     /// Use a custom directory to store data.
     pub fn get_use_proxy_custom_directory(&self) -> PyResult<bool> {

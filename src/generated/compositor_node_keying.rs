@@ -39,15 +39,15 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeKeyingInputNodeSocketColor {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum CompositorNodeKeyingInputNodeSocketInt {
+pub enum CompositorNodeKeyingInputNodeSocketIntPixel {
     BlurSize1,
     Size,
     BlurSize2,
     DilateSize,
     FeatherSize,
 }
-impl<'py> IndexedNodeSocket<'py> for CompositorNodeKeyingInputNodeSocketInt {
-    type SocketType = NodeSocketInt<'py>;
+impl<'py> IndexedNodeSocket<'py> for CompositorNodeKeyingInputNodeSocketIntPixel {
+    type SocketType = NodeSocketIntPixel<'py>;
     fn socket_index(self) -> usize {
         match self {
             Self::BlurSize1 => 2,
@@ -123,7 +123,7 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeKeyingOutputNodeSocketFloat {
     }
 }
 impl<'py> HasInputSocket<'py, CompositorNodeKeyingInputNodeSocketColor> for CompositorNodeKeying<'py> {}
-impl<'py> HasInputSocket<'py, CompositorNodeKeyingInputNodeSocketInt> for CompositorNodeKeying<'py> {}
+impl<'py> HasInputSocket<'py, CompositorNodeKeyingInputNodeSocketIntPixel> for CompositorNodeKeying<'py> {}
 impl<'py> HasInputSocket<'py, CompositorNodeKeyingInputNodeSocketFloatFactor> for CompositorNodeKeying<'py> {}
 impl<'py> HasInputSocket<'py, CompositorNodeKeyingInputNodeSocketMenu> for CompositorNodeKeying<'py> {}
 impl<'py> HasOutputSocket<'py, CompositorNodeKeyingOutputNodeSocketColor> for CompositorNodeKeying<'py> {}

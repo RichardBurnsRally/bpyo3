@@ -29,6 +29,24 @@ impl<'py> RaytraceEEVEE<'py> {
     pub fn set_resolution_scale(&self, v: RaytraceEEVEEResolutionScale) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "resolution_scale"), v)
     }
+    /// Consider rays hitting backfaces as valid.
+    pub fn get_use_backface_hit(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_backface_hit"))?;
+        x.extract()
+    }
+    /// Consider rays hitting backfaces as valid.
+    pub fn set_use_backface_hit(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_backface_hit"), v)
+    }
+    /// Amount of the front face lighting to reuse for backface lighting approximation.
+    pub fn get_backface_radiance_scale(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "backface_radiance_scale"))?;
+        x.extract()
+    }
+    /// Amount of the front face lighting to reuse for backface lighting approximation.
+    pub fn set_backface_radiance_scale(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "backface_radiance_scale"), v)
+    }
     /// Enable noise reduction techniques for raytraced effects.
     pub fn get_use_denoise(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_denoise"))?;

@@ -409,4 +409,24 @@ impl<'py> GreasePencil<'py> {
     pub fn set_onion_factor(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "onion_factor"), v)
     }
+    /// unit_test_compare.
+    pub fn unit_test_compare(
+        &self,
+        grease_pencil: Option<&GreasePencil<'py>>,
+        threshold: Option<f32>,
+    ) -> PyResult<String>
+    {
+        let py = self.bound().py();
+        let args = (
+        );
+        let kwargs = PyDict::new(py);
+        if let Some(v) = grease_pencil {
+            kwargs.set_item(intern!(py, "grease_pencil"), v)?;
+        }
+        if let Some(v) = threshold {
+            kwargs.set_item(intern!(py, "threshold"), v)?;
+        }
+        let result = self.bound().call_method(intern!(py, "unit_test_compare"), args, Some(&kwargs))?;
+        Ok(result.extract()?)
+    }
 }

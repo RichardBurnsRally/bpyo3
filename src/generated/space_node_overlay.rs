@@ -92,4 +92,22 @@ impl<'py> SpaceNodeOverlay<'py> {
     pub fn set_preview_shape(&self, v: SpaceNodeOverlayPreviewShape) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "preview_shape"), v)
     }
+    /// Display the region of the final render.
+    pub fn get_show_render_size(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_render_size"))?;
+        x.extract()
+    }
+    /// Display the region of the final render.
+    pub fn set_show_render_size(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_render_size"), v)
+    }
+    /// Opacity of the darkened overlay outside the render region.
+    pub fn get_passepartout_alpha(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "passepartout_alpha"))?;
+        x.extract()
+    }
+    /// Opacity of the darkened overlay outside the render region.
+    pub fn set_passepartout_alpha(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "passepartout_alpha"), v)
+    }
 }

@@ -27,6 +27,8 @@ pub enum GeometryComponentTypeItems {
     Instances,
     /// Grease Pencil component containing layers and curves data.
     Greasepencil,
+    /// Volume component containing volume grids.
+    Volume,
 }
 impl GeometryComponentTypeItems {
     /// The python identifier for this enum value.
@@ -37,6 +39,7 @@ impl GeometryComponentTypeItems {
             Self::Curve => "CURVE",
             Self::Instances => "INSTANCES",
             Self::Greasepencil => "GREASEPENCIL",
+            Self::Volume => "VOLUME",
         }
     }
 }
@@ -54,6 +57,7 @@ impl std::str::FromStr for GeometryComponentTypeItems {
             "CURVE" => Ok(Self::Curve),
             "INSTANCES" => Ok(Self::Instances),
             "GREASEPENCIL" => Ok(Self::Greasepencil),
+            "VOLUME" => Ok(Self::Volume),
             _ => Err(PyValueError::new_err(format!("invalid GeometryComponentTypeItems: '{s}'"))),
         }
     }

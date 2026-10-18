@@ -50,8 +50,6 @@ impl<'py> FunctionNodeCompare<'py> {
 pub enum FunctionNodeCompareInputNodeSocketFloat {
     A,
     B,
-    C,
-    Epsilon,
 }
 impl<'py> IndexedNodeSocket<'py> for FunctionNodeCompareInputNodeSocketFloat {
     type SocketType = NodeSocketFloat<'py>;
@@ -59,76 +57,6 @@ impl<'py> IndexedNodeSocket<'py> for FunctionNodeCompareInputNodeSocketFloat {
         match self {
             Self::A => 0,
             Self::B => 1,
-            Self::C => 10,
-            Self::Epsilon => 12,
-        }
-    }
-}
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub enum FunctionNodeCompareInputNodeSocketInt {
-    A,
-    B,
-}
-impl<'py> IndexedNodeSocket<'py> for FunctionNodeCompareInputNodeSocketInt {
-    type SocketType = NodeSocketInt<'py>;
-    fn socket_index(self) -> usize {
-        match self {
-            Self::A => 2,
-            Self::B => 3,
-        }
-    }
-}
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub enum FunctionNodeCompareInputNodeSocketVector {
-    A,
-    B,
-}
-impl<'py> IndexedNodeSocket<'py> for FunctionNodeCompareInputNodeSocketVector {
-    type SocketType = NodeSocketVector<'py>;
-    fn socket_index(self) -> usize {
-        match self {
-            Self::A => 4,
-            Self::B => 5,
-        }
-    }
-}
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub enum FunctionNodeCompareInputNodeSocketColor {
-    A,
-    B,
-}
-impl<'py> IndexedNodeSocket<'py> for FunctionNodeCompareInputNodeSocketColor {
-    type SocketType = NodeSocketColor<'py>;
-    fn socket_index(self) -> usize {
-        match self {
-            Self::A => 6,
-            Self::B => 7,
-        }
-    }
-}
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub enum FunctionNodeCompareInputNodeSocketString {
-    A,
-    B,
-}
-impl<'py> IndexedNodeSocket<'py> for FunctionNodeCompareInputNodeSocketString {
-    type SocketType = NodeSocketString<'py>;
-    fn socket_index(self) -> usize {
-        match self {
-            Self::A => 8,
-            Self::B => 9,
-        }
-    }
-}
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub enum FunctionNodeCompareInputNodeSocketFloatAngle {
-    Angle,
-}
-impl<'py> IndexedNodeSocket<'py> for FunctionNodeCompareInputNodeSocketFloatAngle {
-    type SocketType = NodeSocketFloatAngle<'py>;
-    fn socket_index(self) -> usize {
-        match self {
-            Self::Angle => 11,
         }
     }
 }
@@ -145,9 +73,4 @@ impl<'py> IndexedNodeSocket<'py> for FunctionNodeCompareOutputNodeSocketBool {
     }
 }
 impl<'py> HasInputSocket<'py, FunctionNodeCompareInputNodeSocketFloat> for FunctionNodeCompare<'py> {}
-impl<'py> HasInputSocket<'py, FunctionNodeCompareInputNodeSocketInt> for FunctionNodeCompare<'py> {}
-impl<'py> HasInputSocket<'py, FunctionNodeCompareInputNodeSocketVector> for FunctionNodeCompare<'py> {}
-impl<'py> HasInputSocket<'py, FunctionNodeCompareInputNodeSocketColor> for FunctionNodeCompare<'py> {}
-impl<'py> HasInputSocket<'py, FunctionNodeCompareInputNodeSocketString> for FunctionNodeCompare<'py> {}
-impl<'py> HasInputSocket<'py, FunctionNodeCompareInputNodeSocketFloatAngle> for FunctionNodeCompare<'py> {}
 impl<'py> HasOutputSocket<'py, FunctionNodeCompareOutputNodeSocketBool> for FunctionNodeCompare<'py> {}

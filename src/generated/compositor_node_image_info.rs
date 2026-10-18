@@ -37,9 +37,21 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeImageInfoInputNodeSocketColor
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum CompositorNodeImageInfoOutputNodeSocketVector2D {
+pub enum CompositorNodeImageInfoOutputNodeSocketIntVector2D {
     Dimensions,
     Resolution,
+}
+impl<'py> IndexedNodeSocket<'py> for CompositorNodeImageInfoOutputNodeSocketIntVector2D {
+    type SocketType = NodeSocketIntVector2D<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::Dimensions => 0,
+            Self::Resolution => 1,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum CompositorNodeImageInfoOutputNodeSocketVector2D {
     Location,
     Scale,
 }
@@ -47,8 +59,6 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeImageInfoOutputNodeSocketVect
     type SocketType = NodeSocketVector2D<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::Dimensions => 0,
-            Self::Resolution => 1,
             Self::Location => 2,
             Self::Scale => 4,
         }
@@ -67,5 +77,6 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeImageInfoOutputNodeSocketFloa
     }
 }
 impl<'py> HasInputSocket<'py, CompositorNodeImageInfoInputNodeSocketColor> for CompositorNodeImageInfo<'py> {}
+impl<'py> HasOutputSocket<'py, CompositorNodeImageInfoOutputNodeSocketIntVector2D> for CompositorNodeImageInfo<'py> {}
 impl<'py> HasOutputSocket<'py, CompositorNodeImageInfoOutputNodeSocketVector2D> for CompositorNodeImageInfo<'py> {}
 impl<'py> HasOutputSocket<'py, CompositorNodeImageInfoOutputNodeSocketFloat> for CompositorNodeImageInfo<'py> {}

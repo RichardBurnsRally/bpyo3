@@ -31,6 +31,15 @@ impl<'py> CompositorNodeTree<'py> {
     pub fn set_use_viewer_border(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_viewer_border"), v)
     }
+    /// The node group is used as a sequencer strip modifier.
+    pub fn get_is_strip_modifier(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_strip_modifier"))?;
+        x.extract()
+    }
+    /// The node group is used as a sequencer strip modifier.
+    pub fn set_is_strip_modifier(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "is_strip_modifier"), v)
+    }
     pub fn get_nodes(&self) -> PyResult<CompositorNodes<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "nodes"))?;
         if x.is_none() {

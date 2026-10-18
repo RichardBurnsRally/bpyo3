@@ -125,12 +125,12 @@ pub trait IsEffectStrip<'py>: IsStrip<'py> {
         }
         x.extract()
     }
-    /// Use a preview proxy and/or time-code index for this strip.
+    /// Use a preview proxy for this strip.
     fn get_use_proxy(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_proxy"))?;
         x.extract()
     }
-    /// Use a preview proxy and/or time-code index for this strip.
+    /// Use a preview proxy for this strip.
     fn set_use_proxy(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_proxy"), v)
     }

@@ -352,12 +352,12 @@ impl<'py> DopeSheet<'py> {
     pub fn set_show_volumes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_volumes"), v)
     }
-    /// Include visualization of lightprobe related animation data.
+    /// Include visualization of light probe related animation data.
     pub fn get_show_lightprobes(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "show_lightprobes"))?;
         x.extract()
     }
-    /// Include visualization of lightprobe related animation data.
+    /// Include visualization of light probe related animation data.
     pub fn set_show_lightprobes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_lightprobes"), v)
     }

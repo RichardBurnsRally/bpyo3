@@ -28,6 +28,7 @@ pub enum PreferenceSectionItems {
     Addons,
     /// Edit and save themes installed via Extensions.
     Themes,
+    Assets,
     Input,
     Navigation,
     Keymap,
@@ -49,6 +50,7 @@ impl PreferenceSectionItems {
             Self::Extensions => "EXTENSIONS",
             Self::Addons => "ADDONS",
             Self::Themes => "THEMES",
+            Self::Assets => "ASSETS",
             Self::Input => "INPUT",
             Self::Navigation => "NAVIGATION",
             Self::Keymap => "KEYMAP",
@@ -77,6 +79,7 @@ impl std::str::FromStr for PreferenceSectionItems {
             "EXTENSIONS" => Ok(Self::Extensions),
             "ADDONS" => Ok(Self::Addons),
             "THEMES" => Ok(Self::Themes),
+            "ASSETS" => Ok(Self::Assets),
             "INPUT" => Ok(Self::Input),
             "NAVIGATION" => Ok(Self::Navigation),
             "KEYMAP" => Ok(Self::Keymap),

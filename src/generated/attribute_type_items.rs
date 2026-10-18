@@ -41,6 +41,8 @@ pub enum AttributeTypeItems {
     Int322D,
     /// 2D vector with floating-point values.
     Float2,
+    /// 4D vector with floating-point values.
+    Float4,
     /// RGBA color with 8-bit positive integer values.
     ByteColor,
 }
@@ -60,6 +62,7 @@ impl AttributeTypeItems {
             Self::Int162D => "INT16_2D",
             Self::Int322D => "INT32_2D",
             Self::Float2 => "FLOAT2",
+            Self::Float4 => "FLOAT4",
             Self::ByteColor => "BYTE_COLOR",
         }
     }
@@ -85,6 +88,7 @@ impl std::str::FromStr for AttributeTypeItems {
             "INT16_2D" => Ok(Self::Int162D),
             "INT32_2D" => Ok(Self::Int322D),
             "FLOAT2" => Ok(Self::Float2),
+            "FLOAT4" => Ok(Self::Float4),
             "BYTE_COLOR" => Ok(Self::ByteColor),
             _ => Err(PyValueError::new_err(format!("invalid AttributeTypeItems: '{s}'"))),
         }

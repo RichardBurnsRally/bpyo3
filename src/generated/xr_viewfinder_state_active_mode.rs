@@ -16,48 +16,48 @@ use crate::traits::*;
 use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
-pub enum StripProxyTimecode {
-    /// Ignore generated timecodes, seek in movie stream based on calculated timestamp.
-    None,
-    /// Seek based on timestamps read from movie stream, giving the best match between scene and movie times.
-    RecordRun,
-    /// Effectively convert movie to an image sequence, ignoring incomplete or dropped frames, and changes in frame rate.
-    RecordRunNoGaps,
+pub enum XrViewfinderStateActiveMode {
+    /// Capture a shot using the viewfinder.
+    Live,
+    /// Preview and playback captured shots in the viewfinder.
+    Playback,
+    /// Confirm user action.
+    Confirm,
 }
-impl StripProxyTimecode {
+impl XrViewfinderStateActiveMode {
     /// The python identifier for this enum value.
     pub fn to_py_name(self) -> &'static str {
         match self {
-            Self::None => "NONE",
-            Self::RecordRun => "RECORD_RUN",
-            Self::RecordRunNoGaps => "RECORD_RUN_NO_GAPS",
+            Self::Live => "LIVE",
+            Self::Playback => "PLAYBACK",
+            Self::Confirm => "CONFIRM",
         }
     }
 }
-impl std::fmt::Display for StripProxyTimecode {
+impl std::fmt::Display for XrViewfinderStateActiveMode {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.to_py_name())
     }
 }
-impl std::str::FromStr for StripProxyTimecode {
+impl std::str::FromStr for XrViewfinderStateActiveMode {
     type Err = PyErr;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "NONE" => Ok(Self::None),
-            "RECORD_RUN" => Ok(Self::RecordRun),
-            "RECORD_RUN_NO_GAPS" => Ok(Self::RecordRunNoGaps),
-            _ => Err(PyValueError::new_err(format!("invalid StripProxyTimecode: '{s}'"))),
+            "LIVE" => Ok(Self::Live),
+            "PLAYBACK" => Ok(Self::Playback),
+            "CONFIRM" => Ok(Self::Confirm),
+            _ => Err(PyValueError::new_err(format!("invalid XrViewfinderStateActiveMode: '{s}'"))),
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for StripProxyTimecode {
+impl<'a, 'py> FromPyObject<'a, 'py> for XrViewfinderStateActiveMode {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
         str.parse()
     }
 }
-impl<'a, 'py> IntoPyObject<'py> for &'a StripProxyTimecode {
+impl<'a, 'py> IntoPyObject<'py> for &'a XrViewfinderStateActiveMode {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;
@@ -65,7 +65,7 @@ impl<'a, 'py> IntoPyObject<'py> for &'a StripProxyTimecode {
         Ok(PyString::new(py, self.to_py_name()))
     }
 }
-impl<'py> IntoPyObject<'py> for StripProxyTimecode {
+impl<'py> IntoPyObject<'py> for XrViewfinderStateActiveMode {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;

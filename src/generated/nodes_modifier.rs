@@ -50,6 +50,7 @@ impl<'py> NodesModifier<'py> {
     pub fn set_bake_target(&self, v: NodesModifierBakeTarget) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "bake_target"), v)
     }
+    /// All potential bakes, as defined by the assigned Geometry Nodes.
     pub fn get_bakes(&self) -> PyResult<NodesModifierBakes<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "bakes"))?;
         x.extract()
@@ -118,20 +119,37 @@ impl<'py> NodesModifier<'py> {
     pub fn set_open_warnings_panel(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "open_warnings_panel"), v)
     }
-    /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.
-    pub fn bl_system_properties_get(
+    pub fn get_properties(&self) -> PyResult<NodesModifierProperties<'py>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "properties"))?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.properties: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
+        x.extract()
+    }
+    /// Check whether an input is currently visible based on modifier settings..
+    pub fn is_input_visible(
         &self,
-        do_create: Option<bool>,
-    ) -> PyResult<Option<SomePropertyGroup<'py>>>
+        identifier: &str,
+    ) -> PyResult<bool>
     {
         let py = self.bound().py();
         let args = (
+            identifier,
         );
-        let kwargs = PyDict::new(py);
-        if let Some(v) = do_create {
-            kwargs.set_item(intern!(py, "do_create"), v)?;
-        }
-        let result = self.bound().call_method(intern!(py, "bl_system_properties_get"), args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "is_input_visible"), args, None)?;
+        Ok(result.extract()?)
+    }
+    /// Check whether an input is currently used based on modifier settings..
+    pub fn is_input_used(
+        &self,
+        identifier: &str,
+    ) -> PyResult<bool>
+    {
+        let py = self.bound().py();
+        let args = (
+            identifier,
+        );
+        let result = self.bound().call_method(intern!(py, "is_input_used"), args, None)?;
         Ok(result.extract()?)
     }
 }

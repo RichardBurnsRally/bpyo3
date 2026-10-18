@@ -37,18 +37,16 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeTransformInputNodeSocketColor
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum CompositorNodeTransformInputNodeSocketFloat {
+pub enum CompositorNodeTransformInputNodeSocketFloatPixel {
     X,
     Y,
-    Scale,
 }
-impl<'py> IndexedNodeSocket<'py> for CompositorNodeTransformInputNodeSocketFloat {
-    type SocketType = NodeSocketFloat<'py>;
+impl<'py> IndexedNodeSocket<'py> for CompositorNodeTransformInputNodeSocketFloatPixel {
+    type SocketType = NodeSocketFloatPixel<'py>;
     fn socket_index(self) -> usize {
         match self {
             Self::X => 1,
             Self::Y => 2,
-            Self::Scale => 4,
         }
     }
 }
@@ -61,6 +59,18 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeTransformInputNodeSocketFloat
     fn socket_index(self) -> usize {
         match self {
             Self::Angle => 3,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum CompositorNodeTransformInputNodeSocketFloat {
+    Scale,
+}
+impl<'py> IndexedNodeSocket<'py> for CompositorNodeTransformInputNodeSocketFloat {
+    type SocketType = NodeSocketFloat<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::Scale => 4,
         }
     }
 }
@@ -93,7 +103,8 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeTransformOutputNodeSocketColo
     }
 }
 impl<'py> HasInputSocket<'py, CompositorNodeTransformInputNodeSocketColor> for CompositorNodeTransform<'py> {}
-impl<'py> HasInputSocket<'py, CompositorNodeTransformInputNodeSocketFloat> for CompositorNodeTransform<'py> {}
+impl<'py> HasInputSocket<'py, CompositorNodeTransformInputNodeSocketFloatPixel> for CompositorNodeTransform<'py> {}
 impl<'py> HasInputSocket<'py, CompositorNodeTransformInputNodeSocketFloatAngle> for CompositorNodeTransform<'py> {}
+impl<'py> HasInputSocket<'py, CompositorNodeTransformInputNodeSocketFloat> for CompositorNodeTransform<'py> {}
 impl<'py> HasInputSocket<'py, CompositorNodeTransformInputNodeSocketMenu> for CompositorNodeTransform<'py> {}
 impl<'py> HasOutputSocket<'py, CompositorNodeTransformOutputNodeSocketColor> for CompositorNodeTransform<'py> {}

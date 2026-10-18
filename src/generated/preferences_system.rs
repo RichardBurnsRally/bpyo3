@@ -47,6 +47,15 @@ impl<'py> PreferencesSystem<'py> {
     pub fn set_memory_cache_limit(&self, v: i32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "memory_cache_limit"), v)
     }
+    /// Approximate maximum size of the call stack used by Geometry Nodes. For example, this corresponds to the number of allowed nested node groups. Setting this too high can result in crashes caused by running out of stack memory..
+    pub fn get_geometry_nodes_stack_limit(&self) -> PyResult<i32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "geometry_nodes_stack_limit"))?;
+        x.extract()
+    }
+    /// Approximate maximum size of the call stack used by Geometry Nodes. For example, this corresponds to the number of allowed nested node groups. Setting this too high can result in crashes caused by running out of stack memory..
+    pub fn set_geometry_nodes_stack_limit(&self, v: i32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "geometry_nodes_stack_limit"), v)
+    }
     /// When and how proxies are created.
     pub fn get_sequencer_proxy_setup(&self) -> PyResult<PreferencesSystemSequencerProxySetup> {
         let x = self.bound().getattr(intern!(self.bound().py(), "sequencer_proxy_setup"))?;
@@ -92,6 +101,15 @@ impl<'py> PreferencesSystem<'py> {
     pub fn set_use_region_overlap(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_region_overlap"), v)
     }
+    /// Display sidebar tabs in a compact size that shows icons when available.
+    pub fn get_show_panel_tabs_compact(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_panel_tabs_compact"))?;
+        x.extract()
+    }
+    /// Display sidebar tabs in a compact size that shows icons when available.
+    pub fn set_show_panel_tabs_compact(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_panel_tabs_compact"), v)
+    }
     /// Method of anti-aliasing in 3d viewport.
     pub fn get_viewport_aa(&self) -> PyResult<PreferencesSystemViewportAa> {
         let x = self.bound().getattr(intern!(self.bound().py(), "viewport_aa"))?;
@@ -132,15 +150,6 @@ impl<'py> PreferencesSystem<'py> {
     /// Clip alpha below this threshold in the 3D textured view.
     pub fn set_gl_clip_alpha(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "gl_clip_alpha"), v)
-    }
-    /// Method used for displaying images on the screen.
-    pub fn get_image_draw_method(&self) -> PyResult<PreferencesSystemImageDrawMethod> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "image_draw_method"))?;
-        x.extract()
-    }
-    /// Method used for displaying images on the screen.
-    pub fn set_image_draw_method(&self, v: PreferencesSystemImageDrawMethod) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "image_draw_method"), v)
     }
     /// Quality of anisotropic filtering.
     pub fn get_anisotropic_filter(&self) -> PyResult<PreferencesSystemAnisotropicFilter> {

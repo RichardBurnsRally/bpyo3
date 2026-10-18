@@ -68,6 +68,18 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeCaptureAttributeInputNodeSocket
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
+pub enum GeometryNodeCaptureAttributeInputNodeSocketBool {
+    Selection,
+}
+impl<'py> IndexedNodeSocket<'py> for GeometryNodeCaptureAttributeInputNodeSocketBool {
+    type SocketType = NodeSocketBool<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::Selection => 1,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeCaptureAttributeOutputNodeSocketGeometry {
     Geometry,
 }
@@ -79,5 +91,19 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeCaptureAttributeOutputNodeSocke
         }
     }
 }
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum GeometryNodeCaptureAttributeOutputNodeSocketBool {
+    Selection,
+}
+impl<'py> IndexedNodeSocket<'py> for GeometryNodeCaptureAttributeOutputNodeSocketBool {
+    type SocketType = NodeSocketBool<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::Selection => 1,
+        }
+    }
+}
 impl<'py> HasInputSocket<'py, GeometryNodeCaptureAttributeInputNodeSocketGeometry> for GeometryNodeCaptureAttribute<'py> {}
+impl<'py> HasInputSocket<'py, GeometryNodeCaptureAttributeInputNodeSocketBool> for GeometryNodeCaptureAttribute<'py> {}
 impl<'py> HasOutputSocket<'py, GeometryNodeCaptureAttributeOutputNodeSocketGeometry> for GeometryNodeCaptureAttribute<'py> {}
+impl<'py> HasOutputSocket<'py, GeometryNodeCaptureAttributeOutputNodeSocketBool> for GeometryNodeCaptureAttribute<'py> {}

@@ -272,15 +272,6 @@ impl<'py> SceneEEVEE<'py> {
     pub fn set_fast_gi_thickness_near(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "fast_gi_thickness_near"), v)
     }
-    /// Angular thickness of the surfaces when computing fast GI and ambient occlusion. Reduces energy loss and missing occlusion of far geometry..
-    pub fn get_fast_gi_thickness_far(&self) -> PyResult<f32> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "fast_gi_thickness_far"))?;
-        x.extract()
-    }
-    /// Angular thickness of the surfaces when computing fast GI and ambient occlusion. Reduces energy loss and missing occlusion of far geometry..
-    pub fn set_fast_gi_thickness_far(&self, v: f32) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "fast_gi_thickness_far"), v)
-    }
     /// Precision of the fast GI ray marching.
     pub fn get_fast_gi_quality(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "fast_gi_quality"))?;

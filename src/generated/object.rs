@@ -18,6 +18,7 @@ use super::*;
 pub enum GetObjectTarget {
     BoundBox(Vec<[[f32; 3]; 8]>),
     ParentVertices(Vec<[i32; 3]>),
+    ParentBoneHeadTailFactor(Vec<f32>),
     UseParentFinalIndices(Vec<bool>),
     UseCameraLockParent(Vec<bool>),
     ActiveMaterialIndex(Vec<i32>),
@@ -67,6 +68,7 @@ pub enum GetObjectTarget {
     VisibleShadow(Vec<bool>),
     IsHoldout(Vec<bool>),
     IsShadowCatcher(Vec<bool>),
+    VisibleRaycast(Vec<bool>),
     UseInstanceVerticesRotation(Vec<bool>),
     UseInstanceFacesScale(Vec<bool>),
     InstanceFacesScale(Vec<f32>),
@@ -96,6 +98,7 @@ pub enum GetObjectTarget {
 }
 pub enum SetObjectTarget {
     ParentVertices(Vec<[i32; 3]>),
+    ParentBoneHeadTailFactor(Vec<f32>),
     UseParentFinalIndices(Vec<bool>),
     UseCameraLockParent(Vec<bool>),
     ActiveMaterialIndex(Vec<i32>),
@@ -145,6 +148,7 @@ pub enum SetObjectTarget {
     VisibleShadow(Vec<bool>),
     IsHoldout(Vec<bool>),
     IsShadowCatcher(Vec<bool>),
+    VisibleRaycast(Vec<bool>),
     UseInstanceVerticesRotation(Vec<bool>),
     UseInstanceFacesScale(Vec<bool>),
     InstanceFacesScale(Vec<f32>),
@@ -177,6 +181,7 @@ impl BpyPropCollectionTarget for GetObjectTarget {
         match self {
             Self::BoundBox(_) => "bound_box".into(),
             Self::ParentVertices(_) => "parent_vertices".into(),
+            Self::ParentBoneHeadTailFactor(_) => "parent_bone_head_tail_factor".into(),
             Self::UseParentFinalIndices(_) => "use_parent_final_indices".into(),
             Self::UseCameraLockParent(_) => "use_camera_lock_parent".into(),
             Self::ActiveMaterialIndex(_) => "active_material_index".into(),
@@ -226,6 +231,7 @@ impl BpyPropCollectionTarget for GetObjectTarget {
             Self::VisibleShadow(_) => "visible_shadow".into(),
             Self::IsHoldout(_) => "is_holdout".into(),
             Self::IsShadowCatcher(_) => "is_shadow_catcher".into(),
+            Self::VisibleRaycast(_) => "visible_raycast".into(),
             Self::UseInstanceVerticesRotation(_) => "use_instance_vertices_rotation".into(),
             Self::UseInstanceFacesScale(_) => "use_instance_faces_scale".into(),
             Self::InstanceFacesScale(_) => "instance_faces_scale".into(),
@@ -258,6 +264,7 @@ impl BpyPropCollectionTarget for GetObjectTarget {
         match self {
             Self::BoundBox(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
             Self::ParentVertices(v) => TargetValues::U32(v.as_slice().as_flattened()),
+            Self::ParentBoneHeadTailFactor(v) => TargetValues::F32(v.as_slice()),
             Self::UseParentFinalIndices(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCameraLockParent(v) => TargetValues::Bool(v.as_slice()),
             Self::ActiveMaterialIndex(v) => TargetValues::U32(v.as_slice()),
@@ -307,6 +314,7 @@ impl BpyPropCollectionTarget for GetObjectTarget {
             Self::VisibleShadow(v) => TargetValues::Bool(v.as_slice()),
             Self::IsHoldout(v) => TargetValues::Bool(v.as_slice()),
             Self::IsShadowCatcher(v) => TargetValues::Bool(v.as_slice()),
+            Self::VisibleRaycast(v) => TargetValues::Bool(v.as_slice()),
             Self::UseInstanceVerticesRotation(v) => TargetValues::Bool(v.as_slice()),
             Self::UseInstanceFacesScale(v) => TargetValues::Bool(v.as_slice()),
             Self::InstanceFacesScale(v) => TargetValues::F32(v.as_slice()),
@@ -339,6 +347,7 @@ impl BpyPropCollectionTarget for GetObjectTarget {
         match self {
             Self::BoundBox(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
             Self::ParentVertices(v) => TargetValuesMut::U32(v.as_mut_slice().as_flattened_mut()),
+            Self::ParentBoneHeadTailFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::UseParentFinalIndices(_) => TargetValuesMut::Staged,
             Self::UseCameraLockParent(_) => TargetValuesMut::Staged,
             Self::ActiveMaterialIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
@@ -388,6 +397,7 @@ impl BpyPropCollectionTarget for GetObjectTarget {
             Self::VisibleShadow(_) => TargetValuesMut::Staged,
             Self::IsHoldout(_) => TargetValuesMut::Staged,
             Self::IsShadowCatcher(_) => TargetValuesMut::Staged,
+            Self::VisibleRaycast(_) => TargetValuesMut::Staged,
             Self::UseInstanceVerticesRotation(_) => TargetValuesMut::Staged,
             Self::UseInstanceFacesScale(_) => TargetValuesMut::Staged,
             Self::InstanceFacesScale(v) => TargetValuesMut::F32(v.as_mut_slice()),
@@ -431,6 +441,13 @@ impl BpyPropCollectionTarget for GetObjectTarget {
                     return Err(PyValueError::new_err("GetObjectTarget::ParentVertices: wrong value kind"));
                 };
                 *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
+                Ok(())
+            },
+            Self::ParentBoneHeadTailFactor(v) => {
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::ParentBoneHeadTailFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseParentFinalIndices(v) => {
@@ -780,6 +797,13 @@ impl BpyPropCollectionTarget for GetObjectTarget {
                 *v = raw;
                 Ok(())
             },
+            Self::VisibleRaycast(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetObjectTarget::VisibleRaycast: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
             Self::UseInstanceVerticesRotation(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetObjectTarget::UseInstanceVerticesRotation: wrong value kind"));
@@ -969,6 +993,7 @@ impl BpyPropCollectionTarget for SetObjectTarget {
     fn attribute_name(&self) -> String {
         match self {
             Self::ParentVertices(_) => "parent_vertices".into(),
+            Self::ParentBoneHeadTailFactor(_) => "parent_bone_head_tail_factor".into(),
             Self::UseParentFinalIndices(_) => "use_parent_final_indices".into(),
             Self::UseCameraLockParent(_) => "use_camera_lock_parent".into(),
             Self::ActiveMaterialIndex(_) => "active_material_index".into(),
@@ -1018,6 +1043,7 @@ impl BpyPropCollectionTarget for SetObjectTarget {
             Self::VisibleShadow(_) => "visible_shadow".into(),
             Self::IsHoldout(_) => "is_holdout".into(),
             Self::IsShadowCatcher(_) => "is_shadow_catcher".into(),
+            Self::VisibleRaycast(_) => "visible_raycast".into(),
             Self::UseInstanceVerticesRotation(_) => "use_instance_vertices_rotation".into(),
             Self::UseInstanceFacesScale(_) => "use_instance_faces_scale".into(),
             Self::InstanceFacesScale(_) => "instance_faces_scale".into(),
@@ -1045,6 +1071,7 @@ impl BpyPropCollectionTarget for SetObjectTarget {
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::ParentVertices(v) => TargetValues::U32(v.as_slice().as_flattened()),
+            Self::ParentBoneHeadTailFactor(v) => TargetValues::F32(v.as_slice()),
             Self::UseParentFinalIndices(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCameraLockParent(v) => TargetValues::Bool(v.as_slice()),
             Self::ActiveMaterialIndex(v) => TargetValues::U32(v.as_slice()),
@@ -1094,6 +1121,7 @@ impl BpyPropCollectionTarget for SetObjectTarget {
             Self::VisibleShadow(v) => TargetValues::Bool(v.as_slice()),
             Self::IsHoldout(v) => TargetValues::Bool(v.as_slice()),
             Self::IsShadowCatcher(v) => TargetValues::Bool(v.as_slice()),
+            Self::VisibleRaycast(v) => TargetValues::Bool(v.as_slice()),
             Self::UseInstanceVerticesRotation(v) => TargetValues::Bool(v.as_slice()),
             Self::UseInstanceFacesScale(v) => TargetValues::Bool(v.as_slice()),
             Self::InstanceFacesScale(v) => TargetValues::F32(v.as_slice()),
@@ -1121,6 +1149,7 @@ impl BpyPropCollectionTarget for SetObjectTarget {
     fn values_mut(&mut self) -> TargetValuesMut<'_> {
         match self {
             Self::ParentVertices(v) => TargetValuesMut::U32(v.as_mut_slice().as_flattened_mut()),
+            Self::ParentBoneHeadTailFactor(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::UseParentFinalIndices(_) => TargetValuesMut::Staged,
             Self::UseCameraLockParent(_) => TargetValuesMut::Staged,
             Self::ActiveMaterialIndex(v) => TargetValuesMut::U32(v.as_mut_slice()),
@@ -1170,6 +1199,7 @@ impl BpyPropCollectionTarget for SetObjectTarget {
             Self::VisibleShadow(_) => TargetValuesMut::Staged,
             Self::IsHoldout(_) => TargetValuesMut::Staged,
             Self::IsShadowCatcher(_) => TargetValuesMut::Staged,
+            Self::VisibleRaycast(_) => TargetValuesMut::Staged,
             Self::UseInstanceVerticesRotation(_) => TargetValuesMut::Staged,
             Self::UseInstanceFacesScale(_) => TargetValuesMut::Staged,
             Self::InstanceFacesScale(v) => TargetValuesMut::F32(v.as_mut_slice()),
@@ -1201,6 +1231,13 @@ impl BpyPropCollectionTarget for SetObjectTarget {
                     return Err(PyValueError::new_err("SetObjectTarget::ParentVertices: wrong value kind"));
                 };
                 *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
+                Ok(())
+            },
+            Self::ParentBoneHeadTailFactor(v) => {
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::ParentBoneHeadTailFactor: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
             Self::UseParentFinalIndices(v) => {
@@ -1550,6 +1587,13 @@ impl BpyPropCollectionTarget for SetObjectTarget {
                 *v = raw;
                 Ok(())
             },
+            Self::VisibleRaycast(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetObjectTarget::VisibleRaycast: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
             Self::UseInstanceVerticesRotation(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("SetObjectTarget::UseInstanceVerticesRotation: wrong value kind"));
@@ -1792,6 +1836,15 @@ impl<'py> Object<'py> {
     /// Name of parent bone in case of a bone parenting relation.
     pub fn set_parent_bone(&self, v: &str) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "parent_bone"), v)
+    }
+    /// Position along the length of bone.
+    pub fn get_parent_bone_head_tail_factor(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "parent_bone_head_tail_factor"))?;
+        x.extract()
+    }
+    /// Position along the length of bone.
+    pub fn set_parent_bone_head_tail_factor(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "parent_bone_head_tail_factor"), v)
     }
     /// Use the final evaluated indices rather than the original mesh indices.
     pub fn get_use_parent_final_indices(&self) -> PyResult<bool> {
@@ -2374,6 +2427,15 @@ impl<'py> Object<'py> {
     /// Only render shadows and reflections on this object, for compositing renders into real footage. Objects with this setting are considered to already exist in the footage, objects without it are synthetic objects being composited into it..
     pub fn set_is_shadow_catcher(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "is_shadow_catcher"), v)
+    }
+    /// Object visibility to raycast rays. Implicitly false for Blended materials..
+    pub fn get_visible_raycast(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "visible_raycast"))?;
+        x.extract()
+    }
+    /// Object visibility to raycast rays. Implicitly false for Blended materials..
+    pub fn set_visible_raycast(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "visible_raycast"), v)
     }
     /// If not None, object instancing method to use.
     pub fn get_instance_type(&self) -> PyResult<ObjectInstanceType> {

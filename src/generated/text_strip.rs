@@ -44,6 +44,33 @@ impl<'py> TextStrip<'py> {
     pub fn set_font_size(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "font_size"), v)
     }
+    /// Distance between lines of text in proportion to text size.
+    pub fn get_space_line(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "space_line"))?;
+        x.extract()
+    }
+    /// Distance between lines of text in proportion to text size.
+    pub fn set_space_line(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "space_line"), v)
+    }
+    /// Distance between lines of text in pixels.
+    pub fn get_abs_space_line(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "abs_space_line"))?;
+        x.extract()
+    }
+    /// Distance between lines of text in pixels.
+    pub fn set_abs_space_line(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "abs_space_line"), v)
+    }
+    /// Define spacing using pixel values instead of relative scaling based on font size.
+    pub fn get_use_absolute_line_spacing(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_absolute_line_spacing"))?;
+        x.extract()
+    }
+    /// Define spacing using pixel values instead of relative scaling based on font size.
+    pub fn set_use_absolute_line_spacing(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_absolute_line_spacing"), v)
+    }
     /// Text color.
     pub fn get_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr(intern!(self.bound().py(), "color"))?;
@@ -218,5 +245,13 @@ impl<'py> TextStrip<'py> {
     /// Display text as italic.
     pub fn set_use_italic(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_italic"), v)
+    }
+    /// Textbox state in the UI.
+    pub fn get_textbox_state(&self) -> PyResult<TextboxState<'py>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "textbox_state"))?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.textbox_state: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
+        x.extract()
     }
 }

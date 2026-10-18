@@ -197,14 +197,122 @@ impl<'py> MaterialGPencilStyle<'py> {
     pub fn set_alignment_mode(&self, v: MaterialGPencilStyleAlignmentMode) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "alignment_mode"), v)
     }
-    /// Additional rotation applied to dots and square texture of strokes. Only applies in texture shading mode..
+    /// Additional rotation applied to dots and square texture of strokes.
     pub fn get_alignment_rotation(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "alignment_rotation"))?;
         x.extract()
     }
-    /// Additional rotation applied to dots and square texture of strokes. Only applies in texture shading mode..
+    /// Additional rotation applied to dots and square texture of strokes.
     pub fn set_alignment_rotation(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "alignment_rotation"), v)
+    }
+    /// Defines how Dots or Squares are placed along strokes.
+    pub fn get_placement_mode(&self) -> PyResult<MaterialGPencilStylePlacementMode> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "placement_mode"))?;
+        x.extract()
+    }
+    /// Defines how Dots or Squares are placed along strokes.
+    pub fn set_placement_mode(&self, v: MaterialGPencilStylePlacementMode) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "placement_mode"), v)
+    }
+    /// Number of dots placed per segment.
+    pub fn get_placement_count(&self) -> PyResult<i32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "placement_count"))?;
+        x.extract()
+    }
+    /// Number of dots placed per segment.
+    pub fn set_placement_count(&self, v: i32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "placement_count"), v)
+    }
+    /// Spacing between dots as a percentage of the diameter.
+    pub fn get_placement_radius_spacing(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "placement_radius_spacing"))?;
+        x.extract()
+    }
+    /// Spacing between dots as a percentage of the diameter.
+    pub fn set_placement_radius_spacing(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "placement_radius_spacing"), v)
+    }
+    /// Density of dots along the stroke.
+    pub fn get_placement_density(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "placement_density"))?;
+        x.extract()
+    }
+    /// Density of dots along the stroke.
+    pub fn set_placement_density(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "placement_density"), v)
+    }
+    /// Use material randomization.
+    pub fn get_use_randomization(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_randomization"))?;
+        x.extract()
+    }
+    /// Use material randomization.
+    pub fn set_use_randomization(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_randomization"), v)
+    }
+    /// Randomize the size.
+    pub fn get_random_size_factor(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "random_size_factor"))?;
+        x.extract()
+    }
+    /// Randomize the size.
+    pub fn set_random_size_factor(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "random_size_factor"), v)
+    }
+    /// Randomize strength.
+    pub fn get_random_strength_factor(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "random_strength_factor"))?;
+        x.extract()
+    }
+    /// Randomize strength.
+    pub fn set_random_strength_factor(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "random_strength_factor"), v)
+    }
+    /// Randomize texture rotation.
+    pub fn get_random_rotation_factor(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "random_rotation_factor"))?;
+        x.extract()
+    }
+    /// Randomize texture rotation.
+    pub fn set_random_rotation_factor(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "random_rotation_factor"), v)
+    }
+    /// Randomize color hue.
+    pub fn get_random_hue_factor(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "random_hue_factor"))?;
+        x.extract()
+    }
+    /// Randomize color hue.
+    pub fn set_random_hue_factor(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "random_hue_factor"), v)
+    }
+    /// Randomize color saturation.
+    pub fn get_random_saturation_factor(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "random_saturation_factor"))?;
+        x.extract()
+    }
+    /// Randomize color saturation.
+    pub fn set_random_saturation_factor(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "random_saturation_factor"), v)
+    }
+    /// Randomize color value.
+    pub fn get_random_value_factor(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "random_value_factor"))?;
+        x.extract()
+    }
+    /// Randomize color value.
+    pub fn set_random_value_factor(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "random_value_factor"), v)
+    }
+    /// Scale the noise frequency.
+    pub fn get_random_noise_scale(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "random_noise_scale"))?;
+        x.extract()
+    }
+    /// Scale the noise frequency.
+    pub fn set_random_noise_scale(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "random_noise_scale"), v)
     }
     /// Index number for the "Color Index" pass.
     pub fn get_pass_index(&self) -> PyResult<i32> {

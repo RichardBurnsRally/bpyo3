@@ -18,6 +18,7 @@ use super::*;
 pub enum GetUserAssetLibraryTarget {
     Enabled(Vec<bool>),
     UseRelativePath(Vec<bool>),
+    UseRemoteUrl(Vec<bool>),
 }
 pub enum SetUserAssetLibraryTarget {
     Enabled(Vec<bool>),
@@ -32,18 +33,21 @@ impl BpyPropCollectionTarget for GetUserAssetLibraryTarget {
         match self {
             Self::Enabled(_) => "enabled".into(),
             Self::UseRelativePath(_) => "use_relative_path".into(),
+            Self::UseRemoteUrl(_) => "use_remote_url".into(),
         }
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::Enabled(v) => TargetValues::Bool(v.as_slice()),
             Self::UseRelativePath(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseRemoteUrl(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn values_mut(&mut self) -> TargetValuesMut<'_> {
         match self {
             Self::Enabled(_) => TargetValuesMut::Staged,
             Self::UseRelativePath(_) => TargetValuesMut::Staged,
+            Self::UseRemoteUrl(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -58,6 +62,13 @@ impl BpyPropCollectionTarget for GetUserAssetLibraryTarget {
             Self::UseRelativePath(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetUserAssetLibraryTarget::UseRelativePath: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::UseRemoteUrl(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetUserAssetLibraryTarget::UseRemoteUrl: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
@@ -136,13 +147,22 @@ impl<'py> UserAssetLibrary<'py> {
     pub fn set_enabled(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "enabled"), v)
     }
+    /// Remote URL to the asset library.
+    pub fn get_remote_url(&self) -> PyResult<String> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "remote_url"))?;
+        x.extract()
+    }
+    /// Remote URL to the asset library.
+    pub fn set_remote_url(&self, v: &str) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "remote_url"), v)
+    }
     /// Determine how the asset will be imported, unless overridden by the Asset Browser.
-    pub fn get_import_method(&self) -> PyResult<UserAssetLibraryImportMethod> {
+    pub fn get_import_method(&self) -> PyResult<AssetImportMethodItems> {
         let x = self.bound().getattr(intern!(self.bound().py(), "import_method"))?;
         x.extract()
     }
     /// Determine how the asset will be imported, unless overridden by the Asset Browser.
-    pub fn set_import_method(&self, v: UserAssetLibraryImportMethod) -> PyResult<()> {
+    pub fn set_import_method(&self, v: AssetImportMethodItems) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "import_method"), v)
     }
     /// Use relative path when linking assets from this asset library.
@@ -153,5 +173,10 @@ impl<'py> UserAssetLibrary<'py> {
     /// Use relative path when linking assets from this asset library.
     pub fn set_use_relative_path(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_relative_path"), v)
+    }
+    /// Synchronize the asset library with a remote URL.
+    pub fn get_use_remote_url(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_remote_url"))?;
+        x.extract()
     }
 }

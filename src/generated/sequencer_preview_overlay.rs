@@ -37,6 +37,87 @@ impl<'py> SequencerPreviewOverlay<'py> {
     pub fn set_show_safe_center(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_safe_center"), v)
     }
+    /// Display center composition guide.
+    pub fn get_show_composition_center(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_composition_center"))?;
+        x.extract()
+    }
+    /// Display center composition guide.
+    pub fn set_show_composition_center(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_composition_center"), v)
+    }
+    /// Display diagonal center composition guide.
+    pub fn get_show_composition_center_diagonal(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_composition_center_diagonal"))?;
+        x.extract()
+    }
+    /// Display diagonal center composition guide.
+    pub fn set_show_composition_center_diagonal(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_composition_center_diagonal"), v)
+    }
+    /// Display rule of thirds composition guide.
+    pub fn get_show_composition_thirds(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_composition_thirds"))?;
+        x.extract()
+    }
+    /// Display rule of thirds composition guide.
+    pub fn set_show_composition_thirds(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_composition_thirds"), v)
+    }
+    /// Display golden ratio composition guide.
+    pub fn get_show_composition_golden(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_composition_golden"))?;
+        x.extract()
+    }
+    /// Display golden ratio composition guide.
+    pub fn set_show_composition_golden(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_composition_golden"), v)
+    }
+    /// Display golden triangle A composition guide.
+    pub fn get_show_composition_golden_tria_a(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_composition_golden_tria_a"))?;
+        x.extract()
+    }
+    /// Display golden triangle A composition guide.
+    pub fn set_show_composition_golden_tria_a(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_composition_golden_tria_a"), v)
+    }
+    /// Display golden triangle B composition guide.
+    pub fn get_show_composition_golden_tria_b(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_composition_golden_tria_b"))?;
+        x.extract()
+    }
+    /// Display golden triangle B composition guide.
+    pub fn set_show_composition_golden_tria_b(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_composition_golden_tria_b"), v)
+    }
+    /// Display harmony A composition guide.
+    pub fn get_show_composition_harmony_tri_a(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_composition_harmony_tri_a"))?;
+        x.extract()
+    }
+    /// Display harmony A composition guide.
+    pub fn set_show_composition_harmony_tri_a(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_composition_harmony_tri_a"), v)
+    }
+    /// Display harmony B composition guide.
+    pub fn get_show_composition_harmony_tri_b(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_composition_harmony_tri_b"))?;
+        x.extract()
+    }
+    /// Display harmony B composition guide.
+    pub fn set_show_composition_harmony_tri_b(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_composition_harmony_tri_b"), v)
+    }
+    /// Color and alpha for compositional guide overlays.
+    pub fn get_composition_guide_color(&self) -> PyResult<[f32; 4]> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "composition_guide_color"))?;
+        x.extract()
+    }
+    /// Color and alpha for compositional guide overlays.
+    pub fn set_composition_guide_color(&self, v: [f32; 4]) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "composition_guide_color"), v)
+    }
     /// Show metadata of first visible strip.
     pub fn get_show_metadata(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "show_metadata"))?;
@@ -68,5 +149,14 @@ impl<'py> SequencerPreviewOverlay<'py> {
     }
     pub fn set_show_cursor(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_cursor"), v)
+    }
+    /// Display composition guides over the preview.
+    pub fn get_show_composition_guides(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_composition_guides"))?;
+        x.extract()
+    }
+    /// Display composition guides over the preview.
+    pub fn set_show_composition_guides(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_composition_guides"), v)
     }
 }

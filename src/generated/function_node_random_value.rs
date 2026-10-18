@@ -35,20 +35,6 @@ impl<'py> FunctionNodeRandomValue<'py> {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum FunctionNodeRandomValueInputNodeSocketVector {
-    Min,
-    Max,
-}
-impl<'py> IndexedNodeSocket<'py> for FunctionNodeRandomValueInputNodeSocketVector {
-    type SocketType = NodeSocketVector<'py>;
-    fn socket_index(self) -> usize {
-        match self {
-            Self::Min => 0,
-            Self::Max => 1,
-        }
-    }
-}
-#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeRandomValueInputNodeSocketFloat {
     Min,
     Max,
@@ -57,15 +43,13 @@ impl<'py> IndexedNodeSocket<'py> for FunctionNodeRandomValueInputNodeSocketFloat
     type SocketType = NodeSocketFloat<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::Min => 2,
-            Self::Max => 3,
+            Self::Min => 0,
+            Self::Max => 1,
         }
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeRandomValueInputNodeSocketInt {
-    Min,
-    Max,
     ID,
     Seed,
 }
@@ -73,34 +57,8 @@ impl<'py> IndexedNodeSocket<'py> for FunctionNodeRandomValueInputNodeSocketInt {
     type SocketType = NodeSocketInt<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::Min => 4,
-            Self::Max => 5,
-            Self::ID => 7,
-            Self::Seed => 8,
-        }
-    }
-}
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub enum FunctionNodeRandomValueInputNodeSocketFloatFactor {
-    Probability,
-}
-impl<'py> IndexedNodeSocket<'py> for FunctionNodeRandomValueInputNodeSocketFloatFactor {
-    type SocketType = NodeSocketFloatFactor<'py>;
-    fn socket_index(self) -> usize {
-        match self {
-            Self::Probability => 6,
-        }
-    }
-}
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub enum FunctionNodeRandomValueOutputNodeSocketVector {
-    Value,
-}
-impl<'py> IndexedNodeSocket<'py> for FunctionNodeRandomValueOutputNodeSocketVector {
-    type SocketType = NodeSocketVector<'py>;
-    fn socket_index(self) -> usize {
-        match self {
-            Self::Value => 0,
+            Self::ID => 2,
+            Self::Seed => 3,
         }
     }
 }
@@ -112,39 +70,10 @@ impl<'py> IndexedNodeSocket<'py> for FunctionNodeRandomValueOutputNodeSocketFloa
     type SocketType = NodeSocketFloat<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::Value => 1,
+            Self::Value => 0,
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub enum FunctionNodeRandomValueOutputNodeSocketInt {
-    Value,
-}
-impl<'py> IndexedNodeSocket<'py> for FunctionNodeRandomValueOutputNodeSocketInt {
-    type SocketType = NodeSocketInt<'py>;
-    fn socket_index(self) -> usize {
-        match self {
-            Self::Value => 2,
-        }
-    }
-}
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub enum FunctionNodeRandomValueOutputNodeSocketBool {
-    Value,
-}
-impl<'py> IndexedNodeSocket<'py> for FunctionNodeRandomValueOutputNodeSocketBool {
-    type SocketType = NodeSocketBool<'py>;
-    fn socket_index(self) -> usize {
-        match self {
-            Self::Value => 3,
-        }
-    }
-}
-impl<'py> HasInputSocket<'py, FunctionNodeRandomValueInputNodeSocketVector> for FunctionNodeRandomValue<'py> {}
 impl<'py> HasInputSocket<'py, FunctionNodeRandomValueInputNodeSocketFloat> for FunctionNodeRandomValue<'py> {}
 impl<'py> HasInputSocket<'py, FunctionNodeRandomValueInputNodeSocketInt> for FunctionNodeRandomValue<'py> {}
-impl<'py> HasInputSocket<'py, FunctionNodeRandomValueInputNodeSocketFloatFactor> for FunctionNodeRandomValue<'py> {}
-impl<'py> HasOutputSocket<'py, FunctionNodeRandomValueOutputNodeSocketVector> for FunctionNodeRandomValue<'py> {}
 impl<'py> HasOutputSocket<'py, FunctionNodeRandomValueOutputNodeSocketFloat> for FunctionNodeRandomValue<'py> {}
-impl<'py> HasOutputSocket<'py, FunctionNodeRandomValueOutputNodeSocketInt> for FunctionNodeRandomValue<'py> {}
-impl<'py> HasOutputSocket<'py, FunctionNodeRandomValueOutputNodeSocketBool> for FunctionNodeRandomValue<'py> {}

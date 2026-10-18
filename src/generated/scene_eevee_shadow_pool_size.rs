@@ -24,6 +24,8 @@ pub enum SceneEEVEEShadowPoolSize {
     N256,
     N512,
     N1024,
+    N1536,
+    N2048,
 }
 impl SceneEEVEEShadowPoolSize {
     /// The python identifier for this enum value.
@@ -36,6 +38,8 @@ impl SceneEEVEEShadowPoolSize {
             Self::N256 => "256",
             Self::N512 => "512",
             Self::N1024 => "1024",
+            Self::N1536 => "1536",
+            Self::N2048 => "2048",
         }
     }
 }
@@ -55,6 +59,8 @@ impl std::str::FromStr for SceneEEVEEShadowPoolSize {
             "256" => Ok(Self::N256),
             "512" => Ok(Self::N512),
             "1024" => Ok(Self::N1024),
+            "1536" => Ok(Self::N1536),
+            "2048" => Ok(Self::N2048),
             _ => Err(PyValueError::new_err(format!("invalid SceneEEVEEShadowPoolSize: '{s}'"))),
         }
     }

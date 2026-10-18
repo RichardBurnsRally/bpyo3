@@ -35,4 +35,22 @@ impl<'py> ColorStrip<'py> {
     pub fn set_color(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "color"), v)
     }
+    /// Width of the color strip in pixels.
+    pub fn get_width(&self) -> PyResult<i32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "width"))?;
+        x.extract()
+    }
+    /// Width of the color strip in pixels.
+    pub fn set_width(&self, v: i32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "width"), v)
+    }
+    /// Height of the color strip in pixels.
+    pub fn get_height(&self) -> PyResult<i32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "height"))?;
+        x.extract()
+    }
+    /// Height of the color strip in pixels.
+    pub fn set_height(&self, v: i32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "height"), v)
+    }
 }

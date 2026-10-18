@@ -129,4 +129,14 @@ impl<'py> IDOverrideLibraryPropertyOperation<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "subitem_local_index"))?;
         x.extract()
     }
+    /// UI label to display in dedicated view of the Outliner, in place of the actual UI widget to edit the value.
+    pub fn get_label(&self) -> PyResult<String> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "label"))?;
+        x.extract()
+    }
+    /// UI tooltip to display in dedicated view of the Outliner, when the label itself cannot provide all required information.
+    pub fn get_tooltip(&self) -> PyResult<String> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "tooltip"))?;
+        x.extract()
+    }
 }

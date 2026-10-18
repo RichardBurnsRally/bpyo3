@@ -232,12 +232,12 @@ impl<'py> MovieClip<'py> {
         }
         x.extract()
     }
-    /// Use a preview proxy and/or timecode index for this clip.
+    /// Use a preview proxy for this clip.
     pub fn get_use_proxy(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_proxy"))?;
         x.extract()
     }
-    /// Use a preview proxy and/or timecode index for this clip.
+    /// Use a preview proxy for this clip.
     pub fn set_use_proxy(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_proxy"), v)
     }

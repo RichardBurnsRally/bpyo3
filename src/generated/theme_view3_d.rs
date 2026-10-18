@@ -42,6 +42,15 @@ impl<'py> ThemeView3D<'py> {
     pub fn set_grid_major(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "grid_major"), v)
     }
+    /// Brightness of the grid axis lines.
+    pub fn get_grid_axis_brightness(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "grid_axis_brightness"))?;
+        x.extract()
+    }
+    /// Brightness of the grid axis lines.
+    pub fn set_grid_axis_brightness(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "grid_axis_brightness"), v)
+    }
     pub fn get_clipping_border_3d(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr(intern!(self.bound().py(), "clipping_border_3d"))?;
         x.extract()

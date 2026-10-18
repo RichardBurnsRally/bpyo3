@@ -40,6 +40,7 @@ pub enum NodeSocketDataTypeItems {
     Text,
     Mask,
     Sound,
+    IntVector,
 }
 impl NodeSocketDataTypeItems {
     /// The python identifier for this enum value.
@@ -68,6 +69,7 @@ impl NodeSocketDataTypeItems {
             Self::Text => "TEXT",
             Self::Mask => "MASK",
             Self::Sound => "SOUND",
+            Self::IntVector => "INT_VECTOR",
         }
     }
 }
@@ -103,6 +105,7 @@ impl std::str::FromStr for NodeSocketDataTypeItems {
             "TEXT" => Ok(Self::Text),
             "MASK" => Ok(Self::Mask),
             "SOUND" => Ok(Self::Sound),
+            "INT_VECTOR" => Ok(Self::IntVector),
             _ => Err(PyValueError::new_err(format!("invalid NodeSocketDataTypeItems: '{s}'"))),
         }
     }

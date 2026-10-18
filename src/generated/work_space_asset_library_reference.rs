@@ -21,8 +21,10 @@ pub enum WorkSpaceAssetLibraryReference {
     All,
     /// Show the assets currently available in this Blender session.
     Local,
-    /// Show the basic building blocks and utilities coming with Blender.
+    /// Show basic building blocks and utilities coming with Blender.
     Essentials,
+    /// Show additional building blocks and utilities available online.
+    OnlineEssentials,
     /// Show assets from the asset libraries configured in the Preferences.
     Custom,
 }
@@ -33,6 +35,7 @@ impl WorkSpaceAssetLibraryReference {
             Self::All => "ALL",
             Self::Local => "LOCAL",
             Self::Essentials => "ESSENTIALS",
+            Self::OnlineEssentials => "ONLINE_ESSENTIALS",
             Self::Custom => "CUSTOM",
         }
     }
@@ -49,6 +52,7 @@ impl std::str::FromStr for WorkSpaceAssetLibraryReference {
             "ALL" => Ok(Self::All),
             "LOCAL" => Ok(Self::Local),
             "ESSENTIALS" => Ok(Self::Essentials),
+            "ONLINE_ESSENTIALS" => Ok(Self::OnlineEssentials),
             "CUSTOM" => Ok(Self::Custom),
             _ => Err(PyValueError::new_err(format!("invalid WorkSpaceAssetLibraryReference: '{s}'"))),
         }

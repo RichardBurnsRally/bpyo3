@@ -87,7 +87,20 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeBoneInfoOutputNodeSocketFloat {
         }
     }
 }
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum GeometryNodeBoneInfoOutputNodeSocketBool {
+    Exists,
+}
+impl<'py> IndexedNodeSocket<'py> for GeometryNodeBoneInfoOutputNodeSocketBool {
+    type SocketType = NodeSocketBool<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::Exists => 5,
+        }
+    }
+}
 impl<'py> HasInputSocket<'py, GeometryNodeBoneInfoInputNodeSocketObject> for GeometryNodeBoneInfo<'py> {}
 impl<'py> HasInputSocket<'py, GeometryNodeBoneInfoInputNodeSocketString> for GeometryNodeBoneInfo<'py> {}
 impl<'py> HasOutputSocket<'py, GeometryNodeBoneInfoOutputNodeSocketMatrix> for GeometryNodeBoneInfo<'py> {}
 impl<'py> HasOutputSocket<'py, GeometryNodeBoneInfoOutputNodeSocketFloat> for GeometryNodeBoneInfo<'py> {}
+impl<'py> HasOutputSocket<'py, GeometryNodeBoneInfoOutputNodeSocketBool> for GeometryNodeBoneInfo<'py> {}

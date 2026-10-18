@@ -40,6 +40,21 @@ pub struct UILayoutGridFlowArgs {
     pub even_rows: Option<bool>,
     pub align: Option<bool>,
 }
+/// Optional arguments for [`UILayout::textbox`].
+#[derive(Default)]
+pub struct UILayoutTextboxArgs<'a> {
+    pub initial_visible_lines: Option<i32>,
+    pub placeholder: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+}
+/// Optional arguments for [`UILayout::textbox_with_state`].
+#[derive(Default)]
+pub struct UILayoutTextboxWithStateArgs<'a> {
+    pub placeholder: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+}
 /// Optional arguments for [`UILayout::prop`].
 #[derive(Default)]
 pub struct UILayoutPropArgs<'a> {
@@ -58,6 +73,7 @@ pub struct UILayoutPropArgs<'a> {
     pub index: Option<i32>,
     pub icon_value: Option<i32>,
     pub invert_checkbox: Option<bool>,
+    pub text_align: Option<UILayoutPropTextAlign>,
 }
 /// Optional arguments for [`UILayout::prop_menu_enum`].
 #[derive(Default)]
@@ -145,6 +161,16 @@ pub struct UILayoutOperatorMenuEnumArgs<'a> {
 /// Optional arguments for [`UILayout::label`].
 #[derive(Default)]
 pub struct UILayoutLabelArgs<'a> {
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+    pub icon: Option<IconItems>,
+    pub icon_value: Option<i32>,
+}
+/// Optional arguments for [`UILayout::link`].
+#[derive(Default)]
+pub struct UILayoutLinkArgs<'a> {
+    pub url: Option<&'a str>,
     pub text: Option<&'a str>,
     pub text_ctxt: Option<&'a str>,
     pub translate: Option<bool>,
@@ -616,6 +642,63 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method(intern!(py, "menu_pie"), args, None)?;
         Ok(result.extract()?)
     }
+    /// Exposes an RNA string property in the layout using a text-box widget with multi-line support. Text-box state will be stored in the current context region..
+    pub fn textbox(
+        &self,
+        data: &AnyType<'py>,
+        property: &str,
+        args: UILayoutTextboxArgs,
+    ) -> PyResult<()>
+    {
+        let py = self.bound().py();
+        let call_args = (
+            data,
+            property,
+        );
+        let kwargs = PyDict::new(py);
+        if let Some(v) = args.initial_visible_lines {
+            kwargs.set_item(intern!(py, "initial_visible_lines"), v)?;
+        }
+        if let Some(v) = args.placeholder {
+            kwargs.set_item(intern!(py, "placeholder"), v)?;
+        }
+        if let Some(v) = args.text_ctxt {
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
+        }
+        if let Some(v) = args.translate {
+            kwargs.set_item(intern!(py, "translate"), v)?;
+        }
+        let result = self.bound().call_method(intern!(py, "textbox"), call_args, Some(&kwargs))?;
+        Ok(())
+    }
+    /// Exposes an RNA string property in the layout using a text-box widget with multi-line support.
+    pub fn textbox_with_state(
+        &self,
+        data: &AnyType<'py>,
+        property: &str,
+        textbox_state: &TextboxState<'py>,
+        args: UILayoutTextboxWithStateArgs,
+    ) -> PyResult<()>
+    {
+        let py = self.bound().py();
+        let call_args = (
+            data,
+            property,
+            textbox_state,
+        );
+        let kwargs = PyDict::new(py);
+        if let Some(v) = args.placeholder {
+            kwargs.set_item(intern!(py, "placeholder"), v)?;
+        }
+        if let Some(v) = args.text_ctxt {
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
+        }
+        if let Some(v) = args.translate {
+            kwargs.set_item(intern!(py, "translate"), v)?;
+        }
+        let result = self.bound().call_method(intern!(py, "textbox_with_state"), call_args, Some(&kwargs))?;
+        Ok(())
+    }
     /// Item. Exposes an RNA item and places it into the layout..
     pub fn prop(
         &self,
@@ -674,6 +757,9 @@ impl<'py> UILayout<'py> {
         }
         if let Some(v) = args.invert_checkbox {
             kwargs.set_item(intern!(py, "invert_checkbox"), v)?;
+        }
+        if let Some(v) = args.text_align {
+            kwargs.set_item(intern!(py, "text_align"), v)?;
         }
         let result = self.bound().call_method(intern!(py, "prop"), call_args, Some(&kwargs))?;
         Ok(())
@@ -1061,6 +1147,37 @@ impl<'py> UILayout<'py> {
             kwargs.set_item(intern!(py, "icon_value"), v)?;
         }
         let result = self.bound().call_method(intern!(py, "label"), call_args, Some(&kwargs))?;
+        Ok(())
+    }
+    /// Item. Displays a url that can be clicked in the layout..
+    pub fn link(
+        &self,
+        args: UILayoutLinkArgs,
+    ) -> PyResult<()>
+    {
+        let py = self.bound().py();
+        let call_args = (
+        );
+        let kwargs = PyDict::new(py);
+        if let Some(v) = args.url {
+            kwargs.set_item(intern!(py, "url"), v)?;
+        }
+        if let Some(v) = args.text {
+            kwargs.set_item(intern!(py, "text"), v)?;
+        }
+        if let Some(v) = args.text_ctxt {
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
+        }
+        if let Some(v) = args.translate {
+            kwargs.set_item(intern!(py, "translate"), v)?;
+        }
+        if let Some(v) = args.icon {
+            kwargs.set_item(intern!(py, "icon"), v)?;
+        }
+        if let Some(v) = args.icon_value {
+            kwargs.set_item(intern!(py, "icon_value"), v)?;
+        }
+        let result = self.bound().call_method(intern!(py, "link"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// menu.
@@ -1585,6 +1702,17 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method(intern!(py, "template_strip_modifiers"), args, None)?;
         Ok(())
     }
+    /// Generates the UI layout for the collection importer.
+    pub fn template_collection_importer(
+        &self,
+    ) -> PyResult<()>
+    {
+        let py = self.bound().py();
+        let args = (
+        );
+        let result = self.bound().call_method(intern!(py, "template_collection_importer"), args, None)?;
+        Ok(())
+    }
     /// Generates the UI layout for collection exporters.
     pub fn template_collection_exporters(
         &self,
@@ -1915,7 +2043,6 @@ impl<'py> UILayout<'py> {
         &self,
         data: &AnyType<'py>,
         property: &str,
-        color: Option<bool>,
     ) -> PyResult<()>
     {
         let py = self.bound().py();
@@ -1923,11 +2050,7 @@ impl<'py> UILayout<'py> {
             data,
             property,
         );
-        let kwargs = PyDict::new(py);
-        if let Some(v) = color {
-            kwargs.set_item(intern!(py, "color"), v)?;
-        }
-        let result = self.bound().call_method(intern!(py, "template_palette"), args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_palette"), args, None)?;
         Ok(())
     }
     /// template_image_layers.

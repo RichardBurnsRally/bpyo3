@@ -177,6 +177,15 @@ impl<'py> PreferencesFilePaths<'py> {
     pub fn set_render_cache_directory(&self, v: &str) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "render_cache_directory"), v)
     }
+    /// The directory for storing tx files generated from image files, for more efficient rendering. Paths may be absolute, or relative to the image file. Leave blank to store tx files in the same directory as image files.
+    pub fn get_texture_cache_directory(&self) -> PyResult<String> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "texture_cache_directory"))?;
+        x.extract()
+    }
+    /// The directory for storing tx files generated from image files, for more efficient rendering. Paths may be absolute, or relative to the image file. Leave blank to store tx files in the same directory as image files.
+    pub fn set_texture_cache_directory(&self, v: &str) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "texture_cache_directory"), v)
+    }
     /// Path to an image editor.
     pub fn get_image_editor(&self) -> PyResult<String> {
         let x = self.bound().getattr(intern!(self.bound().py(), "image_editor"))?;
@@ -239,6 +248,15 @@ impl<'py> PreferencesFilePaths<'py> {
     /// Automatic saving of temporary files in temp directory, uses process ID. Warning: Sculpt and edit mode data won't be saved.
     pub fn set_use_auto_save_temporary_files(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_auto_save_temporary_files"), v)
+    }
+    /// How modified images should be handled when saving the .blend file.
+    pub fn get_save_modified_images(&self) -> PyResult<PreferencesFilePathsSaveModifiedImages> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "save_modified_images"))?;
+        x.extract()
+    }
+    /// How modified images should be handled when saving the .blend file.
+    pub fn set_save_modified_images(&self, v: PreferencesFilePathsSaveModifiedImages) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "save_modified_images"), v)
     }
     /// The time (in minutes) to wait between automatic temporary saves.
     pub fn get_auto_save_time(&self) -> PyResult<i32> {

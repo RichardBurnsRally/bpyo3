@@ -363,6 +363,15 @@ impl<'py> GreasePencilLineartModifier<'py> {
     pub fn set_silhouette_filtering(&self, v: GreasePencilLineartModifierSilhouetteFiltering) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "silhouette_filtering"), v)
     }
+    /// Generate filled strokes instead of only outline.
+    pub fn get_fill_strokes(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "fill_strokes"))?;
+        x.extract()
+    }
+    /// Generate filled strokes instead of only outline.
+    pub fn set_fill_strokes(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "fill_strokes"), v)
+    }
     /// Generate strokes from a range of occlusion levels.
     pub fn get_use_multiple_levels(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_multiple_levels"))?;

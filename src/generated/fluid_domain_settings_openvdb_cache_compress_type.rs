@@ -19,6 +19,8 @@ use super::*;
 pub enum FluidDomainSettingsOpenvdbCacheCompressType {
     /// Effective but slow compression.
     Zip,
+    /// Multithreaded compression, similar in size and quality as 'Zip'.
+    Blosc,
     /// Do not use any compression.
     None,
 }
@@ -27,6 +29,7 @@ impl FluidDomainSettingsOpenvdbCacheCompressType {
     pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Zip => "ZIP",
+            Self::Blosc => "BLOSC",
             Self::None => "NONE",
         }
     }
@@ -41,6 +44,7 @@ impl std::str::FromStr for FluidDomainSettingsOpenvdbCacheCompressType {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
             "ZIP" => Ok(Self::Zip),
+            "BLOSC" => Ok(Self::Blosc),
             "NONE" => Ok(Self::None),
             _ => Err(PyValueError::new_err(format!("invalid FluidDomainSettingsOpenvdbCacheCompressType: '{s}'"))),
         }

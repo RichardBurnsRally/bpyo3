@@ -16,48 +16,44 @@ use crate::traits::*;
 use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
-pub enum PreferencesSystemImageDrawMethod {
-    /// Automatically choose method based on GPU and image.
-    Auto,
-    /// Use CPU for display transform and display image with 2D texture.
-    N2Dtexture,
-    /// Use GLSL shaders for display transform and display image with 2D texture.
-    Glsl,
+pub enum PreferencesViewTimeFormat {
+    /// Time format: 24-hour clock with colon, eg: 23:59.
+    H24,
+    /// Time format: 12-hour clock, eg: 11:59 PM.
+    H12,
 }
-impl PreferencesSystemImageDrawMethod {
+impl PreferencesViewTimeFormat {
     /// The python identifier for this enum value.
     pub fn to_py_name(self) -> &'static str {
         match self {
-            Self::Auto => "AUTO",
-            Self::N2Dtexture => "2DTEXTURE",
-            Self::Glsl => "GLSL",
+            Self::H24 => "H24",
+            Self::H12 => "H12",
         }
     }
 }
-impl std::fmt::Display for PreferencesSystemImageDrawMethod {
+impl std::fmt::Display for PreferencesViewTimeFormat {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.to_py_name())
     }
 }
-impl std::str::FromStr for PreferencesSystemImageDrawMethod {
+impl std::str::FromStr for PreferencesViewTimeFormat {
     type Err = PyErr;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "AUTO" => Ok(Self::Auto),
-            "2DTEXTURE" => Ok(Self::N2Dtexture),
-            "GLSL" => Ok(Self::Glsl),
-            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemImageDrawMethod: '{s}'"))),
+            "H24" => Ok(Self::H24),
+            "H12" => Ok(Self::H12),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesViewTimeFormat: '{s}'"))),
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemImageDrawMethod {
+impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesViewTimeFormat {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
         str.parse()
     }
 }
-impl<'a, 'py> IntoPyObject<'py> for &'a PreferencesSystemImageDrawMethod {
+impl<'a, 'py> IntoPyObject<'py> for &'a PreferencesViewTimeFormat {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;
@@ -65,7 +61,7 @@ impl<'a, 'py> IntoPyObject<'py> for &'a PreferencesSystemImageDrawMethod {
         Ok(PyString::new(py, self.to_py_name()))
     }
 }
-impl<'py> IntoPyObject<'py> for PreferencesSystemImageDrawMethod {
+impl<'py> IntoPyObject<'py> for PreferencesViewTimeFormat {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;

@@ -40,7 +40,6 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeImageCoordinatesInputNodeSock
 pub enum CompositorNodeImageCoordinatesOutputNodeSocketVector2D {
     Uniform,
     Normalized,
-    Pixel,
 }
 impl<'py> IndexedNodeSocket<'py> for CompositorNodeImageCoordinatesOutputNodeSocketVector2D {
     type SocketType = NodeSocketVector2D<'py>;
@@ -48,9 +47,21 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeImageCoordinatesOutputNodeSoc
         match self {
             Self::Uniform => 0,
             Self::Normalized => 1,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum CompositorNodeImageCoordinatesOutputNodeSocketIntVector2D {
+    Pixel,
+}
+impl<'py> IndexedNodeSocket<'py> for CompositorNodeImageCoordinatesOutputNodeSocketIntVector2D {
+    type SocketType = NodeSocketIntVector2D<'py>;
+    fn socket_index(self) -> usize {
+        match self {
             Self::Pixel => 2,
         }
     }
 }
 impl<'py> HasInputSocket<'py, CompositorNodeImageCoordinatesInputNodeSocketColor> for CompositorNodeImageCoordinates<'py> {}
 impl<'py> HasOutputSocket<'py, CompositorNodeImageCoordinatesOutputNodeSocketVector2D> for CompositorNodeImageCoordinates<'py> {}
+impl<'py> HasOutputSocket<'py, CompositorNodeImageCoordinatesOutputNodeSocketIntVector2D> for CompositorNodeImageCoordinates<'py> {}

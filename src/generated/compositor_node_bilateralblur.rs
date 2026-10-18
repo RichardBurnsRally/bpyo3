@@ -39,11 +39,11 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeBilateralblurInputNodeSocketC
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum CompositorNodeBilateralblurInputNodeSocketInt {
+pub enum CompositorNodeBilateralblurInputNodeSocketIntPixel {
     Size,
 }
-impl<'py> IndexedNodeSocket<'py> for CompositorNodeBilateralblurInputNodeSocketInt {
-    type SocketType = NodeSocketInt<'py>;
+impl<'py> IndexedNodeSocket<'py> for CompositorNodeBilateralblurInputNodeSocketIntPixel {
+    type SocketType = NodeSocketIntPixel<'py>;
     fn socket_index(self) -> usize {
         match self {
             Self::Size => 2,
@@ -75,6 +75,6 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeBilateralblurOutputNodeSocket
     }
 }
 impl<'py> HasInputSocket<'py, CompositorNodeBilateralblurInputNodeSocketColor> for CompositorNodeBilateralblur<'py> {}
-impl<'py> HasInputSocket<'py, CompositorNodeBilateralblurInputNodeSocketInt> for CompositorNodeBilateralblur<'py> {}
+impl<'py> HasInputSocket<'py, CompositorNodeBilateralblurInputNodeSocketIntPixel> for CompositorNodeBilateralblur<'py> {}
 impl<'py> HasInputSocket<'py, CompositorNodeBilateralblurInputNodeSocketFloat> for CompositorNodeBilateralblur<'py> {}
 impl<'py> HasOutputSocket<'py, CompositorNodeBilateralblurOutputNodeSocketColor> for CompositorNodeBilateralblur<'py> {}

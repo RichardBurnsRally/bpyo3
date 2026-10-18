@@ -58,8 +58,17 @@ bpy_struct!(
 );
 impl<'py> AnnotationStroke<'py> {
     /// Stroke data points.
-    pub fn get_points(&self) -> PyResult<BpyPropCollection<'py, AnnotationStrokePoint<'py>>> {
+    pub fn get_points(&self) -> PyResult<AnnotationStrokePoints<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "points"))?;
         x.extract()
+    }
+    /// Coordinate space that stroke is in.
+    pub fn get_display_mode(&self) -> PyResult<AnnotationStrokeDisplayMode> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "display_mode"))?;
+        x.extract()
+    }
+    /// Coordinate space that stroke is in.
+    pub fn set_display_mode(&self, v: AnnotationStrokeDisplayMode) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "display_mode"), v)
     }
 }

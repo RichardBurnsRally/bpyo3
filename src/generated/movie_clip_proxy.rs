@@ -92,15 +92,6 @@ impl<'py> MovieClipProxy<'py> {
     pub fn set_build_undistorted_100(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "build_undistorted_100"), v)
     }
-    /// Build record run time code index.
-    pub fn get_build_record_run(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "build_record_run"))?;
-        x.extract()
-    }
-    /// Build record run time code index.
-    pub fn set_build_record_run(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "build_record_run"), v)
-    }
     /// JPEG quality of proxy images.
     pub fn get_quality(&self) -> PyResult<i32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "quality"))?;
@@ -109,13 +100,6 @@ impl<'py> MovieClipProxy<'py> {
     /// JPEG quality of proxy images.
     pub fn set_quality(&self, v: i32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "quality"), v)
-    }
-    pub fn get_timecode(&self) -> PyResult<MovieClipProxyTimecode> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "timecode"))?;
-        x.extract()
-    }
-    pub fn set_timecode(&self, v: MovieClipProxyTimecode) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "timecode"), v)
     }
     /// Location to store the proxy files.
     pub fn get_directory(&self) -> PyResult<String> {

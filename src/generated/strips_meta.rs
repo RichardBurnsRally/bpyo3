@@ -109,6 +109,7 @@ impl<'py> StripsMeta<'py> {
         channel: i32,
         frame_start: i32,
         fit_method: Option<StripScaleMethodItems>,
+        stream: Option<i32>,
     ) -> PyResult<SomeStrip<'py>>
     {
         let py = self.bound().py();
@@ -122,6 +123,9 @@ impl<'py> StripsMeta<'py> {
         if let Some(v) = fit_method {
             kwargs.set_item(intern!(py, "fit_method"), v)?;
         }
+        if let Some(v) = stream {
+            kwargs.set_item(intern!(py, "stream"), v)?;
+        }
         let result = self.bound().call_method(intern!(py, "new_movie"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
@@ -132,6 +136,7 @@ impl<'py> StripsMeta<'py> {
         filepath: &str,
         channel: i32,
         frame_start: i32,
+        stream: Option<i32>,
     ) -> PyResult<SomeStrip<'py>>
     {
         let py = self.bound().py();
@@ -141,7 +146,11 @@ impl<'py> StripsMeta<'py> {
             channel,
             frame_start,
         );
-        let result = self.bound().call_method(intern!(py, "new_sound"), args, None)?;
+        let kwargs = PyDict::new(py);
+        if let Some(v) = stream {
+            kwargs.set_item(intern!(py, "stream"), v)?;
+        }
+        let result = self.bound().call_method(intern!(py, "new_sound"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
     /// Add a new meta strip.

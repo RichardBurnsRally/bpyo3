@@ -110,7 +110,7 @@ bpy_struct!(
 );
 impl<'py> AnnotationFrame<'py> {
     /// Freehand curves defining the sketch on this frame.
-    pub fn get_strokes(&self) -> PyResult<BpyPropCollection<'py, AnnotationStroke<'py>>> {
+    pub fn get_strokes(&self) -> PyResult<AnnotationStrokes<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "strokes"))?;
         x.extract()
     }

@@ -23,6 +23,8 @@ pub enum ShaderNodeSubsurfaceScatteringFalloff {
     RandomWalk,
     /// Volumetric approximation to physically based volume scattering, with scattering radius automatically adjusted to match color textures. Designed for skin shading..
     RandomWalkSkin,
+    /// Volumetric approximation to physically based volume scattering, using the scattering radius as specified.
+    RandomWalkLegacy,
 }
 impl ShaderNodeSubsurfaceScatteringFalloff {
     /// The python identifier for this enum value.
@@ -31,6 +33,7 @@ impl ShaderNodeSubsurfaceScatteringFalloff {
             Self::Burley => "BURLEY",
             Self::RandomWalk => "RANDOM_WALK",
             Self::RandomWalkSkin => "RANDOM_WALK_SKIN",
+            Self::RandomWalkLegacy => "RANDOM_WALK_LEGACY",
         }
     }
 }
@@ -46,6 +49,7 @@ impl std::str::FromStr for ShaderNodeSubsurfaceScatteringFalloff {
             "BURLEY" => Ok(Self::Burley),
             "RANDOM_WALK" => Ok(Self::RandomWalk),
             "RANDOM_WALK_SKIN" => Ok(Self::RandomWalkSkin),
+            "RANDOM_WALK_LEGACY" => Ok(Self::RandomWalkLegacy),
             _ => Err(PyValueError::new_err(format!("invalid ShaderNodeSubsurfaceScatteringFalloff: '{s}'"))),
         }
     }

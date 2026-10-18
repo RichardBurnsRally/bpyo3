@@ -36,6 +36,15 @@ impl<'py> FileAssetSelectParams<'py> {
     pub fn set_catalog_id(&self, v: &str) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "catalog_id"), v)
     }
+    /// Which assets to show based on catalog filter.
+    pub fn get_asset_catalog_visibility(&self) -> PyResult<FileAssetSelectParamsAssetCatalogVisibility> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "asset_catalog_visibility"))?;
+        x.extract()
+    }
+    /// Which assets to show based on catalog filter.
+    pub fn set_asset_catalog_visibility(&self, v: FileAssetSelectParamsAssetCatalogVisibility) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "asset_catalog_visibility"), v)
+    }
     /// Which asset types to show/hide, when browsing an asset library.
     pub fn get_filter_asset_id(&self) -> PyResult<FileAssetSelectIDFilter<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "filter_asset_id"))?;
@@ -61,6 +70,15 @@ impl<'py> FileAssetSelectParams<'py> {
     /// Create instances for collections when linking, rather than adding them directly to the scene.
     pub fn set_instance_collections_on_link(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "instance_collections_on_link"), v)
+    }
+    /// Choose the visibility of online and offline assets.
+    pub fn get_asset_access(&self) -> PyResult<AssetAccessItems> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "asset_access"))?;
+        x.extract()
+    }
+    /// Choose the visibility of online and offline assets.
+    pub fn set_asset_access(&self, v: AssetAccessItems) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "asset_access"), v)
     }
     /// Create instances for collections when appending, rather than adding them directly to the scene.
     pub fn get_instance_collections_on_append(&self) -> PyResult<bool> {

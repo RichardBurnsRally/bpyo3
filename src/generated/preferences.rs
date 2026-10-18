@@ -110,6 +110,14 @@ impl<'py> Preferences<'py> {
         }
         x.extract()
     }
+    /// Setup for custom and builtin asset libraries.
+    pub fn get_asset_libraries(&self) -> PyResult<PreferencesAssetLibraries<'py>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "asset_libraries"))?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.asset_libraries: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
+        x.extract()
+    }
     /// Settings for extensions.
     pub fn get_extensions(&self) -> PyResult<PreferencesExtensions<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "extensions"))?;

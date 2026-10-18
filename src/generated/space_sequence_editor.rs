@@ -180,6 +180,15 @@ impl<'py> SpaceSequenceEditor<'py> {
     pub fn set_use_clamp_view(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_clamp_view"), v)
     }
+    /// Region with full playback range for scrubbing in the sequencer.
+    pub fn get_show_scrubbing_region(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_scrubbing_region"))?;
+        x.extract()
+    }
+    /// Region with full playback range for scrubbing in the sequencer.
+    pub fn set_show_scrubbing_region(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_scrubbing_region"), v)
+    }
     /// Annotation data for this Preview region.
     pub fn get_annotation(&self) -> PyResult<Option<Annotation<'py>>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "annotation"))?;

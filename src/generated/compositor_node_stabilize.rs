@@ -44,6 +44,18 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeStabilizeInputNodeSocketColor
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
+pub enum CompositorNodeStabilizeInputNodeSocketInt {
+    Frame,
+}
+impl<'py> IndexedNodeSocket<'py> for CompositorNodeStabilizeInputNodeSocketInt {
+    type SocketType = NodeSocketInt<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::Frame => 1,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CompositorNodeStabilizeInputNodeSocketBool {
     Invert,
 }
@@ -51,7 +63,7 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeStabilizeInputNodeSocketBool 
     type SocketType = NodeSocketBool<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::Invert => 1,
+            Self::Invert => 2,
         }
     }
 }
@@ -65,9 +77,9 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeStabilizeInputNodeSocketMenu 
     type SocketType = NodeSocketMenu<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::Interpolation => 2,
-            Self::ExtensionX => 3,
-            Self::ExtensionY => 4,
+            Self::Interpolation => 3,
+            Self::ExtensionX => 4,
+            Self::ExtensionY => 5,
         }
     }
 }
@@ -84,6 +96,7 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeStabilizeOutputNodeSocketColo
     }
 }
 impl<'py> HasInputSocket<'py, CompositorNodeStabilizeInputNodeSocketColor> for CompositorNodeStabilize<'py> {}
+impl<'py> HasInputSocket<'py, CompositorNodeStabilizeInputNodeSocketInt> for CompositorNodeStabilize<'py> {}
 impl<'py> HasInputSocket<'py, CompositorNodeStabilizeInputNodeSocketBool> for CompositorNodeStabilize<'py> {}
 impl<'py> HasInputSocket<'py, CompositorNodeStabilizeInputNodeSocketMenu> for CompositorNodeStabilize<'py> {}
 impl<'py> HasOutputSocket<'py, CompositorNodeStabilizeOutputNodeSocketColor> for CompositorNodeStabilize<'py> {}

@@ -44,18 +44,16 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeMaskInputNodeSocketMenu {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum CompositorNodeMaskInputNodeSocketInt {
+pub enum CompositorNodeMaskInputNodeSocketIntPixel {
     SizeX,
     SizeY,
-    Samples,
 }
-impl<'py> IndexedNodeSocket<'py> for CompositorNodeMaskInputNodeSocketInt {
-    type SocketType = NodeSocketInt<'py>;
+impl<'py> IndexedNodeSocket<'py> for CompositorNodeMaskInputNodeSocketIntPixel {
+    type SocketType = NodeSocketIntPixel<'py>;
     fn socket_index(self) -> usize {
         match self {
             Self::SizeX => 1,
             Self::SizeY => 2,
-            Self::Samples => 5,
         }
     }
 }
@@ -70,6 +68,18 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeMaskInputNodeSocketBool {
         match self {
             Self::Feather => 3,
             Self::MotionBlur => 4,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum CompositorNodeMaskInputNodeSocketInt {
+    Samples,
+}
+impl<'py> IndexedNodeSocket<'py> for CompositorNodeMaskInputNodeSocketInt {
+    type SocketType = NodeSocketInt<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::Samples => 5,
         }
     }
 }
@@ -98,7 +108,8 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeMaskOutputNodeSocketFloat {
     }
 }
 impl<'py> HasInputSocket<'py, CompositorNodeMaskInputNodeSocketMenu> for CompositorNodeMask<'py> {}
-impl<'py> HasInputSocket<'py, CompositorNodeMaskInputNodeSocketInt> for CompositorNodeMask<'py> {}
+impl<'py> HasInputSocket<'py, CompositorNodeMaskInputNodeSocketIntPixel> for CompositorNodeMask<'py> {}
 impl<'py> HasInputSocket<'py, CompositorNodeMaskInputNodeSocketBool> for CompositorNodeMask<'py> {}
+impl<'py> HasInputSocket<'py, CompositorNodeMaskInputNodeSocketInt> for CompositorNodeMask<'py> {}
 impl<'py> HasInputSocket<'py, CompositorNodeMaskInputNodeSocketFloatFactor> for CompositorNodeMask<'py> {}
 impl<'py> HasOutputSocket<'py, CompositorNodeMaskOutputNodeSocketFloat> for CompositorNodeMask<'py> {}

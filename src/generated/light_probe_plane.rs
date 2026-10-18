@@ -22,4 +22,13 @@ bpy_struct!(
 impl<'py> IsLightProbe<'py> for LightProbePlane<'py> {}
 impl<'py> IsID<'py> for LightProbePlane<'py> {}
 impl<'py> LightProbePlane<'py> {
+    /// Amount of parallax to use for reflections on Blended materials or Shader To RGB evaluation.
+    pub fn get_parallax_distance(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "parallax_distance"))?;
+        x.extract()
+    }
+    /// Amount of parallax to use for reflections on Blended materials or Shader To RGB evaluation.
+    pub fn set_parallax_distance(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "parallax_distance"), v)
+    }
 }

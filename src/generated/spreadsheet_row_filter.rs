@@ -21,6 +21,7 @@ pub enum GetSpreadsheetRowFilterTarget {
     ValueFloat(Vec<f32>),
     ValueFloat2(Vec<[f32; 2]>),
     ValueFloat3(Vec<[f32; 3]>),
+    ValueFloat4(Vec<[f32; 4]>),
     ValueColor(Vec<[f32; 4]>),
     Threshold(Vec<f32>),
     ValueInt(Vec<i32>),
@@ -35,6 +36,7 @@ pub enum SetSpreadsheetRowFilterTarget {
     ValueFloat(Vec<f32>),
     ValueFloat2(Vec<[f32; 2]>),
     ValueFloat3(Vec<[f32; 3]>),
+    ValueFloat4(Vec<[f32; 4]>),
     ValueColor(Vec<[f32; 4]>),
     Threshold(Vec<f32>),
     ValueInt(Vec<i32>),
@@ -55,6 +57,7 @@ impl BpyPropCollectionTarget for GetSpreadsheetRowFilterTarget {
             Self::ValueFloat(_) => "value_float".into(),
             Self::ValueFloat2(_) => "value_float2".into(),
             Self::ValueFloat3(_) => "value_float3".into(),
+            Self::ValueFloat4(_) => "value_float4".into(),
             Self::ValueColor(_) => "value_color".into(),
             Self::Threshold(_) => "threshold".into(),
             Self::ValueInt(_) => "value_int".into(),
@@ -71,6 +74,7 @@ impl BpyPropCollectionTarget for GetSpreadsheetRowFilterTarget {
             Self::ValueFloat(v) => TargetValues::F32(v.as_slice()),
             Self::ValueFloat2(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::ValueFloat3(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::ValueFloat4(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::ValueColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Threshold(v) => TargetValues::F32(v.as_slice()),
             Self::ValueInt(v) => TargetValues::I32(v.as_slice()),
@@ -87,6 +91,7 @@ impl BpyPropCollectionTarget for GetSpreadsheetRowFilterTarget {
             Self::ValueFloat(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::ValueFloat2(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
             Self::ValueFloat3(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::ValueFloat4(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
             Self::ValueColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
             Self::Threshold(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::ValueInt(v) => TargetValuesMut::I32(v.as_mut_slice()),
@@ -131,6 +136,13 @@ impl BpyPropCollectionTarget for GetSpreadsheetRowFilterTarget {
                     return Err(PyValueError::new_err("GetSpreadsheetRowFilterTarget::ValueFloat3: wrong value kind"));
                 };
                 *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
+                Ok(())
+            },
+            Self::ValueFloat4(v) => {
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetSpreadsheetRowFilterTarget::ValueFloat4: wrong value kind"));
+                };
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::ValueColor(v) => {
@@ -193,6 +205,7 @@ impl BpyPropCollectionTarget for SetSpreadsheetRowFilterTarget {
             Self::ValueFloat(_) => "value_float".into(),
             Self::ValueFloat2(_) => "value_float2".into(),
             Self::ValueFloat3(_) => "value_float3".into(),
+            Self::ValueFloat4(_) => "value_float4".into(),
             Self::ValueColor(_) => "value_color".into(),
             Self::Threshold(_) => "threshold".into(),
             Self::ValueInt(_) => "value_int".into(),
@@ -209,6 +222,7 @@ impl BpyPropCollectionTarget for SetSpreadsheetRowFilterTarget {
             Self::ValueFloat(v) => TargetValues::F32(v.as_slice()),
             Self::ValueFloat2(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::ValueFloat3(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::ValueFloat4(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::ValueColor(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::Threshold(v) => TargetValues::F32(v.as_slice()),
             Self::ValueInt(v) => TargetValues::I32(v.as_slice()),
@@ -225,6 +239,7 @@ impl BpyPropCollectionTarget for SetSpreadsheetRowFilterTarget {
             Self::ValueFloat(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::ValueFloat2(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
             Self::ValueFloat3(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::ValueFloat4(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
             Self::ValueColor(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
             Self::Threshold(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::ValueInt(v) => TargetValuesMut::I32(v.as_mut_slice()),
@@ -269,6 +284,13 @@ impl BpyPropCollectionTarget for SetSpreadsheetRowFilterTarget {
                     return Err(PyValueError::new_err("SetSpreadsheetRowFilterTarget::ValueFloat3: wrong value kind"));
                 };
                 *v = raw.chunks_exact(3).map(|c| c.try_into().unwrap()).collect();
+                Ok(())
+            },
+            Self::ValueFloat4(v) => {
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetSpreadsheetRowFilterTarget::ValueFloat4: wrong value kind"));
+                };
+                *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
             Self::ValueColor(v) => {
@@ -376,6 +398,13 @@ impl<'py> SpreadsheetRowFilter<'py> {
     }
     pub fn set_value_float3(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "value_float3"), v)
+    }
+    pub fn get_value_float4(&self) -> PyResult<[f32; 4]> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "value_float4"))?;
+        x.extract()
+    }
+    pub fn set_value_float4(&self, v: [f32; 4]) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "value_float4"), v)
     }
     pub fn get_value_color(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr(intern!(self.bound().py(), "value_color"))?;

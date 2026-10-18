@@ -41,9 +41,9 @@ pub enum NodeIntegerMathItems {
     Sign,
     /// Divide and round result toward zero.
     DivideRound,
-    /// Divide and floor result, the largest integer smaller than or equal A.
+    /// Divide and floor to the largest integer smaller than or equal to the result.
     DivideFloor,
-    /// Divide and ceil result, the smallest integer greater than or equal A.
+    /// Divide and ceil to the smallest integer greater than or equal to the result.
     DivideCeil,
     /// Modulo that is periodic for both negative and positive operands.
     FlooredModulo,

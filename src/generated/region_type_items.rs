@@ -33,6 +33,7 @@ pub enum RegionTypeItems {
     Footer,
     ToolHeader,
     Xr,
+    Scrubbing,
 }
 impl RegionTypeItems {
     /// The python identifier for this enum value.
@@ -54,6 +55,7 @@ impl RegionTypeItems {
             Self::Footer => "FOOTER",
             Self::ToolHeader => "TOOL_HEADER",
             Self::Xr => "XR",
+            Self::Scrubbing => "SCRUBBING",
         }
     }
 }
@@ -82,6 +84,7 @@ impl std::str::FromStr for RegionTypeItems {
             "FOOTER" => Ok(Self::Footer),
             "TOOL_HEADER" => Ok(Self::ToolHeader),
             "XR" => Ok(Self::Xr),
+            "SCRUBBING" => Ok(Self::Scrubbing),
             _ => Err(PyValueError::new_err(format!("invalid RegionTypeItems: '{s}'"))),
         }
     }

@@ -90,12 +90,12 @@ impl<'py> SimulationStateItem<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "color"))?;
         x.extract()
     }
-    /// Attribute domain where the attribute is stored in the simulation state.
+    /// Domain where the field is captured if it is not already an attribute-field.
     pub fn get_attribute_domain(&self) -> PyResult<AttributeDomainItems> {
         let x = self.bound().getattr(intern!(self.bound().py(), "attribute_domain"))?;
         x.extract()
     }
-    /// Attribute domain where the attribute is stored in the simulation state.
+    /// Domain where the field is captured if it is not already an attribute-field.
     pub fn set_attribute_domain(&self, v: AttributeDomainItems) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "attribute_domain"), v)
     }

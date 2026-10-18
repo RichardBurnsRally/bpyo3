@@ -146,23 +146,19 @@ impl<'py> PreferencesExperimental<'py> {
     pub fn set_use_shader_node_previews(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_shader_node_previews"), v)
     }
-    /// Enable new list types and nodes.
-    pub fn get_use_geometry_nodes_lists(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_geometry_nodes_lists"))?;
+    /// Enable asset libraries served over HTTP/HTTPS.
+    pub fn get_use_remote_asset_libraries(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_remote_asset_libraries"))?;
         x.extract()
     }
-    /// Enable new list types and nodes.
-    pub fn set_use_geometry_nodes_lists(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_geometry_nodes_lists"), v)
-    }
-    /// Support storing custom bundles in a geometry in Geometry Nodes.
-    pub fn get_use_geometry_bundle(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_geometry_bundle"))?;
+    /// Enables a file importer to be configured on a Collection.
+    pub fn get_use_collection_importer(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_collection_importer"))?;
         x.extract()
     }
-    /// Support storing custom bundles in a geometry in Geometry Nodes.
-    pub fn set_use_geometry_bundle(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_geometry_bundle"), v)
+    /// Enables a file importer to be configured on a Collection.
+    pub fn set_use_collection_importer(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_collection_importer"), v)
     }
     /// Extra debugging information & developer support utilities for extensions.
     pub fn get_use_extensions_debug(&self) -> PyResult<bool> {

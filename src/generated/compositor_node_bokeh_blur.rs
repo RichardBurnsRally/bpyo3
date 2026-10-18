@@ -39,15 +39,25 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeBokehBlurInputNodeSocketColor
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum CompositorNodeBokehBlurInputNodeSocketFloat {
+pub enum CompositorNodeBokehBlurInputNodeSocketFloatPixel {
     Size,
+}
+impl<'py> IndexedNodeSocket<'py> for CompositorNodeBokehBlurInputNodeSocketFloatPixel {
+    type SocketType = NodeSocketFloatPixel<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::Size => 2,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum CompositorNodeBokehBlurInputNodeSocketFloat {
     Mask,
 }
 impl<'py> IndexedNodeSocket<'py> for CompositorNodeBokehBlurInputNodeSocketFloat {
     type SocketType = NodeSocketFloat<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::Size => 2,
             Self::Mask => 3,
         }
     }
@@ -77,6 +87,7 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeBokehBlurOutputNodeSocketColo
     }
 }
 impl<'py> HasInputSocket<'py, CompositorNodeBokehBlurInputNodeSocketColor> for CompositorNodeBokehBlur<'py> {}
+impl<'py> HasInputSocket<'py, CompositorNodeBokehBlurInputNodeSocketFloatPixel> for CompositorNodeBokehBlur<'py> {}
 impl<'py> HasInputSocket<'py, CompositorNodeBokehBlurInputNodeSocketFloat> for CompositorNodeBokehBlur<'py> {}
 impl<'py> HasInputSocket<'py, CompositorNodeBokehBlurInputNodeSocketBool> for CompositorNodeBokehBlur<'py> {}
 impl<'py> HasOutputSocket<'py, CompositorNodeBokehBlurOutputNodeSocketColor> for CompositorNodeBokehBlur<'py> {}

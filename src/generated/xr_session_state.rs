@@ -20,6 +20,14 @@ bpy_struct!(
     XrSessionState, XrSessionStatePy, "XrSessionState"
 );
 impl<'py> XrSessionState<'py> {
+    /// Viewfinder State.
+    pub fn get_viewfinder(&self) -> PyResult<XrViewfinderState<'py>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "viewfinder"))?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.viewfinder: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
+        x.extract()
+    }
     /// Last known location of the viewer pose (center between the eyes) in world space.
     pub fn get_viewer_pose_location(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr(intern!(self.bound().py(), "viewer_pose_location"))?;

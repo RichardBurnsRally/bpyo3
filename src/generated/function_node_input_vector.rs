@@ -24,12 +24,21 @@ impl<'py> IsNodeInternal<'py> for FunctionNodeInputVector<'py> {}
 impl<'py> IsNode<'py> for FunctionNodeInputVector<'py> {}
 impl<'py> IsGeometryNode<'py> for FunctionNodeInputVector<'py> {}
 impl<'py> FunctionNodeInputVector<'py> {
-    pub fn get_vector(&self) -> PyResult<[f32; 3]> {
+    pub fn get_vector(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr(intern!(self.bound().py(), "vector"))?;
         x.extract()
     }
-    pub fn set_vector(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_vector(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "vector"), v)
+    }
+    /// Dimensions of the vector socket.
+    pub fn get_vector_dimensions(&self) -> PyResult<i32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "vector_dimensions"))?;
+        x.extract()
+    }
+    /// Dimensions of the vector socket.
+    pub fn set_vector_dimensions(&self, v: i32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "vector_dimensions"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

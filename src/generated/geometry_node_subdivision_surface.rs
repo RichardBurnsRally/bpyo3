@@ -39,12 +39,14 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeSubdivisionSurfaceInputNodeSock
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeSubdivisionSurfaceInputNodeSocketInt {
     Level,
+    Quality,
 }
 impl<'py> IndexedNodeSocket<'py> for GeometryNodeSubdivisionSurfaceInputNodeSocketInt {
     type SocketType = NodeSocketInt<'py>;
     fn socket_index(self) -> usize {
         match self {
             Self::Level => 1,
+            Self::Quality => 5,
         }
     }
 }
@@ -83,8 +85,8 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeSubdivisionSurfaceInputNodeSock
     type SocketType = NodeSocketMenu<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::UVSmooth => 5,
-            Self::BoundarySmooth => 6,
+            Self::UVSmooth => 6,
+            Self::BoundarySmooth => 7,
         }
     }
 }

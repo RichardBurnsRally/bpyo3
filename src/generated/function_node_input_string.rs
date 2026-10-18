@@ -31,6 +31,13 @@ impl<'py> FunctionNodeInputString<'py> {
     pub fn set_string(&self, v: &str) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "string"), v)
     }
+    pub fn get_textbox_state(&self) -> PyResult<TextboxState<'py>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "textbox_state"))?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.textbox_state: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
+        x.extract()
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeInputStringOutputNodeSocketString {

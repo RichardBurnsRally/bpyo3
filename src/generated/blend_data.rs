@@ -252,6 +252,11 @@ impl<'py> BlendData<'py> {
         }
         x.extract()
     }
+    /// Read-only list of all IDs listed in Blender data-base.
+    pub fn get_all_ids(&self) -> PyResult<BpyPropCollection<'py, SomeID<'py>>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "all_ids"))?;
+        x.extract()
+    }
     /// Pack the given linked ID and its dependencies into current blendfile.
     pub fn pack_linked_ids_hierarchy<T0>(
         &self,

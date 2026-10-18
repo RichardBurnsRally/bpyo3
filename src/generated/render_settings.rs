@@ -266,6 +266,15 @@ impl<'py> RenderSettings<'py> {
     pub fn set_use_high_quality_normals(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_high_quality_normals"), v)
     }
+    /// Quality of anisotropic filtering in materials.
+    pub fn get_anisotropic_filter(&self) -> PyResult<RenderSettingsAnisotropicFilter> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "anisotropic_filter"))?;
+        x.extract()
+    }
+    /// Quality of anisotropic filtering in materials.
+    pub fn set_anisotropic_filter(&self, v: RenderSettingsAnisotropicFilter) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "anisotropic_filter"), v)
+    }
     /// Render a user-defined render region, within the frame size.
     pub fn get_use_border(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_border"))?;
@@ -337,6 +346,15 @@ impl<'py> RenderSettings<'py> {
     /// Overwrite existing files while rendering.
     pub fn set_use_overwrite(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_overwrite"), v)
+    }
+    /// Write frames to disk for animation renders.
+    pub fn get_save_output(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "save_output"))?;
+        x.extract()
+    }
+    /// Write frames to disk for animation renders.
+    pub fn set_save_output(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "save_output"), v)
     }
     /// Process the render result through the compositing pipeline, if a compositing node group is assigned to the scene.
     pub fn get_use_compositing(&self) -> PyResult<bool> {
@@ -600,12 +618,12 @@ impl<'py> RenderSettings<'py> {
     pub fn set_sequencer_gl_preview(&self, v: ShadingTypeItems) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "sequencer_gl_preview"), v)
     }
-    /// Use workbench render settings from the sequencer scene, instead of each individual scene used in the strip.
+    /// Use Workbench render and world settings from the sequencer scene, instead of each strip's scene.
     pub fn get_use_sequencer_override_scene_strip(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_sequencer_override_scene_strip"))?;
         x.extract()
     }
-    /// Use workbench render settings from the sequencer scene, instead of each individual scene used in the strip.
+    /// Use Workbench render and world settings from the sequencer scene, instead of each strip's scene.
     pub fn set_use_sequencer_override_scene_strip(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_sequencer_override_scene_strip"), v)
     }
@@ -723,6 +741,24 @@ impl<'py> RenderSettings<'py> {
     /// Skip computing custom normals and face corner normals for displaying meshes in the viewport.
     pub fn set_use_simplify_normals(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_simplify_normals"), v)
+    }
+    /// Load texture tiles at appropriate resolution on demand to reduce memory usage. This avoids loading all textures into memory, at the cost of extra disk space and some performance.
+    pub fn get_use_texture_cache(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_texture_cache"))?;
+        x.extract()
+    }
+    /// Load texture tiles at appropriate resolution on demand to reduce memory usage. This avoids loading all textures into memory, at the cost of extra disk space and some performance.
+    pub fn set_use_texture_cache(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_texture_cache"), v)
+    }
+    /// Automatically create tx files from image files when rendering, if the files do not exist or are outdated. The path to store the texture cache files is configured in the preferences.
+    pub fn get_use_auto_generate_texture_cache(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_auto_generate_texture_cache"))?;
+        x.extract()
+    }
+    /// Automatically create tx files from image files when rendering, if the files do not exist or are outdated. The path to store the texture cache files is configured in the preferences.
+    pub fn set_use_auto_generate_texture_cache(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_auto_generate_texture_cache"), v)
     }
     /// Simplify Grease Pencil drawing.
     pub fn get_simplify_gpencil(&self) -> PyResult<bool> {

@@ -67,4 +67,9 @@ impl<'py> NodeTreeInterfacePanel<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "persistent_uid"))?;
         x.extract()
     }
+    /// Unique identifier for this panel within this node tree.
+    pub fn get_identifier(&self) -> PyResult<i32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "identifier"))?;
+        x.extract()
+    }
 }

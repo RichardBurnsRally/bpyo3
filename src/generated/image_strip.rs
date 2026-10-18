@@ -164,12 +164,12 @@ impl<'py> ImageStrip<'py> {
         }
         x.extract()
     }
-    /// Use a preview proxy and/or time-code index for this strip.
+    /// Use a preview proxy for this strip.
     pub fn get_use_proxy(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_proxy"))?;
         x.extract()
     }
-    /// Use a preview proxy and/or time-code index for this strip.
+    /// Use a preview proxy for this strip.
     pub fn set_use_proxy(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_proxy"), v)
     }

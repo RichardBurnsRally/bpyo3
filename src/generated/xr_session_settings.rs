@@ -143,6 +143,60 @@ impl<'py> XrSessionSettings<'py> {
     pub fn set_controller_draw_style(&self, v: XrSessionSettingsControllerDrawStyle) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "controller_draw_style"), v)
     }
+    /// Enable the Location Scouting Viewfinder.
+    pub fn get_viewfinder_enabled(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "viewfinder_enabled"))?;
+        x.extract()
+    }
+    /// Enable the Location Scouting Viewfinder.
+    pub fn set_viewfinder_enabled(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "viewfinder_enabled"), v)
+    }
+    /// Hand on which to place the Location Scouting Viewfinder.
+    pub fn get_viewfinder_hand(&self) -> PyResult<XrSessionSettingsViewfinderHand> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "viewfinder_hand"))?;
+        x.extract()
+    }
+    /// Hand on which to place the Location Scouting Viewfinder.
+    pub fn set_viewfinder_hand(&self, v: XrSessionSettingsViewfinderHand) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "viewfinder_hand"), v)
+    }
+    /// Location Scouting Viewfinder size scale.
+    pub fn get_viewfinder_scale(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "viewfinder_scale"))?;
+        x.extract()
+    }
+    /// Location Scouting Viewfinder size scale.
+    pub fn set_viewfinder_scale(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "viewfinder_scale"), v)
+    }
+    /// Enable the Viewfinder Crosshair.
+    pub fn get_viewfinder_crosshair_enabled(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "viewfinder_crosshair_enabled"))?;
+        x.extract()
+    }
+    /// Enable the Viewfinder Crosshair.
+    pub fn set_viewfinder_crosshair_enabled(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "viewfinder_crosshair_enabled"), v)
+    }
+    /// Border size of the Viewfinder Passepartout overlay.
+    pub fn get_viewfinder_passepartout_overscan(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "viewfinder_passepartout_overscan"))?;
+        x.extract()
+    }
+    /// Border size of the Viewfinder Passepartout overlay.
+    pub fn set_viewfinder_passepartout_overscan(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "viewfinder_passepartout_overscan"), v)
+    }
+    /// Opacity of the darkened Viewfinder Passepartout overlay.
+    pub fn get_viewfinder_passepartout_opacity(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "viewfinder_passepartout_opacity"))?;
+        x.extract()
+    }
+    /// Opacity of the darkened Viewfinder Passepartout overlay.
+    pub fn set_viewfinder_passepartout_opacity(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "viewfinder_passepartout_opacity"), v)
+    }
     /// VR viewport near clipping distance.
     pub fn get_clip_start(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "clip_start"))?;

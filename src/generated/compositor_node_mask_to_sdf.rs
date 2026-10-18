@@ -49,11 +49,11 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeMaskToSDFOutputNodeSocketFloa
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum CompositorNodeMaskToSDFOutputNodeSocketVector2D {
+pub enum CompositorNodeMaskToSDFOutputNodeSocketIntVector2D {
     NearestPixel,
 }
-impl<'py> IndexedNodeSocket<'py> for CompositorNodeMaskToSDFOutputNodeSocketVector2D {
-    type SocketType = NodeSocketVector2D<'py>;
+impl<'py> IndexedNodeSocket<'py> for CompositorNodeMaskToSDFOutputNodeSocketIntVector2D {
+    type SocketType = NodeSocketIntVector2D<'py>;
     fn socket_index(self) -> usize {
         match self {
             Self::NearestPixel => 1,
@@ -62,4 +62,4 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeMaskToSDFOutputNodeSocketVect
 }
 impl<'py> HasInputSocket<'py, CompositorNodeMaskToSDFInputNodeSocketBool> for CompositorNodeMaskToSDF<'py> {}
 impl<'py> HasOutputSocket<'py, CompositorNodeMaskToSDFOutputNodeSocketFloat> for CompositorNodeMaskToSDF<'py> {}
-impl<'py> HasOutputSocket<'py, CompositorNodeMaskToSDFOutputNodeSocketVector2D> for CompositorNodeMaskToSDF<'py> {}
+impl<'py> HasOutputSocket<'py, CompositorNodeMaskToSDFOutputNodeSocketIntVector2D> for CompositorNodeMaskToSDF<'py> {}

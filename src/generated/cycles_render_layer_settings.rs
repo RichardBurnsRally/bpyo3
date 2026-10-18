@@ -110,4 +110,22 @@ impl<'py> CyclesRenderLayerSettings<'py> {
     pub fn set_denoising_store_passes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "denoising_store_passes"), v)
     }
+    /// Follow reflections for the denoising feature passes.
+    pub fn get_denoising_pass_follow_reflections(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "denoising_pass_follow_reflections"))?;
+        x.extract()
+    }
+    /// Follow reflections for the denoising feature passes.
+    pub fn set_denoising_pass_follow_reflections(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "denoising_pass_follow_reflections"), v)
+    }
+    /// Use roughness-based weighting of the albedo for the denoising feature passes.
+    pub fn get_denoising_pass_use_albedo_roughness_weighting(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "denoising_pass_use_albedo_roughness_weighting"))?;
+        x.extract()
+    }
+    /// Use roughness-based weighting of the albedo for the denoising feature passes.
+    pub fn set_denoising_pass_use_albedo_roughness_weighting(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "denoising_pass_use_albedo_roughness_weighting"), v)
+    }
 }

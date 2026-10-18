@@ -16,52 +16,48 @@ use crate::traits::*;
 use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
-pub enum UserAssetLibraryImportMethod {
-    /// Import the assets as linked data-block.
-    Link,
-    /// Import the assets as copied data-block, with no link to the original asset data-block.
-    Append,
-    /// Import the assets as copied data-block while avoiding multiple copies of nested, typically heavy data. For example the textures of a material asset, or the mesh of an object asset, don't have to be copied every time this asset is imported. The instances of the asset share the data instead..
-    AppendReuse,
-    /// Import the asset as linked data-block, and pack it in the current file (ensures that it remains unchanged in case the library data is modified, is not available anymore, etc.).
-    Pack,
+pub enum SequencerTimelineOverlayThumbnailDisplayStyle {
+    /// Do not show strip thumbnails.
+    NoThumbnails,
+    /// Show thumbnails only at the beginning and end of the strip.
+    StripEnds,
+    /// Display thumbnails as a filmstrip.
+    Continuous,
 }
-impl UserAssetLibraryImportMethod {
+impl SequencerTimelineOverlayThumbnailDisplayStyle {
     /// The python identifier for this enum value.
     pub fn to_py_name(self) -> &'static str {
         match self {
-            Self::Link => "LINK",
-            Self::Append => "APPEND",
-            Self::AppendReuse => "APPEND_REUSE",
-            Self::Pack => "PACK",
+            Self::NoThumbnails => "NO_THUMBNAILS",
+            Self::StripEnds => "STRIP_ENDS",
+            Self::Continuous => "CONTINUOUS",
         }
     }
 }
-impl std::fmt::Display for UserAssetLibraryImportMethod {
+impl std::fmt::Display for SequencerTimelineOverlayThumbnailDisplayStyle {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.to_py_name())
     }
 }
-impl std::str::FromStr for UserAssetLibraryImportMethod {
+impl std::str::FromStr for SequencerTimelineOverlayThumbnailDisplayStyle {
     type Err = PyErr;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "LINK" => Ok(Self::Link),
-            "APPEND" => Ok(Self::Append),
-            "APPEND_REUSE" => Ok(Self::AppendReuse),
-            "PACK" => Ok(Self::Pack),
-            _ => Err(PyValueError::new_err(format!("invalid UserAssetLibraryImportMethod: '{s}'"))),
+            "NO_THUMBNAILS" => Ok(Self::NoThumbnails),
+            "STRIP_ENDS" => Ok(Self::StripEnds),
+            "CONTINUOUS" => Ok(Self::Continuous),
+            _ => Err(PyValueError::new_err(format!("invalid SequencerTimelineOverlayThumbnailDisplayStyle: '{s}'"))),
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for UserAssetLibraryImportMethod {
+impl<'a, 'py> FromPyObject<'a, 'py> for SequencerTimelineOverlayThumbnailDisplayStyle {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
         str.parse()
     }
 }
-impl<'a, 'py> IntoPyObject<'py> for &'a UserAssetLibraryImportMethod {
+impl<'a, 'py> IntoPyObject<'py> for &'a SequencerTimelineOverlayThumbnailDisplayStyle {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;
@@ -69,7 +65,7 @@ impl<'a, 'py> IntoPyObject<'py> for &'a UserAssetLibraryImportMethod {
         Ok(PyString::new(py, self.to_py_name()))
     }
 }
-impl<'py> IntoPyObject<'py> for UserAssetLibraryImportMethod {
+impl<'py> IntoPyObject<'py> for SequencerTimelineOverlayThumbnailDisplayStyle {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;

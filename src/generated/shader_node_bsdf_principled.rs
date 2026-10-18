@@ -55,10 +55,10 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeBsdfPrincipledInputNodeSocketColo
     fn socket_index(self) -> usize {
         match self {
             Self::BaseColor => 0,
-            Self::SpecularTint => 14,
-            Self::CoatTint => 22,
-            Self::SheenTint => 26,
-            Self::EmissionColor => 27,
+            Self::SpecularTint => 15,
+            Self::CoatTint => 23,
+            Self::SheenTint => 27,
+            Self::EmissionColor => 28,
         }
     }
 }
@@ -87,18 +87,18 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeBsdfPrincipledInputNodeSocketFloa
             Self::Metallic => 1,
             Self::Roughness => 2,
             Self::Alpha => 4,
-            Self::DiffuseRoughness => 7,
-            Self::SubsurfaceWeight => 8,
-            Self::SubsurfaceIOR => 11,
-            Self::SubsurfaceAnisotropy => 12,
-            Self::SpecularIORLevel => 13,
-            Self::Anisotropic => 15,
-            Self::AnisotropicRotation => 16,
-            Self::TransmissionWeight => 18,
-            Self::CoatWeight => 19,
-            Self::CoatRoughness => 20,
-            Self::SheenWeight => 24,
-            Self::SheenRoughness => 25,
+            Self::DiffuseRoughness => 8,
+            Self::SubsurfaceWeight => 9,
+            Self::SubsurfaceIOR => 12,
+            Self::SubsurfaceAnisotropy => 13,
+            Self::SpecularIORLevel => 14,
+            Self::Anisotropic => 16,
+            Self::AnisotropicRotation => 17,
+            Self::TransmissionWeight => 19,
+            Self::CoatWeight => 20,
+            Self::CoatRoughness => 21,
+            Self::SheenWeight => 25,
+            Self::SheenRoughness => 26,
         }
     }
 }
@@ -115,10 +115,22 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeBsdfPrincipledInputNodeSocketFloa
     fn socket_index(self) -> usize {
         match self {
             Self::IOR => 3,
-            Self::Weight => 6,
-            Self::CoatIOR => 21,
-            Self::EmissionStrength => 28,
-            Self::ThinFilmIOR => 30,
+            Self::Weight => 7,
+            Self::CoatIOR => 22,
+            Self::EmissionStrength => 29,
+            Self::ThinFilmIOR => 31,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum ShaderNodeBsdfPrincipledInputNodeSocketBool {
+    ThinWall,
+}
+impl<'py> IndexedNodeSocket<'py> for ShaderNodeBsdfPrincipledInputNodeSocketBool {
+    type SocketType = NodeSocketBool<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::ThinWall => 5,
         }
     }
 }
@@ -133,10 +145,10 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeBsdfPrincipledInputNodeSocketVect
     type SocketType = NodeSocketVector<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::Normal => 5,
-            Self::SubsurfaceRadius => 9,
-            Self::Tangent => 17,
-            Self::CoatNormal => 23,
+            Self::Normal => 6,
+            Self::SubsurfaceRadius => 10,
+            Self::Tangent => 18,
+            Self::CoatNormal => 24,
         }
     }
 }
@@ -148,7 +160,7 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeBsdfPrincipledInputNodeSocketFloa
     type SocketType = NodeSocketFloatDistance<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::SubsurfaceScale => 10,
+            Self::SubsurfaceScale => 11,
         }
     }
 }
@@ -160,7 +172,7 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeBsdfPrincipledInputNodeSocketFloa
     type SocketType = NodeSocketFloatWavelength<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::ThinFilmThickness => 29,
+            Self::ThinFilmThickness => 30,
         }
     }
 }
@@ -179,6 +191,7 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeBsdfPrincipledOutputNodeSocketSha
 impl<'py> HasInputSocket<'py, ShaderNodeBsdfPrincipledInputNodeSocketColor> for ShaderNodeBsdfPrincipled<'py> {}
 impl<'py> HasInputSocket<'py, ShaderNodeBsdfPrincipledInputNodeSocketFloatFactor> for ShaderNodeBsdfPrincipled<'py> {}
 impl<'py> HasInputSocket<'py, ShaderNodeBsdfPrincipledInputNodeSocketFloat> for ShaderNodeBsdfPrincipled<'py> {}
+impl<'py> HasInputSocket<'py, ShaderNodeBsdfPrincipledInputNodeSocketBool> for ShaderNodeBsdfPrincipled<'py> {}
 impl<'py> HasInputSocket<'py, ShaderNodeBsdfPrincipledInputNodeSocketVector> for ShaderNodeBsdfPrincipled<'py> {}
 impl<'py> HasInputSocket<'py, ShaderNodeBsdfPrincipledInputNodeSocketFloatDistance> for ShaderNodeBsdfPrincipled<'py> {}
 impl<'py> HasInputSocket<'py, ShaderNodeBsdfPrincipledInputNodeSocketFloatWavelength> for ShaderNodeBsdfPrincipled<'py> {}

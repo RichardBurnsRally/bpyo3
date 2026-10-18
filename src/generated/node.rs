@@ -506,16 +506,16 @@ pub trait IsNode<'py>: BpyStruct<'py> {
     fn set_width(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "width"), v)
     }
-    /// Height of the node.
+    /// Height of the node. This property holds true data only under certain circumstances, e.g. for a Frame node after the node graph was displayed. For most types of nodes, the displayed height is based on the node's contents and not reflected in this property..
     fn get_height(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "height"))?;
         x.extract()
     }
-    /// Height of the node.
+    /// Height of the node. This property holds true data only under certain circumstances, e.g. for a Frame node after the node graph was displayed. For most types of nodes, the displayed height is based on the node's contents and not reflected in this property..
     fn set_height(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "height"), v)
     }
-    /// Absolute bounding box dimensions of the node.
+    /// Absolute bounding box dimensions of the node after it was displayed.
     fn get_dimensions(&self) -> PyResult<[f32; 2]> {
         let x = self.bound().getattr(intern!(self.bound().py(), "dimensions"))?;
         x.extract()
@@ -546,17 +546,22 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "outputs"))?;
         x.extract()
     }
+    /// Expansion state of each panel in the node.
+    fn get_panel_states(&self) -> PyResult<BpyPropCollection<'py, NodePanelState<'py>>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "panel_states"))?;
+        x.extract()
+    }
     /// Internal input-to-output connections for muting.
     fn get_internal_links(&self) -> PyResult<BpyPropCollection<'py, NodeLink<'py>>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "internal_links"))?;
         x.extract()
     }
-    /// Parent this node is attached to.
+    /// Parent this node is attached to, e.g. a Frame node.
     fn get_parent(&self) -> PyResult<Option<SomeNode<'py>>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "parent"))?;
         x.extract()
     }
-    /// Parent this node is attached to.
+    /// Parent this node is attached to, e.g. a Frame node.
     fn set_parent<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNode<'py>,
@@ -604,10 +609,12 @@ pub trait IsNode<'py>: BpyStruct<'py> {
     fn set_select(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "select"), v)
     }
+    /// Whether the node options are visible, e.g. the selected data-block of a node group node.
     fn get_show_options(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "show_options"))?;
         x.extract()
     }
+    /// Whether the node options are visible, e.g. the selected data-block of a node group node.
     fn set_show_options(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_options"), v)
     }
@@ -618,10 +625,12 @@ pub trait IsNode<'py>: BpyStruct<'py> {
     fn set_show_preview(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_preview"), v)
     }
+    /// Node collapsed state.
     fn get_hide(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "hide"))?;
         x.extract()
     }
+    /// Node collapsed state.
     fn set_hide(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "hide"), v)
     }
@@ -678,45 +687,57 @@ pub trait IsNode<'py>: BpyStruct<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "bl_static_type"))?;
         x.extract()
     }
+    /// Default width of the node when it is created.
     fn get_bl_width_default(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "bl_width_default"))?;
         x.extract()
     }
+    /// Default width of the node when it is created.
     fn set_bl_width_default(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "bl_width_default"), v)
     }
+    /// When changing the node's size, it has at least this width.
     fn get_bl_width_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "bl_width_min"))?;
         x.extract()
     }
+    /// When changing the node's size, it has at least this width.
     fn set_bl_width_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "bl_width_min"), v)
     }
+    /// When changing the node's size, it can have at most this width.
     fn get_bl_width_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "bl_width_max"))?;
         x.extract()
     }
+    /// When changing the node's size, it can have at most this width.
     fn set_bl_width_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "bl_width_max"), v)
     }
+    /// Default height of the node when it is created (mostly unused, see Height).
     fn get_bl_height_default(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "bl_height_default"))?;
         x.extract()
     }
+    /// Default height of the node when it is created (mostly unused, see Height).
     fn set_bl_height_default(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "bl_height_default"), v)
     }
+    /// When changing the node's size, it has at least this height (mostly unused, see Height).
     fn get_bl_height_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "bl_height_min"))?;
         x.extract()
     }
+    /// When changing the node's size, it has at least this height (mostly unused, see Height).
     fn set_bl_height_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "bl_height_min"), v)
     }
+    /// When changing the node's size, it can have at most this height (mostly unused, see Height).
     fn get_bl_height_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "bl_height_max"))?;
         x.extract()
     }
+    /// When changing the node's size, it can have at most this height (mostly unused, see Height).
     fn set_bl_height_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "bl_height_max"), v)
     }
@@ -895,6 +916,7 @@ pub enum SomeNode<'py> {
     CompositorNodeAlphaOver(CompositorNodeAlphaOver<'py>),
     CompositorNodeAntiAliasing(CompositorNodeAntiAliasing<'py>),
     CompositorNodeBilateralblur(CompositorNodeBilateralblur<'py>),
+    CompositorNodeBlankImage(CompositorNodeBlankImage<'py>),
     CompositorNodeBlur(CompositorNodeBlur<'py>),
     CompositorNodeBokehBlur(CompositorNodeBokehBlur<'py>),
     CompositorNodeBokehImage(CompositorNodeBokehImage<'py>),
@@ -970,6 +992,7 @@ pub enum SomeNode<'py> {
     CompositorNodeSetAlpha(CompositorNodeSetAlpha<'py>),
     CompositorNodeSplit(CompositorNodeSplit<'py>),
     CompositorNodeStabilize(CompositorNodeStabilize<'py>),
+    CompositorNodeStringToImage(CompositorNodeStringToImage<'py>),
     CompositorNodeSwitch(CompositorNodeSwitch<'py>),
     CompositorNodeSwitchView(CompositorNodeSwitchView<'py>),
     CompositorNodeTime(CompositorNodeTime<'py>),
@@ -998,6 +1021,8 @@ pub enum SomeNode<'py> {
     FunctionNodeInputBool(FunctionNodeInputBool<'py>),
     FunctionNodeInputColor(FunctionNodeInputColor<'py>),
     FunctionNodeInputInt(FunctionNodeInputInt<'py>),
+    FunctionNodeInputIntVector(FunctionNodeInputIntVector<'py>),
+    FunctionNodeInputMenu(FunctionNodeInputMenu<'py>),
     FunctionNodeInputRotation(FunctionNodeInputRotation<'py>),
     FunctionNodeInputSpecialCharacters(FunctionNodeInputSpecialCharacters<'py>),
     FunctionNodeInputString(FunctionNodeInputString<'py>),
@@ -1013,6 +1038,7 @@ pub enum SomeNode<'py> {
     FunctionNodeQuaternionToRotation(FunctionNodeQuaternionToRotation<'py>),
     FunctionNodeRandomValue(FunctionNodeRandomValue<'py>),
     FunctionNodeReplaceString(FunctionNodeReplaceString<'py>),
+    FunctionNodeReverseString(FunctionNodeReverseString<'py>),
     FunctionNodeRotateEuler(FunctionNodeRotateEuler<'py>),
     FunctionNodeRotateRotation(FunctionNodeRotateRotation<'py>),
     FunctionNodeRotateVector(FunctionNodeRotateVector<'py>),
@@ -1022,14 +1048,18 @@ pub enum SomeNode<'py> {
     FunctionNodeSeparateColor(FunctionNodeSeparateColor<'py>),
     FunctionNodeSeparateMatrix(FunctionNodeSeparateMatrix<'py>),
     FunctionNodeSeparateTransform(FunctionNodeSeparateTransform<'py>),
+    FunctionNodeSetStringCase(FunctionNodeSetStringCase<'py>),
     FunctionNodeSliceString(FunctionNodeSliceString<'py>),
+    FunctionNodeSplitString(FunctionNodeSplitString<'py>),
     FunctionNodeStringLength(FunctionNodeStringLength<'py>),
     FunctionNodeStringToValue(FunctionNodeStringToValue<'py>),
     FunctionNodeTransformDirection(FunctionNodeTransformDirection<'py>),
     FunctionNodeTransformPoint(FunctionNodeTransformPoint<'py>),
     FunctionNodeTransposeMatrix(FunctionNodeTransposeMatrix<'py>),
+    FunctionNodeTrimString(FunctionNodeTrimString<'py>),
     FunctionNodeValueToString(FunctionNodeValueToString<'py>),
     GeometryNodeAccumulateField(GeometryNodeAccumulateField<'py>),
+    GeometryNodeApplySimulatedData(GeometryNodeApplySimulatedData<'py>),
     GeometryNodeAttributeDomainSize(GeometryNodeAttributeDomainSize<'py>),
     GeometryNodeAttributeStatistic(GeometryNodeAttributeStatistic<'py>),
     GeometryNodeBake(GeometryNodeBake<'py>),
@@ -1038,6 +1068,10 @@ pub enum SomeNode<'py> {
     GeometryNodeBoundBox(GeometryNodeBoundBox<'py>),
     GeometryNodeCameraInfo(GeometryNodeCameraInfo<'py>),
     GeometryNodeCaptureAttribute(GeometryNodeCaptureAttribute<'py>),
+    GeometryNodeClosureToList(GeometryNodeClosureToList<'py>),
+    GeometryNodeClusterByConnected(GeometryNodeClusterByConnected<'py>),
+    GeometryNodeClusterByDistance(GeometryNodeClusterByDistance<'py>),
+    GeometryNodeCollectionChildren(GeometryNodeCollectionChildren<'py>),
     GeometryNodeCollectionInfo(GeometryNodeCollectionInfo<'py>),
     GeometryNodeConvexHull(GeometryNodeConvexHull<'py>),
     GeometryNodeCornersOfEdge(GeometryNodeCornersOfEdge<'py>),
@@ -1085,11 +1119,14 @@ pub enum SomeNode<'py> {
     GeometryNodeFieldVariance(GeometryNodeFieldVariance<'py>),
     GeometryNodeFillCurve(GeometryNodeFillCurve<'py>),
     GeometryNodeFilletCurve(GeometryNodeFilletCurve<'py>),
+    GeometryNodeFilterList(GeometryNodeFilterList<'py>),
     GeometryNodeFlipFaces(GeometryNodeFlipFaces<'py>),
     GeometryNodeForeachGeometryElementInput(GeometryNodeForeachGeometryElementInput<'py>),
     GeometryNodeForeachGeometryElementOutput(GeometryNodeForeachGeometryElementOutput<'py>),
     GeometryNodeGeometryToInstance(GeometryNodeGeometryToInstance<'py>),
+    GeometryNodeGetAttributeNames(GeometryNodeGetAttributeNames<'py>),
     GeometryNodeGetGeometryBundle(GeometryNodeGetGeometryBundle<'py>),
+    GeometryNodeGetGeometryComponent(GeometryNodeGetGeometryComponent<'py>),
     GeometryNodeGetNamedGrid(GeometryNodeGetNamedGrid<'py>),
     GeometryNodeGizmoDial(GeometryNodeGizmoDial<'py>),
     GeometryNodeGizmoLinear(GeometryNodeGizmoLinear<'py>),
@@ -1125,10 +1162,12 @@ pub enum SomeNode<'py> {
     GeometryNodeInputCurveHandlePositions(GeometryNodeInputCurveHandlePositions<'py>),
     GeometryNodeInputCurveTilt(GeometryNodeInputCurveTilt<'py>),
     GeometryNodeInputEdgeSmooth(GeometryNodeInputEdgeSmooth<'py>),
+    GeometryNodeInputFont(GeometryNodeInputFont<'py>),
     GeometryNodeInputID(GeometryNodeInputID<'py>),
     GeometryNodeInputImage(GeometryNodeInputImage<'py>),
     GeometryNodeInputIndex(GeometryNodeInputIndex<'py>),
     GeometryNodeInputInstanceBounds(GeometryNodeInputInstanceBounds<'py>),
+    GeometryNodeInputInstanceReference(GeometryNodeInputInstanceReference<'py>),
     GeometryNodeInputInstanceRotation(GeometryNodeInputInstanceRotation<'py>),
     GeometryNodeInputInstanceScale(GeometryNodeInputInstanceScale<'py>),
     GeometryNodeInputMaterial(GeometryNodeInputMaterial<'py>),
@@ -1166,6 +1205,8 @@ pub enum SomeNode<'py> {
     GeometryNodeMenuSwitch(GeometryNodeMenuSwitch<'py>),
     GeometryNodeMergeByDistance(GeometryNodeMergeByDistance<'py>),
     GeometryNodeMergeLayers(GeometryNodeMergeLayers<'py>),
+    GeometryNodeMergePoints(GeometryNodeMergePoints<'py>),
+    GeometryNodeMeshBevel(GeometryNodeMeshBevel<'py>),
     GeometryNodeMeshBoolean(GeometryNodeMeshBoolean<'py>),
     GeometryNodeMeshCircle(GeometryNodeMeshCircle<'py>),
     GeometryNodeMeshCone(GeometryNodeMeshCone<'py>),
@@ -1194,6 +1235,7 @@ pub enum SomeNode<'py> {
     GeometryNodeRaycast(GeometryNodeRaycast<'py>),
     GeometryNodeRealizeInstances(GeometryNodeRealizeInstances<'py>),
     GeometryNodeRemoveAttribute(GeometryNodeRemoveAttribute<'py>),
+    GeometryNodeRenameAttribute(GeometryNodeRenameAttribute<'py>),
     GeometryNodeRepeatInput(GeometryNodeRepeatInput<'py>),
     GeometryNodeRepeatOutput(GeometryNodeRepeatOutput<'py>),
     GeometryNodeReplaceMaterial(GeometryNodeReplaceMaterial<'py>),
@@ -1213,6 +1255,7 @@ pub enum SomeNode<'py> {
     GeometryNodeSampleIndex(GeometryNodeSampleIndex<'py>),
     GeometryNodeSampleNearest(GeometryNodeSampleNearest<'py>),
     GeometryNodeSampleNearestSurface(GeometryNodeSampleNearestSurface<'py>),
+    GeometryNodeSampleSoundFrequencies(GeometryNodeSampleSoundFrequencies<'py>),
     GeometryNodeSampleUVSurface(GeometryNodeSampleUVSurface<'py>),
     GeometryNodeScaleElements(GeometryNodeScaleElements<'py>),
     GeometryNodeScaleInstances(GeometryNodeScaleInstances<'py>),
@@ -1235,6 +1278,8 @@ pub enum SomeNode<'py> {
     GeometryNodeSetMaterial(GeometryNodeSetMaterial<'py>),
     GeometryNodeSetMaterialIndex(GeometryNodeSetMaterialIndex<'py>),
     GeometryNodeSetMeshNormal(GeometryNodeSetMeshNormal<'py>),
+    GeometryNodeSetNURBSOrder(GeometryNodeSetNURBSOrder<'py>),
+    GeometryNodeSetNURBSWeight(GeometryNodeSetNURBSWeight<'py>),
     GeometryNodeSetPointRadius(GeometryNodeSetPointRadius<'py>),
     GeometryNodeSetPosition(GeometryNodeSetPosition<'py>),
     GeometryNodeSetShadeSmooth(GeometryNodeSetShadeSmooth<'py>),
@@ -1243,6 +1288,7 @@ pub enum SomeNode<'py> {
     GeometryNodeSimulationInput(GeometryNodeSimulationInput<'py>),
     GeometryNodeSimulationOutput(GeometryNodeSimulationOutput<'py>),
     GeometryNodeSortElements(GeometryNodeSortElements<'py>),
+    GeometryNodeSortList(GeometryNodeSortList<'py>),
     GeometryNodeSplineLength(GeometryNodeSplineLength<'py>),
     GeometryNodeSplineParameter(GeometryNodeSplineParameter<'py>),
     GeometryNodeSplitEdges(GeometryNodeSplitEdges<'py>),
@@ -1255,6 +1301,7 @@ pub enum SomeNode<'py> {
     GeometryNodeSubdivideMesh(GeometryNodeSubdivideMesh<'py>),
     GeometryNodeSubdivisionSurface(GeometryNodeSubdivisionSurface<'py>),
     GeometryNodeSwitch(GeometryNodeSwitch<'py>),
+    GeometryNodeTagFilter(GeometryNodeTagFilter<'py>),
     GeometryNodeTool3DCursor(GeometryNodeTool3DCursor<'py>),
     GeometryNodeToolActiveElement(GeometryNodeToolActiveElement<'py>),
     GeometryNodeToolFaceSet(GeometryNodeToolFaceSet<'py>),
@@ -1262,6 +1309,7 @@ pub enum SomeNode<'py> {
     GeometryNodeToolSelection(GeometryNodeToolSelection<'py>),
     GeometryNodeToolSetFaceSet(GeometryNodeToolSetFaceSet<'py>),
     GeometryNodeToolSetSelection(GeometryNodeToolSetSelection<'py>),
+    GeometryNodeTransferAttributes(GeometryNodeTransferAttributes<'py>),
     GeometryNodeTransform(GeometryNodeTransform<'py>),
     GeometryNodeTranslateInstances(GeometryNodeTranslateInstances<'py>),
     GeometryNodeTriangulate(GeometryNodeTriangulate<'py>),
@@ -1275,6 +1323,7 @@ pub enum SomeNode<'py> {
     GeometryNodeVolumeCube(GeometryNodeVolumeCube<'py>),
     GeometryNodeVolumeToMesh(GeometryNodeVolumeToMesh<'py>),
     GeometryNodeWarning(GeometryNodeWarning<'py>),
+    GeometryNodeXPBDSolver(GeometryNodeXPBDSolver<'py>),
     NodeClosureInput(NodeClosureInput<'py>),
     NodeClosureOutput(NodeClosureOutput<'py>),
     NodeCombineBundle(NodeCombineBundle<'py>),
@@ -1283,9 +1332,11 @@ pub enum SomeNode<'py> {
     NodeEvaluateClosure(NodeEvaluateClosure<'py>),
     NodeFrame(NodeFrame<'py>),
     NodeGetBundleItem(NodeGetBundleItem<'py>),
+    NodeGetNestedBundlePaths(NodeGetNestedBundlePaths<'py>),
     NodeGroup(NodeGroup<'py>),
     NodeGroupInput(NodeGroupInput<'py>),
     NodeGroupOutput(NodeGroupOutput<'py>),
+    NodeImplicitConversion(NodeImplicitConversion<'py>),
     NodeJoinBundle(NodeJoinBundle<'py>),
     NodeReroute(NodeReroute<'py>),
     NodeSeparateBundle(NodeSeparateBundle<'py>),
@@ -1436,6 +1487,7 @@ impl<'py> SomeNode<'py> {
             ("CompositorNodeAlphaOver", |b| Self::CompositorNodeAlphaOver(CompositorNodeAlphaOver::unchecked_from_bound(b))),
             ("CompositorNodeAntiAliasing", |b| Self::CompositorNodeAntiAliasing(CompositorNodeAntiAliasing::unchecked_from_bound(b))),
             ("CompositorNodeBilateralblur", |b| Self::CompositorNodeBilateralblur(CompositorNodeBilateralblur::unchecked_from_bound(b))),
+            ("CompositorNodeBlankImage", |b| Self::CompositorNodeBlankImage(CompositorNodeBlankImage::unchecked_from_bound(b))),
             ("CompositorNodeBlur", |b| Self::CompositorNodeBlur(CompositorNodeBlur::unchecked_from_bound(b))),
             ("CompositorNodeBokehBlur", |b| Self::CompositorNodeBokehBlur(CompositorNodeBokehBlur::unchecked_from_bound(b))),
             ("CompositorNodeBokehImage", |b| Self::CompositorNodeBokehImage(CompositorNodeBokehImage::unchecked_from_bound(b))),
@@ -1511,6 +1563,7 @@ impl<'py> SomeNode<'py> {
             ("CompositorNodeSetAlpha", |b| Self::CompositorNodeSetAlpha(CompositorNodeSetAlpha::unchecked_from_bound(b))),
             ("CompositorNodeSplit", |b| Self::CompositorNodeSplit(CompositorNodeSplit::unchecked_from_bound(b))),
             ("CompositorNodeStabilize", |b| Self::CompositorNodeStabilize(CompositorNodeStabilize::unchecked_from_bound(b))),
+            ("CompositorNodeStringToImage", |b| Self::CompositorNodeStringToImage(CompositorNodeStringToImage::unchecked_from_bound(b))),
             ("CompositorNodeSwitch", |b| Self::CompositorNodeSwitch(CompositorNodeSwitch::unchecked_from_bound(b))),
             ("CompositorNodeSwitchView", |b| Self::CompositorNodeSwitchView(CompositorNodeSwitchView::unchecked_from_bound(b))),
             ("CompositorNodeTime", |b| Self::CompositorNodeTime(CompositorNodeTime::unchecked_from_bound(b))),
@@ -1539,6 +1592,8 @@ impl<'py> SomeNode<'py> {
             ("FunctionNodeInputBool", |b| Self::FunctionNodeInputBool(FunctionNodeInputBool::unchecked_from_bound(b))),
             ("FunctionNodeInputColor", |b| Self::FunctionNodeInputColor(FunctionNodeInputColor::unchecked_from_bound(b))),
             ("FunctionNodeInputInt", |b| Self::FunctionNodeInputInt(FunctionNodeInputInt::unchecked_from_bound(b))),
+            ("FunctionNodeInputIntVector", |b| Self::FunctionNodeInputIntVector(FunctionNodeInputIntVector::unchecked_from_bound(b))),
+            ("FunctionNodeInputMenu", |b| Self::FunctionNodeInputMenu(FunctionNodeInputMenu::unchecked_from_bound(b))),
             ("FunctionNodeInputRotation", |b| Self::FunctionNodeInputRotation(FunctionNodeInputRotation::unchecked_from_bound(b))),
             ("FunctionNodeInputSpecialCharacters", |b| Self::FunctionNodeInputSpecialCharacters(FunctionNodeInputSpecialCharacters::unchecked_from_bound(b))),
             ("FunctionNodeInputString", |b| Self::FunctionNodeInputString(FunctionNodeInputString::unchecked_from_bound(b))),
@@ -1554,6 +1609,7 @@ impl<'py> SomeNode<'py> {
             ("FunctionNodeQuaternionToRotation", |b| Self::FunctionNodeQuaternionToRotation(FunctionNodeQuaternionToRotation::unchecked_from_bound(b))),
             ("FunctionNodeRandomValue", |b| Self::FunctionNodeRandomValue(FunctionNodeRandomValue::unchecked_from_bound(b))),
             ("FunctionNodeReplaceString", |b| Self::FunctionNodeReplaceString(FunctionNodeReplaceString::unchecked_from_bound(b))),
+            ("FunctionNodeReverseString", |b| Self::FunctionNodeReverseString(FunctionNodeReverseString::unchecked_from_bound(b))),
             ("FunctionNodeRotateEuler", |b| Self::FunctionNodeRotateEuler(FunctionNodeRotateEuler::unchecked_from_bound(b))),
             ("FunctionNodeRotateRotation", |b| Self::FunctionNodeRotateRotation(FunctionNodeRotateRotation::unchecked_from_bound(b))),
             ("FunctionNodeRotateVector", |b| Self::FunctionNodeRotateVector(FunctionNodeRotateVector::unchecked_from_bound(b))),
@@ -1563,14 +1619,18 @@ impl<'py> SomeNode<'py> {
             ("FunctionNodeSeparateColor", |b| Self::FunctionNodeSeparateColor(FunctionNodeSeparateColor::unchecked_from_bound(b))),
             ("FunctionNodeSeparateMatrix", |b| Self::FunctionNodeSeparateMatrix(FunctionNodeSeparateMatrix::unchecked_from_bound(b))),
             ("FunctionNodeSeparateTransform", |b| Self::FunctionNodeSeparateTransform(FunctionNodeSeparateTransform::unchecked_from_bound(b))),
+            ("FunctionNodeSetStringCase", |b| Self::FunctionNodeSetStringCase(FunctionNodeSetStringCase::unchecked_from_bound(b))),
             ("FunctionNodeSliceString", |b| Self::FunctionNodeSliceString(FunctionNodeSliceString::unchecked_from_bound(b))),
+            ("FunctionNodeSplitString", |b| Self::FunctionNodeSplitString(FunctionNodeSplitString::unchecked_from_bound(b))),
             ("FunctionNodeStringLength", |b| Self::FunctionNodeStringLength(FunctionNodeStringLength::unchecked_from_bound(b))),
             ("FunctionNodeStringToValue", |b| Self::FunctionNodeStringToValue(FunctionNodeStringToValue::unchecked_from_bound(b))),
             ("FunctionNodeTransformDirection", |b| Self::FunctionNodeTransformDirection(FunctionNodeTransformDirection::unchecked_from_bound(b))),
             ("FunctionNodeTransformPoint", |b| Self::FunctionNodeTransformPoint(FunctionNodeTransformPoint::unchecked_from_bound(b))),
             ("FunctionNodeTransposeMatrix", |b| Self::FunctionNodeTransposeMatrix(FunctionNodeTransposeMatrix::unchecked_from_bound(b))),
+            ("FunctionNodeTrimString", |b| Self::FunctionNodeTrimString(FunctionNodeTrimString::unchecked_from_bound(b))),
             ("FunctionNodeValueToString", |b| Self::FunctionNodeValueToString(FunctionNodeValueToString::unchecked_from_bound(b))),
             ("GeometryNodeAccumulateField", |b| Self::GeometryNodeAccumulateField(GeometryNodeAccumulateField::unchecked_from_bound(b))),
+            ("GeometryNodeApplySimulatedData", |b| Self::GeometryNodeApplySimulatedData(GeometryNodeApplySimulatedData::unchecked_from_bound(b))),
             ("GeometryNodeAttributeDomainSize", |b| Self::GeometryNodeAttributeDomainSize(GeometryNodeAttributeDomainSize::unchecked_from_bound(b))),
             ("GeometryNodeAttributeStatistic", |b| Self::GeometryNodeAttributeStatistic(GeometryNodeAttributeStatistic::unchecked_from_bound(b))),
             ("GeometryNodeBake", |b| Self::GeometryNodeBake(GeometryNodeBake::unchecked_from_bound(b))),
@@ -1579,6 +1639,10 @@ impl<'py> SomeNode<'py> {
             ("GeometryNodeBoundBox", |b| Self::GeometryNodeBoundBox(GeometryNodeBoundBox::unchecked_from_bound(b))),
             ("GeometryNodeCameraInfo", |b| Self::GeometryNodeCameraInfo(GeometryNodeCameraInfo::unchecked_from_bound(b))),
             ("GeometryNodeCaptureAttribute", |b| Self::GeometryNodeCaptureAttribute(GeometryNodeCaptureAttribute::unchecked_from_bound(b))),
+            ("GeometryNodeClosureToList", |b| Self::GeometryNodeClosureToList(GeometryNodeClosureToList::unchecked_from_bound(b))),
+            ("GeometryNodeClusterByConnected", |b| Self::GeometryNodeClusterByConnected(GeometryNodeClusterByConnected::unchecked_from_bound(b))),
+            ("GeometryNodeClusterByDistance", |b| Self::GeometryNodeClusterByDistance(GeometryNodeClusterByDistance::unchecked_from_bound(b))),
+            ("GeometryNodeCollectionChildren", |b| Self::GeometryNodeCollectionChildren(GeometryNodeCollectionChildren::unchecked_from_bound(b))),
             ("GeometryNodeCollectionInfo", |b| Self::GeometryNodeCollectionInfo(GeometryNodeCollectionInfo::unchecked_from_bound(b))),
             ("GeometryNodeConvexHull", |b| Self::GeometryNodeConvexHull(GeometryNodeConvexHull::unchecked_from_bound(b))),
             ("GeometryNodeCornersOfEdge", |b| Self::GeometryNodeCornersOfEdge(GeometryNodeCornersOfEdge::unchecked_from_bound(b))),
@@ -1626,11 +1690,14 @@ impl<'py> SomeNode<'py> {
             ("GeometryNodeFieldVariance", |b| Self::GeometryNodeFieldVariance(GeometryNodeFieldVariance::unchecked_from_bound(b))),
             ("GeometryNodeFillCurve", |b| Self::GeometryNodeFillCurve(GeometryNodeFillCurve::unchecked_from_bound(b))),
             ("GeometryNodeFilletCurve", |b| Self::GeometryNodeFilletCurve(GeometryNodeFilletCurve::unchecked_from_bound(b))),
+            ("GeometryNodeFilterList", |b| Self::GeometryNodeFilterList(GeometryNodeFilterList::unchecked_from_bound(b))),
             ("GeometryNodeFlipFaces", |b| Self::GeometryNodeFlipFaces(GeometryNodeFlipFaces::unchecked_from_bound(b))),
             ("GeometryNodeForeachGeometryElementInput", |b| Self::GeometryNodeForeachGeometryElementInput(GeometryNodeForeachGeometryElementInput::unchecked_from_bound(b))),
             ("GeometryNodeForeachGeometryElementOutput", |b| Self::GeometryNodeForeachGeometryElementOutput(GeometryNodeForeachGeometryElementOutput::unchecked_from_bound(b))),
             ("GeometryNodeGeometryToInstance", |b| Self::GeometryNodeGeometryToInstance(GeometryNodeGeometryToInstance::unchecked_from_bound(b))),
+            ("GeometryNodeGetAttributeNames", |b| Self::GeometryNodeGetAttributeNames(GeometryNodeGetAttributeNames::unchecked_from_bound(b))),
             ("GeometryNodeGetGeometryBundle", |b| Self::GeometryNodeGetGeometryBundle(GeometryNodeGetGeometryBundle::unchecked_from_bound(b))),
+            ("GeometryNodeGetGeometryComponent", |b| Self::GeometryNodeGetGeometryComponent(GeometryNodeGetGeometryComponent::unchecked_from_bound(b))),
             ("GeometryNodeGetNamedGrid", |b| Self::GeometryNodeGetNamedGrid(GeometryNodeGetNamedGrid::unchecked_from_bound(b))),
             ("GeometryNodeGizmoDial", |b| Self::GeometryNodeGizmoDial(GeometryNodeGizmoDial::unchecked_from_bound(b))),
             ("GeometryNodeGizmoLinear", |b| Self::GeometryNodeGizmoLinear(GeometryNodeGizmoLinear::unchecked_from_bound(b))),
@@ -1666,10 +1733,12 @@ impl<'py> SomeNode<'py> {
             ("GeometryNodeInputCurveHandlePositions", |b| Self::GeometryNodeInputCurveHandlePositions(GeometryNodeInputCurveHandlePositions::unchecked_from_bound(b))),
             ("GeometryNodeInputCurveTilt", |b| Self::GeometryNodeInputCurveTilt(GeometryNodeInputCurveTilt::unchecked_from_bound(b))),
             ("GeometryNodeInputEdgeSmooth", |b| Self::GeometryNodeInputEdgeSmooth(GeometryNodeInputEdgeSmooth::unchecked_from_bound(b))),
+            ("GeometryNodeInputFont", |b| Self::GeometryNodeInputFont(GeometryNodeInputFont::unchecked_from_bound(b))),
             ("GeometryNodeInputID", |b| Self::GeometryNodeInputID(GeometryNodeInputID::unchecked_from_bound(b))),
             ("GeometryNodeInputImage", |b| Self::GeometryNodeInputImage(GeometryNodeInputImage::unchecked_from_bound(b))),
             ("GeometryNodeInputIndex", |b| Self::GeometryNodeInputIndex(GeometryNodeInputIndex::unchecked_from_bound(b))),
             ("GeometryNodeInputInstanceBounds", |b| Self::GeometryNodeInputInstanceBounds(GeometryNodeInputInstanceBounds::unchecked_from_bound(b))),
+            ("GeometryNodeInputInstanceReference", |b| Self::GeometryNodeInputInstanceReference(GeometryNodeInputInstanceReference::unchecked_from_bound(b))),
             ("GeometryNodeInputInstanceRotation", |b| Self::GeometryNodeInputInstanceRotation(GeometryNodeInputInstanceRotation::unchecked_from_bound(b))),
             ("GeometryNodeInputInstanceScale", |b| Self::GeometryNodeInputInstanceScale(GeometryNodeInputInstanceScale::unchecked_from_bound(b))),
             ("GeometryNodeInputMaterial", |b| Self::GeometryNodeInputMaterial(GeometryNodeInputMaterial::unchecked_from_bound(b))),
@@ -1707,6 +1776,8 @@ impl<'py> SomeNode<'py> {
             ("GeometryNodeMenuSwitch", |b| Self::GeometryNodeMenuSwitch(GeometryNodeMenuSwitch::unchecked_from_bound(b))),
             ("GeometryNodeMergeByDistance", |b| Self::GeometryNodeMergeByDistance(GeometryNodeMergeByDistance::unchecked_from_bound(b))),
             ("GeometryNodeMergeLayers", |b| Self::GeometryNodeMergeLayers(GeometryNodeMergeLayers::unchecked_from_bound(b))),
+            ("GeometryNodeMergePoints", |b| Self::GeometryNodeMergePoints(GeometryNodeMergePoints::unchecked_from_bound(b))),
+            ("GeometryNodeMeshBevel", |b| Self::GeometryNodeMeshBevel(GeometryNodeMeshBevel::unchecked_from_bound(b))),
             ("GeometryNodeMeshBoolean", |b| Self::GeometryNodeMeshBoolean(GeometryNodeMeshBoolean::unchecked_from_bound(b))),
             ("GeometryNodeMeshCircle", |b| Self::GeometryNodeMeshCircle(GeometryNodeMeshCircle::unchecked_from_bound(b))),
             ("GeometryNodeMeshCone", |b| Self::GeometryNodeMeshCone(GeometryNodeMeshCone::unchecked_from_bound(b))),
@@ -1735,6 +1806,7 @@ impl<'py> SomeNode<'py> {
             ("GeometryNodeRaycast", |b| Self::GeometryNodeRaycast(GeometryNodeRaycast::unchecked_from_bound(b))),
             ("GeometryNodeRealizeInstances", |b| Self::GeometryNodeRealizeInstances(GeometryNodeRealizeInstances::unchecked_from_bound(b))),
             ("GeometryNodeRemoveAttribute", |b| Self::GeometryNodeRemoveAttribute(GeometryNodeRemoveAttribute::unchecked_from_bound(b))),
+            ("GeometryNodeRenameAttribute", |b| Self::GeometryNodeRenameAttribute(GeometryNodeRenameAttribute::unchecked_from_bound(b))),
             ("GeometryNodeRepeatInput", |b| Self::GeometryNodeRepeatInput(GeometryNodeRepeatInput::unchecked_from_bound(b))),
             ("GeometryNodeRepeatOutput", |b| Self::GeometryNodeRepeatOutput(GeometryNodeRepeatOutput::unchecked_from_bound(b))),
             ("GeometryNodeReplaceMaterial", |b| Self::GeometryNodeReplaceMaterial(GeometryNodeReplaceMaterial::unchecked_from_bound(b))),
@@ -1754,6 +1826,7 @@ impl<'py> SomeNode<'py> {
             ("GeometryNodeSampleIndex", |b| Self::GeometryNodeSampleIndex(GeometryNodeSampleIndex::unchecked_from_bound(b))),
             ("GeometryNodeSampleNearest", |b| Self::GeometryNodeSampleNearest(GeometryNodeSampleNearest::unchecked_from_bound(b))),
             ("GeometryNodeSampleNearestSurface", |b| Self::GeometryNodeSampleNearestSurface(GeometryNodeSampleNearestSurface::unchecked_from_bound(b))),
+            ("GeometryNodeSampleSoundFrequencies", |b| Self::GeometryNodeSampleSoundFrequencies(GeometryNodeSampleSoundFrequencies::unchecked_from_bound(b))),
             ("GeometryNodeSampleUVSurface", |b| Self::GeometryNodeSampleUVSurface(GeometryNodeSampleUVSurface::unchecked_from_bound(b))),
             ("GeometryNodeScaleElements", |b| Self::GeometryNodeScaleElements(GeometryNodeScaleElements::unchecked_from_bound(b))),
             ("GeometryNodeScaleInstances", |b| Self::GeometryNodeScaleInstances(GeometryNodeScaleInstances::unchecked_from_bound(b))),
@@ -1776,6 +1849,8 @@ impl<'py> SomeNode<'py> {
             ("GeometryNodeSetMaterial", |b| Self::GeometryNodeSetMaterial(GeometryNodeSetMaterial::unchecked_from_bound(b))),
             ("GeometryNodeSetMaterialIndex", |b| Self::GeometryNodeSetMaterialIndex(GeometryNodeSetMaterialIndex::unchecked_from_bound(b))),
             ("GeometryNodeSetMeshNormal", |b| Self::GeometryNodeSetMeshNormal(GeometryNodeSetMeshNormal::unchecked_from_bound(b))),
+            ("GeometryNodeSetNURBSOrder", |b| Self::GeometryNodeSetNURBSOrder(GeometryNodeSetNURBSOrder::unchecked_from_bound(b))),
+            ("GeometryNodeSetNURBSWeight", |b| Self::GeometryNodeSetNURBSWeight(GeometryNodeSetNURBSWeight::unchecked_from_bound(b))),
             ("GeometryNodeSetPointRadius", |b| Self::GeometryNodeSetPointRadius(GeometryNodeSetPointRadius::unchecked_from_bound(b))),
             ("GeometryNodeSetPosition", |b| Self::GeometryNodeSetPosition(GeometryNodeSetPosition::unchecked_from_bound(b))),
             ("GeometryNodeSetShadeSmooth", |b| Self::GeometryNodeSetShadeSmooth(GeometryNodeSetShadeSmooth::unchecked_from_bound(b))),
@@ -1784,6 +1859,7 @@ impl<'py> SomeNode<'py> {
             ("GeometryNodeSimulationInput", |b| Self::GeometryNodeSimulationInput(GeometryNodeSimulationInput::unchecked_from_bound(b))),
             ("GeometryNodeSimulationOutput", |b| Self::GeometryNodeSimulationOutput(GeometryNodeSimulationOutput::unchecked_from_bound(b))),
             ("GeometryNodeSortElements", |b| Self::GeometryNodeSortElements(GeometryNodeSortElements::unchecked_from_bound(b))),
+            ("GeometryNodeSortList", |b| Self::GeometryNodeSortList(GeometryNodeSortList::unchecked_from_bound(b))),
             ("GeometryNodeSplineLength", |b| Self::GeometryNodeSplineLength(GeometryNodeSplineLength::unchecked_from_bound(b))),
             ("GeometryNodeSplineParameter", |b| Self::GeometryNodeSplineParameter(GeometryNodeSplineParameter::unchecked_from_bound(b))),
             ("GeometryNodeSplitEdges", |b| Self::GeometryNodeSplitEdges(GeometryNodeSplitEdges::unchecked_from_bound(b))),
@@ -1796,6 +1872,7 @@ impl<'py> SomeNode<'py> {
             ("GeometryNodeSubdivideMesh", |b| Self::GeometryNodeSubdivideMesh(GeometryNodeSubdivideMesh::unchecked_from_bound(b))),
             ("GeometryNodeSubdivisionSurface", |b| Self::GeometryNodeSubdivisionSurface(GeometryNodeSubdivisionSurface::unchecked_from_bound(b))),
             ("GeometryNodeSwitch", |b| Self::GeometryNodeSwitch(GeometryNodeSwitch::unchecked_from_bound(b))),
+            ("GeometryNodeTagFilter", |b| Self::GeometryNodeTagFilter(GeometryNodeTagFilter::unchecked_from_bound(b))),
             ("GeometryNodeTool3DCursor", |b| Self::GeometryNodeTool3DCursor(GeometryNodeTool3DCursor::unchecked_from_bound(b))),
             ("GeometryNodeToolActiveElement", |b| Self::GeometryNodeToolActiveElement(GeometryNodeToolActiveElement::unchecked_from_bound(b))),
             ("GeometryNodeToolFaceSet", |b| Self::GeometryNodeToolFaceSet(GeometryNodeToolFaceSet::unchecked_from_bound(b))),
@@ -1803,6 +1880,7 @@ impl<'py> SomeNode<'py> {
             ("GeometryNodeToolSelection", |b| Self::GeometryNodeToolSelection(GeometryNodeToolSelection::unchecked_from_bound(b))),
             ("GeometryNodeToolSetFaceSet", |b| Self::GeometryNodeToolSetFaceSet(GeometryNodeToolSetFaceSet::unchecked_from_bound(b))),
             ("GeometryNodeToolSetSelection", |b| Self::GeometryNodeToolSetSelection(GeometryNodeToolSetSelection::unchecked_from_bound(b))),
+            ("GeometryNodeTransferAttributes", |b| Self::GeometryNodeTransferAttributes(GeometryNodeTransferAttributes::unchecked_from_bound(b))),
             ("GeometryNodeTransform", |b| Self::GeometryNodeTransform(GeometryNodeTransform::unchecked_from_bound(b))),
             ("GeometryNodeTranslateInstances", |b| Self::GeometryNodeTranslateInstances(GeometryNodeTranslateInstances::unchecked_from_bound(b))),
             ("GeometryNodeTriangulate", |b| Self::GeometryNodeTriangulate(GeometryNodeTriangulate::unchecked_from_bound(b))),
@@ -1816,6 +1894,7 @@ impl<'py> SomeNode<'py> {
             ("GeometryNodeVolumeCube", |b| Self::GeometryNodeVolumeCube(GeometryNodeVolumeCube::unchecked_from_bound(b))),
             ("GeometryNodeVolumeToMesh", |b| Self::GeometryNodeVolumeToMesh(GeometryNodeVolumeToMesh::unchecked_from_bound(b))),
             ("GeometryNodeWarning", |b| Self::GeometryNodeWarning(GeometryNodeWarning::unchecked_from_bound(b))),
+            ("GeometryNodeXPBDSolver", |b| Self::GeometryNodeXPBDSolver(GeometryNodeXPBDSolver::unchecked_from_bound(b))),
             ("NodeClosureInput", |b| Self::NodeClosureInput(NodeClosureInput::unchecked_from_bound(b))),
             ("NodeClosureOutput", |b| Self::NodeClosureOutput(NodeClosureOutput::unchecked_from_bound(b))),
             ("NodeCombineBundle", |b| Self::NodeCombineBundle(NodeCombineBundle::unchecked_from_bound(b))),
@@ -1824,9 +1903,11 @@ impl<'py> SomeNode<'py> {
             ("NodeEvaluateClosure", |b| Self::NodeEvaluateClosure(NodeEvaluateClosure::unchecked_from_bound(b))),
             ("NodeFrame", |b| Self::NodeFrame(NodeFrame::unchecked_from_bound(b))),
             ("NodeGetBundleItem", |b| Self::NodeGetBundleItem(NodeGetBundleItem::unchecked_from_bound(b))),
+            ("NodeGetNestedBundlePaths", |b| Self::NodeGetNestedBundlePaths(NodeGetNestedBundlePaths::unchecked_from_bound(b))),
             ("NodeGroup", |b| Self::NodeGroup(NodeGroup::unchecked_from_bound(b))),
             ("NodeGroupInput", |b| Self::NodeGroupInput(NodeGroupInput::unchecked_from_bound(b))),
             ("NodeGroupOutput", |b| Self::NodeGroupOutput(NodeGroupOutput::unchecked_from_bound(b))),
+            ("NodeImplicitConversion", |b| Self::NodeImplicitConversion(NodeImplicitConversion::unchecked_from_bound(b))),
             ("NodeJoinBundle", |b| Self::NodeJoinBundle(NodeJoinBundle::unchecked_from_bound(b))),
             ("NodeReroute", |b| Self::NodeReroute(NodeReroute::unchecked_from_bound(b))),
             ("NodeSeparateBundle", |b| Self::NodeSeparateBundle(NodeSeparateBundle::unchecked_from_bound(b))),
@@ -1998,6 +2079,7 @@ impl<'py> BpyStruct<'py> for SomeNode<'py> {
             Self::CompositorNodeAlphaOver(x) => x.bound(),
             Self::CompositorNodeAntiAliasing(x) => x.bound(),
             Self::CompositorNodeBilateralblur(x) => x.bound(),
+            Self::CompositorNodeBlankImage(x) => x.bound(),
             Self::CompositorNodeBlur(x) => x.bound(),
             Self::CompositorNodeBokehBlur(x) => x.bound(),
             Self::CompositorNodeBokehImage(x) => x.bound(),
@@ -2073,6 +2155,7 @@ impl<'py> BpyStruct<'py> for SomeNode<'py> {
             Self::CompositorNodeSetAlpha(x) => x.bound(),
             Self::CompositorNodeSplit(x) => x.bound(),
             Self::CompositorNodeStabilize(x) => x.bound(),
+            Self::CompositorNodeStringToImage(x) => x.bound(),
             Self::CompositorNodeSwitch(x) => x.bound(),
             Self::CompositorNodeSwitchView(x) => x.bound(),
             Self::CompositorNodeTime(x) => x.bound(),
@@ -2101,6 +2184,8 @@ impl<'py> BpyStruct<'py> for SomeNode<'py> {
             Self::FunctionNodeInputBool(x) => x.bound(),
             Self::FunctionNodeInputColor(x) => x.bound(),
             Self::FunctionNodeInputInt(x) => x.bound(),
+            Self::FunctionNodeInputIntVector(x) => x.bound(),
+            Self::FunctionNodeInputMenu(x) => x.bound(),
             Self::FunctionNodeInputRotation(x) => x.bound(),
             Self::FunctionNodeInputSpecialCharacters(x) => x.bound(),
             Self::FunctionNodeInputString(x) => x.bound(),
@@ -2116,6 +2201,7 @@ impl<'py> BpyStruct<'py> for SomeNode<'py> {
             Self::FunctionNodeQuaternionToRotation(x) => x.bound(),
             Self::FunctionNodeRandomValue(x) => x.bound(),
             Self::FunctionNodeReplaceString(x) => x.bound(),
+            Self::FunctionNodeReverseString(x) => x.bound(),
             Self::FunctionNodeRotateEuler(x) => x.bound(),
             Self::FunctionNodeRotateRotation(x) => x.bound(),
             Self::FunctionNodeRotateVector(x) => x.bound(),
@@ -2125,14 +2211,18 @@ impl<'py> BpyStruct<'py> for SomeNode<'py> {
             Self::FunctionNodeSeparateColor(x) => x.bound(),
             Self::FunctionNodeSeparateMatrix(x) => x.bound(),
             Self::FunctionNodeSeparateTransform(x) => x.bound(),
+            Self::FunctionNodeSetStringCase(x) => x.bound(),
             Self::FunctionNodeSliceString(x) => x.bound(),
+            Self::FunctionNodeSplitString(x) => x.bound(),
             Self::FunctionNodeStringLength(x) => x.bound(),
             Self::FunctionNodeStringToValue(x) => x.bound(),
             Self::FunctionNodeTransformDirection(x) => x.bound(),
             Self::FunctionNodeTransformPoint(x) => x.bound(),
             Self::FunctionNodeTransposeMatrix(x) => x.bound(),
+            Self::FunctionNodeTrimString(x) => x.bound(),
             Self::FunctionNodeValueToString(x) => x.bound(),
             Self::GeometryNodeAccumulateField(x) => x.bound(),
+            Self::GeometryNodeApplySimulatedData(x) => x.bound(),
             Self::GeometryNodeAttributeDomainSize(x) => x.bound(),
             Self::GeometryNodeAttributeStatistic(x) => x.bound(),
             Self::GeometryNodeBake(x) => x.bound(),
@@ -2141,6 +2231,10 @@ impl<'py> BpyStruct<'py> for SomeNode<'py> {
             Self::GeometryNodeBoundBox(x) => x.bound(),
             Self::GeometryNodeCameraInfo(x) => x.bound(),
             Self::GeometryNodeCaptureAttribute(x) => x.bound(),
+            Self::GeometryNodeClosureToList(x) => x.bound(),
+            Self::GeometryNodeClusterByConnected(x) => x.bound(),
+            Self::GeometryNodeClusterByDistance(x) => x.bound(),
+            Self::GeometryNodeCollectionChildren(x) => x.bound(),
             Self::GeometryNodeCollectionInfo(x) => x.bound(),
             Self::GeometryNodeConvexHull(x) => x.bound(),
             Self::GeometryNodeCornersOfEdge(x) => x.bound(),
@@ -2188,11 +2282,14 @@ impl<'py> BpyStruct<'py> for SomeNode<'py> {
             Self::GeometryNodeFieldVariance(x) => x.bound(),
             Self::GeometryNodeFillCurve(x) => x.bound(),
             Self::GeometryNodeFilletCurve(x) => x.bound(),
+            Self::GeometryNodeFilterList(x) => x.bound(),
             Self::GeometryNodeFlipFaces(x) => x.bound(),
             Self::GeometryNodeForeachGeometryElementInput(x) => x.bound(),
             Self::GeometryNodeForeachGeometryElementOutput(x) => x.bound(),
             Self::GeometryNodeGeometryToInstance(x) => x.bound(),
+            Self::GeometryNodeGetAttributeNames(x) => x.bound(),
             Self::GeometryNodeGetGeometryBundle(x) => x.bound(),
+            Self::GeometryNodeGetGeometryComponent(x) => x.bound(),
             Self::GeometryNodeGetNamedGrid(x) => x.bound(),
             Self::GeometryNodeGizmoDial(x) => x.bound(),
             Self::GeometryNodeGizmoLinear(x) => x.bound(),
@@ -2228,10 +2325,12 @@ impl<'py> BpyStruct<'py> for SomeNode<'py> {
             Self::GeometryNodeInputCurveHandlePositions(x) => x.bound(),
             Self::GeometryNodeInputCurveTilt(x) => x.bound(),
             Self::GeometryNodeInputEdgeSmooth(x) => x.bound(),
+            Self::GeometryNodeInputFont(x) => x.bound(),
             Self::GeometryNodeInputID(x) => x.bound(),
             Self::GeometryNodeInputImage(x) => x.bound(),
             Self::GeometryNodeInputIndex(x) => x.bound(),
             Self::GeometryNodeInputInstanceBounds(x) => x.bound(),
+            Self::GeometryNodeInputInstanceReference(x) => x.bound(),
             Self::GeometryNodeInputInstanceRotation(x) => x.bound(),
             Self::GeometryNodeInputInstanceScale(x) => x.bound(),
             Self::GeometryNodeInputMaterial(x) => x.bound(),
@@ -2269,6 +2368,8 @@ impl<'py> BpyStruct<'py> for SomeNode<'py> {
             Self::GeometryNodeMenuSwitch(x) => x.bound(),
             Self::GeometryNodeMergeByDistance(x) => x.bound(),
             Self::GeometryNodeMergeLayers(x) => x.bound(),
+            Self::GeometryNodeMergePoints(x) => x.bound(),
+            Self::GeometryNodeMeshBevel(x) => x.bound(),
             Self::GeometryNodeMeshBoolean(x) => x.bound(),
             Self::GeometryNodeMeshCircle(x) => x.bound(),
             Self::GeometryNodeMeshCone(x) => x.bound(),
@@ -2297,6 +2398,7 @@ impl<'py> BpyStruct<'py> for SomeNode<'py> {
             Self::GeometryNodeRaycast(x) => x.bound(),
             Self::GeometryNodeRealizeInstances(x) => x.bound(),
             Self::GeometryNodeRemoveAttribute(x) => x.bound(),
+            Self::GeometryNodeRenameAttribute(x) => x.bound(),
             Self::GeometryNodeRepeatInput(x) => x.bound(),
             Self::GeometryNodeRepeatOutput(x) => x.bound(),
             Self::GeometryNodeReplaceMaterial(x) => x.bound(),
@@ -2316,6 +2418,7 @@ impl<'py> BpyStruct<'py> for SomeNode<'py> {
             Self::GeometryNodeSampleIndex(x) => x.bound(),
             Self::GeometryNodeSampleNearest(x) => x.bound(),
             Self::GeometryNodeSampleNearestSurface(x) => x.bound(),
+            Self::GeometryNodeSampleSoundFrequencies(x) => x.bound(),
             Self::GeometryNodeSampleUVSurface(x) => x.bound(),
             Self::GeometryNodeScaleElements(x) => x.bound(),
             Self::GeometryNodeScaleInstances(x) => x.bound(),
@@ -2338,6 +2441,8 @@ impl<'py> BpyStruct<'py> for SomeNode<'py> {
             Self::GeometryNodeSetMaterial(x) => x.bound(),
             Self::GeometryNodeSetMaterialIndex(x) => x.bound(),
             Self::GeometryNodeSetMeshNormal(x) => x.bound(),
+            Self::GeometryNodeSetNURBSOrder(x) => x.bound(),
+            Self::GeometryNodeSetNURBSWeight(x) => x.bound(),
             Self::GeometryNodeSetPointRadius(x) => x.bound(),
             Self::GeometryNodeSetPosition(x) => x.bound(),
             Self::GeometryNodeSetShadeSmooth(x) => x.bound(),
@@ -2346,6 +2451,7 @@ impl<'py> BpyStruct<'py> for SomeNode<'py> {
             Self::GeometryNodeSimulationInput(x) => x.bound(),
             Self::GeometryNodeSimulationOutput(x) => x.bound(),
             Self::GeometryNodeSortElements(x) => x.bound(),
+            Self::GeometryNodeSortList(x) => x.bound(),
             Self::GeometryNodeSplineLength(x) => x.bound(),
             Self::GeometryNodeSplineParameter(x) => x.bound(),
             Self::GeometryNodeSplitEdges(x) => x.bound(),
@@ -2358,6 +2464,7 @@ impl<'py> BpyStruct<'py> for SomeNode<'py> {
             Self::GeometryNodeSubdivideMesh(x) => x.bound(),
             Self::GeometryNodeSubdivisionSurface(x) => x.bound(),
             Self::GeometryNodeSwitch(x) => x.bound(),
+            Self::GeometryNodeTagFilter(x) => x.bound(),
             Self::GeometryNodeTool3DCursor(x) => x.bound(),
             Self::GeometryNodeToolActiveElement(x) => x.bound(),
             Self::GeometryNodeToolFaceSet(x) => x.bound(),
@@ -2365,6 +2472,7 @@ impl<'py> BpyStruct<'py> for SomeNode<'py> {
             Self::GeometryNodeToolSelection(x) => x.bound(),
             Self::GeometryNodeToolSetFaceSet(x) => x.bound(),
             Self::GeometryNodeToolSetSelection(x) => x.bound(),
+            Self::GeometryNodeTransferAttributes(x) => x.bound(),
             Self::GeometryNodeTransform(x) => x.bound(),
             Self::GeometryNodeTranslateInstances(x) => x.bound(),
             Self::GeometryNodeTriangulate(x) => x.bound(),
@@ -2378,6 +2486,7 @@ impl<'py> BpyStruct<'py> for SomeNode<'py> {
             Self::GeometryNodeVolumeCube(x) => x.bound(),
             Self::GeometryNodeVolumeToMesh(x) => x.bound(),
             Self::GeometryNodeWarning(x) => x.bound(),
+            Self::GeometryNodeXPBDSolver(x) => x.bound(),
             Self::NodeClosureInput(x) => x.bound(),
             Self::NodeClosureOutput(x) => x.bound(),
             Self::NodeCombineBundle(x) => x.bound(),
@@ -2386,9 +2495,11 @@ impl<'py> BpyStruct<'py> for SomeNode<'py> {
             Self::NodeEvaluateClosure(x) => x.bound(),
             Self::NodeFrame(x) => x.bound(),
             Self::NodeGetBundleItem(x) => x.bound(),
+            Self::NodeGetNestedBundlePaths(x) => x.bound(),
             Self::NodeGroup(x) => x.bound(),
             Self::NodeGroupInput(x) => x.bound(),
             Self::NodeGroupOutput(x) => x.bound(),
+            Self::NodeImplicitConversion(x) => x.bound(),
             Self::NodeJoinBundle(x) => x.bound(),
             Self::NodeReroute(x) => x.bound(),
             Self::NodeSeparateBundle(x) => x.bound(),
@@ -2542,6 +2653,7 @@ impl<'py> IntoPyObject<'py> for SomeNode<'py> {
             Self::CompositorNodeAlphaOver(x) => x.into_pyobject(py),
             Self::CompositorNodeAntiAliasing(x) => x.into_pyobject(py),
             Self::CompositorNodeBilateralblur(x) => x.into_pyobject(py),
+            Self::CompositorNodeBlankImage(x) => x.into_pyobject(py),
             Self::CompositorNodeBlur(x) => x.into_pyobject(py),
             Self::CompositorNodeBokehBlur(x) => x.into_pyobject(py),
             Self::CompositorNodeBokehImage(x) => x.into_pyobject(py),
@@ -2617,6 +2729,7 @@ impl<'py> IntoPyObject<'py> for SomeNode<'py> {
             Self::CompositorNodeSetAlpha(x) => x.into_pyobject(py),
             Self::CompositorNodeSplit(x) => x.into_pyobject(py),
             Self::CompositorNodeStabilize(x) => x.into_pyobject(py),
+            Self::CompositorNodeStringToImage(x) => x.into_pyobject(py),
             Self::CompositorNodeSwitch(x) => x.into_pyobject(py),
             Self::CompositorNodeSwitchView(x) => x.into_pyobject(py),
             Self::CompositorNodeTime(x) => x.into_pyobject(py),
@@ -2645,6 +2758,8 @@ impl<'py> IntoPyObject<'py> for SomeNode<'py> {
             Self::FunctionNodeInputBool(x) => x.into_pyobject(py),
             Self::FunctionNodeInputColor(x) => x.into_pyobject(py),
             Self::FunctionNodeInputInt(x) => x.into_pyobject(py),
+            Self::FunctionNodeInputIntVector(x) => x.into_pyobject(py),
+            Self::FunctionNodeInputMenu(x) => x.into_pyobject(py),
             Self::FunctionNodeInputRotation(x) => x.into_pyobject(py),
             Self::FunctionNodeInputSpecialCharacters(x) => x.into_pyobject(py),
             Self::FunctionNodeInputString(x) => x.into_pyobject(py),
@@ -2660,6 +2775,7 @@ impl<'py> IntoPyObject<'py> for SomeNode<'py> {
             Self::FunctionNodeQuaternionToRotation(x) => x.into_pyobject(py),
             Self::FunctionNodeRandomValue(x) => x.into_pyobject(py),
             Self::FunctionNodeReplaceString(x) => x.into_pyobject(py),
+            Self::FunctionNodeReverseString(x) => x.into_pyobject(py),
             Self::FunctionNodeRotateEuler(x) => x.into_pyobject(py),
             Self::FunctionNodeRotateRotation(x) => x.into_pyobject(py),
             Self::FunctionNodeRotateVector(x) => x.into_pyobject(py),
@@ -2669,14 +2785,18 @@ impl<'py> IntoPyObject<'py> for SomeNode<'py> {
             Self::FunctionNodeSeparateColor(x) => x.into_pyobject(py),
             Self::FunctionNodeSeparateMatrix(x) => x.into_pyobject(py),
             Self::FunctionNodeSeparateTransform(x) => x.into_pyobject(py),
+            Self::FunctionNodeSetStringCase(x) => x.into_pyobject(py),
             Self::FunctionNodeSliceString(x) => x.into_pyobject(py),
+            Self::FunctionNodeSplitString(x) => x.into_pyobject(py),
             Self::FunctionNodeStringLength(x) => x.into_pyobject(py),
             Self::FunctionNodeStringToValue(x) => x.into_pyobject(py),
             Self::FunctionNodeTransformDirection(x) => x.into_pyobject(py),
             Self::FunctionNodeTransformPoint(x) => x.into_pyobject(py),
             Self::FunctionNodeTransposeMatrix(x) => x.into_pyobject(py),
+            Self::FunctionNodeTrimString(x) => x.into_pyobject(py),
             Self::FunctionNodeValueToString(x) => x.into_pyobject(py),
             Self::GeometryNodeAccumulateField(x) => x.into_pyobject(py),
+            Self::GeometryNodeApplySimulatedData(x) => x.into_pyobject(py),
             Self::GeometryNodeAttributeDomainSize(x) => x.into_pyobject(py),
             Self::GeometryNodeAttributeStatistic(x) => x.into_pyobject(py),
             Self::GeometryNodeBake(x) => x.into_pyobject(py),
@@ -2685,6 +2805,10 @@ impl<'py> IntoPyObject<'py> for SomeNode<'py> {
             Self::GeometryNodeBoundBox(x) => x.into_pyobject(py),
             Self::GeometryNodeCameraInfo(x) => x.into_pyobject(py),
             Self::GeometryNodeCaptureAttribute(x) => x.into_pyobject(py),
+            Self::GeometryNodeClosureToList(x) => x.into_pyobject(py),
+            Self::GeometryNodeClusterByConnected(x) => x.into_pyobject(py),
+            Self::GeometryNodeClusterByDistance(x) => x.into_pyobject(py),
+            Self::GeometryNodeCollectionChildren(x) => x.into_pyobject(py),
             Self::GeometryNodeCollectionInfo(x) => x.into_pyobject(py),
             Self::GeometryNodeConvexHull(x) => x.into_pyobject(py),
             Self::GeometryNodeCornersOfEdge(x) => x.into_pyobject(py),
@@ -2732,11 +2856,14 @@ impl<'py> IntoPyObject<'py> for SomeNode<'py> {
             Self::GeometryNodeFieldVariance(x) => x.into_pyobject(py),
             Self::GeometryNodeFillCurve(x) => x.into_pyobject(py),
             Self::GeometryNodeFilletCurve(x) => x.into_pyobject(py),
+            Self::GeometryNodeFilterList(x) => x.into_pyobject(py),
             Self::GeometryNodeFlipFaces(x) => x.into_pyobject(py),
             Self::GeometryNodeForeachGeometryElementInput(x) => x.into_pyobject(py),
             Self::GeometryNodeForeachGeometryElementOutput(x) => x.into_pyobject(py),
             Self::GeometryNodeGeometryToInstance(x) => x.into_pyobject(py),
+            Self::GeometryNodeGetAttributeNames(x) => x.into_pyobject(py),
             Self::GeometryNodeGetGeometryBundle(x) => x.into_pyobject(py),
+            Self::GeometryNodeGetGeometryComponent(x) => x.into_pyobject(py),
             Self::GeometryNodeGetNamedGrid(x) => x.into_pyobject(py),
             Self::GeometryNodeGizmoDial(x) => x.into_pyobject(py),
             Self::GeometryNodeGizmoLinear(x) => x.into_pyobject(py),
@@ -2772,10 +2899,12 @@ impl<'py> IntoPyObject<'py> for SomeNode<'py> {
             Self::GeometryNodeInputCurveHandlePositions(x) => x.into_pyobject(py),
             Self::GeometryNodeInputCurveTilt(x) => x.into_pyobject(py),
             Self::GeometryNodeInputEdgeSmooth(x) => x.into_pyobject(py),
+            Self::GeometryNodeInputFont(x) => x.into_pyobject(py),
             Self::GeometryNodeInputID(x) => x.into_pyobject(py),
             Self::GeometryNodeInputImage(x) => x.into_pyobject(py),
             Self::GeometryNodeInputIndex(x) => x.into_pyobject(py),
             Self::GeometryNodeInputInstanceBounds(x) => x.into_pyobject(py),
+            Self::GeometryNodeInputInstanceReference(x) => x.into_pyobject(py),
             Self::GeometryNodeInputInstanceRotation(x) => x.into_pyobject(py),
             Self::GeometryNodeInputInstanceScale(x) => x.into_pyobject(py),
             Self::GeometryNodeInputMaterial(x) => x.into_pyobject(py),
@@ -2813,6 +2942,8 @@ impl<'py> IntoPyObject<'py> for SomeNode<'py> {
             Self::GeometryNodeMenuSwitch(x) => x.into_pyobject(py),
             Self::GeometryNodeMergeByDistance(x) => x.into_pyobject(py),
             Self::GeometryNodeMergeLayers(x) => x.into_pyobject(py),
+            Self::GeometryNodeMergePoints(x) => x.into_pyobject(py),
+            Self::GeometryNodeMeshBevel(x) => x.into_pyobject(py),
             Self::GeometryNodeMeshBoolean(x) => x.into_pyobject(py),
             Self::GeometryNodeMeshCircle(x) => x.into_pyobject(py),
             Self::GeometryNodeMeshCone(x) => x.into_pyobject(py),
@@ -2841,6 +2972,7 @@ impl<'py> IntoPyObject<'py> for SomeNode<'py> {
             Self::GeometryNodeRaycast(x) => x.into_pyobject(py),
             Self::GeometryNodeRealizeInstances(x) => x.into_pyobject(py),
             Self::GeometryNodeRemoveAttribute(x) => x.into_pyobject(py),
+            Self::GeometryNodeRenameAttribute(x) => x.into_pyobject(py),
             Self::GeometryNodeRepeatInput(x) => x.into_pyobject(py),
             Self::GeometryNodeRepeatOutput(x) => x.into_pyobject(py),
             Self::GeometryNodeReplaceMaterial(x) => x.into_pyobject(py),
@@ -2860,6 +2992,7 @@ impl<'py> IntoPyObject<'py> for SomeNode<'py> {
             Self::GeometryNodeSampleIndex(x) => x.into_pyobject(py),
             Self::GeometryNodeSampleNearest(x) => x.into_pyobject(py),
             Self::GeometryNodeSampleNearestSurface(x) => x.into_pyobject(py),
+            Self::GeometryNodeSampleSoundFrequencies(x) => x.into_pyobject(py),
             Self::GeometryNodeSampleUVSurface(x) => x.into_pyobject(py),
             Self::GeometryNodeScaleElements(x) => x.into_pyobject(py),
             Self::GeometryNodeScaleInstances(x) => x.into_pyobject(py),
@@ -2882,6 +3015,8 @@ impl<'py> IntoPyObject<'py> for SomeNode<'py> {
             Self::GeometryNodeSetMaterial(x) => x.into_pyobject(py),
             Self::GeometryNodeSetMaterialIndex(x) => x.into_pyobject(py),
             Self::GeometryNodeSetMeshNormal(x) => x.into_pyobject(py),
+            Self::GeometryNodeSetNURBSOrder(x) => x.into_pyobject(py),
+            Self::GeometryNodeSetNURBSWeight(x) => x.into_pyobject(py),
             Self::GeometryNodeSetPointRadius(x) => x.into_pyobject(py),
             Self::GeometryNodeSetPosition(x) => x.into_pyobject(py),
             Self::GeometryNodeSetShadeSmooth(x) => x.into_pyobject(py),
@@ -2890,6 +3025,7 @@ impl<'py> IntoPyObject<'py> for SomeNode<'py> {
             Self::GeometryNodeSimulationInput(x) => x.into_pyobject(py),
             Self::GeometryNodeSimulationOutput(x) => x.into_pyobject(py),
             Self::GeometryNodeSortElements(x) => x.into_pyobject(py),
+            Self::GeometryNodeSortList(x) => x.into_pyobject(py),
             Self::GeometryNodeSplineLength(x) => x.into_pyobject(py),
             Self::GeometryNodeSplineParameter(x) => x.into_pyobject(py),
             Self::GeometryNodeSplitEdges(x) => x.into_pyobject(py),
@@ -2902,6 +3038,7 @@ impl<'py> IntoPyObject<'py> for SomeNode<'py> {
             Self::GeometryNodeSubdivideMesh(x) => x.into_pyobject(py),
             Self::GeometryNodeSubdivisionSurface(x) => x.into_pyobject(py),
             Self::GeometryNodeSwitch(x) => x.into_pyobject(py),
+            Self::GeometryNodeTagFilter(x) => x.into_pyobject(py),
             Self::GeometryNodeTool3DCursor(x) => x.into_pyobject(py),
             Self::GeometryNodeToolActiveElement(x) => x.into_pyobject(py),
             Self::GeometryNodeToolFaceSet(x) => x.into_pyobject(py),
@@ -2909,6 +3046,7 @@ impl<'py> IntoPyObject<'py> for SomeNode<'py> {
             Self::GeometryNodeToolSelection(x) => x.into_pyobject(py),
             Self::GeometryNodeToolSetFaceSet(x) => x.into_pyobject(py),
             Self::GeometryNodeToolSetSelection(x) => x.into_pyobject(py),
+            Self::GeometryNodeTransferAttributes(x) => x.into_pyobject(py),
             Self::GeometryNodeTransform(x) => x.into_pyobject(py),
             Self::GeometryNodeTranslateInstances(x) => x.into_pyobject(py),
             Self::GeometryNodeTriangulate(x) => x.into_pyobject(py),
@@ -2922,6 +3060,7 @@ impl<'py> IntoPyObject<'py> for SomeNode<'py> {
             Self::GeometryNodeVolumeCube(x) => x.into_pyobject(py),
             Self::GeometryNodeVolumeToMesh(x) => x.into_pyobject(py),
             Self::GeometryNodeWarning(x) => x.into_pyobject(py),
+            Self::GeometryNodeXPBDSolver(x) => x.into_pyobject(py),
             Self::NodeClosureInput(x) => x.into_pyobject(py),
             Self::NodeClosureOutput(x) => x.into_pyobject(py),
             Self::NodeCombineBundle(x) => x.into_pyobject(py),
@@ -2930,9 +3069,11 @@ impl<'py> IntoPyObject<'py> for SomeNode<'py> {
             Self::NodeEvaluateClosure(x) => x.into_pyobject(py),
             Self::NodeFrame(x) => x.into_pyobject(py),
             Self::NodeGetBundleItem(x) => x.into_pyobject(py),
+            Self::NodeGetNestedBundlePaths(x) => x.into_pyobject(py),
             Self::NodeGroup(x) => x.into_pyobject(py),
             Self::NodeGroupInput(x) => x.into_pyobject(py),
             Self::NodeGroupOutput(x) => x.into_pyobject(py),
+            Self::NodeImplicitConversion(x) => x.into_pyobject(py),
             Self::NodeJoinBundle(x) => x.into_pyobject(py),
             Self::NodeReroute(x) => x.into_pyobject(py),
             Self::NodeSeparateBundle(x) => x.into_pyobject(py),

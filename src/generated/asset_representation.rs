@@ -24,6 +24,14 @@ impl<'py> AssetRepresentation<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
+    /// The asset library containing this asset.
+    pub fn get_owner_asset_library(&self) -> PyResult<AssetLibrary<'py>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "owner_asset_library"))?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.owner_asset_library: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
+        x.extract()
+    }
     /// Additional information about the asset.
     pub fn get_metadata(&self) -> PyResult<AssetMetaData<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "metadata"))?;
@@ -53,6 +61,11 @@ impl<'py> AssetRepresentation<'py> {
     /// Absolute path to the .blend file containing this asset extended with the path of the asset inside the file.
     pub fn get_full_path(&self) -> PyResult<String> {
         let x = self.bound().getattr(intern!(self.bound().py(), "full_path"))?;
+        x.extract()
+    }
+    /// True if this asset is accessed via internet, not stored on disk.
+    pub fn get_is_online(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_online"))?;
         x.extract()
     }
 }

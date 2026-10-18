@@ -18,12 +18,14 @@ use super::*;
 pub enum GetStripModifierTarget {
     Mute(Vec<bool>),
     Enable(Vec<bool>),
+    ShowPreview(Vec<bool>),
     ShowExpanded(Vec<bool>),
     IsActive(Vec<bool>),
 }
 pub enum SetStripModifierTarget {
     Mute(Vec<bool>),
     Enable(Vec<bool>),
+    ShowPreview(Vec<bool>),
     ShowExpanded(Vec<bool>),
     IsActive(Vec<bool>),
 }
@@ -36,6 +38,7 @@ impl BpyPropCollectionTarget for GetStripModifierTarget {
         match self {
             Self::Mute(_) => "mute".into(),
             Self::Enable(_) => "enable".into(),
+            Self::ShowPreview(_) => "show_preview".into(),
             Self::ShowExpanded(_) => "show_expanded".into(),
             Self::IsActive(_) => "is_active".into(),
         }
@@ -44,6 +47,7 @@ impl BpyPropCollectionTarget for GetStripModifierTarget {
         match self {
             Self::Mute(v) => TargetValues::Bool(v.as_slice()),
             Self::Enable(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowPreview(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
             Self::IsActive(v) => TargetValues::Bool(v.as_slice()),
         }
@@ -52,6 +56,7 @@ impl BpyPropCollectionTarget for GetStripModifierTarget {
         match self {
             Self::Mute(_) => TargetValuesMut::Staged,
             Self::Enable(_) => TargetValuesMut::Staged,
+            Self::ShowPreview(_) => TargetValuesMut::Staged,
             Self::ShowExpanded(_) => TargetValuesMut::Staged,
             Self::IsActive(_) => TargetValuesMut::Staged,
         }
@@ -68,6 +73,13 @@ impl BpyPropCollectionTarget for GetStripModifierTarget {
             Self::Enable(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetStripModifierTarget::Enable: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::ShowPreview(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetStripModifierTarget::ShowPreview: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
@@ -94,6 +106,7 @@ impl BpyPropCollectionTarget for SetStripModifierTarget {
         match self {
             Self::Mute(_) => "mute".into(),
             Self::Enable(_) => "enable".into(),
+            Self::ShowPreview(_) => "show_preview".into(),
             Self::ShowExpanded(_) => "show_expanded".into(),
             Self::IsActive(_) => "is_active".into(),
         }
@@ -102,6 +115,7 @@ impl BpyPropCollectionTarget for SetStripModifierTarget {
         match self {
             Self::Mute(v) => TargetValues::Bool(v.as_slice()),
             Self::Enable(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowPreview(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
             Self::IsActive(v) => TargetValues::Bool(v.as_slice()),
         }
@@ -110,6 +124,7 @@ impl BpyPropCollectionTarget for SetStripModifierTarget {
         match self {
             Self::Mute(_) => TargetValuesMut::Staged,
             Self::Enable(_) => TargetValuesMut::Staged,
+            Self::ShowPreview(_) => TargetValuesMut::Staged,
             Self::ShowExpanded(_) => TargetValuesMut::Staged,
             Self::IsActive(_) => TargetValuesMut::Staged,
         }
@@ -126,6 +141,13 @@ impl BpyPropCollectionTarget for SetStripModifierTarget {
             Self::Enable(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("SetStripModifierTarget::Enable: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::ShowPreview(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetStripModifierTarget::ShowPreview: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
@@ -175,14 +197,23 @@ pub trait IsStripModifier<'py>: BpyStruct<'py> {
     fn set_mute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "mute"), v)
     }
-    /// Enable this modifier.
+    /// Use modifier during render.
     fn get_enable(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "enable"))?;
         x.extract()
     }
-    /// Enable this modifier.
+    /// Use modifier during render.
     fn set_enable(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "enable"), v)
+    }
+    /// Display modifier in preview.
+    fn get_show_preview(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_preview"))?;
+        x.extract()
+    }
+    /// Display modifier in preview.
+    fn set_show_preview(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_preview"), v)
     }
     /// Mute expanded settings for the modifier.
     fn get_show_expanded(&self) -> PyResult<bool> {

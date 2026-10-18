@@ -327,6 +327,15 @@ impl<'py> MaskLayer<'py> {
     pub fn set_falloff(&self, v: ProportionalFalloffCurveOnlyItems) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "falloff"), v)
     }
+    /// Triangulation solver for filling 2D curves.
+    pub fn get_fill_solver(&self) -> PyResult<MaskLayerFillSolver> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "fill_solver"))?;
+        x.extract()
+    }
+    /// Triangulation solver for filling 2D curves.
+    pub fn set_fill_solver(&self, v: MaskLayerFillSolver) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "fill_solver"), v)
+    }
     /// Calculate holes when filling overlapping curves.
     pub fn get_use_fill_holes(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_fill_holes"))?;
@@ -336,12 +345,12 @@ impl<'py> MaskLayer<'py> {
     pub fn set_use_fill_holes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_fill_holes"), v)
     }
-    /// Calculate self intersections and overlap before filling.
+    /// Calculate self intersections and overlap before filling (only for the sweep-line solver).
     pub fn get_use_fill_overlap(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_fill_overlap"))?;
         x.extract()
     }
-    /// Calculate self intersections and overlap before filling.
+    /// Calculate self intersections and overlap before filling (only for the sweep-line solver).
     pub fn set_use_fill_overlap(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_fill_overlap"), v)
     }

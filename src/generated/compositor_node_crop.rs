@@ -40,8 +40,6 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeCropInputNodeSocketColor {
 pub enum CompositorNodeCropInputNodeSocketInt {
     X,
     Y,
-    Width,
-    Height,
 }
 impl<'py> IndexedNodeSocket<'py> for CompositorNodeCropInputNodeSocketInt {
     type SocketType = NodeSocketInt<'py>;
@@ -49,6 +47,18 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeCropInputNodeSocketInt {
         match self {
             Self::X => 1,
             Self::Y => 2,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum CompositorNodeCropInputNodeSocketIntPixel {
+    Width,
+    Height,
+}
+impl<'py> IndexedNodeSocket<'py> for CompositorNodeCropInputNodeSocketIntPixel {
+    type SocketType = NodeSocketIntPixel<'py>;
+    fn socket_index(self) -> usize {
+        match self {
             Self::Width => 3,
             Self::Height => 4,
         }
@@ -80,5 +90,6 @@ impl<'py> IndexedNodeSocket<'py> for CompositorNodeCropOutputNodeSocketColor {
 }
 impl<'py> HasInputSocket<'py, CompositorNodeCropInputNodeSocketColor> for CompositorNodeCrop<'py> {}
 impl<'py> HasInputSocket<'py, CompositorNodeCropInputNodeSocketInt> for CompositorNodeCrop<'py> {}
+impl<'py> HasInputSocket<'py, CompositorNodeCropInputNodeSocketIntPixel> for CompositorNodeCrop<'py> {}
 impl<'py> HasInputSocket<'py, CompositorNodeCropInputNodeSocketBool> for CompositorNodeCrop<'py> {}
 impl<'py> HasOutputSocket<'py, CompositorNodeCropOutputNodeSocketColor> for CompositorNodeCrop<'py> {}

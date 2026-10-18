@@ -32,6 +32,28 @@ impl<'py> ShaderNodeRaycast<'py> {
     pub fn set_only_local(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "only_local"), v)
     }
+    pub fn get_sample_attribute_items(&self) -> PyResult<NodeRaycastSampleAttributeItems<'py>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "sample_attribute_items"))?;
+        x.extract()
+    }
+    /// Index of the active item.
+    pub fn get_active_index(&self) -> PyResult<i32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_index"))?;
+        x.extract()
+    }
+    /// Index of the active item.
+    pub fn set_active_index(&self, v: i32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "active_index"), v)
+    }
+    /// Index of the active item.
+    pub fn get_active_item(&self) -> PyResult<Option<RepeatItem<'py>>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "active_item"))?;
+        x.extract()
+    }
+    /// Index of the active item.
+    pub fn set_active_item(&self, v: Option<&RepeatItem<'py>>) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "active_item"), v)
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeRaycastInputNodeSocketVector {

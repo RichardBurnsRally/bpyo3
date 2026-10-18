@@ -45,6 +45,18 @@ impl<'py> IndexedNodeSocket<'py> for FunctionNodeStringToValueInputNodeSocketStr
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
+pub enum FunctionNodeStringToValueInputNodeSocketInt {
+    Base,
+}
+impl<'py> IndexedNodeSocket<'py> for FunctionNodeStringToValueInputNodeSocketInt {
+    type SocketType = NodeSocketInt<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::Base => 1,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FunctionNodeStringToValueOutputNodeSocketFloat {
     Value,
 }
@@ -69,5 +81,6 @@ impl<'py> IndexedNodeSocket<'py> for FunctionNodeStringToValueOutputNodeSocketIn
     }
 }
 impl<'py> HasInputSocket<'py, FunctionNodeStringToValueInputNodeSocketString> for FunctionNodeStringToValue<'py> {}
+impl<'py> HasInputSocket<'py, FunctionNodeStringToValueInputNodeSocketInt> for FunctionNodeStringToValue<'py> {}
 impl<'py> HasOutputSocket<'py, FunctionNodeStringToValueOutputNodeSocketFloat> for FunctionNodeStringToValue<'py> {}
 impl<'py> HasOutputSocket<'py, FunctionNodeStringToValueOutputNodeSocketInt> for FunctionNodeStringToValue<'py> {}

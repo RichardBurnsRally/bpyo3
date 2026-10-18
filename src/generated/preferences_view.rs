@@ -316,6 +316,15 @@ impl<'py> PreferencesView<'py> {
     pub fn set_use_filter_brushes_by_tool(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_filter_brushes_by_tool"), v)
     }
+    /// Choose the visibility of online and offline assets.
+    pub fn get_asset_access(&self) -> PyResult<AssetAccessItems> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "asset_access"))?;
+        x.extract()
+    }
+    /// Choose the visibility of online and offline assets.
+    pub fn set_asset_access(&self, v: AssetAccessItems) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "asset_access"), v)
+    }
     /// Default header position for new space-types.
     pub fn get_header_align(&self) -> PyResult<PreferencesViewHeaderAlign> {
         let x = self.bound().getattr(intern!(self.bound().py(), "header_align"))?;
@@ -567,6 +576,24 @@ impl<'py> PreferencesView<'py> {
     /// Translate the names of new data-blocks (objects, materials...).
     pub fn set_use_translate_new_dataname(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_translate_new_dataname"), v)
+    }
+    /// Format for displaying date strings.
+    pub fn get_date_format(&self) -> PyResult<PreferencesViewDateFormat> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "date_format"))?;
+        x.extract()
+    }
+    /// Format for displaying date strings.
+    pub fn set_date_format(&self, v: PreferencesViewDateFormat) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "date_format"), v)
+    }
+    /// Format for displaying time strings.
+    pub fn get_time_format(&self) -> PyResult<PreferencesViewTimeFormat> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "time_format"))?;
+        x.extract()
+    }
+    /// Format for displaying time strings.
+    pub fn set_time_format(&self, v: PreferencesViewTimeFormat) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "time_format"), v)
     }
     /// Show Blender memory usage.
     pub fn get_show_statusbar_memory(&self) -> PyResult<bool> {

@@ -37,6 +37,15 @@ impl<'py> SequencerTimelineOverlay<'py> {
     pub fn set_waveform_display_style(&self, v: SequencerTimelineOverlayWaveformDisplayStyle) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "waveform_display_style"), v)
     }
+    /// How thumbnails are displayed.
+    pub fn get_thumbnail_display_style(&self) -> PyResult<SequencerTimelineOverlayThumbnailDisplayStyle> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "thumbnail_display_style"))?;
+        x.extract()
+    }
+    /// How thumbnails are displayed.
+    pub fn set_thumbnail_display_style(&self, v: SequencerTimelineOverlayThumbnailDisplayStyle) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "thumbnail_display_style"), v)
+    }
     /// Display strip opacity/volume curve.
     pub fn get_show_fcurves(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "show_fcurves"))?;
@@ -86,15 +95,6 @@ impl<'py> SequencerTimelineOverlay<'py> {
     /// Display strip in/out offsets.
     pub fn set_show_strip_offset(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_strip_offset"), v)
-    }
-    /// Show strip thumbnails.
-    pub fn get_show_thumbnails(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "show_thumbnails"))?;
-        x.extract()
-    }
-    /// Show strip thumbnails.
-    pub fn set_show_thumbnails(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "show_thumbnails"), v)
     }
     /// Display the strip color tags in the sequencer.
     pub fn get_show_strip_tag_color(&self) -> PyResult<bool> {

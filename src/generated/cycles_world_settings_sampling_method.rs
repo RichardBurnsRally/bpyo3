@@ -17,7 +17,7 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum CyclesWorldSettingsSamplingMethod {
-    /// Don't sample the background, faster but might cause noise for non-solid backgrounds.
+    /// Do not sample the background, faster but might cause noise for non-solid backgrounds.
     None,
     /// Automatically try to determine the best setting.
     Automatic,
