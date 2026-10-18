@@ -76,9 +76,11 @@ def py_prim_type(prop: _rna_info.InfoPropertyRNA) -> Optional[Prim]:
         ty = PrimInt()
     if ty is None:
         return None
-    array_dimensions = prop.array_dimensions
-    if len(array_dimensions) != 3:
-        array_dimensions = (0, 0, 0)
+    # rna_info reports only the used dimensions, e.g. (3,) or (4, 4); the IR
+    # wants a fixed 3 slots.
+    dims = tuple(prop.array_dimensions)
+    assert len(dims) <= 3, (prop.identifier, dims)
+    array_dimensions = dims + (0,) * (3 - len(dims))
     unsigned = prop.type == "int" and getattr(prop, "subtype", "") == "UNSIGNED"
     return Prim(ty, array_dimensions, unsigned=unsigned)
 
