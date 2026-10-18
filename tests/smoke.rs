@@ -26,14 +26,19 @@ fn main() {
 fn run(py: Python<'_>) -> PyResult<()> {
     // Make the venv (which holds the bpy wheel) importable from the
     // embedded interpreter. The interpreter is the venv's base python, so
-    // its version names the venv's site-packages directory.
+    // its version names the venv's site-packages directory (on posix;
+    // windows venvs use a flat Lib/site-packages).
     let v = py.version_info();
-    let site_packages = format!(
-        "{}/.venv/lib/python{}.{}/site-packages",
-        env!("CARGO_MANIFEST_DIR"),
-        v.major,
-        v.minor,
-    );
+    let site_packages = if cfg!(windows) {
+        format!("{}/.venv/Lib/site-packages", env!("CARGO_MANIFEST_DIR"))
+    } else {
+        format!(
+            "{}/.venv/lib/python{}.{}/site-packages",
+            env!("CARGO_MANIFEST_DIR"),
+            v.major,
+            v.minor,
+        )
+    };
     py.import("sys")?
         .getattr("path")?
         .call_method1("insert", (0, site_packages))?;
