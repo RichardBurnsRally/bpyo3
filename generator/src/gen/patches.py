@@ -67,6 +67,7 @@ ATTRIBUTE_PAIR = TypeDirectedPair(
         TypeDirectedItem("ByteIntAttribute", "Int8"),
         TypeDirectedItem("Int2Attribute", "Int322D"),
         TypeDirectedItem("QuaternionAttribute", "Quaternion"),
+        TypeDirectedItem("Float4Attribute", "Float4"),
     ],
 )
 
