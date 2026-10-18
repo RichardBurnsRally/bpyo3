@@ -21,14 +21,14 @@ pub trait BpyStruct<'py>: IntoPyObject<'py>
     fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self;
 
     /// Python item assignment (`obj[key] = value`). On bpy structs this
-    /// writes custom/ID properties and geometry-nodes modifier socket
-    /// values — NOT regular RNA properties (use the generated setters).
+    /// writes custom/ID properties — NOT regular RNA properties (use the
+    /// generated setters).
     fn set_item<V: IntoPyObject<'py>>(&self, key: &str, value: V) -> PyResult<()> {
         self.bound().set_item(key, value)
     }
 
     /// Python item access (`obj[key]`). Counterpart to `set_item`; reads
-    /// custom/ID properties and geometry-nodes modifier socket values.
+    /// custom/ID properties.
     fn get_item(&self, key: &str) -> PyResult<Bound<'py, PyAny>> {
         self.bound().get_item(key)
     }
