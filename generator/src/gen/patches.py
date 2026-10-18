@@ -45,9 +45,6 @@ EXPECTED_BLENDER_VERSION = _pinned_blender_version()
 
 # Blender-specific constants
 DUMMY_ENUM_KEYS = ["rna_enum_dummy_NULL_items", "rna_enum_dummy_DEFAULT_items"]
-AWKWARD_NODE_TYPE_MAPPING = {
-    "CompositorNodeGamma": "ShaderNodeGamma",
-}
 NODE_TYPES: List[str] = ["Compositor", "Geometry", "Shader"]
 NODE_SUB_TYPES: Dict[str, List[str]] = {
     "Compositor": ["NodeGroupInput", "NodeGroupOutput"],

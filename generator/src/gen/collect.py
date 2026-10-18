@@ -40,7 +40,6 @@ from gen.ir import (
     snake_case_to_camel_case,
 )
 from gen.patches import (
-    AWKWARD_NODE_TYPE_MAPPING,
     DUMMY_ENUM_KEYS,
     EXPECTED_BLENDER_VERSION,
     NODE_TYPES,
@@ -436,11 +435,6 @@ def fill_functions(state: CollectedState, trait: Trait) -> None:
 
 # Pull node socket information
 
-# Some nodes can't be created directly and defer to other types of nodes, seems
-# like a blender bug. Probably part of the big node unification?
-def fixup_awkward_node_types(node_type: str) -> str:
-    return AWKWARD_NODE_TYPE_MAPPING.get(node_type, node_type)
-
 def collect_sockets(node_sockets) -> Dict[str, List[SocketInfo]]:
     sockets: Dict[str, List[SocketInfo]] = dict()
     for i, socket in enumerate(node_sockets):
@@ -497,10 +491,19 @@ def collect_node_sockets(state: CollectedState) -> None:
                 concrete_nodes.extend(custom_group.concrete_impl_pyids)
             else:
                 concrete_nodes.append(node_type)
+        # RNA structs that aren't registered node types (e.g.
+        # GeometryNodeApplySimulatedData) can't be created with nodes.new.
+        unregistered = [
+            n for n in concrete_nodes
+            if not getattr(bpy.types, n).is_registered_node_type()
+        ]
+        for n in unregistered:
+            print(f"skipping unregistered node type {n}")
+            concrete_nodes.remove(n)
+            super_node.concrete_impl_pyids.remove(n)
         # Handle each node type for that node tree
         for node_type in concrete_nodes:
             # Make the node
-            node_type = fixup_awkward_node_types(node_type)
             node = node_tree.nodes.new(node_type)
             # Pull socket information about the node
             node_class = state.class_by_pyid[node_type]
