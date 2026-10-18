@@ -1,0 +1,5 @@
+# Shell scripts and the version pins are read byte-for-byte by bash; a CRLF
+# checkout (core.autocrlf=true on windows) would break them.
+*.sh text eol=lf
+.blender-version text eol=lf
+.python-version text eol=lf
