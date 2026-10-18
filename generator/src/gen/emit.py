@@ -540,13 +540,14 @@ def changed_file(path: str):
     buf = io.StringIO()
     yield buf
     content = buf.getvalue()
+    # Explicit utf-8 and LF so output doesn't depend on platform defaults.
     try:
-        with open(path) as f:
+        with open(path, encoding="utf-8") as f:
             if f.read() == content:
                 return
     except FileNotFoundError:
         pass
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(content)
 
 def file_header() -> str:

@@ -65,7 +65,7 @@ def render_manifest(manifest: dict) -> str:
 
 
 def load_manifest(path: str) -> dict:
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         manifest = json.load(f)
     assert manifest.get("schema_version") == SCHEMA_VERSION, (
         f"manifest schema {manifest.get('schema_version')} != {SCHEMA_VERSION}; regenerate the core"
