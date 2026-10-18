@@ -8,10 +8,8 @@
 # until a pin changes (it is run from direnv and the regen scripts).
 set -euo pipefail
 cd "$(dirname "$0")/.."
+. scripts/venv.sh
 
-BLENDER=$(cat .blender-version)
-PY=$(cat .python-version)
-PYTHON="python$PY"
 STAMP=".venv/stamp"
 WANT="bpy==$BLENDER python==$PY"
 
@@ -19,12 +17,9 @@ if [ -f "$STAMP" ] && [ "$(cat "$STAMP")" = "$WANT" ]; then
     exit 0
 fi
 
-if ! command -v "$PYTHON" >/dev/null; then
-    echo "error: $PYTHON is required (the bpy wheel is built against it)" >&2
-    exit 1
-fi
+PYTHON=$(find_pinned_python)
 
 rm -rf .venv
-"$PYTHON" -m venv .venv
-.venv/bin/pip install --quiet "bpy==$BLENDER"
+$PYTHON -m venv .venv
+"$VENV_PYTHON" -m pip install --quiet "bpy==$BLENDER"
 echo "$WANT" > "$STAMP"

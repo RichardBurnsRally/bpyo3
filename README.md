@@ -31,6 +31,11 @@ Regeneration is deterministic; CI fails on drift between the generator and
 the checked-in output. Emitter changes show up as golden-file diffs in the
 unit tests (`UPDATE_GOLDEN=1` to accept).
 
+The scripts run on linux, macos and windows (git-bash). They find the pinned
+CPython as `pythonX.Y`, `py -X.Y` or a matching `python`, and build the venv
+in the platform's layout (`.venv/bin` or `.venv/Scripts`). Shell scripts and
+the pin files are forced to LF endings via `.gitattributes`.
+
 ## Extension crates
 
 Addons register their own RNA types and inject properties onto stock types.
