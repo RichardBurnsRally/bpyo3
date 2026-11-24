@@ -207,6 +207,7 @@ TYPE_DIRECTED_PAIRS: List[TypeDirectedPair] = [
 # (struct, prop) -> nullable here when that happens.
 NULLABILITY_OVERRIDES: Dict[Tuple[str, str], bool] = {
     ("DepsgraphObjectInstance", "instance_object"): True,
+    ("DepsgraphObjectInstance", "particle_system"): True,
 }
 
 def nullability(struct_pyid: str, prop_pyid: str, heuristic: bool) -> bool:

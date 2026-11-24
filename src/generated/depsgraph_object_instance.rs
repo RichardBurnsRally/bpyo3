@@ -187,11 +187,8 @@ impl<'py> DepsgraphObjectInstance<'py> {
         x.extract()
     }
     /// Evaluated particle system that this object was instanced from.
-    pub fn get_particle_system(&self) -> PyResult<ParticleSystem<'py>> {
+    pub fn get_particle_system(&self) -> PyResult<Option<ParticleSystem<'py>>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "particle_system"))?;
-        if x.is_none() {
-            return Err(PyValueError::new_err(format!("{}.particle_system: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
-        }
         x.extract()
     }
     /// Persistent identifier for inter-frame matching of objects with motion blur.
